@@ -1,0 +1,34 @@
+{
+  "id": "hs-02",
+  "schema": 2,
+  "craft": "woodworking",
+  "name": {
+    "cs": "Tesař",
+    "en": "The carpenter"
+  },
+  "house": {
+    "model": "HOUSE-005/house_005_plain"
+  },
+  "workplace": {
+    "pos": [
+      0.0,
+      0.0,
+      6.0
+    ],
+    "yaw_deg": 90.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -2.495,
+      0.0,
+      -0.89
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for these houses (the house brief says nothing about it). Type B (HOUSE-005): the bed lies along the back wall in the -X half, away from the door (+X half) and clear of the central hearth spot and the ridge posts."
+  },
+  "walker": "PERSON-001/model",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": -0.004,
+  "note": "Epocha 2 (Ha C). Usedlost hs-02 (woodworking). Pozice v domě a rozvržení jsou F (naše volba). Jména usedlostí a denní posun jsou F."
+}

@@ -1,0 +1,98 @@
+extends SceneTree
+## Level 2: data for Epoch 2 (Hallstatt C).
+## Verifies that hallstatt_c schema, houses, platforms, paths and terrain platform levels validate cleanly.
+const T = preload("res://checks/museum_village/t.gd")
+const Fixture = preload("res://checks/museum_village/fixture.gd")
+const Catalogue = preload("res://museum/assets/catalogue.gd")
+const Schema = preload("res://museum/core/schema.gd")
+const Epoch = preload("res://museum/core/epoch.gd")
+
+func _init() -> void:
+	var t := T.new()
+	var all := Fixture.load_all(self, "hallstatt_c")
+	t.eq(all.errors.size(), 0, "hallstatt_c loads without error %s" % [all.errors])
+	var village: Dictionary = all.village
+	var terrain = all.terrain
+	var houses: Array = village.houses
+	t.eq(houses.size(), 5, "epoch 2 has 5 dispersed houses as decided")
+
+	# Verify each house has an honest note or label with E/R/F class
+	t.ok(str(village.note).contains("(F)"), "village note carries class F")
+	t.ok(village.has("abandoned_platforms"), "village has abandoned_platforms list")
+	t.eq(village.abandoned_platforms.size(), 7, "7 former platforms from epoch 1 remain as traces (F)")
+
+	# Verify platforms are on level ground
+	for h in houses:
+		var p := Vector2(h.pos[0], h.pos[1])
+		var tag := "house %d (orig %d)" % [int(h.id), int(h.orig_house_id)]
+		t.ok(terrain.spread_in_circle(p.x, p.y, 3.0) < 0.35, "%s stands on level floor" % tag)
+		t.ok(terrain.height_at(p.x, p.y) > 0.0, "%s has positive height" % tag)
+
+	# Verify former platforms
+	for p_info in village.abandoned_platforms:
+		var p := Vector2(p_info.pos[0], p_info.pos[1])
+		t.ok(str(p_info.note).contains("třída F"), "former platform note carries class F")
+		t.ok(terrain.spread_in_circle(p.x, p.y, 3.0) < 0.35, "former platform orig %d is level" % int(p_info.orig_house_id))
+
+	# Verify homesteads
+	var homesteads := Fixture.all_homesteads("hallstatt_c")
+	t.eq(homesteads.size(), 5, "5 homestead files in hallstatt_c")
+	for hid in homesteads:
+		var hs: Dictionary = homesteads[hid]
+		var n_str: String = str(hs.get("note", ""))
+		t.ok(n_str.contains("(F)") or n_str.contains(" F"), "homestead hs-%02d note carries class F (got: %s)" % [hid, n_str])
+		t.ok(hs.name.has("cs") and hs.name.has("en"), "hs-%02d has names in cs and en" % hid)
+		t.ok(Catalogue.has_model(hs.house.model), "hs-%02d house model exists" % hid)
+
+	# Verify manifest
+	var period: Dictionary = all.period
+	t.eq(period.id, "hallstatt_c", "manifest id is hallstatt_c")
+	t.ok(str(period.note).contains("(F)"), "manifest note carries class F")
+	t.ok(period.has("transition"), "manifest has transition block")
+	t.eq(period.transition.get("class"), "F", "transition has class F")
+
+
+	# Paths go round the houses (same check as test_terrain, for the 5 Ha C houses),
+	# using the model that HomesteadView actually renders, not the bronze_late alternation rule.
+	const PATH_MARGIN := 0.5
+	for h in houses:
+		var hid := int(h.id)
+		var asset_id := str(all.occupied[hid].homestead.house.model).split("/")[0]
+		var half := Fixture.wall_half(asset_id)
+		t.ok(half.x > 0.0 and half.y > 0.0, "house %d: walls found for %s (%s)" % [hid, asset_id, half])
+		var walls := Fixture.footprint(h, half + Vector2(PATH_MARGIN, PATH_MARGIN))
+		var crossed := 0
+		for path in village.paths:
+			for k in range(path.size() - 1):
+				if Fixture.seg_poly_dist(Vector2(path[k][0], path[k][1]), Vector2(path[k + 1][0], path[k + 1][1]), walls) <= 0.0:
+					crossed += 1
+		t.eq(crossed, 0, "house %d: no path segment enters its %s walls (+%.1f m)" % [hid, asset_id, PATH_MARGIN])
+
+	# The 7 abandoned platforms are exactly the epoch-1 houses not reused, at their original positions.
+	var old: Dictionary = Fixture.load_all(self, "bronze_late").village
+	var old_pos := {}
+	for h in old.houses:
+		old_pos[int(h.id)] = h.pos
+	var reused := {}
+	for h in houses:
+		reused[int(h.orig_house_id)] = true
+	var abandoned := {}
+	for p_info in village.abandoned_platforms:
+		var oid := int(p_info.orig_house_id)
+		abandoned[oid] = true
+		if not old_pos.has(oid):
+			t.ok(false, "abandoned platform %d is not an epoch-1 house" % oid)
+			continue
+		t.ok(Vector2(p_info.pos[0], p_info.pos[1]).distance_to(Vector2(old_pos[oid][0], old_pos[oid][1])) < 0.01, "abandoned platform %d keeps its epoch-1 position" % oid)
+	for id in old_pos:
+		t.ok(reused.has(id) or abandoned.has(id), "epoch-1 house %d is either reused or an abandoned platform" % id)
+	t.eq(reused.size() + abandoned.size(), old_pos.size(), "reused + abandoned covers every epoch-1 house once")
+
+	# The real bronze_late -> hallstatt_c transition is a function and carries the destination text.
+	var a := Fixture.load_all(self, "bronze_late")
+	var st := Epoch.transition_state(Epoch.describe(a), Epoch.describe(all), 0.5, 11)
+	t.eq(st.houses.size(), 12 + 5, "the real transition lists 12 old and 5 new houses")
+	var text: Dictionary = st.get("text", {})
+	t.ok(str(text.get("cs", "")) != "" and str(text.get("en", "")) != "", "the real transition carries the destination epoch's text in cs and en")
+
+	quit(t.finish("data_epoch2"))

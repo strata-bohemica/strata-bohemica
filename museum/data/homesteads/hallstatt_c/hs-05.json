@@ -1,0 +1,34 @@
+{
+  "id": "hs-05",
+  "schema": 2,
+  "craft": "pottery",
+  "name": {
+    "cs": "Hrnčířka",
+    "en": "The potter"
+  },
+  "house": {
+    "model": "HOUSE-004/house_004_plain"
+  },
+  "workplace": {
+    "pos": [
+      0.0,
+      0.0,
+      6.0
+    ],
+    "yaw_deg": 90.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      5.78,
+      0.0,
+      -0.25
+    ],
+    "yaw_deg": -90.0,
+    "note": "F: no sleeping place is known for these houses (the house brief says nothing about it). Type A (HOUSE-004): the bed lies along the +X gable of the large (east) room, the sleeper's side towards the door, so the walk from the bed to door_inside stays in that room (the partitions and the hearth are out of the way)."
+  },
+  "walker": "PERSON-001/model",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": -0.005,
+  "note": "Epocha 2 (Ha C). Usedlost hs-05 (pottery). Pozice v domě a rozvržení jsou F (naše volba). Jména usedlostí a denní posun jsou F."
+}

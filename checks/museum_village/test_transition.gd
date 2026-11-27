@@ -100,6 +100,7 @@ func _initialize() -> void:
 	_text_and_schema(t)
 	await _dock(t)
 	await _app(t)
+	await _real_epoch_two(t)
 	quit(t.finish("transition"))
 
 func _pure_core(t, src: String) -> void:
@@ -186,7 +187,7 @@ func _dock(t) -> void:
 		await process_frame
 	app.set_process(false)             # the dock is driven by sync() here; a running _process would hide the panel again
 	t.eq(app.epoch_id, "bronze_late", "the app starts in the default epoch")
-	t.ok(not app.epoch_dock.switch_row.visible, "with one epoch there is no switch: epoch 1 looks as before")
+	t.eq(app.epoch_dock.switch_row.visible, Loader.registry().get("epochs", []).size() >= 2, "the switch row visibility matches the number of registered epochs")
 	var epochs := []
 	for i in 5:
 		epochs.append({"id": "e%d" % i, "label": {"cs": "kolem %d př. n. l." % (1100 - 300 * i), "en": "around %d BCE" % (1100 - 300 * i)}})
@@ -219,7 +220,7 @@ func _dock(t) -> void:
 	app.queue_free()
 	await process_frame
 
-## The app: a refused switch changes nothing; the transition path with a second world (epoch 1 again: there is no epoch 2 data yet).
+## The app: a refused switch changes nothing; the synthetic same-epoch transition (the real epoch-2 switch is in _real_epoch_two).
 func _app(t) -> void:
 	root.size = Vector2i(390, 844)
 	var app = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
@@ -278,4 +279,22 @@ func _app(t) -> void:
 	t.ok(not app.epoch_dock.panel.visible, "the transition panel is gone after the transition")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(app.EPOCH_PREFS_PATH))   # do not leak the saved epoch into later suites
 	app.queue_free()
+	await process_frame
+
+## The real epoch-2 switch: load hallstatt_c, build its view, and use the real transition state.
+func _real_epoch_two(t) -> void:
+	var a := Loader.load_all("bronze_late")
+	var b := Loader.load_all("hallstatt_c")
+	if not b.loaded:
+		t.ok(false, "the real epoch 2 loads: %s" % [b.errors])
+		return
+	var view := VillageView.new()
+	root.add_child(view)
+	view.build(b.village, b.terrain, b.occupied, b.pending)
+	t.eq(view.house_roots.size(), 5, "the real epoch-2 world builds 5 houses")
+	var s := Epoch.transition_state(Epoch.describe(a), Epoch.describe(b), 0.5, 11)
+	t.eq(s.houses.size(), 17, "the real transition lists 12 old and 5 new houses")
+	var text: Dictionary = s.get("text", {})
+	t.ok(str(text.get("cs", "")) != "" and str(text.get("en", "")) != "", "the real transition carries text in cs and en")
+	view.queue_free()
 	await process_frame

@@ -74,31 +74,34 @@ func _init() -> void:
 func _registry_and_manifest(t, all: Dictionary) -> void:
 	var reg := Loader.registry()
 	t.eq(Schema.validate_registry(reg).size(), 0, "the registry validates")
-	t.eq(reg.epochs, ["bronze_late"], "epoch 1 is the only epoch (no epoch 2 data yet)")
+	t.eq(reg.epochs, ["bronze_late", "hallstatt_c"], "the registry lists both epochs (bronze_late, hallstatt_c)")
 	t.eq(reg.default, "bronze_late", "the default epoch is epoch 1")
 	t.eq(Loader.load_all().epoch, "bronze_late", "load_all() with no id loads the default epoch")
-	var period: Dictionary = all.period
-	t.eq(period.schema, Schema.PERIOD_SCHEMA, "the manifest is schema 2")
-	t.eq(Schema.validate_period(period).size(), 0, "the manifest validates")
-	t.ok(str(period.name.cs) != "" and str(period.name.en) != "" and str(period.label.cs) != "" and str(period.label.en) != "", "name and label in cs and en")
-	# every homestead file of the epoch's directory is in the manifest, and the other way round
-	var on_disk: Array = []
-	for id in Fixture.all_homesteads("bronze_late"):
-		on_disk.append("hs-%02d" % id)
-	on_disk.sort()
-	var listed: Array = period.homesteads.duplicate()
-	listed.sort()
-	t.eq(listed, on_disk, "the manifest lists exactly the homestead files of its directory")
-	var crafts_dir := Loader.craft_path("bronze_late", "x").get_base_dir() + "/"
-	for file in DirAccess.get_files_at(crafts_dir):
-		if file.ends_with(".json"):
-			var used := false
-			for house_id in all.occupied:
-				used = used or all.occupied[house_id].craft.id == file.get_basename()
-			t.ok(used, "craft %s is used by a homestead of the epoch" % file)
+
+	for ep_id in reg.epochs:
+		var ep_world := Fixture.load_all(self, ep_id)
+		var ep_period: Dictionary = ep_world.period
+		t.eq(ep_period.schema, Schema.PERIOD_SCHEMA, "%s: the manifest is schema 2" % ep_id)
+		t.eq(Schema.validate_period(ep_period).size(), 0, "%s: the manifest validates" % ep_id)
+		t.ok(str(ep_period.name.cs) != "" and str(ep_period.name.en) != "" and str(ep_period.label.cs) != "" and str(ep_period.label.en) != "", "%s: name and label in cs and en" % ep_id)
+		# every homestead file of the epoch's directory is in the manifest, and the other way round
+		var on_disk: Array = []
+		for id in Fixture.all_homesteads(ep_id):
+			on_disk.append("hs-%02d" % id)
+		on_disk.sort()
+		var listed: Array = ep_period.homesteads.duplicate()
+		listed.sort()
+		t.eq(listed, on_disk, "%s: the manifest lists exactly the homestead files of its directory" % ep_id)
+		var crafts_dir := Loader.craft_path(ep_id, "x").get_base_dir() + "/"
+		for file in DirAccess.get_files_at(crafts_dir):
+			if file.ends_with(".json"):
+				var used := false
+				for house_id in ep_world.occupied:
+					used = used or ep_world.occupied[house_id].craft.id == file.get_basename()
+				t.ok(used, "%s: craft %s is used by a homestead of the epoch" % [ep_id, file])
 	# per-type schema versions are independent: the manifest moved on, crafts and homesteads did not
 	t.eq([Schema.CRAFT_SCHEMA, Schema.HOMESTEAD_SCHEMA, Schema.REGISTRY_SCHEMA], [2, 2, 1], "schema versions per file type")
-	var old_manifest: Dictionary = period.duplicate(true)
+	var old_manifest: Dictionary = all.period.duplicate(true)
 	old_manifest.schema = 1
 	t.ok(Schema.validate_period(old_manifest).size() > 0, "a schema 1 manifest is refused")
 
