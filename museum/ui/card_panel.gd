@@ -7,6 +7,7 @@ signal detail_requested                  # the button that opens the object view
 
 const Card = preload("res://museum/core/card.gd")
 const I18n = preload("res://museum/core/i18n.gd")
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const CHIP := {"E": "#5E9C8A", "R": "#D1A24B", "F": "#C46A3F"}     # brand: patina, bronze, clay
 
 var title_label: Label
@@ -41,21 +42,16 @@ func _init() -> void:
 	offset_right = -12.0
 	offset_top = 12.0
 	offset_bottom = -64.0
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#1E1914", 0.94)
-	style.border_color = Color("#8A6B4B")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(14)
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", MuseumTheme.panel_style(0.97))
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	add_child(box)
 	var top := HBoxContainer.new()
 	box.add_child(top)
 	title_label = Label.new()
+	title_label.theme_type_variation = &"TitleLabel"
 	title_label.add_theme_font_size_override("font_size", 24)
-	title_label.add_theme_color_override("font_color", Color("#F3EBDD"))
+	title_label.add_theme_color_override("font_color", MuseumTheme.BONE)
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title_label)
 	lang_button = Button.new()
@@ -66,7 +62,7 @@ func _init() -> void:
 	close_button.pressed.connect(func(): closed.emit())
 	top.add_child(close_button)
 	craft_label = Label.new()
-	craft_label.add_theme_color_override("font_color", Color("#E6D5A8"))
+	craft_label.add_theme_color_override("font_color", MuseumTheme.STRAW)
 	box.add_child(craft_label)
 	detail_button = Button.new()
 	detail_button.visible = false
@@ -87,7 +83,7 @@ func _init() -> void:
 	body.fit_content = true
 	body.scroll_active = false
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_color_override("default_color", Color("#F3EBDD"))
+	body.add_theme_color_override("default_color", MuseumTheme.BONE)
 	body.meta_clicked.connect(_on_meta)
 	scroll.add_child(body)
 	viewer_layer = CanvasLayer.new()
@@ -101,7 +97,7 @@ func _init() -> void:
 		if e is InputEventMouseButton and e.pressed or e is InputEventScreenTouch and e.pressed:
 			close_figure())
 	var shade := ColorRect.new()
-	shade.color = Color("#1E1914")
+	shade.color = MuseumTheme.SOIL
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	viewer.add_child(shade)
@@ -118,7 +114,7 @@ func _init() -> void:
 	viewer_layer.add_child(viewer)
 
 ## Wide screens: a panel on the right. Narrow ones (phones): a sheet along the bottom, above the time bar.
-func set_layout(viewport_size: Vector2) -> void:
+func set_layout(viewport_size: Vector2, bar_inset := 62.0) -> void:
 	var narrow := viewport_size.x < 700.0
 	if narrow:
 		anchor_left = 0.0
@@ -127,8 +123,8 @@ func set_layout(viewport_size: Vector2) -> void:
 		anchor_bottom = 1.0
 		offset_left = 8.0
 		offset_right = -8.0
-		offset_bottom = -62.0                       # above the phone time bar (46 px high, 10 px off the edge) with a gap
-		offset_top = -62.0 - clampf(viewport_size.y * 0.5, 260.0, 560.0)
+		offset_bottom = -bar_inset                  # above the phone time bar (the app passes its real height)
+		offset_top = -bar_inset - clampf(viewport_size.y * 0.5, 220.0, 560.0)
 	else:
 		anchor_left = 1.0
 		anchor_right = 1.0
@@ -137,8 +133,8 @@ func set_layout(viewport_size: Vector2) -> void:
 		offset_left = -460.0
 		offset_right = -12.0
 		offset_top = 12.0
-		offset_bottom = -64.0
-	var touch := Vector2(NARROW_TOUCH, NARROW_TOUCH) if narrow else Vector2.ZERO     # the desktop keeps its compact header
+		offset_bottom = -bar_inset
+	var touch := Vector2(NARROW_TOUCH, NARROW_TOUCH)
 	lang_button.custom_minimum_size = touch
 	close_button.custom_minimum_size = touch
 

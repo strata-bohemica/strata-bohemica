@@ -50,7 +50,7 @@ try {
     await page.waitForFunction((t) => (window.__tap.log.at(-1)?.[0] ?? 0) >= t + 3, t0, { timeout: 60000, polling: 100 });
     return page.evaluate((t) => Math.max(0, ...window.__tap.log.filter(([at]) => at >= t).map(([, p]) => p)), t0);
   };
-  // Slider x positions at 1280x720 (bottom bar, museum/ui/time_bar.gd; y 691): 1.0, 0.5, 0.0. A one-pixel shift can miss the slider,
+  // Slider x positions at 1280x720 (the floating dock, museum/ui/time_bar.gd; y 691): 1.0, 0.5, 0.0. A one-pixel shift can miss the slider,
   // which fails safe (no tone, `loud` FAILS). The slider release (`drag_ended`) plays the UI test tone at once, while Master
   // eases to the new volume at SoundView.FADE_PER_S = 3 per second. A tone played during that fade has a peak that depends on frame
   // timing, so it is never measured: the slider is set, Master is given SETTLE_MS to arrive (a fade over the whole range takes
@@ -90,13 +90,13 @@ try {
   // (Master -12.04 dB) and 0.00002 at 0 (Master -80 dB leaves -95 dB residue).
   const quiet = await measure(async () => {});
   check('quiet', quiet < 0.0005, `no ambient (paused) before the tone windows: peak ${quiet.toFixed(5)} (expected < 0.0005)`);
-  const loud = await measure(setVolume(1267), () => t0Settled);
+  const loud = await measure(setVolume(1253), () => t0Settled);
   const expected = (12000 / 32768) * Math.pow(10, -6 / 20);
   check('loud', loud > expected * 0.7 && loud < expected * 1.3, `volume 1.0 tone peak ${loud.toFixed(4)} (expected about ${expected.toFixed(4)}, +-30 %)`);
-  const half = await measure(setVolume(1232), () => t0Settled);
+  const half = await measure(setVolume(1220), () => t0Settled);
   check('half', loud > 0 && half > 0 && Math.abs(db(loud, half) - 12) < 1.5, `volume 0.5 peak ${half.toFixed(4)}, ${loud > 0 && half > 0 ? db(loud, half).toFixed(1) : 'n/a'} dB below volume 1.0 (expected 12 +-1.5)`);
   const toneStartsBefore = await page.evaluate(() => window.__starts.length);
-  const silent = await measure(setVolume(1196), () => t0Settled);
+  const silent = await measure(setVolume(1187), () => t0Settled);
   // the tone of the settled click: a buffer source with the tone's buffer (peak 12000/32768) started in the silent window (the first click's start is counted too)
   const toneStarts = await page.evaluate((n) => window.__starts.slice(n).filter((x) => Math.abs(x.bufferPeak - 12000 / 32768) < 0.01).length, toneStartsBefore);
   check('silent', silent < 0.0005 && toneStarts >= 1, `volume 0 peak ${silent.toFixed(5)} (expected < 0.0005), tone started ${toneStarts} time(s) in the window (expected >= 1)`);

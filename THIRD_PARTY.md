@@ -1,6 +1,6 @@
 # Third-party material
 
-The SVG wordmark and tagline text in `docs/brand/` is converted to outlines from Fraunces (SemiBold), IBM Plex Sans and IBM Plex Mono, all published under the SIL Open Font License 1.1. The font files are not included in this repository.
+The SVG wordmark and tagline text in `docs/brand/` is converted to outlines from Fraunces (SemiBold), IBM Plex Sans and IBM Plex Mono, all published under the SIL Open Font License 1.1. The UI now bundles two subsets of those fonts in `museum/ui/fonts/`: IBM Plex Sans Regular and SemiBold, and Fraunces SemiBold, each under the SIL Open Font License 1.1 (`OFL-IBM-Plex-Sans.txt`, `OFL-Fraunces.txt`). They are shipped as files, not fetched from a CDN.
 
 ## Code in `site/vendor/`
 

@@ -1,8 +1,9 @@
-extends HBoxContainer
-## Bottom bar: pause, speed, a time-of-day slider, follow and cutaway toggles. It owns no time; it only reports what the user asked for.
-## No control here takes the keyboard focus (SB-059 R2-1): the keyboard drives the app's own shortcuts (Space, Q/W/E, Tab ...,
-## see app/museum_village.gd). A clicked button that kept the focus pressed itself again on Space (and the app paused too),
-## and took Tab for focus navigation, so one key did two things or the wrong one.
+extends PanelContainer
+## Bottom floating dock: one clock, pause, 1x/10x/40x, the day slider, follow, cutaway, mute and volume.
+## It owns no time; it only reports what the user asked for. No control takes the keyboard focus (SB-059 R2-1):
+## the keyboard drives the app's own shortcuts. Pointer input over the dock never reaches the camera or the slider below.
+## Modes: "wide" (one row), "two" (two rows, speed buttons and volume kept) and "narrow" (phone: cycling speed,
+## mute without volume, two rows). The app chooses the mode in apply_layout().
 
 signal pause_toggled
 signal speed_chosen(speed: float)
@@ -14,10 +15,11 @@ signal volume_changed(volume: float)
 signal volume_committed
 
 const I18n = preload("res://museum/core/i18n.gd")
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 
 var pause_button: Button
 var speed_buttons: Array[Button] = []
-var speed_cycle_button: Button           # phone only: one button that shows the speed and steps through SPEEDS (SB-059 D4)
+var speed_cycle_button: Button
 var slider: HSlider
 var clock_label: Label
 var follow_button: Button
@@ -25,56 +27,63 @@ var cutaway_button: Button
 var sound_button: Button
 var volume_slider: HSlider
 var dragging := false
+var mode := "wide"
 var _narrow := false
 var _muted := false
 var _lang := "en"
 var _speed := 1.0
-var _icons := {}                         # muted (bool) -> speaker icon, drawn once on first use
+var _paused := false
+var _icons := {}
 
-## The day slider never gets narrower than this on a phone; the bar is laid out so that it fits (see test_ui.gd).
 const NARROW_SLIDER_MIN := 48.0
 const NARROW_SEPARATION := 4
 const NARROW_MARGIN := 8.0
-## Touch target of the sound icon on a phone (CSS px; the usual guidance is 44 pt / 48 dp): the icon button is this wide and the bar this high.
 const NARROW_TOUCH := 44.0
-const NARROW_BAR_HEIGHT := 46.0
-const WIDE_BAR_HEIGHT := 38.0
+const NARROW_BAR_HEIGHT := 104.0          # two rows on a phone
+const TWO_BAR_HEIGHT := 104.0
+const WIDE_BAR_HEIGHT := 56.0
 const BOTTOM_GAP := 10.0
 const SPEEDS := [1.0, 10.0, 40.0]
 
-## The speed after `speed` on the phone's cycling button: x1 -> x10 -> x40 -> x1 (anything else starts again at x1).
+var _stack: VBoxContainer
+var _row_top: HBoxContainer
+var _row_bottom: HBoxContainer
+var _clock_slot: Control
+
 static func next_speed(speed: float) -> float:
 	var i := SPEEDS.find(speed)
 	return SPEEDS[(i + 1) % SPEEDS.size()] if i >= 0 else SPEEDS[0]
 
 func _init() -> void:
-	anchor_left = 0.0
-	anchor_right = 1.0
-	anchor_top = 1.0
-	anchor_bottom = 1.0
-	offset_left = 12.0
-	offset_right = -12.0
-	offset_top = -(BOTTOM_GAP + WIDE_BAR_HEIGHT)
-	offset_bottom = -BOTTOM_GAP
-	add_theme_constant_override("separation", 8)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_theme_stylebox_override("panel", MuseumTheme.panel_style())
+	_stack = VBoxContainer.new()
+	_stack.add_theme_constant_override("separation", 6)
+	add_child(_stack)
+	_row_top = HBoxContainer.new()
+	_row_top.add_theme_constant_override("separation", 8)
+	_row_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stack.add_child(_row_top)
+	_row_bottom = HBoxContainer.new()
+	_row_bottom.add_theme_constant_override("separation", 8)
+	_row_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stack.add_child(_row_bottom)
+	_clock_slot = Control.new()
+	_clock_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 	pause_button = Button.new()
+	pause_button.custom_minimum_size = Vector2(0, 44)
 	pause_button.pressed.connect(func(): pause_toggled.emit())
-	add_child(pause_button)
-	# Not a child of the bar: it sits in the top right corner of the screen, so the bar's owner adds it to the bar's parent
-	# (the app: its UI CanvasLayer, beside the top line). It must not be a top_level child here instead: Godot stops passing
-	# a click up at a top_level control before MOUSE_FILTER_STOP takes effect, so a tap on it would also reach the 3D view
-	# and pick the homestead under it (SB-059 D4).
 	speed_cycle_button = Button.new()
-	speed_cycle_button.visible = false
-	speed_cycle_button.anchor_left = 1.0
-	speed_cycle_button.anchor_right = 1.0
+	speed_cycle_button.toggle_mode = false
+	speed_cycle_button.custom_minimum_size = Vector2(52, 44)
 	speed_cycle_button.pressed.connect(func(): speed_chosen.emit(next_speed(_speed)))
 	for s in SPEEDS:
 		var b := Button.new()
 		b.text = "x%d" % int(s)
 		b.toggle_mode = true
+		b.custom_minimum_size = Vector2(44, 44)
 		b.pressed.connect(func(): speed_chosen.emit(s))
-		add_child(b)
 		speed_buttons.append(b)
 	slider = HSlider.new()
 	slider.min_value = 0.0
@@ -82,101 +91,104 @@ func _init() -> void:
 	slider.step = 0.0005
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slider.custom_minimum_size = Vector2(48, 44)
 	slider.drag_started.connect(func(): dragging = true)
 	slider.drag_ended.connect(func(_changed): dragging = false)
 	slider.value_changed.connect(func(v): if dragging: scrubbed.emit(v))
-	add_child(slider)
 	clock_label = Label.new()
 	clock_label.custom_minimum_size = Vector2(56, 0)
-	clock_label.add_theme_color_override("font_color", Color("#F3EBDD"))
-	add_child(clock_label)
+	clock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	clock_label.theme_type_variation = &"StrongLabel"
+	clock_label.add_theme_font_size_override("font_size", 20)
+	_clock_slot.custom_minimum_size = Vector2(56, 44)
+	_clock_slot.add_child(clock_label)
+	clock_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	follow_button = Button.new()
 	follow_button.toggle_mode = true
+	follow_button.custom_minimum_size = Vector2(0, 44)
 	follow_button.pressed.connect(func(): follow_toggled.emit())
-	add_child(follow_button)
 	cutaway_button = Button.new()
 	cutaway_button.toggle_mode = true
+	cutaway_button.custom_minimum_size = Vector2(0, 44)
 	cutaway_button.pressed.connect(func(): cutaway_toggled.emit())
-	add_child(cutaway_button)
 	sound_button = Button.new()
 	sound_button.toggle_mode = true
+	sound_button.custom_minimum_size = Vector2(0, 44)
 	sound_button.pressed.connect(func(): sound_toggled.emit())
-	add_child(sound_button)
 	volume_slider = HSlider.new()
 	volume_slider.min_value = 0.0
 	volume_slider.max_value = 1.0
 	volume_slider.step = 0.05
-	volume_slider.custom_minimum_size = Vector2(72, 0)
+	volume_slider.custom_minimum_size = Vector2(72, 44)
 	volume_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	volume_slider.value_changed.connect(func(v): volume_changed.emit(v))
 	volume_slider.drag_ended.connect(func(_changed): volume_committed.emit())
-	add_child(volume_slider)
-	for c in get_children() + [speed_cycle_button]:
-		(c as Control).focus_mode = Control.FOCUS_NONE     # pointer only: the keyboard drives the app's shortcuts (SB-059 R2-1)
+	for c in [pause_button, speed_cycle_button, follow_button, cutaway_button, sound_button] + speed_buttons + [slider, volume_slider]:
+		(c as Control).focus_mode = Control.FOCUS_NONE
+	_arrange("wide")
+	set_mode("wide")
 
-## On a phone the speed buttons and the clock label make way for the slider. One cycling speed button takes the place of
-## the three (SB-059 D4), in the top right corner of the screen, not in the bar: at 320 px the bar has no 44 px to spare
-## (it is full with the 48 px slider floor). It is NARROW_TOUCH px high and as wide as its widest label, so it does not
-## change size with the speed.
-## "Řez domem" becomes "Řez" (`ui.cutaway_short`; the full name stays as the tooltip) only where the full name does not fit (see `_cutaway_fits`),
-## so that 320 px wide screens fit in Czech too.
-## The sound control shrinks to a speaker icon of the same width in both states (the words "Zvuk"/"Ztlumeno" cost
-## 46/83 px, more than the slider could spare), NARROW_TOUCH px wide and the bar NARROW_BAR_HEIGHT px high so that it is
-## a real touch target; the day slider keeps a floor width and the bar uses tighter gaps.
-## Only mute is offered here: the volume stays on the device (owner decision, SB-034; see museum/README.md).
-func set_narrow(narrow: bool) -> void:
-	_narrow = narrow
+## Called by the app after a layout change: "wide", "two" or "narrow".
+func set_mode(p_mode: String) -> void:
+	mode = p_mode
+	_narrow = p_mode == "narrow"
+	_arrange(p_mode)
 	for b in speed_buttons:
-		b.visible = not narrow
-	speed_cycle_button.visible = narrow
-	var cycle_w := speed_cycle_width()
-	speed_cycle_button.custom_minimum_size = Vector2(cycle_w, NARROW_TOUCH)
-	speed_cycle_button.offset_right = -NARROW_MARGIN
-	speed_cycle_button.offset_left = -NARROW_MARGIN - cycle_w
-	speed_cycle_button.offset_top = NARROW_MARGIN
-	speed_cycle_button.offset_bottom = NARROW_MARGIN + NARROW_TOUCH
-	clock_label.visible = not narrow
-	volume_slider.visible = not narrow       # the mute button stays
-	slider.custom_minimum_size.x = NARROW_SLIDER_MIN if narrow else 0.0
-	add_theme_constant_override("separation", NARROW_SEPARATION if narrow else 8)
-	offset_left = NARROW_MARGIN if narrow else 12.0
-	offset_right = -NARROW_MARGIN if narrow else -12.0
-	offset_top = -(BOTTOM_GAP + (NARROW_BAR_HEIGHT if narrow else WIDE_BAR_HEIGHT))
-	sound_button.custom_minimum_size = Vector2(NARROW_TOUCH, NARROW_TOUCH) if narrow else Vector2.ZERO
+		b.visible = p_mode != "narrow"
+	speed_cycle_button.visible = p_mode == "narrow"
+	volume_slider.visible = p_mode != "narrow"
+	clock_label.visible = true
+	add_theme_constant_override("separation", NARROW_SEPARATION if p_mode == "narrow" else 8)
+	_row_top.add_theme_constant_override("separation", 6 if p_mode == "narrow" else 8)
+	_row_bottom.add_theme_constant_override("separation", 6 if p_mode == "narrow" else 8)
+	_row_bottom.visible = p_mode != "wide"
+	slider.custom_minimum_size.x = NARROW_SLIDER_MIN if p_mode != "wide" else 80.0
+	for b in [pause_button, follow_button, cutaway_button]:
+		b.custom_minimum_size = Vector2(b.custom_minimum_size.x, 44)
+	sound_button.custom_minimum_size = Vector2(NARROW_TOUCH if p_mode == "narrow" else 0.0, 44)
 	_refresh_labels()
 	_refresh_sound_button()
 
+## Compatibility with the old API (the app calls apply_layout()); true = the phone mode.
+func set_narrow(narrow: bool) -> void:
+	set_mode("narrow" if narrow else "wide")
+
+func _arrange(p_mode: String) -> void:
+	for c in [pause_button, speed_cycle_button, slider, follow_button, cutaway_button, sound_button, volume_slider] + speed_buttons + [_clock_slot]:
+		if c.get_parent() != null:
+			c.get_parent().remove_child(c)
+	for c in [_clock_slot, pause_button] + speed_buttons + [speed_cycle_button, slider]:
+		_row_top.add_child(c)
+	if p_mode == "wide":
+		for c in [follow_button, cutaway_button, sound_button, volume_slider]:
+			_row_top.add_child(c)
+	else:
+		for c in [follow_button, cutaway_button, sound_button, volume_slider]:
+			_row_bottom.add_child(c)
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE and is_instance_valid(speed_cycle_button) and speed_cycle_button.get_parent() == null:
-		speed_cycle_button.free()           # never placed (a bar on its own): it goes with the bar
+		speed_cycle_button.free()
 
-## The width of the phone's cycling speed button: its widest label ("x40") with padding, at least NARROW_TOUCH.
 func speed_cycle_width() -> float:
-	var font := speed_cycle_button.get_theme_font("font")
-	var font_size := speed_cycle_button.get_theme_font_size("font_size")
-	var style := speed_cycle_button.get_theme_stylebox("normal")
-	var widest := 0.0
-	for s in SPEEDS:
-		widest = maxf(widest, font.get_string_size("x%d" % int(s), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	return maxf(NARROW_TOUCH, ceilf(widest + style.get_minimum_size().x))
+	return maxf(NARROW_TOUCH, speed_cycle_button.get_combined_minimum_size().x)
 
 func _refresh_labels() -> void:
 	speed_cycle_button.text = "x%d" % int(_speed)
 	speed_cycle_button.tooltip_text = I18n.tr_("ui.speed", _lang)
+	pause_button.text = I18n.tr_("ui.play", _lang) if _paused else I18n.tr_("ui.pause", _lang)
 	follow_button.text = I18n.tr_("ui.follow", _lang)
 	var short := _narrow and not _cutaway_fits()
 	cutaway_button.text = I18n.tr_("ui.cutaway_short" if short else "ui.cutaway", _lang)
 	cutaway_button.tooltip_text = I18n.tr_("ui.cutaway", _lang) if short else ""
 
-## Whether the bar still fits its parent (minus the phone margins) with the full cutaway name. The width the bar
-## needs is its current minimum corrected by the difference between the full and the shown label, so the answer does
-## not depend on which label is shown now (no flicker at the threshold).
 func _cutaway_fits() -> bool:
 	var font := cutaway_button.get_theme_font("font")
 	var font_size := cutaway_button.get_theme_font_size("font_size")
 	var full := font.get_string_size(I18n.tr_("ui.cutaway", _lang), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var shown := font.get_string_size(cutaway_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	return get_combined_minimum_size().x + (full - shown) <= get_parent_area_size().x - 2.0 * NARROW_MARGIN
+	var parent_w := get_parent_area_size().x if get_parent() is Control else 320.0
+	return get_combined_minimum_size().x + (full - shown) <= parent_w - 2.0 * NARROW_MARGIN
 
 func _refresh_sound_button() -> void:
 	var label := I18n.tr_("ui.muted" if _muted else "ui.sound", _lang)
@@ -190,7 +202,6 @@ func _icon(muted: bool) -> Texture2D:
 		_icons[muted] = ImageTexture.create_from_image(speaker_image(muted))
 	return _icons[muted]
 
-## A small speaker, with sound waves (on) or a cross (muted), drawn by script (nothing shipped, no font glyph needed).
 static func speaker_image(muted: bool, size := 18) -> Image:
 	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
 	var ss := 4
@@ -225,6 +236,7 @@ func sync(fraction: float, paused: bool, speed: float, follow: bool, cutaway: bo
 		slider.set_value_no_signal(fraction)
 	var hours := fraction * 24.0
 	clock_label.text = "%02d:%02d" % [int(hours), int(fmod(hours, 1.0) * 60.0)]
+	_paused = paused
 	pause_button.text = I18n.tr_("ui.play", lang) if paused else I18n.tr_("ui.pause", lang)
 	for i in range(speed_buttons.size()):
 		speed_buttons[i].set_pressed_no_signal(int(speed) == int(SPEEDS[i]))
@@ -236,3 +248,9 @@ func sync(fraction: float, paused: bool, speed: float, follow: bool, cutaway: bo
 	_refresh_labels()
 	_refresh_sound_button()
 	volume_slider.set_value_no_signal(volume)
+
+## The whole dock belongs to the UI: a press, drag or wheel over it never reaches the camera or a control below.
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventMouseMotion \
+			or event is InputEventScreenTouch or event is InputEventScreenDrag:
+		accept_event()

@@ -337,7 +337,7 @@ func _initialize() -> void:
 	# layout: the card must fit on a phone as well as on a desktop, and never cover the time bar
 	var shown_id: int = app.focus_ids[0]
 	app.select(shown_id)
-	for sz in [Vector2i(390, 844), Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(820, 1180)]:
+	for sz in [Vector2i(390, 844), Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(820, 1180), Vector2i(320, 568)]:
 		root.size = sz
 		await process_frame
 		await process_frame
@@ -348,10 +348,22 @@ func _initialize() -> void:
 		t.eq(app.narrow, sz.x < 700, "%s: narrow layout exactly on phone-sized screens" % label)
 		t.ok(card_rect.position.x >= -0.5 and card_rect.position.y >= -0.5 and card_rect.end.x <= vp.x + 0.5 and card_rect.end.y <= vp.y + 0.5, "%s: the card lies inside the screen %s" % [label, card_rect])
 		t.ok(card_rect.end.y <= bar_rect.position.y + 0.5, "%s: the card does not cover the time bar (%.0f vs %.0f)" % [label, card_rect.end.y, bar_rect.position.y])
-		t.ok(bar_rect.end.x <= vp.x + 0.5 and bar_rect.size.x > 200.0, "%s: the time bar fits (%.0f px)" % [label, bar_rect.size.x])
+		t.ok(bar_rect.position.x >= -0.5 and bar_rect.end.x <= vp.x + 0.5 and bar_rect.end.y <= vp.y + 0.5 and bar_rect.size.x > 200.0, "%s: the time bar fits (%.0f px, %s)" % [label, bar_rect.size.x, bar_rect])
+		var ident: Rect2 = app.observer.identity.get_global_rect()
+		var settings_r: Rect2 = app.observer.settings_button.get_global_rect()
+		var epoch_r: Rect2 = app.epoch_dock.get_global_rect()
+		var shown := {"identity": app.observer.identity.visible, "settings": app.observer.settings_button.visible, "epoch": app.epoch_dock.visible}
+		if sz.x < 700 and app.epoch_dock.size.y > 140.0:
+			shown.epoch = false   # a two-row epoch switch sits under the top corners by design
+		for pair in [["identity", ident], ["settings", settings_r], ["epoch", epoch_r]]:
+			var r: Rect2 = pair[1]
+			if shown[pair[0]]:
+				t.ok(Rect2(Vector2.ZERO, vp).encloses(r) and not r.intersects(bar_rect) and not r.intersects(card_rect), "%s: %s lies on screen, clear of the card and the dock (%s)" % [label, pair[0], r])
+		if shown.settings:
+			t.ok(not ident.intersects(settings_r), "%s: identity and settings do not overlap" % label)
 		if sz.x < 700:
-			t.ok(card_rect.size.x > vp.x * 0.9 and card_rect.position.y > vp.y * 0.3, "%s: on a phone the card is a sheet along the bottom" % label)
-			t.ok(not app.time_bar.speed_buttons[0].visible, "%s: the speed buttons make room on a phone" % label)
+			t.ok(card_rect.size.x > vp.x * 0.9 and card_rect.position.y > vp.y * 0.2, "%s: on a phone the card is a sheet along the bottom" % label)
+			t.ok(not app.time_bar.speed_buttons[0].visible and app.time_bar.speed_cycle_button.visible, "%s: one cycling speed button on a phone" % label)
 		else:
 			t.ok(card_rect.size.x <= 460.0 and card_rect.end.x > vp.x - 20.0, "%s: on a wide screen the card is docked right" % label)
 			t.ok(app.time_bar.speed_buttons[0].visible, "%s: the speed buttons are shown" % label)
@@ -373,8 +385,9 @@ func _initialize() -> void:
 					root.add_child(host)
 					var bar := TimeBar.new()
 					host.add_child(bar)
-					host.add_child(bar.speed_cycle_button)      # the app puts it beside the bar, in its UI layer
-					bar.set_narrow(true)
+					bar.set_mode("narrow")
+					bar.size = Vector2(sz.x, bar.get_combined_minimum_size().y)
+					bar.position = Vector2(0, sz.y - bar.size.y - 8.0)
 					bar.sync(0.4, paused, 1.0, true, true, lang, muted, 0.5)
 					await process_frame
 					await process_frame
@@ -384,17 +397,16 @@ func _initialize() -> void:
 					# less than its minimum, so a bar that is too wide grows past the screen edge and this value shows it)
 					var used_end := 0.0
 					var used_start := INF
-					for c in bar.get_children():
-						if c.visible:
-							used_end = maxf(used_end, c.get_global_rect().end.x)
-							used_start = minf(used_start, c.get_global_rect().position.x)
+					for r in _ui_control_rects(bar):
+						used_end = maxf(used_end, r.end.x)
+						used_start = minf(used_start, r.position.x)
 					t.ok(used_start >= -0.5 and used_end <= sz.x + 0.5, "%s: the controls lie inside the screen (%.0f..%.0f of %.0f)" % [tag, used_start, used_end, sz.x])
 					t.ok(bar.get_global_rect().position.x >= -0.5 and bar.get_global_rect().end.x <= sz.x + 0.5, "%s: the bar lies inside the screen %s" % [tag, bar.get_global_rect()])
 					t.ok(bar.sound_button.get_global_rect().end.x <= sz.x + 0.5 and bar.sound_button.size.x > 0.0, "%s: the sound button is on screen" % tag)
 					t.ok(bar.sound_button.icon != null and bar.sound_button.text == "" and bar.sound_button.tooltip_text != "", "%s: icon button with a tooltip name" % tag)
 					var snd: Rect2 = bar.sound_button.get_global_rect()
 					t.ok(snd.size.x >= 44.0 and snd.size.y >= 44.0, "%s: the sound button is at least 44 x 44 px to tap (%.0f x %.0f)" % [tag, snd.size.x, snd.size.y])
-					t.ok(bar.get_global_rect().end.y <= sz.y - 10.0 + 0.5 and bar.get_global_rect().size.y >= 44.0, "%s: the bar is tall enough and keeps its gap to the screen edge %s" % [tag, bar.get_global_rect()])
+					t.ok(bar.get_global_rect().end.y <= sz.y - 8.0 + 0.5 and bar.get_global_rect().size.y >= 44.0, "%s: the bar is tall enough and keeps its gap to the screen edge %s" % [tag, bar.get_global_rect()])
 					# SB-059 D4: on a phone one button cycles the speed in place of x1/x10/x40, a full touch target
 					var spd: Rect2 = bar.speed_cycle_button.get_global_rect()
 					t.ok(bar.speed_cycle_button.visible and bar.speed_buttons.all(func(b): return not b.visible), "%s: one speed button instead of three" % tag)
@@ -411,9 +423,8 @@ func _initialize() -> void:
 						await process_frame
 						await process_frame
 						var full_end := 0.0
-						for c in bar.get_children():
-							if c.visible:
-								full_end = maxf(full_end, c.get_global_rect().end.x)
+						for r in _ui_control_rects(bar):
+							full_end = maxf(full_end, r.end.x)
 						if shown_short:
 							t.ok(full_end > sz.x - TimeBar.NARROW_MARGIN + 0.5, "%s: the short label is needed (the full name would reach %.0f of %.0f)" % [tag, full_end, sz.x])
 						else:
@@ -431,7 +442,9 @@ func _initialize() -> void:
 	root.add_child(tight)
 	var tight_bar := TimeBar.new()
 	tight.add_child(tight_bar)
-	tight_bar.set_narrow(true)
+	tight_bar.set_mode("narrow")
+	tight_bar.position = Vector2.ZERO
+	tight_bar.size = Vector2(300, 104)
 	tight_bar.sync(0.4, true, 1.0, true, true, "cs", false, 0.5)
 	await process_frame
 	await process_frame
@@ -440,7 +453,9 @@ func _initialize() -> void:
 	await process_frame
 	var wide_bar := TimeBar.new()
 	root.add_child(wide_bar)
-	wide_bar.set_narrow(false)
+	wide_bar.set_mode("wide")
+	wide_bar.position = Vector2.ZERO
+	wide_bar.size = Vector2(1200, 56)
 	wide_bar.sync(0.4, false, 1.0, false, false, "en", true, 0.5)
 	t.ok(wide_bar.sound_button.text == "Muted" and wide_bar.sound_button.icon == null and wide_bar.volume_slider.visible, "desktop keeps the worded button and the volume slider")
 	t.ok(not wide_bar.speed_cycle_button.visible and wide_bar.speed_buttons.all(func(b): return b.visible), "desktop keeps x1/x10/x40 and no cycling speed button")
@@ -456,6 +471,7 @@ func _initialize() -> void:
 	t.eq(app.paused, false, "the pause button toggles (was paused)")
 	app.time_bar.cutaway_toggled.emit()
 	t.eq(app.cutaway, true, "the cutaway button toggles")
+	await _time_bar_contract(t)
 	await _figure_over_time_bar(t, app)
 	await _sb059(t, app)
 	await _sb015_top_right(t, app)
@@ -464,6 +480,49 @@ func _initialize() -> void:
 	_round2_weather_label(t)
 	await _release(app)
 	quit(t.finish("ui"))
+
+## Every visible leaf control (button, slider, label) under `node`, in global coordinates.
+func _ui_control_rects(node: Node) -> Array:
+	var out: Array = []
+	for c in node.get_children():
+		if c is Control and c.visible and not (c is Container):
+			out.append((c as Control).get_global_rect())
+		out.append_array(_ui_control_rects(c))
+	return out
+
+## SB-273: one press emits one request; sync() never emits and never overwrites a slider being dragged.
+func _time_bar_contract(t) -> void:
+	var host := Control.new()
+	host.size = Vector2(1000, 80)
+	root.add_child(host)
+	var bar := TimeBar.new()
+	host.add_child(bar)
+	bar.position = Vector2.ZERO
+	bar.size = Vector2(1000, 56)
+	bar.set_mode("wide")
+	var counts := {"pause": 0, "speed": 0, "scrub": 0, "follow": 0, "cutaway": 0, "sound": 0, "volume": 0}
+	var spies := [[bar.pause_toggled, "pause"], [bar.speed_chosen, "speed"], [bar.scrubbed, "scrub"], [bar.follow_toggled, "follow"], [bar.cutaway_toggled, "cutaway"], [bar.sound_toggled, "sound"], [bar.volume_changed, "volume"]]
+	for sp in spies:
+		var key: String = sp[1]
+		(sp[0] as Signal).connect(func(_a = null): counts[key] += 1)
+	bar.pause_button.pressed.emit()
+	t.eq(counts.pause, 1, "one pause press emits exactly one request")
+	bar.speed_buttons[1].pressed.emit()
+	t.eq(counts.speed, 1, "one speed press emits exactly one request")
+	bar.sync(0.5, true, 10.0, true, true, "cs", true, 0.3)
+	await process_frame
+	t.eq(counts, {"pause": 1, "speed": 1, "scrub": 0, "follow": 0, "cutaway": 0, "sound": 0, "volume": 0}, "sync() emits no request")
+	t.ok(bar.pause_button.text == I18n.tr_("ui.play", "cs") and bar.speed_buttons[1].button_pressed and bar.follow_button.button_pressed and bar.cutaway_button.button_pressed and bar.sound_button.button_pressed, "sync() shows pause, x10, follow, cutaway and mute")
+	t.ok(absf(bar.slider.value - 0.5) < 1e-6 and bar.sound_button.text == I18n.tr_("ui.muted", "cs") and absf(bar.volume_slider.value - 0.3) < 1e-6, "sync() shows the slider, the mute name and the volume")
+	bar.dragging = true
+	bar.slider.value = 0.2
+	bar.sync(0.8, false, 40.0, false, false, "en", false, 0.7)
+	t.ok(absf(bar.slider.value - 0.2) < 1e-6, "sync() during a drag does not overwrite the slider")
+	bar.dragging = false
+	bar.sync(0.8, false, 40.0, false, false, "en", false, 0.7)
+	t.ok(absf(bar.slider.value - 0.8) < 1e-6, "sync() after the drag follows the model again")
+	host.queue_free()
+	await process_frame
 
 ## Free the app and let the engine's audio thread drop the stopped playbacks before quitting: they are removed on its next
 ## mixing pass, and quitting first reports them as "ObjectDB instances leaked at exit".
@@ -626,6 +685,7 @@ func _push_wheel(pos: Vector2, button: int) -> void:
 ## (it starts a click there); `picked`: the release picked a homestead and called `select()`, seen by its side effects on
 ## two sentinels it always resets (the card's scroll and the overview pan).
 func _spied_tap(app, at: Vector2) -> Dictionary:
+	var scroll_valid: bool = app.card_panel.visible
 	app.card_panel.scroll.scroll_vertical = 300
 	app.pan = Vector3(3.0, 0.0, 3.0)
 	var sentinel_scroll: int = app.card_panel.scroll.scroll_vertical
@@ -638,7 +698,7 @@ func _spied_tap(app, at: Vector2) -> Dictionary:
 	e.position = at
 	e.pressed = false
 	await _finger(e)
-	var picked: bool = app.card_panel.scroll.scroll_vertical != sentinel_scroll or app.pan == Vector3.ZERO
+	var picked: bool = app.pan == Vector3.ZERO or (scroll_valid and app.card_panel.scroll.scroll_vertical != sentinel_scroll)
 	app.pan = Vector3.ZERO
 	return {"pressed": pressed, "picked": picked, "sentinel": sentinel_scroll}
 
@@ -759,20 +819,27 @@ func _sb059(t, app) -> void:
 				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0, "D6 %s: '%s' is at least 44 x 44 px (%.0f x %.0f)" % [tag, b.text, r.size.x, r.size.y])
 				t.ok(card_r.encloses(r), "D6 %s: '%s' lies inside the card" % [tag, b.text])
 			t.ok(app.card_panel.title_label.size.x >= 100.0, "D6 %s: the title keeps room (%.0f px)" % [tag, app.card_panel.title_label.size.x])
-			# D4: one speed button, a 44 px target on screen clear of the top line and the card, tapped with a finger
+			# D4: one speed button, a 44 px target inside the dock, tapped with a finger
 			var cyc: Button = app.time_bar.speed_cycle_button
 			var cr: Rect2 = cyc.get_global_rect()
 			var vp := Rect2(Vector2.ZERO, Vector2(sz))
 			t.ok(cyc.visible and cr.size.x >= 44.0 and cr.size.y >= 44.0 and vp.encloses(cr), "D4 %s: the speed button is shown, at least 44 x 44 px, on screen %s" % [tag, cr])
-			t.ok(not cr.intersects(app.hud.get_global_rect()) and not cr.intersects(card_r) and not cr.intersects(app.time_bar.get_global_rect()), "D4 %s: it covers neither the top line %s, the card nor the bar" % [tag, app.hud.get_global_rect()])
+			t.ok(app.time_bar.get_global_rect().encloses(cr) and not cr.intersects(app.hud.get_global_rect()) and not cr.intersects(card_r), "D4 %s: it sits in the dock, clear of the status line %s and the card" % [tag, app.hud.get_global_rect()])
 			# a homestead right under the button, so a tap that fell through would pick it
 			var tap_at: Vector2 = cr.get_center()
 			var under: int = _homestead_under(app, tap_at)
 			t.ok(under != 0, "D4 %s: a homestead lies under the speed button (hs-%02d)" % [tag, under])
-			cyc.mouse_filter = Control.MOUSE_FILTER_IGNORE                     # positive control: the same tap without the button
+			# positive control: without the whole dock and its button, the same tap reaches the app
+			app.time_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			app.time_bar._stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			app.time_bar._row_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cyc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var through: Dictionary = await _spied_tap(app, tap_at)
+			app.time_bar.mouse_filter = Control.MOUSE_FILTER_STOP
+			app.time_bar._stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			app.time_bar._row_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cyc.mouse_filter = Control.MOUSE_FILTER_STOP
-			t.ok(through.sentinel > 0 and through.pressed and through.picked, "D4 control %s: without the button that tap reaches the app and picks the homestead %s" % [tag, through])
+			t.ok(through.sentinel > 0 and through.pressed and through.picked, "D4 control %s: without the dock that tap reaches the app and picks the homestead %s" % [tag, through])
 			app.speed = 1.0
 			app._refresh(0.0)
 			t.eq(app.pick_at(tap_at), under, "D4 %s: the homestead is still under the button" % tag)
@@ -814,7 +881,7 @@ func _sb059(t, app) -> void:
 	await process_frame
 	await process_frame
 	app._refresh(0.0)
-	t.eq(app.card_panel.lang_button.custom_minimum_size, Vector2.ZERO, "D6: the desktop card header is unchanged")
+	t.eq(app.card_panel.lang_button.custom_minimum_size, Vector2(44, 44), "D6: the desktop card header keeps 44 px buttons")
 	t.ok(not app.time_bar.speed_cycle_button.visible and app.time_bar.speed_buttons.all(func(b): return b.visible), "D4: the desktop keeps x1/x10/x40 and no cycling button")
 
 	# D1: the wheel over the card never zooms the camera, also past either end of its text
@@ -866,71 +933,51 @@ func _rects_apart(rects: Dictionary) -> Array:
 
 func _sb015_top_right(t, app) -> void:
 	var id: int = app.focus_ids[2]
-	var hs: Dictionary = app.world.occupied[id].homestead
-	var real_name: Dictionary = hs.name
-	var long_name := {"cs": "Pražička prosa a pletařka košíků od Lomnického potoka", "en": "The millet roaster and basket maker by the Lomnice brook"}
 	app.weather.enabled = true                     # the quality button is shown too (not saved)
 	app.paused = true
 	app.speed = 40.0
-	for sz in [Vector2i(320, 640), Vector2i(360, 740), Vector2i(390, 844), Vector2i(400, 800)]:
+	app.select(0)
+	for sz in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(780, 488), Vector2i(1280, 720)]:
 		root.size = sz
 		for lang in I18n.LANGS:
-			for named in [real_name, long_name]:
-				hs.name = named
-				app.lang = lang
-				app.select(id)
-				app._refresh(0.0)
-				await process_frame
-				await process_frame
-				var tag := "%dx%d %s %s" % [sz.x, sz.y, lang, "long name" if named == long_name else "hs-%02d" % id]
-				var wt = app.weather_toggle
-				var rects := {"top line": app.hud.get_global_rect(), "speed": app.time_bar.speed_cycle_button.get_global_rect(), "weather": wt.get_global_rect()}
-				var vp := Rect2(Vector2.ZERO, Vector2(sz))
-				t.ok(app.hud.visible and app.time_bar.speed_cycle_button.visible and wt.visible and wt.quality_button.visible, "SB-015 %s: top line, speed and both weather buttons are shown" % tag)
-				t.ok(app.hud.text.contains(I18n.pick(named, lang)) and app.hud.text.contains(I18n.tr_("ui.paused", lang)), "SB-015 %s: the top line names the person (%s)" % [tag, app.hud.text])
-				t.eq(_rects_apart(rects), [], "SB-015 %s: top line, speed button and weather buttons do not overlap %s" % [tag, rects])
-				var below := {"card": app.card_panel.get_global_rect(), "time bar": app.time_bar.get_global_rect()}
-				for k in rects:
-					t.ok(vp.encloses(rects[k]) and not (rects[k] as Rect2).intersects(below.card) and not (rects[k] as Rect2).intersects(below["time bar"]), "SB-015 %s: the %s lies on screen, clear of the card and the time bar" % [tag, k])
-				for b in [wt.weather_button, wt.quality_button]:
-					var r: Rect2 = b.get_global_rect()
-					t.ok(r.size.x >= 44.0 and r.size.y >= 44.0, "SB-015 %s: '%s' is at least 44 x 44 px (%.0f x %.0f)" % [tag, b.text, r.size.x, r.size.y])
-	hs.name = real_name
-	# taps on the weather buttons and on the gap between them stay with the buttons (as the speed button's, SB-059 D4)
-	for sz in [Vector2i(390, 844), Vector2i(320, 640)]:
-		root.size = sz
-		app.lang = "cs"
-		app.select(id)
-		app._refresh(0.0)
-		await process_frame
-		await process_frame
-		var wt = app.weather_toggle
-		var wr: Rect2 = wt.weather_button.get_global_rect()
-		var qr: Rect2 = wt.quality_button.get_global_rect()
-		var gap := Vector2(wr.get_center().x, (wr.end.y + qr.position.y) * 0.5)
-		var tag := "%dx%d" % [sz.x, sz.y]
-		t.ok(qr.position.y > wr.end.y and not wt.weather_button.get_global_rect().has_point(gap) and not wt.quality_button.get_global_rect().has_point(gap), "SB-015 %s: the gap between the buttons (%s) belongs to neither button" % [tag, gap])
-		var under: int = _homestead_under(app, gap)
-		t.ok(under != 0, "SB-015 %s: a homestead lies under the gap (hs-%02d)" % [tag, under])
-		var own_filter: int = wt.mouse_filter
-		wt.mouse_filter = Control.MOUSE_FILTER_PASS                       # positive control: a container's default filter
-		var through: Dictionary = await _spied_tap(app, gap)
-		wt.mouse_filter = own_filter
-		t.ok(through.pressed and through.picked, "SB-015 control %s: with a passing container a tap on the gap reaches the village and picks %s" % [tag, through])
-		app._refresh(0.0)
-		var cam_before: Array = _camera_state(app)
-		var leaked: Array = []
-		var seen: Array = []
-		for at in [gap, wt.weather_button.get_global_rect().get_center(), wt.weather_button.get_global_rect().get_center(),
-				wt.quality_button.get_global_rect().get_center(), wt.quality_button.get_global_rect().get_center()]:
-			var got: Dictionary = await _spied_tap(app, at)
-			if got.pressed or got.picked:
-				leaked.append(got)
+			app.lang = lang
+			app.weather.set_enabled(true)
+			app.weather.set_quality("high")
 			app._refresh(0.0)
-			seen.append("%s/%s" % [app.weather.enabled, app.weather.quality])
-		t.eq(leaked, [], "SB-015 %s: no tap on the weather buttons or their gap reaches the app's input (no press, no select())" % tag)
-		t.eq(seen, ["true/high", "false/high", "true/high", "true/low", "true/high"], "SB-015 %s: gap does nothing; weather off and on; quality lower and higher" % tag)
-		t.eq(_camera_state(app), cam_before, "SB-015 %s: the taps do not move the camera or change the selection" % tag)
+			app.apply_layout(Vector2(sz))
+			await process_frame
+			await process_frame
+			var tag := "%dx%d %s" % [sz.x, sz.y, lang]
+			var vp := Rect2(Vector2.ZERO, Vector2(sz))
+			var sb: Rect2 = app.observer.settings_button.get_global_rect()
+			t.ok(app.observer.settings_button.visible and vp.encloses(sb) and sb.size.y >= 44.0, "SB-015 %s: the Settings button is shown and is a touch target %s" % [tag, sb])
+			app.open_settings()
+			await process_frame
+			await process_frame
+			var pop: Rect2 = app.observer.settings_popover.get_global_rect()
+			var bar: Rect2 = app.time_bar.get_global_rect()
+			t.ok(app.observer.settings_popover.visible, "SB-015 %s: Settings opens its popover" % tag)
+			t.ok(vp.encloses(pop) and not pop.intersects(bar), "SB-015 %s: the popover lies on screen, clear of the dock %s" % [tag, pop])
+			t.ok(app.weather_toggle.weather_button.is_visible_in_tree() and app.weather_toggle.quality_button.is_visible_in_tree(), "SB-015 %s: weather and quality are in Settings" % tag)
+			for b in [app.weather_toggle.weather_button, app.weather_toggle.quality_button]:
+				var r: Rect2 = b.get_global_rect()
+				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and pop.encloses(r), "SB-015 %s: '%s' is at least 44 x 44 px inside the popover (%.0f x %.0f)" % [tag, b.text, r.size.x, r.size.y])
+			var wr: Rect2 = app.weather_toggle.weather_button.get_global_rect()
+			var qr: Rect2 = app.weather_toggle.quality_button.get_global_rect()
+			var gap := Vector2(wr.get_center().x, (wr.end.y + qr.position.y) * 0.5)
+			var cam_before: Array = _camera_state(app)
+			var leaked: Array = []
+			var seen: Array = []
+			for at in [gap, wr.get_center(), wr.get_center(), qr.get_center(), qr.get_center()]:
+				var got: Dictionary = await _spied_tap(app, at)
+				if got.pressed or got.picked:
+					leaked.append(got)
+				app._refresh(0.0)
+				seen.append("%s/%s" % [app.weather.enabled, app.weather.quality])
+			t.eq(leaked, [], "SB-015 %s: no tap on the popover or its gap reaches the app's input" % tag)
+			t.eq(seen, ["true/high", "false/high", "true/high", "true/low", "true/high"], "SB-015 %s: gap does nothing; weather off and on; quality lower and higher" % tag)
+			t.eq(_camera_state(app), cam_before, "SB-015 %s: the taps do not move the camera or change the selection" % tag)
+			t.ok(app.observer.close_popover(), "SB-015 %s: the popover closes" % tag)
 	app.weather.enabled = false
 	app.speed = 1.0
 	root.size = Vector2i(1280, 720)
@@ -1034,6 +1081,11 @@ func _round2_keys(t, app) -> void:
 				await process_frame
 				await process_frame
 				var b: Button = buttons[bname]
+				var opened := false
+				if bname in ["weather", "quality"]:
+					app.open_settings()
+					opened = true
+					await process_frame
 				t.ok(b.is_visible_in_tree(), "R2-1 %s: '%s' is shown" % [tag, bname])
 				var at: Vector2 = b.get_global_rect().get_center()
 				if narrow:
@@ -1048,6 +1100,8 @@ func _round2_keys(t, app) -> void:
 				t.eq(got.changed, want, "R2-1 %s: after '%s', %s changes only %s %s" % [tag, bname, OS.get_keycode_string(code), want, got])
 				t.eq(got.buttons, [], "R2-1 %s: after '%s', %s presses no button" % [tag, bname, OS.get_keycode_string(code)])
 				t.eq(root.gui_get_focus_owner(), null, "R2-1 %s: '%s' keeps no focus" % [tag, bname])
+				if opened:
+					app.observer.close_popover()
 				if code == KEY_SPACE:
 					t.eq(got.speed, before_speed, "R2-1 %s: after '%s', Space keeps the speed x%d" % [tag, bname, int(before_speed)])
 		# Tab is the app's (next homestead), also after a click on a button; digits too
@@ -1144,8 +1198,7 @@ func _round2_wrap(t, app) -> void:
 			break
 	app.select(cook)
 	await process_frame
-	var old_text: String = body.text.replace(CardPanel.ZWSP, "").replace("-" + CardPanel.NBSP, "- ")
-	body.text = old_text
+	body.text = "research/" + "a".repeat(200) + ".md"
 	await process_frame
 	var was: Array = _too_wide_words(body)
 	t.ok(was.size() > 0, "R2-2 control: hs-%02d drawn the old way has a word wider than the card at 390 px, so the web build cuts it %s" % [cook, was])
