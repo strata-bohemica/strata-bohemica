@@ -19,8 +19,9 @@ const RECIPES := {
 	# bed: noise -> two low-pass poles (Hz) -> high-pass (Hz), times a slow gust envelope (cycles, depth, phase per loop;
 	# scaled to run from `floor` (the quietest it gets, a share of the loudest) up to 1)
 	"wind": {
-		"bed": {"lp": [380.0, 700.0], "hp": 35.0, "floor": 0.3, "gust": [[1, 0.35, 0.3], [2, 0.18, 1.7], [3, 0.10, 4.0]]},
-		"rms": 0.12,
+		# the old 0.3 floor and 0.35 depth read as a slow wave; a shallow gust keeps the air moving without the swell
+		"bed": {"lp": [380.0, 700.0], "hp": 35.0, "floor": 0.6, "gust": [[1, 0.14, 0.3], [2, 0.08, 1.7], [3, 0.05, 4.0]]},
+		"rms": 0.10,
 	},
 	"day": {
 		"bed": {"lp": [1800.0, 2600.0], "hp": 500.0, "floor": 0.45, "gust": [[2, 0.3, 0.4], [3, 0.2, 2.0], [5, 0.1, 1.0]]},

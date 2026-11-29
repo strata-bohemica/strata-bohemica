@@ -1,0 +1,28 @@
+extends SceneTree
+## Level 1d: the night sky: a deterministic star field and a moon, shown only when it is dark, wired into the app.
+const T = preload("res://checks/museum_village/t.gd")
+const NightSky = preload("res://museum/view/night_sky.gd")
+
+func _initialize() -> void:
+	var t := T.new()
+	var sky := NightSky.new()
+	root.add_child(sky)
+	sky.build()
+	t.ok(sky.stars != null and sky.stars.multimesh.instance_count >= 300, "the star field has stars (%d)" % (sky.stars.multimesh.instance_count if sky.stars else -1))
+	t.ok(sky.moon != null, "the night sky has a moon")
+	sky.apply(1.0)
+	t.ok(sky.visible and sky.star_mat.albedo_color.a > 0.9, "at night the stars are shown")
+	t.ok(sky.moon.modulate.a > 0.5, "at night the moon is shown")
+	var a := NightSky.new()
+	var b := NightSky.new()
+	a.build()
+	b.build()
+	t.eq(a.stars.multimesh.get_instance_transform(0), b.stars.multimesh.get_instance_transform(0), "the star field is deterministic")
+	t.eq(a.moon.position, b.moon.position, "the moon position is deterministic")
+	sky.apply(0.5)
+	t.ok(sky.star_mat.albedo_color.a > 0.3 and sky.star_mat.albedo_color.a < 0.7, "half night is half faded")
+	sky.apply(0.0)
+	t.ok(not sky.visible, "by day the night sky is hidden")
+	var src := FileAccess.get_file_as_string("res://museum/app/museum_village.gd")
+	t.ok(src.contains("NightSky") and src.contains("night_sky.apply"), "the app builds and updates the night sky")
+	quit(t.finish("sky"))
