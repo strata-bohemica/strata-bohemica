@@ -5,6 +5,7 @@ extends Node3D
 const Loader = preload("res://museum/app/village_loader.gd")
 const Epoch = preload("res://museum/core/epoch.gd")
 const EpochDock = preload("res://museum/ui/epoch_dock.gd")
+const NightSky = preload("res://museum/view/night_sky.gd")
 const VillageView = preload("res://museum/view/village_view.gd")
 const Card = preload("res://museum/core/card.gd")
 const Schema = preload("res://museum/core/schema.gd")
@@ -54,6 +55,7 @@ var hud: Label
 var card_panel
 var time_bar
 var epoch_dock                     # ui/epoch_dock.gd: the epoch switch and the transition panel (SB-073)
+var night_sky                      # view/night_sky.gd: stars and the moon when it is dark
 var epoch_id := ""                 # "" = the saved choice, else the registry's default; the checks preset another to see the refusal
 var transition: Dictionary = {}    # while the village changes: {from, to, world, view, p, duration_s}; {} otherwise
 var sound
@@ -140,6 +142,9 @@ func _build_world() -> void:
 	camera.fov = 40
 	camera.far = 600.0
 	add_child(camera)
+	night_sky = NightSky.new()
+	add_child(night_sky)
+	night_sky.build()
 	var layer := CanvasLayer.new()
 	hud = Label.new()
 	hud.position = Vector2(16, 12)
@@ -481,6 +486,8 @@ func _refresh(delta: float) -> void:
 	cam_dist = lerpf(cam_dist, dist_goal, kz)
 	camera.position = CameraRig.position(cam_target, orbit_yaw, orbit_pitch, cam_dist, village.terrain)     # never under the ground
 	camera.look_at(cam_target)
+	night_sky.global_position = camera.global_position
+	night_sky.apply(1.0 - daylight)
 	weather.apply(t, base_light, camera.position)
 	sun.visible = sun.light_energy > 1e-3        # below the horizon: no light, and no shadow map to draw
 	light.apply(camera.position, cutaway, weather.quality, 1.0 - daylight)
