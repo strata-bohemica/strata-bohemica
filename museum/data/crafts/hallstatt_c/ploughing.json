@@ -1,0 +1,94 @@
+{
+  "id": "ploughing",
+  "schema": 2,
+  "class_note": "Převzato z epochy 1 (bronze_late) jako provizorní (F) do SB-075; karta ještě není ověřena pro Ha C.",
+  "name": {
+    "cs": "Orba",
+    "en": "Ploughing"
+  },
+  "skin": "ARD-001/person_ploughing",
+  "block": {},
+  "travel": {
+    "length": 14.0,
+    "speed": 0.6,
+    "walk": "plough_walk",
+    "enter": "plough_enter",
+    "exit": "plough_exit",
+    "turn_hold_s": 1.2
+  },
+  "props": [
+    {
+      "id": "ard",
+      "asset": "ARD-001/ard",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "stilt_hold",
+          "clip": "plough_enter"
+        },
+        {
+          "node": "stilt_hold",
+          "clip": "plough_walk"
+        },
+        {
+          "node": "stilt_hold",
+          "clip": "plough_exit"
+        }
+      ]
+    },
+    {
+      "id": "yoke",
+      "asset": "ARD-001/yoke_pair",
+      "place": {
+        "hitch": {
+          "on": "prop:ard",
+          "node": "yoke_hitch",
+          "own": "beam_hitch"
+        }
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Březnici je orba nepřímo doložena: 17 % druhů rostlin pochází z polních stanovišť (33 polních, 29 úhorových). Samotné rádlo, jho ani tažný skot tu doloženy nejsou.",
+          "en": "Ploughing is indirectly attested at Březnice: 17% of the plant species come from field habitats (33 field, 29 fallow). No ard, yoke or draught cattle has been found there."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Dvě dřevěná rádla typu Walle z Opavy (Slezsko, kultura lužických popelnicových polí, radiokarbon 1289–925 př. n. l.) jsou podle autorů prvním nálezem rádla v ČR. Z Čech rádlo doložené není. Repliky tažené dvěma až čtyřmi lidmi, ne skotem, dělaly brázdy hluboké 8–12 cm s rozestupem 18–35 cm.",
+          "en": "Two wooden Walle-type ards from Opava (Silesia, Lusatian Urnfield culture, radiocarbon 1289–925 BCE) are, per the authors, the first ard find in the Czech Republic. No ard is attested in Bohemia. Replicas pulled by two to four people, not cattle, made furrows 8–12 cm deep, 18–35 cm apart."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Celá souprava (rádlo s ojí, jho přes kohouty, pár skotu, rychlost 0,6 m/s, otáčka na konci brázdy) je regionální rekonstrukce bez místního dokladu. Lidé v pokusu táhli rádlo rychlostí asi 4 km/h a otáčka na konci brázdy trvala až 30 s.",
+      "en": "The whole set (a crook ard with a pole, a withers yoke, a pair of cattle, 0.6 m/s, the turn at the end of the furrow) is a regional reconstruction without local evidence. In the experiment, people pulled the ard at about 4 km/h, and the turn at the end of a furrow took up to 30 s."
+    },
+    "unknown": [
+      {
+        "cs": "druh rádla a jha (jho na rohy je také možné)",
+        "en": "ard and yoke type (a horn yoke is also possible)"
+      },
+      {
+        "cs": "uspořádání polí a směr orby",
+        "en": "field layout and ploughing direction"
+      },
+      {
+        "cs": "kdo oral a kdy v roce",
+        "en": "who ploughed and when in the year"
+      }
+    ],
+    "sources": [
+      "research/economy/subsistence.md, activity table (tillage)",
+      "Kováčik, Pavelka, Hořínková 2022, Archeologické rozhledy 74(2): 155–179",
+      "Šálková et al. 2022, Scientific Reports 12:20323, doi:10.1038/s41598-022-24753-x",
+      "ARD-001 PROVENANCE.md"
+    ]
+  }
+}

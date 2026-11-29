@@ -1,0 +1,34 @@
+{
+  "id": "hallstatt_c",
+  "schema": 2,
+  "name": {"cs": "Starší doba halštatská (kolem 650 př. n. l.)", "en": "Early Hallstatt period (around 650 BCE)"},
+  "label": {"cs": "kolem 650 př. n. l.", "en": "around 650 BCE"},
+  "village": {"layout": "villages/hallstatt_c.json", "furrows": "villages/breznice-furrows.json", "terrain": "villages/breznice-terrain.json"},
+  "homesteads": ["hs-01", "hs-02", "hs-03", "hs-04", "hs-05"],
+  "exhibits": [],
+  "class_note": {"cs": "Štítek „kolem 650 př. n. l.“ je naše volba (R); scéna je složená rekonstrukce (F): na Březnici halštatské osídlení doloženo není. Dům je provizorní model z pozdní doby bronzové (F, do SB-076), mohyly nejsou zobrazeny (SB-079).", "en": "The label \"around 650 BCE\" is our choice (R); the scene is a composed reconstruction (F): no Hallstatt settlement is attested at Březnice. The house is a provisional Late Bronze Age model (F, until SB-076), no burial mounds are shown (SB-079)."},
+  "day_length_s": 360,
+  "note": "Epocha 2 (Ha C, halštatská mohylová kultura, jižní Čechy). Na Březnici halštatské osídlení doloženo není (F); scéna je hypotetická rekonstrukce na stejném jihočeském terénu podle nálezů z regionu (Hradiště u Písku). 5 rozptýlených usedlostí (F), denní rytmus (F). Dům je zatím provizorní model z pozdní doby bronzové (F, do SB-076); mohyly nejsou zobrazeny (SB-079).",
+  "transition": {
+    "class": "F",
+    "from": {
+      "bronze_late": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): v Březnici halštatské osídlení doloženo není; tato vesnice stojí na stejném místě jen podle naší volby. Dům je zatím provizorní model z pozdní doby bronzové (F, do SB-076) a mohyly nejsou zobrazeny (SB-079); plodiny a zvířata podle nálezů z jiných částí Čech a většinou pozdějších staletí.",
+          "en": "Our reconstruction (F): no Hallstatt settlement is attested at Březnice; this village stands in the same place only by our choice. The house is for now a provisional Late Bronze Age model (F, until SB-076) and no burial mounds are shown (SB-079); crops and animals follow finds from other parts of Bohemia and mostly from later centuries."
+        }
+      }
+    }
+  },
+  "segments": [
+    {"id": "sleep",     "from": 0.000, "to": 0.185},
+    {"id": "wake",      "from": 0.185, "to": 0.215},
+    {"id": "walk_out",  "from": 0.215, "to": 0.290},
+    {"id": "work",      "from": 0.290, "to": 0.500},
+    {"id": "meal",      "from": 0.500, "to": 0.580},
+    {"id": "work",      "from": 0.580, "to": 0.710},
+    {"id": "walk_home", "from": 0.710, "to": 0.785},
+    {"id": "settle",    "from": 0.785, "to": 0.815},
+    {"id": "sleep",     "from": 0.815, "to": 1.000}
+  ]
+}
