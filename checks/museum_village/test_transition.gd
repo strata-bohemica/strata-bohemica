@@ -207,12 +207,10 @@ func _dock(t) -> void:
 				for b in app.epoch_dock.buttons.values():
 					var r: Rect2 = b.get_global_rect()
 					t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and vp.encloses(r), "%s: '%s' is at least 44 x 44 px and on screen %s" % [tag, b.text, r])
-				var panel_r: Rect2 = app.epoch_dock.panel.get_global_rect()
 				var dock_r: Rect2 = app.epoch_dock.get_global_rect()
 				var bar_r: Rect2 = app.time_bar.get_global_rect()
-				t.ok(app.epoch_dock.panel.visible and vp.encloses(panel_r) and vp.encloses(dock_r), "%s: the transition panel is on screen %s" % [tag, panel_r])
-				t.ok(dock_r.end.y <= bar_r.position.y + 0.5, "%s: the dock is above the time bar (%.0f vs %.0f)" % [tag, dock_r.end.y, bar_r.position.y])
-				t.ok(app.epoch_dock.text_label.get_minimum_size().x <= panel_r.size.x + 0.5, "%s: the panel text wraps inside the panel" % tag)
+				t.ok(vp.encloses(dock_r), "%s: the epoch switch is on screen %s" % [tag, dock_r])
+				t.ok(dock_r.end.y <= bar_r.position.y + 0.5, "%s: the switch is above the time bar (%.0f vs %.0f)" % [tag, dock_r.end.y, bar_r.position.y])
 				t.ok(app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is disabled during the transition" % tag)
 				app.epoch_dock.sync("e0", {}, lang)
 				t.ok(not app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is enabled when no transition runs" % tag)
@@ -265,7 +263,6 @@ func _app(t) -> void:
 	t.ok(late_new > 0 and late_new < 12, "later in the transition the new village is partly built (%d of 12 stand)" % late_new)
 	await process_frame
 	t.eq(app.t, t0, "time stands still during the transition: the people do not work")
-	t.ok(app.epoch_dock.panel.visible, "the transition panel shows during the transition")
 	app._apply_transition(1.0)
 	t.ok(app.transition.is_empty() and app.village == view and old_village.is_queued_for_deletion(), "p = 1: the new village takes over and the old one is released")
 	t.ok(view.terrain_view.visible and (view.trees.is_empty() or view.trees[0].visible), "p = 1: the incoming landscape is shown")
@@ -276,7 +273,6 @@ func _app(t) -> void:
 	t.eq(saved, "bronze_late", "the epoch on show is saved")
 	await process_frame
 	await process_frame
-	t.ok(not app.epoch_dock.panel.visible, "the transition panel is gone after the transition")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(app.EPOCH_PREFS_PATH))   # do not leak the saved epoch into later suites
 	app.queue_free()
 	await process_frame
