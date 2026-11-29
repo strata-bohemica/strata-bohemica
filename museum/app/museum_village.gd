@@ -45,7 +45,7 @@ var village
 var focus_ids: Array = []          # occupied house ids, sorted (keys 1-9 and Tab walk this list)
 var selected := 0                  # house id, 0 = overview
 var follow := true                 # the camera follows the person, not the work place
-var lang := "en"
+var lang := "cs"
 var t := 0.0
 var speed := 1.0
 var paused := false

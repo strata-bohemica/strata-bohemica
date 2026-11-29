@@ -132,6 +132,7 @@ func _initialize() -> void:
 	app.weather.enabled = false               # the clear light of the day (SB-015 weather off, not saved)
 	for i in range(3):
 		await process_frame
+	t.eq(app.lang, "cs", "a loaded app starts in Czech, before any language choice")
 	app.paused = true
 	app.lang = "en"
 	for id in app.focus_ids:
