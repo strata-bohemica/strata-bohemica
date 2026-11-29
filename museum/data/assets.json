@@ -2912,5 +2912,206 @@
     }
    }
   }
+ },
+ "HAL-IRON-001": {
+  "source": "hallstatt-batch1/HAL-IRON-001",
+  "rev": "r001",
+  "models": {
+   "axe_socketed_iron": {
+    "file": "HAL-IRON-001/r001/models/axe_socketed_iron.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.275,
+       0.0176,
+       0.08512
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "grip": {
+      "translation": [
+       -0.14,
+       0.0176,
+       -0.06988
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "grip_L": {
+      "translation": [
+       -0.24,
+       0.0176,
+       -0.06988
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "hang_point": {
+      "translation": [
+       0.256,
+       0.0176,
+       -0.05288
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "axe_winged_iron": {
+    "file": "HAL-IRON-001/r001/models/axe_winged_iron.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.2744,
+       0.0228,
+       0.08762
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "grip": {
+      "translation": [
+       -0.1406,
+       0.0228,
+       -0.07238
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "grip_L": {
+      "translation": [
+       -0.2406,
+       0.0228,
+       -0.07238
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "hang_point": {
+      "translation": [
+       0.2554,
+       0.0228,
+       -0.05538
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "chisel_iron": {
+    "file": "HAL-IRON-001/r001/models/chisel_iron.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.075,
+       0.01247,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "grip": {
+      "translation": [
+       -0.041,
+       0.01247,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "knife_iron_short": {
+    "file": "HAL-IRON-001/r001/models/knife_iron_short.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       -0.072,
+       0.0078,
+       -0.00031
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "tip": {
+      "translation": [
+       0.116,
+       0.0078,
+       0.00269
+      ],
+      "yaw_deg_about_plusY": -26.2576,
+      "yaw_deg": -26.2576,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "sickle_knife": {
+    "file": "HAL-IRON-001/r001/models/sickle_knife.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       -0.068,
+       0.016,
+       -0.01107
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "hang_point": {
+      "translation": [
+       0.0849,
+       0.016,
+       0.01348
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "tip": {
+      "translation": [
+       0.111,
+       0.016,
+       0.02493
+      ],
+      "yaw_deg_about_plusY": -67.3378,
+      "yaw_deg": -67.3378,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
  }
 }
