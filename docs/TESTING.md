@@ -13,7 +13,7 @@ checks/museum_village/run.sh            # všechny kontroly
 checks/museum_village/run.sh data ui    # vybrané kontroly
 ```
 
-- Výchozí sada: `core data terrain boundary view plough_team ui sound ambient camera object_view weather lighting`.
+- Výchozí sada: `core epoch transition data data_epoch2 terrain boundary view plough_team observer_layout ui guards sound ambient camera object_view weather lighting sky`.
 - Každá kontrola je soubor `checks/museum_village/test_<jméno>.gd`.
 - Skript nejdřív dvakrát spustí import projektu (první průchod rozbalí textury
   modelů, druhý je použije ve scénách), pak spustí každou kontrolu s limitem 120 s.

@@ -5,6 +5,9 @@ extends Node3D
 const Loader = preload("res://museum/app/village_loader.gd")
 const Epoch = preload("res://museum/core/epoch.gd")
 const EpochDock = preload("res://museum/ui/epoch_dock.gd")
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
+const ObserverLayout = preload("res://museum/ui/observer_layout.gd")
+const ObserverOverlay = preload("res://museum/ui/observer_overlay.gd")
 const NightSky = preload("res://museum/view/night_sky.gd")
 const VillageView = preload("res://museum/view/village_view.gd")
 const Card = preload("res://museum/core/card.gd")
@@ -62,7 +65,10 @@ var sound
 var object_stage                   # the object viewer's own little world (view/object_stage.gd)
 var object_viewer                  # its panel (ui/object_viewer.gd)
 var weather                        # view/weather_view.gd: applies core/weather.gd, owns on/off and quality
-var weather_toggle                 # ui/weather_toggle.gd
+var weather_toggle                 # ui/weather_toggle.gd, inside the Settings popover
+var observer                       # ui/observer_overlay.gd: identity, help and settings
+var theme: Theme
+var _observer_lang := ""
 var light                          # view/light_view.gd: which fires are on and cast shadows (SB-017)
 var detail_state: Dictionary = ObjectView.closed()
 var orbit_yaw := deg_to_rad(20.0)
@@ -113,8 +119,8 @@ func _ready() -> void:
 	t = START_FRACTION * float(period.day_length_s)
 	_fit_ui_scale()
 	get_viewport().size_changed.connect(func(): apply_layout(get_viewport().get_visible_rect().size))
-	apply_layout(get_viewport().get_visible_rect().size)
 	_refresh(0.0)
+	apply_layout(get_viewport().get_visible_rect().size)
 
 func _build_weather_and_light() -> void:
 	weather = WeatherView.new()
@@ -146,25 +152,21 @@ func _build_world() -> void:
 	add_child(night_sky)
 	night_sky.build()
 	var layer := CanvasLayer.new()
-	hud = Label.new()
-	hud.position = Vector2(16, 12)
-	hud.custom_minimum_size = Vector2(430, 0)
-	hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hud.add_theme_color_override("font_color", Color("#F3EBDD"))
-	hud.add_theme_color_override("font_shadow_color", Color("#1E1914"))
-	hud.add_theme_constant_override("shadow_offset_x", 1)
-	hud.add_theme_constant_override("shadow_offset_y", 1)
-	layer.add_child(hud)
+	theme = MuseumTheme.build()
 	card_panel = CardPanel.new()
 	card_panel.closed.connect(func(): select(0))
 	card_panel.language_toggled.connect(toggle_language)
 	card_panel.detail_requested.connect(open_detail)
+	card_panel.theme = theme
+	card_panel.z_index = 30
 	layer.add_child(card_panel)
 	object_stage = ObjectStage.new()
 	object_viewer = ObjectViewer.new()
 	object_viewer.set_stage(object_stage)
 	object_viewer.view_chosen.connect(detail_go)
 	object_viewer.back_pressed.connect(close_detail)
+	object_viewer.theme = theme
+	object_viewer.z_index = 40
 	layer.add_child(object_viewer)
 	time_bar = TimeBar.new()
 	time_bar.pause_toggled.connect(func(): paused = not paused)
@@ -175,21 +177,30 @@ func _build_world() -> void:
 	time_bar.sound_toggled.connect(toggle_mute)
 	time_bar.volume_changed.connect(func(v): sound.set_volume(v); sound.set_muted(false))
 	time_bar.volume_committed.connect(func(): sound.blip())
+	time_bar.theme = theme
+	time_bar.z_index = 20
 	layer.add_child(time_bar)
-	layer.add_child(time_bar.speed_cycle_button)   # the phone's speed button: top right corner of the screen (see time_bar.gd)
-	weather_toggle = WeatherToggle.new()
-	weather_toggle.weather_toggled.connect(toggle_weather)
-	weather_toggle.quality_toggled.connect(toggle_weather_quality)
-	layer.add_child(weather_toggle)
 	epoch_dock = EpochDock.new()
 	epoch_dock.epoch_chosen.connect(switch_epoch)
+	epoch_dock.theme = theme
+	epoch_dock.z_index = 10
 	layer.add_child(epoch_dock)
+	observer = ObserverOverlay.new()
+	observer.theme = theme
+	observer.z_index = 50
+	layer.add_child(observer)
+	hud = observer.status_label
+	weather_toggle = observer.weather
+	weather_toggle.weather_toggled.connect(toggle_weather)
+	weather_toggle.quality_toggled.connect(toggle_weather_quality)
 	var epochs: Array = []
 	for id in Loader.registry().get("epochs", []):       # only the labels are read here; an epoch's world is loaded when it is chosen
 		var manifest = Schema.load_json(Loader.epoch_path(str(id)))
 		if manifest is Dictionary and manifest.has("label"):
 			epochs.append({"id": str(id), "label": manifest.label})
 	epoch_dock.set_epochs(epochs, epoch_id)
+	observer.sync(lang)
+	hud.visible = false
 	add_child(layer)
 
 # ---- layout ---------------------------------------------------------------------------------------------------
@@ -209,29 +220,46 @@ func apply_layout(size: Vector2) -> void:
 	if narrow != was_narrow:
 		dist_goal = base_dist()                  # a different layout frames the overview differently
 	camera.keep_aspect = Camera3D.KEEP_WIDTH if narrow else Camera3D.KEEP_HEIGHT   # on a phone the field of view spans the width
-	card_panel.set_layout(size)
-	object_viewer.set_layout(size)
+	var margin := ObserverLayout.MARGIN_PHONE if narrow else ObserverLayout.MARGIN_DESKTOP
+	var mode := "narrow" if narrow else "wide"
+	time_bar.set_mode(mode)
+	if not narrow and time_bar.get_combined_minimum_size().x > size.x - 2.0 * margin:
+		mode = "two"
+		time_bar.set_mode(mode)
+	observer.set_narrow(narrow)
+	observer.sync(lang)
+	epoch_dock.set_narrow(narrow)
+	var epoch_pref: float = epoch_dock.preferred_width()
+	var epoch_row: Vector2 = epoch_dock.get_combined_minimum_size()
+	var epoch_min := Vector2(epoch_pref, epoch_row.y * (2.0 if epoch_pref > size.x - 2.0 * margin else 1.0))
+	var minima := {
+		"identity": observer.identity.get_combined_minimum_size(),
+		"settings": observer.settings_button.get_combined_minimum_size(),
+		"epoch": epoch_min,
+		"playback": time_bar.get_combined_minimum_size(),
+	}
+	var layout := ObserverLayout.compute(size, minima, card_panel.visible, detail_state.open)
+	var bar_inset: float = size.y - layout.playback.position.y + ObserverLayout.GAP
+	card_panel.set_layout(size, bar_inset)
+	object_viewer.set_layout(size, bar_inset)
 	if detail_state.open:
 		_show_detail()                           # the buttons take the new layout
-	time_bar.set_narrow(narrow)
-	epoch_dock.offset_bottom = -(TimeBar.BOTTOM_GAP + (TimeBar.NARROW_BAR_HEIGHT if narrow else TimeBar.WIDE_BAR_HEIGHT) + 6.0)
-	epoch_dock.fit_height()          # keeps the transition panel on screen when the window changes during a transition
-	# phone: the right column holds the speed button and, under it, the weather buttons (SB-059 D4, SB-015)
-	weather_toggle.set_narrow(narrow, TimeBar.NARROW_MARGIN + TimeBar.NARROW_TOUCH + TimeBar.NARROW_MARGIN)
+	time_bar.position = layout.playback.position
+	time_bar.size = layout.playback.size
+	var epoch_rect: Rect2 = layout.epoch
+	epoch_dock.position = epoch_rect.position
+	epoch_dock.size = epoch_rect.size
+	observer.apply_layout(layout, size)
 	_fit_hud()
 
-## The top line: on a phone it wraps before the right column (speed and weather buttons), on a desktop it is 430 px.
+## The status line lives in the identity block; the layout sizes it. Kept as the app's hook after text or layout changes.
 func _fit_hud() -> void:
-	var w := 430.0
-	if narrow:
-		w = get_viewport().get_visible_rect().size.x - hud.position.x - 2.0 * TimeBar.NARROW_MARGIN - right_column_width()
-	hud.custom_minimum_size.x = w
-	hud.size = Vector2(w, 0.0)                   # the label takes the height of its wrapped text again
+	if hud != null:
+		hud.visible = hud.text != "" and not detail_state.open
 
-## The width of the phone's top-right column: the speed button and the weather buttons under it.
+## The width of the phone's top-right column (kept for checks that ask about the old layout).
 func right_column_width() -> float:
-	var weather_w: float = weather_toggle.get_combined_minimum_size().x if weather_toggle.visible else 0.0
-	return maxf(time_bar.speed_cycle_width(), weather_w)
+	return maxf(time_bar.speed_cycle_width(), weather_toggle.get_combined_minimum_size().x if weather_toggle.visible else 0.0)
 
 # ---- state changes (also what the checks drive) ---------------------------------------------------------
 
@@ -272,6 +300,8 @@ func select(id: int) -> void:
 		return                                   # the village is changing: nobody is at work to look at
 	if detail_state.open:
 		close_detail()
+	if id != 0 and observer != null:
+		observer.close_popover()
 	selected = id
 	pan = Vector3.ZERO
 	dist_goal = base_dist()
@@ -281,6 +311,22 @@ func select(id: int) -> void:
 	else:
 		_update_card(true)
 		card_panel.scroll_to_top()               # another homestead's card starts at its top
+
+func open_settings() -> void:
+	if detail_state.open:
+		close_detail()
+	if selected != 0:
+		select(0)
+	if observer != null:
+		observer.open_settings()
+
+func open_help() -> void:
+	if detail_state.open:
+		close_detail()
+	if selected != 0:
+		select(0)
+	if observer != null:
+		observer.open_help()
 
 func toggle_mute() -> void:
 	sound.set_muted(not sound.muted)
@@ -293,11 +339,14 @@ func toggle_weather_quality() -> void:
 
 func toggle_language() -> void:
 	lang = "cs" if lang == "en" else "en"
+	if observer != null:
+		observer.sync(lang)
 	_card_phase = ""
 	if detail_state.open:
 		_show_detail()
 	elif selected != 0:
 		_update_card(true)
+	apply_layout(get_viewport().get_visible_rect().size)
 
 # ---- the object viewer (SB-056): a close look at one object of the selected craft, lit by its own light ----------
 
@@ -311,6 +360,8 @@ func open_detail() -> void:
 	var detail := current_detail()
 	if detail.is_empty():
 		return
+	if observer != null:
+		observer.close_popover()
 	detail_state = ObjectView.open(detail)
 	object_stage.show_model(str(detail.model))
 	card_panel.visible = false                  # the viewer takes its place; Back brings the card back
@@ -500,20 +551,31 @@ func _refresh(delta: float) -> void:
 	camera.h_offset = 0.0 if narrow else _card_shift * 0.17 * view_w
 	camera.v_offset = -_card_shift * 0.2 * view_h if narrow else 0.0
 	_update_card(false)
-	var hours := f * 24.0
-	var line := "%02d:%02d  x%d%s" % [int(hours), int(fmod(hours, 1.0) * 60.0), int(speed), "  (%s)" % I18n.tr_("ui.paused", lang) if paused else ""]
+	var line := ""
 	if selected != 0:
-		line += "  |  %s: %s" % [_name_of(selected), I18n.tr_("phase.%s" % _phase_of(selected), lang) if _phase_of(selected) != "" else ""]
+		line = "%s: %s" % [_name_of(selected), I18n.tr_("phase.%s" % _phase_of(selected), lang) if _phase_of(selected) != "" else ""]
 	elif hover_id != 0:
-		line += "  |  %s" % _name_of(hover_id)
-	hud.text = line if narrow else line + "\n" + (I18n.tr_("ui.hint", lang) if selected == 0 else I18n.tr_("ui.help", lang))
-	hud.visible = not detail_state.open          # the viewer panel covers the top of the screen
-	time_bar.speed_cycle_button.visible = narrow and not detail_state.open
+		line = _name_of(hover_id)
+	if paused:
+		line += ("  " if line != "" else "") + "(%s)" % I18n.tr_("ui.paused", lang)
+	hud.text = line
+	hud.visible = line != "" and not detail_state.open
+	if _observer_lang != lang:
+		_observer_lang = lang
+		observer.sync(lang)
+		apply_layout(get_viewport().get_visible_rect().size)
+	observer.set_detail_hidden(detail_state.open)
+	observer.identity.visible = not detail_state.open and (not card_panel.visible or narrow or get_viewport().get_visible_rect().size.x >= 1000.0)
+	observer.settings_button.visible = not detail_state.open and (narrow or not card_panel.visible)
+	if card_panel.visible and observer.has_open_popover():
+		observer.close_popover()
 	time_bar.sync(f, paused, speed, follow, cutaway, lang, sound.muted, sound.volume)
-	weather_toggle.visible = not detail_state.open and (narrow or not card_panel.visible)    # the wide card covers the top right
+	time_bar.speed_cycle_button.visible = narrow and not detail_state.open
 	weather_toggle.sync(weather.enabled, weather.quality, lang)
+	observer.refresh_popover()
+	epoch_dock.visible = not detail_state.open and epoch_dock.size.x > 0.0
 	epoch_dock.sync(epoch_id, transition.get("state", {}), lang)
-	_fit_hud()                                   # the weather buttons' width follows the language and the quality label
+	_fit_hud()
 
 ## Which homestead is under the mouse? (Only while no button is held, so orbiting does not flicker the cursor.)
 func _hover() -> void:
@@ -543,7 +605,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_P: toggle_weather()
 			KEY_0: select(0)
 			KEY_ESCAPE:
-				if detail_state.open:
+				if observer != null and observer.close_popover():
+					get_viewport().set_input_as_handled()
+				elif detail_state.open:
 					close_detail()
 				else:
 					select(0)

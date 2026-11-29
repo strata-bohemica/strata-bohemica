@@ -92,7 +92,7 @@ three mutants of the core that must fail, the stage light at night, phone widths
 
 ## Weather (SB-015)
 
-The weather is a **simulation (F)**: plausible Central European weather of our choosing, not a reconstruction of the weather of Březnice in 1150–1000 BCE, which no source gives. The switch in the top right corner (on a phone under the speed button) says so on two lines, with its key: "Počasí [P] / simulace" / "Weather [P] / simulation", and the note (simulation, F) as tooltip. It used to read "Weather (F)", which looked like the F key, and F is Follow (SB-059 R2-3).
+The weather is a **simulation (F)**: plausible Central European weather of our choosing, not a reconstruction of the weather of Březnice in 1150–1000 BCE, which no source gives. It lives in the **Settings** popover (top right, `⚙ Nastavení` / `⚙ Settings`), with its weather switch "Simulace počasí [P] · zapnuto" / "Weather simulation [P] · on" and the note (simulation, F) as tooltip. The label names its key P; it never says "(F)", which read as the F key (Follow; SB-059 R2-3).
 
 ```
 core/weather.gd   weather(t, season) -> {cloud, rain, fog, snow, wind} 0..1; shading(w) -> light factors; storm, smoke_push, sway
@@ -108,7 +108,7 @@ ui/weather_toggle.gd   on/off and quality (lower/higher), key P
 - Wind (fixed direction, F) pushes the hearth smoke sideways (the smoke's `gravity`) and leans the trees about their bases by 0.1–2.3 degrees at full wind, a slow sway (node rotation only; the village data are not changed). The ambient wind and the bird layers of the soundscape follow `Weather.storm` (the larger of wind and rain).
 - Settings: weather on/off and quality, saved in `user://weather.cfg`. Before the visitor chooses, weather is off when the browser asks for reduced motion (`prefers-reduced-motion: reduce`, read on the web through `JavaScriptBridge`), and the quality is lower on a phone or tablet (`web_android`, `web_ios`). The lower quality draws fewer raindrops and keeps the trees still; fog stays.
 - People do not react to the weather (they work outdoors in the rain): changing what they do would change claims about the crafts, a separate card.
-- Checked in `checks/museum_village/test_weather.gd`: purity (same t, any order, negative times), range, continuity, the 7-day period and days that differ, snow only in the cold, the light multiplied not replaced, the view the same for a time whatever was shown before, fire and animals repeating a day later under other weather (with a positive control), the switch, key P, the quality, the saved choice, scrubbing and x1/x10/x40 in the app, the phone layout (inside the screen, 44 px, off the time bar), the labels, the rain falling and drifting with the wind between t and t + 0.2 s (before and after t = 0); in `test_ui.gd` the phone's top line, speed button and weather buttons apart at 320/360/390/400 px in cs/en with a long name, and taps on the weather buttons and the gap between them staying with them; mutants that must fail: a counter between calls, a random generator, steps between knots, knots that never repeat, snow regardless of season, a one-day period, a view that remembers the last weather, and rain moving up or against the wind.
+- Checked in `checks/museum_village/test_weather.gd`: purity (same t, any order, negative times), range, continuity, the 7-day period and days that differ, snow only in the cold, the light multiplied not replaced, the view the same for a time whatever was shown before, fire and animals repeating a day later under other weather (with a positive control), the switch, key P, the quality, the saved choice, scrubbing and x1/x10/x40 in the app, the phone layout (inside the screen, 44 px, off the time bar), the labels, the rain falling and drifting with the wind between t and t + 0.2 s (before and after t = 0); in `test_ui.gd` the phone's identity, speed button and Settings popover apart at 320/360/390/400 px in cs/en with a long name, and taps on the weather buttons and the gap between them staying with them; mutants that must fail: a counter between calls, a random generator, steps between knots, knots that never repeat, snow regardless of season, a one-day period, a view that remembers the last weather, and rain moving up or against the wind.
 - Frame time, measured only on one Intel UHD 620 laptop (Mesa, native Godot 4.5.1, GL Compatibility, 1280 x 800, vsync off, overview). The author's runs (mean of three interleaved 300-frame runs): clear 16.0 ms with weather on or off, rain +1.3 to +1.5 ms against weather off (19.9 ms high / 20.1 ms low against 18.6 ms), mist +2 ms (the fog). The independent review on the same laptop: clear about 0 ms, rain +1.5 ms, mist +3.4 to +4 ms. The same build differed by up to 40 % between runs, so these are rough. Not measured on a phone or on a reference device: SB-009 lists none yet, so the cost on the reference GPU is unverified.
 
 ## Light (SB-017)
@@ -133,7 +133,7 @@ app/museum_village.gd   base light -> weather.apply (the weather multiplies it) 
 
 - Read in the Godot 4.5 documentation (lights and shadows): with the Compatibility renderer at most 8 omni and 8 spot lights are drawn per mesh; the project keeps the defaults `rendering/limits/opengl/max_lights_per_object` = 8 and `max_renderable_lights` = 32. Read in the 4.5.1 source (`drivers/gles3/rasterizer_scene_gles3.cpp`): lights without shadow are drawn together in the base pass; each light with a shadow adds one more pass of every object it reaches, and the sun's shadow does the same. An omni shadow in Compatibility is a cube (six shadow passes); dual paraboloid is not supported there (the engine says so at run time).
 - The ground is one mesh under the whole village, so more than 8 lights on at once would be dropped arbitrarily on it. The village has 26 positional lights (per homestead a doorway glow and a hearth, plus the two craft fires). So: **live N = 8** at the higher quality and **4** at the lower, nearest to the camera first (lights with no energy take no place); **shadows: 1** at the higher quality (the nearest hearth or fire, at night only), **0** at the lower. A hearth inside a house is on only while it casts its shadow (otherwise its light would pass through the walls) or while the houses are cut away. Every other house keeps its glowing door opening whatever the budget. Switching which lights are live as the camera moves can make a distant pool of light appear or go.
-- Quality: the one quality button (top right, "Kvalita"/"Quality") governs rain, trees and lights; lower on a phone or tablet by default; saved in `user://weather.cfg`. The phone layout is unchanged (no new button). The quality button hides while the weather is off, as before; the light keeps the quality last chosen.
+- Quality: the one quality button inside **Settings** ("Kvalita: vyšší/nižší" / "Quality: higher/lower") governs rain, trees and lights; lower on a phone or tablet by default; saved in `user://weather.cfg`. The quality button hides while the weather is off, as before; the light keeps the quality last chosen.
 - Frame time, measured only on one Intel UHD 620 laptop (Mesa, native Godot 4.5.1, GL Compatibility, 1280 x 800 SubViewport, vsync off, window on another workspace, weather off). Two rounds, each the mean of three interleaved 300-frame runs per state, main and this branch run one after the other (main, branch, branch, main):
 
   | state | main | higher (8 lights, 1 shadow) | lower (4 lights, 0 shadows) |
@@ -158,11 +158,26 @@ python3 -m http.server -d build/web 8000
 
 The first load is about 30 MB of engine and 30 MB of data. The UI scales to the screen density and re-flows on a phone (the card
 becomes a sheet along the bottom); touch: tap to select, drag to orbit, two fingers to zoom, drag the card's text to scroll it.
-On a phone the x1/x10/x40 buttons give way to one 44 x 44 px button in the top right corner that shows the speed and steps
-x1 -> x10 -> x40 -> x1 (the bar has no room for it at 320 px); a tap on it stays with it, it never picks the homestead under it
-or moves the camera. The weather buttons sit under it, and the top line wraps before that right-hand column. The card's language and close buttons are 44 x 44 px there too.
+On a phone the x1/x10/x40 buttons give way to one 44 x 44 px button in the dock that shows the speed and steps
+x1 -> x10 -> x40 -> x1 (the dock has no room for three at 320 px); a tap on it stays with it, it never picks the homestead under it
+or moves the camera. The dock uses two rows there: clock, pause, speed and the day slider above; follow, cutaway and mute below.
+The identity bar, the epoch switch and the Settings button share the top of the screen without overlapping. The card's language and close buttons are 44 x 44 px there too.
 Input over the card stays with the card: a finger drag or the wheel scrolls its text and never turns or zooms the camera, and
 another homestead's card opens at its top (SB-059; `test_ui.gd` drives real touches and wheel events through the viewport).
+
+## Floating UI (SB-273–SB-275)
+
+The museum UI is a compact dark system: an identity bar with help (top left), the epoch switch from `museum/data/periods/index.json`
+(top centre) and Settings (top right), plus a floating dock at the bottom. `museum/ui/museum_theme.gd` holds the brand palette,
+IBM Plex Sans and Fraunces (both bundled under the SIL Open Font License, no runtime CDN) and the flat 12 px panels;
+`museum/ui/observer_layout.gd` is the single pure geometry calculation that reserves the top and bottom areas from the real
+minimum sizes after translation. `checks/museum_village/test_observer_layout.gd` checks 1920×1080 down to 320×568 in cs/en
+and DPR 1/2: every visible rect inside the viewport, no collisions, 44 px targets and a 48 px phone scrubber.
+
+Help (top left) explains the real camera controls and keyboard shortcuts. Settings holds the weather and quality; opening either
+popover changes no clock, epoch, speed, mute or weather state, and closes a card or object detail. Escape closes the highest
+popover first; a click outside closes it and is consumed by the popover catcher, so it never picks a homestead. The object viewer
+keeps priority over the HUD, and hidden controls are not focusable.
 
 ## Sound (foundation, SB-018)
 

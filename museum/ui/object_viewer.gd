@@ -6,6 +6,7 @@ signal view_chosen(id: String)
 signal back_pressed
 
 const CardPanel = preload("res://museum/ui/card_panel.gd")
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const CHIP := {"E": "#5E9C8A", "R": "#D1A24B", "F": "#C46A3F"}     # brand: patina, bronze, clay
 const TOUCH := 44.0
 
@@ -23,19 +24,14 @@ var narrow := false
 func _init() -> void:
 	visible = false
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#1E1914", 0.97)
-	style.border_color = Color("#8A6B4B")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(10)
-	add_theme_stylebox_override("panel", style)
+	add_theme_stylebox_override("panel", MuseumTheme.panel_style(0.98))
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	add_child(box)
 	title_label = Label.new()
+	title_label.theme_type_variation = &"TitleLabel"
 	title_label.add_theme_font_size_override("font_size", 22)
-	title_label.add_theme_color_override("font_color", Color("#F3EBDD"))
+	title_label.add_theme_color_override("font_color", MuseumTheme.BONE)
 	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(title_label)
 	var row := HBoxContainer.new()
@@ -70,7 +66,7 @@ func _init() -> void:
 	body.fit_content = true
 	body.scroll_active = false
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_color_override("default_color", Color("#F3EBDD"))
+	body.add_theme_color_override("default_color", MuseumTheme.BONE)
 	text_scroll.add_child(body)
 
 ## The stage (view/object_stage.gd) the picture comes from.
@@ -79,7 +75,7 @@ func set_stage(stage: SubViewport) -> void:
 
 ## Wide screens: a large panel in the middle, picture left and text right. Phones: the whole screen above the time bar,
 ## picture on top and the text under it.
-func set_layout(viewport_size: Vector2) -> void:
+func set_layout(viewport_size: Vector2, bar_inset := 62.0) -> void:
 	narrow = viewport_size.x < 700.0
 	anchor_left = 0.0
 	anchor_right = 1.0
@@ -89,7 +85,7 @@ func set_layout(viewport_size: Vector2) -> void:
 		offset_left = 6.0
 		offset_right = -6.0
 		offset_top = 6.0
-		offset_bottom = -62.0                        # above the phone time bar, as the card
+		offset_bottom = -bar_inset                   # above the phone time bar, as the card
 		split.vertical = true
 		stage_box.custom_minimum_size = Vector2(0, clampf(viewport_size.y * 0.42, 180.0, 420.0))
 		stage_box.size_flags_vertical = Control.SIZE_FILL
@@ -99,7 +95,7 @@ func set_layout(viewport_size: Vector2) -> void:
 		offset_left = (viewport_size.x - w) * 0.5
 		offset_right = -(viewport_size.x - w) * 0.5
 		offset_top = 24.0
-		offset_bottom = -70.0
+		offset_bottom = -bar_inset
 		split.vertical = false
 		stage_box.custom_minimum_size = Vector2.ZERO
 		stage_box.size_flags_vertical = Control.SIZE_EXPAND_FILL

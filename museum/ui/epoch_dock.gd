@@ -1,40 +1,30 @@
-extends VBoxContainer
-## Above the time bar: the epoch switch (one button per epoch, labelled with its years). It owns no state; it reports
-## which epoch was asked for (SB-073). Only shown when the registry lists more than one epoch. The transition itself is
-## the scene change (no text panel, owner decision 2026-11-29).
-## Pointer only (FOCUS_NONE), like the rest of the controls: the keyboard drives the app's shortcuts.
+extends PanelContainer
+## Top centre: the epoch switch (one segment per epoch, labelled with the years from its manifest). It owns no state;
+## it reports which epoch was asked for (SB-073). Only shown when the registry lists more than one epoch.
+## Pointer only (FOCUS_NONE); the keyboard drives the app's shortcuts.
 
 signal epoch_chosen(epoch_id: String)
 
 const I18n = preload("res://museum/core/i18n.gd")
-const TimeBar = preload("res://museum/ui/time_bar.gd")
-const TOUCH := 44.0                  # smallest touch target (CSS px)
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
+const TOUCH := 44.0
 
 var switch_row: HFlowContainer
-var buttons: Dictionary = {}         # epoch id -> Button
-var _epochs: Array = []              # [{id, label {cs,en}}]
+var buttons: Dictionary = {}
+var _epochs: Array = []
 var _current := ""
 var _lang := "en"
+var _narrow := false
 
 func _init() -> void:
-	anchor_left = 0.0
-	anchor_right = 1.0
-	anchor_top = 1.0
-	anchor_bottom = 1.0
-	offset_left = 8.0
-	offset_right = -8.0
-	offset_bottom = -(TimeBar.BOTTOM_GAP + TimeBar.NARROW_BAR_HEIGHT + 6.0)   # the app repositions it for the wide bar
-	offset_top = offset_bottom - TOUCH
-	grow_vertical = Control.GROW_DIRECTION_BEGIN
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_theme_constant_override("separation", 4)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_theme_stylebox_override("panel", MuseumTheme.panel_style())
 	switch_row = HFlowContainer.new()
-	switch_row.visible = false
 	switch_row.add_theme_constant_override("h_separation", 4)
 	switch_row.add_theme_constant_override("v_separation", 4)
+	switch_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(switch_row)
 
-## The epochs to offer, in the registry's order: [{id, label {cs, en}}]. Fewer than two shows nothing at all.
 func set_epochs(epochs: Array, current: String) -> void:
 	for b in buttons.values():
 		b.queue_free()
@@ -46,28 +36,46 @@ func set_epochs(epochs: Array, current: String) -> void:
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(TOUCH, TOUCH)
+		b.add_theme_font_size_override("font_size", 14)
 		var id: String = str(e.id)
 		b.pressed.connect(func(): epoch_chosen.emit(id))
 		switch_row.add_child(b)
 		buttons[id] = b
-	switch_row.visible = epochs.size() >= 2
+	visible = epochs.size() >= 2
 	fit_height()
 	_refresh()
 
-## `state` is core/epoch.gd's transition_state while a transition runs, {} otherwise. The panel is gone (owner
-## decision 2026-11-29); the state only disables the switch while the village changes.
+## Width that keeps every epoch in one row (HFlowContainer alone reports only its widest child).
+func preferred_width() -> float:
+	var total := 0.0
+	var n := 0
+	for b in buttons.values():
+		if b.visible:
+			total += b.get_combined_minimum_size().x
+			n += 1
+	if n > 1:
+		total += switch_row.get_theme_constant("h_separation") * (n - 1)
+	var style := get_theme_stylebox("panel")
+	return total + style.get_minimum_size().x + 24.0
+
+func set_narrow(narrow: bool) -> void:
+	_narrow = narrow
+	for b in buttons.values():
+		b.add_theme_font_size_override("font_size", 13 if narrow else 14)
+	_refresh()
+
+## `state` is core/epoch.gd's transition_state while a transition runs, {} otherwise. A running transition disables the switch.
 func sync(current: String, state: Dictionary, lang: String) -> void:
 	_current = current
 	_lang = lang
 	for b in buttons.values():
-		b.disabled = not state.is_empty()   # a running transition (even at p = 0) refuses a second switch
+		b.disabled = not state.is_empty()
 	fit_height()
 	_refresh()
 
-## Grow upwards from the bottom edge: as tall as the content (the switch row), never less than a touch target.
-## Called after the content changes and after the app repositions the dock on a layout change.
+## Kept for the app's old callers; the layout now sizes the dock from its minimum.
 func fit_height() -> void:
-	offset_top = offset_bottom - maxf(get_combined_minimum_size().y, TOUCH)
+	pass
 
 func _refresh() -> void:
 	for e in _epochs:
@@ -75,3 +83,8 @@ func _refresh() -> void:
 		b.text = I18n.pick(e.label, _lang)
 		b.tooltip_text = I18n.tr_("ui.epoch", _lang)
 		b.set_pressed_no_signal(str(e.id) == _current)
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton or event is InputEventMouseMotion \
+			or event is InputEventScreenTouch or event is InputEventScreenDrag:
+		accept_event()
