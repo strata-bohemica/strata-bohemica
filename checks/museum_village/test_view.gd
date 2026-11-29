@@ -158,6 +158,33 @@ func _initialize() -> void:
 	t.ok(max_grip_ard < 1e-3, "the plough's grip stays on the ploughman's hand, aimed at the team or not (max %.5f m)" % max_grip_ard)
 	t.ok(checked_nodes.size() >= 6, "every held prop of every craft was seen in a hand (%d)" % checked_nodes.size())
 
+	# SB-077: integration check — the imported iron axe is held by its grip node in the real epoch-2 chop clips.
+	# Mesh-level hand penetration is measured in the asset's hand_fit_contact, not re-measured here.
+	var ha := Fixture.load_all(self, "hallstatt_c")
+	var hv2 := VillageView.new()
+	root.add_child(hv2)
+	hv2.build(ha.village, ha.terrain, ha.occupied, ha.pending)
+	var axe_checked := 0
+	var axe_max := 0.0
+	for id in hv2.homesteads:
+		var info2: Dictionary = hv2.homesteads[id]
+		if str(info2.data.craft) != "woodworking":
+			continue
+		var s2 = info2.schedule
+		var tm := 0.0
+		while tm < float(ha.period.day_length_s):
+			var st2: Dictionary = s2.state_at(tm)
+			info2.view.apply(st2, 0.0, false, tm)
+			if st2.props.has("axe") and str(st2.props.axe.mode) == "held":
+				var entry2: Dictionary = info2.view.props["axe"]
+				var hold2: Node3D = info2.view.skins.worker.root.find_child(str(st2.props.axe.node), true, false)
+				var grip2: Node3D = entry2.nodes[0].find_child("grip", true, false)
+				axe_max = maxf(axe_max, grip2.global_position.distance_to(hold2.global_position))
+				axe_checked += 1
+			tm += 3.1
+	t.ok(axe_checked > 20, "the iron axe is held in the epoch-2 chop clips (%d samples)" % axe_checked)
+	t.ok(axe_max < 1e-3, "the iron axe's grip stays in the hand (max %.5f m)" % axe_max)
+
 	# the plough team: the yoke sits on the ard's beam, the oxen on the yoke, and everything moves with the ploughman
 	var plough_seen := 0
 	for id in view.homesteads:

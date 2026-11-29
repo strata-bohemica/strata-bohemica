@@ -1,0 +1,1879 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "HAL-IRON-001",
+  "revision": "r001",
+  "status": "imported",
+  "brief": "art/briefs/hallstatt-batch1/HAL-IRON-001.md + README.md (Hallstatt batch 1); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md and RETURN.md",
+  "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the assigned Opus 5.5 3D modeller) for the Bronze Bohemia project",
+  "actual_agent_model": "Claude Opus 5.5 as stated by the dispatching harness (not independently verifiable by the agent)",
+  "tools": [
+    "Blender 5.2.3 (bpy generator, re-import, pose/contact checks on fixture copies)",
+    "Khronos glTF Blender I/O (Khronos glTF Blender I/O v5.2.41)",
+    "4.5.1.stable.official.f62fdbde1 (headless import/check; GPU captures gl_compatibility / OpenGL 3)",
+    "Python 3.9.6 + NumPy + Pillow (independent GLB parser, atlas, preview composition)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No measured find dimensions are used. The short-knife limit (<= 0.25 m) is E (HAL-S1 p. 52); every size is the brief's R game-fit value.",
+  "models": [
+    {
+      "file": "models/knife_iron_short.glb",
+      "purpose": "Short tanged iron knife (tool class up to 25 cm, HAL-S1 p. 52, E; tanged knives most frequent, HAL-S6 p. 139, E): blade 0.14 m with a slightly arched back, wooden grip 0.09 m, total 0.232 m (shape R). Every adult's belt knife.",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 158,
+      "triangle_budget": 200,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 98,
+        "HAL_IRON_nonmetal": 60
+      },
+      "triangles_godot_import": 158,
+      "triangles_blender_reimport": 158,
+      "vertices": 172,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.232,
+        "height": 0.0156,
+        "depth": 0.0243
+      },
+      "bounds_min_m": [
+        -0.116,
+        0.0,
+        -0.01214
+      ],
+      "bounds_max_m": [
+        0.116,
+        0.0156,
+        0.01214
+      ],
+      "root_node": {
+        "name": "knife_iron_short",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            -0.072,
+            0.0078,
+            -0.00031
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            0.116,
+            0.0078,
+            0.00269
+          ],
+          "axis_y": [
+            0.8968,
+            0.0,
+            0.4424
+          ],
+          "axis_z": [
+            -0.4424,
+            -0.0,
+            0.8968
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.075,
+      "signed_volume_m3": 2.5158e-05
+    },
+    {
+      "file": "models/knife_sheath.glb",
+      "purpose": "Leather sheath with a belt loop for knife_iron_short (R; organic, not preserved). Knife seated at knife_socket; worn at HAL-PERSON-001 belt_side.R via belt_attach.",
+      "rest_pose": "REST: upright, mouth up (+Y), front +Z; origin at the base centre",
+      "triangles": 82,
+      "triangle_budget": 150,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_nonmetal": 82
+      },
+      "triangles_godot_import": 82,
+      "triangles_blender_reimport": 82,
+      "vertices": 124,
+      "materials": 1,
+      "material_names": [
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0356,
+        "height": 0.197,
+        "depth": 0.0254
+      },
+      "bounds_min_m": [
+        -0.0178,
+        0.0,
+        -0.01272
+      ],
+      "bounds_max_m": [
+        0.0178,
+        0.197,
+        0.01272
+      ],
+      "root_node": {
+        "name": "knife_sheath",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "belt_attach": {
+          "position_m": [
+            0.0,
+            0.168,
+            -0.01272
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.5225,
+            0.0,
+            0.8526
+          ]
+        },
+        "knife_socket": {
+          "position_m": [
+            0.00031,
+            0.135,
+            0.01308
+          ],
+          "axis_y": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "axis_z": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.033,
+      "signed_volume_m3": 4.6963e-05
+    },
+    {
+      "file": "models/axe_socketed_iron.glb",
+      "purpose": "Iron socketed axe (type E, HAL-S1 p. 52), head 0.11 m on a 0.6 m knee-shaped haft (haft form R).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 156,
+      "triangle_budget": 300,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 80,
+        "HAL_IRON_nonmetal": 76
+      },
+      "triangles_godot_import": 156,
+      "triangles_blender_reimport": 156,
+      "vertices": 192,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.6,
+        "height": 0.0352,
+        "depth": 0.1702
+      },
+      "bounds_min_m": [
+        -0.3,
+        0.0,
+        -0.08512
+      ],
+      "bounds_max_m": [
+        0.3,
+        0.0352,
+        0.08512
+      ],
+      "root_node": {
+        "name": "axe_socketed_iron",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "edge_center": {
+          "position_m": [
+            0.275,
+            0.0176,
+            0.08512
+          ],
+          "axis_y": [
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        "grip": {
+          "position_m": [
+            -0.14,
+            0.0176,
+            -0.06988
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_L": {
+          "position_m": [
+            -0.24,
+            0.0176,
+            -0.06988
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "hang_point": {
+          "position_m": [
+            0.256,
+            0.0176,
+            -0.05288
+          ],
+          "axis_y": [
+            0.9179,
+            0.0,
+            -0.3969
+          ],
+          "axis_z": [
+            -0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.768,
+      "signed_volume_m3": 0.00052369
+    },
+    {
+      "file": "models/axe_winged_iron.glb",
+      "purpose": "Iron winged axe (type E, HAL-S1 p. 52) on a split 0.6 m haft bound with rawhide thong (hafting R).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 196,
+      "triangle_budget": 300,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 80,
+        "HAL_IRON_nonmetal": 116
+      },
+      "triangles_godot_import": 196,
+      "triangles_blender_reimport": 196,
+      "vertices": 268,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.6012,
+        "height": 0.0456,
+        "depth": 0.1752
+      },
+      "bounds_min_m": [
+        -0.3006,
+        0.0,
+        -0.08762
+      ],
+      "bounds_max_m": [
+        0.3006,
+        0.0456,
+        0.08762
+      ],
+      "root_node": {
+        "name": "axe_winged_iron",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "edge_center": {
+          "position_m": [
+            0.2744,
+            0.0228,
+            0.08762
+          ],
+          "axis_y": [
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        "grip": {
+          "position_m": [
+            -0.1406,
+            0.0228,
+            -0.07238
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_L": {
+          "position_m": [
+            -0.2406,
+            0.0228,
+            -0.07238
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "hang_point": {
+          "position_m": [
+            0.2554,
+            0.0228,
+            -0.05538
+          ],
+          "axis_y": [
+            0.836,
+            -0.0,
+            -0.5487
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.994,
+      "signed_volume_m3": 0.00057299
+    },
+    {
+      "file": "models/axe_socketed_bronze_old.glb",
+      "purpose": "Bronze socketed axe, worn heirloom variant (bronze or iron socketed axes, HAL-S1 p. 52, E; 'old piece' role R, research README §3.9 design note). Same haft as the iron axe.",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 168,
+      "triangle_budget": 300,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_bronze": 92,
+        "HAL_IRON_nonmetal": 76
+      },
+      "triangles_godot_import": 168,
+      "triangles_blender_reimport": 168,
+      "vertices": 216,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_bronze",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.6,
+        "height": 0.0352,
+        "depth": 0.1652
+      },
+      "bounds_min_m": [
+        -0.3,
+        0.0,
+        -0.08262
+      ],
+      "bounds_max_m": [
+        0.3,
+        0.0352,
+        0.08262
+      ],
+      "root_node": {
+        "name": "axe_socketed_bronze_old",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "edge_center": {
+          "position_m": [
+            0.275,
+            0.0176,
+            0.08262
+          ],
+          "axis_y": [
+            -0.0,
+            -0.0,
+            1.0
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        "grip": {
+          "position_m": [
+            -0.14,
+            0.0176,
+            -0.06738
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_L": {
+          "position_m": [
+            -0.24,
+            0.0176,
+            -0.06738
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "hang_point": {
+          "position_m": [
+            0.256,
+            0.0176,
+            -0.05038
+          ],
+          "axis_y": [
+            0.8802,
+            -0.0,
+            -0.4746
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            -0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.839,
+      "signed_volume_m3": 0.00052522
+    },
+    {
+      "file": "models/sickle_iron.glb",
+      "purpose": "Narrow arched iron sickle, blade chord c. 0.25 m on a short wooden handle. RARE (HAL-S6 p. 139): at most one per scene, optional; the default harvest prop is sickle_knife.",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 152,
+      "triangle_budget": 200,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 108,
+        "HAL_IRON_nonmetal": 44
+      },
+      "triangles_godot_import": 152,
+      "triangles_blender_reimport": 152,
+      "vertices": 180,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.1528,
+        "height": 0.0328,
+        "depth": 0.2508
+      },
+      "bounds_min_m": [
+        -0.07641,
+        0.0,
+        -0.12538
+      ],
+      "bounds_max_m": [
+        0.07641,
+        0.0328,
+        0.12538
+      ],
+      "root_node": {
+        "name": "sickle_iron",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            -0.02041,
+            0.0164,
+            -0.11117
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "hang_point": {
+          "position_m": [
+            0.04549,
+            0.0164,
+            0.04186
+          ],
+          "axis_y": [
+            0.1492,
+            0.0,
+            0.9888
+          ],
+          "axis_z": [
+            -0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            -0.05141,
+            0.0164,
+            0.12538
+          ],
+          "axis_y": [
+            -0.9933,
+            -0.0,
+            0.1152
+          ],
+          "axis_z": [
+            -0.1152,
+            -0.0,
+            -0.9933
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.235,
+      "signed_volume_m3": 9.2005e-05
+    },
+    {
+      "file": "models/sickle_knife.glb",
+      "purpose": "Sickle-shaped iron knife 0.222 m (R form; default harvest/leaf-cutting prop). HARVEST-001 prop swap.",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 132,
+      "triangle_budget": 180,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 88,
+        "HAL_IRON_nonmetal": 44
+      },
+      "triangles_godot_import": 132,
+      "triangles_blender_reimport": 132,
+      "vertices": 164,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.222,
+        "height": 0.032,
+        "depth": 0.0499
+      },
+      "bounds_min_m": [
+        -0.111,
+        0.0,
+        -0.02493
+      ],
+      "bounds_max_m": [
+        0.111,
+        0.032,
+        0.02493
+      ],
+      "root_node": {
+        "name": "sickle_knife",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            -0.068,
+            0.016,
+            -0.01107
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "hang_point": {
+          "position_m": [
+            0.0849,
+            0.016,
+            0.01348
+          ],
+          "axis_y": [
+            0.9757,
+            0.0,
+            0.2191
+          ],
+          "axis_z": [
+            -0.0,
+            1.0,
+            -0.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            0.111,
+            0.016,
+            0.02493
+          ],
+          "axis_y": [
+            0.3853,
+            0.0,
+            0.9228
+          ],
+          "axis_z": [
+            -0.9228,
+            -0.0,
+            0.3853
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.168,
+      "signed_volume_m3": 6.3927e-05
+    },
+    {
+      "file": "models/chisel_iron.glb",
+      "purpose": "Iron chisel 0.15 m with a wooden handle (woodworking chisels, HAL-S1 p. 39, E; form R).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 88,
+      "triangle_budget": 120,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 28,
+        "HAL_IRON_nonmetal": 60
+      },
+      "triangles_godot_import": 88,
+      "triangles_blender_reimport": 88,
+      "vertices": 120,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.15,
+        "height": 0.0249,
+        "depth": 0.0249
+      },
+      "bounds_min_m": [
+        -0.075,
+        0.0,
+        -0.01247
+      ],
+      "bounds_max_m": [
+        0.075,
+        0.02494,
+        0.01247
+      ],
+      "root_node": {
+        "name": "chisel_iron",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "edge_center": {
+          "position_m": [
+            0.075,
+            0.01247,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "position_m": [
+            -0.041,
+            0.01247,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.085,
+      "signed_volume_m3": 4.0728e-05
+    },
+    {
+      "file": "models/needle_set.glb",
+      "purpose": "One iron and two bronze eyed needles on a bone pin-cushion strip, 0.10 m (R composition).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 92,
+      "triangle_budget": 120,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 16,
+        "HAL_IRON_bronze": 32,
+        "HAL_IRON_nonmetal": 44
+      },
+      "triangles_godot_import": 92,
+      "triangles_blender_reimport": 92,
+      "vertices": 116,
+      "materials": 3,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_bronze",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.1,
+        "height": 0.0066,
+        "depth": 0.02
+      },
+      "bounds_min_m": [
+        -0.05,
+        0.0,
+        -0.01
+      ],
+      "bounds_max_m": [
+        0.05,
+        0.00655,
+        0.01
+      ],
+      "root_node": {
+        "name": "needle_set",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            0.0,
+            0.0026,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            0.045,
+            0.0056,
+            -0.0055
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.016,
+      "signed_volume_m3": 7.7442e-06
+    },
+    {
+      "file": "models/awl_bone.glb",
+      "purpose": "Bone awl 0.105 m (bone/antler awls, HAL-S1 p. 39, E; form R).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 46,
+      "triangle_budget": 100,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_nonmetal": 46
+      },
+      "triangles_godot_import": 46,
+      "triangles_blender_reimport": 46,
+      "vertices": 72,
+      "materials": 1,
+      "material_names": [
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.105,
+        "height": 0.0156,
+        "depth": 0.017
+      },
+      "bounds_min_m": [
+        -0.0525,
+        0.0,
+        -0.00849
+      ],
+      "bounds_max_m": [
+        0.0525,
+        0.0156,
+        0.00849
+      ],
+      "root_node": {
+        "name": "awl_bone",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            -0.0205,
+            0.0078,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            0.0525,
+            0.0078,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.016,
+      "signed_volume_m3": 8.4786e-06
+    },
+    {
+      "file": "models/awl_antler_handle.glb",
+      "purpose": "Iron awl point in an antler handle, 0.145 m (antler handles, HAL-S1 p. 39, E; form R).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 74,
+      "triangle_budget": 100,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_iron": 14,
+        "HAL_IRON_nonmetal": 60
+      },
+      "triangles_godot_import": 74,
+      "triangles_blender_reimport": 74,
+      "vertices": 104,
+      "materials": 2,
+      "material_names": [
+        "HAL_IRON_iron",
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.145,
+        "height": 0.0231,
+        "depth": 0.0231
+      },
+      "bounds_min_m": [
+        -0.0725,
+        0.0,
+        -0.01155
+      ],
+      "bounds_max_m": [
+        0.0725,
+        0.0231,
+        0.01155
+      ],
+      "root_node": {
+        "name": "awl_antler_handle",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            -0.0295,
+            0.01155,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            0.0725,
+            0.01155,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.069,
+      "signed_volume_m3": 3.4659e-05
+    },
+    {
+      "file": "models/whetstone.glb",
+      "purpose": "Elongated sandstone whetstone 0.118 m with a hanging hole (whetstones common at Bylany-culture sites, HAL-S1 pp. 56-58, E; size per brief, form R).",
+      "rest_pose": "REST: lying flat on the floor, long axis on X, working end +X, cutting edge / point side towards +Z; origin = bounding-box base centre",
+      "triangles": 92,
+      "triangle_budget": 100,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_nonmetal": 92
+      },
+      "triangles_godot_import": 92,
+      "triangles_blender_reimport": 92,
+      "vertices": 136,
+      "materials": 1,
+      "material_names": [
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.1183,
+        "height": 0.0176,
+        "depth": 0.025
+      },
+      "bounds_min_m": [
+        -0.05915,
+        0.0,
+        -0.0125
+      ],
+      "bounds_max_m": [
+        0.05915,
+        0.0176,
+        0.0125
+      ],
+      "root_node": {
+        "name": "whetstone",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {},
+      "anchors": {
+        "grip": {
+          "position_m": [
+            0.01115,
+            0.0088,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "hang_point": {
+          "position_m": [
+            -0.05235,
+            0.0088,
+            0.0
+          ],
+          "axis_y": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "tip": {
+          "position_m": [
+            0.05915,
+            0.0088,
+            0.0
+          ],
+          "axis_y": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": 0.101,
+      "signed_volume_m3": 4.3883e-05
+    },
+    {
+      "file": "models/quern_saddle.glb",
+      "purpose": "Saddle quern: flat rectangular-oval lower stone 0.50 x 0.30 m and a lens-shaped pebble rubber dia. 0.15 m as child node `rubber` (HAL-S1 p. 35, E; sizes per brief, R). No rotary/Greek-type quern.",
+      "rest_pose": "REST: lower stone on the floor, long axis on Z (stroke direction); rubber child at rub_start",
+      "triangles": 240,
+      "triangle_budget": 400,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_nonmetal": 240
+      },
+      "triangles_godot_import": 240,
+      "triangles_blender_reimport": 240,
+      "vertices": 192,
+      "materials": 1,
+      "material_names": [
+        "HAL_IRON_nonmetal"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.2971,
+        "height": 0.1605,
+        "depth": 0.4952
+      },
+      "bounds_min_m": [
+        -0.14855,
+        0.0,
+        -0.24759
+      ],
+      "bounds_max_m": [
+        0.14855,
+        0.1605,
+        0.24759
+      ],
+      "root_node": {
+        "name": "quern_saddle",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {
+        "rubber": {
+          "parent": "quern_saddle",
+          "local_translation": [
+            0.0,
+            0.1005,
+            -0.13
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "local_scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "anchors": {
+        "kneel_spot": {
+          "position_m": [
+            0.0,
+            0.0,
+            -0.42
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rub_end": {
+          "position_m": [
+            0.0,
+            0.1005,
+            0.13
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rub_start": {
+          "position_m": [
+            0.0,
+            0.1005,
+            -0.13
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": null,
+      "signed_volume_m3": 0.013468
+    },
+    {
+      "file": "models/toolrack_set.glb",
+      "purpose": "Dressing set for TOOLRACK-001: axe_socketed_iron, axe_winged_iron, sickle_knife and whetstone hung on two wall pegs (child node `wall_pegs` = the pegs, hide it when the host rack supplies pegs).",
+      "rest_pose": "REST: origin = wall base (wall plane at Z=0, floor at Y=0); tools hang towards +Z",
+      "triangles": 852,
+      "triangle_budget": 900,
+      "within_budget": true,
+      "triangles_per_material": {
+        "HAL_IRON_nonmetal": 492,
+        "HAL_IRON_iron": 268,
+        "HAL_IRON_bronze": 92
+      },
+      "triangles_godot_import": 852,
+      "triangles_blender_reimport": 852,
+      "vertices": 1136,
+      "materials": 3,
+      "material_names": [
+        "HAL_IRON_nonmetal",
+        "HAL_IRON_iron",
+        "HAL_IRON_bronze"
+      ],
+      "textures": [
+        {
+          "name": "hal_iron_atlas",
+          "width": 512,
+          "height": 512,
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.8735,
+        "height": 0.5763,
+        "depth": 0.1671
+      },
+      "bounds_min_m": [
+        -0.50913,
+        1.00377,
+        0.0
+      ],
+      "bounds_max_m": [
+        0.36435,
+        1.58012,
+        0.16712
+      ],
+      "root_node": {
+        "name": "toolrack_set",
+        "has_TRS": false
+      },
+      "child_mesh_nodes": {
+        "wall_pegs": {
+          "parent": "toolrack_set",
+          "local_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "local_scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "anchors": {
+        "peg_L": {
+          "position_m": [
+            -0.22,
+            1.512,
+            0.085
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "peg_R": {
+          "position_m": [
+            0.22,
+            1.512,
+            0.085
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "wall_base": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "axis_y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "axis_z": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "estimated_mass_kg_generator": null,
+      "signed_volume_m3": 0.003569
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_unique_material_names": [
+    "HAL_IRON_iron (metallic 0.4)",
+    "HAL_IRON_bronze (metallic 0.55)",
+    "HAL_IRON_nonmetal (metallic 0.0; wood, leather, bone, antler, thong, stone)"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "hal_iron_atlas",
+      "file": "source/textures/hal_iron_atlas.png",
+      "width": 512,
+      "height": 512,
+      "role": "base colour (sRGB), embedded once per GLB; original procedural"
+    }
+  ],
+  "budgets": {
+    "per_model": {
+      "models/knife_iron_short.glb": "158/200",
+      "models/knife_sheath.glb": "82/150",
+      "models/axe_socketed_iron.glb": "156/300",
+      "models/axe_winged_iron.glb": "196/300",
+      "models/axe_socketed_bronze_old.glb": "168/300",
+      "models/sickle_iron.glb": "152/200",
+      "models/sickle_knife.glb": "132/180",
+      "models/chisel_iron.glb": "88/120",
+      "models/needle_set.glb": "92/120",
+      "models/awl_bone.glb": "46/100",
+      "models/awl_antler_handle.glb": "74/100",
+      "models/whetstone.glb": "92/100",
+      "models/quern_saddle.glb": "240/400",
+      "models/toolrack_set.glb": "852/900"
+    },
+    "all_models_one_each_triangles": 2528,
+    "states": "no alternate states; quern `rubber` and toolrack `wall_pegs` are child nodes (move / hide)",
+    "repeated_instance_demo": {
+      "preview": "previews/instances_demo.png",
+      "instances": "8 household kits x 8 models (knife, socketed axe, sickle_knife, whetstone, needles, bone awl, chisel, quern) = 64 instances",
+      "triangles": 8032,
+      "materials": 3,
+      "textures": "1 atlas 512x512 (embedded per GLB file)"
+    }
+  },
+  "anchor_convention": {
+    "grip": "on the handle axis at the centre of the right hand; +Y along the handle towards the working end, +Z towards the cutting edge (BRONZE-001 axe grip convention). Attach: tool root = hand_R * root_rel_hand_R (checks/contact_check.json; HAL hand rule wrist + hand_dir*0.072 + palm_n*(0.019 + r))",
+    "grip_L": "(axes) second hand lower on the haft; same axes as grip",
+    "tip": "the point; +Y out of the point, +Z = direction the edge faces",
+    "edge_center": "centre of a straight edge; +Y = cutting direction, +Z = blade face normal",
+    "hang_point": "point resting on a peg; +Y = world up when hung, +Z = out of the wall",
+    "belt_attach": "(sheath) back of the belt loop; +Y up, +Z wearer's front; carries a 31.5 deg yaw for belt_side.R",
+    "knife_socket": "(sheath) parent knife_iron_short.glb's root here with identity -> knife seated",
+    "rub_start/rub_end": "(quern) local transform of the `rubber` child at the stroke ends (0.26 m stroke)",
+    "kneel_spot": "(quern) floor point for the worker's knees, +Z facing the stone",
+    "wall_base/peg_L/peg_R": "(toolrack_set) wall plane at floor level; top of each peg (pegs 0.44 m apart)"
+  },
+  "hand_fit_contact": {
+    "hold_work_pose": {
+      "character": "HAL-PERSON-001 r001 person_hal_a.glb (UNMERGED, PR #256)",
+      "clip": "work",
+      "t_s": 0.0,
+      "tools": {
+        "knife_iron_short": {
+          "closest_m": 0.0001,
+          "max_hand_depth_inside_tool_m": 0.0007,
+          "unexpected_intersections": {}
+        },
+        "axe_socketed_iron": {
+          "closest_m": 0.0002,
+          "max_hand_depth_inside_tool_m": 0.012,
+          "unexpected_intersections": {}
+        },
+        "axe_winged_iron": {
+          "closest_m": 0.0002,
+          "max_hand_depth_inside_tool_m": 0.012,
+          "unexpected_intersections": {}
+        },
+        "axe_socketed_bronze_old": {
+          "closest_m": 0.0002,
+          "max_hand_depth_inside_tool_m": 0.012,
+          "unexpected_intersections": {}
+        },
+        "sickle_iron": {
+          "closest_m": 0.0003,
+          "max_hand_depth_inside_tool_m": 0.0003,
+          "unexpected_intersections": {}
+        },
+        "sickle_knife": {
+          "closest_m": 0.0007,
+          "max_hand_depth_inside_tool_m": 0.0,
+          "unexpected_intersections": {}
+        },
+        "chisel_iron": {
+          "closest_m": 0.0012,
+          "max_hand_depth_inside_tool_m": 0.0017,
+          "unexpected_intersections": {}
+        },
+        "needle_set": {
+          "closest_m": 0.0028,
+          "max_hand_depth_inside_tool_m": 0.0,
+          "unexpected_intersections": {}
+        },
+        "awl_bone": {
+          "closest_m": 0.0019,
+          "max_hand_depth_inside_tool_m": 0.0,
+          "unexpected_intersections": {}
+        },
+        "awl_antler_handle": {
+          "closest_m": 0.0003,
+          "max_hand_depth_inside_tool_m": 0.0003,
+          "unexpected_intersections": {}
+        },
+        "whetstone": {
+          "closest_m": 0.0033,
+          "max_hand_depth_inside_tool_m": 0.0,
+          "unexpected_intersections": {}
+        }
+      },
+      "godot_grip_vs_blender_max_dev_m": 4.28826206189115e-06
+    },
+    "sheath_belt_side_R": {
+      "belt_attach_to_belt_side_R_m": 4e-06,
+      "sheath_vs_body_polygons_by_bone": {
+        "pelvis": 12
+      },
+      "seated_knife_vs_body_polygons_by_bone": {
+        "pelvis": 1
+      },
+      "knife_vertices_outside_sheath_below_mouth": "0/77",
+      "godot_belt_attach_dev_m": 1e-05
+    },
+    "chop_halsettle_block": {
+      "axe_socketed_iron": {
+        "impact_t_s": 0.4583,
+        "edge_center_at_impact_gltf": [
+          -0.03,
+          0.4731,
+          0.6868
+        ],
+        "edge_minus_block_top_m": [
+          -0.03,
+          -0.0069,
+          -0.0332
+        ],
+        "max_unexpected_intersections_over_clips_every_3rd_frame": {
+          "thigh.R": 3,
+          "pelvis": 2
+        },
+        "hand_R_closest_m": 0.0003,
+        "hand_L_closest_m": 0.0004
+      },
+      "axe_socketed_bronze_old": {
+        "impact_t_s": 0.4583,
+        "edge_center_at_impact_gltf": [
+          -0.03,
+          0.478,
+          0.6876
+        ],
+        "edge_minus_block_top_m": [
+          -0.03,
+          -0.002,
+          -0.0324
+        ],
+        "max_unexpected_intersections_over_clips_every_3rd_frame": {
+          "thigh.R": 3,
+          "pelvis": 2
+        },
+        "hand_R_closest_m": 0.0003,
+        "hand_L_closest_m": 0.0004
+      },
+      "clip": "BRONZE-001 r001 `chop` retargeted by name onto person_hal_a (rest deviation 0.0 m)",
+      "godot_edge_center_dev_m": 0.00107
+    },
+    "harvest_swap": {
+      "sickle_knife": {
+        "role": "kit",
+        "samples": 60,
+        "closest_hand_vertex_to_tool_m": {
+          "min": 0.0001,
+          "max": 0.0022
+        },
+        "max_hand_vertex_depth_inside_tool_m": 0.0004,
+        "frames_with_unexpected_intersections": 0,
+        "unexpected_bones": [],
+        "tool_min_y_m": 0.3464
+      },
+      "sickle_hafted": {
+        "role": "HARVEST-001 reference",
+        "samples": 60,
+        "closest_hand_vertex_to_tool_m": {
+          "min": 0.0001,
+          "max": 0.0045
+        },
+        "max_hand_vertex_depth_inside_tool_m": 0.0062,
+        "frames_with_unexpected_intersections": 0,
+        "unexpected_bones": [],
+        "tool_min_y_m": 0.3456
+      }
+    },
+    "quern_rub": {
+      "stroke_length_m": 0.26,
+      "gap_min_m": 0.0005,
+      "gap_max_m": 0.0005,
+      "rays_missing_stone_total": 0,
+      "overlapping_triangle_pairs_total": 0
+    }
+  },
+  "metal_readability": {
+    "iron": {
+      "pixels": 10728,
+      "mean_luma_0_255": 72.17
+    },
+    "bronze": {
+      "pixels": 10197,
+      "mean_luma_0_255": 90.04
+    },
+    "iron_darker_than_bronze": true,
+    "note": "Rec.709 luma of the sRGB capture, metal surfaces only (mask pass), same light and camera"
+  },
+  "culling_pixel_compare": {
+    "cull_axe_socketed_iron.png": {
+      "pixels": 947200,
+      "pixels_differing_gt8": 5,
+      "fraction": 5e-06
+    },
+    "cull_knife_iron_short.png": {
+      "pixels": 947200,
+      "pixels_differing_gt8": 73,
+      "fraction": 7.7e-05
+    },
+    "cull_knife_sheath.png": {
+      "pixels": 947200,
+      "pixels_differing_gt8": 0,
+      "fraction": 0.0
+    },
+    "cull_needle_set.png": {
+      "pixels": 947200,
+      "pixels_differing_gt8": 294,
+      "fraction": 0.00031
+    },
+    "cull_quern_saddle.png": {
+      "pixels": 947200,
+      "pixels_differing_gt8": 28,
+      "fraction": 3e-05
+    }
+  },
+  "reference_ids": [
+    "HAL-S1 pp. 35, 39, 41, 42, 52, 55 (fig. 18:6), 56-58 (Venclová ed. 2008)",
+    "HAL-S6 p. 139 (Mangel et al. 2025)",
+    "content/research/hallstatt/README.md §3.9 (claims table and design note)"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-v1/TOOL-001/r001/model.glb": "3ead3d1b92a7e585f7ab73f115b805aea41068ffb937d9d50d0b9a62f1398709",
+    "art/returns/hallstatt-batch1/HAL-PERSON-001/r001/models/person_hal_a.glb": "dd991fc036e582d61cddbee3e84f4363d4176d34e4e73694c7416ef691dfd8f9",
+    "art/returns/economy-batch4/BRONZE-001/r001/models/person_chopping.glb": "13e2976d216b67bf6ccd52ea50679e008e2905266c02fcf9b7bff0c061eb3ada",
+    "art/returns/economy-batch4/BRONZE-001/r001/models/axe_winged_hafted.glb": "0605157aa12c3b9980db87f82a90bbb8ffd87412e04f6873499599093ee5d378",
+    "art/returns/economy-batch4/BRONZE-001/r001/models/knife_bronze.glb": "96fe39120eceb3b4bd8ff99317c6253ae1775dd54e171411fc8b83deb3cf9ede",
+    "art/returns/economy-batch6/HARVEST-001/r001/models/person_harvesting.glb": "f6daa51a5c183ff338c32edea54a36415a6649f538f5c4e34465165ac9be12d9",
+    "art/returns/economy-batch6/HARVEST-001/r001/models/sickle_hafted.glb": "c31db5dc428fd6e79a5dbcee8cce7c1f4e70e3a8510f3bbf662c827ce8e07da5",
+    "art/returns/economy-batch10/TOOLRACK-001/r001/models/tool_rack_empty.glb": "ae016472162c9978f6baf0ce6e4586a7f6daeff265787d7d92800cba01325923",
+    "art/returns/hallstatt-batch1/HAL-SETTLE-001/r001/models/chopping_block.glb": "dbf10f23c13ac0b3c42f97d827bc3933e33139a4b17a4fe622554fb8c5c95ea1",
+    "fixture copy used: chopping_block_halsettle.glb (must equal the 2d064c9 blob)": "dbf10f23c13ac0b3c42f97d827bc3933e33139a4b17a4fe622554fb8c5c95ea1"
+  },
+  "fixture_refs": {
+    "518779f": "main-line HEAD of the work clone",
+    "c3effde": "origin/art/hal-person-001-r001 (PR #256, OPEN, unmerged)",
+    "9ce2dc1": "origin/art/bronze-001-r001",
+    "a52fbb9": "origin/art/harvest-001-r001",
+    "a00aeeb": "origin/art/toolrack-001-r001",
+    "2d064c9": "origin/art/hal-settle-001-r001 (PR #262, OPEN, unmerged)",
+    "7d3eb32": "origin/art/lt-irontool-001-r001 (pipeline template)"
+  },
+  "parts_and_uncertainties": [
+    "Tool types and the short-knife limit are E; every shape, haft, binding and size is R (game-fit).",
+    "Iron sickle is rare (HAL-S6 p. 139): one per scene at most, optional.",
+    "Bronze heirloom axe: worn bronze colour, never green patina (an in-use tool).",
+    "Sheath leather, needle cushion, haft woods and thong bindings are organic and not preserved: R.",
+    "Hold poses use the UNMERGED HAL-PERSON-001 r001 person_hal_a (PR #256); the chop clip is BRONZE-001's, retargeted by bone name (identical skeleton); the HAL-SETTLE-001 chopping block is from unmerged PR #262 (2d064c9).",
+    "Closed fist sinks up to 12 mm into the 32 mm axe hafts and 0.7 mm into the knife grip (the fixture hand is a fixed fist, not posed per tool).",
+    "The HAL-PERSON garment already models a knife at the right hip; the sheath overlaps the pelvis mesh in 12 polygons there. Use either the garment knife or knife_sheath, not both.",
+    "The fixture has no kneel/grind clip: quern_kneel_scale shows a standing person at kneel_spot for scale only."
+  ],
+  "own_work_license": "CC BY 4.0 (museum LICENSE-ASSETS.md; original project work, incorporated_resources [])",
+  "incorporated_resources": [],
+  "deviations": [
+    "Extra anchors: grip_L and hang_point on the axes, hang_point on sickles and whetstone, grip on needle_set, awls and whetstone; chisel uses edge_center.",
+    "toolrack_set pegs are 0.44 m apart; TOOLRACK-001 slot_sickle/slot_spare are 0.32 m apart, so no rack-fit demo was made; hide `wall_pegs` when hanging the set on the TOOLRACK-001 rack.",
+    "TOOL-001 (LBA fixture) is exported normalised to 1.0 m; shown labelled 'scale only, not true size'."
+  ]
+}

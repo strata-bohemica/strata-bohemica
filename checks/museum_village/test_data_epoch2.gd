@@ -95,4 +95,29 @@ func _init() -> void:
 	var text: Dictionary = st.get("text", {})
 	t.ok(str(text.get("cs", "")) != "" and str(text.get("en", "")) != "", "the real transition carries the destination epoch's text in cs and en")
 
+
+	# SB-077: the woodworking craft holds the imported iron axe, by its grip anchor, in the chop clips.
+	# Mesh contact is measured in the asset's own checks (asset.json hand_fit_contact / checks/contact_check.json):
+	# axe_winged_iron closest 0.0002 m, max hand depth inside the tool 0.012 m, with the same BRONZE-001 grip convention.
+	var wood: Dictionary = {}
+	for hid in all.occupied:
+		if str(all.occupied[hid].craft.id) == "woodworking":
+			wood = all.occupied[hid].craft
+	t.ok(not wood.is_empty(), "epoch 2 has a woodworking craft")
+	if not wood.is_empty():
+		var axe: Dictionary = {}
+		for p in wood.props:
+			if str(p.id) == "axe":
+				axe = p
+		t.eq(str(axe.get("asset", "")), "HAL-IRON-001/axe_winged_iron", "woodworking holds the imported iron axe")
+		t.eq(str(axe.get("grip", "")), "grip", "the iron axe is attached via its GLB grip node")
+		var assets: Dictionary = Schema.load_json("res://museum/data/assets.json")
+		var m: Dictionary = (assets.get("HAL-IRON-001", {}) as Dictionary).get("models", {}).get("axe_winged_iron", {})
+		t.ok(m.has("anchors") and (m.anchors as Dictionary).has("grip"), "assets.json has the iron axe grip anchor")
+		var clips := []
+		for r in axe.get("held", []):
+			clips.append(str(r.get("clip", "")))
+		t.ok(clips.has("chop"), "the axe is held during the chop clip")
+		t.eq(str((axe.get("held", [{}])[0]).get("node", "")), "axe_hold", "the axe is held at the axe_hold hand node")
+
 	quit(t.finish("data_epoch2"))
