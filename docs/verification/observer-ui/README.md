@@ -10,8 +10,10 @@ plans or studio material are included.
 | `web-1280-en-help.png` | Web export: Help popover with the real camera controls and keyboard shortcuts |
 | `web-1280-en-card.png` | Web export: the existing object card in the new theme |
 | `web-1280-cs-card.png` | Web export: the same card in Czech after the `C` key |
+| `web-1280-en-card-help.png` | Web export: clicking Help closes the open card and opens Help (review fix) |
 | `web-390-en-overview.png` | Web export, 390×844 at DPR 2: phone layout (two-row dock, cycling speed, mute only) |
 | `web-390-en-settings.png` | Web export, phone: Settings popover and touch targets |
+| `web-390-en-card-settings.png` | Web export, phone: tapping Settings closes the open card (review fix) |
 | `native-1280-en-detail.png` | Native run, 1280×720: the object viewer above the HUD |
 | `native-780-en-overview.png` | Native run, 780×488: two-row dock and the epoch switch on its second row |
 | `native-320-cs-overview.png` | Native run, 320×568 Czech: no horizontal overflow, all controls reachable |
