@@ -7,6 +7,9 @@ const I18n = preload("res://museum/core/i18n.gd")
 const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const WeatherToggle = preload("res://museum/ui/weather_toggle.gd")
 
+signal settings_requested
+signal help_requested
+
 var identity: PanelContainer
 var title_label: Label
 var subtitle_label: Label
@@ -80,13 +83,13 @@ func _init() -> void:
 	help_button.custom_minimum_size = Vector2(44, 44)
 	help_button.tooltip_text = I18n.tr_("ui.help", "en")
 	help_button.focus_mode = Control.FOCUS_NONE
-	help_button.pressed.connect(open_help)
+	help_button.pressed.connect(func(): help_requested.emit())
 	id_row.add_child(help_button)
 
 	settings_button = Button.new()
 	settings_button.custom_minimum_size = Vector2(0, 44)
 	settings_button.focus_mode = Control.FOCUS_NONE
-	settings_button.pressed.connect(open_settings)
+	settings_button.pressed.connect(func(): settings_requested.emit())
 	add_child(settings_button)
 
 	help_popover = PanelContainer.new()

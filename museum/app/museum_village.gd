@@ -69,6 +69,7 @@ var weather_toggle                 # ui/weather_toggle.gd, inside the Settings p
 var observer                       # ui/observer_overlay.gd: identity, help and settings
 var theme: Theme
 var _observer_lang := ""
+var _epoch_has_room := true
 var light                          # view/light_view.gd: which fires are on and cast shadows (SB-017)
 var detail_state: Dictionary = ObjectView.closed()
 var orbit_yaw := deg_to_rad(20.0)
@@ -188,6 +189,8 @@ func _build_world() -> void:
 	observer = ObserverOverlay.new()
 	observer.theme = theme
 	observer.z_index = 50
+	observer.settings_requested.connect(open_settings)
+	observer.help_requested.connect(open_help)
 	layer.add_child(observer)
 	hud = observer.status_label
 	weather_toggle = observer.weather
@@ -247,8 +250,10 @@ func apply_layout(size: Vector2) -> void:
 	time_bar.position = layout.playback.position
 	time_bar.size = layout.playback.size
 	var epoch_rect: Rect2 = layout.epoch
-	epoch_dock.position = epoch_rect.position
-	epoch_dock.size = epoch_rect.size
+	_epoch_has_room = epoch_rect.size.x > 0.0
+	if _epoch_has_room:
+		epoch_dock.position = epoch_rect.position
+		epoch_dock.size = epoch_rect.size
 	observer.apply_layout(layout, size)
 	_fit_hud()
 
@@ -311,6 +316,8 @@ func select(id: int) -> void:
 	else:
 		_update_card(true)
 		card_panel.scroll_to_top()               # another homestead's card starts at its top
+	if observer != null:
+		apply_layout(get_viewport().get_visible_rect().size)
 
 func open_settings() -> void:
 	if detail_state.open:
@@ -366,6 +373,7 @@ func open_detail() -> void:
 	object_stage.show_model(str(detail.model))
 	card_panel.visible = false                  # the viewer takes its place; Back brings the card back
 	_show_detail()
+	apply_layout(get_viewport().get_visible_rect().size)
 
 func detail_go(id: String) -> void:
 	detail_state = ObjectView.go(detail_state, current_detail(), id)
@@ -377,6 +385,7 @@ func close_detail() -> void:
 	object_stage.set_active(false)
 	if selected != 0:
 		_update_card(true)
+	apply_layout(get_viewport().get_visible_rect().size)
 
 func _show_detail() -> void:
 	var detail := current_detail()
@@ -573,7 +582,7 @@ func _refresh(delta: float) -> void:
 	time_bar.speed_cycle_button.visible = narrow and not detail_state.open
 	weather_toggle.sync(weather.enabled, weather.quality, lang)
 	observer.refresh_popover()
-	epoch_dock.visible = not detail_state.open and epoch_dock.size.x > 0.0
+	epoch_dock.visible = not detail_state.open and _epoch_has_room and (not card_panel.visible or not narrow)
 	epoch_dock.sync(epoch_id, transition.get("state", {}), lang)
 	_fit_hud()
 

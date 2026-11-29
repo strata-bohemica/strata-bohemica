@@ -32,8 +32,8 @@ godot --headless --path . --export-release "Web" build/web/index.html
 node checks/web_audio/check_output.mjs build/web
 ```
 
-Results on 2026-11-29: full suite `exit 0` (19 test files, including `observer_layout`, `ui` 1684 assertions and
-`guards` 24 assertions); web UI check `ALL PASS` (canvas CSS/backing sizes at DPR 1 and 2, no page or console errors);
+Results on 2026-11-29: full suite `exit 0` (19 test files, including `observer_layout` 270 assertions, `ui` 1682 assertions and
+`guards` 26 assertions); web UI check `ALL PASS` (canvas CSS/backing sizes at DPR 1 and 2, no page or console errors);
 web audio check `ALL PASS` (AudioContext running after the first click, ambient, UI tone at 1.0/0.5/0, 12 dB step,
 silent at 0, 29/29 buffer sources reached the destination).
 

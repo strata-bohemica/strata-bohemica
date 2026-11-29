@@ -70,6 +70,22 @@ func _initialize() -> void:
 			else:
 				t.ok(app.time_bar.speed_buttons[0].visible, "%s: desktop keeps x1/x10/x40" % tag)
 
+	# a card at 780 leaves no room for the epoch switch: it must hide, not jump to (0, 0), also after a language change
+	root.size = Vector2i(780, 488)
+	await process_frame
+	app.apply_layout(Vector2(780, 488))
+	app.select(app.focus_ids[0])
+	await process_frame
+	var epoch_before: Rect2 = app.epoch_dock.get_global_rect()
+	app.toggle_language()
+	await process_frame
+	await process_frame
+	t.ok(not app.epoch_dock.visible, "observer_layout 780 card: the epoch switch hides instead of being pinned to the corner (%s)" % epoch_before)
+	app.select(0)
+	app.apply_layout(Vector2(780, 488))
+	await process_frame
+	t.ok(app.epoch_dock.visible, "observer_layout 780 overview: the epoch switch comes back")
+
 	# DPR 1 and 2 at a desktop and a phone: the same CSS layout, no overflow
 	for vp in [Vector2(1280, 720), Vector2(390, 844)]:
 		for dpr in [1.0, 2.0]:

@@ -144,13 +144,22 @@ func _observer_guards(t) -> void:
 	await process_frame
 	t.ok(not app.observer.has_open_popover() and app.selected == 0, "observer: a click outside closes the popover without selecting")
 
-	# a card opens only after the popover is closed; opening Settings closes the card (the two are mutually exclusive)
+	# the real buttons close a card (the popover and the card are mutually exclusive)
 	app.select(app.focus_ids[0])
 	await process_frame
 	t.ok(app.card_panel.visible, "observer: a homestead opens its card")
-	app.open_settings()
+	_click_mouse(app.observer.help_button.get_global_rect().get_center())
 	await process_frame
-	t.ok(app.selected == 0 and not app.card_panel.visible and app.observer.settings_popover.visible, "observer: Settings closes the card")
+	t.ok(app.selected == 0 and not app.card_panel.visible and app.observer.help_popover.visible, "observer: a click on Help closes the card")
+	app.observer.close_popover()
+	root.size = Vector2i(390, 844)
+	app.apply_layout(Vector2(390, 844))
+	app.select(app.focus_ids[0])
+	await process_frame
+	t.ok(app.card_panel.visible and app.observer.settings_button.visible, "observer: a phone card leaves Settings reachable")
+	_click_mouse(app.observer.settings_button.get_global_rect().get_center())
+	await process_frame
+	t.ok(app.selected == 0 and not app.card_panel.visible and app.observer.settings_popover.visible, "observer: a click on Settings closes the card")
 	app.observer.close_popover()
 	root.remove_child(app)
 	app.free()
