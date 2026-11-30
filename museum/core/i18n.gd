@@ -28,6 +28,6 @@ static func pick(value: Variant, lang: String) -> String:
 static func keys(lang: String) -> Array:
 	return _table(lang).keys()
 
-## The language a first start should use: Czech for a Czech locale, otherwise English.
+## The language a first start should use: Czech (the museum is a Czech project; visitors can switch to English in the UI).
 static func default_lang() -> String:
-	return "cs" if OS.get_locale_language() == "cs" else "en"
+	return "cs"

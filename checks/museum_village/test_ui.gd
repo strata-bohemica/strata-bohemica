@@ -56,6 +56,7 @@ func _initialize() -> void:
 		for st in ["E", "R", "F"]:
 			t.ok(I18n.tr_("ui.status.%s" % st, lang) != "ui.status.%s" % st, "%s: status %s has a name" % [lang, st])
 	t.eq(I18n.tr_("ui.nonexistent", "cs"), "ui.nonexistent", "a missing key shows the key")
+	t.eq(I18n.default_lang(), "cs", "a first start defaults to Czech")
 	t.eq(I18n.pick({"cs": "ahoj", "en": "hello"}, "cs"), "ahoj", "pick chooses the language")
 	t.eq(I18n.pick({"en": "hello"}, "cs"), "hello", "pick falls back to English")
 
@@ -131,6 +132,7 @@ func _initialize() -> void:
 	app.weather.enabled = false               # the clear light of the day (SB-015 weather off, not saved)
 	for i in range(3):
 		await process_frame
+	t.eq(app.lang, "cs", "a loaded app starts in Czech, before any language choice")
 	app.paused = true
 	app.lang = "en"
 	for id in app.focus_ids:
