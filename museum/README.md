@@ -368,8 +368,9 @@ captured before the refactor.
 
 Epoch 2 (Ha C, SB-076–SB-079): the five homesteads use the new **HOUSE-006** (8.4 × 4.7 m, two rooms, central ridge partition,
 pebble hearth; derived from the HOUSE-005 generator after Hradiště u Písku, R/F). The walkers use **HAL-PERSON-001** (generic walk,
-idle, rest and work clips); the craft and sleeping poses keep their existing skins as the documented fallback, because the Ha C person
-does not carry the craft-specific clips. The village also carries a class-F **memory layer**: two barrows (`HAL-BURIAL-001`, within the
+idle, rest and work clips; clothing, belt knife and cloak, with the delivery's empty ornament attachment points but no separate ornament
+meshes — `HAL-ADORN-001` remains a gap). The craft and sleeping poses keep their existing epoch-1 craft skins as the documented fallback,
+because the Ha C person does not carry the craft-specific clips. The village also carries a class-F **memory layer**: two barrows (`HAL-BURIAL-001`, within the
 South Bohemian 20 m / 2 m limits) and decayed/overgrown LBA house states (`HAL-INTERVAL-001`) on the seven abandoned platforms. The
 Ha C iron tools are in `HAL-IRON-001`; the woodworking craft visibly uses the imported iron axe, and its hand contact is measured in
 `checks/museum_village/test_data_epoch2.gd`. All new asset provenance is in `assets/<ID>/r001/PROVENANCE.md`.

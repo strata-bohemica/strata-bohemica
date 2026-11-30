@@ -2,7 +2,7 @@
 
 **Status of all output:**
 - It is a **provisional_reconstruction**, with `scale_basis = project_fit` and `physical_dimensions_m` set to **null**.
-- The licence is **unselected** (original project work); choosing one is a manager decision.
+- **Licence:** CC BY 4.0 under the museum `LICENSE-ASSETS.md` (original project work; the studio unselected note is superseded). Incorporated third-party resources: none.
 - No historical approval is implied. Technical completion and historical acceptance are separate decisions.
 
 **Preview label:** "Interval: new farms on old land — Late Bronze Age to Hallstatt (Bylany culture)".
@@ -69,3 +69,7 @@ The following do not appear in any output:
 - any LBA structure still standing in the HAL scene. From `State_Grassed` on, nothing of the LBA house is visible above the turf.
 - a migration or conquest story;
 - a calendar date on screen, other than the scene labels.
+
+## Museum use (SB-079)
+
+The barrow and the house states are reconstructions (R) as assets. In the Ha C scene they are used as a **class-F memory layer**: the choice, placement and interpretation are fiction; no claim is made about a burial ground at Březnice.

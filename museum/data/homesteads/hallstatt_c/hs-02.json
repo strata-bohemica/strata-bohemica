@@ -20,12 +20,12 @@
   "bed": {
     "model": "SLEEP-001/bed_straw",
     "pos": [
-      2.5,
+      2.0,
       0.0,
-      1.55
+      0.8
     ],
     "yaw_deg": 0.0,
-    "note": "F: no sleeping place is known for these houses. HOUSE-006 south room: the bed lies along X in the southern room, away from the central partition, hearth and door."
+    "note": "F: no sleeping place is known for these houses. HOUSE-006 south room: the bed lies along X, clear of the central partition at x=0.5, the hearth in the north room and the door path at z=1.9."
   },
   "walker": "HAL-PERSON-001/person_hal_a",
   "sleeper": "SLEEP-001/person_sleep",

@@ -38,6 +38,7 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		barrow.position = Vector3(float(b.pos[0]), terrain.height_at(float(b.pos[0]), float(b.pos[1])), float(b.pos[1]))
 		barrow.rotation.y = deg_to_rad(float(b.yaw_deg))
 		barrow.scale = Vector3.ONE * float(b.scale)
+		barrow.visible = true
 		add_child(barrow)
 		barrows.append(barrow)
 	for p in village.get("abandoned_platforms", []):
@@ -54,8 +55,9 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		if lba is Node3D:
 			lba.visible = false
 		trace.position = Vector3(float(p.pos[0]), terrain.height_at(float(p.pos[0]), float(p.pos[1])), float(p.pos[1]))
-		trace.rotation.y = 0.0
+		trace.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
 		trace.scale = Vector3.ONE
+		trace.visible = true
 		add_child(trace)
 		traces.append(trace)
 	for h in village.houses:

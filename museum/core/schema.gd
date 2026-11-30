@@ -165,6 +165,8 @@ static func validate_village(d: Dictionary) -> PackedStringArray:
 		_need(p, ["pos", "orig_house_id", "note"], "abandoned platform", errors)
 		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed"]:
 			errors.append("abandoned platform: unknown state '%s'" % p.state)
+	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
+		errors.append("village: a memory layer needs memory_class \"F\"")
 	for b in d.get("barrows", []):
 		_need(b, ["asset", "pos", "yaw_deg", "scale", "note"], "barrow", errors)
 		if b is Dictionary and b.has("scale") and float(b.scale) <= 0.0:

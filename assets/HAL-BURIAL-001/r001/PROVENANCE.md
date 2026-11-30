@@ -65,3 +65,7 @@ contents modelled). Barrows are low (1.2 m fresh, 0.5 m memory); no Großmugl-ty
 Copies were taken with `git show <rev>:<path>` into the scratch dir; the copies hash identically
 (`checks/input_hashes.json`). HAL-WAGON-001 `wagon_dismantled` has no branch in the clone (and the network was
 unavailable during this run), so it is **not** used; previews show a labelled footprint helper box at `wagon_spot`.
+
+## Museum use (SB-079)
+
+The barrow and the house states are reconstructions (R) as assets. In the Ha C scene they are used as a **class-F memory layer**: the choice, placement and interpretation are fiction; no claim is made about a burial ground at Březnice.

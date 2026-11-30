@@ -13,7 +13,7 @@ museum; no private studio paths or materials.
 
 ## Evidence
 
-- `checks/museum_village/test_data_epoch2.gd` — **170 assertions**: HOUSE-006 model and anchors, Ha C walkers, all five
+- `checks/museum_village/test_data_epoch2.gd` — **204 assertions**: HOUSE-006 model and anchors, Ha C walkers, all five
   `HAL-IRON-001` tools and their South Bohemian analogy note, the two barrows inside the 20 m / 2 m limits, the seven
   abandoned platforms with `HAL-INTERVAL-001` states.
 - Full `checks/museum_village/run.sh` on the final head: **exit 0** (all suites).
@@ -21,6 +21,7 @@ museum; no private studio paths or materials.
   12.6 s and rendered at **59.7 fps** (1280×720). Headless SwiftShader is not used as a performance result.
 - Web Playwright: canvas/CSS sizes at DPR 1 and 2, no page or console errors.
 
-Limits: the Ha C person supplies the generic walk/idle/rest/work clips; the craft-specific and sleeping poses keep the
-existing PERSON r002 skins as the documented fallback. The barrow and platform states are a class-F memory layer, not a
-claim about a burial ground at Březnice.
+Limits: the Ha C person supplies the generic walk/idle/rest/work clips and clothing; separate ornament meshes are not in
+the delivered asset (`HAL-ADORN-001` remains a gap). The craft-specific and sleeping poses keep the existing epoch-1
+skins as the documented fallback. The barrow and platform states are a class-F memory layer (their asset geometry is R),
+not a claim about a burial ground at Březnice.

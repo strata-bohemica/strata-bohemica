@@ -101,7 +101,13 @@ func _init() -> void:
 		var hs: Dictionary = all.occupied[int(h.id)].homestead
 		t.ok(str(hs.house.model).begins_with("HOUSE-006/"), "house %d uses HOUSE-006 (%s)" % [int(h.id), hs.house.model])
 		t.ok(Catalogue.has_model(str(hs.house.model)), "house %d model exists in the catalogue" % int(h.id))
-		t.ok(Vector2(hs.bed.pos[0], hs.bed.pos[2]).length() < 5.0, "house %d bed stays inside the house footprint" % int(h.id))
+		var bed_c := Vector2(float(hs.bed.pos[0]), float(hs.bed.pos[2]))
+		var bed_half := Vector2(1.025, 0.41)       # SLEEP-001/bed_straw, measured
+		var door := Catalogue.anchor(str(hs.house.model), "door_inside")
+		var door_p := Vector2(float(door.pos.x), float(door.pos.z))
+		t.ok(absf(bed_c.x - door_p.x) > bed_half.x or absf(bed_c.y - door_p.y) > bed_half.y, "house %d bed does not block the door path" % int(h.id))
+		t.ok(bed_c.x - bed_half.x >= 0.5 + 0.05 and bed_c.x + bed_half.x <= 4.2 - 0.05, "house %d bed stays in the south room east of the partition" % int(h.id))
+		t.ok(absf(bed_c.y) + bed_half.y <= 2.35 - 0.05, "house %d bed stays inside the long walls" % int(h.id))
 
 	# SB-078: the walkers are the Hallstatt person; the craft and sleeping poses remain the documented fallback.
 	for h in houses:
@@ -117,11 +123,19 @@ func _init() -> void:
 		person = Schema.load_json("res://assets/HAL-PERSON-001/r001/asset.json")
 		for clip in ["walk", "idle", "rest", "work", "carry_walk"]:
 			t.ok(Catalogue.clip_lengths(str(hs.walker)).has(clip), "HAL-PERSON walker has the %s clip" % clip)
-		t.ok(Catalogue.anchor(str(hs.walker), "carry_anchor") != null, "HAL-PERSON walker keeps the carry anchor")
-		t.ok(not (person.get("contacts", {}) as Dictionary).is_empty(), "HAL-PERSON has measured garment contacts")
+		t.ok(not Catalogue.anchor(str(hs.walker), "carry_anchor").is_empty(), "HAL-PERSON walker keeps the carry anchor")
+		var contacts: Dictionary = person.get("contacts", {})
+		var worst: Dictionary = contacts.get("garment_crossing_worst_mm", {})
+		t.ok(not worst.is_empty(), "HAL-PERSON has measured garment contacts")
+		for variant in worst:
+			for key in worst[variant]:
+				if key.contains("_mm") or key.contains("t_s"):
+					continue
+				t.ok(float(worst[variant][key]) <= 0.0, "HAL-PERSON %s: %s has no garment crossing (%.3f mm)" % [variant, key, float(worst[variant][key])])
 		break
 
 	# SB-079: the burial landscape is a class-F memory layer, inside the terrain and within the South Bohemian limits.
+	t.eq(str(village.get("memory_class", "")), "F", "the whole memory layer is class F")
 	var barrows: Array = village.get("barrows", [])
 	t.eq(barrows.size(), 2, "the Ha C village has two barrows (a memory layer)")
 	for b in barrows:
@@ -140,6 +154,14 @@ func _init() -> void:
 			var high: float = float(bounds.height) * float(b.scale)
 			t.ok(dia <= 20.0 + 1e-6 and high <= 2.0 + 1e-6, "barrow %s is within 20 m diameter and 2 m height (%.1f x %.2f m)" % [b.asset, dia, high])
 		t.ok(Vector2(b.pos[0], b.pos[1]).length() <= float(village.disc_radius_m), "barrow lies on the terrain disc")
+		var radius: float = maxf(float(bounds.width), float(bounds.depth)) * float(b.scale) * 0.5
+		var path_gap := INF
+		for path in village.paths:
+			for i in range(path.size() - 1):
+				var pa := Vector2(path[i][0], path[i][1])
+				var pb := Vector2(path[i + 1][0], path[i + 1][1])
+				path_gap = minf(path_gap, Geometry2D.get_closest_point_to_segment(Vector2(b.pos[0], b.pos[1]), pa, pb).distance_to(Vector2(b.pos[0], b.pos[1])))
+		t.ok(path_gap > radius + 1.0, "barrow keeps clear of the paths (%.1f m for radius %.1f)" % [path_gap, radius])
 		for h in houses:
 			t.ok(Vector2(b.pos[0], b.pos[1]).distance_to(Vector2(h.pos[0], h.pos[1])) > 12.0, "barrow stays clear of house %d" % int(h.id))
 
@@ -150,6 +172,11 @@ func _init() -> void:
 		t.ok(state in ["roof_in", "walls_down", "grassed"], "abandoned platform %d has a known state (%s)" % [int(p_info.orig_house_id), state])
 		seen_states[state] = true
 		t.ok(Catalogue.has_model(str(p_info.get("state_asset", ""))), "abandoned platform has its interval asset")
+		var old_house := {}
+		for eh in Fixture.load_all(self, "bronze_late").village.houses:
+			if int(eh.id) == int(p_info.orig_house_id):
+				old_house = eh
+		t.ok(not old_house.is_empty() and absf(float(p_info.get("yaw_deg", 0.0)) - float(old_house.yaw_deg)) < 1e-6, "trace keeps the orientation of epoch-1 house %d" % int(p_info.orig_house_id))
 	t.eq(seen_states.size() >= 3, true, "the platform states include roof_in, walls_down and grassed")
 	var st_scene: Node = Catalogue.instantiate("HAL-INTERVAL-001/hal_interval_lbahouse_states")
 	for node_name in ["State_Grassed", "State_RoofIn", "State_WallsDown", "State_LBAHouse"]:

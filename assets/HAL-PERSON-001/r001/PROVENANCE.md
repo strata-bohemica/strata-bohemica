@@ -27,7 +27,7 @@ Preview label used on the renders: "Hallstatt-period (Bylany culture) villager â
   - Godot 4.5.1.stable.official (headless import checks; windowed GPU captures with `gl_compatibility` / `opengl3`, adapter "Apple M1 Pro");
   - Python 3.9.6 with NumPy and Pillow;
   - FFmpeg.
-- **Licence:** not selected. No project-wide licence exists and none is granted here. The project owner decides.
+- **Licence:** CC BY 4.0 under the museum `LICENSE-ASSETS.md` (original project work; the studio unselected note is superseded). Incorporated third-party resources: none.
 
 ## Inputs (read-only)
 
