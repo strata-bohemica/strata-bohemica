@@ -168,9 +168,13 @@ static func validate_village(d: Dictionary) -> PackedStringArray:
 	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
 		errors.append("village: a memory layer needs memory_class \"F\"")
 	for b in d.get("barrows", []):
-		_need(b, ["asset", "pos", "yaw_deg", "scale", "note"], "barrow", errors)
-		if b is Dictionary and b.has("scale") and float(b.scale) <= 0.0:
-			errors.append("barrow: scale must be positive (%s)" % b.scale)
+		_need(b, ["pos", "yaw_deg", "diameter_m", "height_m", "note"], "barrow", errors)
+		if b is Dictionary and b.has("diameter_m"):
+			if float(b.diameter_m) < 4.0 or float(b.diameter_m) > 20.0:
+				errors.append("barrow: diameter %s is outside 4-20 m" % b.diameter_m)
+		if b is Dictionary and b.has("height_m"):
+			if float(b.height_m) < 0.5 or float(b.height_m) > 2.0:
+				errors.append("barrow: height %s is outside 0.5-2 m" % b.height_m)
 		if b is Dictionary and b.has("note") and not str(b.note).contains("(F)"):
 			errors.append("barrow: the note must carry class (F)")
 	return errors
