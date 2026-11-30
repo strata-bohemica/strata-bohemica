@@ -7,7 +7,7 @@
     "en": "The weaver"
   },
   "house": {
-    "model": "HOUSE-004/house_004_limewash"
+    "model": "HOUSE-006/house_006_pattern"
   },
   "workplace": {
     "pos": [
@@ -20,15 +20,15 @@
   "bed": {
     "model": "SLEEP-001/bed_straw",
     "pos": [
-      5.78,
+      2.5,
       0.0,
-      -0.25
+      1.55
     ],
-    "yaw_deg": -90.0,
-    "note": "F: no sleeping place is known for these houses (the house brief says nothing about it). Type A (HOUSE-004): the bed lies along the +X gable of the large (east) room, the sleeper's side towards the door, so the walk from the bed to door_inside stays in that room (the partitions and the hearth are out of the way)."
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for these houses. HOUSE-006 south room: the bed lies along X in the southern room, away from the central partition, hearth and door."
   },
-  "walker": "PERSON-001/model",
+  "walker": "HAL-PERSON-001/person_hal_b",
   "sleeper": "SLEEP-001/person_sleep",
   "day_offset": 0.006,
-  "note": "Epocha 2 (Ha C). Usedlost hs-03 (weaving). Pozice v domě a rozvržení jsou F (naše volba). Jména usedlostí a denní posun jsou F."
+  "note": "Epocha 2 (Ha C). Usedlost hs-03. Dům HOUSE-006 je rekonstrukce podle Hradiště u Písku (R/F); pozice a rozvržení jsou F (naše volba). Postava je HAL-PERSON-001 (R) pro chůzi a odpočinek; pracovní pózy zůstávají na stávajících klipech (F náhrada)."
 }

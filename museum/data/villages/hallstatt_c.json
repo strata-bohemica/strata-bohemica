@@ -83,7 +83,9 @@
       ],
       "y": 11.47,
       "orig_house_id": 2,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "walls_down",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     },
     {
       "pos": [
@@ -92,7 +94,9 @@
       ],
       "y": 10.57,
       "orig_house_id": 3,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "grassed",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     },
     {
       "pos": [
@@ -101,7 +105,9 @@
       ],
       "y": 5.31,
       "orig_house_id": 6,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "grassed",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     },
     {
       "pos": [
@@ -110,7 +116,9 @@
       ],
       "y": 7.58,
       "orig_house_id": 8,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "walls_down",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     },
     {
       "pos": [
@@ -119,7 +127,9 @@
       ],
       "y": 6.89,
       "orig_house_id": 9,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "roof_in",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     },
     {
       "pos": [
@@ -128,7 +138,9 @@
       ],
       "y": 8.35,
       "orig_house_id": 10,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "grassed",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     },
     {
       "pos": [
@@ -137,7 +149,9 @@
       ],
       "y": 7.52,
       "orig_house_id": 12,
-      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)"
+      "note": "Zaniklá plošina z pozdní doby bronzové (třída F)",
+      "state": "walls_down",
+      "state_asset": "HAL-INTERVAL-001/hal_interval_lbahouse_states"
     }
   ],
   "paths": [
@@ -2957,5 +2971,28 @@
       "yaw_deg": 197.9,
       "scale": 0.88
     }
-  ]
+  ],
+  "barrows": [
+    {
+      "asset": "HAL-BURIAL-001/barrow_grassed",
+      "pos": [
+        -45.0,
+        40.0
+      ],
+      "yaw_deg": 18.0,
+      "scale": 0.76,
+      "note": "Mohyla (F): jihočeské mohyly až 20 m průměru a obvykle do 2 m výšky, bez zahloubené komory (APČ 6, 78–79). Umístění mimo ves je F."
+    },
+    {
+      "asset": "HAL-BURIAL-001/barrow_grassed",
+      "pos": [
+        -55.0,
+        25.0
+      ],
+      "yaw_deg": -24.0,
+      "scale": 0.55,
+      "note": "Menší mohyla (F) téhož typu; rozměr v mezích APČ 6, 78–79, bez zahloubené komory."
+    }
+  ],
+  "memory_note": "Pohřební krajina je vrstva paměti (F), ne tvrzení o pohřebišti březnické vsi; mohyly vycházejí z jihočeských dokladů (APČ 6, 78–79; Fröhlich 2001, 128)."
 }

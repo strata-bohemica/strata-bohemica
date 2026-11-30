@@ -13,6 +13,8 @@ var terrain_view
 var homesteads: Dictionary = {}      # house id -> {"view": HomesteadView, "schedule": Schedule, "data": Dictionary}
 var empty_houses: Array[Node3D] = []
 var trees: Array[Node3D] = []
+var barrows: Array[Node3D] = []      # burial landscape, a memory layer (SB-079)
+var traces: Array[Node3D] = []       # decayed/overgrown LBA house states on abandoned platforms (SB-079)
 var house_roots: Dictionary = {}      # house id -> Node3D (every house, staffed or not)
 var house_boxes: Dictionary = {}      # house id -> AABB of the house model in the house frame
 
@@ -31,6 +33,31 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		tree.scale = Vector3.ONE * float(tr.scale)
 		add_child(tree)
 		trees.append(tree)
+	for b in village.get("barrows", []):
+		var barrow := Catalogue.instantiate(str(b.asset))
+		barrow.position = Vector3(float(b.pos[0]), terrain.height_at(float(b.pos[0]), float(b.pos[1])), float(b.pos[1]))
+		barrow.rotation.y = deg_to_rad(float(b.yaw_deg))
+		barrow.scale = Vector3.ONE * float(b.scale)
+		add_child(barrow)
+		barrows.append(barrow)
+	for p in village.get("abandoned_platforms", []):
+		if not p.has("state_asset"):
+			continue
+		var trace := Catalogue.instantiate(str(p.state_asset))
+		var state := str(p.get("state", "grassed"))
+		var names := {"roof_in": "State_RoofIn", "walls_down": "State_WallsDown", "grassed": "State_Grassed"}
+		for key in names:
+			var node := trace.find_child(str(names[key]), true, false)
+			if node is Node3D:
+				node.visible = key == state
+		var lba := trace.find_child("State_LBAHouse", true, false)
+		if lba is Node3D:
+			lba.visible = false
+		trace.position = Vector3(float(p.pos[0]), terrain.height_at(float(p.pos[0]), float(p.pos[1])), float(p.pos[1]))
+		trace.rotation.y = 0.0
+		trace.scale = Vector3.ONE
+		add_child(trace)
+		traces.append(trace)
 	for h in village.houses:
 		var root := Node3D.new()
 		root.position = Vector3(h.pos[0], terrain.height_at(h.pos[0], h.pos[1]), h.pos[1])
@@ -79,6 +106,10 @@ func set_landscape_visible(on: bool) -> void:
 		terrain_view.visible = on
 	for tree in trees:
 		tree.visible = on
+	for barrow in barrows:
+		barrow.visible = on
+	for trace in traces:
+		trace.visible = on
 
 ## How much of a house stands, 0..1 (SB-073 transition): 1 whole, less sinks it into the ground, 0 gone. Not part of the day's function of time.
 func show_house(id: int, amount: float) -> void:

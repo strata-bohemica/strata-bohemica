@@ -1,0 +1,362 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "HOUSE-006",
+ "revision": "r001",
+ "status": "draft",
+ "card": "SB-076",
+ "house_type": "H",
+ "label": "PROVISIONAL RECONSTRUCTION - Ha C house after Hradiste u Pisku - NOT A PLAN OF A BREZNICE HOUSE",
+ "brief": "team/museum-kanban/tasks/SB-076.md; content/research/museum-lba/EPOCH-2-plan.md; EPOCH-2-settlement.md",
+ "author": "Strata Bohemica implementation agent, generated with bpy from the HOUSE-005 r002 generator",
+ "tools": [
+  "Blender 5.0 / bpy 5.0.1 from PyPI via uv, Python 3.11",
+  "Godot 4.5.1-stable for import checks"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "footprint": "8.4 x 4.7 m outer; long axis X; north room 4.7 m and south room 3.7 m divided by a central partition at x=0.5 carrying the ridge; pebble hearth in the north room (F position on the long axis); one door in the south room (R).",
+ "models": [
+  {
+   "file": "models/house_006_plain.glb",
+   "finish": "plain",
+   "triangles": 4648,
+   "triangle_budget": 5000,
+   "budget_ok": true,
+   "export_bounds_m": {
+    "width": 9.2924,
+    "height": 5.0114,
+    "depth": 5.5905,
+    "min": [
+     -4.646110534667969,
+     -0.0490596629679203,
+     -2.7929046154022217
+    ],
+    "max": [
+     4.646289348602295,
+     4.9623260498046875,
+     2.7976157665252686
+    ]
+   },
+   "anchors": {
+    "door_inside": {
+     "translation": [
+      2.05,
+      0.0,
+      1.9
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "entry": {
+     "translation": [
+      2.05,
+      0.0,
+      2.7
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "hearth_spot": {
+     "translation": [
+      -1.85,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "interior_center": {
+     "translation": [
+      -1.85,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.34,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "store_spot_1": {
+     "translation": [
+      1.2,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "store_spot_2": {
+     "translation": [
+      2.4,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "store_spot_3": {
+     "translation": [
+      3.55,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    }
+   }
+  },
+  {
+   "file": "models/house_006_limewash.glb",
+   "finish": "limewash",
+   "triangles": 4648,
+   "triangle_budget": 5000,
+   "budget_ok": true,
+   "export_bounds_m": {
+    "width": 9.2924,
+    "height": 5.0114,
+    "depth": 5.5905,
+    "min": [
+     -4.646110534667969,
+     -0.0490596629679203,
+     -2.7929046154022217
+    ],
+    "max": [
+     4.646289348602295,
+     4.9623260498046875,
+     2.7976157665252686
+    ]
+   },
+   "anchors": {
+    "door_inside": {
+     "translation": [
+      2.05,
+      0.0,
+      1.9
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "entry": {
+     "translation": [
+      2.05,
+      0.0,
+      2.7
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "hearth_spot": {
+     "translation": [
+      -1.85,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "interior_center": {
+     "translation": [
+      -1.85,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.34,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "store_spot_1": {
+     "translation": [
+      1.2,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "store_spot_2": {
+     "translation": [
+      2.4,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "store_spot_3": {
+     "translation": [
+      3.55,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    }
+   }
+  },
+  {
+   "file": "models/house_006_pattern.glb",
+   "finish": "pattern",
+   "triangles": 4648,
+   "triangle_budget": 5000,
+   "budget_ok": true,
+   "export_bounds_m": {
+    "width": 9.2924,
+    "height": 5.0114,
+    "depth": 5.5905,
+    "min": [
+     -4.646110534667969,
+     -0.0490596629679203,
+     -2.7929046154022217
+    ],
+    "max": [
+     4.646289348602295,
+     4.9623260498046875,
+     2.7976157665252686
+    ]
+   },
+   "anchors": {
+    "door_inside": {
+     "translation": [
+      2.05,
+      0.0,
+      1.9
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "entry": {
+     "translation": [
+      2.05,
+      0.0,
+      2.7
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "hearth_spot": {
+     "translation": [
+      -1.85,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "interior_center": {
+     "translation": [
+      -1.85,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.34,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "store_spot_1": {
+     "translation": [
+      1.2,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "store_spot_2": {
+     "translation": [
+      2.4,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "store_spot_3": {
+     "translation": [
+      3.55,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 180.0
+    }
+   }
+  }
+ ],
+ "anchors": {
+  "door_inside": {
+   "translation": [
+    2.05,
+    0.0,
+    1.9
+   ],
+   "yaw_deg_about_plusY": 0.0
+  },
+  "entry": {
+   "translation": [
+    2.05,
+    0.0,
+    2.7
+   ],
+   "yaw_deg_about_plusY": 0.0
+  },
+  "hearth_spot": {
+   "translation": [
+    -1.85,
+    0.0,
+    0.0
+   ],
+   "yaw_deg_about_plusY": 0.0
+  },
+  "interior_center": {
+   "translation": [
+    -1.85,
+    0.0,
+    0.0
+   ],
+   "yaw_deg_about_plusY": 0.0
+  },
+  "label_anchor": {
+   "translation": [
+    0.0,
+    5.34,
+    0.0
+   ],
+   "yaw_deg_about_plusY": 0.0
+  },
+  "store_spot_1": {
+   "translation": [
+    1.2,
+    0.0,
+    1.55
+   ],
+   "yaw_deg_about_plusY": 180.0
+  },
+  "store_spot_2": {
+   "translation": [
+    2.4,
+    0.0,
+    1.55
+   ],
+   "yaw_deg_about_plusY": 180.0
+  },
+  "store_spot_3": {
+   "translation": [
+    3.55,
+    0.0,
+    1.55
+   ],
+   "yaw_deg_about_plusY": 180.0
+  }
+ },
+ "notes": "Derived from the HOUSE-005 r002 procedural generator. Footprint and two-room division after the Hradiste u Pisku Ha C house (N6/N10, Frohlich 2001, 119; SB-068/SB-076); heights, roof, door, wall fill and furnishing details remain R/F. Triangles stay under the type B 5000 budget.",
+ "construction_measured": {
+  "wall_outer_m": {
+   "length_x": 8.4,
+   "width_z": 4.7
+  }
+ }
+}

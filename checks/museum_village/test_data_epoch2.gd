@@ -96,6 +96,66 @@ func _init() -> void:
 	t.ok(str(text.get("cs", "")) != "" and str(text.get("en", "")) != "", "the real transition carries the destination epoch's text in cs and en")
 
 
+	# SB-076: the Ha C houses use the new Hradiště-type HOUSE-006, not the reused LBA houses.
+	for h in houses:
+		var hs: Dictionary = all.occupied[int(h.id)].homestead
+		t.ok(str(hs.house.model).begins_with("HOUSE-006/"), "house %d uses HOUSE-006 (%s)" % [int(h.id), hs.house.model])
+		t.ok(Catalogue.has_model(str(hs.house.model)), "house %d model exists in the catalogue" % int(h.id))
+		t.ok(Vector2(hs.bed.pos[0], hs.bed.pos[2]).length() < 5.0, "house %d bed stays inside the house footprint" % int(h.id))
+
+	# SB-078: the walkers are the Hallstatt person; the craft and sleeping poses remain the documented fallback.
+	for h in houses:
+		var hs: Dictionary = all.occupied[int(h.id)].homestead
+		t.ok(str(hs.walker).begins_with("HAL-PERSON-001/"), "house %d walker is HAL-PERSON-001 (%s)" % [int(h.id), hs.walker])
+		t.ok(Catalogue.clip_lengths(str(hs.walker)).has("walk"), "house %d walker has the walk clip" % int(h.id))
+		t.eq(str(hs.sleeper), "SLEEP-001/person_sleep", "house %d keeps the sleeping fallback (documented)" % int(h.id))
+
+	# SB-078: the Hallstatt person is on the PERSON r002 rig, with the generic clips the museum uses for walking and rest.
+	var person: Dictionary = { }
+	for h in houses:
+		var hs: Dictionary = all.occupied[int(h.id)].homestead
+		person = Schema.load_json("res://assets/HAL-PERSON-001/r001/asset.json")
+		for clip in ["walk", "idle", "rest", "work", "carry_walk"]:
+			t.ok(Catalogue.clip_lengths(str(hs.walker)).has(clip), "HAL-PERSON walker has the %s clip" % clip)
+		t.ok(Catalogue.anchor(str(hs.walker), "carry_anchor") != null, "HAL-PERSON walker keeps the carry anchor")
+		t.ok(not (person.get("contacts", {}) as Dictionary).is_empty(), "HAL-PERSON has measured garment contacts")
+		break
+
+	# SB-079: the burial landscape is a class-F memory layer, inside the terrain and within the South Bohemian limits.
+	var barrows: Array = village.get("barrows", [])
+	t.eq(barrows.size(), 2, "the Ha C village has two barrows (a memory layer)")
+	for b in barrows:
+		t.ok(str(b.note).contains("(F)"), "barrow note carries class (F)")
+		t.ok(Catalogue.has_model(str(b.asset)), "barrow asset exists (%s)" % b.asset)
+		var parts := str(b.asset).split("/")
+		var meta: Dictionary = Schema.load_json("res://assets/%s/%s/asset.json" % [parts[0], "r001"])
+		var mm: Dictionary = {}
+		for m in meta.get("models", []):
+			if str(m.file).get_file().get_basename() == parts[1]:
+				mm = m
+		var bounds: Dictionary = mm.get("export_bounds_m", {})
+		t.ok(not bounds.is_empty(), "barrow %s has measured bounds" % b.asset)
+		if not bounds.is_empty():
+			var dia: float = maxf(float(bounds.width), float(bounds.depth)) * float(b.scale)
+			var high: float = float(bounds.height) * float(b.scale)
+			t.ok(dia <= 20.0 + 1e-6 and high <= 2.0 + 1e-6, "barrow %s is within 20 m diameter and 2 m height (%.1f x %.2f m)" % [b.asset, dia, high])
+		t.ok(Vector2(b.pos[0], b.pos[1]).length() <= float(village.disc_radius_m), "barrow lies on the terrain disc")
+		for h in houses:
+			t.ok(Vector2(b.pos[0], b.pos[1]).distance_to(Vector2(h.pos[0], h.pos[1])) > 12.0, "barrow stays clear of house %d" % int(h.id))
+
+	# SB-079: every abandoned platform carries a decayed/overgrown LBA house state from HAL-INTERVAL-001.
+	var seen_states := {}
+	for p_info in village.abandoned_platforms:
+		var state := str(p_info.get("state", ""))
+		t.ok(state in ["roof_in", "walls_down", "grassed"], "abandoned platform %d has a known state (%s)" % [int(p_info.orig_house_id), state])
+		seen_states[state] = true
+		t.ok(Catalogue.has_model(str(p_info.get("state_asset", ""))), "abandoned platform has its interval asset")
+	t.eq(seen_states.size() >= 3, true, "the platform states include roof_in, walls_down and grassed")
+	var st_scene: Node = Catalogue.instantiate("HAL-INTERVAL-001/hal_interval_lbahouse_states")
+	for node_name in ["State_Grassed", "State_RoofIn", "State_WallsDown", "State_LBAHouse"]:
+		t.ok(st_scene.find_child(node_name, true, false) != null, "interval asset has %s" % node_name)
+	st_scene.free()
+
 	# SB-077: the woodworking craft holds the imported iron axe, by its grip anchor, in the chop clips.
 	# Mesh contact is measured in the asset's own checks (asset.json hand_fit_contact / checks/contact_check.json):
 	# axe_winged_iron closest 0.0002 m, max hand depth inside the tool 0.012 m, with the same BRONZE-001 grip convention.
@@ -114,6 +174,10 @@ func _init() -> void:
 		var assets: Dictionary = Schema.load_json("res://museum/data/assets.json")
 		var m: Dictionary = (assets.get("HAL-IRON-001", {}) as Dictionary).get("models", {}).get("axe_winged_iron", {})
 		t.ok(m.has("anchors") and (m.anchors as Dictionary).has("grip"), "assets.json has the iron axe grip anchor")
+		for tool in ["axe_socketed_iron", "axe_winged_iron", "chisel_iron", "knife_iron_short", "sickle_knife"]:
+			t.ok((assets.get("HAL-IRON-001", {}) as Dictionary).get("models", {}).has(tool), "HAL-IRON-001 has %s" % tool)
+		var prov := FileAccess.get_file_as_string("res://assets/HAL-IRON-001/r001/PROVENANCE.md")
+		t.ok(prov.contains("analogy (R)") and prov.contains("South Bohemian"), "the iron tools are relabelled as a South Bohemian analogy (R)")
 		var clips := []
 		for r in axe.get("held", []):
 			clips.append(str(r.get("clip", "")))
