@@ -145,6 +145,11 @@ func _init() -> void:
 		t.ok(float(b.height_m) >= 0.5 and float(b.height_m) <= 2.0, "barrow height is within 0.5-2 m (%.2f m)" % float(b.height_m))
 		t.ok(Vector2(b.pos[0], b.pos[1]).length() <= float(village.disc_radius_m), "barrow lies on the terrain disc")
 		var radius := float(b.diameter_m) * 0.5
+		var heights := []
+		for ang in range(0, 360, 30):
+			for rr in [0.0, radius * 0.5, radius]:
+				heights.append(terrain.height_at(float(b.pos[0]) + cos(deg_to_rad(ang)) * rr, float(b.pos[1]) + sin(deg_to_rad(ang)) * rr))
+		t.ok(float(heights.max()) - float(heights.min()) < 1.5, "barrow sits on ground flat enough for a visible dome (spread %.2f m)" % (float(heights.max()) - float(heights.min())))
 		var path_gap := INF
 		for path in village.paths:
 			for i in range(path.size() - 1):
@@ -157,7 +162,13 @@ func _init() -> void:
 		var bv := BarrowView.new()
 		bv.build(terrain, b)
 		t.ok(bv.mound != null and bv.stones.size() == int(b.get("stones", 12)), "barrow view builds its dome and %d stones" % int(b.get("stones", 12)))
+		for stone in bv.stones:
+			var rr := Vector2(stone.position.x, stone.position.z).length()
+			t.ok(stone.position.y >= bv.surface_y(rr) - 0.01, "barrow stone sits on the dome, not inside it")
 		t.eq(bv.stele != null, bool(b.get("stele", false)), "barrow stele follows the data")
+		if bv.stele != null:
+			var sr := Vector2(bv.stele.position.x, bv.stele.position.z).length()
+			t.ok(bv.stele.position.y > bv.surface_y(sr), "barrow stele rises above the dome")
 		bv.free()
 
 	# SB-079: every abandoned platform carries a decayed/overgrown LBA house state from HAL-INTERVAL-001.
