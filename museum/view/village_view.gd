@@ -3,6 +3,7 @@ extends Node3D
 
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const HomesteadView = preload("res://museum/view/homestead_view.gd")
+const BarrowView = preload("res://museum/view/barrow_view.gd")
 const TerrainView = preload("res://museum/view/terrain_view.gd")
 const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
@@ -34,11 +35,8 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		add_child(tree)
 		trees.append(tree)
 	for b in village.get("barrows", []):
-		var barrow := Catalogue.instantiate(str(b.asset))
-		barrow.position = Vector3(float(b.pos[0]), terrain.height_at(float(b.pos[0]), float(b.pos[1])), float(b.pos[1]))
-		barrow.rotation.y = deg_to_rad(float(b.yaw_deg))
-		barrow.scale = Vector3.ONE * float(b.scale)
-		barrow.visible = true
+		var barrow := BarrowView.new()
+		barrow.build(terrain, b)
 		add_child(barrow)
 		barrows.append(barrow)
 	for p in village.get("abandoned_platforms", []):

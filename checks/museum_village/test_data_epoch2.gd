@@ -6,6 +6,7 @@ const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Epoch = preload("res://museum/core/epoch.gd")
+const BarrowView = preload("res://museum/view/barrow_view.gd")
 
 func _init() -> void:
 	var t := T.new()
@@ -140,21 +141,15 @@ func _init() -> void:
 	t.eq(barrows.size(), 2, "the Ha C village has two barrows (a memory layer)")
 	for b in barrows:
 		t.ok(str(b.note).contains("(F)"), "barrow note carries class (F)")
-		t.ok(Catalogue.has_model(str(b.asset)), "barrow asset exists (%s)" % b.asset)
-		var parts := str(b.asset).split("/")
-		var meta: Dictionary = Schema.load_json("res://assets/%s/%s/asset.json" % [parts[0], "r001"])
-		var mm: Dictionary = {}
-		for m in meta.get("models", []):
-			if str(m.file).get_file().get_basename() == parts[1]:
-				mm = m
-		var bounds: Dictionary = mm.get("export_bounds_m", {})
-		t.ok(not bounds.is_empty(), "barrow %s has measured bounds" % b.asset)
-		if not bounds.is_empty():
-			var dia: float = maxf(float(bounds.width), float(bounds.depth)) * float(b.scale)
-			var high: float = float(bounds.height) * float(b.scale)
-			t.ok(dia <= 20.0 + 1e-6 and high <= 2.0 + 1e-6, "barrow %s is within 20 m diameter and 2 m height (%.1f x %.2f m)" % [b.asset, dia, high])
+		t.ok(float(b.diameter_m) >= 4.0 and float(b.diameter_m) <= 20.0, "barrow diameter is within 4-20 m (%.1f m)" % float(b.diameter_m))
+		t.ok(float(b.height_m) >= 0.5 and float(b.height_m) <= 2.0, "barrow height is within 0.5-2 m (%.2f m)" % float(b.height_m))
 		t.ok(Vector2(b.pos[0], b.pos[1]).length() <= float(village.disc_radius_m), "barrow lies on the terrain disc")
-		var radius: float = maxf(float(bounds.width), float(bounds.depth)) * float(b.scale) * 0.5
+		var radius := float(b.diameter_m) * 0.5
+		var heights := []
+		for ang in range(0, 360, 30):
+			for rr in [0.0, radius * 0.5, radius]:
+				heights.append(terrain.height_at(float(b.pos[0]) + cos(deg_to_rad(ang)) * rr, float(b.pos[1]) + sin(deg_to_rad(ang)) * rr))
+		t.ok(float(heights.max()) - float(heights.min()) < 1.5, "barrow sits on ground flat enough for a visible dome (spread %.2f m)" % (float(heights.max()) - float(heights.min())))
 		var path_gap := INF
 		for path in village.paths:
 			for i in range(path.size() - 1):
@@ -164,6 +159,17 @@ func _init() -> void:
 		t.ok(path_gap > radius + 1.0, "barrow keeps clear of the paths (%.1f m for radius %.1f)" % [path_gap, radius])
 		for h in houses:
 			t.ok(Vector2(b.pos[0], b.pos[1]).distance_to(Vector2(h.pos[0], h.pos[1])) > 12.0, "barrow stays clear of house %d" % int(h.id))
+		var bv := BarrowView.new()
+		bv.build(terrain, b)
+		t.ok(bv.mound != null and bv.stones.size() == int(b.get("stones", 12)), "barrow view builds its dome and %d stones" % int(b.get("stones", 12)))
+		for stone in bv.stones:
+			var rr := Vector2(stone.position.x, stone.position.z).length()
+			t.ok(stone.position.y >= bv.surface_y(rr) - 0.01, "barrow stone sits on the dome, not inside it")
+		t.eq(bv.stele != null, bool(b.get("stele", false)), "barrow stele follows the data")
+		if bv.stele != null:
+			var sr := Vector2(bv.stele.position.x, bv.stele.position.z).length()
+			t.ok(bv.stele.position.y > bv.surface_y(sr), "barrow stele rises above the dome")
+		bv.free()
 
 	# SB-079: every abandoned platform carries a decayed/overgrown LBA house state from HAL-INTERVAL-001.
 	var seen_states := {}

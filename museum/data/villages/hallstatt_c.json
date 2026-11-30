@@ -2981,23 +2981,29 @@
   ],
   "barrows": [
     {
-      "asset": "HAL-BURIAL-001/barrow_grassed",
       "pos": [
-        -45.0,
-        40.0
+        -31.0,
+        37.0
       ],
       "yaw_deg": 18.0,
-      "scale": 0.76,
+      "diameter_m": 12.0,
+      "height_m": 1.8,
+      "stones": 18,
+      "stele": true,
+      "seed": 11,
       "note": "Mohyla (F): jihočeské mohyly až 20 m průměru a obvykle do 2 m výšky, bez zahloubené komory (APČ 6, 78–79). Umístění mimo ves je F."
     },
     {
-      "asset": "HAL-BURIAL-001/barrow_grassed",
       "pos": [
-        15.0,
-        60.0
+        12.0,
+        49.0
       ],
       "yaw_deg": -10.0,
-      "scale": 0.55,
+      "diameter_m": 7.5,
+      "height_m": 1.2,
+      "stones": 10,
+      "stele": false,
+      "seed": 12,
       "note": "Menší mohyla (F) téhož typu; rozměr v mezích APČ 6, 78–79, bez zahloubené komory."
     }
   ],
