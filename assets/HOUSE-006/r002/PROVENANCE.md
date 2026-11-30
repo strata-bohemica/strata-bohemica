@@ -1,4 +1,4 @@
-# HOUSE-006 r001 — PROVENANCE
+# HOUSE-006 r002 — PROVENANCE
 
 Provisional reconstruction (R with F details) of the Ha C house from Hradiště u Písku, adapted into the museum's house kit. **Not a plan of a Březnice house.** Footprint, two rooms, central ridge partition and pebble hearth are R (transferred from another site); wall fill, roof form, heights, door and furnishing are F/R.
 

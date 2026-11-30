@@ -106,7 +106,7 @@ func _init() -> void:
 		var door := Catalogue.anchor(str(hs.house.model), "door_inside")
 		var door_p := Vector2(float(door.pos.x), float(door.pos.z))
 		t.ok(absf(bed_c.x - door_p.x) > bed_half.x or absf(bed_c.y - door_p.y) > bed_half.y, "house %d bed does not block the door path" % int(h.id))
-		t.ok(bed_c.x - bed_half.x >= 0.5 + 0.05 and bed_c.x + bed_half.x <= 4.2 - 0.05, "house %d bed stays in the south room east of the partition" % int(h.id))
+		t.ok(bed_c.x - bed_half.x >= 0.5 + 0.5 and bed_c.x + bed_half.x <= 4.2 - 0.05, "house %d bed stays in the south room east of the partition" % int(h.id))
 		t.ok(absf(bed_c.y) + bed_half.y <= 2.35 - 0.05, "house %d bed stays inside the long walls" % int(h.id))
 
 	# SB-078: the walkers are the Hallstatt person; the craft and sleeping poses remain the documented fallback.
