@@ -161,6 +161,18 @@ static func validate_village(d: Dictionary) -> PackedStringArray:
 		_need(tr, ["kind", "pos", "yaw_deg", "scale"], "village tree", errors)
 	for h in d.houses:
 		_need(h, ["id", "pos", "yaw_deg", "door"], "village house", errors)
+	for p in d.get("abandoned_platforms", []):
+		_need(p, ["pos", "orig_house_id", "note"], "abandoned platform", errors)
+		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed"]:
+			errors.append("abandoned platform: unknown state '%s'" % p.state)
+	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
+		errors.append("village: a memory layer needs memory_class \"F\"")
+	for b in d.get("barrows", []):
+		_need(b, ["asset", "pos", "yaw_deg", "scale", "note"], "barrow", errors)
+		if b is Dictionary and b.has("scale") and float(b.scale) <= 0.0:
+			errors.append("barrow: scale must be positive (%s)" % b.scale)
+		if b is Dictionary and b.has("note") and not str(b.note).contains("(F)"):
+			errors.append("barrow: the note must carry class (F)")
 	return errors
 
 ## The furrows of the fields (SB-008): one record per field, every dimension inside the range of the cited experiment.

@@ -113,6 +113,35 @@
         "knife_iron_short",
         "sickle_knife"
       ]
+    },
+    {
+      "id": "museum-houses/HOUSE-006",
+      "models": [
+        "house_006_plain",
+        "house_006_limewash",
+        "house_006_pattern"
+      ]
+    },
+    {
+      "id": "hallstatt-batch1/HAL-PERSON-001",
+      "models": [
+        "person_hal_a",
+        "person_hal_b",
+        "person_hal_c",
+        "person_hal_nocloak"
+      ]
+    },
+    {
+      "id": "hallstatt-batch1/HAL-BURIAL-001",
+      "models": [
+        "barrow_grassed"
+      ]
+    },
+    {
+      "id": "hallstatt-batch2/HAL-INTERVAL-001",
+      "models": [
+        "hal_interval_lbahouse_states"
+      ]
     }
   ]
 }

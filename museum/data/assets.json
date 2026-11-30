@@ -3113,5 +3113,1035 @@
     }
    }
   }
+ },
+ "HOUSE-006": {
+  "source": "museum-houses/HOUSE-006",
+  "rev": "r002",
+  "models": {
+   "house_006_limewash": {
+    "file": "HOUSE-006/r002/models/house_006_limewash.glb",
+    "animations": {},
+    "anchors": {
+     "door_inside": {
+      "translation": [
+       2.05,
+       0.0,
+       1.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "entry": {
+      "translation": [
+       2.05,
+       0.0,
+       2.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "hearth_spot": {
+      "translation": [
+       -1.85,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "interior_center": {
+      "translation": [
+       -1.85,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.34,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_1": {
+      "translation": [
+       1.2,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.4,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_3": {
+      "translation": [
+       3.55,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     }
+    }
+   },
+   "house_006_pattern": {
+    "file": "HOUSE-006/r002/models/house_006_pattern.glb",
+    "animations": {},
+    "anchors": {
+     "door_inside": {
+      "translation": [
+       2.05,
+       0.0,
+       1.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "entry": {
+      "translation": [
+       2.05,
+       0.0,
+       2.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "hearth_spot": {
+      "translation": [
+       -1.85,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "interior_center": {
+      "translation": [
+       -1.85,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.34,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_1": {
+      "translation": [
+       1.2,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.4,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_3": {
+      "translation": [
+       3.55,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     }
+    }
+   },
+   "house_006_plain": {
+    "file": "HOUSE-006/r002/models/house_006_plain.glb",
+    "animations": {},
+    "anchors": {
+     "door_inside": {
+      "translation": [
+       2.05,
+       0.0,
+       1.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "entry": {
+      "translation": [
+       2.05,
+       0.0,
+       2.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "hearth_spot": {
+      "translation": [
+       -1.85,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "interior_center": {
+      "translation": [
+       -1.85,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.34,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_1": {
+      "translation": [
+       1.2,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.4,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "store_spot_3": {
+      "translation": [
+       3.55,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "translation"
+     }
+    }
+   }
+  }
+ },
+ "HAL-PERSON-001": {
+  "source": "hallstatt-batch1/HAL-PERSON-001",
+  "rev": "r001",
+  "models": {
+   "person_hal_a": {
+    "file": "HAL-PERSON-001/r001/models/person_hal_a.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "fibula_shoulder.R": {
+      "translation": [
+       -0.09969,
+       0.05661,
+       0.07606
+      ],
+      "yaw_deg_about_plusY": -89.9993,
+      "yaw_deg": -89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.R"
+     },
+     "fibula_shoulder.L": {
+      "translation": [
+       0.09535,
+       0.10469,
+       0.0418
+      ],
+      "yaw_deg_about_plusY": 89.9993,
+      "yaw_deg": 89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.L"
+     },
+     "fibula_chest": {
+      "translation": [
+       0.0,
+       0.16945,
+       0.14337
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "neck_ring": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "ankle_ornament.L": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.L"
+     },
+     "ankle_ornament.R": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.R"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.131
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.10644,
+       0.127,
+       0.12754
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.174,
+       0.127,
+       -0.012
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     }
+    }
+   },
+   "person_hal_b": {
+    "file": "HAL-PERSON-001/r001/models/person_hal_b.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "fibula_shoulder.R": {
+      "translation": [
+       -0.09969,
+       0.05661,
+       0.07606
+      ],
+      "yaw_deg_about_plusY": -89.9993,
+      "yaw_deg": -89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.R"
+     },
+     "fibula_shoulder.L": {
+      "translation": [
+       0.09535,
+       0.10469,
+       0.0418
+      ],
+      "yaw_deg_about_plusY": 89.9993,
+      "yaw_deg": 89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.L"
+     },
+     "fibula_chest": {
+      "translation": [
+       0.0,
+       0.16945,
+       0.14337
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "neck_ring": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "ankle_ornament.L": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.L"
+     },
+     "ankle_ornament.R": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.R"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.131
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.10644,
+       0.127,
+       0.12754
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.174,
+       0.127,
+       -0.012
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     }
+    }
+   },
+   "person_hal_c": {
+    "file": "HAL-PERSON-001/r001/models/person_hal_c.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "fibula_shoulder.R": {
+      "translation": [
+       -0.09969,
+       0.05661,
+       0.07606
+      ],
+      "yaw_deg_about_plusY": -89.9993,
+      "yaw_deg": -89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.R"
+     },
+     "fibula_shoulder.L": {
+      "translation": [
+       0.09535,
+       0.10469,
+       0.0418
+      ],
+      "yaw_deg_about_plusY": 89.9993,
+      "yaw_deg": 89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.L"
+     },
+     "fibula_chest": {
+      "translation": [
+       0.0,
+       0.16945,
+       0.14337
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "neck_ring": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "ankle_ornament.L": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.L"
+     },
+     "ankle_ornament.R": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.R"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.131
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.10644,
+       0.127,
+       0.12754
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.174,
+       0.127,
+       -0.012
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     }
+    }
+   },
+   "person_hal_nocloak": {
+    "file": "HAL-PERSON-001/r001/models/person_hal_nocloak.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "fibula_shoulder.R": {
+      "translation": [
+       -0.09969,
+       0.05661,
+       0.07606
+      ],
+      "yaw_deg_about_plusY": -89.9993,
+      "yaw_deg": -89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.R"
+     },
+     "fibula_shoulder.L": {
+      "translation": [
+       0.09535,
+       0.10469,
+       0.0418
+      ],
+      "yaw_deg_about_plusY": 89.9993,
+      "yaw_deg": 89.9993,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "clavicle.L"
+     },
+     "fibula_chest": {
+      "translation": [
+       0.0,
+       0.16945,
+       0.14337
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "neck_ring": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "ankle_ornament.L": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.L"
+     },
+     "ankle_ornament.R": {
+      "translation": [
+       0.0,
+       0.35,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "shin.R"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.131
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.10644,
+       0.127,
+       0.12754
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.174,
+       0.127,
+       -0.012
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     }
+    }
+   }
+  }
+ },
+ "HAL-BURIAL-001": {
+  "source": "hallstatt-batch1/HAL-BURIAL-001",
+  "rev": "r001",
+  "models": {
+   "barrow_grassed": {
+    "file": "HAL-BURIAL-001/r001/models/barrow_grassed.glb",
+    "animations": {},
+    "anchors": {
+     "barrow_top": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "chamber_center": {
+      "translation": [
+       0.0,
+       -1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.8,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stand_spot": {
+      "translation": [
+       1.3,
+       1.1408,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stele": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "HAL-INTERVAL-001": {
+  "source": "hallstatt-batch2/HAL-INTERVAL-001",
+  "rev": "r001",
+  "models": {
+   "hal_interval_lbahouse_states": {
+    "file": "HAL-INTERVAL-001/r001/models/hal_interval_lbahouse_states.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "site_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
  }
 }

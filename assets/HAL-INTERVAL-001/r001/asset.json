@@ -1,0 +1,746 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "HAL-INTERVAL-001",
+  "revision": "r001",
+  "brief": "art/briefs/hallstatt-batch2/HAL-INTERVAL-001.md (+ art/briefs/hallstatt-batch2/README.md); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (procedural generators written for this job)",
+  "actual_agent_model": "Copilot CLI session reporting Claude Opus 5.5 (claude-opus-5.5); identity not independently verifiable from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generators, re-import check)",
+    "Khronos glTF Blender I/O v5.2.41 bundled with Blender 5.2.3 (GLB export/import)",
+    "Godot 4.5.1-stable (official) (headless import + probe; GPU captures with the Compatibility renderer, 4.1 Metal - 90.5 on Apple M1 Pro)",
+    "Python 3 + numpy + Pillow (atlas, independent GLB parser and motion evaluator, compositing)",
+    "ffmpeg (interval MP4/GIF)",
+    "macOS, Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation": "X east, +Z south (model front); house long axis on X as HOUSE-001; peg rectangle long axis W-E (X), annex at +X",
+  "origin": "ground level y=0: house plan centre (HOUSE-001 origin), field strip centre, hut plan centre (HAL-HOUSE-001 hut_m_400x320 origin); stakeout_props: peg, mallet_wood and cord_coil laid out side by side on X, each with its base on y=0; hosts attach them by their 'grip' node",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No measured object. Peg rectangle 4.0 x 3.2 m = HAL-HOUSE-001 hut_m_400x320 nominal plan; field 40 x 30 m and peg/mallet lengths are brief values (R). All decay shapes are R.",
+  "models": [
+    {
+      "file": "models/hal_interval_lbahouse_states.glb",
+      "role": "LBA post house at the HOUSE-001 footprint: State_LBAHouse (HOUSE-001 instance node, identity), State_RoofIn, State_WallsDown, State_Grassed (new). Exactly one state visible.",
+      "sha256": "091b467c46e6141ddf260d2fc622a2c9de1ed1b7e6843780bbad02400b3a2798",
+      "bytes": 673304,
+      "triangles": 2186,
+      "materials": 2,
+      "material_names": [
+        "hal_interval_opaque",
+        "hal_interval_card"
+      ],
+      "alpha_modes": {
+        "hal_interval_opaque": "OPAQUE",
+        "hal_interval_card": "MASK"
+      },
+      "double_sided": {
+        "hal_interval_opaque": false,
+        "hal_interval_card": false
+      },
+      "textures": [
+        {
+          "name": "hal_interval_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "7d12bc185a9b1dbbfbbbd02812d188071a46f427d0f438748ee9bba8401a08d8"
+        }
+      ],
+      "physical_dimensions_m": null,
+      "states_or_parts": {
+        "State_Grassed": {
+          "triangles": 323,
+          "godot_imported_triangles": 323,
+          "triangle_budget": 2800,
+          "budget_ok": true,
+          "size_m": [
+            4.4,
+            0.439,
+            3.8
+          ]
+        },
+        "State_LBAHouse": {
+          "triangles": 0,
+          "godot_imported_triangles": 0,
+          "instances": {
+            "HOUSE-001_model": {
+              "instance_of": "art/returns/bronze-bohemia-v1/HOUSE-001/r001/model.glb",
+              "instance_status": "merged (origin/main)",
+              "instance_transform": "identity (same origin, +Z front, metres)"
+            }
+          }
+        },
+        "State_RoofIn": {
+          "triangles": 863,
+          "godot_imported_triangles": 863,
+          "triangle_budget": 2800,
+          "budget_ok": true,
+          "size_m": [
+            6.0942,
+            3.0611,
+            5.7748
+          ]
+        },
+        "State_WallsDown": {
+          "triangles": 1000,
+          "godot_imported_triangles": 1000,
+          "triangle_budget": 2800,
+          "budget_ok": true,
+          "size_m": [
+            6.5284,
+            1.6257,
+            5.9676
+          ]
+        }
+      },
+      "anchors": {
+        "label_anchor": [
+          0.0,
+          4.2,
+          0.0
+        ],
+        "site_center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "file": "models/hal_interval_fields_states.glb",
+      "role": "40 x 30 m LBA plot strip (zone D): State_LBAField (own balks + instance grid of FIELD-002 tiles), State_Fallow, State_Scrub (new). Exactly one state visible.",
+      "sha256": "4ceb4f5ff6812c8c2c1ba3ca674ab926a415d5b5046f5d8d683b10721d0e4c53",
+      "bytes": 843636,
+      "triangles": 4640,
+      "materials": 2,
+      "material_names": [
+        "hal_interval_opaque",
+        "hal_interval_card"
+      ],
+      "alpha_modes": {
+        "hal_interval_opaque": "OPAQUE",
+        "hal_interval_card": "MASK"
+      },
+      "double_sided": {
+        "hal_interval_opaque": false,
+        "hal_interval_card": false
+      },
+      "textures": [
+        {
+          "name": "hal_interval_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "7d12bc185a9b1dbbfbbbd02812d188071a46f427d0f438748ee9bba8401a08d8"
+        }
+      ],
+      "physical_dimensions_m": null,
+      "states_or_parts": {
+        "State_Fallow": {
+          "triangles": 1948,
+          "godot_imported_triangles": 1948,
+          "triangle_budget": 2000,
+          "budget_ok": true,
+          "size_m": [
+            40.5132,
+            0.78,
+            30.2955
+          ]
+        },
+        "State_LBAField": {
+          "triangles": 900,
+          "godot_imported_triangles": 900,
+          "size_m": [
+            40.4435,
+            0.5792,
+            30.3829
+          ],
+          "instances": {
+            "FIELD-002_strip_A": {
+              "instance_of": "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/wheat_mature.glb",
+              "instance_status": "merged (origin/main)",
+              "instance_grid_first_tile_center": [
+                -18.5,
+                0.0,
+                -13.5
+              ],
+              "instance_grid_step_m": [
+                1.0,
+                0.0,
+                1.0
+              ],
+              "instance_grid_count_xz": [
+                38,
+                8
+              ],
+              "instance_rotation": "identity"
+            },
+            "FIELD-002_strip_B": {
+              "instance_of": "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/millet_mature.glb",
+              "instance_status": "merged (origin/main)",
+              "instance_grid_first_tile_center": [
+                -18.5,
+                0.0,
+                -3.5
+              ],
+              "instance_grid_step_m": [
+                1.0,
+                0.0,
+                1.0
+              ],
+              "instance_grid_count_xz": [
+                38,
+                8
+              ],
+              "instance_rotation": "identity"
+            },
+            "FIELD-002_strip_C": {
+              "instance_of": "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/legume_mature.glb",
+              "instance_status": "merged (origin/main)",
+              "instance_grid_first_tile_center": [
+                -18.5,
+                0.0,
+                6.5
+              ],
+              "instance_grid_step_m": [
+                1.0,
+                0.0,
+                1.0
+              ],
+              "instance_grid_count_xz": [
+                38,
+                8
+              ],
+              "instance_rotation": "identity"
+            }
+          }
+        },
+        "State_Scrub": {
+          "triangles": 1792,
+          "godot_imported_triangles": 1792,
+          "triangle_budget": 2000,
+          "budget_ok": true,
+          "size_m": [
+            41.9102,
+            3.533,
+            31.6739
+          ]
+        }
+      },
+      "anchors": {
+        "field_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          3.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "file": "models/hal_interval_stakeout.glb",
+      "role": "First marks of the new HAL unit: State_Pegged (4 pegs + cord around 4.0 x 3.2 m W-E, annex peg at +X, one turf strip cut), State_FenceLine (12 m of HAL-SETTLE-001 fence_trench_open as 3 instance nodes + labelled proxies, spade upright). HAL-HOUSE-001 hut_states State_Dig follows (instanced by the host).",
+      "sha256": "b045a01f747b3b6d51e150799a2223f5cc2a85ee5be11bd649b09bbb31a79862",
+      "bytes": 567936,
+      "triangles": 692,
+      "materials": 1,
+      "material_names": [
+        "hal_interval_opaque"
+      ],
+      "alpha_modes": {
+        "hal_interval_opaque": "OPAQUE"
+      },
+      "double_sided": {
+        "hal_interval_opaque": false
+      },
+      "textures": [
+        {
+          "name": "hal_interval_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "7d12bc185a9b1dbbfbbbd02812d188071a46f427d0f438748ee9bba8401a08d8"
+        }
+      ],
+      "physical_dimensions_m": null,
+      "states_or_parts": {
+        "State_FenceLine": {
+          "triangles": 385,
+          "godot_imported_triangles": 385,
+          "triangle_budget": 900,
+          "budget_ok": true,
+          "size_m": [
+            12.2349,
+            1.0699,
+            6.7168
+          ],
+          "instances": {
+            "fence_trench_open_1": {
+              "instance_of": "art/returns/hallstatt-batch1/HAL-SETTLE-001/r001/models/fence_trench_open.glb",
+              "instance_status": "NOT MERGED: open PR #262, branch art/hal-settle-001-r001 @2d064c95",
+              "instance_transform": "translation only; segment axis along X (seg_start -X, seg_end +X)",
+              "proxy_child": "fence_trench_open_proxy_1 (hide when the real GLB is instanced)"
+            },
+            "fence_trench_open_proxy_1": {
+              "proxy_for": "HAL-SETTLE-001 fence_trench_open (unmerged dependency; labelled proxy)"
+            },
+            "fence_trench_open_2": {
+              "instance_of": "art/returns/hallstatt-batch1/HAL-SETTLE-001/r001/models/fence_trench_open.glb",
+              "instance_status": "NOT MERGED: open PR #262, branch art/hal-settle-001-r001 @2d064c95",
+              "instance_transform": "translation only; segment axis along X (seg_start -X, seg_end +X)",
+              "proxy_child": "fence_trench_open_proxy_2 (hide when the real GLB is instanced)"
+            },
+            "fence_trench_open_proxy_2": {
+              "proxy_for": "HAL-SETTLE-001 fence_trench_open (unmerged dependency; labelled proxy)"
+            },
+            "fence_trench_open_3": {
+              "instance_of": "art/returns/hallstatt-batch1/HAL-SETTLE-001/r001/models/fence_trench_open.glb",
+              "instance_status": "NOT MERGED: open PR #262, branch art/hal-settle-001-r001 @2d064c95",
+              "instance_transform": "translation only; segment axis along X (seg_start -X, seg_end +X)",
+              "proxy_child": "fence_trench_open_proxy_3 (hide when the real GLB is instanced)"
+            },
+            "fence_trench_open_proxy_3": {
+              "proxy_for": "HAL-SETTLE-001 fence_trench_open (unmerged dependency; labelled proxy)"
+            }
+          }
+        },
+        "State_Pegged": {
+          "triangles": 307,
+          "godot_imported_triangles": 307,
+          "triangle_budget": 900,
+          "budget_ok": true,
+          "size_m": [
+            6.1955,
+            0.34,
+            3.2692
+          ]
+        }
+      },
+      "anchors": {
+        "cord_end": [
+          -2.0,
+          0.268,
+          1.6
+        ],
+        "cord_spot_a": [
+          -2.0,
+          0.0,
+          1.84
+        ],
+        "cord_spot_b": [
+          2.0,
+          0.0,
+          1.84
+        ],
+        "cord_start": [
+          -2.0,
+          0.28,
+          1.6
+        ],
+        "drive_spot_1": [
+          -2.253,
+          0.0,
+          1.9561
+        ],
+        "drive_spot_2": [
+          2.4029,
+          0.0,
+          1.7687
+        ],
+        "drive_spot_3": [
+          2.253,
+          0.0,
+          -1.9561
+        ],
+        "drive_spot_4": [
+          -2.4029,
+          0.0,
+          -1.7687
+        ],
+        "drive_spot_annex": [
+          3.82,
+          0.0,
+          -0.74
+        ],
+        "fence_start": [
+          -5.0,
+          0.0,
+          4.6
+        ],
+        "label_anchor": [
+          0.0,
+          2.6,
+          0.0
+        ],
+        "peg_1": [
+          -2.0,
+          0.0,
+          1.6
+        ],
+        "peg_2": [
+          2.0,
+          0.0,
+          1.6
+        ],
+        "peg_3": [
+          2.0,
+          0.0,
+          -1.6
+        ],
+        "peg_4": [
+          -2.0,
+          0.0,
+          -1.6
+        ],
+        "peg_annex": [
+          3.4,
+          0.0,
+          -0.62
+        ],
+        "view_old_house": [
+          -3.4,
+          0.0,
+          -2.4
+        ]
+      }
+    },
+    {
+      "file": "models/stakeout_props.glb",
+      "role": "peg (split stake 0.50 m), mallet_wood (0.45 m), cord_coil (bast cord on a stick); each with a 'grip' node.",
+      "sha256": "0ce26818465c20023b6abef4962b2143209224d32a7dfedd2532c0e158e2ab8c",
+      "bytes": 522816,
+      "triangles": 106,
+      "materials": 1,
+      "material_names": [
+        "hal_interval_opaque"
+      ],
+      "alpha_modes": {
+        "hal_interval_opaque": "OPAQUE"
+      },
+      "double_sided": {
+        "hal_interval_opaque": false
+      },
+      "textures": [
+        {
+          "name": "hal_interval_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "7d12bc185a9b1dbbfbbbd02812d188071a46f427d0f438748ee9bba8401a08d8"
+        }
+      ],
+      "physical_dimensions_m": null,
+      "states_or_parts": {
+        "cord_coil": {
+          "triangles": 44,
+          "godot_imported_triangles": 44,
+          "size_m": [
+            0.072,
+            0.32,
+            0.072
+          ]
+        },
+        "mallet_wood": {
+          "triangles": 44,
+          "godot_imported_triangles": 44,
+          "size_m": [
+            0.17,
+            0.45,
+            0.11
+          ]
+        },
+        "peg": {
+          "triangles": 18,
+          "godot_imported_triangles": 18,
+          "size_m": [
+            0.06,
+            0.5,
+            0.048
+          ]
+        }
+      },
+      "anchors": {},
+      "triangle_budget": 400,
+      "budget_ok": true
+    },
+    {
+      "file": "models/person_stakeout.glb",
+      "role": "HAL-PERSON-001 person_hal_a body and rig unchanged (+ hand.L_prop / hand.R_prop) with the clips peg_drive, cord_pull_a, cord_pull_b, look_over_land.",
+      "sha256": "ce4d8b3b0eb5496088bef69c8517dd3037e881c51c29fe8d038108e540f2d140",
+      "bytes": 572248,
+      "triangles": 2462,
+      "materials": 2,
+      "material_names": [
+        "body",
+        "garment"
+      ],
+      "alpha_modes": {
+        "body": "OPAQUE",
+        "garment": "OPAQUE"
+      },
+      "double_sided": {
+        "body": false,
+        "garment": false
+      },
+      "textures": [
+        {
+          "name": "palette_a",
+          "width": 256,
+          "height": 256,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "95be551fff30bdd34b613e046bdabc80c2d3f4365b45cbf79aa76a6f6acd8452"
+        }
+      ],
+      "physical_dimensions_m": null,
+      "states_or_parts": {
+        "PERSON_body": {
+          "triangles": 2462,
+          "godot_imported_triangles": 2462,
+          "size_m": [
+            0.6045,
+            1.7,
+            0.424
+          ]
+        }
+      },
+      "anchors": {},
+      "triangle_budget_note": "body unchanged from HAL-PERSON-001 person_hal_a; props are a separate file (106 tris <= 200)",
+      "clips": {
+        "cord_pull_a": {
+          "duration_s": 3,
+          "loop": "one-shot",
+          "godot_loop_mode": 0,
+          "contact_ok": true,
+          "starts_ends_on_hal_person_idle_max_vertex_dist_m": {
+            "start": 0.0,
+            "end": 0.0
+          },
+          "props": {},
+          "placement": "root on cord_spot_a, facing +X (towards _b); _b root on cord_spot_b facing -X; 4.0 m apart along X"
+        },
+        "cord_pull_b": {
+          "duration_s": 3,
+          "loop": "one-shot",
+          "godot_loop_mode": 0,
+          "contact_ok": true,
+          "starts_ends_on_hal_person_idle_max_vertex_dist_m": {
+            "start": 0.0,
+            "end": 0.0
+          },
+          "props": {
+            "R": "cord_coil"
+          }
+        },
+        "look_over_land": {
+          "duration_s": 4,
+          "loop": "one-shot",
+          "godot_loop_mode": 0,
+          "contact_ok": true,
+          "starts_ends_on_hal_person_idle_max_vertex_dist_m": {
+            "start": 0.0,
+            "end": 0.0
+          },
+          "props": {}
+        },
+        "peg_drive": {
+          "duration_s": 3.5,
+          "loop": "one-shot",
+          "godot_loop_mode": 0,
+          "contact_ok": true,
+          "starts_ends_on_hal_person_idle_max_vertex_dist_m": {
+            "start": 0.0,
+            "end": 0.0
+          },
+          "props": {
+            "L": "peg",
+            "R": "mallet_wood"
+          }
+        }
+      },
+      "prop_attachment": "prop = hand.X_prop global x inverse(prop grip local)",
+      "rig_parity_vs_person_hal_a": {
+        "nodes_added": [
+          "hand.L_prop",
+          "hand.R_prop"
+        ],
+        "nodes_missing": [],
+        "node_trs_differences": [],
+        "parent_differences": [],
+        "skin_joint_order_identical": true,
+        "inverse_bind_bytes_identical": true,
+        "mesh_weights": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "morph_target_names": [
+          [
+            "hair_short"
+          ],
+          [
+            "hair_short"
+          ]
+        ],
+        "mesh_primitive_count": [
+          2,
+          2
+        ],
+        "mesh_byte_differences": [],
+        "image_bytes_identical": true,
+        "animations": {
+          "person_stakeout": [
+            "cord_pull_a",
+            "cord_pull_b",
+            "look_over_land",
+            "peg_drive"
+          ],
+          "person_hal_a": [
+            "carry_walk",
+            "idle",
+            "rest",
+            "walk",
+            "work"
+          ]
+        },
+        "extensions": [
+          [],
+          []
+        ],
+        "pass": true
+      }
+    }
+  ],
+  "states": {
+    "rule": "State_* nodes in one GLB are siblings at the same origin; production shows exactly one (visibility toggle). No KHR extension.",
+    "sequence": [
+      "State_LBAHouse + State_LBAField",
+      "State_RoofIn",
+      "State_WallsDown / State_Fallow",
+      "State_Grassed / State_Scrub",
+      "family walks in, look_over_land, peg_drive x4, cord_pull_a/_b",
+      "State_Pegged",
+      "State_FenceLine",
+      "HAL-HOUSE-001 hut_states State_Dig (instanced)"
+    ],
+    "evidence": "all states R"
+  },
+  "repeated_instance_demo": {
+    "content": "State_WallsDown + State_Fallow + State_Pegged + 3 x person_stakeout (+44-tri cord_coil); ground plane excluded",
+    "instantiated": {
+      "mesh_instances": 7,
+      "mesh_surfaces": 12,
+      "triangles": 10685
+    },
+    "renderer_primitives_incl_ground_and_shadow_passes": 12775,
+    "draw_calls": 45,
+    "preview": "previews/repeat_demo_ortho25.png"
+  },
+  "kit_unique_materials": 4,
+  "kit_unique_material_names": [
+    "hal_interval_opaque",
+    "hal_interval_card",
+    "body",
+    "garment"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "hal_interval_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "7d12bc185a9b1dbbfbbbd02812d188071a46f427d0f438748ee9bba8401a08d8",
+      "note": "one atlas embedded in the four kit GLBs; source/textures/hal_interval_atlas.png"
+    },
+    {
+      "name": "palette_a",
+      "width": 256,
+      "height": 256,
+      "sha256": "95be551fff30bdd34b613e046bdabc80c2d3f4365b45cbf79aa76a6f6acd8452",
+      "note": "HAL-PERSON-001 palette, unchanged bytes"
+    }
+  ],
+  "gltf_extensions_used": [],
+  "double_sided_inventory": [],
+  "alpha_mode_inventory": [
+    "MASK",
+    "OPAQUE"
+  ],
+  "mask_exceptions": [
+    {
+      "material": "hal_interval_card",
+      "files": [
+        "models/hal_interval_lbahouse_states.glb",
+        "models/hal_interval_fields_states.glb"
+      ],
+      "alphaCutoff": 0.5,
+      "doubleSided": false,
+      "use": "grass, nettle, elder, weed and scrub cards (listed exception in the brief)"
+    }
+  ],
+  "continuity": {
+    "State_LBAHouse_vs_HOUSE-001_max_edge_offset_m": 0.0,
+    "State_Pegged_vs_hut_m_400x320_plan_max_edge_offset_m": 0.0,
+    "State_Pegged_vs_hut_m_400x320_rim_max_edge_offset_m": 0.1535,
+    "State_FenceLine_slot_vs_fence_trench_open_cut_max_edge_offset_m": 0.0,
+    "details": "checks/continuity.json"
+  },
+  "rebuild_deterministic": true,
+  "reference_ids": [
+    "HAL-S1 pp. 30, 46, 52, 60",
+    "HAL-S3 pp. 700-701",
+    "research hallstatt \u00a72.5, \u00a72.6, \u00a73.1, \u00a73.2"
+  ],
+  "dependencies": {
+    "merged": {
+      "art/returns/bronze-bohemia-v1/HOUSE-001/r001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+      "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/wheat_mature.glb": "02db9ea38063f88dab63c0e4ec2ceac1a0e3fb8ef4d4c2c1e6975ab0635904b2",
+      "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/millet_mature.glb": "fc56ddfd8d7bf9d107ebf6f068d262126d2cb8d1f25658327664d3f08f4a5f42",
+      "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/legume_mature.glb": "b25856b6b395b52a75b35a600eca6539c69216c919d0025355736950ea085ff0",
+      "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (fixture only)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+    },
+    "NOT_merged_branch_extracts": {
+      "art/returns/hallstatt-batch1/HAL-PERSON-001/r001/models/person_hal_a.glb (origin/art/hal-person-001-r001 @c3effde8)": "dd991fc036e582d61cddbee3e84f4363d4176d34e4e73694c7416ef691dfd8f9",
+      "art/returns/hallstatt-batch1/HAL-SETTLE-001/r001/models/fence_trench_open.glb (origin/art/hal-settle-001-r001 @2d064c95)": "6e73f100a49d3878531d43de7cfc5e98f2b2b21c0aabd046fdd26c393afdd87c",
+      "art/returns/hallstatt-batch1/HAL-SETTLE-001/r001/models/trodden_path_10m.glb (origin/art/hal-settle-001-r001 @2d064c95)": "e16add3f817d450ca377d21c48b6fdc9c31751cbbe18f84fcae8225bb1d7679c",
+      "art/returns/hallstatt-batch1/HAL-HOUSE-001/r001/models/hut_states.glb (origin/art/hal-house-001-r001 @7e3361d9)": "003bad45bdb17358a989356872e7c4893853bad444c7b012707bd04b9ca81b5b",
+      "art/returns/hallstatt-batch1/HAL-HOUSE-001/r001/models/hut_m_400x320.glb (origin/art/hal-house-001-r001 @7e3361d9)": "39973dfd3759efb00b1f1669ca175b3f23eaabbac4577fb9c5b62995d97527e1",
+      "art/returns/eba-batch1/LAND-003/r001/models/barrow_round_grassed.glb (origin/art/land-003-r001 @9c0fe996)": "a4ab48761c160d0d8ba5746d989f92252f15bd7461c9c90ff5ba3994f4d6df26"
+    },
+    "not_used": [
+      "MBA-BARROW-001 (LAND-003 barrow_round_grassed used for the older mounds)",
+      "LAND-002",
+      "SLAV-BUILD-001 dig_spade_loop, CARRYLOAD-001, WORKPARTY-001 (not merged: the demo runs the state strip and this job's clips; walking uses HAL-PERSON-001 walk)"
+    ]
+  },
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "consulted_resources": [],
+  "deviations": [
+    "D1 peg_drive kneel: a tunic-hem vertex (thigh.R-dominated) dips to -17.8 mm below the ground; knee and soles (the brief's contact parts) stay >= -1 mm.",
+    "D2 All three people in the previews use the person_hal_a body (person_stakeout.glb); HAL-PERSON-001 b/c variants are not re-exported with the stake-out clips.",
+    "D3 SLAV-BUILD-001, CARRYLOAD-001 and WORKPARTY-001 are not merged: the family walks in with the HAL-PERSON-001 walk loop (root lerped by the host, some foot slide), no turf-cutting/trench clip.",
+    "D4 State_FenceLine carries labelled 12-tri proxies at the fence_trench_open instance nodes; the proxy slot equals the real terrain cut (0.000 m), the proxy AABB differs from the full fence_trench_open AABB by up to 0.47 m (spoil bank not proxied).",
+    "D5 The decay states' ground footprints grow beyond HOUSE-001 by design (fallen thatch, walls fallen outward, daub ring): RoofIn 1.35 m, WallsDown 1.42 m, Grassed 0.32 m max edge offset.",
+    "D6 In contact_mallet_on_peg.png the touch point is hidden behind the left shin; the Godot probe in the same render reports strike face = peg top (0 mm).",
+    "D7 HAL-PERSON-001, HAL-SETTLE-001, HAL-HOUSE-001 and LAND-003 were read from unmerged branches (hashes above); re-check after those merge.",
+    "D8 At the brief's ortho 25 the people are small; contact is shown in the close-ups.",
+    "D9 peg_drive x4 in the sequence covers the four corner pegs; the annex peg appears with State_Pegged."
+  ]
+}

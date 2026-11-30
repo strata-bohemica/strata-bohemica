@@ -7,7 +7,7 @@
     "en": "The carpenter"
   },
   "house": {
-    "model": "HOUSE-005/house_005_plain"
+    "model": "HOUSE-006/house_006_limewash"
   },
   "workplace": {
     "pos": [
@@ -20,15 +20,15 @@
   "bed": {
     "model": "SLEEP-001/bed_straw",
     "pos": [
-      -2.495,
+      2.1,
       0.0,
-      -0.89
+      0.8
     ],
     "yaw_deg": 0.0,
-    "note": "F: no sleeping place is known for these houses (the house brief says nothing about it). Type B (HOUSE-005): the bed lies along the back wall in the -X half, away from the door (+X half) and clear of the central hearth spot and the ridge posts."
+    "note": "F: no sleeping place is known for these houses. HOUSE-006 south room: the bed lies along X, clear of the central partition at x=0.5, the hearth in the north room and the door path at z=1.9."
   },
-  "walker": "PERSON-001/model",
+  "walker": "HAL-PERSON-001/person_hal_a",
   "sleeper": "SLEEP-001/person_sleep",
   "day_offset": -0.004,
-  "note": "Epocha 2 (Ha C). Usedlost hs-02 (woodworking). Pozice v domě a rozvržení jsou F (naše volba). Jména usedlostí a denní posun jsou F."
+  "note": "Epocha 2 (Ha C). Usedlost hs-02. Dům HOUSE-006 je rekonstrukce podle Hradiště u Písku (R/F); pozice a rozvržení jsou F (naše volba). Postava je HAL-PERSON-001 (R) pro chůzi a odpočinek; pracovní pózy zůstávají na stávajících klipech (F náhrada)."
 }

@@ -1,0 +1,937 @@
+{
+  "example_only": false,
+  "spec_version": "1.0",
+  "asset_id": "HAL-PERSON-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "HAL-PERSON-001 r001 — Bylany-culture appearance on the exact PERSON r002 rig (art/briefs/hallstatt-batch1/HAL-PERSON-001.md; research content/research/hallstatt/README.md §3.12; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, person metadata spec 1.0)",
+  "author": "GitHub Copilot (autonomous AI modelling agent, Claude Opus 5.5 as stated by the dispatching harness) for the Bronze Bohemia project",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, re-import check) with Khronos glTF Blender I/O (GLB export)",
+    "4.5.1-stable (official) (headless import/state checks; windowed GPU captures, gl_compatibility / opengl3, adapter )",
+    "Python 3 + NumPy (independent GLB parser, skinning evaluator, crossing test), Pillow",
+    "FFmpeg (MP4)"
+  ],
+  "model": "model.glb",
+  "model_sha256": "dd991fc036e582d61cddbee3e84f4363d4176d34e4e73694c7416ef691dfd8f9",
+  "model_note": "model.glb is byte-identical to models/person_hal_a.glb (palette a, with cloak)",
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "floor point between the feet (0,0,0); root node PERSON_rig stores no transform (identity), as in PERSON r002",
+  "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.424
+  },
+  "export_bounds_note": "bind pose, GLB POSITION accessors of model.glb (= person_hal_a); every model's bounds are in `models`",
+  "physical_dimensions_m": {
+    "width": null,
+    "height": null,
+    "depth": null
+  },
+  "scale_basis": "project_fit",
+  "scale_note": "fixed PERSON r002 body (1.70 m); no Bylany stature applied (PERSON-VAR-001 governs other bodies)",
+  "historical_status": "provisional_reconstruction",
+  "label": "Hallstatt-period (Bylany culture) villager — garment is a reconstruction",
+  "triangles": 2462,
+  "triangles_per_material": {
+    "body": 1004,
+    "garment": 1458
+  },
+  "vertices_exported": 1892,
+  "materials": 2,
+  "material_details": [
+    {
+      "name": "body",
+      "doubleSided": "absent",
+      "alphaMode": "absent",
+      "godot_import": "CULL_BACK",
+      "use": "skin, hair (incl. nape bun)"
+    },
+    {
+      "name": "garment",
+      "doubleSided": "absent",
+      "alphaMode": "absent",
+      "godot_import": "CULL_BACK",
+      "use": "tunic (with inner lining at the hem), belt, knife sheath, iron blade, hilt, cloak with border, leg wraps, shoes, hair tie"
+    }
+  ],
+  "gltf_extensions": [],
+  "textures": [
+    {
+      "model": "person_hal_a",
+      "name": "palette_a",
+      "file": "source/palette_a.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_hal_b",
+      "name": "palette_b",
+      "file": "source/palette_b.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_hal_c",
+      "name": "palette_c",
+      "file": "source/palette_c.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_hal_nocloak",
+      "name": "palette_a",
+      "file": "source/palette_a.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    }
+  ],
+  "skeleton": {
+    "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "clavicle.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "fingers.L",
+      "clavicle.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "fingers.R",
+      "neck",
+      "head",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "deforming_bones": 23,
+    "max_weights_per_vertex": 4,
+    "parity_with_r002": "23 joints (order, names, bind TRS, hierarchy), inverse bind matrices, root and carry_anchor identical; only hierarchy additions are the 11 attachment empties (checks/parity_r002_*.json)"
+  },
+  "anchors": {
+    "carry_anchor": {
+      "parent_bone": "hand.R",
+      "local_translation_m_gltf": [
+        0.2235044538974762,
+        -0.1527375727891922,
+        -0.06773355603218079
+      ],
+      "local_rotation_xyzw_gltf": [
+        0.04663475975394249,
+        0.08431489765644073,
+        -0.05528111010789871,
+        0.9938109517097473
+      ],
+      "unchanged_from_r002": true,
+      "pot_adapter_rule": "unchanged r002 rule: POT-001 under carry_anchor at translation(0, 0.25, 0) x inverse(pot carry_grip local transform); 0.25 m lift is GAME-FIT",
+      "measured_contact_all_models": {
+        "person_hal_a": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        },
+        "person_hal_b": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        },
+        "person_hal_c": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        },
+        "person_hal_nocloak": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        }
+      },
+      "valid_in_clips": [
+        "carry_walk"
+      ]
+    },
+    "fibula_shoulder.R": {
+      "use": "cloak fibula (cloak gathered at the right shoulder)",
+      "all_models": {
+        "parent_bone": "clavicle.R",
+        "local_translation_m_gltf": [
+          -0.09969,
+          0.05661,
+          0.07606
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.51636,
+          -0.48308,
+          -0.48308,
+          0.51636
+        ],
+        "bind_pose_position_m_godot": "(-0.083116, 1.446064, 0.105702)",
+        "bind_pose_rotation_deg_godot": "(-0.0, -0.000014, 0.000005)"
+      },
+      "godot_node_name": "fibula_shoulder_R",
+      "godot_parent": "BoneAttachment3D (bone clavicle.R)"
+    },
+    "fibula_shoulder.L": {
+      "use": "cloak fibula, left (variant)",
+      "all_models": {
+        "parent_bone": "clavicle.L",
+        "local_translation_m_gltf": [
+          0.09535,
+          0.10469,
+          0.0418
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.51636,
+          0.48308,
+          0.48308,
+          0.51636
+        ],
+        "bind_pose_position_m_godot": "(0.130796, 1.4118, 0.098178)",
+        "bind_pose_rotation_deg_godot": "(-0.0, 0.000014, -0.000005)"
+      },
+      "godot_node_name": "fibula_shoulder_L",
+      "godot_parent": "BoneAttachment3D (bone clavicle.L)"
+    },
+    "fibula_chest": {
+      "use": "second fibula (women's variant, R)",
+      "all_models": {
+        "parent_bone": "chest",
+        "local_translation_m_gltf": [
+          0.0,
+          0.16945,
+          0.14337
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.33945, 0.14337)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "fibula_chest",
+      "godot_parent": "BoneAttachment3D (bone chest)"
+    },
+    "neck_ring": {
+      "use": "neck ring (centre on the neck axis)",
+      "all_models": {
+        "parent_bone": "neck",
+        "local_translation_m_gltf": [
+          0,
+          0.07006,
+          -0.0005
+        ],
+        "local_rotation_xyzw_gltf": [
+          -0.02498,
+          0,
+          0,
+          0.99969
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.47, 0.003)",
+        "bind_pose_rotation_deg_godot": "(0.000006, 0.0, 0.0)"
+      },
+      "godot_node_name": "neck_ring",
+      "godot_parent": "BoneAttachment3D (bone neck)"
+    },
+    "wrist_ornament.L": {
+      "use": "paired bracelets",
+      "all_models": {
+        "parent_bone": "forearm.L",
+        "local_translation_m_gltf": [
+          -0.0,
+          0.207,
+          -0.0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0.99619,
+          0.0,
+          0.08716
+        ],
+        "bind_pose_position_m_godot": "(0.256303, 0.88055, 0.0)",
+        "bind_pose_rotation_deg_godot": "(-0.000002, -0.000009, -170.0)"
+      },
+      "godot_node_name": "wrist_ornament_L",
+      "godot_parent": "BoneAttachment3D (bone forearm.L)"
+    },
+    "wrist_ornament.R": {
+      "use": "paired bracelets",
+      "all_models": {
+        "parent_bone": "forearm.R",
+        "local_translation_m_gltf": [
+          0.0,
+          0.207,
+          -0.0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          -0.99619,
+          -0.0,
+          0.08716
+        ],
+        "bind_pose_position_m_godot": "(-0.256303, 0.88055, 0.0)",
+        "bind_pose_rotation_deg_godot": "(-0.000002, 0.000009, 170.0)"
+      },
+      "godot_node_name": "wrist_ornament_R",
+      "godot_parent": "BoneAttachment3D (bone forearm.R)"
+    },
+    "ankle_ornament.L": {
+      "use": "anklet (centre on the shin axis)",
+      "all_models": {
+        "parent_bone": "shin.L",
+        "local_translation_m_gltf": [
+          0,
+          0.35,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        "bind_pose_position_m_godot": "(0.09, 0.14, 0.0)",
+        "bind_pose_rotation_deg_godot": "(-0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "ankle_ornament_L",
+      "godot_parent": "BoneAttachment3D (bone shin.L)"
+    },
+    "ankle_ornament.R": {
+      "use": "anklet (centre on the shin axis)",
+      "all_models": {
+        "parent_bone": "shin.R",
+        "local_translation_m_gltf": [
+          0,
+          0.35,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          1,
+          0,
+          0,
+          0.0
+        ],
+        "bind_pose_position_m_godot": "(-0.09, 0.14, 0.0)",
+        "bind_pose_rotation_deg_godot": "(-0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "ankle_ornament_R",
+      "godot_parent": "BoneAttachment3D (bone shin.R)"
+    },
+    "belt_front": {
+      "use": "belt hook",
+      "all_models": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0,
+          0.127,
+          0.131
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.027, 0.131)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_front",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "belt_side.R": {
+      "use": "knife (iron knife and sheath are modelled; extra fittings)",
+      "all_models": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          -0.10644,
+          0.127,
+          0.12754
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(-0.106439, 1.027, 0.127541)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_side_R",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "belt_side.L": {
+      "use": "needle case",
+      "all_models": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0.174,
+          0.127,
+          -0.012
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.174, 1.027, -0.012)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_side_L",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    }
+  },
+  "anchor_conventions": "Attachment empties are the only hierarchy additions. In bind pose every node except the wrist nodes is world-aligned (+Y up, +Z front), so an ornament modelled +Z-front attaches without rotation; wrist_ornament.* have local +Y along the forearm towards the hand (bracelet lies in the node's XZ plane). neck_ring, wrist and ankle nodes sit on the neck/limb axis (ring centre); fibula and belt nodes sit a few mm outside the garment surface. Fibula nodes are derived from the cloak geometry and keep the same positions in person_hal_nocloak. Godot replaces '.' in node names with '_' (e.g. fibula_shoulder_R).",
+  "animations": [
+    {
+      "name": "carry_walk",
+      "duration_s": 1,
+      "fps": 30,
+      "keys": 31,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.078 deg",
+      "sole_min_y_mm": {
+        "person_hal_a": -0.359,
+        "person_hal_b": -0.359,
+        "person_hal_c": -0.359,
+        "person_hal_nocloak": -0.359
+      }
+    },
+    {
+      "name": "idle",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.055 deg",
+      "sole_min_y_mm": {
+        "person_hal_a": -0.002,
+        "person_hal_b": -0.002,
+        "person_hal_c": -0.002,
+        "person_hal_nocloak": -0.002
+      }
+    },
+    {
+      "name": "rest",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.034 deg",
+      "sole_min_y_mm": {
+        "person_hal_a": -0.0,
+        "person_hal_b": -0.0,
+        "person_hal_c": -0.0,
+        "person_hal_nocloak": -0.0
+      }
+    },
+    {
+      "name": "walk",
+      "duration_s": 1,
+      "fps": 30,
+      "keys": 31,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.040 deg",
+      "sole_min_y_mm": {
+        "person_hal_a": -0.383,
+        "person_hal_b": -0.383,
+        "person_hal_c": -0.383,
+        "person_hal_nocloak": -0.383
+      }
+    },
+    {
+      "name": "work",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.047 deg",
+      "sole_min_y_mm": {
+        "person_hal_a": -0.002,
+        "person_hal_b": -0.002,
+        "person_hal_c": -0.002,
+        "person_hal_nocloak": -0.002
+      }
+    }
+  ],
+  "animation_notes": [
+    "The five r002 clips are byte-identical (key times, values, interpolation) in all four models; root is never animated; no clip animates the hair_short morph weight.",
+    "glTF has no loop flag. Godot import (checks/person_hal_a.glb.import.recommended.txt): settings/loop_mode = 1 for all five clips and nodes/PATH:AnimationPlayer/optimizer/enabled = false (same as r002). Verified LOOP_LINEAR x5 and wrap after 1.25 x length in every model."
+  ],
+  "models": [
+    {
+      "path": "models/person_hal_a.glb",
+      "sha256": "dd991fc036e582d61cddbee3e84f4363d4176d34e4e73694c7416ef691dfd8f9",
+      "bytes": 433604,
+      "silhouette": "belted knee-length tunic, short shoulder cloak gathered at the right shoulder, belt knife, leg wraps",
+      "palette": "source/palette_a.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.212
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.212
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.424
+      },
+      "triangles": 2462,
+      "triangles_per_material": {
+        "body": 1004,
+        "garment": 1458
+      },
+      "vertices": 1892,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_a",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "fibula_shoulder.R",
+        "fibula_shoulder.L",
+        "fibula_chest",
+        "neck_ring",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "ankle_ornament.L",
+        "ankle_ornament.R",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": null,
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_hal_b.glb",
+      "sha256": "055ee2815099f90bf28ac38e52aeb07db5cdae2e49d6387632df14a0c0e72f8d",
+      "bytes": 433616,
+      "silhouette": "belted knee-length tunic, short shoulder cloak gathered at the right shoulder, belt knife, leg wraps",
+      "palette": "source/palette_b.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.212
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.212
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.424
+      },
+      "triangles": 2462,
+      "triangles_per_material": {
+        "body": 1004,
+        "garment": 1458
+      },
+      "vertices": 1892,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_b",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "fibula_shoulder.R",
+        "fibula_shoulder.L",
+        "fibula_chest",
+        "neck_ring",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "ankle_ornament.L",
+        "ankle_ornament.R",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": "person_hal_a",
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_hal_c.glb",
+      "sha256": "3ede772c162415d772d956cad2bec79367470e8442d40a7037eef3e1dc22aa0e",
+      "bytes": 433612,
+      "silhouette": "belted knee-length tunic, short shoulder cloak gathered at the right shoulder, belt knife, leg wraps",
+      "palette": "source/palette_c.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.212
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.212
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.424
+      },
+      "triangles": 2462,
+      "triangles_per_material": {
+        "body": 1004,
+        "garment": 1458
+      },
+      "vertices": 1892,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_c",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "fibula_shoulder.R",
+        "fibula_shoulder.L",
+        "fibula_chest",
+        "neck_ring",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "ankle_ornament.L",
+        "ankle_ornament.R",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": "person_hal_a",
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_hal_nocloak.glb",
+      "sha256": "304bde5d5daebcbd27d33e0a17c08cf887e8c7b1503fee643fbddde21d1b8b50",
+      "bytes": 415556,
+      "silhouette": "same mesh without the cloak shell (summer work)",
+      "palette": "source/palette_a.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.212
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.212
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.424
+      },
+      "triangles": 2130,
+      "triangles_per_material": {
+        "body": 1004,
+        "garment": 1126
+      },
+      "vertices": 1599,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_a",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "fibula_shoulder.R",
+        "fibula_shoulder.L",
+        "fibula_chest",
+        "neck_ring",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "ankle_ornament.L",
+        "ankle_ornament.R",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": null,
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    }
+  ],
+  "hair_styles": "default = long hair gathered in a bun at the nape (with a tie); shorter hair = mesh morph target `hair_short` (glTF mesh.weights default 0; Godot blend shape 'hair_short', set_blend_shape_value(0, 1.0)). Both styles leave the neck between jaw and shoulders bare for neck_ring.",
+  "variant_delivery": "person_hal_b/_c reuse the person_hal_a mesh, skin, rig, clips and nodes byte-for-byte with palettes b/c; person_hal_nocloak is the same generator without the cloak shell (checks/variant_check.json).",
+  "nocloak_triangle_difference": 332,
+  "budget": {
+    "per_model_limit": "<= 2500 tris, <= 2 materials, one 256x256 palette",
+    "per_model": {
+      "models/person_hal_a.glb": 2462,
+      "models/person_hal_b.glb": 2462,
+      "models/person_hal_c.glb": 2462,
+      "models/person_hal_nocloak.glb": 2130
+    },
+    "unique_meshes": 2,
+    "unique_materials_per_model": 2,
+    "unique_textures_all_models": 3,
+    "village_demo_instances": "3 HAL villagers (a, b, c) + PERSON r002 fixture = 9438 instantiated character triangles"
+  },
+  "contacts": {
+    "sole_min_y_mm_all_clips_all_models": -0.383,
+    "garment_crossing_worst_mm": {
+      "a": {
+        "legs_vs_skirt (walk, carry_walk, work)": 0.0,
+        "hem_vs_shins (walk, carry_walk, work)": 0.0,
+        "arms_vs_drape (all clips)": 0.0,
+        "skirt_vs_drape (all clips)": 0.0,
+        "torso_vs_drape (all clips)": 0.0,
+        "hair_vs_drape (all clips)": 0.0,
+        "knife_vs_legs (all clips)": 0.0,
+        "knife_vs_arms (all clips)": 0.0,
+        "knife_vs_skirt (all clips)": 0.0,
+        "knife_vs_legs walk worst frame t_s": null,
+        "skirt_lowest_point_y_mm (all clips)": 359.87
+      },
+      "nocloak": {
+        "legs_vs_skirt (walk, carry_walk, work)": 0.0,
+        "hem_vs_shins (walk, carry_walk, work)": 0.0,
+        "knife_vs_legs (all clips)": 0.0,
+        "knife_vs_arms (all clips)": 0.0,
+        "knife_vs_skirt (all clips)": 0.0,
+        "knife_vs_legs walk worst frame t_s": null,
+        "skirt_lowest_point_y_mm (all clips)": 359.87
+      }
+    },
+    "garment_crossing_note": "person_hal_b/_c share the person_hal_a mesh and skin byte-for-byte, so their results equal person_hal_a. 'drape' = cloak shell incl. border and inner face; 'skirt' = tunic incl. hem lining. A null t_s means no crossing in any sample.",
+    "method": "edge/triangle crossings of the skinned GLB parts at 16 samples per clip and at every key plus midpoints (source/garment_check.py)"
+  },
+  "reference_ids": [
+    "HAL-S1",
+    "HA07",
+    "HA08",
+    "HA12"
+  ],
+  "reference_locators": {
+    "HAL-S1": "Venclová, N. (ed.) et al. 2008, Archeologie pravěkých Čech 6. Doba halštatská: p. 37 (flax and wool yarn), p. 39 (needles; upturned-toe shoes only in LT A — not used), pp. 52–54 (belt with iron hook, short iron knives, rings, fibulae, pins rare, needle cases), p. 60 (rare linen, tabby weave; small iron knife in graves), p. 62 (bracelets often in pairs)",
+    "HA07": "Bronze bracelets, Hallstatt culture, NM Prague (Zde, CC BY-SA 4.0) — ornaments only, no clothing; viewed, no pixels used",
+    "HA08": "Bronze ring, Hallstatt culture, NM Prague (Zde, CC BY-SA 4.0) — ornaments only, no clothing; viewed, no pixels used",
+    "HA12": "Spectacle bronze brooch (Hunt Museum, CC0) — ornaments only, no clothing; viewed, no pixels used"
+  },
+  "parts_and_uncertainties": [
+    {
+      "part": "rig, body proportions, 1.70 m, clips, carry_anchor",
+      "status": "R (unchanged PERSON r002)"
+    },
+    {
+      "part": "fibres (flax, wool) and plain weave",
+      "status": "E (HAL-S1 pp. 37, 60); shown only as flat palette colours"
+    },
+    {
+      "part": "tunic cut, knee length, belting, layering",
+      "status": "R — no Bylany garment survives"
+    },
+    {
+      "part": "short shoulder cloak gathered at the right shoulder",
+      "status": "R; the fibula as fastener is E (HAL-S1 pp. 53–54), the cloak itself is R"
+    },
+    {
+      "part": "colours (undyed linen-white, oatmeal, grey-brown, one muted red-brown accent)",
+      "status": "R"
+    },
+    {
+      "part": "leather belt",
+      "status": "R; a belt with an iron hook is attested as warrior gear (HAL-S1 p. 52)"
+    },
+    {
+      "part": "iron knife in a leather sheath at the right hip",
+      "status": "knife E as a tool type (HAL-S1 pp. 52, 60); sheath, position and carrying R"
+    },
+    {
+      "part": "leg wraps and flat hide shoes",
+      "status": "R; upturned toes are LT A only (HAL-S1 p. 39) and are not used"
+    },
+    {
+      "part": "hair styles, skin",
+      "status": "R; no pigmentation study inspected"
+    },
+    {
+      "part": "attachment-node positions",
+      "status": "R game-fit; ornament types E (HAL-S1 pp. 53–54, 62); the ornaments come from HAL-ADORN-001"
+    },
+    {
+      "part": "no specific Bylany costume, sex-specific cut or social rank is claimed",
+      "status": "boundary"
+    }
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "fixtures_used_not_incorporated": [
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (f2be7a0f…4706)",
+      "use": "parity baseline, 1.70 m fixture in previews"
+    },
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py (61b95fd8…2928)",
+      "use": "copied unchanged as source/gen_person_r002.py; executed for rig/clips/anchor"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb (9ea20160…20a0)",
+      "use": "carry contact and previews"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb (14be154b…c88a)",
+      "use": "village-angle scale only (HAL-HOUSE-001 not merged)"
+    },
+    {
+      "file": "origin/art/eba-person-001-r001 (fded89f) EBA-PERSON-001 r001 model.glb (3de91e95…f4f4)",
+      "use": "ortho-16 comparison preview only (unmerged sibling return, read-only)"
+    },
+    {
+      "file": "origin/art/lt-person-001-r001 (6ba3a73) LT-PERSON-001 r001 model.glb (800e750f…0270)",
+      "use": "ortho-16 comparison preview only; check/preview tooling adapted from this return (unmerged sibling, read-only)"
+    }
+  ],
+  "deviations": [
+    "The cloak covers the back, the left shoulder and the chest; over the right shoulder, where it is gathered, it narrows to a band beside the neck so the raised right arm in carry_walk/work stays clear. From the side it reads as front and back panels joined over the shoulder tops.",
+    "The r002 clips move pelvis/thighs, so the tunic hem (0.43 m at rest) drops to about 0.36 m in motion (inherited; r002's own 0.52 m hem does the same).",
+    "Godot node names use '_' for '.' (Godot import behaviour), e.g. fibula_shoulder_R.",
+    "HAL-HOUSE-001 is not merged: HOUSE-001 stages the village views for scale only. EBA-PERSON-001 and LT-PERSON-001 are unmerged sibling returns, used read-only in the ortho-16 comparison.",
+    "Scratch/Godot projects outside the repository; the repository intake tool (tools/inspect_asset.py) was neither used nor edited; independent checks are in checks/ instead."
+  ]
+}

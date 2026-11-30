@@ -362,8 +362,18 @@ Epochs (SB-072): `data/periods/index.json` is the registry (order, default); `da
 `name`, `label`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). Homesteads and crafts live in
 `data/homesteads/<epoch>/` and `data/crafts/<epoch>/`. `VillageLoader.load_all(epoch_id)` builds one epoch (no id: the default);
 an unknown or unreadable epoch gives `loaded = false` and one clear error, not a crash. Schema versions are per file type
-(`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). Only epoch 1 (`bronze_late`) exists; `test_epoch.gd`
-compares every homestead's state over a day with `checks/museum_village/fixtures/bronze_late_states.json`, captured before the refactor.
+(`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late` and `hallstatt_c`;
+`test_epoch.gd` compares every epoch-1 homestead's state over a day with `checks/museum_village/fixtures/bronze_late_states.json`,
+captured before the refactor.
+
+Epoch 2 (Ha C, SB-076–SB-079): the five homesteads use the new **HOUSE-006** (8.4 × 4.7 m, two rooms, central ridge partition,
+pebble hearth; derived from the HOUSE-005 generator after Hradiště u Písku, R/F). The walkers use **HAL-PERSON-001** (generic walk,
+idle, rest and work clips; clothing, belt knife and cloak, with the delivery's empty ornament attachment points but no separate ornament
+meshes — `HAL-ADORN-001` remains a gap). The craft and sleeping poses keep their existing epoch-1 craft skins as the documented fallback,
+because the Ha C person does not carry the craft-specific clips. The village also carries a class-F **memory layer**: two barrows (`HAL-BURIAL-001`, within the
+South Bohemian 20 m / 2 m limits) and decayed/overgrown LBA house states (`HAL-INTERVAL-001`) on the seven abandoned platforms. The
+Ha C iron tools are in `HAL-IRON-001`; the woodworking craft visibly uses the imported iron axe, and its hand contact is measured in
+`checks/museum_village/test_data_epoch2.gd`. All new asset provenance is in `assets/<ID>/r001/PROVENANCE.md`.
 
 The card is built from the craft's data (`museum/data/crafts/<epoch>/*.json`): an E/R/F status, evidence entries each with their own class,
 the reconstruction, what is unknown and the sources, in both languages.
