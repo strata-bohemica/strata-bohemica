@@ -24,7 +24,7 @@ Run before every PR and read the output (a missing engine fails silently). New b
 - Village state is a pure function of time. Keep it that way.
 - Every reconstruction has an evidence class and cites sources. Do not change E/R/F labels unless the cited source was read. Every `research/*.md` path cited in data must exist (tested).
 - Content is JSON data; UI text in `museum/data/i18n/{en,cs}.json` (both languages).
-- One writer per worktree; small PRs with `Summary / Evidence / Merge Danger` body. Owner merges.
+- One writer per worktree; small PRs with `Summary / Evidence / Merge Danger` body. The agent merges when the PR is done: CI green, review done, no open blockers.
 - Licences: code MIT; models, textures, animations, renders, research CC BY 4.0; name and logo reserved. New third-party material goes in `THIRD_PARTY.md`.
 - Web export is single-threaded; keep transfer small (WebP textures, mipmaps off). Read the Pages workflow before merging.
 
