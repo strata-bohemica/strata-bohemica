@@ -18,7 +18,29 @@ static func from_dict(d: Dictionary) -> RefCounted:
 	var raw: Array = d.heights_cm
 	for i in range(raw.size()):
 		t.heights[i] = float(raw[i]) / 100.0
+	for c in d.get("cuts", []):
+		if c is Dictionary:
+			t._cut(c)
 	return t
+
+## Lower the height field under one object (SB-096): flat at `depth_m` inside `radius_m`, a smooth bank over `edge_m`, nothing beyond.
+func _cut(c: Dictionary) -> void:
+	var cx := float(c.get("x", 0.0))
+	var cz := float(c.get("z", 0.0))
+	var r := maxf(0.0, float(c.get("radius_m", 0.0)))
+	var edge := maxf(0.0, float(c.get("edge_m", 0.0)))
+	var depth := float(c.get("depth_m", 0.0))
+	if depth == 0.0 or (r == 0.0 and edge == 0.0):
+		return
+	for row in range(size):
+		var z := z0 - row * step
+		for col in range(size):
+			var x := x0 + col * step
+			var dist := Vector2(x - cx, z - cz).length()
+			if dist >= r + edge:
+				continue
+			var factor := 1.0 if dist <= r else 1.0 - smoothstep(r, r + edge, dist)
+			heights[row * size + col] -= depth * factor
 
 func _h(col: int, row: int) -> float:
 	return heights[clampi(row, 0, size - 1) * size + clampi(col, 0, size - 1)]

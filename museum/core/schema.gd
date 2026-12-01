@@ -225,4 +225,21 @@ static func validate_terrain(d: Dictionary) -> PackedStringArray:
 	_need(d, ["schema", "size", "step_m", "x0", "z0", "heights_cm"], "terrain", errors)
 	if errors.is_empty() and d.heights_cm.size() != int(d.size) * int(d.size):
 		errors.append("terrain: %d heights for a %d x %d grid" % [d.heights_cm.size(), d.size, d.size])
+	if d.has("cuts"):
+		if not (d.cuts is Array):
+			errors.append("terrain: cuts must be a list")
+		else:
+			for c in d.cuts:
+				if not (c is Dictionary):
+					errors.append("terrain: a cut must be an object")
+					continue
+				for key in ["x", "z", "radius_m", "depth_m"]:
+					if not c.has(key):
+						errors.append("terrain: a cut needs %s" % key)
+				if float(c.get("radius_m", 0.0)) <= 0.0:
+					errors.append("terrain: a cut needs a positive radius_m")
+				if float(c.get("depth_m", 0.0)) <= 0.0:
+					errors.append("terrain: a cut needs a positive depth_m")
+				if float(c.get("edge_m", 0.0)) < 0.0:
+					errors.append("terrain: a cut edge_m must not be negative")
 	return errors
