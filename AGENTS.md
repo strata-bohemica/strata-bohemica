@@ -1,29 +1,51 @@
-# Strata Bohemica museum: guide for agents and contributors
+# Strata Bohemica: agent guide
 
-A Godot 4.5.1 (GL Compatibility) digital open-air museum of Bohemian prehistory: Late Bronze Age Březnice u Bechyně, ~1150–1000 BCE, twelve homesteads. Planning and the backlog live in a separate private studio repo; this repo holds results only. Do not add private paths, tokens or internal task text here.
+Godot 4.5.1 (GL Compatibility) open-air museum of Bohemian prehistory: Late Bronze Age Březnice u Bechyně, ~1150–1000 BCE, 12 homesteads. Planning and backlog live in a private studio repo; this repo holds results only. No private paths, tokens or internal task text here.
 
 ## Layout
-- `museum/`: Godot code (`core/` time and state, `view/` 3D scene, `ui/`, `app/` entry) and JSON data (`data/`: crafts, homesteads, periods, villages, i18n). See `museum/README.md`.
-- `assets/`: 3D models (glTF). Textures are extracted on import and git-ignored.
-- `research/`: verified research notes cited by the craft cards.
+- `museum/`: Godot code (`core/` time and state, `view/` 3D scene, `ui/`, `app/` entry); JSON in `data/` (crafts, homesteads, periods, villages, i18n). See `museum/README.md`.
+- `assets/`: glTF models. Textures extracted on import, git-ignored.
+- `research/`: verified notes cited by craft cards.
 - `checks/museum_village/`: headless tests.
 - `site/`: three.js diorama; `export_presets.cfg` + `.github/workflows/pages.yml`: web build and deploy.
 - `docs/brand/`: brand assets.
 
 ## Build and test
-Needs Godot 4.5.1 stable (standard). Set `GODOT` to the binary (or put `godot` on PATH):
+Godot 4.5.1 stable (standard). Set `GODOT` to the binary, or put `godot` on PATH.
 
 ```sh
 checks/museum_village/run.sh            # all: sync_assets core epoch transition data data_epoch2 terrain boundary view plough_team observer_layout ui guards sound ambient camera object_view weather lighting sky
 checks/museum_village/run.sh data ui    # selected
 ```
 
-Run it before every PR and read the output (a missing engine fails silently). For new behaviour add a test and show it fails when the guarded code is broken.
+Run before every PR and read the output (a missing engine fails silently). New behaviour: add a test and show it fails when the guarded code is broken.
 
 ## Rules
-- The state of the village is a pure function of time. Keep it that way.
-- Every reconstruction carries an evidence class and cites sources. Do not change E/R/F labels unless the cited source was actually read. Every `research/*.md` path cited in data must exist (tested).
-- Content is data in JSON, UI text in `museum/data/i18n/{en,cs}.json` (both languages).
-- One writer per worktree; small PRs with the `Summary / Evidence / Merge Danger` body. The owner merges.
-- Licences: code MIT; models, textures, animations, renders and research CC BY 4.0; name and logo reserved. New third-party material goes in `THIRD_PARTY.md`.
-- Web export is single-threaded; keep the transfer small (WebP textures, mipmaps off). The Pages workflow builds on PRs: read it before merging.
+- Village state is a pure function of time. Keep it that way.
+- Every reconstruction has an evidence class and cites sources. Do not change E/R/F labels unless the cited source was read. Every `research/*.md` path cited in data must exist (tested).
+- Content is JSON data; UI text in `museum/data/i18n/{en,cs}.json` (both languages).
+- One writer per worktree; small PRs with `Summary / Evidence / Merge Danger` body. Owner merges.
+- Licences: code MIT; models, textures, animations, renders, research CC BY 4.0; name and logo reserved. New third-party material goes in `THIRD_PARTY.md`.
+- Web export is single-threaded; keep transfer small (WebP textures, mipmaps off). Read the Pages workflow before merging.
+
+## Output economy
+- Short replies. No closing summary, no restating the task.
+- No code, diffs or file contents in replies. Edit files with tools.
+- Edit with a short, unique `old_string`. No whole-file rewrites, no Python `replace` scripts.
+- Bound command output (`grep -n`, `head`, `tail`, `sed -n 'a,bp'`, `-q`). Do not read whole files unless needed.
+- Tests: run quietly; report PASS/FAIL counts and failing names; on failure, only the relevant error line.
+- Task end: max 3 lines: changed paths, test result, open items.
+
+## Agent skills
+
+### Issue tracker
+
+Local markdown: issues as files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at repo root. See `docs/agents/domain.md`.
