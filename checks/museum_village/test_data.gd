@@ -133,6 +133,11 @@ func _init() -> void:
 	_grinding_card(t)
 	_pottery(t, all)
 	_store_exhibit(t)
+	# Catalogue.anchor refuses an anchor local to a bone (SB-224)
+	t.ok(Catalogue.anchor("HAL-PERSON-001/person_hal_a", "carry_anchor").is_empty(), "a bone-local anchor (carry_anchor on hand.R) is refused")
+	for house_ref in ["HOUSE-004/house_004_plain", "HOUSE-005/house_005_plain"]:
+		for n in ["door_inside", "entry", "hearth_spot"]:
+			t.ok(not Catalogue.anchor(house_ref, n).is_empty(), "house anchor %s %s is still read (positive control)" % [house_ref, n])
 	quit(t.finish("data"))
 
 # SB-054: the grinding card says, in both languages, that the gesture follows experiments elsewhere and the pace is only

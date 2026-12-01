@@ -338,9 +338,7 @@ when the source names one:
 
 Log levels, one line per anchor and finding: `error`, `bone_attached`, `borrowed`, `heuristic`, `degenerate_yaw`, and
 `world_with_parent`: the position is a world/rest-pose value although the anchor hangs on a parent (881 anchors in the returns, e.g.
-SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) is unchanged and reads `translation` as a point
-in the model's space whatever the `frame` is: it is right for `model` anchors, wrong for `local` ones (parent-relative: needs the
-parent's transform) and for `world` ones with a parent. Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
+SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor that hangs on a parent with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
 
 Not converted (state of the returns, `--check-anchors`): HAL-FIRING-001 `firing_props`/`firing_states_extra` lists of child node names
 (ash_rake, daub_basket, daub_lump, pole_stoke, pot_green_tray, sherd_basket, State_CoverHalf, State_Unloading: positions only in the GLB
