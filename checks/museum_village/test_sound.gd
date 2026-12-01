@@ -216,7 +216,10 @@ func _initialize() -> void:
 	var data: Dictionary = Schema.load_json("res://museum/data/sound.json")
 
 	# data
-	var period: Dictionary = Schema.load_json(Fixture.Loader.epoch_path("bronze_late"))
+	var period_world := Fixture.load_all(self, "bronze_late")
+	if not period_world.get("loaded", false):
+		return    # Fixture.load_all already printed the errors and called quit(1)
+	var period: Dictionary = period_world.period
 	t.eq(float(period.day_length_s), DAY, "DAY in these checks is the period's day length (the events repeat daily only if bucket_s divides it)")
 	t.eq(data.layers, Array(Soundscape.LAYERS), "sound.json lists the layers the code mixes")
 	var bus_names := []

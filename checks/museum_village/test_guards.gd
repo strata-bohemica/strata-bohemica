@@ -252,6 +252,7 @@ func _initialize() -> void:
 	t.ok(live.t != tt, "control: a loaded scene advances its clock in _process")
 	live.queue_free()
 
+	print("NOTE guards: the SCRIPT ERROR lines that follow come from deliberate mutants and are expected")
 	# mutants: without the guard the same drive records script errors or moves state
 	var m_proc = _unloaded_app(_mutant(src.replace(g_proc, "func _process(delta: float) -> void:\n")))
 	var rp := _drive(m_proc)

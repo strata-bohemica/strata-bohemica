@@ -51,6 +51,8 @@ static func validate_period(d: Dictionary) -> PackedStringArray:
 	for key in ["homesteads", "exhibits"]:
 		if not (d[key] is Array):
 			errors.append("period: %s must be a list" % key)
+	if d.homesteads is Array and (d.homesteads as Array).is_empty():
+		errors.append("period: homesteads must not be empty")
 	if d.has("transition"):
 		errors.append_array(_validate_transition(d.transition))
 	if not errors.is_empty():

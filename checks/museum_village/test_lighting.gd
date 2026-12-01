@@ -269,7 +269,10 @@ func _initialize() -> void:
 		var jm := _jitter(unscaled, 40.0)
 		t.ok(jm.x >= 0.1 or jm.y >= 0.002, "mutant 'flicker not scaled by the speed' is caught: at x40 it jitters (energy %.3f, %.4f m per frame)" % [jm.x, jm.y])
 	# the hearth follows the period's segments (data/periods/bronze_late.json)
-	var period: Dictionary = Schema.load_json(Fixture.Loader.epoch_path("bronze_late"))
+	var period_world := Fixture.load_all(self, "bronze_late")
+	if not period_world.get("loaded", false):
+		return    # Fixture.load_all already printed the errors and called quit(1)
+	var period: Dictionary = period_world.period
 	var seg := {}
 	for s in period.segments:
 		seg[str(s.id) + ("_am" if float(s.from) < 0.5 else "_pm")] = s
