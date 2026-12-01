@@ -13,8 +13,8 @@ museum; no private studio paths or materials.
 
 ## Evidence
 
-- `checks/museum_village/test_data_epoch2.gd` — **237 assertions**: HOUSE-006 model and anchors, Ha C walkers, all five
-  `HAL-IRON-001` tools and their South Bohemian analogy note, the two procedural barrows (grassed dome, stone ring, stele) inside the 20 m / 2 m limits, the seven
+- `checks/museum_village/test_data_epoch2.gd` — **265 assertions**: HOUSE-006 model and anchors, Ha C walkers, all five
+  `HAL-IRON-001` tools and their South Bohemian analogy note, the two procedural barrows (irregular grassed dome blended into the terrain, stone kerb, stele) inside the 20 m / 2 m limits, the seven
   abandoned platforms with `HAL-INTERVAL-001` states.
 - Full `checks/museum_village/run.sh` on the final head: **exit 0** (all suites).
 - Web export: `.pck` 13.5 MB after the new assets (before: 11.2 MB); headed Chromium on the Intel UHD 620 loaded it in
