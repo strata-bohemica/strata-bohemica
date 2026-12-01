@@ -1,0 +1,26 @@
+{
+  "id": "eneolithic",
+  "schema": 2,
+  "name": {"cs": "Eneolit, řivnáčská ostrožní osada (kolem 2900 př. n. l.)", "en": "Eneolithic, Řivnáč fortified spur settlement (around 2900 BCE)"},
+  "label": {"cs": "kolem 2900 př. n. l.", "en": "around 2900 BCE"},
+  "village": {"layout": "villages/eneolithic.json", "furrows": "villages/breznice-furrows.json", "terrain": "villages/breznice-terrain.json"},
+  "homesteads": ["hs-01", "hs-02", "hs-03", "hs-04"],
+  "exhibits": [],
+  "class_note": {
+    "cs": "Hypotetický skanzen (F): složená rekonstrukce řivnáčské ostrožní osady. Stavby podle Denemarku a Kolínska, terén muzea; žádné tvrzení o skutečném osídlení konkrétní lokality.",
+    "en": "Hypothetical open-air museum (F): a composed reconstruction of a Řivnáč fortified spur settlement. Buildings after Denmark and the Kolín region, museum terrain; no claim of actual settlement at a specific site."
+  },
+  "day_length_s": 360,
+  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr (SB-204); vesnice a usedlosti přijdou v ENE-06/ENE-07.",
+  "segments": [
+    {"id": "sleep",     "from": 0.000, "to": 0.185},
+    {"id": "wake",      "from": 0.185, "to": 0.215},
+    {"id": "walk_out",  "from": 0.215, "to": 0.290},
+    {"id": "work",      "from": 0.290, "to": 0.500},
+    {"id": "meal",      "from": 0.500, "to": 0.580},
+    {"id": "work",      "from": 0.580, "to": 0.710},
+    {"id": "walk_home", "from": 0.710, "to": 0.785},
+    {"id": "settle",    "from": 0.785, "to": 0.815},
+    {"id": "sleep",     "from": 0.815, "to": 1.000}
+  ]
+}

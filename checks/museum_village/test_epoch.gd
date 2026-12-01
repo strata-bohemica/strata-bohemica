@@ -99,6 +99,22 @@ func _registry_and_manifest(t, all: Dictionary) -> void:
 				for house_id in ep_world.occupied:
 					used = used or ep_world.occupied[house_id].craft.id == file.get_basename()
 				t.ok(used, "%s: craft %s is used by a homestead of the epoch" % [ep_id, file])
+	# a manifest may be filed before its village and homesteads exist (SB-204, SB-166): it is not in the registry yet,
+	# but it must still validate and name its own file
+	for file in DirAccess.get_files_at("res://museum/data/periods/"):
+		if not file.ends_with(".json") or file == "index.json":
+			continue
+		var planned_id := file.get_basename()
+		if reg.epochs.has(planned_id):
+			continue
+		var planned = Schema.load_json(Loader.epoch_path(planned_id))
+		t.ok(planned is Dictionary, "%s: an unregistered manifest reads" % planned_id)
+		if not planned is Dictionary:
+			continue
+		var planned_errors := Schema.validate_period(planned)
+		t.eq(planned_errors.size(), 0, "%s: an unregistered manifest validates %s" % [planned_id, planned_errors])
+		t.eq(str(planned.get("id", "")), planned_id, "%s: an unregistered manifest names its file" % planned_id)
+		t.ok(str(planned.name.cs) != "" and str(planned.name.en) != "" and str(planned.label.cs) != "" and str(planned.label.en) != "", "%s: an unregistered manifest has name and label in cs and en" % planned_id)
 	# per-type schema versions are independent: the manifest moved on, crafts and homesteads did not
 	t.eq([Schema.CRAFT_SCHEMA, Schema.HOMESTEAD_SCHEMA, Schema.REGISTRY_SCHEMA], [2, 2, 1], "schema versions per file type")
 	var old_manifest: Dictionary = all.period.duplicate(true)

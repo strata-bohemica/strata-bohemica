@@ -1,0 +1,26 @@
+{
+  "id": "high_medieval",
+  "schema": 2,
+  "name": {"cs": "Vrcholný středověk (kolem 1320)", "en": "High Middle Ages (around 1320)"},
+  "label": {"cs": "kolem 1320", "en": "around 1320"},
+  "village": {"layout": "villages/high_medieval.json", "furrows": "villages/breznice-furrows.json", "terrain": "villages/breznice-terrain.json"},
+  "homesteads": ["hs-01", "hs-02", "hs-03", "hs-04", "hs-05", "hs-06", "hs-07", "hs-08"],
+  "exhibits": [],
+  "class_note": {
+    "cs": "Štítek „kolem 1320“ je naše volba (R); scéna je složená hypotetická vesnice (F): kolonizační vesnice složená z existujících modelů, bez tvrzení o skutečném osídlení konkrétní lokality.",
+    "en": "The label \"around 1320\" is our choice (R); the scene is a composed, hypothetical village (F): a colonisation village assembled from existing models, with no claim of actual settlement at a specific site."
+  },
+  "day_length_s": 360,
+  "note": "Epocha MED. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Pravidlo F: neděle bez polních prací (F rule: no field work on Sunday). Manifest je zatím mimo registr (SB-166); vesnice a usedlosti přijdou v MED-06/MED-07.",
+  "segments": [
+    {"id": "sleep",     "from": 0.000, "to": 0.185},
+    {"id": "wake",      "from": 0.185, "to": 0.215},
+    {"id": "walk_out",  "from": 0.215, "to": 0.290},
+    {"id": "work",      "from": 0.290, "to": 0.500},
+    {"id": "meal",      "from": 0.500, "to": 0.580},
+    {"id": "work",      "from": 0.580, "to": 0.710},
+    {"id": "walk_home", "from": 0.710, "to": 0.785},
+    {"id": "settle",    "from": 0.785, "to": 0.815},
+    {"id": "sleep",     "from": 0.815, "to": 1.000}
+  ]
+}
