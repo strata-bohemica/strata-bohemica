@@ -26,6 +26,10 @@ func _init() -> void:
 	var broken: Dictionary = period.duplicate(true)
 	broken.segments[3]["from"] = 0.2
 	t.ok(Schema.validate_period(broken).size() > 0, "a gap in the day is rejected")
+	var no_homes: Dictionary = period.duplicate(true)
+	no_homes.homesteads = []
+	t.ok("period: homesteads must not be empty" in Schema.validate_period(no_homes), "an epoch without homesteads is rejected")
+	t.eq(Schema.validate_period(period).size(), 0, "the shipped period still validates (positive control)")
 	var bad: Dictionary = some.craft.duplicate(true)
 	bad.card.status = "X"
 	t.ok(Schema.validate_craft(bad).size() > 0, "a craft card without E/R/F is rejected")
