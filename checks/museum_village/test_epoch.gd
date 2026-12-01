@@ -114,7 +114,9 @@ func _registry_and_manifest(t, all: Dictionary) -> void:
 		var planned_errors := Schema.validate_period(planned)
 		t.eq(planned_errors.size(), 0, "%s: an unregistered manifest validates %s" % [planned_id, planned_errors])
 		t.eq(str(planned.get("id", "")), planned_id, "%s: an unregistered manifest names its file" % planned_id)
-		t.ok(str(planned.name.cs) != "" and str(planned.name.en) != "" and str(planned.label.cs) != "" and str(planned.label.en) != "", "%s: an unregistered manifest has name and label in cs and en" % planned_id)
+		var planned_name: Dictionary = planned.get("name") if planned.get("name") is Dictionary else {}
+		var planned_label: Dictionary = planned.get("label") if planned.get("label") is Dictionary else {}
+		t.ok(str(planned_name.get("cs", "")) != "" and str(planned_name.get("en", "")) != "" and str(planned_label.get("cs", "")) != "" and str(planned_label.get("en", "")) != "", "%s: an unregistered manifest has name and label in cs and en" % planned_id)
 	# per-type schema versions are independent: the manifest moved on, crafts and homesteads did not
 	t.eq([Schema.CRAFT_SCHEMA, Schema.HOMESTEAD_SCHEMA, Schema.REGISTRY_SCHEMA], [2, 2, 1], "schema versions per file type")
 	var old_manifest: Dictionary = all.period.duplicate(true)
