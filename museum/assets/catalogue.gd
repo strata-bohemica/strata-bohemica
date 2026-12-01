@@ -30,10 +30,14 @@ static func path(ref: String) -> String:
 static func clip_lengths(ref: String) -> Dictionary:
 	return model(ref).get("animations", {})
 
-## Anchor from the asset's own asset.json: {"pos": Vector3, "yaw": float (radians)}.
+## Anchor from the asset's own asset.json: {"pos": Vector3, "yaw": float (radians)}, a point in the model's space.
+## An anchor that hangs on a parent node (a bone) with a frame other than "model" is not such a point: refused with an error and {}.
 static func anchor(ref: String, anchor_name: String) -> Dictionary:
 	var a: Dictionary = model(ref).get("anchors", {}).get(anchor_name, {})
 	if a.is_empty():
+		return {}
+	if str(a.get("frame", "model")) != "model" and str(a.get("parent", "")) != "":
+		push_error("Catalogue.anchor(%s, %s): the anchor hangs on node '%s' (frame %s), not a point in the model's space" % [ref, anchor_name, a.parent, a.frame])
 		return {}
 	var t: Array = a.translation
 	return {"pos": Vector3(float(t[0]), float(t[1]), float(t[2])), "yaw": deg_to_rad(float(a.get("yaw_deg", 0.0)))}

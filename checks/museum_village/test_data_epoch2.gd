@@ -124,7 +124,7 @@ func _init() -> void:
 		person = Schema.load_json("res://assets/HAL-PERSON-001/r001/asset.json")
 		for clip in ["walk", "idle", "rest", "work", "carry_walk"]:
 			t.ok(Catalogue.clip_lengths(str(hs.walker)).has(clip), "HAL-PERSON walker has the %s clip" % clip)
-		t.ok(not Catalogue.anchor(str(hs.walker), "carry_anchor").is_empty(), "HAL-PERSON walker keeps the carry anchor")
+		t.ok(Catalogue.model(str(hs.walker)).get("anchors", {}).has("carry_anchor"), "HAL-PERSON walker keeps the carry anchor in its data")
 		var contacts: Dictionary = person.get("contacts", {})
 		var worst: Dictionary = contacts.get("garment_crossing_worst_mm", {})
 		t.ok(not worst.is_empty(), "HAL-PERSON has measured garment contacts")
