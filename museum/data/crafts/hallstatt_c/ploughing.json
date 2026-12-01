@@ -1,7 +1,6 @@
 {
   "id": "ploughing",
   "schema": 2,
-  "class_note": "Převzato z epochy 1 (bronze_late) jako provizorní (F) do SB-075; karta ještě není ověřena pro Ha C.",
   "name": {
     "cs": "Orba",
     "en": "Ploughing"
@@ -54,41 +53,31 @@
       {
         "class": "E",
         "text": {
-          "cs": "Na Březnici je orba nepřímo doložena: 17 % druhů rostlin pochází z polních stanovišť (33 polních, 29 úhorových). Samotné rádlo, jho ani tažný skot tu doloženy nejsou.",
-          "en": "Ploughing is indirectly attested at Březnice: 17% of the plant species come from field habitats (33 field, 29 fallow). No ard, yoke or draught cattle has been found there."
+          "cs": "Železné radlice jsou v Čechách doloženy nejpozději v LT A; pro Ha C doložené nejsou, proto rádlo ve scéně nemá železnou radlici.",
+          "en": "Iron ploughshares are attested in Bohemia in LT A at the latest; they are not attested for Ha C, so the ard in the scene has no iron share."
         }
       },
       {
-        "class": "R",
+        "class": "E",
         "text": {
-          "cs": "Dvě dřevěná rádla typu Walle z Opavy (Slezsko, kultura lužických popelnicových polí, radiokarbon 1289–925 př. n. l.) jsou podle autorů prvním nálezem rádla v ČR. Z Čech rádlo doložené není. Repliky tažené dvěma až čtyřmi lidmi, ne skotem, dělaly brázdy hluboké 8–12 cm s rozestupem 18–35 cm.",
-          "en": "Two wooden Walle-type ards from Opava (Silesia, Lusatian Urnfield culture, radiocarbon 1289–925 BCE) are, per the authors, the first ard find in the Czech Republic. No ard is attested in Bohemia. Replicas pulled by two to four people, not cattle, made furrows 8–12 cm deep, 18–35 cm apart."
+          "cs": "Skot se choval pro maso a mléko a někteří jedinci možná i k tahu (Jenštejn).",
+          "en": "Cattle were kept for meat and milk, and some animals possibly also for draught (Jenštejn)."
         }
       }
     ],
     "reconstruction": {
-      "cs": "Celá souprava (rádlo s ojí, jho přes kohouty, pár skotu, rychlost 0,6 m/s, otáčka na konci brázdy) je regionální rekonstrukce bez místního dokladu. Lidé v pokusu táhli rádlo rychlostí asi 4 km/h a otáčka na konci brázdy trvala až 30 s.",
-      "en": "The whole set (a crook ard with a pole, a withers yoke, a pair of cattle, 0.6 m/s, the turn at the end of the furrow) is a regional reconstruction without local evidence. In the experiment, people pulled the ard at about 4 km/h, and the turn at the end of a furrow took up to 30 s."
+      "cs": "Tvar dřevěného rádla a jha je stejná rekonstrukce jako ve vesnici pozdní doby bronzové v tomto muzeu.",
+      "en": "The shape of the wooden ard and yoke is the same reconstruction as in this museum's Late Bronze Age village."
     },
     "unknown": [
       {
-        "cs": "druh rádla a jha (jho na rohy je také možné)",
-        "en": "ard and yoke type (a horn yoke is also possible)"
-      },
-      {
-        "cs": "uspořádání polí a směr orby",
-        "en": "field layout and ploughing direction"
-      },
-      {
-        "cs": "kdo oral a kdy v roce",
-        "en": "who ploughed and when in the year"
+        "cs": "O podobě dřevěných nástrojů, rádla a jha lze jen dohadovat.",
+        "en": "The form of wooden tools, the ard and the yoke can only be guessed."
       }
     ],
     "sources": [
-      "research/economy/subsistence.md, activity table (tillage)",
-      "Kováčik, Pavelka, Hořínková 2022, Archeologické rozhledy 74(2): 155–179",
-      "Šálková et al. 2022, Scientific Reports 12:20323, doi:10.1038/s41598-022-24753-x",
-      "ARD-001 PROVENANCE.md"
+      "Venclová (ed.) 2008, Archeologie pravěkých Čech 6, pp. 32, 34",
+      "research/hallstatt-c-crafts.md, section 2"
     ]
   }
 }
