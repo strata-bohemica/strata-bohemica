@@ -164,7 +164,8 @@ func _init() -> void:
 		t.ok(bv.mound != null and bv.stones.size() == int(b.get("stones", 12)), "barrow view builds its dome and %d stones" % int(b.get("stones", 12)))
 		for stone in bv.stones:
 			var rr := Vector2(stone.position.x, stone.position.z).length()
-			t.ok(stone.position.y >= bv.surface_y(rr) - 0.01, "barrow stone sits on the dome, not inside it")
+			t.ok(rr >= radius * 0.95 and rr <= radius * 1.10, "barrow stone sits at the foot of the dome")
+			t.ok(stone.position.y <= float(b.height_m) * 0.3, "barrow stone is not stranded on top of the dome")
 		t.eq(bv.stele != null, bool(b.get("stele", false)), "barrow stele follows the data")
 		if bv.stele != null:
 			var sr := Vector2(bv.stele.position.x, bv.stele.position.z).length()
