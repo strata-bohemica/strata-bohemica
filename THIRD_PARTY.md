@@ -10,3 +10,7 @@ The SVG wordmark and tagline text in `docs/brand/` is converted to outlines from
 ## Reference material
 
 The models were built without copying third-party images or geometry. Reference photographs (some under CC BY-SA on Wikimedia Commons) were viewed only, as stated in each asset's `PROVENANCE.md`.
+
+## Agent skills
+
+- **caveman** output-style skill, `.agents/skills/caveman/SKILL.md`, copied from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) at commit `41d4d9afb04a62a4ced3285326998b44895493b1`, Apache-2.0.
