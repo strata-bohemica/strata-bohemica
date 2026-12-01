@@ -1,7 +1,6 @@
 {
   "id": "pottery",
   "schema": 2,
-  "class_note": "Převzato z epochy 1 (bronze_late) jako provizorní (F) do SB-075; karta ještě není ověřena pro Ha C.",
   "name": {
     "cs": "Ruční formování misky",
     "en": "Hand-forming a bowl"
@@ -75,60 +74,39 @@
       {
         "class": "E",
         "text": {
-          "cs": "Na Březnici je nejčastějším typem mísy kónická oblá mísa (typ M2): 46 ze 133 mís v datech (37 z nich bez určeného typu). Tloušťka stěny mís M2 má medián 5 a rozpětí 2–11 (jednotka v datech neuvedena, pravděpodobně mm). U žádné z nich není zapsáno dno a v otevřených datech nejsou změřeny průměry ústí ani dna.",
-          "en": "At Březnice the commonest bowl type is the rounded conical bowl (type M2): 46 of the 133 bowls in the data (37 of them with no type determined). The wall thickness of the M2 bowls has a median of 5 and a range of 2–11 (the unit is not given in the data, probably mm). None of them has a recorded base, and the open data give no measured rim or base diameters."
+          "cs": "Hlavní technikou byla stále výroba v ruce; hrnčířský kruh se objevuje až od Ha D3/LT A.",
+          "en": "Hand-building was still the main technique; the potter's wheel appears only from Ha D3/LT A."
         }
       },
       {
         "class": "E",
         "text": {
-          "cs": "Výzkum vede na sídlišti 11 objektů jako pece, podle propáleného povrchu nebo výplně. Že se v nich pálila keramika, otevřené prameny neukazují: nejsou u nich zapsány konstrukční prvky ani zmetky. Výpal se proto v ukázce neobjevuje.",
-          "en": "The excavators list 11 features on the site as kilns, by their burnt surface or fill. The open sources do not show that pottery was fired in them: no structural parts and no wasters are recorded with them. Firing is therefore not shown here."
+          "cs": "V halštatském domě z Hradiště u Písku (stupeň Ha C, možná s přesahem do Ha D1) jsou misky tuhované uvnitř nebo oboustranně: povrch se leštil grafitem.",
+          "en": "In the Hallstatt house at Hradiště near Písek (Ha C, possibly reaching into Ha D1), bowls are graphite-burnished inside or on both sides."
         }
       },
       {
-        "class": "R",
+        "class": "E",
         "text": {
-          "cs": "Stavba nádoby z válečků hlíny je jen analogie. Přehled české doby bronzové obecně popisuje hnětení hlíny do válečků, ze kterých se tvar modeloval, bez dokladu z konkrétní lokality; přehled hrnčířských technik doby bronzové ji pro okruh popelnicových polí uvádí jen jako možnost. Na březnických nádobách výrobní technika popsána není; prstování povrchu je tu zapsáno jako úprava nebo výzdoba, ne jako stopa stavby stěny.",
-          "en": "Building a vessel from clay coils is only an analogy. A survey of the Bronze Age in Bohemia describes in general terms kneading clay into coils from which the shape was modelled, without evidence from a particular site; a survey of Bronze Age potting techniques gives it only as a possibility for the Urnfield world. No forming technique is described on the Březnice vessels; finger-wiping of the surface is recorded there as finishing or decoration, not as a trace of how the wall was built."
-        }
-      },
-      {
-        "class": "R",
-        "text": {
-          "cs": "Velikost misky 214 × 91 mm je projektová hodnota, ne březnická míra. Ploché dno není u březnických mís M2 doloženo; je převzato z regionálních analogií (Drhovice, Čížová). Kresbu místní nádoby s měřítkem jsme v otevřených pramenech nenašli; může být v monografii Chvojka a kol. 2021, kterou jsme neměli k dispozici.",
-          "en": "The bowl's size of 214 × 91 mm is a project value, not a Březnice measurement. A flat base is not attested for the Březnice M2 bowls; it is taken from regional analogies (Drhovice, Čížová). We found no drawing of a local vessel with a scale in the open sources; it may be in the monograph by Chvojka et al. 2021, which we could not consult."
+          "cs": "Grafit přimíšený přímo do hlíny se objevuje až od pozdní doby halštatské, proto ho epocha 2 neukazuje.",
+          "en": "Graphite mixed into the clay itself appears only from the Late Hallstatt period, so this village does not show it."
         }
       }
     ],
     "reconstruction": {
-      "cs": "Ukázka je pokusná varianta: jak se na Březnici nádoby vyráběly, doloženo není. Dřep u špalku, pohyby rukou na stěně misky, příchod a odchod, pracovní špalek, zásoba hlíny a váleček jsou rekonstrukce. Rozpracovaná miska s viditelnými válečky se při odchodu najednou vymění za zhlazenou; je to zkratka zobrazení, ne údaj o tom, jak dlouho výroba misky trvala. Samotné zhlazování se neukazuje. Nádoba zůstává nevypálená.",
-      "en": "This is an experimental variant: how vessels were made at Březnice is not attested. Crouching at the block, the hand movements on the bowl wall, getting down to work and leaving it, the work block, the clay stock and the spare coil are reconstructed. The unfinished bowl with visible coils is replaced at once by a smoothed one when the potter leaves; this is a display shortcut, not a statement about how long making a bowl took. The smoothing itself is not shown. The vessel stays unfired."
+      "cs": "Hrnčířské pece se v Čechách in situ nedochovaly; výpal v jednoduchých jámách nebo na hranicích je možný. Scéna ukazuje jen ruční tvarování, tuhování ani výpal se nehrají.",
+      "en": "No pottery kiln survives in situ in Bohemia; firing in simple pits or bonfires is possible. The scene shows only hand-building; burnishing and firing are not played."
     },
     "unknown": [
       {
-        "cs": "jak se na Březnici nádoby vyráběly (výrobní technika)",
-        "en": "how vessels were made at Březnice (forming technique)"
-      },
-      {
-        "cs": "kde a jak se keramika pálila",
-        "en": "where and how the pottery was fired"
-      },
-      {
-        "cs": "profil místní mísy s měřítkem",
-        "en": "the profile of a local bowl with a scale"
-      },
-      {
-        "cs": "velikost nádoby",
-        "en": "the size of the vessel"
+        "cs": "Jak často se v Ha C misky tuhovaly.",
+        "en": "How often bowls were graphite-burnished in Ha C."
       }
     ],
     "sources": [
-      "Kuna, Němcová, Chvojka 2022, Zenodo 10.5281/zenodo.6475797, tables DTB1 and DTB2 (pottery) and the table of features",
-      "Kuna et al. 2022, J. Anthropol. Archaeol. 67:101433, section 3.2, p. 4",
-      "Jiráň (ed.) 2008, Archeologie pravěkých Čech 5, p. 15; p. 186, fig. 106: 3, 5",
-      "Jeffra 2019, CRAFTER: Potting Techniques of the Bronze Age, EXARC Journal 2019/1, p. 7",
-      "POTTERY-001 PROVENANCE.md"
+      "Venclová (ed.) 2008, Archeologie pravěkých Čech 6, p. 36",
+      "Fröhlich 2001, Archeologické rozhledy 53, pp. 119, 121, 122, 127, 128",
+      "research/hallstatt-c-crafts.md, section 5"
     ]
   }
 }

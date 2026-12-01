@@ -1,7 +1,6 @@
 {
   "id": "woodworking",
   "schema": 2,
-  "class_note": "Převzato z epochy 1 (bronze_late) jako provizorní (F) do SB-075; karta ještě není ověřena pro Ha C.",
   "name": {
     "cs": "Opracování dřeva",
     "en": "Woodworking"
@@ -51,36 +50,31 @@
       {
         "class": "E",
         "text": {
-          "cs": "Ve dřevěném uhlí z Březnice převládá dub, užívaný hlavně jako stavební dřevo; jedle, také stavební, pochází hlavně z kůlových jamek. Půdorysy domů zachyceny nejsou; předpokládají se sloupové domy s proplétanou stěnou a mazanicí jako v jiných regionech. Z objektu 5/05 pochází dosud nepublikovaný zlomek břitu bronzového tyčinkovitého dlátka (Chvojka 2009).",
-          "en": "Oak dominates the charcoal from Březnice and was used mainly as building timber; fir, also building timber, comes mostly from stake pits. No house plans were found; post-built houses with wattle and daub are assumed, as in other regions. A so far unpublished blade fragment of a small bronze rod chisel comes from feature 5/05 (Chvojka 2009)."
+          "cs": "Sekery s raménky, sekery s tulejí a dláta byly v době halštatské ze železa.",
+          "en": "In the Hallstatt period, winged axes, socketed axes and chisels were made of iron."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Menší sekerky se vyráběly z bronzu nebo ze železa.",
+          "en": "Smaller axes were made of bronze or of iron."
         }
       }
     ],
     "reconstruction": {
-      "cs": "Sekání bronzovou sekerou na špalku je rekonstrukce. Sekery se středovými laloky jsou v jižních Čechách v době popelnicových polí nejčastějším typem, v přečtených pracích o Březnici ale sekera uvedena není. Násada a postoj jsou rekonstrukce.",
-      "en": "Chopping on a block with a bronze axe is reconstructed. Axes with central wings are the commonest type in South Bohemia in the Urnfield period, but no axe is reported in the Březnice studies read. The haft and the stance are reconstructed."
+      "cs": "Železná sekera s raménky ve scéně je model podle bylanských a východočeských typů, tedy analogie, ne jihočeský nález. Pohyb sekání je rekonstrukce.",
+      "en": "The iron winged axe in the scene is modelled after Bylany and east Bohemian types: an analogy, not a South Bohemian find. The chopping motion is a reconstruction."
     },
     "unknown": [
       {
-        "cs": "sada nástrojů na místě",
-        "en": "tool kit used on site"
-      },
-      {
-        "cs": "techniky kácení a opracování",
-        "en": "felling versus trimming techniques"
-      },
-      {
-        "cs": "kdo pracoval se dřevem",
-        "en": "who did the woodwork"
+        "cs": "Jaké nástroje na dřevo se používaly v jižních Čechách v Ha C.",
+        "en": "Which woodworking tools were used in South Bohemia in Ha C."
       }
     ],
     "sources": [
-      "Šálková et al. 2022, Scientific Reports 12:20323, pp. 6 and 10",
-      "Kuna et al. 2022, J. Anthropol. Archaeol. 67:101433, p. 8",
-      "Chvojka 2009, Jižní Čechy v mladší a pozdní době bronzové, pp. 97–99",
-      "Lobisser 2018, EXARC Journal 2018/2",
-      "BRONZE-001 PROVENANCE.md",
-      "research/economy/crafts-exchange.md, section 2.4"
+      "Venclová (ed.) 2008, Archeologie pravěkých Čech 6, pp. 39, 40, 52, 54–55",
+      "research/hallstatt-c-crafts.md, section 4"
     ]
   }
 }

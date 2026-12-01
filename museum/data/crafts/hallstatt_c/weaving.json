@@ -1,7 +1,6 @@
 {
   "id": "weaving",
   "schema": 2,
-  "class_note": "Převzato z epochy 1 (bronze_late) jako provizorní (F) do SB-075; karta ještě není ověřena pro Ha C.",
   "name": {
     "cs": "Tkaní",
     "en": "Weaving"
@@ -86,58 +85,38 @@
       {
         "class": "E",
         "text": {
-          "cs": "Na Březnici se našlo téměř 500 hliněných závaží a jejich zlomků, všechna vypálená a jehlancovitá nebo tvaru velmi blízkého. Otvory jsou obroušené téměř jen dole.",
-          "en": "Almost 500 clay weights and fragments were found at Březnice, all fired and pyramidal or very close to it. Their holes are worn almost only at the bottom."
+          "cs": "Domácké tkaní bylo v době halštatské zcela běžné a provozované všude.",
+          "en": "Household weaving was entirely common and practised everywhere in the Hallstatt period."
         }
       },
       {
         "class": "E",
         "text": {
-          "cs": "Jednotlivý kus: závaží A 26 664 z objektu 1/05. Autoři u něj zaznamenali otěr otvoru „v dolní třetině (z obou stran)“. Jak velký otěr je, neuvádějí.",
-          "en": "A single piece: weight A 26 664 from feature 1/05. The authors recorded wear of its hole \"in the lower third (on both sides)\". They do not give the size of the wear."
+          "cs": "Tkalcovský stav byl svislý a od doby bronzové se používala tvarově totožná hliněná závaží.",
+          "en": "The loom was upright, and clay weights of the same shape had been used since the Bronze Age."
         }
       },
       {
         "class": "E",
         "text": {
-          "cs": "Výklad autorů, ne pozorování: podle otěru soudí, že většina závaží visela podstavou nahoru. Klasické zavěšení na osnovu svislého stavu považují za málo pravděpodobné; zavěšení na provlečené tyčce podle nich nelze zcela vyloučit. Podstavce pod rožně nevylučují, ale nic na ně neukazuje.",
-          "en": "The authors' interpretation, not an observation: from the wear they think most weights hung base-up. They consider the classic hanging from the warp of an upright loom unlikely; hanging on a rod passed through the hole cannot, in their view, be entirely ruled out. They do not rule out spit supports, but nothing points to them."
+          "cs": "Závaží bývají jehlancovitá s vodorovným otvorem.",
+          "en": "The weights are usually pyramidal with a horizontal hole."
         }
       }
     ],
     "reconstruction": {
-      "cs": "Typ stavu (svislý se závažími), zavěšení závaží podstavou nahoru, provlékání útku na tyčce a přirážení útku mečem nahoru jsou rekonstrukce. Tkaní shora a přirážení nahoru odpovídá obvyklému stavu se závažími, ne nálezu z Březnice. Předení příze je samostatná ukázka v usedlosti Předoucí.",
-      "en": "The loom type (upright, warp-weighted), the weights hung base-up, passing the weft on a stick and beating it upwards with a sword are reconstructed. Weaving from the top and beating upwards follow the usual warp-weighted loom, not a find from Březnice. Spinning the yarn is a separate exhibit, at the spinner's homestead."
+      "cs": "Zavěšení závaží podstavou nahoru a přirážení útku mečem jsou převzaty z rekonstrukce vesnice pozdní doby bronzové v tomto muzeu; pro Ha C doložené nejsou.",
+      "en": "Hanging the weights base up and beating the weft with a sword beater are taken from this museum's Late Bronze Age reconstruction; they are not attested for Ha C."
     },
     "unknown": [
       {
-        "cs": "k čemu sloužila velká část závaží (autoři otázku nechávají otevřenou)",
-        "en": "what a large part of the weights was used for (the authors leave the question open)"
-      },
-      {
-        "cs": "zda se stav vůbec používal",
-        "en": "whether a loom was used at all"
-      },
-      {
-        "cs": "vlákno (len ani vlna nejsou v přečtených pracích o Březnici doloženy)",
-        "en": "fibre (neither flax nor wool is attested in the Březnice studies read)"
-      },
-      {
-        "cs": "kdo tkal",
-        "en": "who wove"
-      },
-      {
-        "cs": "jak velký a hluboký byl otěr otvoru u závaží A 26 664",
-        "en": "how large and deep the hole wear on weight A 26 664 was"
+        "cs": "Jak byl stav v domě postaven a jak byl široký.",
+        "en": "Where the loom stood in the house and how wide it was."
       }
     ],
     "sources": [
-      "Chvojka, Menšík, Šálková, Kuna 2019, Archeologické rozhledy 71:267–308, pp. 275 (tab. 2), 279, 291–292, 301",
-      "Kuna et al. 2022, J. Anthropol. Archaeol. 67:101433, pp. 4, 8",
-      "Grömer 2016, The Art of Prehistoric Textile Making, pp. 107, 110–111, 117–118",
-      "LOOMWEIGHT-001 PROVENANCE.md",
-      "LOOM-001 PROVENANCE.md",
-      "WEAVE-001 PROVENANCE.md"
+      "Venclová (ed.) 2008, Archeologie pravěkých Čech 6, pp. 37–38",
+      "research/hallstatt-c-crafts.md, section 3"
     ],
     "detail": {
       "model": "LOOMWEIGHT-001/loomweight",
@@ -227,8 +206,8 @@
           "kind": "find",
           "class": "E",
           "text": {
-            "cs": "U závaží A 26 664 z objektu 1/05 autoři zaznamenali otěr otvoru „v dolní třetině (z obou stran)“. V celém souboru z Březnice jsou otvory obroušené téměř jen dole.",
-            "en": "On weight A 26 664 from feature 1/05 the authors recorded wear of the hole \"in the lower third (on both sides)\". Across the Březnice find the holes are worn almost only at the bottom."
+            "cs": "U závaží A 26 664 z objektu 1/05 autoři zaznamenali otěr otvoru „v dolní třetině (z obou stran)“. V celém souboru z Březnice jsou otvory obroušené téměř jen dole. Nález je z Březnice u Bechyně z doby bronzové, nikoli z Ha C.",
+            "en": "On weight A 26 664 from feature 1/05 the authors recorded wear of the hole \"in the lower third (on both sides)\". Across the Březnice find the holes are worn almost only at the bottom. The find is from Březnice near Bechyně in the Bronze Age, not from Ha C."
           }
         },
         {

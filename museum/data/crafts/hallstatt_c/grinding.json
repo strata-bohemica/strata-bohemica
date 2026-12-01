@@ -1,7 +1,6 @@
 {
   "id": "grinding",
   "schema": 2,
-  "class_note": "Převzato z epochy 1 (bronze_late) jako provizorní (F) do SB-075; karta ještě není ověřena pro Ha C.",
   "name": {
     "cs": "Mletí obilí",
     "en": "Grinding grain"
@@ -55,45 +54,36 @@
       {
         "class": "E",
         "text": {
-          "cs": "Na Březnici se našly drticí podložky z několika objektů. Škrob byl zkoumán na třech podložkách: na podložce z objektu 2/09 je škrob trav, pšenice a luštěnin, na podložce z 6/07 škrob trav a pravděpodobně jednozrnky, škrob na podložce z 12/06 nebyl určitelný. Na dvou podložkách je i bílkovina obilí; na jedné podložce i bílkoviny syrové drůbeže. Mezi pěstovanými plodinami jsou ječmen, proso, pšenice a luštěniny.",
-          "en": "Grinding slabs from several features were found at Březnice. Starch was examined on three slabs: the slab from feature 2/09 carries starch of grasses, wheat and legumes, the slab from 6/07 starch of grasses and probably einkorn, and the starch on the slab from 12/06 was indeterminate. Two of the slabs also carry a cereal protein; one slab also carries raw poultry protein. The crops grown include barley, millet, wheat and legumes."
+          "cs": "V mohylové kultuře doby halštatské mívají drticí podložky obdélníkovitý nebo nepravidelný tvar a drtiče bývaly často z valounů.",
+          "en": "In the Hallstatt tumulus culture, grinding slabs are rectangular or irregular, and the grinding stones were often made from river pebbles."
         }
       },
       {
-        "class": "R",
+        "class": "E",
         "text": {
-          "cs": "V Čechách doby popelnicových polí jsou drticí podložky většinou pískovcové desky silné 3–11 cm a jako drtiče sloužily hlavně valouny. Úplně dochovaná zrnotěrka z Tajanova (západní Čechy) je jiná: granodioritová deska 60 × 30 × 16 cm s kulovitým drtičem.",
-          "en": "In Urnfield-period Bohemia, grinding slabs are mostly sandstone slabs 3–11 cm thick, and pebbles served mainly as grinders. A completely preserved quern from Tajanov (West Bohemia) is different: a granodiorite slab of 60 × 30 × 16 cm with a ball-shaped grinder."
+          "cs": "Žernov řeckého typu s vodorovně pohyblivým běhounem se v Čechách objevuje nejdříve v LT A, tedy později než Ha C; v Ha C se mele na sedlovém žernovu.",
+          "en": "The Greek-type quern with a horizontally moved upper stone appears in Bohemia in LT A at the earliest, later than Ha C; in Ha C grain is ground on a saddle quern."
         }
       }
     ],
     "reconstruction": {
-      "cs": "Způsob mletí na Březnici doložen není. Klek u kamene a tah horním kamenem tam a zpět vycházejí z pokusů se zrnotěrkami z jiných období a oblastí (neolitická zrnotěrka v laboratoři, repliky); držení těla, příchod ke kameni a odchod od něj, délka tahu a rytmus jsou rekonstrukce. Tempo animace je jen ukázkové, pomalejší než v natočených pokusech. Půdorys spodního kamene zhruba odpovídá kresbě podložky z objektu 12/06; jeho výška a tvar pracovní plochy, horní kámen a jeho úchop, výběr jedné plodiny a rozložení pracoviště jsou rekonstrukce.",
-      "en": "How grain was ground at Březnice is not attested. Kneeling at the stone and moving the upper stone to and fro follow experiments with querns from other periods and regions (a Neolithic quern in the laboratory, replicas); posture, getting down to the stone and leaving it, stroke length and rhythm are reconstructed. The pace of the animation is only illustrative, slower than in the filmed experiments. The outline of the lower stone roughly matches the drawing of the slab from feature 12/06; its height and working surface, the upper stone and its grip, the choice of one crop and the layout of the work spot are reconstructed."
+      "cs": "Postoj vkleče a tah horním kamenem tam a zpět jsou rekonstrukce podle pokusů s drticími podložkami jiných období.",
+      "en": "The kneeling posture and the back-and-forth stroke of the upper stone are a reconstruction after experiments with grinding slabs of other periods."
     },
     "unknown": [
       {
-        "cs": "velikost a hornina horního kamene a tloušťka spodního (místní horní kámen se nenašel)",
-        "en": "size and rock of the upper stone and thickness of the lower one (no local upper stone was found)"
+        "cs": "Jaké obilí se v této vesnici mlelo.",
+        "en": "Which grain was ground in this village."
       },
       {
-        "cs": "kdo mlel",
-        "en": "who did the grinding"
-      },
-      {
-        "cs": "denní výkon",
-        "en": "daily output"
+        "cs": "Kdo v domácnosti mlel.",
+        "en": "Who in the household did the grinding."
       }
     ],
     "sources": [
-      "Šálková et al. 2022, Scientific Reports 12:20323, p. 6",
-      "Šálková et al. 2025, Archaeol. Prospect. 32(3):525–548, sections 3.3–3.5",
-      "Šálková 2010, Rostlinné makrozbytky… Březnice, diploma thesis, University of South Bohemia, p. 90, fig. 10",
-      "Jiráň (ed.) 2008, Archeologie pravěkých Čech 5, p. 177",
-      "Struška et al. 2021, PLoS ONE 16(8):e0243669",
-      "Dietrich et al. 2019, PLoS ONE 14(5):e0215214",
-      "WORK-001 PROVENANCE.md",
-      "research/breznice-workshops.md, section 1"
+      "Venclová (ed.) 2008, Archeologie pravěkých Čech 6, pp. 35, 78",
+      "Holodňák 2001, Archeologické rozhledy 53, pp. 32, 40",
+      "research/hallstatt-c-crafts.md, section 1"
     ]
   }
 }
