@@ -3,6 +3,7 @@ extends SceneTree
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Terrain = preload("res://museum/core/terrain.gd")
+const Catalogue = preload("res://museum/assets/catalogue.gd")
 
 func _init() -> void:
 	var t := T.new()
@@ -40,6 +41,7 @@ func _init() -> void:
 	t.ok(absf(cut_terrain.height_at(0.0, -4.0) - 10.0) < 1e-6, "the ground beyond the cut is unchanged on the other side")
 	t.ok(absf(cut_terrain.height_at(0.0, 3.0) - 10.0) < 1e-6, "the cut stops at radius_m plus edge_m")
 	t.ok(absf(Terrain.from_dict(flat_data).height_at(0.0, 0.0) - 10.0) < 1e-6, "without a cut the ground stays flat (positive control)")
+	_slav_dig_in_cut(t)
 
 	var houses: Array = village.houses
 	t.eq(houses.size(), 12, "twelve houses")
@@ -227,3 +229,38 @@ func _init() -> void:
 					break
 		t.ok(in_field >= 4, "hs-%02d: the ploughing line lies in a field (%d of 5 points)" % [id, in_field])
 	quit(t.finish("terrain"))
+
+## (SB-096) SLAV-HOUSE-002 dig in a 0.60 m cut: every vertex clears the lowered ground.
+func _slav_dig_in_cut(t) -> void:
+	var ref := "SLAV-HOUSE-002/house_state_dig"
+	t.ok(Catalogue.has_model(ref), "SLAV-HOUSE-002 dig is imported")
+	if not Catalogue.has_model(ref):
+		return
+	var carved := {"schema": 1, "size": 21, "step_m": 1.0, "x0": -10.0, "z0": 10.0, "heights_cm": []}
+	for i in range(441):
+		carved.heights_cm.append(0)
+	carved["cuts"] = [{"x": 0.0, "z": 0.0, "radius_m": 5.0, "edge_m": 1.0, "depth_m": 0.6}]
+	var terrain = Terrain.from_dict(carved)
+	var node: Node3D = Catalogue.instantiate(ref)
+	t.ok(node != null, "SLAV-HOUSE-002 dig instantiates")
+	if node == null:
+		return
+	var clearance := INF
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (mi as MeshInstance3D).mesh
+		if mesh == null:
+			continue
+		var xf := Transform3D.IDENTITY
+		var p: Node = mi
+		while p != null and p != node:
+			xf = (p as Node3D).transform * xf
+			p = p.get_parent()
+		for surface in mesh.get_surface_count():
+			var arrays: Array = mesh.surface_get_arrays(surface)
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for v in verts:
+				var w: Vector3 = xf * v
+				clearance = minf(clearance, w.y - terrain.height_at(w.x, w.z))
+	node.free()
+	t.ok(absf(terrain.height_at(0.0, 0.0) - (-0.6)) < 1e-4, "the cut floor is 0.60 m below the rim")
+	t.ok(clearance > -1e-3, "SLAV-HOUSE-002 dig clears the cut ground (%.3f m)" % clearance)

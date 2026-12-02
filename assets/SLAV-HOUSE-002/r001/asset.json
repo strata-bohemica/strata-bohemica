@@ -1,0 +1,824 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-HOUSE-002",
+ "revision": "r001",
+ "status": "returned_for_review",
+ "author": "AI 3D modeller (GitHub Copilot agent) for the project owner",
+ "actual_agent_model": "Claude Opus 5.5 (as assigned by the manager; model identity recorded from the assignment, not self-verified)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, glTF 2.0 exporter, re-import)",
+  "Godot 4.5.1.stable.official.f62fdbde1 (headless import + windowed GPU captures, gl_compatibility / opengl3, Apple M1 Pro)",
+  "Python 3.9 + NumPy 1.26.4 + Pillow 11.3.0 (atlas, GLB inspection, contact checks)",
+  "FFmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "orientation_note": "+Z = south (front), +X = east; origin = pit centre at old ground level; pit floor y = -0.60 (dig: -0.35); same origin/orientation as SLAV-HOUSE-001 house_312x298 per brief.",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": {
+  "pit_footprint_x_by_z": [
+   3.12,
+   2.98
+  ],
+  "source": "Skramniky house 6, SLAV-S2 pp. 339, 341 (E)",
+  "heights": null,
+  "note": "all depths, heights, fill thicknesses and prop sizes are R"
+ },
+ "label": "Life of a sunken house — after the Roztoky fill sequence; states are reconstruction",
+ "terrain_requirement": "host terrain needs a rectangular hole exactly over the pit footprint x = +-1.56, z = +-1.49 (same as the lived house); every state's pit walls or fill surface meet y = 0 on that outline",
+ "models": [
+  {
+   "file": "models/house_state_dig.glb",
+   "state": "dig",
+   "mutually_exclusive_group": "slav_house_312x298_life_cycle",
+   "preview_only": false,
+   "description": "Pit half dug to -0.35 m with straight cut walls (topsoil band over loess), a spoil ramp in the SE, spoil heap to the east, wooden spade in the heap, wicker basket on the pit floor.",
+   "triangles": 496,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "triangles_godot_import": 496,
+   "visible_meshes": 6,
+   "materials": 1,
+   "material_names": [
+    "SLH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 5.9772,
+    "height": 1.6196,
+    "depth": 3.6111,
+    "min": [
+     -1.56,
+     -0.3675,
+     -1.8005
+    ],
+    "max": [
+     4.4172,
+     1.2521,
+     1.8105
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "entry": {
+     "position_m": [
+      0.75,
+      0.0,
+      2.2
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_corner": {
+     "position_m": [
+      -0.92,
+      -0.35,
+      -0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_drop": {
+     "position_m": [
+      2.35,
+      0.2185,
+      0.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "stone_pick": {
+     "position_m": [
+      -1.4,
+      0.0,
+      -3.1
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "glTF_extensions": []
+  },
+  {
+   "file": "models/house_state_frame.glb",
+   "state": "build",
+   "mutually_exclusive_group": "slav_house_312x298_life_cycle",
+   "preview_only": false,
+   "description": "Full pit to -0.60 m, corner posts, main post, second post, ridge pole, sill logs, half the rafters (north half + one), plank lining on the N and W walls and three E planks, entrance steps, stacked planks and poles, oven stones carried from an older house; no thatch.",
+   "triangles": 1054,
+   "triangle_budget": 2400,
+   "within_budget": true,
+   "triangles_godot_import": 1054,
+   "visible_meshes": 9,
+   "materials": 1,
+   "material_names": [
+    "SLH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.565,
+    "height": 3.2061,
+    "depth": 7.2347,
+    "min": [
+     -2.455,
+     -0.6058,
+     -3.7847
+    ],
+    "max": [
+     4.11,
+     2.6003,
+     3.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "entry": {
+     "position_m": [
+      0.75,
+      0.0,
+      2.2
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.05,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_corner": {
+     "position_m": [
+      -0.92,
+      -0.6,
+      -0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_drop": {
+     "position_m": [
+      -0.8,
+      0.0,
+      2.05
+     ],
+     "yaw_deg": -180.0
+    },
+    "stone_pick": {
+     "position_m": [
+      -1.4,
+      0.0,
+      -3.1
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "glTF_extensions": []
+  },
+  {
+   "file": "models/house_state_abandoned.glb",
+   "state": "abandoned",
+   "mutually_exclusive_group": "slav_house_312x298_life_cycle",
+   "preview_only": false,
+   "description": "Roof sagging towards the north end (second post rotted and sunk), thin mossy thatch with holes, door gone, oven reduced to the fired floor and four stones, dark layer G film on the floor, missing and leaning lining planks, slumped loess, fallen gable planks, weeds at the ramp and eaves.",
+   "triangles": 2270,
+   "triangle_budget": 2600,
+   "within_budget": true,
+   "triangles_godot_import": 2270,
+   "visible_meshes": 13,
+   "materials": 2,
+   "material_names": [
+    "SLH_atlas",
+    "SLH_cards"
+   ],
+   "textures": [
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    },
+    {
+     "name": "slh_cards",
+     "pixels": [
+      512,
+      512
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 5.6298,
+    "height": 3.3789,
+    "depth": 6.4292,
+    "min": [
+     -2.8075,
+     -0.655,
+     -4.2348
+    ],
+    "max": [
+     2.8222,
+     2.7239,
+     2.1944
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "entry": {
+     "position_m": [
+      0.75,
+      0.0,
+      2.2
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.95,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_corner": {
+     "position_m": [
+      -0.92,
+      -0.594,
+      -0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_drop": {
+     "position_m": [
+      -0.8,
+      0.0,
+      2.05
+     ],
+     "yaw_deg": -180.0
+    },
+    "stone_pick": {
+     "position_m": [
+      -0.47,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": -150.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    {
+     "material": "SLH_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "reason": "vegetation cards (nettle, goosefoot, weedy grass, grass tufts) seen from both sides"
+    }
+   ],
+   "glTF_extensions": []
+  },
+  {
+   "file": "models/house_state_levelled.glb",
+   "state": "levelled",
+   "mutually_exclusive_group": "slav_house_312x298_life_cycle",
+   "preview_only": false,
+   "description": "Superstructure gone; pit filled with light loess spoil (layer C) to a 0.20 m dip; spoil lumps; main and second post cut at ground level, corner posts pulled; planks lying aside; two leftover stones.",
+   "triangles": 462,
+   "triangle_budget": 800,
+   "within_budget": true,
+   "triangles_godot_import": 462,
+   "visible_meshes": 5,
+   "materials": 1,
+   "material_names": [
+    "SLH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.9471,
+    "height": 0.3034,
+    "depth": 3.9855,
+    "min": [
+     -2.9343,
+     -0.199,
+     -2.4955
+    ],
+    "max": [
+     2.0128,
+     0.1044,
+     1.49
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "entry": {
+     "position_m": [
+      0.75,
+      0.0,
+      2.2
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_corner": {
+     "position_m": [
+      -0.92,
+      -0.0933,
+      -0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_drop": {
+     "position_m": [
+      -0.8,
+      0.0,
+      2.05
+     ],
+     "yaw_deg": -180.0
+    },
+    "stone_pick": {
+     "position_m": [
+      -1.95,
+      0.0,
+      -1.45
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "glTF_extensions": []
+  },
+  {
+   "file": "models/house_state_refuse.glb",
+   "state": "refuse",
+   "mutually_exclusive_group": "slav_house_312x298_life_cycle",
+   "preview_only": false,
+   "description": "0.15 m dip with dark fill (layer B) in the centre and light C at the rim, scattered flat stones as paving, bones, sherds, nettles and goosefoot (MASK cards).",
+   "triangles": 680,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "triangles_godot_import": 680,
+   "visible_meshes": 4,
+   "materials": 2,
+   "material_names": [
+    "SLH_atlas",
+    "SLH_cards"
+   ],
+   "textures": [
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    },
+    {
+     "name": "slh_cards",
+     "pixels": [
+      512,
+      512
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.377,
+    "height": 0.9009,
+    "depth": 3.2119,
+    "min": [
+     -1.6528,
+     -0.1832,
+     -1.5897
+    ],
+    "max": [
+     1.7242,
+     0.7177,
+     1.6222
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "entry": {
+     "position_m": [
+      0.75,
+      0.0,
+      2.2
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_corner": {
+     "position_m": [
+      -0.92,
+      -0.0696,
+      -0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_drop": {
+     "position_m": [
+      -0.8,
+      0.0,
+      2.05
+     ],
+     "yaw_deg": -180.0
+    },
+    "stone_pick": {
+     "position_m": [
+      -0.85,
+      -0.0849,
+      0.75
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    {
+     "material": "SLH_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "reason": "vegetation cards (nettle, goosefoot, weedy grass, grass tufts) seen from both sides"
+    }
+   ],
+   "glTF_extensions": []
+  },
+  {
+   "file": "models/house_state_grassed.glb",
+   "state": "grassed",
+   "mutually_exclusive_group": "slav_house_312x298_life_cycle",
+   "preview_only": false,
+   "description": "Shallow grassy dip 0.08 m, lusher grass in the centre, a few tufts, one half-buried stone; ready for LAND-002 pit_sinking in later chapters.",
+   "triangles": 115,
+   "triangle_budget": 300,
+   "within_budget": true,
+   "triangles_godot_import": 115,
+   "visible_meshes": 3,
+   "materials": 2,
+   "material_names": [
+    "SLH_cards",
+    "SLH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "slh_cards",
+     "pixels": [
+      512,
+      512
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    },
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.12,
+    "height": 0.3511,
+    "depth": 2.98,
+    "min": [
+     -1.56,
+     -0.0824,
+     -1.49
+    ],
+    "max": [
+     1.56,
+     0.2687,
+     1.49
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "entry": {
+     "position_m": [
+      0.75,
+      0.0,
+      2.2
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_corner": {
+     "position_m": [
+      -0.92,
+      -0.0353,
+      -0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_drop": {
+     "position_m": [
+      -0.8,
+      0.0,
+      2.05
+     ],
+     "yaw_deg": -180.0
+    },
+    "stone_pick": {
+     "position_m": [
+      -1.05,
+      -0.0402,
+      -0.55
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    {
+     "material": "SLH_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "reason": "vegetation cards (nettle, goosefoot, weedy grass, grass tufts) seen from both sides"
+    }
+   ],
+   "glTF_extensions": []
+  },
+  {
+   "file": "models/house_fill_section.glb",
+   "state": "section helper (preview only)",
+   "mutually_exclusive_group": null,
+   "preview_only": true,
+   "description": "Cut-away N-S section at x = 0 (west half) showing layers P, G, C, B in the pit at the refuse stage, paving stones on B, topsoil over natural loess; label_P/G/C/B empties for the learning panel.",
+   "triangles": 334,
+   "triangle_budget": null,
+   "within_budget": null,
+   "triangles_godot_import": 334,
+   "visible_meshes": 6,
+   "materials": 1,
+   "material_names": [
+    "SLH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "slh_atlas",
+     "pixels": [
+      2048,
+      1024
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.56,
+    "height": 0.9797,
+    "depth": 4.6,
+    "min": [
+     -1.56,
+     -0.95,
+     -2.3
+    ],
+    "max": [
+     0.0,
+     0.0297,
+     2.3
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "label_B": {
+     "position_m": [
+      0.0,
+      -0.12,
+      0.3
+     ],
+     "yaw_deg": 90.0
+    },
+    "label_C": {
+     "position_m": [
+      0.0,
+      -0.4,
+      -0.35
+     ],
+     "yaw_deg": 90.0
+    },
+    "label_G": {
+     "position_m": [
+      0.0,
+      -0.56,
+      -0.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "label_P": {
+     "position_m": [
+      0.0,
+      -0.59,
+      -1.3
+     ],
+     "yaw_deg": 90.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "glTF_extensions": []
+  }
+ ],
+ "dependencies": [
+  {
+   "state": "lived",
+   "file": "house_state_lived.glb",
+   "resolves_to": "SLAV-HOUSE-001 r001 models/house_312x298.glb",
+   "status": "not available in this clone at return time; not duplicated. Previews use a clearly labelled preview-only stand-in that is NOT part of the return."
+  }
+ ],
+ "state_order": [
+  "house_state_dig",
+  "house_state_frame",
+  "house_state_lived (SLAV-HOUSE-001)",
+  "house_state_abandoned",
+  "house_state_levelled",
+  "house_state_refuse",
+  "house_state_grassed"
+ ],
+ "all_states_total_triangles": 5077,
+ "all_states_total_triangles_godot": 5077,
+ "repeated_instance_demo": {
+  "instances": {
+   "house_state_abandoned": 1,
+   "house_state_dig": 1,
+   "house_state_frame": 1,
+   "house_state_levelled": 2,
+   "house_state_refuse": 2
+  },
+  "instantiated_triangles": 6104,
+  "note": "plus 3 lived SLAV-HOUSE-001 houses (not in this kit) in a hamlet scene",
+  "visible_meshes": 46
+ },
+ "kit_unique_materials": 2,
+ "kit_unique_textures": [
+  {
+   "file": "source/textures/slh_atlas.png",
+   "pixels": [
+    2048,
+    1024
+   ],
+   "use": "opaque kit atlas, 8 x 4 cells of 256 px (24 used)"
+  },
+  {
+   "file": "source/textures/slh_cards.png",
+   "pixels": [
+    512,
+    512
+   ],
+   "use": "MASK vegetation cards, 2 x 2 cells"
+  }
+ ],
+ "anchor_definitions": {
+  "entry": "outside the south gable door, ground level, east of the main post; faces north (yaw 180)",
+  "oven_corner": "pit floor (or current surface) at the centre of a 1.2 x 1.2 m oven footprint fitted inside the NW corner lining, mouth to +Z (yaw 0)",
+  "spoil_drop": "dig: on the east flank of the spoil heap, facing the heap (yaw 90); other states: ground at the south edge west of the main post, facing north into the pit (where the next house's spoil is tipped)",
+  "stone_pick": "dig/frame: beside the stack of reused oven stones NW of the house; abandoned: pit floor in front of the dismantled oven; levelled: by the two leftover stones NW; refuse: by a paving stone; grassed: by the half-buried stone",
+  "label_anchor": "above the state, for the learning-layer label"
+ },
+ "reference_ids": [
+  "SLAV-S1 pp. 415-426 (esp. 421, 424, 425-426)",
+  "SLAV-S2 pp. 339-343",
+  "SLAV-S3 p. 373 (oven corner pattern)",
+  "SA01 (comparator, R)",
+  "SA05 (comparator, R)"
+ ],
+ "fixture_hashes": {
+  "SLAV-PERSON-001 r001 model.glb (person_slav_a)": {
+   "sha256": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+   "source": "origin/art/slav-person-001-r001:art/returns/slavic-batch2/SLAV-PERSON-001/r001/model.glb",
+   "commit": "0ea85e59ba962fc4ca473bcb90948eac6b5e5b53",
+   "use": "read-only scale/contact fixture in Godot previews (idle, carry_walk t=0.25 s, work t=0.5 s)"
+  }
+ },
+ "input_hashes_file": "checks/input_hashes.json",
+ "parts_and_uncertainties": [
+  {
+   "part": "C/B fill sequence, G film, oven stones removed",
+   "status": "E",
+   "note": "SLAV-S1 pp. 421, 425-426; SLAV-S2 p. 343"
+  },
+  {
+   "part": "look of each state, durations, vegetation, how much timber is reused",
+   "status": "R"
+  },
+  {
+   "part": "why a household moves",
+   "status": "F",
+   "note": "not modelled"
+  },
+  {
+   "part": "pit depth 0.60 m, dig depth 0.35 m, dips 0.20 / 0.15 / 0.08 m",
+   "status": "R",
+   "note": "preserved depths 0.22-0.48 m are minimums"
+  },
+  {
+   "part": "ramp with two cut steps inside the SE pit quarter",
+   "status": "R",
+   "note": "entrances unknown in sources; must match SLAV-HOUSE-001 once available"
+  },
+  {
+   "part": "roof sag, thatch thinning, door removal",
+   "status": "R"
+  },
+  {
+   "part": "wooden spade, wicker basket",
+   "status": "R",
+   "note": "no metal (chapter rule)"
+  },
+  {
+   "part": "bones and sherds in layer B",
+   "status": "R",
+   "note": "generic animal-bone shapes and pot sherds; no human remains"
+  }
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "house_state_lived.glb is a dependency on SLAV-HOUSE-001 (not in this clone); the previews use a labelled preview-only stand-in built by the same generator and NOT returned.",
+  "State strip: 5 m centre spacing except dig -> frame 7 m because the dig spoil heap lies east of the pit (brief: spoil heap to the east); at ortho 16 the whole strip does not fit, so two reframed ortho-16 halves are added.",
+  "Ridge pole centre at 2.35 m so the thatch ridge top is about 2.75 m (brief SLAV-HOUSE-001: ridge about 2.6 m, R).",
+  "Triangle counts are the measured GLB values (generator counters agree for every file).",
+  "house_fill_section.glb is in models/ (brief names it a GLB) but flagged preview_only and excluded from the all-states total.",
+  "SLAV-PERSON-001 r001 (origin/art/slav-person-001-r001) used as the 1.70 m fixture instead of PERSON r002 (preferred by the assignment)."
+ ]
+}
