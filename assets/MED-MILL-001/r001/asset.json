@@ -1,0 +1,1340 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-MILL-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Opus 5.5 3D modeller agent (GitHub Copilot CLI, detached run)",
+ "actual_agent_model": "claude-opus-5.5",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators source/gen_mill.py, source/gen_person_mill.py; GLB export; re-import check)",
+  "Python 3 + numpy (source/inspect_glb.py glTF parser, source/person_parity.py)",
+  "Pillow (atlas, sheets)",
+  "Godot 4.5.1-stable, Compatibility/OpenGL3 (import + GPU renders)",
+  "ffmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Water mill — a presumed mill is known from a deserted village near Kouřim; the building and wheel are reconstruction",
+ "kit_layout": "All kit GLBs share one site frame: origin = mill house centre on the yard ground (y=0); +Z = yard/door side (towards the green), +X = water side; the brook runs along +X (x 11-14), water flows -Z -> +Z. Place every kit GLB at the same host transform; checks/terrain_cut.json lists the ground openings.",
+ "models": [
+  {
+   "file": "models/mill_backdrop_lod.glb",
+   "sha256": "f3b2a5247c96c1eb5ef568f99e50df93873ffe00bd915a9d5c6b118e10dc0893",
+   "bytes": 924324,
+   "triangles": 332,
+   "triangles_per_node": {
+    "HouseLOD": 92,
+    "Wheel": 240
+   },
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "mill_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "mill_water",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "mill_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256_16": "8bdc542847c62993"
+    }
+   ],
+   "mesh_nodes": 2,
+   "skins": [],
+   "export_bounds_m": {
+    "width": 9.45,
+    "height": 8.105,
+    "depth": 12.5
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -3.95,
+     -1.15,
+     -4.5
+    ],
+    "max": [
+     5.5,
+     6.955,
+     8.0
+    ],
+    "size": [
+     9.45,
+     8.105,
+     12.5
+    ]
+   },
+   "root": {
+    "node": "MillBackdropLOD",
+    "transform_identity": true
+   },
+   "anchors": {
+    "label_anchor": {
+     "pos_m": [
+      0.0,
+      7.3,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillBackdropLOD"
+    },
+    "wheel_axis": {
+     "pos_m": [
+      4.4,
+      0.55,
+      0.0
+     ],
+     "forward": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillBackdropLOD"
+    }
+   },
+   "animations": [
+    {
+     "name": "wheel_turn",
+     "duration_s": 4.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "node Wheel: one revolution per 4 s about +X at wheel_axis, constant -90 deg/s (bottom paddles move +Z, downstream); seamless loop"
+    },
+    {
+     "name": "wheel_stop",
+     "duration_s": 1.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "node Wheel held at angle 0 = wheel_turn t=0 (state; switch at a 4 s loop boundary is seamless)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": []
+  },
+  {
+   "file": "models/mill_house.glb",
+   "sha256": "f8a3ed701aaec15debb0f944ed98ba24c9cd2fff770cdb56ba1d7ec1dc559d0b",
+   "bytes": 1017772,
+   "triangles": 1652,
+   "triangles_per_node": {
+    "House": 976,
+    "Roof_thatch": 40,
+    "Roof_shingle": 40,
+    "Wheel": 596
+   },
+   "budget_triangles": 6000,
+   "within_budget": true,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "mill_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "mill_water",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "mill_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256_16": "8bdc542847c62993"
+    }
+   ],
+   "mesh_nodes": 4,
+   "skins": [],
+   "export_bounds_m": {
+    "width": 9.7,
+    "height": 8.205,
+    "depth": 12.5
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -3.95,
+     -1.25,
+     -4.5
+    ],
+    "max": [
+     5.75,
+     6.955,
+     8.0
+    ],
+    "size": [
+     9.7,
+     8.205,
+     12.5
+    ]
+   },
+   "root": {
+    "node": "MillHouse",
+    "transform_identity": true
+   },
+   "anchors": {
+    "cart_stop": {
+     "pos_m": [
+      1.6,
+      0.0,
+      5.4
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouse"
+    },
+    "door_yard": {
+     "pos_m": [
+      -1.1,
+      0.0,
+      3.45
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouse"
+    },
+    "label_anchor": {
+     "pos_m": [
+      0.0,
+      7.3,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouse"
+    },
+    "leat_join": {
+     "pos_m": [
+      4.4,
+      -0.3,
+      -4.5
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouse"
+    },
+    "loading_door": {
+     "pos_m": [
+      1.65,
+      0.9,
+      3.05
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouse"
+    },
+    "tailrace_join": {
+     "pos_m": [
+      4.4,
+      -0.75,
+      8.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouse"
+    },
+    "wheel_axis": {
+     "pos_m": [
+      4.4,
+      0.55,
+      0.0
+     ],
+     "forward": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouse"
+    }
+   },
+   "animations": [
+    {
+     "name": "wheel_turn",
+     "duration_s": 4.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "node Wheel: one revolution per 4 s about +X at wheel_axis, constant -90 deg/s (bottom paddles move +Z, downstream); seamless loop"
+    },
+    {
+     "name": "wheel_stop",
+     "duration_s": 1.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "node Wheel held at angle 0 = wheel_turn t=0 (state; switch at a 4 s loop boundary is seamless)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "states_triangles": {
+    "default (thatch)": 1612,
+    "variant_shingle": 1612,
+    "all_states": 1652
+   }
+  },
+  {
+   "file": "models/mill_house_roofoff.glb",
+   "sha256": "80bf3ea8251b1ccf114314bd462d23628a376c93fcd42e4ce9dc4160f214c5e9",
+   "bytes": 1087124,
+   "triangles": 2588,
+   "triangles_per_node": {
+    "House": 1404,
+    "Runner": 224,
+    "Wheel": 960
+   },
+   "budget_triangles": 5500,
+   "within_budget": true,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "mill_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "mill_water",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "mill_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256_16": "8bdc542847c62993"
+    }
+   ],
+   "mesh_nodes": 3,
+   "skins": [],
+   "export_bounds_m": {
+    "width": 9.3,
+    "height": 3.9,
+    "depth": 12.5
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -3.55,
+     -1.25,
+     -4.5
+    ],
+    "max": [
+     5.75,
+     2.65,
+     8.0
+    ],
+    "size": [
+     9.3,
+     3.9,
+     12.5
+    ]
+   },
+   "root": {
+    "node": "MillHouseRoofOff",
+    "transform_identity": true
+   },
+   "anchors": {
+    "cart_stop": {
+     "pos_m": [
+      1.6,
+      0.0,
+      5.4
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "door_yard": {
+     "pos_m": [
+      -1.1,
+      0.0,
+      3.45
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "hopper_top": {
+     "pos_m": [
+      2.04,
+      2.4,
+      0.0
+     ],
+     "forward": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "label_anchor": {
+     "pos_m": [
+      0.0,
+      7.3,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "leat_join": {
+     "pos_m": [
+      4.4,
+      -0.3,
+      -4.5
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "loading_door": {
+     "pos_m": [
+      1.65,
+      0.9,
+      3.05
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "meal_trough": {
+     "pos_m": [
+      2.025,
+      0.36,
+      1.3
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "miller_stand": {
+     "pos_m": [
+      1.05,
+      1.4,
+      0.0
+     ],
+     "forward": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "sack_drop_1": {
+     "pos_m": [
+      -3.0,
+      0.01,
+      -1.9
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "sack_drop_2": {
+     "pos_m": [
+      -3.0,
+      0.01,
+      -1.2
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "sack_drop_3": {
+     "pos_m": [
+      -3.0,
+      0.01,
+      -0.5
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "sack_drop_4": {
+     "pos_m": [
+      -3.0,
+      0.01,
+      0.2
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "tailrace_join": {
+     "pos_m": [
+      4.4,
+      -0.75,
+      8.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "tend_spot": {
+     "pos_m": [
+      2.025,
+      0.01,
+      2.05
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "MillHouseRoofOff"
+    },
+    "wheel_axis": {
+     "pos_m": [
+      4.4,
+      0.55,
+      0.0
+     ],
+     "forward": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillHouseRoofOff"
+    }
+   },
+   "animations": [
+    {
+     "name": "stone_turn",
+     "duration_s": 4.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "Wheel as wheel_turn + Runner (lantern, spindle, runner stone, rynd) 4 turns per wheel turn about +Y at the stone axis; synced to mill_house wheel_turn"
+    },
+    {
+     "name": "stone_stop",
+     "duration_s": 1.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "Wheel and Runner held at angle 0"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": []
+  },
+  {
+   "file": "models/mill_leat_weir.glb",
+   "sha256": "9a8c189b9e0c1cfd345d5cda965a0a18c3d0a0ecc54ed499820d23a71788f0d4",
+   "bytes": 953564,
+   "triangles": 588,
+   "triangles_per_node": {
+    "brook_caps": 4,
+    "LeatWeir": 524,
+    "SluiceGate": 36,
+    "SluiceLever": 24
+   },
+   "budget_triangles": 2500,
+   "within_budget": true,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "mill_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "mill_water",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "mill_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256_16": "8bdc542847c62993"
+    }
+   ],
+   "mesh_nodes": 4,
+   "skins": [],
+   "export_bounds_m": {
+    "width": 11.4,
+    "height": 2.664,
+    "depth": 44.0
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     3.2,
+     -1.15,
+     -28.0
+    ],
+    "max": [
+     14.6,
+     1.514,
+     16.0
+    ],
+    "size": [
+     11.4,
+     2.664,
+     44.0
+    ]
+   },
+   "root": {
+    "node": "MillLeatWeir",
+    "transform_identity": true
+   },
+   "anchors": {
+    "brook_in": {
+     "pos_m": [
+      12.5,
+      -0.3,
+      -28.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "brook_out": {
+     "pos_m": [
+      12.5,
+      -0.75,
+      16.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "leat_join": {
+     "pos_m": [
+      4.4,
+      -0.3,
+      -4.5
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "leat_start": {
+     "pos_m": [
+      11.0,
+      -0.3,
+      -23.0
+     ],
+     "forward": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "lever_grip": {
+     "pos_m": [
+      10.12,
+      0.9362,
+      -20.2382
+     ],
+     "forward": [
+      0.0,
+      -0.208,
+      0.978
+     ],
+     "parent": "SluiceLever"
+    },
+    "sluice_lever": {
+     "pos_m": [
+      10.12,
+      1.3,
+      -21.95
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "sluice_operator": {
+     "pos_m": [
+      10.12,
+      0.0,
+      -19.95
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "tailrace_end": {
+     "pos_m": [
+      11.0,
+      -0.75,
+      13.5
+     ],
+     "forward": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "parent": "MillLeatWeir"
+    },
+    "tailrace_join": {
+     "pos_m": [
+      4.4,
+      -0.75,
+      8.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillLeatWeir"
+    }
+   },
+   "animations": [
+    {
+     "name": "sluice_open",
+     "duration_s": 4.0,
+     "godot_loop_mode": "none",
+     "note": "one-shot 4 s: lever pitch +18 -> -12 deg (beam end down), gate lifts 0.408 m; motion 0.6-3.4 s"
+    },
+    {
+     "name": "sluice_close",
+     "duration_s": 4.0,
+     "godot_loop_mode": "none",
+     "note": "one-shot 4 s, exact mirror of sluice_open"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": []
+  },
+  {
+   "file": "models/mill_pond_dam.glb",
+   "sha256": "b9ea7d1c30e31122255a7f0013309227dd651949da8bdeb1911c6a117339c604",
+   "bytes": 900852,
+   "triangles": 124,
+   "triangles_per_node": {
+    "pond_full": 10,
+    "pond_low": 8,
+    "PondDam": 106
+   },
+   "budget_triangles": 2000,
+   "within_budget": true,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "mill_water",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "mill_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "mill_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256_16": "8bdc542847c62993"
+    }
+   ],
+   "mesh_nodes": 3,
+   "skins": [],
+   "export_bounds_m": {
+    "width": 21.2,
+    "height": 1.73,
+    "depth": 38.0
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     1.9,
+     -1.05,
+     -66.0
+    ],
+    "max": [
+     23.1,
+     0.68,
+     -28.0
+    ],
+    "size": [
+     21.2,
+     1.73,
+     38.0
+    ]
+   },
+   "root": {
+    "node": "MillPond",
+    "transform_identity": true
+   },
+   "anchors": {
+    "brook_in": {
+     "pos_m": [
+      12.5,
+      -0.3,
+      -28.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillPond"
+    },
+    "pond_outlet": {
+     "pos_m": [
+      12.5,
+      -0.05,
+      -33.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "MillPond"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "states_triangles": {
+    "pond_full (default)": 116,
+    "pond_low": 114,
+    "all_states": 124
+   }
+  },
+  {
+   "file": "models/person_mill.glb",
+   "sha256": "1da67d55b0045c8e98f63d9684602f0c92171be1bf1245f0973c2916d5039d3c",
+   "bytes": 1382312,
+   "triangles": 2428,
+   "triangles_per_node": {
+    "PERSON_body": 2288,
+    "Sack_prop": 140
+   },
+   "budget_triangles": null,
+   "within_budget": null,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "body",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "garment",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "size_px": [
+      256,
+      256
+     ],
+     "mime": "image/png",
+     "sha256_16": "3c4e8015e9c8d306"
+    }
+   ],
+   "mesh_nodes": 2,
+   "skins": [
+    "PERSON_rig"
+   ],
+   "export_bounds_m": {
+    "width": 0.606,
+    "height": 1.7,
+    "depth": 0.414
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -0.303,
+     0.0,
+     -0.201
+    ],
+    "max": [
+     0.303,
+     1.7,
+     0.213
+    ],
+    "size": [
+     0.606,
+     1.7,
+     0.414
+    ]
+   },
+   "root": {
+    "node": "PERSON_rig",
+    "transform_identity": true
+   },
+   "anchors": {
+    "@PhysicalBoneSimulator3D@2": {
+     "pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "Skeleton3D"
+    },
+    "belt_front": {
+     "pos_m": [
+      0.0,
+      0.998,
+      0.126
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "pelvis"
+    },
+    "belt_side_L": {
+     "pos_m": [
+      0.164,
+      0.998,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "pelvis"
+    },
+    "belt_side_R": {
+     "pos_m": [
+      -0.164,
+      0.998,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "pelvis"
+    },
+    "carry_anchor": {
+     "pos_m": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "forward": [
+      0.007,
+      0.102,
+      -0.995
+     ],
+     "parent": "hand_R"
+    },
+    "head_wear": {
+     "pos_m": [
+      0.0,
+      1.7,
+      -0.004
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "head"
+    },
+    "shoulder_cape": {
+     "pos_m": [
+      0.0,
+      1.44,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "chest"
+    },
+    "waist_tuck": {
+     "pos_m": [
+      0.0,
+      0.986,
+      0.126
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "pelvis"
+    }
+   },
+   "animations": [
+    {
+     "name": "carry_sack_hold",
+     "duration_s": 2.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "standing hold with the shoulder sack (loop)"
+    },
+    {
+     "name": "carry_sack_shoulder",
+     "duration_s": 1.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "walk loop with a sack on the left shoulder, 0.85 m per 1 s cycle (in place; host moves the root)"
+    },
+    {
+     "name": "carry_start",
+     "duration_s": 1.0,
+     "godot_loop_mode": "none",
+     "note": "lift the sack from the floor to the shoulder (one-shot)"
+    },
+    {
+     "name": "carry_stop",
+     "duration_s": 1.0,
+     "godot_loop_mode": "none",
+     "note": "shoulder sack down to the floor (one-shot)"
+    },
+    {
+     "name": "carry_walk",
+     "duration_s": 1.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "MED-PERSON-001 fixture clip (kept unchanged)"
+    },
+    {
+     "name": "close_sluice",
+     "duration_s": 4.0,
+     "godot_loop_mode": "none",
+     "note": "4 s, synced to kit sluice_close"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "MED-PERSON-001 fixture clip (kept unchanged)"
+    },
+    {
+     "name": "open_sluice",
+     "duration_s": 4.0,
+     "godot_loop_mode": "none",
+     "note": "4 s at sluice_operator, both fists on the lever cross-bar, synced to kit sluice_open"
+    },
+    {
+     "name": "pour_hopper",
+     "duration_s": 3.0,
+     "godot_loop_mode": "none",
+     "note": "3 s at miller_stand: sack mouth over hopper_top, sack empties (Sack_prop scale 1 -> 0.55)"
+    },
+    {
+     "name": "rest",
+     "duration_s": 2.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "MED-PERSON-001 fixture clip (kept unchanged)"
+    },
+    {
+     "name": "sack_drop",
+     "duration_s": 2.5,
+     "godot_loop_mode": "none",
+     "note": "2.5 s: shoulder sack set down 0.5 m in front of the root (place root 0.5 m behind sack_drop_N)"
+    },
+    {
+     "name": "sack_lift",
+     "duration_s": 2.5,
+     "godot_loop_mode": "none",
+     "note": "2.5 s: reverse of sack_drop"
+    },
+    {
+     "name": "tend_enter",
+     "duration_s": 1.0,
+     "godot_loop_mode": "none",
+     "note": "1 s: stand -> kneel at tend_spot"
+    },
+    {
+     "name": "tend_exit",
+     "duration_s": 1.0,
+     "godot_loop_mode": "none",
+     "note": "1 s: kneel -> stand"
+    },
+    {
+     "name": "tend_stones",
+     "duration_s": 2.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "2 s loop: kneel and check the meal in the trough (hand in the trough walls)"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "MED-PERSON-001 fixture clip (kept unchanged)"
+    },
+    {
+     "name": "work",
+     "duration_s": 2.0,
+     "godot_loop_mode": "loop_linear",
+     "note": "MED-PERSON-001 fixture clip (kept unchanged)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": []
+  }
+ ],
+ "kit_unique_materials": 4,
+ "kit_unique_material_names": [
+  "body",
+  "garment",
+  "mill_kit",
+  "mill_water"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "mill_atlas",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "owner": "this job (source/textures/mill_atlas.png)"
+  },
+  {
+   "name": "palette_a",
+   "size_px": [
+    256,
+    256
+   ],
+   "owner": "MED-PERSON-001 r001 (embedded unchanged)"
+  }
+ ],
+ "kit_unique_texture_hashes": [
+  "3c4e8015e9c8d306",
+  "8bdc542847c62993"
+ ],
+ "lod": {
+  "near": "models/mill_house.glb",
+  "far": "models/mill_backdrop_lod.glb",
+  "triangles": {
+   "mill_house": 1652,
+   "mill_backdrop_lod": 332
+  },
+  "evidence": "previews/lod_switch_sheet.png (near and ~85 m)"
+ },
+ "repeated_instance_demo": {
+  "village_size25.png / village_size16.png": {
+   "instances": [
+    "mill_house=1652",
+    "mill_leat_weir=588",
+    "mill_pond_dam=124",
+    "person_mill x3=7284",
+    "MED-WAGON-001 cart_two_wheel=812 + load_sacks (fixture)"
+   ],
+   "kit_triangles_instantiated": 9648
+  },
+  "village_size16_roofoff.png": {
+   "instances": [
+    "mill_house_roofoff=2588",
+    "mill_leat_weir=588",
+    "mill_pond_dam=124",
+    "person_mill x6=14568"
+   ],
+   "kit_triangles_instantiated": 17868
+  },
+  "lod_switch_sheet.png": {
+   "mill_house": 1652,
+   "mill_backdrop_lod": 332
+  }
+ },
+ "reference_ids": [
+  "MED-S2",
+  "MA13",
+  "MED-L1"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_a.glb (branch art/med-person-001-r001)": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+  "source/fixtures/MED-PERSON-001/person_med_a.blend (copy of the MED-PERSON-001 r001 source)": "fab6ad689de11cb53b35c70e20370d99cb3b3da74525143ae3291399719dc916",
+  "source/fixtures/MED-PERSON-001/palette_a.png": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee",
+  "source/fixtures/MED-PERSON-001/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "art/returns/medieval-batch1/MED-WAGON-001/r001/models/cart_two_wheel.glb (branch art/med-wagon-001-r001)": "227f9e1379cadc631477f73288383f6149c6660bdccd6e9f6c15ce94e524be46",
+  "art/returns/medieval-batch1/MED-WAGON-001/r001/models/wagon_loads.glb (branch art/med-wagon-001-r001)": "fd31460bc4eafce3f5919c450f7d78e15c08987a9f89509df4304a1c160a8f12"
+ },
+ "fixture_commits": {
+  "art/med-wagon-001-r001": "0e5f85603e597ba55d6ca8fc1c18889ac3b4da0c",
+  "art/med-person-001-r001": "5beb904c2a145c44c39bee2a62e7a7eb581e2d9d"
+ },
+ "parts_and_uncertainties": [
+  "Mill as the village's first machine and the presumed undershot mill at Ve spáleném (MED-S2 pp. 119-129): E/R from the source; the label names the presumed mill only.",
+  "Mill house 7 x 6 m timber frame, board and daub walls, stone footing on the water side, 50 deg thatch roof (variant_shingle node): R.",
+  "Undershot wheel 3.2 m diameter, 0.8 m wide, 16 flat paddles on an octagonal oak shaft into the house, iron gudgeons only: R (wheel type after MED-S2 p. 129 author's hypothesis and MA13 comparator).",
+  "Interior: one pair of 1.1 m millstones on a timber platform (deck 1.40 m), hopper and shoe, meal trough, pit wheel and lantern simplified, sacks, scale beam with stone counterweight, iron spindle and rynd only: R.",
+  "Leat 1.2 m wide (plank-lined near the wheel, earth elsewhere), 0.6 m timber-and-stone weir, sluice gate on a lever: R.",
+  "Pond about 20 x 30 m behind an earth dam with a stone-faced crest (after the Ve spáleném scale, reservoir 33 x 42 m E estimate): R.",
+  "Water levels (leat -0.30 m, race -0.75 m, pond full -0.05 / low -0.55 m) and the 4 s revolution: R game-fit.",
+  "Miller and villagers: F (person_mill = MED-PERSON-001 person_med_a stand-in with new clips)."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "resource": "MED-PERSON-001 r001 person_med_a (blend + palette_a.png; PERSON r002 rig)",
+   "author": "project (Opus agent, MED-PERSON-001)",
+   "licence": "private project material, licence unselected",
+   "modification": "body, rig, materials and fixture clips unchanged (checks/person_parity.json); Sack_prop node and 12 mill clips added"
+  }
+ ],
+ "previews": [
+  "back.png",
+  "closeup_cart_stop.png",
+  "closeup_leat_planks.png",
+  "closeup_lever_grip_side.png",
+  "closeup_lever_grip_t0.6.png",
+  "closeup_lever_grip_t2.0.png",
+  "closeup_lever_grip_t3.4.png",
+  "closeup_pour_hopper_t1.2.png",
+  "closeup_pour_hopper_t2.0.png",
+  "closeup_pour_hopper_t2.6.png",
+  "closeup_sack_drop_t1.2.png",
+  "closeup_sack_drop_t2.5.png",
+  "closeup_shaft_wall.png",
+  "closeup_sluice_closed.png",
+  "closeup_sluice_open.png",
+  "closeup_tend_trough.png",
+  "closeup_tend_trough_side.png",
+  "closeup_wheel_race_top.png",
+  "closeup_wheel_waterline.png",
+  "culling_house_nearplane.png",
+  "culling_house_nearplane_COMPARE_cull_disabled.png",
+  "demo_wheel_turn_x3_then_sluice_switch.gif",
+  "demo_wheel_turn_x3_then_sluice_switch.mp4",
+  "fit_closeups_sheet.png",
+  "front.png",
+  "isometric.png",
+  "lever_grip_sheet.png",
+  "lod_switch_sheet.png",
+  "loop_seams_t0_vs_tlength.png",
+  "pour_hopper.gif",
+  "pour_hopper.mp4",
+  "pour_hopper_sheet.png",
+  "roofoff_interior.png",
+  "roofoff_interior_activity.gif",
+  "roofoff_interior_activity.mp4",
+  "roofoff_interior_clean.png",
+  "roofoff_top.png",
+  "sack_drop_lift.gif",
+  "sack_drop_lift.mp4",
+  "side.png",
+  "site_pond_full.png",
+  "site_pond_low.png",
+  "size_check_door.png",
+  "sluice_state_switch.mp4",
+  "tend_enter_stones_exit.gif",
+  "tend_enter_stones_exit.mp4",
+  "top.png",
+  "variant_shingle.png",
+  "village_size16.png",
+  "village_size16_clean.png",
+  "village_size16_dir181818.png",
+  "village_size16_roofoff.png",
+  "village_size25.png",
+  "village_size25_clean.png",
+  "village_size25_dir181818.png",
+  "wheel_turn_x3.mp4",
+  "wireframe.png"
+ ],
+ "deviations": [
+  "Water surfaces are the kit's own opaque stylised water (material mill_water) following WATER-001 conventions; WATER-001 itself is a 4 x 4 m bank patch and is not instanced.",
+  "Leat water level does not drop when the sluice closes (the wheel stop/start is the state switch).",
+  "No splash cards (brief allows omission).",
+  "Extra anchors: leat_join, tailrace_join, brook_in, brook_out, pond_outlet, lever_grip, sluice_operator, miller_stand, tend_spot; extra person clips carry_sack_hold, carry_start, carry_stop, sack_drop, sack_lift, tend_enter, tend_exit, close_sluice.",
+  "person_mill uses MED-PERSON-001 (unmerged branch art/med-person-001-r001) as the villager stand-in; PERSON r002 is the 1.70 m scale fixture in previews.",
+  "MED-WAGON-001 cart at cart_stop comes from the unmerged branch art/med-wagon-001-r001 (preview fixture only).",
+  "village_size25/16 use a reframed camera direction (-0.62, 0.78, 1.0) 'from the green'; village_size25/16_dir181818 use the README (18,18,18) direction."
+ ]
+}

@@ -1,0 +1,1183 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "MED-HARVEST-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/medieval-batch1/MED-HARVEST-001.md (High medieval batch 1 proposal, priority 9)",
+  "label": "Harvest and threshing — tools and postures after 14th-century Bohemian drawings; reconstruction",
+  "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller; model identity as stated by the dispatching harness)",
+  "actual_agent_model": "RECORD_OR_UNKNOWN: dispatched as Opus 5.5 modeller; not independently verifiable by the agent",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generators, glTF export, re-import, reopen check)",
+    "4.5.1-stable (official) (headless import/check; windowed GPU captures gl_compatibility / opengl3)",
+    "Python 3 + NumPy (independent GLB parser and skinning evaluator), Pillow",
+    "FFmpeg (MP4/GIF)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "static models: item ground_base on the floor; files lay items out round the origin; person_harvest: floor point between the feet, root PERSON_rig identity",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "zone": "B/C — village fields (strips) and farmstead barn (framework zones)",
+  "models": [
+    {
+      "file": "models/sheaves.glb",
+      "triangles": 756,
+      "materials": 1,
+      "material_names": [
+        "HARVEST_kit"
+      ],
+      "textures": [
+        "harvest_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 1.2875,
+        "height": 1.091,
+        "depth": 1.091,
+        "min": [
+          -0.4378,
+          0.0,
+          -0.411
+        ],
+        "max": [
+          0.8496,
+          1.091,
+          0.68
+        ]
+      },
+      "anchors": {
+        "sheaf_lying/carry_point": [
+          0.75,
+          0.0954,
+          0.0
+        ],
+        "sheaf_lying/ground_base": [
+          0.75,
+          0.0,
+          0.0
+        ],
+        "sheaf_lying/label_anchor": [
+          0.75,
+          0.45,
+          0.0
+        ],
+        "sheaf_oats/carry_point": [
+          0.0,
+          0.47,
+          0.0
+        ],
+        "sheaf_oats/ground_base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheaf_oats/label_anchor": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sheaf_rye/carry_point": [
+          -0.35,
+          0.68,
+          0.0
+        ],
+        "sheaf_rye/ground_base": [
+          -0.35,
+          0.0,
+          0.0
+        ],
+        "sheaf_rye/label_anchor": [
+          -0.35,
+          1.25,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HARVEST_kit": "absent (OPAQUE)"
+      },
+      "items": {
+        "sheaf_lying": {
+          "triangles": 252,
+          "budget": 300,
+          "within_budget": true,
+          "size_m": [
+            0.1994,
+            0.2083,
+            1.091
+          ],
+          "anchors_in_item_m": {
+            "carry_point": [
+              0.0,
+              0.0954,
+              0.0
+            ],
+            "ground_base": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.45,
+              0.0
+            ]
+          }
+        },
+        "sheaf_oats": {
+          "triangles": 252,
+          "budget": 300,
+          "within_budget": true,
+          "size_m": [
+            0.2319,
+            0.8425,
+            0.2233
+          ],
+          "anchors_in_item_m": {
+            "carry_point": [
+              0.0,
+              0.47,
+              0.0
+            ],
+            "ground_base": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "sheaf_rye": {
+          "triangles": 252,
+          "budget": 300,
+          "within_budget": true,
+          "size_m": [
+            0.1997,
+            1.091,
+            0.2033
+          ],
+          "anchors_in_item_m": {
+            "carry_point": [
+              0.0,
+              0.68,
+              0.0
+            ],
+            "ground_base": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              1.25,
+              0.0
+            ]
+          }
+        }
+      },
+      "note": "three item nodes side by side along X (sheaf_rye at x=-0.35, sheaf_oats at 0, sheaf_lying at 0.75); each item's origin is its ground_base"
+    },
+    {
+      "file": "models/shocks.glb",
+      "triangles": 2352,
+      "materials": 1,
+      "material_names": [
+        "HARVEST_kit"
+      ],
+      "textures": [
+        "harvest_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 2.3397,
+        "height": 1.3123,
+        "depth": 0.903,
+        "min": [
+          -1.2137,
+          0.0,
+          -0.4467
+        ],
+        "max": [
+          1.1261,
+          1.3123,
+          0.4563
+        ]
+      },
+      "anchors": {
+        "shock_oats/cap_point": [
+          0.75,
+          1.0673,
+          0.0
+        ],
+        "shock_oats/ground_base": [
+          0.75,
+          0.0,
+          0.0
+        ],
+        "shock_oats/label_anchor": [
+          0.75,
+          1.3173,
+          0.0
+        ],
+        "shock_rye/cap_point": [
+          -0.75,
+          1.3123,
+          0.0
+        ],
+        "shock_rye/ground_base": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "shock_rye/label_anchor": [
+          -0.75,
+          1.5623,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HARVEST_kit": "absent (OPAQUE)"
+      },
+      "items": {
+        "shock_oats": {
+          "triangles": 1008,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            0.7592,
+            1.0673,
+            0.8281
+          ],
+          "anchors_in_item_m": {
+            "cap_point": [
+              0.0,
+              1.0673,
+              0.0
+            ],
+            "ground_base": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              1.3173,
+              0.0
+            ]
+          }
+        },
+        "shock_rye": {
+          "triangles": 1344,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            0.9041,
+            1.3123,
+            0.903
+          ],
+          "anchors_in_item_m": {
+            "cap_point": [
+              0.0,
+              1.3123,
+              0.0
+            ],
+            "ground_base": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              1.5623,
+              0.0
+            ]
+          }
+        }
+      },
+      "note": "shock_rye (x=-0.75) and shock_oats (x=0.75); 14 / 10 upright sheaves + one capping sheaf (R form)"
+    },
+    {
+      "file": "models/threshing_floor_props.glb",
+      "triangles": 894,
+      "materials": 1,
+      "material_names": [
+        "HARVEST_kit"
+      ],
+      "textures": [
+        "harvest_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 4.3662,
+        "height": 0.235,
+        "depth": 3.6354,
+        "min": [
+          -1.4904,
+          0.0,
+          -2.09
+        ],
+        "max": [
+          2.8758,
+          0.235,
+          1.5454
+        ]
+      },
+      "anchors": {
+        "chaff_heap/heap_center": [
+          2.1,
+          0.0,
+          0.7
+        ],
+        "chaff_heap/label_anchor": [
+          2.1,
+          0.52,
+          0.7
+        ],
+        "fork_wood/grip_L": [
+          -0.0702,
+          0.021,
+          1.4506
+        ],
+        "fork_wood/grip_R": [
+          -0.6902,
+          0.021,
+          1.4506
+        ],
+        "fork_wood/label_anchor": [
+          0.1,
+          0.3,
+          1.45
+        ],
+        "grain_heap/heap_center": [
+          2.0,
+          0.0,
+          -0.6
+        ],
+        "grain_heap/label_anchor": [
+          2.0,
+          0.585,
+          -0.6
+        ],
+        "rake_wood/grip_L": [
+          -0.041,
+          0.1002,
+          -1.85
+        ],
+        "rake_wood/grip_R": [
+          -0.741,
+          0.1002,
+          -1.85
+        ],
+        "rake_wood/label_anchor": [
+          0.0,
+          0.3,
+          -1.85
+        ],
+        "shovel_wood/grip_L": [
+          0.115,
+          0.031,
+          -1.35
+        ],
+        "shovel_wood/grip_R": [
+          -0.375,
+          0.031,
+          -1.35
+        ],
+        "shovel_wood/label_anchor": [
+          0.2,
+          0.3,
+          -1.35
+        ],
+        "straw_spread/heap_center": [
+          0.0,
+          0.06,
+          0.0
+        ],
+        "straw_spread/label_anchor": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HARVEST_kit": "absent (OPAQUE)"
+      },
+      "items": {
+        "chaff_heap": {
+          "triangles": 96,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            1.574,
+            0.17,
+            1.2082
+          ],
+          "anchors_in_item_m": {
+            "heap_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.52,
+              0.0
+            ]
+          }
+        },
+        "fork_wood": {
+          "triangles": 116,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            1.7804,
+            0.042,
+            0.1909
+          ],
+          "anchors_in_item_m": {
+            "grip_L": [
+              -0.1702,
+              0.021,
+              0.0006
+            ],
+            "grip_R": [
+              -0.7902,
+              0.021,
+              0.0006
+            ],
+            "label_anchor": [
+              0.0,
+              0.3,
+              0.0
+            ]
+          }
+        },
+        "grain_heap": {
+          "triangles": 96,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            0.9426,
+            0.235,
+            0.8756
+          ],
+          "anchors_in_item_m": {
+            "heap_center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.585,
+              0.0
+            ]
+          }
+        },
+        "rake_wood": {
+          "triangles": 152,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            1.722,
+            0.1202,
+            0.48
+          ],
+          "anchors_in_item_m": {
+            "grip_L": [
+              -0.041,
+              0.1002,
+              0.0
+            ],
+            "grip_R": [
+              -0.741,
+              0.1002,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.3,
+              0.0
+            ]
+          }
+        },
+        "shovel_wood": {
+          "triangles": 108,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            1.29,
+            0.051,
+            0.25
+          ],
+          "anchors_in_item_m": {
+            "grip_L": [
+              -0.085,
+              0.031,
+              0.0
+            ],
+            "grip_R": [
+              -0.575,
+              0.031,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.3,
+              0.0
+            ]
+          }
+        },
+        "straw_spread": {
+          "triangles": 326,
+          "budget": 1500,
+          "within_budget": true,
+          "size_m": [
+            2.9808,
+            0.063,
+            2.0
+          ],
+          "anchors_in_item_m": {
+            "heap_center": [
+              0.0,
+              0.06,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.5,
+              0.0
+            ]
+          }
+        }
+      },
+      "note": "straw_spread, grain_heap, chaff_heap, shovel_wood, rake_wood, fork_wood laid out round the origin; whole file within the 1 500-tri budget"
+    },
+    {
+      "file": "models/tools_harvest_standin.glb",
+      "triangles": 656,
+      "materials": 1,
+      "material_names": [
+        "HARVEST_kit"
+      ],
+      "textures": [
+        "harvest_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 2.3252,
+        "height": 0.1267,
+        "depth": 2.0776,
+        "min": [
+          -1.435,
+          -0.0065,
+          -0.8876
+        ],
+        "max": [
+          0.8902,
+          0.1202,
+          1.19
+        ]
+      },
+      "anchors": {
+        "flail_standin/grip_L": [
+          -1.365,
+          0.026,
+          0.0
+        ],
+        "flail_standin/grip_R": [
+          -1.035,
+          0.026,
+          0.0
+        ],
+        "flail_standin/label_anchor": [
+          0.0,
+          0.35,
+          0.0
+        ],
+        "fork_standin/grip_L": [
+          -0.1702,
+          0.021,
+          0.4506
+        ],
+        "fork_standin/grip_R": [
+          -0.7902,
+          0.021,
+          0.4506
+        ],
+        "fork_standin/label_anchor": [
+          0.0,
+          0.3,
+          0.45
+        ],
+        "rake_standin/grip_L": [
+          -0.041,
+          0.1002,
+          0.95
+        ],
+        "rake_standin/grip_R": [
+          -0.741,
+          0.1002,
+          0.95
+        ],
+        "rake_standin/label_anchor": [
+          0.0,
+          0.3,
+          0.95
+        ],
+        "sickle_standin/grip_R": [
+          -0.369,
+          0.018,
+          -0.628
+        ],
+        "sickle_standin/label_anchor": [
+          -0.3,
+          0.25,
+          -0.75
+        ],
+        "swingle/swingle_tip": [
+          0.83,
+          0.026,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HARVEST_kit": "absent (OPAQUE)"
+      },
+      "items": {
+        "flail_standin": {
+          "triangles": 208,
+          "budget": 800,
+          "within_budget": true,
+          "size_m": [
+            2.265,
+            0.065,
+            0.045
+          ],
+          "anchors_in_item_m": {
+            "grip_L": [
+              -1.365,
+              0.026,
+              0.0
+            ],
+            "grip_R": [
+              -1.035,
+              0.026,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.35,
+              0.0
+            ],
+            "swingle": [
+              0.0,
+              0.026,
+              0.0
+            ],
+            "swingle_tip": [
+              0.83,
+              0.026,
+              0.0
+            ]
+          }
+        },
+        "fork_standin": {
+          "triangles": 116,
+          "budget": 800,
+          "within_budget": true,
+          "size_m": [
+            1.7804,
+            0.042,
+            0.1909
+          ],
+          "anchors_in_item_m": {
+            "grip_L": [
+              -0.1702,
+              0.021,
+              0.0006
+            ],
+            "grip_R": [
+              -0.7902,
+              0.021,
+              0.0006
+            ],
+            "label_anchor": [
+              0.0,
+              0.3,
+              0.0
+            ]
+          }
+        },
+        "rake_standin": {
+          "triangles": 152,
+          "budget": 800,
+          "within_budget": true,
+          "size_m": [
+            1.722,
+            0.1202,
+            0.48
+          ],
+          "anchors_in_item_m": {
+            "grip_L": [
+              -0.041,
+              0.1002,
+              0.0
+            ],
+            "grip_R": [
+              -0.741,
+              0.1002,
+              0.0
+            ],
+            "label_anchor": [
+              0.0,
+              0.3,
+              0.0
+            ]
+          }
+        },
+        "sickle_standin": {
+          "triangles": 180,
+          "budget": 800,
+          "within_budget": true,
+          "size_m": [
+            0.2619,
+            0.036,
+            0.2752
+          ],
+          "anchors_in_item_m": {
+            "grip_R": [
+              -0.069,
+              0.018,
+              0.122
+            ],
+            "label_anchor": [
+              0.0,
+              0.25,
+              0.0
+            ]
+          }
+        }
+      },
+      "stand_in": "stand-ins labelled 'pending batch2' (MED-IRONKIT / batch2 tools not merged); same shapes as the held copies in person_harvest.glb",
+      "flail_link": "the swingle mesh node's origin is the flail link (hinge) at (0, 0.026, 0) in flail_standin; swingle_tip is its child"
+    },
+    {
+      "file": "models/person_harvest.glb",
+      "triangles": 5976,
+      "materials": 3,
+      "material_names": [
+        "HARVEST_kit",
+        "body",
+        "garment"
+      ],
+      "textures": [
+        "harvest_atlas 512x512 PNG (embedded)",
+        "palette_a 256x256 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 0.6069,
+        "height": 1.7,
+        "depth": 0.414,
+        "min": [
+          -0.3035,
+          0.0,
+          -0.201
+        ],
+        "max": [
+          0.3035,
+          1.7,
+          0.213
+        ],
+        "note": "rest/bind pose of PERSON_body only (props are hidden or placed per clip by STEP scale tracks)"
+      },
+      "anchors": {
+        "armful_hold": [
+          0.2397,
+          0.7101,
+          -0.22
+        ],
+        "belt_front": [
+          0.0,
+          0.998,
+          0.126
+        ],
+        "belt_side.L": [
+          0.164,
+          0.998,
+          0.0
+        ],
+        "belt_side.R": [
+          -0.164,
+          0.998,
+          0.0
+        ],
+        "carry_anchor": [
+          -0.0089,
+          0.9484,
+          0.0279
+        ],
+        "ear_bunch_hold": [
+          0.2408,
+          0.761,
+          0.0
+        ],
+        "ear_held_hold": [
+          -0.2469,
+          0.7266,
+          0.0
+        ],
+        "flail_grip_L": [
+          -0.2408,
+          0.761,
+          -0.33
+        ],
+        "flail_grip_R": [
+          -0.2408,
+          0.761,
+          -0.0
+        ],
+        "flail_hold": [
+          -0.2408,
+          0.761,
+          -0.4
+        ],
+        "flail_link": [
+          -0.2408,
+          0.761,
+          1.035
+        ],
+        "fork_grip_L": [
+          -0.2408,
+          0.761,
+          -0.62
+        ],
+        "fork_grip_R": [
+          -0.2408,
+          0.761,
+          0.0
+        ],
+        "fork_hold": [
+          -0.2408,
+          0.761,
+          0.1
+        ],
+        "fork_tines": [
+          -0.2408,
+          0.761,
+          -1.52
+        ],
+        "handful_hold": [
+          0.2408,
+          0.761,
+          0.0
+        ],
+        "head_wear": [
+          0.0,
+          1.7,
+          -0.004
+        ],
+        "sheaf_carry_hold": [
+          -0.1837,
+          0.751,
+          -0.3
+        ],
+        "sheaf_set_hold": [
+          -0.2017,
+          0.7237,
+          -0.6
+        ],
+        "shoulder_cape": [
+          0.0,
+          1.44,
+          0.0
+        ],
+        "shovel_grip_L": [
+          -0.2408,
+          0.761,
+          0.49
+        ],
+        "shovel_grip_R": [
+          -0.2408,
+          0.761,
+          0.0
+        ],
+        "shovel_hold": [
+          -0.2408,
+          0.761,
+          -0.07
+        ],
+        "sickle_cut_point": [
+          -0.1128,
+          0.7385,
+          0.1775
+        ],
+        "sickle_grip_R": [
+          -0.2408,
+          0.761,
+          0.0
+        ],
+        "sickle_hold": [
+          -0.2408,
+          0.761,
+          -0.062
+        ],
+        "swingle_tip": [
+          -0.2408,
+          0.761,
+          1.865
+        ],
+        "waist_tuck": [
+          0.0,
+          0.986,
+          0.126
+        ]
+      },
+      "animations": [
+        {
+          "name": "bind_sheaf",
+          "duration_s": 4.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "4.0 s one-shot, idle -> idle; kneels, wraps the straw band (band_ring) round the armful and twists it; leaves sheaf_bound on the ground"
+        },
+        {
+          "name": "carry_sheaf",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "1.0 s loop; in-place treadmill walk 0.90 m/s, sheaf on the right shoulder"
+        },
+        {
+          "name": "carry_sheaf_enter",
+          "duration_s": 1.6,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.6 s, idle -> carry_sheaf t=0; picks the sheaf up from the ground"
+        },
+        {
+          "name": "carry_sheaf_exit",
+          "duration_s": 1.6,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.6 s, carry_sheaf t=0 -> idle; lays the sheaf down"
+        },
+        {
+          "name": "gather_armful",
+          "duration_s": 3.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "3.0 s one-shot, idle -> idle; collects two laid handfuls into an armful and lays it down as a band bed"
+        },
+        {
+          "name": "glean",
+          "duration_s": 3.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "3.0 s loop; stoops to pick loose ears from the stubble into the left hand (adult body as stand-in for the child variant)"
+        },
+        {
+          "name": "glean_enter",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, idle -> glean t=0"
+        },
+        {
+          "name": "glean_exit",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, glean t=0 -> idle"
+        },
+        {
+          "name": "idle",
+          "duration_s": 2.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "2.0 s loop; MED-PERSON-001 idle copied unchanged (reference pose for every enter/exit)"
+        },
+        {
+          "name": "pitch_sheaf",
+          "duration_s": 3.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "3.0 s loop; wooden fork stabs a lying sheaf and pitches it up to wagon height (about 2.3-2.5 m), returns"
+        },
+        {
+          "name": "pitch_sheaf_enter",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.4 s, idle -> pitch_sheaf t=0; 0.4 s lead (arms to the held pose) then fork shown"
+        },
+        {
+          "name": "pitch_sheaf_exit",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.4 s, pitch_sheaf t=0 -> idle; fork hidden for the last 0.4 s"
+        },
+        {
+          "name": "reap_sickle",
+          "duration_s": 2.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "2.0 s loop; bent stance, left hand gathers a handful of standing stalks, right hand cuts with the sickle at 0.25 m, lays the handful down; stalk line 0.62 m in front of the feet"
+        },
+        {
+          "name": "reap_sickle_enter",
+          "duration_s": 1.2,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.2 s, idle t=0 -> reap_sickle t=0; sickle shown from t=0"
+        },
+        {
+          "name": "reap_sickle_exit",
+          "duration_s": 1.2,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.2 s, reap_sickle t=0 -> idle t=0"
+        },
+        {
+          "name": "set_shock",
+          "duration_s": 2.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "2.0 s one-shot, idle -> idle; picks up a sheaf and plants it upright ears-up (sheaf_planted)"
+        },
+        {
+          "name": "shovel_grain",
+          "duration_s": 2.4,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "2.4 s loop; wooden shovel scoops grain from the floor and throws it (grain_load visible while lifted)"
+        },
+        {
+          "name": "shovel_grain_enter",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.4 s, idle -> shovel_grain t=0; 0.4 s lead then shovel shown"
+        },
+        {
+          "name": "shovel_grain_exit",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.4 s, shovel_grain t=0 -> idle; shovel hidden for the last 0.4 s"
+        },
+        {
+          "name": "thresh_flail",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "1.4 s loop; two-handed overhead swing, swingle flat on the floor at t=0.117 s (downbeat); offset 1/2 or 1/3 cycle for pairs/threes"
+        },
+        {
+          "name": "thresh_flail_enter",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.4 s, idle -> thresh_flail t=0; 0.4 s lead then flail shown"
+        },
+        {
+          "name": "thresh_flail_exit",
+          "duration_s": 1.4,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.4 s, thresh_flail t=0 -> idle; flail hidden for the last 0.4 s"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HARVEST_kit": "absent (OPAQUE)",
+        "body": "absent (OPAQUE)",
+        "garment": "absent (OPAQUE)"
+      },
+      "base": "MED-PERSON-001 r001 person_med_a (unmerged branch origin/art/med-person-001-r001 @ 5beb904c): mesh, skin, bind pose, palette, joints, idle clip and attachment nodes byte-identical (checks/parity_med_person.json)",
+      "new_nodes": [
+        "hold nodes under hand.R / hand.L: sickle_hold, flail_hold, fork_hold, shovel_hold, handful_hold, armful_hold, sheaf_carry_hold, sheaf_set_hold, ear_held_hold, ear_bunch_hold",
+        "tool meshes sickle, flail (+swingle), fork, shovel (+grain_load); harvest props (handfuls, armfuls, band_ring, sheaves, ears) under PERSON_rig or the hold nodes",
+        "tool anchors sickle_grip_R, sickle_cut_point, flail_grip_R/L, flail_link, swingle_tip, fork_grip_R/L, fork_tines, shovel_grip_R/L (local +Y = rod axis)"
+      ],
+      "tool_visibility": "STEP scale tracks (0/1) on every prop/tool node in every clip",
+      "godot_import": "loop_mode 1 (LOOP_LINEAR) on idle, reap_sickle, carry_sheaf, pitch_sheaf, thresh_flail, shovel_grain, glean; AnimationPlayer optimizer disabled (recommended; default import moves the L grips by up to 5 mm)",
+      "budget": "character rules: MED-PERSON-001 body unchanged + held stand-in tools and harvest props",
+      "body_triangles": 2288,
+      "prop_triangles": 3688
+    }
+  ],
+  "per_model_budget_compliance": {
+    "sheaves": {
+      "sheaf_lying": true,
+      "sheaf_oats": true,
+      "sheaf_rye": true
+    },
+    "shocks": {
+      "shock_oats": true,
+      "shock_rye": true
+    },
+    "threshing_floor_props": {
+      "chaff_heap": true,
+      "fork_wood": true,
+      "grain_heap": true,
+      "rake_wood": true,
+      "shovel_wood": true,
+      "straw_spread": true
+    },
+    "tools_harvest_standin": {
+      "flail_standin": true,
+      "fork_standin": true,
+      "rake_standin": true,
+      "sickle_standin": true
+    }
+  },
+  "kit_unique_materials": 3,
+  "kit_unique_material_names": [
+    "HARVEST_kit",
+    "body",
+    "garment"
+  ],
+  "kit_unique_textures": [
+    "harvest_atlas 512x512",
+    "palette_a 256x256"
+  ],
+  "gltf_extensions": [],
+  "double_sided_exceptions": [],
+  "alpha_mode_exceptions": [],
+  "repeated_instance_demo": {
+    "composition": "3 sheaf_rye + 6 shock_rye + grain_heap + chaff_heap + straw_spread + flail_standin",
+    "instantiated_triangles": 9546
+  },
+  "all_state_budget_note": "no state variants; shocks.glb and sheaves.glb hold variants as separate item nodes (each within its own budget)",
+  "reference_ids": [
+    "MED-S3 rp. 2 (1320 Březová Lhota charter: harvest robota, E)",
+    "MED-S3 rp. 3 (1606 inventory: cereals, later comparator)",
+    "MED-S3 rp. 10-11 (barns / threshing floors, E/R)",
+    "MA09, MA10 (Velislav Bible: reaping with a sickle, sheaves, flail threshing, sheaf carrying; comparators, look only)"
+  ],
+  "fixture_hashes": {
+    "barn_through_roofoff": "65c0fa8bbd3a2dffd8218c138455ddbe96407326f756da4f5b09796b76df588f",
+    "person_med_a": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+    "source/fixture_MED-PERSON-001/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+    "source/fixture_MED-PERSON-001/palette_a.png": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee",
+    "source/fixture_MED-PERSON-001/palette_b.png": "7b0c1dd361981182bc4df16803670a7c40f415aa6ad23712bbdb62f8ab521125",
+    "source/fixture_MED-PERSON-001/person_med_a.blend": "fab6ad689de11cb53b35c70e20370d99cb3b3da74525143ae3291399719dc916",
+    "source/fixture_MED-PERSON-001/person_med_b.blend": "475814b830741f1781db62c184595d30b1684ca8f6f095714998d9f6bfc7a275",
+    "strip_oats_stubble": "2ebef84bf53a83cde0dbc52a4c109d556c4416065bd548f3b7c7d2aebde097b9",
+    "strip_rye_ripe": "1eff7dd3041483079bb9b96afe280b3269915a77dd544a923482c861645f4b1e",
+    "strip_rye_stubble": "05b93f4593970d09afb0da17f8ae9f529727edf5a856ed553ec65d5c13b6ab7b",
+    "winnowing_basket": "002061e2374d0276a16b397870e305e85b076e88a1543612b6ac1c238224a268"
+  },
+  "fixture_commits": {
+    "MED-PERSON-001": "origin/art/med-person-001-r001 @ 5beb904c",
+    "MED-FIELD-001": "origin/art/med-field-001-r001 @ 805a9759",
+    "MED-BARN-001": "origin/art/med-barn-001-r001 @ 022cd0d0",
+    "MED-HOUSEWARE-001": "origin/art/med-houseware-001-r001 @ b0144961"
+  },
+  "parts_and_uncertainties": [
+    "All forms, sizes, postures and timings are R (the brief: shock form, sheaf size, binding technique not found in any source).",
+    "person_harvest is built on the unmerged MED-PERSON-001 r001; re-check parity if MED-PERSON-001 changes before merge.",
+    "Sickle, flail, fork and rake are stand-ins pending batch2 (MED-IRONKIT / tools); glean uses the adult body (PERSON-VAR-001 child not merged).",
+    "Ground props left by one-shots (laid handfuls, sheaf_bound, sheaf_planted) are part of the clip and disappear when the clip restarts.",
+    "carry_sheaf is an in-place treadmill walk (0.90 m/s); the host moves the root."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "Clips added beyond the brief list: enter/exit transitions for reap_sickle, carry_sheaf, pitch_sheaf, thresh_flail, shovel_grain, glean (start/end on the MED-PERSON-001 idle pose); idle copied.",
+    "glean uses the adult MED-PERSON-001 body (child via PERSON-VAR-001 not merged).",
+    "Barn preview: threshers stand at the threshing_1..3 positions but face along the floor (+-Z); the exported MED-BARN-001 anchor rotations (+X/-X, 2 m apart) make the 1.4 + 0.8 m flails strike behind the opposite thresher (previews/godot_barn_anchor_facing_conflict.png). Handoff note for MED-BARN-001.",
+    "tools_harvest_standin.glb contains the rake stand-in as requested; the threshing-floor fork/rake/shovel are separate wooden props in threshing_floor_props.glb."
+  ]
+}

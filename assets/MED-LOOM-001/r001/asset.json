@@ -1,0 +1,706 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-LOOM-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Opus 5.5 3D modeller (AI agent) for the project owner",
+ "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5; self-reported)",
+ "tools": [
+  "Python 3 + NumPy + Pillow (prop GLB writer, checks)",
+  "Blender 5.2.3 LTS (person clip IK/bake, glTF export)",
+  "Godot 4.5.1 stable (Compatibility renderer, OpenGL 4.1 Metal, Apple M1 Pro)",
+  "ffmpeg"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "model_front_note": "+Z is the weaver's side of each loom; the weaver faces -Z towards the loom.",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "No surviving loom is reproduced. Only the temple iron ends follow a measured find (Semonice, c. 7 cm -> modelled 0.070 m). Everything else is R/project-fit (vertical loom c. 1.8 m high, cloth c. 0.7 m wide per brief).",
+ "default_gated_rule": {
+  "default": "models/loom_vertical_twobeam.glb (village homes; assumption reported by MED-B5 p. 681)",
+  "gated": "models/loom_horizontal_treadle.glb with gated: manor_or_weaver (manor or weaver's workshop only; attested at the Semonice manor c. 1300, not in a peasant house)",
+  "labels": {
+   "default": "Weaving at home around 1320 — the type of village loom is not known; an upright loom is assumed.",
+   "gated": "The new treadle loom — the oldest Bohemian evidence comes from a manor near Jaroměř, about 1300."
+  }
+ },
+ "models": [
+  {
+   "file": "models/loom_vertical_twobeam.glb",
+   "role": "DEFAULT village loom (R type: upright two-beam, no loom weights). Free-standing on two foot blocks, meant to stand against the living-room wall (back to -Z). 1.86 m high, cloth width 0.70 m, upper/lower beams, heddle rod (two notches), shed rod, weaving sword (rests on a rail at the right upright when idle, which widens bounds to x 1.28), bobbin. Animation `weave_vertical` (3.0 s loop) drives heddle rod, sword and bobbin in sync with person_weave.",
+   "triangles": 540,
+   "triangles_by_material": {
+    "loom_atlas": 518,
+    "loom_thread": 22
+   },
+   "triangles_godot_import": 540,
+   "materials": 2,
+   "material_names": [
+    "loom_atlas",
+    "loom_thread"
+   ],
+   "textures": [
+    "loom_atlas 512x512 PNG sha256 14bfd4d0b5a0885b"
+   ],
+   "bytes": 206008,
+   "sha256": "7c599507d6d9a3941821ae1a82c5c53392080de2e9fcfdfc7b8c254033f5e9a2",
+   "export_bounds_m": {
+    "width": 2.03,
+    "height": 1.86,
+    "depth": 0.66,
+    "min": [
+     -0.75,
+     0.0,
+     -0.415
+    ],
+    "max": [
+     1.28,
+     1.86,
+     0.245
+    ]
+   },
+   "root_node": "loom_vertical_twobeam",
+   "root_transform_identity": true,
+   "anchors": {
+    "beater_grip": {
+     "pos": [
+      0.93,
+      1.12,
+      -0.0186
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "weaving_sword",
+     "description": "grip on the beater/sword at rest"
+    },
+    "stand_weaver": {
+     "pos": [
+      0.0,
+      0.0,
+      0.38
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "loom_vertical_twobeam",
+     "description": "floor spot where person_weave root stands for weave_vertical (facing -Z)"
+    },
+    "shuttle_path_start": {
+     "pos": [
+      0.46,
+      1.15,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "loom_vertical_twobeam",
+     "description": "shuttle path end at +X"
+    },
+    "shuttle_path_end": {
+     "pos": [
+      -0.46,
+      1.15,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "loom_vertical_twobeam",
+     "description": "shuttle path end at -X"
+    },
+    "cloth_out": {
+     "pos": [
+      0.0,
+      0.3,
+      0.02
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "loom_vertical_twobeam",
+     "description": "where woven cloth leaves the loom / bolt hand-off"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "loom_vertical_twobeam",
+     "description": "label position"
+    }
+   },
+   "animations": [
+    {
+     "name": "weave_vertical",
+     "duration_s": 3.0,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "partner": "person_weave.glb weave_vertical"
+    }
+   ],
+   "double_sided_exceptions": [
+    "loom_thread (thread cards: warp layers, heddles, reed; MASK 0.5)"
+   ],
+   "alpha_mode_exceptions": [
+    "loom_thread: MASK cutoff 0.5"
+   ],
+   "extensions": [],
+   "budget_tris": 1200,
+   "budget_ok": true,
+   "triangles_per_state_visible": {
+    "state_Cut_off": 392,
+    "state_Half_woven": 480,
+    "state_Warped": 444
+   },
+   "triangles_all_states_together": 540,
+   "triangles_shared_non_state": 388,
+   "states": {
+    "nodes": [
+     "state_Warped",
+     "state_Half_woven",
+     "state_Cut_off"
+    ],
+    "rule": "mutually exclusive: show exactly one state_* child per instance (all three are visible in the raw GLB for overview)",
+    "default_state": null,
+    "default_state_note": "No default is marked in the GLB (all three state_* nodes are visible on import; the game picks one). Clip clearances were measured against Half_woven (horizontal: its cloth roll on the breast beam is 0.014 m thick vs 0.003 m in Warped). Cut_off has no warp; the weaving clips are not intended for it (not checked)."
+   },
+   "gated": null,
+   "label": "Weaving at home around 1320 — the type of village loom is not known; an upright loom is assumed."
+  },
+  {
+   "file": "models/loom_horizontal_treadle.glb",
+   "role": "GATED variant (gated: manor_or_weaver). Four-post horizontal loom 1.64 x 1.84 m, warp beam at the back, breast beam that is also the cloth beam (ratchet + pawl), two heddle shafts on a pulley bar, two treadles, hanging beater with reed, toothed temple with two iron ends 0.070 m long (Semonice), perched bench (top 0.695 m). Animation `weave_treadle` (1.6 s loop) drives shafts, pulleys, treadles, beater and shuttle in sync with person_weave.",
+   "triangles": 1130,
+   "triangles_by_material": {
+    "loom_atlas": 1104,
+    "loom_thread": 26
+   },
+   "triangles_godot_import": 1130,
+   "materials": 2,
+   "material_names": [
+    "loom_atlas",
+    "loom_thread"
+   ],
+   "textures": [
+    "loom_atlas 512x512 PNG sha256 14bfd4d0b5a0885b"
+   ],
+   "bytes": 273836,
+   "sha256": "0379bd5891b237ce4d669bf7445fe8c10dc7c96766435bfe1ce0594bd4af21e1",
+   "export_bounds_m": {
+    "width": 1.64,
+    "height": 1.85,
+    "depth": 1.84,
+    "min": [
+     -0.82,
+     0.0,
+     -0.76
+    ],
+    "max": [
+     0.82,
+     1.85,
+     1.08
+    ]
+   },
+   "root_node": "loom_horizontal_treadle",
+   "root_transform_identity": true,
+   "anchors": {
+    "treadle_L": {
+     "pos": [
+      -0.11,
+      0.1209,
+      0.3975
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.081,
+      0.997
+     ],
+     "parent": "treadle_L_bar",
+     "description": "left treadle foot contact (rest)"
+    },
+    "treadle_R": {
+     "pos": [
+      0.11,
+      0.0667,
+      0.4005
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.03,
+      1.0
+     ],
+     "parent": "treadle_R_bar",
+     "description": "right treadle foot contact (rest)"
+    },
+    "beater_grip": {
+     "pos": [
+      0.0,
+      1.1225,
+      0.292
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "beater",
+     "description": "grip on the beater/sword at rest"
+    },
+    "shuttle_path_start": {
+     "pos": [
+      0.5,
+      0.9105,
+      0.307
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "beater",
+     "description": "shuttle path end at +X"
+    },
+    "shuttle_path_end": {
+     "pos": [
+      -0.5,
+      0.9105,
+      0.307
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "beater",
+     "description": "shuttle path end at -X"
+    },
+    "seat_weaver": {
+     "pos": [
+      0.0,
+      0.0,
+      0.73
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "loom_horizontal_treadle",
+     "description": "floor spot (person root) for weave_treadle; the weaver faces -Z"
+    },
+    "cloth_out": {
+     "pos": [
+      0.0,
+      0.885,
+      0.585
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "loom_horizontal_treadle",
+     "description": "where woven cloth leaves the loom / bolt hand-off"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      2.04,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "loom_horizontal_treadle",
+     "description": "label position"
+    }
+   },
+   "animations": [
+    {
+     "name": "weave_treadle",
+     "duration_s": 1.6,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "partner": "person_weave.glb weave_treadle"
+    }
+   ],
+   "double_sided_exceptions": [
+    "loom_thread (thread cards: warp layers, heddles, reed; MASK 0.5)"
+   ],
+   "alpha_mode_exceptions": [
+    "loom_thread: MASK cutoff 0.5"
+   ],
+   "extensions": [],
+   "budget_tris": 2500,
+   "budget_ok": true,
+   "triangles_per_state_visible": {
+    "state_Cut_off": 822,
+    "state_Half_woven": 984,
+    "state_Warped": 876
+   },
+   "triangles_all_states_together": 1130,
+   "triangles_shared_non_state": 776,
+   "states": {
+    "nodes": [
+     "state_Warped",
+     "state_Half_woven",
+     "state_Cut_off"
+    ],
+    "rule": "mutually exclusive: show exactly one state_* child per instance (all three are visible in the raw GLB for overview)",
+    "default_state": null,
+    "default_state_note": "No default is marked in the GLB (all three state_* nodes are visible on import; the game picks one). Clip clearances were measured against Half_woven (horizontal: its cloth roll on the breast beam is 0.014 m thick vs 0.003 m in Warped). Cut_off has no warp; the weaving clips are not intended for it (not checked)."
+   },
+   "temple_iron_ends_m": {
+    "temple_iron_end_L": {
+     "extent_xyz": [
+      0.07,
+      0.0235,
+      0.018
+     ],
+     "length_along_x_m": 0.07,
+     "deviation_from_0.07_m": 0.0
+    },
+    "temple_iron_end_R": {
+     "extent_xyz": [
+      0.07,
+      0.0235,
+      0.018
+     ],
+     "length_along_x_m": 0.07,
+     "deviation_from_0.07_m": 0.0
+    }
+   },
+   "temple_within_3mm_of_0.07": true,
+   "gated": "manor_or_weaver",
+   "label": "The new treadle loom — the oldest Bohemian evidence comes from a manor near Jaroměř, about 1300."
+  },
+  {
+   "file": "models/shuttle_boat.glb",
+   "role": "Boat shuttle 0.26 m with bobbin (R), loose prop; same shape as the animated shuttle inside loom_horizontal_treadle.",
+   "triangles": 56,
+   "triangles_by_material": {
+    "loom_atlas": 56
+   },
+   "triangles_godot_import": 56,
+   "materials": 1,
+   "material_names": [
+    "loom_atlas"
+   ],
+   "textures": [
+    "loom_atlas 512x512 PNG sha256 14bfd4d0b5a0885b"
+   ],
+   "bytes": 138508,
+   "sha256": "fc91283676c031820e97a754560975c874d2e868973810b288ab171358b186ca",
+   "export_bounds_m": {
+    "width": 0.26,
+    "height": 0.03,
+    "depth": 0.034,
+    "min": [
+     -0.13,
+     0.0,
+     -0.017
+    ],
+    "max": [
+     0.13,
+     0.03,
+     0.017
+    ]
+   },
+   "root_node": "shuttle_boat",
+   "root_transform_identity": true,
+   "anchors": {
+    "grip": {
+     "pos": [
+      0.09,
+      0.024,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "shuttle_boat",
+     "description": "hand grip"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "shuttle_boat",
+     "description": "label position"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "budget_tris": 80,
+   "budget_ok": true
+  },
+  {
+   "file": "models/cloth_bolt.glb",
+   "role": "Bolt of rolled cloth: linen roll with a wool roll on top and a loose end; carry prop.",
+   "triangles": 98,
+   "triangles_by_material": {
+    "loom_atlas": 98
+   },
+   "triangles_godot_import": 98,
+   "materials": 1,
+   "material_names": [
+    "loom_atlas"
+   ],
+   "textures": [
+    "loom_atlas 512x512 PNG sha256 14bfd4d0b5a0885b"
+   ],
+   "bytes": 142812,
+   "sha256": "71f691aaf26e0c063ac9478747770be22955aa1c9348da3d2f49f2677c4b8fcb",
+   "export_bounds_m": {
+    "width": 0.7,
+    "height": 0.274,
+    "depth": 0.397,
+    "min": [
+     -0.35,
+     -0.002,
+     -0.097
+    ],
+    "max": [
+     0.35,
+     0.272,
+     0.3
+    ]
+   },
+   "root_node": "cloth_bolt",
+   "root_transform_identity": true,
+   "anchors": {
+    "carry_grip": {
+     "pos": [
+      0.0,
+      0.26,
+      -0.03
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "cloth_bolt",
+     "description": "carry grip"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "local_+Z_dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "cloth_bolt",
+     "description": "label position"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "budget_tris": 150,
+   "budget_ok": true
+  },
+  {
+   "file": "models/person_weave.glb",
+   "role": "MED-PERSON-001 r001 person_med_b (woman, unchanged mesh/skin/materials/original clips, byte-identical binary prefix) + six added clips. Use with the loom placed at the same origin (the clips are authored in loom space).",
+   "triangles": 2492,
+   "triangles_by_material": {
+    "body": 820,
+    "garment": 1672
+   },
+   "triangles_godot_import": 2492,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "palette_b 256x256 PNG (MED-PERSON-001 fixture, unchanged)"
+   ],
+   "bytes": 895724,
+   "sha256": "e4dbeb30342efb91df3e7cf04154730a239c7b608f8fbde7d157f7cea1ba6c6c",
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.6489,
+    "min": [
+     -0.3023,
+     -0.0,
+     -0.3245
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.3245
+    ]
+   },
+   "root_node": "PERSON_rig",
+   "root_transform_identity": true,
+   "anchors": {},
+   "animations": [
+    {
+     "name": "carry_walk",
+     "duration_s": 1.0,
+     "loop": true,
+     "origin": "MED-PERSON-001 r001 (unchanged)"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "loop": true,
+     "origin": "MED-PERSON-001 r001 (unchanged)"
+    },
+    {
+     "name": "rest",
+     "duration_s": 2.0,
+     "loop": true,
+     "origin": "MED-PERSON-001 r001 (unchanged)"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.0,
+     "loop": true,
+     "origin": "MED-PERSON-001 r001 (unchanged)"
+    },
+    {
+     "name": "work",
+     "duration_s": 2.0,
+     "loop": true,
+     "origin": "MED-PERSON-001 r001 (unchanged)"
+    },
+    {
+     "name": "weave_treadle",
+     "duration_s": 1.6,
+     "loop": true,
+     "origin": "added in MED-LOOM-001"
+    },
+    {
+     "name": "weave_treadle_enter",
+     "duration_s": 2.0,
+     "loop": false,
+     "origin": "added in MED-LOOM-001"
+    },
+    {
+     "name": "weave_treadle_exit",
+     "duration_s": 2.0,
+     "loop": false,
+     "origin": "added in MED-LOOM-001"
+    },
+    {
+     "name": "weave_vertical",
+     "duration_s": 3.0,
+     "loop": true,
+     "origin": "added in MED-LOOM-001"
+    },
+    {
+     "name": "weave_vertical_enter",
+     "duration_s": 1.0,
+     "loop": false,
+     "origin": "added in MED-LOOM-001"
+    },
+    {
+     "name": "weave_vertical_exit",
+     "duration_s": 1.0,
+     "loop": false,
+     "origin": "added in MED-LOOM-001"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "budget_tris": "per README (PERSON fixture unchanged: 2492)",
+   "anchors_note": "person anchors (e.g. carry_anchor) inherited unchanged from the fixture"
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "loom_atlas",
+  "loom_thread"
+ ],
+ "kit_unique_textures": [
+  "loom_atlas 512x512 PNG sha256 14bfd4d0b5a0885b"
+ ],
+ "person_textures": [
+  "palette_b 256x256 (fixture)"
+ ],
+ "reference_ids": [
+  "MED-B5 pp. 673-674, 679, 681 (Semonice temple ends, date)",
+  "MED-B5 p. 675 (temples north of the Alps; no Czech loom depiction)",
+  "MED-B5 p. 677 (two-treadle form)",
+  "MED-B5 pp. 680-681 (rural vertical loom assumed; household linen)",
+  "MED-B6 p. 165 (weaving sword, no loom weights)",
+  "MB06 (Nuremberg c. 1425 weaver, later urban comparator)"
+ ],
+ "fixture_hashes": {
+  "source/fixtures/person_med_b.glb": {
+   "sha256": "afa9d0b9190995fd9cd3e719ea914a87998468239c018b4b49851caa0f7c5366",
+   "from": "MED-PERSON-001 r001 models/person_med_b.glb, branch origin/art/med-person-001-r001 commit 5beb904c2a145c44c39bee2a62e7a7eb581e2d9d"
+  },
+  "source/fixtures/gen_person_r002.py": {
+   "sha256": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+   "from": "PERSON-001 r002 generator (read-only reference for the rig conventions)"
+  }
+ },
+ "parts_and_uncertainties": [
+  "Vertical loom type (two-beam, no weights) is R; the village use of a vertical loom is an assumption (MED-B5 p. 681).",
+  "Horizontal loom: two treadles (E, MED-B5 p. 677), temple ends 0.07 m (E, Semonice); frame, pulley bar, beater, bench and all other dimensions are R, partly after MB06 (c. 1425, urban).",
+  "Breast beam doubles as cloth beam (with ratchet) - R/project-fit choice so the seated MED-PERSON lap fits under the warp.",
+  "Bench top 0.695 m (perched seat) - forced by the rigid MED-PERSON skirt; R/F.",
+  "The weaver (woman, dress, technique, rhythm) is F."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "file": "source/fixtures/person_med_b.glb",
+   "what": "MED-PERSON-001 r001 person (project-internal); embedded into models/person_weave.glb unchanged"
+  }
+ ],
+ "deviations": [
+  "Brief lists 'warp and cloth beams' for the horizontal loom: the breast beam also serves as the cloth beam (cloth wound on it, ratchet + pawl); there is no separate cloth beam under it because the seated knees of the rigid MED-PERSON skirt need that space.",
+  "Vertical loom stands free on foot blocks (upright) rather than leaning; place it against a wall.",
+  "MED-FARMHOUSE-001 not merged at origin/main 6b26865f: the interior still uses a labelled wall patch.",
+  "Bench footprint overlap: skirt mesh dips up to 0.01 m (loop) / 0.05 m (enter/exit, standing skirt) into the bench-top footprint volume; the skirt is rigid in the fixture.",
+  "Shuttle bottom dips max 7.3 mm below the analytic lower warp layer (reads as the layer being depressed); never above the upper layer.",
+  "Added enter/exit clips (weave_*_enter/_exit) beyond the two required clips."
+ ]
+}

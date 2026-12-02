@@ -1,0 +1,748 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-CHURCH-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Opus 5.5 3D modeller agent (GitHub Copilot CLI, detached run)",
+ "actual_agent_model": "claude-opus-5.5",
+ "tools": [
+  "Python 3.9.6 + numpy 1.26.4 (own glTF writer source/glb_lib.py, independent reader source/gltf_read.py)",
+  "Pillow 11.3.0 (atlas)",
+  "Blender 5.2.3 LTS (re-import check only)",
+  "Godot 4.5.1-stable, Compatibility/OpenGL3 (import + GPU renders)",
+  "ffmpeg 9.0.2 (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z (south, door side); altar end +X (east)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Parish church — stone churches of the 13th century stand near Kouřim; this building is a reconstruction",
+ "origin": "nave centre on the ground, shared by all four GLBs (place them with the same transform)",
+ "placement": {
+  "land_001_site": {
+   "origin_world": [
+    137.0,
+    20.247,
+    -18.0
+   ],
+   "zone": "C (promontory spur)",
+   "rule": "y = minimum LAND-001 terrain under the church footprint; footprint terrain varies 0..+0.207 m, wall ring -0.33..+0.32 m (footing reaches -0.6 m)"
+  },
+  "path_001": "PATH-001 path_straight_2m tiles continue from path_end along its +Z (yaw -9 deg)"
+ },
+ "models": [
+  {
+   "file": "models/church_parish.glb",
+   "role": "Nave 12 x 8 m, square chancel 6 x 6 m, west tower 5 x 5 m (eaves 16 m, shingled pyramid roof), bell in the tower; material sets variant_rendered (default) / variant_bare; clip bell_swing",
+   "sha256": "8970747522095c482856c530a6409b15003ea6309e147763ea2fd481b04a815f",
+   "triangles": 2911,
+   "triangles_default_state": 2911,
+   "triangles_per_state": {
+    "variant_rendered (default, all nodes)": 2911,
+    "variant_bare": 2240
+   },
+   "budget_triangles": 5000,
+   "within_budget": true,
+   "triangles_crosscheck": {
+    "godot": 2911,
+    "blender": 2911
+   },
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "church_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "metallic": 0.0,
+     "roughness": 0.92
+    }
+   ],
+   "textures": [
+    {
+     "name": "church_atlas.png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256": "8a7aa9c35e573acdcd4b7cafe3a71f8382de377eb9cafbdd6098920fe50589ca"
+    }
+   ],
+   "mesh_nodes": 4,
+   "mesh_node_triangles": {
+    "church_structure": 1778,
+    "variant_rendered_coat": 671,
+    "bell_clapper": 56,
+    "bell": 406
+   },
+   "skins": [],
+   "export_bounds_m": {
+    "width": 23.55,
+    "height": 20.451,
+    "depth": 8.89
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -11.3,
+     -0.5,
+     -4.35
+    ],
+    "max": [
+     12.25,
+     19.951,
+     4.54
+    ],
+    "size": [
+     23.55,
+     20.451,
+     8.89
+    ]
+   },
+   "root": {
+    "node": "church_parish",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bell_rope_top": {
+     "pos_m": [
+      -7.48,
+      13.8,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "bell_pivot",
+     "note": "lever end where a bell rope (MED-PARISH-001 bell_rope.glb) attaches; moves with bell_swing"
+    },
+    "door_south": {
+     "pos_m": [
+      -3.0,
+      0.0,
+      4.87
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish",
+     "note": "outside the south door on the ground, in front of the step; +Z faces out of the door; step top y 0.22, door sill y 0.45"
+    },
+    "bell_axis": {
+     "pos_m": [
+      -8.4,
+      13.8,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish",
+     "note": "bell swing axis (pivot) - axis direction +Z (local), static reference node"
+    },
+    "gather_front": {
+     "pos_m": [
+      -3.0,
+      0.0,
+      9.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish",
+     "note": "Sunday gathering spot in front of the south door (inside the churchyard)"
+    },
+    "label_anchor": {
+     "pos_m": [
+      -8.4,
+      21.5,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish"
+    },
+    "nave_floor_center": {
+     "pos_m": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish",
+     "note": "nave floor level/centre for an opt-in interior (MED-PARISH-001); nave interior is not modelled (closed solid), inner size 10 x 6 m, walls 1.0 m"
+    }
+   },
+   "animations": [
+    {
+     "name": "bell_swing",
+     "duration_s": 1.6,
+     "godot_loop_mode": "loop_linear",
+     "in_place": true,
+     "keys": 49,
+     "fps": 30,
+     "note": "bell swings +-40 deg about bell_axis (+Z) with a sine; clapper lags +-22 deg; 48 frames @ 30 fps + closing key; first key = last key. bell_rope_top (lever end) moves with the bell. Sound is the host's job.",
+     "clearance_sweep": {
+      "clapper_min_gap_to_inner_bell_m": 0.0242,
+      "bell_min_gap_to_chamber_m": 0.1035,
+      "bell_vertices_inside_beams_or_braces": 0,
+      "lever_end_y_range": [
+       13.2086,
+       14.3914
+      ],
+      "samples": 161,
+      "bell_mouth_radius_m": 0.45
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "material_sets": {
+    "variant_rendered": "default; all nodes visible (lime render coat node variant_rendered_coat shown)",
+    "variant_bare": "hide node variant_rendered_coat -> coursed grey rubble with dressed quoins",
+    "how": "root extras.material_sets; node visibility, no glTF extension (Godot 4.5.1 does not import KHR_materials_variants)"
+   }
+  },
+  {
+   "file": "models/church_parish_apse.glb",
+   "role": "Same church with a semicircular apse (9 facets, r 3 m, half-cone roof) instead of the square chancel",
+   "sha256": "f893696283dba29e2f2ad778755886a7a7e63edac4cc9a76df91df2b32d5187c",
+   "triangles": 2940,
+   "triangles_default_state": 2940,
+   "triangles_per_state": {
+    "variant_rendered (default, all nodes)": 2940,
+    "variant_bare": 2266
+   },
+   "budget_triangles": 5200,
+   "within_budget": true,
+   "triangles_crosscheck": {
+    "godot": 2940,
+    "blender": 2940
+   },
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "church_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "metallic": 0.0,
+     "roughness": 0.92
+    }
+   ],
+   "textures": [
+    {
+     "name": "church_atlas.png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256": "8a7aa9c35e573acdcd4b7cafe3a71f8382de377eb9cafbdd6098920fe50589ca"
+    }
+   ],
+   "mesh_nodes": 4,
+   "mesh_node_triangles": {
+    "church_structure": 1804,
+    "variant_rendered_coat": 674,
+    "bell_clapper": 56,
+    "bell": 406
+   },
+   "skins": [],
+   "export_bounds_m": {
+    "width": 20.454,
+    "height": 20.451,
+    "depth": 8.89
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -11.3,
+     -0.5,
+     -4.35
+    ],
+    "max": [
+     9.154,
+     19.951,
+     4.54
+    ],
+    "size": [
+     20.454,
+     20.451,
+     8.89
+    ]
+   },
+   "root": {
+    "node": "church_parish_apse",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bell_rope_top": {
+     "pos_m": [
+      -7.48,
+      13.8,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "bell_pivot",
+     "note": "lever end where a bell rope (MED-PARISH-001 bell_rope.glb) attaches; moves with bell_swing"
+    },
+    "door_south": {
+     "pos_m": [
+      -3.0,
+      0.0,
+      4.87
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish_apse",
+     "note": "outside the south door on the ground, in front of the step; +Z faces out of the door; step top y 0.22, door sill y 0.45"
+    },
+    "bell_axis": {
+     "pos_m": [
+      -8.4,
+      13.8,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish_apse",
+     "note": "bell swing axis (pivot) - axis direction +Z (local), static reference node"
+    },
+    "gather_front": {
+     "pos_m": [
+      -3.0,
+      0.0,
+      9.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish_apse",
+     "note": "Sunday gathering spot in front of the south door (inside the churchyard)"
+    },
+    "label_anchor": {
+     "pos_m": [
+      -8.4,
+      21.5,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish_apse"
+    },
+    "nave_floor_center": {
+     "pos_m": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_parish_apse",
+     "note": "nave floor level/centre for an opt-in interior (MED-PARISH-001); nave interior is not modelled (closed solid), inner size 10 x 6 m, walls 1.0 m"
+    }
+   },
+   "animations": [
+    {
+     "name": "bell_swing",
+     "duration_s": 1.6,
+     "godot_loop_mode": "loop_linear",
+     "in_place": true,
+     "keys": 49,
+     "fps": 30,
+     "note": "bell swings +-40 deg about bell_axis (+Z) with a sine; clapper lags +-22 deg; 48 frames @ 30 fps + closing key; first key = last key. bell_rope_top (lever end) moves with the bell. Sound is the host's job.",
+     "clearance_sweep": {
+      "clapper_min_gap_to_inner_bell_m": 0.0242,
+      "bell_min_gap_to_chamber_m": 0.1035,
+      "bell_vertices_inside_beams_or_braces": 0,
+      "lever_end_y_range": [
+       13.2086,
+       14.3914
+      ],
+      "samples": 161,
+      "bell_mouth_radius_m": 0.45
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "material_sets": {
+    "variant_rendered": "default; all nodes visible (lime render coat node variant_rendered_coat shown)",
+    "variant_bare": "hide node variant_rendered_coat -> coursed grey rubble with dressed quoins",
+    "how": "root extras.material_sets; node visibility, no glTF extension (Godot 4.5.1 does not import KHR_materials_variants)"
+   }
+  },
+  {
+   "file": "models/churchyard.glb",
+   "role": "Irregular oval stone wall 46.6 x 35.7 m, 1.4 m high, shingled gateway with two plank leaves, 7 grassed mounds (E-W) with plain wooden crosses, lime tree ~14 m (VEG-001 base convention)",
+   "sha256": "c54e185d442994ebd21d65b6604d4199b57b3985615c7b4d2e8f90e6164b6468",
+   "triangles": 2336,
+   "triangles_default_state": 2336,
+   "triangles_per_state": {
+    "all nodes": 2336
+   },
+   "budget_triangles": 3500,
+   "within_budget": true,
+   "triangles_crosscheck": {
+    "godot": 2336,
+    "blender": 2336
+   },
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "church_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "metallic": 0.0,
+     "roughness": 0.92
+    }
+   ],
+   "textures": [
+    {
+     "name": "church_atlas.png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256": "8a7aa9c35e573acdcd4b7cafe3a71f8382de377eb9cafbdd6098920fe50589ca"
+    }
+   ],
+   "mesh_nodes": 5,
+   "mesh_node_triangles": {
+    "churchyard_wall": 948,
+    "graves": 476,
+    "lime_tree": 848,
+    "gate_leaf_W": 32,
+    "gate_leaf_E": 32
+   },
+   "skins": [],
+   "export_bounds_m": {
+    "width": 46.584,
+    "height": 14.995,
+    "depth": 35.819
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -22.143,
+     -0.6,
+     -15.76
+    ],
+    "max": [
+     24.442,
+     14.395,
+     20.059
+    ],
+    "size": [
+     46.584,
+     14.995,
+     35.819
+    ]
+   },
+   "root": {
+    "node": "churchyard",
+    "transform_identity": true
+   },
+   "anchors": {
+    "gate_churchyard": {
+     "pos_m": [
+      -2.9833,
+      0.0,
+      18.7809
+     ],
+     "forward": [
+      -0.1564,
+      0.0,
+      0.9877
+     ],
+     "parent": "churchyard",
+     "note": "centre of the gateway on the ground; +Z (local) faces out of the churchyard"
+    },
+    "path_end": {
+     "pos_m": [
+      -3.2335,
+      0.0,
+      20.3612
+     ],
+     "forward": [
+      -0.1564,
+      0.0,
+      0.9877
+     ],
+     "parent": "churchyard",
+     "note": "PATH-001 join point 1.6 m outside the gate; +Z (local) points away from the gate"
+    },
+    "gather_front": {
+     "pos_m": [
+      -3.0,
+      0.0,
+      9.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "churchyard",
+     "note": "Sunday gathering spot in front of the south door"
+    },
+    "label_anchor": {
+     "pos_m": [
+      -8.4,
+      21.5,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "churchyard"
+    },
+    "lime_tree_base": {
+     "pos_m": [
+      -15.5,
+      0.0,
+      7.5
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "churchyard",
+     "note": "base centre of the lime tree (VEG-001 base convention)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "extensions_used": []
+  },
+  {
+   "file": "models/church_lod_far.glb",
+   "role": "Silhouette LOD of church (both plans, both finishes as node sets) + wall ring + gateway + tree for distant views from zone B",
+   "sha256": "368f772841cb1772f9d69f915756d933d528d3df11f8f348e1eb74cefe92798b",
+   "triangles": 633,
+   "triangles_default_state": 563,
+   "triangles_per_state": {
+    "square_rendered": 563,
+    "square_bare": 494,
+    "apse_rendered": 561,
+    "apse_bare": 479
+   },
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "triangles_crosscheck": {
+    "godot": 633,
+    "blender": 633
+   },
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "church_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "metallic": 0.0,
+     "roughness": 0.92
+    }
+   ],
+   "textures": [
+    {
+     "name": "church_atlas.png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "sha256": "8a7aa9c35e573acdcd4b7cafe3a71f8382de377eb9cafbdd6098920fe50589ca"
+    }
+   ],
+   "mesh_nodes": 7,
+   "mesh_node_triangles": {
+    "lod_core": 173,
+    "lod_core_coat": 54,
+    "lod_chancel_square": 57,
+    "lod_chancel_square_coat": 15,
+    "lod_apse": 42,
+    "lod_apse_coat": 28,
+    "lod_churchyard": 264
+   },
+   "skins": [],
+   "export_bounds_m": {
+    "width": 46.474,
+    "height": 20.41,
+    "depth": 35.653
+   },
+   "export_bounds_minmax_m": {
+    "min": [
+     -22.081,
+     -0.6,
+     -15.69
+    ],
+    "max": [
+     24.393,
+     19.81,
+     19.962
+    ],
+    "size": [
+     46.474,
+     20.41,
+     35.653
+    ]
+   },
+   "root": {
+    "node": "church_lod_far",
+    "transform_identity": true
+   },
+   "anchors": {
+    "label_anchor": {
+     "pos_m": [
+      -8.4,
+      21.5,
+      0.0
+     ],
+     "forward": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "church_lod_far"
+    },
+    "gate_churchyard": {
+     "pos_m": [
+      -2.9833,
+      0.0,
+      18.7809
+     ],
+     "forward": [
+      -0.1564,
+      0.0,
+      0.9877
+     ],
+     "parent": "church_lod_far"
+    },
+    "path_end": {
+     "pos_m": [
+      -3.2335,
+      0.0,
+      20.3612
+     ],
+     "forward": [
+      -0.1564,
+      0.0,
+      0.9877
+     ],
+     "parent": "church_lod_far"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "visible_sets": "root extras.visible_sets: square_rendered / square_bare / apse_rendered / apse_bare; all-visible renders as square_rendered (apse is inside the square chancel)",
+   "switch_distance_m": {
+    "recommended": 120,
+    "note": "host-side switch; see previews/lod_comparison.png and lod_switch.gif"
+   }
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "church_kit"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "church_atlas.png",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "owner": "this job (source/textures/church_atlas.png)",
+   "sha256": "8a7aa9c35e573acdcd4b7cafe3a71f8382de377eb9cafbdd6098920fe50589ca"
+  }
+ ],
+ "dependents": {
+  "MED-PARISH-001": "bell_swing 1.6 s loop, bell_rope_top (child of bell_pivot, lever end), bell_axis, nave_floor_center (opt-in interior), door_south"
+ },
+ "reference_ids": [
+  "MED-S1",
+  "MED-S2",
+  "MED-S3",
+  "MED-S6",
+  "MA04",
+  "MA05"
+ ],
+ "fixture_hashes": {
+  "art/returns/eba-batch1/LAND-001/r001/models/terrain_base.glb": "87220061a226d449eeb249b98dba940b0193747ab867ca909e6dc7e237260f34",
+  "art/returns/eba-batch1/LAND-001/r001/models/zones.json": "2a041f900f27081516443bb48a1b8017096d70fb1901c6b4cca6b5d21c26d699",
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/asset.json": "17647a5d1d95af69485af7cdcef66502df29ade8b33c0c75769fd8436697d168",
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/model.glb": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_b.glb": "afa9d0b9190995fd9cd3e719ea914a87998468239c018b4b49851caa0f7c5366",
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_c.glb": "a439c27814ef44773d894e4a039184dd92510449e42c7b6085d5788d5a68e068",
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_d.glb": "5dbb757408d381e359d2c1959b96625c5ead5324f858a4872a869ae61e42be1e",
+  "art/returns/economy-batch6/PATH-001/r001/asset.json": "90e71104ed39c19fdaf0bae97623bbb922f86e9785589525a735c11bc728bf0d",
+  "art/returns/economy-batch6/PATH-001/r001/models/path_straight_2m.glb": "3cf23305bd5e5bb4d039b4460923cd9ad036ed7140ae80d47c6234c5b2e15787",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+ },
+ "fixture_commits": {
+  "art/land-001-r001": "d2ad0a7a7cbf010dc12ec6eb6a0c2ed308ed133a",
+  "art/med-person-001-r001": "5beb904c2a145c44c39bee2a62e7a7eb581e2d9d",
+  "art/path-001-r001": "720bc18b63f9b2996c8ad02308e3830122f10d6e"
+ },
+ "parts_and_uncertainties": [
+  "Plan, size, tower form, roof covering, windows and door are R (brief); the dedication is F.",
+  "Early Gothic village churches near Kouřim are attested (MED-S2 p. 128); this building is a generic small stone church.",
+  "South door pointed (early Gothic); windows round-headed with deep splays, one pair per nave side; apse after MA05 (dating not verified).",
+  "Shingle roofs and bell hanging (headstock, lever, timber beams) are R.",
+  "Grave mounds with plain wooden crosses only; no headstones, no remains (burials are agent B's gated layer)."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "preview_fixtures": [
+  "LAND-001 r001 terrain_base.glb",
+  "PATH-001 r001 path_straight_2m.glb",
+  "MED-PERSON-001 r001 person_med_a..d",
+  "PERSON-001 r002 model.glb (main)"
+ ],
+ "deviations": [
+  "variant_bare / variant_rendered are delivered as node visibility (separate variant_rendered_coat node + root extras.material_sets), not KHR_materials_variants: Godot 4.5.1 does not import that extension.",
+  "Nave/chancel/tower are closed solids; the interior is not modelled (brief: no interior). nave_floor_center marks floor level for MED-PARISH-001.",
+  "church_lod_far carries both plans and both finishes as node sets (visible_sets) so one file serves all four variants; with every node visible it equals square_rendered.",
+  "Extra anchors: nave_floor_center, bell_rope_top (church), lime_tree_base (churchyard); gate_churchyard/path_end/gather_front/label_anchor repeated in churchyard.glb and the LOD.",
+  "Wall ring measures 46.6 x 35.7 m incl. footing (brief: about 45 x 35 m).",
+  "LOD switch distance is a host decision; 120 m recommended from the comparison renders."
+ ]
+}

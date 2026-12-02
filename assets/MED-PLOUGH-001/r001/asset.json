@@ -1,0 +1,4288 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-PLOUGH-001",
+ "revision": "r001",
+ "brief": "art/briefs/medieval-batch1/MED-PLOUGH-001.md (high medieval batch 1, proposal) + README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md and RETURN.md (kit spec 2.0); character-motion rules of art/briefs/economy-batch4/README.md",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (procedural bpy generators written for this job; ANIMAL-001, LT-HORSE-001 and MED-PERSON-001 generators/sources reused unchanged as fixtures)",
+ "actual_agent_model": "Claude Opus 5.5 as reported by the runtime; not independently verifiable from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF export/import, BVH clearance re-import, reopen/re-export)",
+  "Godot Engine 4.5.1 stable (headless import + AnimationPlayer placement probe; GPU captures with the Compatibility renderer over OpenGL 4.1 Metal, Apple M1 Pro)",
+  "Python 3 + numpy (independent GLB parser and CPU skinning), Pillow, ffmpeg (MP4/GIF)",
+  "macOS, Apple M1 Pro"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "teams and yoke: floor point between the animals (team_root); plough_wheeled: soil surface above the share tip; harrow: ground under the frame centre; collar: horse rig 'collar' anchor; person: floor between the feet (MED-PERSON-001)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "Null as the brief requires: no find or measured source for the plough, harrow, yoke or harness around 1320; every form is R.",
+ "label": "Ploughing with a team — plough and harness are reconstruction; ploughs and harrows are listed in later village inventories",
+ "stand_ins": {
+  "oxen": "ANIMAL-001 r001 cattle — appearance pending LT-CATTLE-001 (only an unmerged return branch existed)",
+  "horses": "LT-HORSE-001 r001 horse_lt_tall — appearance pending MED-HORSE-001 (not returned when the job started)",
+  "people": "MED-PERSON-001 r001 person_med_a (brief allows PERSON r002 or MED-PERSON-001), read from origin/art/med-person-001-r001; body byte-identical (checks/person_parity.json)",
+  "field": "MED-FIELD-001 fallow_ploughed / rye_sown not available: previews use flat labelled planes"
+ },
+ "models": [
+  {
+   "file": "models/plough_wheeled.glb",
+   "role": "standalone wheeled plough in working attitude: beam 2.61 m, two handles, coulter through the beam (tip 0.11 m ahead of the share tip), asymmetric iron share on a wooden sole, board mouldboard on the right, plough staff hanging on the right handle, forecarriage with two 6-spoke wheels (0.55 m) and an axle pillow. Nodes Coulter, Share, Mouldboard, Forecarriage, Staff, PloughBody, Wheel_L, Wheel_R. Origin = soil-surface point above the share tip",
+   "triangles": 1198,
+   "triangle_budget": 1500,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Coulter": 36,
+    "Wheel_L": 220,
+    "Wheel_R": 220,
+    "Forecarriage": 236,
+    "Mouldboard": 36,
+    "PloughBody": 336,
+    "Share": 46,
+    "Staff": 68
+   },
+   "vertices_exported": 1622,
+   "materials": [
+    "PLOUGH_iron",
+    "PLOUGH_wood"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 171888,
+   "glb_sha256": "f91f8eba351154b268fd3f6a3a0f7a7c8c2ec82da1047abadc8a21aa56c01618",
+   "export_bounds_m": {
+    "size_xyz": [
+     1.0,
+     0.9644,
+     3.2381
+    ],
+    "min": [
+     -0.5,
+     -0.0143,
+     -1.466
+    ],
+    "max": [
+     0.5,
+     0.9501,
+     1.7721
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": [
+    {
+     "name": "Coulter",
+     "has_transform": false
+    },
+    {
+     "name": "coulter_tip",
+     "has_transform": true
+    },
+    {
+     "name": "Forecarriage",
+     "has_transform": false
+    },
+    {
+     "name": "forecarriage_center",
+     "has_transform": true
+    },
+    {
+     "name": "handle_L",
+     "has_transform": true
+    },
+    {
+     "name": "handle_R",
+     "has_transform": true
+    },
+    {
+     "name": "hitch",
+     "has_transform": true
+    },
+    {
+     "name": "label_anchor",
+     "has_transform": true
+    },
+    {
+     "name": "Mouldboard",
+     "has_transform": false
+    },
+    {
+     "name": "PloughBody",
+     "has_transform": false
+    },
+    {
+     "name": "Share",
+     "has_transform": false
+    },
+    {
+     "name": "share_tip",
+     "has_transform": true
+    },
+    {
+     "name": "Staff",
+     "has_transform": false
+    },
+    {
+     "name": "staff_hang",
+     "has_transform": true
+    }
+   ],
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "coulter_tip",
+    "forecarriage_center",
+    "handle_L",
+    "handle_R",
+    "hitch",
+    "label_anchor",
+    "share_tip",
+    "staff_hang"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": []
+  },
+  {
+   "file": "models/harrow_frame.glb",
+   "role": "wooden harrow frame 1.2 x 1.4 m with 20 wooden tines and a withy bridle to an iron ring (trace_ring). Origin = ground under the frame centre",
+   "triangles": 280,
+   "triangle_budget": 600,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Harrow": 280
+   },
+   "vertices_exported": 572,
+   "materials": [
+    "PLOUGH_wood",
+    "PLOUGH_iron"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 127724,
+   "glb_sha256": "332b05d297203ce7d00bb8dacb784912a7f7e3808d1bca14f850b0c2f877c7c3",
+   "export_bounds_m": {
+    "size_xyz": [
+     1.3,
+     0.3864,
+     1.7964
+    ],
+    "min": [
+     -0.65,
+     -0.04,
+     -0.7
+    ],
+    "max": [
+     0.65,
+     0.3464,
+     1.0964
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": [
+    {
+     "name": "Harrow",
+     "has_transform": false
+    },
+    {
+     "name": "harrow_center",
+     "has_transform": false
+    },
+    {
+     "name": "label_anchor",
+     "has_transform": true
+    },
+    {
+     "name": "trace_ring",
+     "has_transform": true
+    }
+   ],
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "harrow_center",
+    "label_anchor",
+    "trace_ring"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": []
+  },
+  {
+   "file": "models/yoke_withers.glb",
+   "role": "two-ox withers yoke (neutral form, not the La Tène horn yoke): beam 1.72 m, two bent-wood bows, draught ring. Origin = floor point between the oxen (= team_root of team_ox_plough); fitted to the ANIMAL-001 cattle necks at rest",
+   "triangles": 500,
+   "triangle_budget": 500,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "YokeWithers": 500
+   },
+   "vertices_exported": 596,
+   "materials": [
+    "PLOUGH_wood",
+    "PLOUGH_iron"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 130128,
+   "glb_sha256": "e3d663b469134c465eb6ed92e87e6716722a62dd6b73223a270cd0ad3ad7c88a",
+   "export_bounds_m": {
+    "size_xyz": [
+     1.7295,
+     0.6056,
+     0.0927
+    ],
+    "min": [
+     -0.8647,
+     0.6081,
+     0.5536
+    ],
+    "max": [
+     0.8648,
+     1.2137,
+     0.6464
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": [
+    {
+     "name": "draught_ring",
+     "has_transform": true
+    },
+    {
+     "name": "label_anchor",
+     "has_transform": true
+    },
+    {
+     "name": "team_root",
+     "has_transform": false
+    },
+    {
+     "name": "yoke_center",
+     "has_transform": true
+    },
+    {
+     "name": "yoke_seat_L",
+     "has_transform": true
+    },
+    {
+     "name": "yoke_seat_R",
+     "has_transform": true
+    },
+    {
+     "name": "YokeWithers",
+     "has_transform": false
+    }
+   ],
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "draught_ring",
+    "label_anchor",
+    "team_root",
+    "yoke_center",
+    "yoke_seat_L",
+    "yoke_seat_R"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": []
+  },
+  {
+   "file": "models/harness_collar.glb",
+   "role": "one padded horse collar with hames, hooks and two traces. Origin = the 'collar' anchor of the horse_lt_tall stand-in rig (MED-HORSE-001 pending); place it on MED-HORSE-001's collar anchor when that exists",
+   "triangles": 310,
+   "triangle_budget": 700,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "HorseCollar": 278,
+    "Trace_L": 16,
+    "Trace_R": 16
+   },
+   "vertices_exported": 400,
+   "materials": [
+    "PLOUGH_wood",
+    "PLOUGH_iron"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 124408,
+   "glb_sha256": "8acb56d5aef6bcfa82178cd1b08a7877977778b0fc5c56ce41b23c0dcab56192",
+   "export_bounds_m": {
+    "size_xyz": [
+     0.6838,
+     0.82,
+     2.0801
+    ],
+    "min": [
+     -0.3419,
+     -0.5164,
+     -1.8768
+    ],
+    "max": [
+     0.3419,
+     0.3036,
+     0.2033
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": [
+    {
+     "name": "collar",
+     "has_transform": false
+    },
+    {
+     "name": "hook_L",
+     "has_transform": true
+    },
+    {
+     "name": "hook_R",
+     "has_transform": true
+    },
+    {
+     "name": "HorseCollar",
+     "has_transform": false
+    },
+    {
+     "name": "label_anchor",
+     "has_transform": true
+    },
+    {
+     "name": "trace_end_L",
+     "has_transform": true
+    },
+    {
+     "name": "trace_end_R",
+     "has_transform": true
+    },
+    {
+     "name": "Trace_L",
+     "has_transform": true
+    },
+    {
+     "name": "Trace_R",
+     "has_transform": true
+    }
+   ],
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "collar",
+    "hook_L",
+    "hook_R",
+    "label_anchor",
+    "trace_end_L",
+    "trace_end_R"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": []
+  },
+  {
+   "file": "models/team_ox_plough.glb",
+   "role": "one skeleton: two oxen (ANIMAL-001 cattle, appearance pending LT-CATTLE-001), withers yoke, draught chain, forecarriage and plough; separate Staff node",
+   "triangles": 4854,
+   "triangle_budget": 9000,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "oxL_body": 1554,
+    "oxR_body": 1554,
+    "Staff": 68,
+    "team_gear": 1678
+   },
+   "vertices_exported": 4458,
+   "materials": [
+    "ANIMAL_coat",
+    "PLOUGH_wood",
+    "PLOUGH_iron"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 2834568,
+   "glb_sha256": "2e24aa84e090312ee16f3553ee766f139412abf0247863150428f739281e7d61",
+   "export_bounds_m": {
+    "size_xyz": [
+     1.7295,
+     1.228,
+     5.3891
+    ],
+    "min": [
+     -0.8647,
+     -0.0143,
+     -4.286
+    ],
+    "max": [
+     0.8648,
+     1.2137,
+     1.1031
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": "identity",
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "coulter_tip",
+    "draught_ring",
+    "driver_spot",
+    "forecarriage_center",
+    "handle_L",
+    "handle_R",
+    "hitch",
+    "label_anchor",
+    "ploughman_root",
+    "share_tip",
+    "staff_hang",
+    "team_root",
+    "yoke_center"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": [],
+   "skeleton": {
+    "joints": 49,
+    "max_weights_per_vertex": 2
+   },
+   "animations": [
+    {
+     "name": "team_idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0407,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "standing harnessed, breathing, small head and tail motion; share in the soil (y = -0.012)",
+     "in_place": true
+    },
+    {
+     "name": "team_plough",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 60.0,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "in place; the game moves the root along +Z at 1.0079 m/s (2.016 m per loop, one gait cycle per second); share tip constant at y = -0.012",
+     "in_place": true
+    },
+    {
+     "name": "team_rest",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys": 121,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0407,
+     "first_and_last_pose": "t=0 = t=4 s",
+     "behaviour": "heads lowered, slow breathing, one hind hoof rested",
+     "in_place": true
+    },
+    {
+     "name": "team_turn_L",
+     "duration_s": 18.0,
+     "fps": 30,
+     "keys": 541,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 180.0,
+     "first_and_last_pose": "first = team_plough t=0; last = team_plough t=0 in the turned frame",
+     "behaviour": "headland turn to the left with root motion on bone 'team'; plough towed on its chain (pursuit curve) and lifted to y = +0.058; at the end re-base the root by end_transform and continue team_plough",
+     "in_place": false,
+     "end_transform": {
+      "translation_gltf_m": [
+       2.9515,
+       0.0,
+       -6.0476
+      ],
+      "yaw_deg": 180.0,
+      "rule": "at clip end: root = root * T(translation) * Ry(yaw); continue the walk clip"
+     }
+    },
+    {
+     "name": "team_turn_R",
+     "duration_s": 18.0,
+     "fps": 30,
+     "keys": 541,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 180.0,
+     "first_and_last_pose": "first = team_plough t=0; last = team_plough t=0 in the turned frame",
+     "behaviour": "as team_turn_L, to the right",
+     "in_place": false,
+     "end_transform": {
+      "translation_gltf_m": [
+       -2.9515,
+       0.0,
+       -6.0476
+      ],
+      "yaw_deg": 180.0,
+      "rule": "at clip end: root = root * T(translation) * Ry(yaw); continue the walk clip"
+     }
+    }
+   ]
+  },
+  {
+   "file": "models/team_horse_plough.glb",
+   "role": "one skeleton: two horses (LT-HORSE-001 horse_lt_tall, appearance pending MED-HORSE-001) with collars, hames, bridles, coupling and lead rein, traces, whippletrees and doubletree, forecarriage and plough; separate Staff node",
+   "triangles": 5580,
+   "triangle_budget": 9500,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "horseL_body": 1430,
+    "horseR_body": 1430,
+    "Staff": 68,
+    "team_gear": 2652
+   },
+   "vertices_exported": 5536,
+   "materials": [
+    "ANIMAL_coat",
+    "PLOUGH_wood",
+    "PLOUGH_iron"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 2939180,
+   "glb_sha256": "2d628fb511a6350cbe8e4217eb11c7d6b694291d9f3f96eaa24ca4fae7ff80d0",
+   "export_bounds_m": {
+    "size_xyz": [
+     1.8438,
+     1.8736,
+     6.3551
+    ],
+    "min": [
+     -0.9219,
+     -0.0143,
+     -4.946
+    ],
+    "max": [
+     0.9219,
+     1.8592,
+     1.4091
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": "identity",
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "collar_L",
+    "collar_R",
+    "coulter_tip",
+    "driver_spot",
+    "forecarriage_center",
+    "handle_L",
+    "handle_R",
+    "hitch",
+    "label_anchor",
+    "ploughman_root",
+    "share_tip",
+    "staff_hang",
+    "team_root",
+    "whippletree_center"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": [],
+   "skeleton": {
+    "joints": 56,
+    "max_weights_per_vertex": 2
+   },
+   "animations": [
+    {
+     "name": "team_idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0436,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "standing harnessed, breathing, small head and tail motion; share in the soil (y = -0.012)",
+     "in_place": true
+    },
+    {
+     "name": "team_plough",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 60.0,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "in place; the game moves the root along +Z at 1.0079 m/s (2.016 m per loop, one gait cycle per second); share tip constant at y = -0.012",
+     "in_place": true
+    },
+    {
+     "name": "team_rest",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys": 121,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0436,
+     "first_and_last_pose": "t=0 = t=4 s",
+     "behaviour": "heads lowered, slow breathing, one hind hoof rested",
+     "in_place": true
+    },
+    {
+     "name": "team_turn_L",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 180.0,
+     "first_and_last_pose": "first = team_plough t=0; last = team_plough t=0 in the turned frame",
+     "behaviour": "headland turn to the left with root motion on bone 'team'; plough towed on its chain (pursuit curve) and lifted to y = +0.058; at the end re-base the root by end_transform and continue team_plough",
+     "in_place": false,
+     "end_transform": {
+      "translation_gltf_m": [
+       2.9515,
+       0.0,
+       -4.0317
+      ],
+      "yaw_deg": 180.0,
+      "rule": "at clip end: root = root * T(translation) * Ry(yaw); continue the walk clip"
+     }
+    },
+    {
+     "name": "team_turn_R",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 180.0,
+     "first_and_last_pose": "first = team_plough t=0; last = team_plough t=0 in the turned frame",
+     "behaviour": "as team_turn_L, to the right",
+     "in_place": false,
+     "end_transform": {
+      "translation_gltf_m": [
+       -2.9515,
+       0.0,
+       -4.0317
+      ],
+      "yaw_deg": 180.0,
+      "rule": "at clip end: root = root * T(translation) * Ry(yaw); continue the walk clip"
+     }
+    }
+   ]
+  },
+  {
+   "file": "models/team_horse_harrow.glb",
+   "role": "one skeleton: the same two horses with collars and traces drawing the harrow",
+   "triangles": 4662,
+   "triangle_budget": 8000,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "horseL_body": 1430,
+    "horseR_body": 1430,
+    "team_gear": 1802
+   },
+   "vertices_exported": 4486,
+   "materials": [
+    "ANIMAL_coat",
+    "PLOUGH_wood",
+    "PLOUGH_iron"
+   ],
+   "textures": [
+    {
+     "name": "med_plough_atlas",
+     "width": 1024,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "d1e9ccf1b1d364da5f11fa5f3041b25c60dc9ff6327bed967dd038ada5fb3722"
+    }
+   ],
+   "glb_bytes": 1794884,
+   "glb_sha256": "9064fb332219c32bb6ccc482ed2c0d89fe4355abc6ef6a74d56916b8f2ce4618",
+   "export_bounds_m": {
+    "size_xyz": [
+     1.8438,
+     1.8992,
+     5.1191
+    ],
+    "min": [
+     -0.9219,
+     -0.04,
+     -3.71
+    ],
+    "max": [
+     0.9219,
+     1.8592,
+     1.4091
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": "identity",
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "collar_L",
+    "collar_R",
+    "driver_spot",
+    "harrow_center",
+    "label_anchor",
+    "team_root",
+    "trace_ring",
+    "whippletree_center"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": [],
+   "skeleton": {
+    "joints": 52,
+    "max_weights_per_vertex": 2
+   },
+   "animations": [
+    {
+     "name": "harrow_turn",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 180.0,
+     "first_and_last_pose": "first = harrow_walk t=0; last = harrow_walk t=0 in the turned frame",
+     "behaviour": "headland turn to the left with root motion on bone 'team'; harrow towed",
+     "in_place": false,
+     "end_transform": {
+      "translation_gltf_m": [
+       2.9515,
+       0.0,
+       -4.0317
+      ],
+      "yaw_deg": 180.0,
+      "rule": "at clip end: root = root * T(translation) * Ry(yaw); continue the walk clip"
+     }
+    },
+    {
+     "name": "harrow_walk",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0436,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "in place, 1.0079 m/s along +Z; harrow dragged flat",
+     "in_place": true
+    },
+    {
+     "name": "team_idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0436,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "standing harnessed, breathing, small head and tail motion; share in the soil (y = -0.012)",
+     "in_place": true
+    },
+    {
+     "name": "team_rest",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys": 121,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0436,
+     "first_and_last_pose": "t=0 = t=4 s",
+     "behaviour": "heads lowered, slow breathing, one hind hoof rested",
+     "in_place": true
+    }
+   ]
+  },
+  {
+   "file": "models/person_plough.glb",
+   "role": "MED-PERSON-001 person_med_a (stand-in; body, skin, palette and the five MED actions byte-identical) with the ploughman and driver clips, Staff_prop and Goad_prop on hand.R",
+   "triangles": 2412,
+   "triangle_budget": 2500,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Goad_prop": 56,
+    "Staff_prop": 68,
+    "PERSON_body": 2288
+   },
+   "vertices_exported": 1795,
+   "materials": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee"
+    }
+   ],
+   "glb_bytes": 4633308,
+   "glb_sha256": "dbbd627ef30c32d9030a40dff243efebfc00a5f8ae7a2f60da50cd76fae114fa",
+   "export_bounds_m": {
+    "size_xyz": [
+     0.6069,
+     1.7,
+     1.45
+    ],
+    "min": [
+     -0.3035,
+     -0.0,
+     -0.3
+    ],
+    "max": [
+     0.3035,
+     1.7,
+     1.15
+    ],
+    "note": "rest/bind pose, all mesh nodes (inspect_glb.py); animated envelopes differ"
+   },
+   "root_transform": "identity",
+   "gltf_extensions_used": [],
+   "double_sided_materials": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "anchors": [
+    "belt_front",
+    "belt_side.L",
+    "belt_side.R",
+    "carry_anchor",
+    "goad_hold",
+    "goad_tip",
+    "handle_hold_L",
+    "handle_hold_R",
+    "head_wear",
+    "shoulder_cape",
+    "staff_tip",
+    "waist_tuck"
+   ],
+   "required_nodes_missing": [],
+   "required_anchors_missing": [],
+   "triangle_budget_source": "README character rules (2 500 tris)",
+   "skeleton": {
+    "joints": 23,
+    "max_weights_per_vertex": 3
+   },
+   "animations": [
+    {
+     "name": "carry_walk",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0778,
+     "first_and_last_pose": "fixture",
+     "behaviour": "unchanged MED-PERSON-001 action",
+     "plays_with": "-"
+    },
+    {
+     "name": "drive_enter",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 74.0638,
+     "first_and_last_pose": "1 s",
+     "behaviour": "MED idle t=0 -> drive_lead t=0",
+     "plays_with": "-"
+    },
+    {
+     "name": "drive_exit",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 74.0638,
+     "first_and_last_pose": "1 s",
+     "behaviour": "drive_lead t=0 -> MED idle t=0",
+     "plays_with": "-"
+    },
+    {
+     "name": "drive_lead",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0398,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "driver at the near leader's head, goad in the right hand, one touch per loop; in place 1.0079 m/s on driver_world",
+     "plays_with": "team_plough / harrow_walk"
+    },
+    {
+     "name": "drive_turn",
+     "duration_s": 18.0,
+     "fps": 30,
+     "keys": 541,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0398,
+     "first_and_last_pose": "first = last = drive_lead t=0",
+     "behaviour": "driver in lockstep on driver_world (faces its own path); world-planted feet blended from/to the drive_lead treadmill in the first/last 0.5 s; goad touches only while within 5 deg of the team heading",
+     "plays_with": "ox team_turn_L"
+    },
+    {
+     "name": "drive_turn_horse",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0398,
+     "first_and_last_pose": "first = last = drive_lead t=0",
+     "behaviour": "as drive_turn (16 s); the harrow driver track is identical",
+     "plays_with": "horse team_turn_L and harrow harrow_turn"
+    },
+    {
+     "name": "drive_turn_R",
+     "duration_s": 18.0,
+     "fps": 30,
+     "keys": 541,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0398,
+     "first_and_last_pose": "first = last = drive_lead t=0",
+     "behaviour": "as drive_turn",
+     "plays_with": "ox team_turn_R"
+    },
+    {
+     "name": "drive_turn_R_horse",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0398,
+     "first_and_last_pose": "first = last = drive_lead t=0",
+     "behaviour": "as drive_turn (16 s)",
+     "plays_with": "horse team_turn_R"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0549,
+     "first_and_last_pose": "fixture",
+     "behaviour": "unchanged MED-PERSON-001 action",
+     "plays_with": "-"
+    },
+    {
+     "name": "plough_clean",
+     "duration_s": 5.0,
+     "fps": 30,
+     "keys": 151,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0333,
+     "first_and_last_pose": "first = last = plough_hold t=0",
+     "behaviour": "steps forward, takes the staff from the right handle (0.9 s), scrapes the mouldboard twice (1.7-3.3 s), hangs it back (4.1 s); show Staff_prop and hide the team's Staff node 0.9-4.1 s",
+     "plays_with": "team_idle"
+    },
+    {
+     "name": "plough_enter",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 92.0,
+     "first_and_last_pose": "1 s",
+     "behaviour": "MED idle t=0 -> plough_hold t=0",
+     "plays_with": "-"
+    },
+    {
+     "name": "plough_exit",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 92.0,
+     "first_and_last_pose": "1 s",
+     "behaviour": "plough_hold t=0 -> MED idle t=0",
+     "plays_with": "-"
+    },
+    {
+     "name": "plough_hold",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0333,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "standing at the handles",
+     "plays_with": "team_idle / team_rest"
+    },
+    {
+     "name": "plough_start",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 25.6587,
+     "first_and_last_pose": "1 s",
+     "behaviour": "plough_hold t=0 -> plough_walk t=0",
+     "plays_with": "team start"
+    },
+    {
+     "name": "plough_stop",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 25.6587,
+     "first_and_last_pose": "1 s",
+     "behaviour": "plough_walk t=0 -> plough_hold t=0",
+     "plays_with": "team stop"
+    },
+    {
+     "name": "plough_turn",
+     "duration_s": 18.0,
+     "fps": 30,
+     "keys": 541,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0321,
+     "first_and_last_pose": "first = last = plough_walk t=0",
+     "behaviour": "hands on the handles, world-planted feet blended from/to the treadmill in the first/last 0.5 s",
+     "plays_with": "ox team_turn_L"
+    },
+    {
+     "name": "plough_turn_horse",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0251,
+     "first_and_last_pose": "first = last = plough_walk t=0",
+     "behaviour": "as plough_turn (16 s)",
+     "plays_with": "horse team_turn_L"
+    },
+    {
+     "name": "plough_turn_R",
+     "duration_s": 18.0,
+     "fps": 30,
+     "keys": 541,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0321,
+     "first_and_last_pose": "first = last = plough_walk t=0",
+     "behaviour": "as plough_turn",
+     "plays_with": "ox team_turn_R"
+    },
+    {
+     "name": "plough_turn_R_horse",
+     "duration_s": 16.0,
+     "fps": 30,
+     "keys": 481,
+     "loop_mode_intended": "once",
+     "godot_import_loop_mode": 0,
+     "first_last_key_max_rot_diff_deg": 0.0251,
+     "first_and_last_pose": "first = last = plough_walk t=0",
+     "behaviour": "as plough_turn (16 s)",
+     "plays_with": "horse team_turn_R"
+    },
+    {
+     "name": "plough_walk",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0168,
+     "first_and_last_pose": "t=0 = t=2 s",
+     "behaviour": "ploughman, both hands on the handle grips, leaning; in place 1.0079 m/s; lockstep with team_plough on ploughman_world",
+     "plays_with": "team_plough"
+    },
+    {
+     "name": "rest",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0336,
+     "first_and_last_pose": "fixture",
+     "behaviour": "unchanged MED-PERSON-001 action",
+     "plays_with": "-"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys": 31,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0398,
+     "first_and_last_pose": "fixture",
+     "behaviour": "unchanged MED-PERSON-001 action",
+     "plays_with": "-"
+    },
+    {
+     "name": "work",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys": 61,
+     "loop_mode_intended": "loop",
+     "godot_import_loop_mode": 1,
+     "first_last_key_max_rot_diff_deg": 0.0468,
+     "first_and_last_pose": "fixture",
+     "behaviour": "unchanged MED-PERSON-001 action",
+     "plays_with": "-"
+    }
+   ]
+  }
+ ],
+ "kit_unique_materials": [
+  "PLOUGH_wood",
+  "PLOUGH_iron",
+  "ANIMAL_coat",
+  "body (MED-PERSON-001)",
+  "garment (MED-PERSON-001)"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "med_plough_atlas",
+   "size": [
+    1024,
+    512
+   ],
+   "file": "source/textures/med_plough_atlas.png",
+   "note": "procedural atlas: wood/iron/leather/rope cells plus the cattle and horse coat blocks regenerated by the fixture generators"
+  },
+  {
+   "name": "palette_a",
+   "size": [
+    256,
+    256
+   ],
+   "file": "source/fixtures/MED-PERSON-001/palette_a.png",
+   "note": "MED-PERSON-001 palette, byte-identical"
+  }
+ ],
+ "budgets": {
+  "per_model": {
+   "models/plough_wheeled.glb": [
+    1198,
+    1500,
+    true
+   ],
+   "models/harrow_frame.glb": [
+    280,
+    600,
+    true
+   ],
+   "models/yoke_withers.glb": [
+    500,
+    500,
+    true
+   ],
+   "models/harness_collar.glb": [
+    310,
+    700,
+    true
+   ],
+   "models/team_ox_plough.glb": [
+    4854,
+    9000,
+    true
+   ],
+   "models/team_horse_plough.glb": [
+    5580,
+    9500,
+    true
+   ],
+   "models/team_horse_harrow.glb": [
+    4662,
+    8000,
+    true
+   ],
+   "models/person_plough.glb": [
+    2412,
+    2500,
+    true
+   ]
+  },
+  "one_working_ox_team_instantiated": {
+   "team": 4854,
+   "ploughman": 2412,
+   "driver": 2412,
+   "total_triangles": 9678,
+   "materials_instanced": "3 (team) + 2 per person"
+  },
+  "one_working_horse_team_instantiated": {
+   "total_triangles": 10404
+  }
+ },
+ "contact_measured": {
+  "hooves_glb_parser": {
+   "team_ox_plough.glb": {
+    "team_idle": {
+     "worst_cumulative_slip_per_contact_run_m": 6e-05,
+     "lowest_hoof_y_m": -0.0
+    },
+    "team_plough": {
+     "worst_cumulative_slip_per_contact_run_m": 0.00219,
+     "lowest_hoof_y_m": -0.00028
+    },
+    "team_rest": {
+     "worst_cumulative_slip_per_contact_run_m": 6e-05,
+     "lowest_hoof_y_m": -0.0
+    },
+    "team_turn_L": {
+     "worst_cumulative_slip_per_contact_run_m": 0.01366,
+     "lowest_hoof_y_m": -0.0003
+    },
+    "team_turn_R": {
+     "worst_cumulative_slip_per_contact_run_m": 0.01366,
+     "lowest_hoof_y_m": -0.0003
+    }
+   },
+   "team_horse_plough.glb": {
+    "team_idle": {
+     "worst_cumulative_slip_per_contact_run_m": 4e-05,
+     "lowest_hoof_y_m": -1e-05
+    },
+    "team_plough": {
+     "worst_cumulative_slip_per_contact_run_m": 0.00268,
+     "lowest_hoof_y_m": -0.00026
+    },
+    "team_rest": {
+     "worst_cumulative_slip_per_contact_run_m": 4e-05,
+     "lowest_hoof_y_m": -0.0
+    },
+    "team_turn_L": {
+     "worst_cumulative_slip_per_contact_run_m": 0.01528,
+     "lowest_hoof_y_m": -0.00027
+    },
+    "team_turn_R": {
+     "worst_cumulative_slip_per_contact_run_m": 0.01528,
+     "lowest_hoof_y_m": -0.00027
+    }
+   },
+   "team_horse_harrow.glb": {
+    "harrow_turn": {
+     "worst_cumulative_slip_per_contact_run_m": 0.01528,
+     "lowest_hoof_y_m": -0.00027
+    },
+    "harrow_walk": {
+     "worst_cumulative_slip_per_contact_run_m": 0.00268,
+     "lowest_hoof_y_m": -0.00026
+    },
+    "team_idle": {
+     "worst_cumulative_slip_per_contact_run_m": 4e-05,
+     "lowest_hoof_y_m": -1e-05
+    },
+    "team_rest": {
+     "worst_cumulative_slip_per_contact_run_m": 4e-05,
+     "lowest_hoof_y_m": -0.0
+    }
+   }
+  },
+  "share_tip_y_m_blender": {
+   "ox_plough": {
+    "team_idle": [
+     -0.012,
+     -0.012
+    ],
+    "team_plough": [
+     -0.012,
+     -0.012
+    ],
+    "team_turn_L": [
+     -0.012,
+     0.058
+    ],
+    "team_turn_R": [
+     -0.012,
+     0.058
+    ],
+    "team_rest": [
+     -0.012,
+     -0.012
+    ]
+   },
+   "horse_plough": {
+    "team_idle": [
+     -0.012,
+     -0.012
+    ],
+    "team_plough": [
+     -0.012,
+     -0.012
+    ],
+    "team_turn_L": [
+     -0.012,
+     0.058
+    ],
+    "team_turn_R": [
+     -0.012,
+     0.058
+    ],
+    "team_rest": [
+     -0.012,
+     -0.012
+    ]
+   }
+  },
+  "person_size": {
+   "person_rest_height_m": 1.7,
+   "joint_heights_idle_t0_m (thigh = hip joint)": {
+    "pelvis": 0.884,
+    "thigh.L": 0.884,
+    "thigh.R": 0.884
+   },
+   "handle_grip_height_rest_m_ox_plough": {
+    "handle_L": 0.9135,
+    "handle_R": 0.9135
+   },
+   "handle_minus_hip_joint_m_ox_plough": 0.0295,
+   "handle_grip_height_rest_m_horse_plough": {
+    "handle_L": 0.9135,
+    "handle_R": 0.9135
+   },
+   "handle_minus_hip_joint_m_horse_plough": 0.0295
+  },
+  "ploughman": {
+   "ox_plough": {
+    "plough_walk": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 1e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.035,
+     "max_shoe_slip_per_frame_m": 0.00011,
+     "max_cumulative_shoe_slip_per_contact_run_m": 0.00012
+    },
+    "plough_hold": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 1e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.056,
+     "max_shoe_slip_per_frame_m": 0.0,
+     "max_cumulative_shoe_slip_per_contact_run_m": 1e-05
+    },
+    "plough_turn": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 3e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.057,
+     "max_shoe_slip_per_frame_m": 0.00046,
+     "max_cumulative_shoe_slip_per_contact_run_m": 0.00098
+    },
+    "plough_turn_R": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 3e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.056,
+     "max_shoe_slip_per_frame_m": 0.00046,
+     "max_cumulative_shoe_slip_per_contact_run_m": 0.00098
+    },
+    "plough_clean": {}
+   },
+   "horse_plough": {
+    "plough_walk": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 1e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.035,
+     "max_shoe_slip_per_frame_m": 0.00011,
+     "max_cumulative_shoe_slip_per_contact_run_m": 0.00012
+    },
+    "plough_hold": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 1e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.056,
+     "max_shoe_slip_per_frame_m": 0.0,
+     "max_cumulative_shoe_slip_per_contact_run_m": 1e-05
+    },
+    "plough_turn_horse": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 3e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.059,
+     "max_shoe_slip_per_frame_m": 0.00035,
+     "max_cumulative_shoe_slip_per_contact_run_m": 0.00077
+    },
+    "plough_turn_R_horse": {
+     "hand_to_grip_band_signed_clearance_m (min over hand verts, per-frame min range)": {
+      "L": [
+       -0.001,
+       -0.001
+      ],
+      "R": [
+       -0.001,
+       -0.001
+      ]
+     },
+     "handle_hold_vs_team_handle_anchor_max_pos_m": 3e-06,
+     "handle_hold_vs_team_handle_anchor_max_rot_deg": 0.061,
+     "max_shoe_slip_per_frame_m": 0.00035,
+     "max_cumulative_shoe_slip_per_contact_run_m": 0.00077
+    },
+    "plough_clean": {}
+   }
+  },
+  "driver": {
+   "ox_plough": {
+    "team_plough": {
+     "driver_clip": "drive_lead",
+     "driver_clip_time": "t mod 2 s",
+     "goad_tip_to_near_animal_surface_min_m": 0.01906,
+     "at_t_s": 0.967,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.012,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.18184,
+     "driver_max_cumulative_shoe_slip_per_contact_run_m": 0.00012,
+     "driver_lowest_shoe_y_m": -0.0
+    },
+    "team_idle": {
+     "driver_clip": "drive_lead",
+     "driver_clip_time": "t mod 2 s",
+     "goad_tip_to_near_animal_surface_min_m": 0.00216,
+     "at_t_s": 1.133,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.00102,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.16281
+    },
+    "team_turn_L": {
+     "driver_clip": "drive_turn",
+     "driver_clip_time": "team clip time t",
+     "goad_tip_to_near_animal_surface_min_m": 0.0199,
+     "at_t_s": 13.0,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.01284,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.18184,
+     "driver_max_cumulative_shoe_slip_per_contact_run_m": 0.00062,
+     "driver_lowest_shoe_y_m": -0.0
+    },
+    "team_turn_R": {
+     "driver_clip": "drive_turn_R",
+     "driver_clip_time": "team clip time t",
+     "goad_tip_to_near_animal_surface_min_m": 0.0199,
+     "at_t_s": 13.0,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.01284,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.16272,
+     "driver_max_cumulative_shoe_slip_per_contact_run_m": 0.00022,
+     "driver_lowest_shoe_y_m": -0.0
+    }
+   },
+   "horse_plough": {
+    "team_plough": {
+     "driver_clip": "drive_lead",
+     "driver_clip_time": "t mod 2 s",
+     "goad_tip_to_near_animal_surface_min_m": 0.03743,
+     "at_t_s": 0.867,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.03023,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.32364,
+     "driver_max_cumulative_shoe_slip_per_contact_run_m": 0.00012,
+     "driver_lowest_shoe_y_m": -0.0
+    },
+    "team_idle": {
+     "driver_clip": "drive_lead",
+     "driver_clip_time": "t mod 2 s",
+     "goad_tip_to_near_animal_surface_min_m": 0.03213,
+     "at_t_s": 1.3,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.02493,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.33
+    },
+    "team_turn_L": {
+     "driver_clip": "drive_turn_horse",
+     "driver_clip_time": "team clip time t",
+     "goad_tip_to_near_animal_surface_min_m": 0.03743,
+     "at_t_s": 12.867,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.03023,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.32451,
+     "driver_max_cumulative_shoe_slip_per_contact_run_m": 0.00065,
+     "driver_lowest_shoe_y_m": -0.0
+    },
+    "team_turn_R": {
+     "driver_clip": "drive_turn_R_horse",
+     "driver_clip_time": "team clip time t",
+     "goad_tip_to_near_animal_surface_min_m": 0.03743,
+     "at_t_s": 12.867,
+     "goad_mesh_vertex_to_animal_surface_min_m (unsigned)": 0.03023,
+     "driver_body_vertex_to_animal_surface_min_m (unsigned, every 4th vertex)": 0.31373,
+     "driver_max_cumulative_shoe_slip_per_contact_run_m": 0.00023,
+     "driver_lowest_shoe_y_m": -0.0
+    }
+   }
+  },
+  "godot_placement_configuration_B": {
+   "ox_plough/team_plough": {
+    "ploughman_clip": "plough_walk",
+    "driver_clip": "drive_lead",
+    "handle_hold_error_max_mm": 0.0007,
+    "share_tip_y_range_m": [
+     -0.012,
+     -0.012
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.0,
+    "team_bone_vs_track_max_mm": 0.0,
+    "driver_foot_slide_max_m": 0.0165,
+    "ploughman_foot_slide_max_m": 0.0165,
+    "hoof_slide_max_m": 0.0001
+   },
+   "ox_plough/team_turn_L": {
+    "ploughman_clip": "plough_turn",
+    "driver_clip": "drive_turn",
+    "handle_hold_error_max_mm": 0.0023,
+    "share_tip_y_range_m": [
+     -0.012,
+     0.058
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.0014,
+    "team_bone_vs_track_max_mm": 0.001,
+    "driver_foot_slide_max_m": 0.0137,
+    "ploughman_foot_slide_max_m": 0.0138,
+    "hoof_slide_max_m": 0.005
+   },
+   "ox_plough/team_turn_R": {
+    "ploughman_clip": "plough_turn_R",
+    "driver_clip": "drive_turn_R",
+    "handle_hold_error_max_mm": 0.0023,
+    "share_tip_y_range_m": [
+     -0.012,
+     0.058
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.0014,
+    "team_bone_vs_track_max_mm": 0.001,
+    "driver_foot_slide_max_m": 0.0139,
+    "ploughman_foot_slide_max_m": 0.0138,
+    "hoof_slide_max_m": 0.005
+   },
+   "ox_plough/team_idle": {
+    "ploughman_clip": "plough_hold",
+    "driver_clip": "idle",
+    "handle_hold_error_max_mm": 0.0007,
+    "share_tip_y_range_m": [
+     -0.012,
+     -0.012
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.0,
+    "team_bone_vs_track_max_mm": 0.0,
+    "driver_foot_slide_max_m": 0.0,
+    "ploughman_foot_slide_max_m": 0.0,
+    "hoof_slide_max_m": 0.0
+   },
+   "horse_plough/team_plough": {
+    "ploughman_clip": "plough_walk",
+    "driver_clip": "drive_lead",
+    "handle_hold_error_max_mm": 0.0011,
+    "share_tip_y_range_m": [
+     -0.012,
+     -0.012
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.0,
+    "team_bone_vs_track_max_mm": 0.0,
+    "driver_foot_slide_max_m": 0.0165,
+    "ploughman_foot_slide_max_m": 0.0165,
+    "hoof_slide_max_m": 0.0001
+   },
+   "horse_plough/team_turn_L": {
+    "ploughman_clip": "plough_turn_horse",
+    "driver_clip": "drive_turn_horse",
+    "handle_hold_error_max_mm": 0.0026,
+    "share_tip_y_range_m": [
+     -0.012,
+     0.058
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.001,
+    "team_bone_vs_track_max_mm": 0.0005,
+    "driver_foot_slide_max_m": 0.0137,
+    "ploughman_foot_slide_max_m": 0.0138,
+    "hoof_slide_max_m": 0.0055
+   },
+   "horse_plough/team_turn_R": {
+    "ploughman_clip": "plough_turn_R_horse",
+    "driver_clip": "drive_turn_R_horse",
+    "handle_hold_error_max_mm": 0.0029,
+    "share_tip_y_range_m": [
+     -0.012,
+     0.058
+    ],
+    "coulter_ahead_of_share_min_m": 0.11,
+    "driver_spot_vs_track_max_mm": 0.0011,
+    "team_bone_vs_track_max_mm": 0.0005,
+    "driver_foot_slide_max_m": 0.0139,
+    "ploughman_foot_slide_max_m": 0.0138,
+    "hoof_slide_max_m": 0.0055
+   },
+   "horse_harrow/harrow_walk": {
+    "ploughman_clip": "",
+    "driver_clip": "drive_lead",
+    "handle_hold_error_max_mm": 0.0,
+    "share_tip_y_range_m": null,
+    "coulter_ahead_of_share_min_m": null,
+    "driver_spot_vs_track_max_mm": 0.0,
+    "team_bone_vs_track_max_mm": 0.0,
+    "driver_foot_slide_max_m": 0.0165,
+    "ploughman_foot_slide_max_m": null,
+    "hoof_slide_max_m": 0.0001
+   },
+   "horse_harrow/harrow_turn": {
+    "ploughman_clip": "",
+    "driver_clip": "drive_turn_horse",
+    "handle_hold_error_max_mm": 0.0,
+    "share_tip_y_range_m": null,
+    "coulter_ahead_of_share_min_m": null,
+    "driver_spot_vs_track_max_mm": 0.001,
+    "team_bone_vs_track_max_mm": 0.0005,
+    "driver_foot_slide_max_m": 0.0137,
+    "ploughman_foot_slide_max_m": null,
+    "hoof_slide_max_m": 0.0055
+   }
+  },
+  "godot_placement_configuration_A_default_optimizer": {
+   "ox_plough/team_plough": {
+    "handle_hold_error_max_mm": 0.1833
+   },
+   "ox_plough/team_turn_L": {
+    "handle_hold_error_max_mm": 14.6574
+   },
+   "ox_plough/team_turn_R": {
+    "handle_hold_error_max_mm": 14.6441
+   },
+   "ox_plough/team_idle": {
+    "handle_hold_error_max_mm": 1.1729
+   },
+   "horse_plough/team_plough": {
+    "handle_hold_error_max_mm": 0.1831
+   },
+   "horse_plough/team_turn_L": {
+    "handle_hold_error_max_mm": 19.0648
+   },
+   "horse_plough/team_turn_R": {
+    "handle_hold_error_max_mm": 19.6007
+   },
+   "horse_harrow/harrow_walk": {
+    "handle_hold_error_max_mm": 0.0
+   },
+   "horse_harrow/harrow_turn": {
+    "handle_hold_error_max_mm": 0.0
+   }
+  },
+  "ox_chain_wrap_in_turns": {
+   "team_turn_L": {
+    "frames_bent": 343,
+    "frames_total": 541,
+    "frames_unsolved": 0,
+    "max_knee_off_chord_m": 0.411,
+    "max_knee_step_per_frame_team_frame_m": 0.5475,
+    "chain_length_range_m": [
+     1.632,
+     2.023
+    ],
+    "chain_axis_to_skin_min_m_excl_first_0.3m": 0.02,
+    "target_axis_to_skin_m": 0.02,
+    "chain_radius_m": 0.01
+   },
+   "team_turn_R": {
+    "frames_bent": 343,
+    "frames_total": 541,
+    "frames_unsolved": 0,
+    "max_knee_off_chord_m": 0.411,
+    "max_knee_step_per_frame_team_frame_m": 0.5475,
+    "chain_length_range_m": [
+     1.632,
+     2.023
+    ],
+    "chain_axis_to_skin_min_m_excl_first_0.3m": 0.02,
+    "target_axis_to_skin_m": 0.02,
+    "chain_radius_m": 0.01
+   }
+  },
+  "blender_team_clearances": {
+   "team_ox_plough.glb": {
+    "team_idle": {
+     "frames_sampled": 31,
+     "frame_step": 2,
+     "gear_vs_animals": {
+      "yoke+bows(oxL_spine2)": {
+       "min_signed_m": 0.0039,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 46,
+       "worst_point_blender": [
+        -0.67,
+        -0.582,
+        0.919
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.2379,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 16,
+       "worst_point_blender": [
+        -0.005,
+        -0.031,
+        0.783
+       ]
+      },
+      "draught_chain_2(draught2)": {
+       "min_signed_m": 0.2714,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        -0.006,
+        0.253,
+        0.666
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.7,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 16,
+       "worst_point_blender": [
+        -0.03,
+        1.239,
+        0.558
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.598,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        -0.007,
+        1.048,
+        0.3
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      -0.012
+     ]
+    },
+    "team_plough": {
+     "frames_sampled": 31,
+     "frame_step": 2,
+     "gear_vs_animals": {
+      "yoke+bows(oxL_spine2)": {
+       "min_signed_m": 0.0039,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.667,
+        -0.582,
+        0.874
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.2388,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 18,
+       "worst_point_blender": [
+        0.007,
+        -0.036,
+        0.737
+       ]
+      },
+      "draught_chain_2(draught2)": {
+       "min_signed_m": 0.269,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 22,
+       "worst_point_blender": [
+        -0.007,
+        0.252,
+        0.637
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.555,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.03,
+        1.239,
+        0.558
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.4056,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.007,
+        1.048,
+        0.3
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      -0.012
+     ]
+    },
+    "team_rest": {
+     "frames_sampled": 21,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "yoke+bows(oxL_spine2)": {
+       "min_signed_m": 0.004,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 90,
+       "worst_point_blender": [
+        -0.667,
+        -0.582,
+        0.915
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.2389,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.007,
+        -0.031,
+        0.773
+       ]
+      },
+      "draught_chain_2(draught2)": {
+       "min_signed_m": 0.2723,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        -0.007,
+        0.253,
+        0.668
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.6999,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 18,
+       "worst_point_blender": [
+        0.03,
+        1.239,
+        0.558
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.6004,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.007,
+        1.048,
+        0.3
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      -0.012
+     ]
+    },
+    "team_turn_L": {
+     "frames_sampled": 91,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "yoke+bows(oxL_spine2)": {
+       "min_signed_m": 0.0039,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 264,
+       "worst_point_blender": [
+        3.539,
+        -2.579,
+        0.874
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.0229,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 432,
+       "worst_point_blender": [
+        2.674,
+        2.241,
+        0.578
+       ]
+      },
+      "draught_chain_2(draught2)": {
+       "min_signed_m": 0.0228,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 432,
+       "worst_point_blender": [
+        2.674,
+        2.241,
+        0.578
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.1266,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 408,
+       "worst_point_blender": [
+        2.151,
+        0.852,
+        0.543
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.0436,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 426,
+       "worst_point_blender": [
+        2.42,
+        1.465,
+        0.337
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      0.058
+     ]
+    },
+    "team_turn_R": {
+     "frames_sampled": 91,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "yoke+bows(oxL_spine2)": {
+       "min_signed_m": 0.0039,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 234,
+       "worst_point_blender": [
+        -2.243,
+        -2.639,
+        0.874
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.022,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 432,
+       "worst_point_blender": [
+        -2.674,
+        2.241,
+        0.578
+       ]
+      },
+      "draught_chain_2(draught2)": {
+       "min_signed_m": 0.0219,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 432,
+       "worst_point_blender": [
+        -2.674,
+        2.241,
+        0.578
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.1266,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 408,
+       "worst_point_blender": [
+        -2.151,
+        0.852,
+        0.543
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.0435,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 426,
+       "worst_point_blender": [
+        -2.42,
+        1.465,
+        0.337
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      0.058
+     ]
+    }
+   },
+   "team_horse_plough.glb": {
+    "team_idle": {
+     "frames_sampled": 31,
+     "frame_step": 2,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        0.522,
+        -0.658,
+        0.989
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 16,
+       "worst_point_blender": [
+        -0.638,
+        -0.656,
+        0.985
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 40,
+       "worst_point_blender": [
+        0.577,
+        -1.299,
+        1.423
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 50,
+       "worst_point_blender": [
+        -0.583,
+        -1.256,
+        1.363
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0206,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 46,
+       "worst_point_blender": [
+        -0.513,
+        -1.229,
+        1.394
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        0.896,
+        0.406,
+        0.951
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 50,
+       "worst_point_blender": [
+        0.264,
+        0.406,
+        0.951
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        -0.264,
+        0.406,
+        0.951
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 50,
+       "worst_point_blender": [
+        -0.896,
+        0.406,
+        0.951
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4463,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4468,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        -0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5735,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        0.58,
+        1.434,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.8021,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.007,
+        1.454,
+        0.696
+       ]
+      },
+      "plough": {
+       "min_signed_m": 1.1719,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.03,
+        1.901,
+        0.602
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 1.1185,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.007,
+        1.723,
+        0.337
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      -0.012
+     ]
+    },
+    "team_plough": {
+     "frames_sampled": 31,
+     "frame_step": 2,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0143,
+       "verts_inside": 9,
+       "edges_piercing_max": 62,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        0.417,
+        -0.622,
+        0.987
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0142,
+       "verts_inside": 9,
+       "edges_piercing_max": 62,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        -0.417,
+        -0.622,
+        0.987
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        0.58,
+        -1.243,
+        1.323
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        -0.58,
+        -1.243,
+        1.323
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0208,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 16,
+       "worst_point_blender": [
+        -0.511,
+        -1.212,
+        1.316
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0863,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 10,
+       "worst_point_blender": [
+        0.895,
+        0.405,
+        0.94
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0874,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        0.265,
+        0.405,
+        0.937
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0874,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.265,
+        0.405,
+        0.937
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0863,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 10,
+       "worst_point_blender": [
+        -0.895,
+        0.405,
+        0.94
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4356,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4316,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5591,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.58,
+        1.434,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.7043,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.007,
+        1.454,
+        0.696
+       ]
+      },
+      "plough": {
+       "min_signed_m": 1.0791,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.03,
+        1.899,
+        0.558
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.9187,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 6,
+       "worst_point_blender": [
+        0.007,
+        1.708,
+        0.3
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      -0.012
+     ]
+    },
+    "team_rest": {
+     "frames_sampled": 21,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        0.519,
+        -0.657,
+        0.981
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.641,
+        -0.657,
+        0.981
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 54,
+       "worst_point_blender": [
+        0.58,
+        -1.188,
+        1.3
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 114,
+       "worst_point_blender": [
+        -0.58,
+        -1.174,
+        1.3
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0204,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.511,
+        -1.149,
+        1.313
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0868,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        0.895,
+        0.406,
+        0.946
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.1083,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        0.265,
+        0.407,
+        0.967
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.1066,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        -0.265,
+        0.407,
+        0.967
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0868,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.895,
+        0.406,
+        0.946
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4451,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 0,
+       "worst_point_blender": [
+        0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4444,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5717,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.58,
+        1.434,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.8042,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.007,
+        1.454,
+        0.696
+       ]
+      },
+      "plough": {
+       "min_signed_m": 1.1728,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.03,
+        1.901,
+        0.602
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 1.1189,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.007,
+        1.723,
+        0.337
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      -0.012
+     ]
+    },
+    "team_turn_L": {
+     "frames_sampled": 81,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0265,
+       "verts_inside": 9,
+       "edges_piercing_max": 62,
+       "worst_frame": 258,
+       "worst_point_blender": [
+        2.521,
+        -2.309,
+        0.994
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0221,
+       "verts_inside": 15,
+       "edges_piercing_max": 65,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        1.801,
+        -4.454,
+        0.969
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 102,
+       "worst_point_blender": [
+        1.312,
+        -3.969,
+        1.338
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 210,
+       "worst_point_blender": [
+        3.377,
+        -3.725,
+        1.313
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0201,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 414,
+       "worst_point_blender": [
+        3.462,
+        3.043,
+        1.359
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0626,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        1.044,
+        -2.988,
+        0.938
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0775,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        0.914,
+        -3.602,
+        0.938
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0449,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 186,
+       "worst_point_blender": [
+        1.209,
+        -4.271,
+        0.937
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0894,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 186,
+       "worst_point_blender": [
+        1.275,
+        -4.896,
+        0.933
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4363,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 228,
+       "worst_point_blender": [
+        0.964,
+        -4.129,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4324,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.757,
+        -2.267,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5599,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.814,
+        -2.155,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.6934,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 276,
+       "worst_point_blender": [
+        2.185,
+        -3.916,
+        0.299
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.4717,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 234,
+       "worst_point_blender": [
+        0.996,
+        -4.02,
+        0.595
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.1573,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 246,
+       "worst_point_blender": [
+        1.597,
+        -3.702,
+        0.225
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      0.058
+     ]
+    },
+    "team_turn_R": {
+     "frames_sampled": 81,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0224,
+       "verts_inside": 15,
+       "edges_piercing_max": 65,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        -1.801,
+        -4.454,
+        0.969
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0239,
+       "verts_inside": 9,
+       "edges_piercing_max": 61,
+       "worst_frame": 78,
+       "worst_point_blender": [
+        -0.641,
+        -2.978,
+        0.994
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 426,
+       "worst_point_blender": [
+        -3.532,
+        3.482,
+        1.307
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 234,
+       "worst_point_blender": [
+        -2.747,
+        -2.17,
+        1.336
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0201,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 414,
+       "worst_point_blender": [
+        -2.441,
+        3.043,
+        1.359
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0886,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 186,
+       "worst_point_blender": [
+        -1.275,
+        -4.896,
+        0.933
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0449,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 186,
+       "worst_point_blender": [
+        -1.209,
+        -4.271,
+        0.937
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0774,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        -0.914,
+        -3.602,
+        0.938
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0626,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        -1.044,
+        -2.988,
+        0.938
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4363,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 78,
+       "worst_point_blender": [
+        0.705,
+        -1.273,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4324,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 198,
+       "worst_point_blender": [
+        -0.38,
+        -3.767,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5599,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.222,
+        -1.633,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.6934,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 276,
+       "worst_point_blender": [
+        -2.185,
+        -3.916,
+        0.299
+       ]
+      },
+      "plough": {
+       "min_signed_m": 0.4691,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 234,
+       "worst_point_blender": [
+        -0.996,
+        -4.02,
+        0.595
+       ]
+      },
+      "forecarriage": {
+       "min_signed_m": 0.1573,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 246,
+       "worst_point_blender": [
+        -1.597,
+        -3.702,
+        0.225
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "plough": -0.0143,
+      "forecarriage": 0.225,
+      "wheel_L": 0.005,
+      "wheel_R": 0.005
+     },
+     "share_tip_z_range_m": [
+      -0.012,
+      0.058
+     ]
+    }
+   },
+   "team_horse_harrow.glb": {
+    "harrow_turn": {
+     "frames_sampled": 81,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0265,
+       "verts_inside": 9,
+       "edges_piercing_max": 62,
+       "worst_frame": 258,
+       "worst_point_blender": [
+        2.521,
+        -2.309,
+        0.994
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0221,
+       "verts_inside": 15,
+       "edges_piercing_max": 65,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        1.801,
+        -4.454,
+        0.969
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 102,
+       "worst_point_blender": [
+        1.312,
+        -3.969,
+        1.338
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 210,
+       "worst_point_blender": [
+        3.377,
+        -3.725,
+        1.313
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0201,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 414,
+       "worst_point_blender": [
+        3.462,
+        3.043,
+        1.359
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0626,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        1.044,
+        -2.988,
+        0.938
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0775,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 168,
+       "worst_point_blender": [
+        0.914,
+        -3.602,
+        0.938
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0449,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 186,
+       "worst_point_blender": [
+        1.209,
+        -4.271,
+        0.937
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0894,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 186,
+       "worst_point_blender": [
+        1.275,
+        -4.896,
+        0.933
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4363,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 228,
+       "worst_point_blender": [
+        0.964,
+        -4.129,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4324,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.757,
+        -2.267,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5599,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.814,
+        -2.155,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.6991,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 216,
+       "worst_point_blender": [
+        0.784,
+        -4.38,
+        0.503
+       ]
+      },
+      "harrow": {
+       "min_signed_m": 0.1397,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 228,
+       "worst_point_blender": [
+        1.128,
+        -3.517,
+        0.179
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "harrow": -0.04
+     }
+    },
+    "harrow_walk": {
+     "frames_sampled": 31,
+     "frame_step": 2,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0143,
+       "verts_inside": 9,
+       "edges_piercing_max": 62,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        0.417,
+        -0.622,
+        0.987
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0142,
+       "verts_inside": 9,
+       "edges_piercing_max": 62,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        -0.417,
+        -0.622,
+        0.987
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        0.58,
+        -1.243,
+        1.323
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        -0.58,
+        -1.243,
+        1.323
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0208,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 16,
+       "worst_point_blender": [
+        -0.511,
+        -1.212,
+        1.316
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0863,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 10,
+       "worst_point_blender": [
+        0.895,
+        0.405,
+        0.94
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0874,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        0.265,
+        0.405,
+        0.937
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0874,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.265,
+        0.405,
+        0.937
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0863,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 10,
+       "worst_point_blender": [
+        -0.895,
+        0.405,
+        0.94
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4356,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4316,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5591,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.58,
+        1.434,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.7051,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 4,
+       "worst_point_blender": [
+        -0.007,
+        1.456,
+        0.694
+       ]
+      },
+      "harrow": {
+       "min_signed_m": 1.1018,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 6,
+       "worst_point_blender": [
+        0.006,
+        1.914,
+        0.3
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "harrow": -0.04
+     }
+    },
+    "team_idle": {
+     "frames_sampled": 31,
+     "frame_step": 2,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 14,
+       "worst_point_blender": [
+        0.522,
+        -0.658,
+        0.989
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 16,
+       "worst_point_blender": [
+        -0.638,
+        -0.656,
+        0.985
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 40,
+       "worst_point_blender": [
+        0.577,
+        -1.299,
+        1.423
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 50,
+       "worst_point_blender": [
+        -0.583,
+        -1.256,
+        1.363
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0206,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 46,
+       "worst_point_blender": [
+        -0.513,
+        -1.229,
+        1.394
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        0.896,
+        0.406,
+        0.951
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 50,
+       "worst_point_blender": [
+        0.264,
+        0.406,
+        0.951
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 20,
+       "worst_point_blender": [
+        -0.264,
+        0.406,
+        0.951
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0866,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 50,
+       "worst_point_blender": [
+        -0.896,
+        0.406,
+        0.951
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4463,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4468,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        -0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5735,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        0.58,
+        1.434,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.8032,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.007,
+        1.456,
+        0.694
+       ]
+      },
+      "harrow": {
+       "min_signed_m": 1.2829,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 24,
+       "worst_point_blender": [
+        -0.006,
+        1.927,
+        0.333
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "harrow": -0.04
+     }
+    },
+    "team_rest": {
+     "frames_sampled": 21,
+     "frame_step": 6,
+     "gear_vs_animals": {
+      "collar+hames_L(hL_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        0.519,
+        -0.657,
+        0.981
+       ]
+      },
+      "collar+hames_R(hR_spine2)": {
+       "min_signed_m": -0.0054,
+       "verts_inside": 4,
+       "edges_piercing_max": 31,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.641,
+        -0.657,
+        0.981
+       ]
+      },
+      "bridle_L(hL_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 54,
+       "worst_point_blender": [
+        0.58,
+        -1.188,
+        1.3
+       ]
+      },
+      "bridle_R(hR_head)": {
+       "min_signed_m": -0.0347,
+       "verts_inside": 8,
+       "edges_piercing_max": 41,
+       "worst_frame": 114,
+       "worst_point_blender": [
+        -0.58,
+        -1.174,
+        1.3
+       ]
+      },
+      "coupling_rein": {
+       "min_signed_m": 0.0204,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 108,
+       "worst_point_blender": [
+        -0.511,
+        -1.149,
+        1.313
+       ]
+      },
+      "trace_LL": {
+       "min_signed_m": 0.0868,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        0.895,
+        0.406,
+        0.946
+       ]
+      },
+      "trace_LR": {
+       "min_signed_m": 0.1083,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        0.265,
+        0.407,
+        0.967
+       ]
+      },
+      "trace_RL": {
+       "min_signed_m": 0.1066,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 12,
+       "worst_point_blender": [
+        -0.265,
+        0.407,
+        0.967
+       ]
+      },
+      "trace_RR": {
+       "min_signed_m": 0.0868,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.895,
+        0.406,
+        0.946
+       ]
+      },
+      "singletree_L": {
+       "min_signed_m": 0.4451,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 0,
+       "worst_point_blender": [
+        0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "singletree_R": {
+       "min_signed_m": 0.4444,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.58,
+        1.308,
+        0.72
+       ]
+      },
+      "doubletree": {
+       "min_signed_m": 0.5717,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 42,
+       "worst_point_blender": [
+        -0.58,
+        1.434,
+        0.7
+       ]
+      },
+      "draught_pole": {
+       "min_signed_m": 0.8053,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.007,
+        1.456,
+        0.694
+       ]
+      },
+      "harrow": {
+       "min_signed_m": 1.2831,
+       "verts_inside": 0,
+       "edges_piercing_max": 0,
+       "worst_frame": 30,
+       "worst_point_blender": [
+        -0.006,
+        1.927,
+        0.333
+       ]
+      }
+     },
+     "lowest_vertex_z_per_part_m": {
+      "harrow": -0.04
+     }
+    }
+   }
+  },
+  "blender_people_on_team": {
+   "ox_plough": {
+    "kit_mouldboard_on_team_gear_max_m": 0.0,
+    "team_plough+plough_walk": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 0.0,
+      "R": 0.5
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0509,
+     "ploughman_vs_animals_min_signed_m": 3.3664,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 61,
+     "goad_tip_to_near_animal_surface_min_m": 0.0191,
+     "goad_mesh_vs_animals_min_signed_m": 0.012,
+     "goad_mesh_min_time_s": 0.967,
+     "goad_edges_piercing_animals_max": 0,
+     "goad_inside_frames_s": [],
+     "driver_body_vs_animals_min_signed_m": 0.1818,
+     "driver_lowest_shoe_z_m": -0.0,
+     "clips": {
+      "team": "team_plough",
+      "ploughman": "plough_walk",
+      "driver": "drive_lead",
+      "frame_step": 1
+     }
+    },
+    "team_idle+plough_hold": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 1.6,
+      "R": 1.6
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0529,
+     "ploughman_vs_animals_min_signed_m": 3.3986,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 61,
+     "clips": {
+      "team": "team_idle",
+      "ploughman": "plough_hold",
+      "driver": null,
+      "frame_step": 1
+     }
+    },
+    "team_turn_L+plough_turn": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 4.8,
+      "R": null
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0133,
+     "ploughman_vs_animals_min_signed_m": 3.0006,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 91,
+     "goad_tip_to_near_animal_surface_min_m": 0.0199,
+     "goad_mesh_vs_animals_min_signed_m": 0.0128,
+     "goad_mesh_min_time_s": null,
+     "goad_edges_piercing_animals_max": 0,
+     "goad_inside_frames_s": [],
+     "driver_body_vs_animals_min_signed_m": 0.1818,
+     "driver_lowest_shoe_z_m": -0.0,
+     "clips": {
+      "team": "team_turn_L",
+      "ploughman": "plough_turn",
+      "driver": "drive_turn",
+      "frame_step": 6
+     }
+    },
+    "team_turn_R+plough_turn_R": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": null,
+      "R": 5.8
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0136,
+     "ploughman_vs_animals_min_signed_m": 2.9923,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 91,
+     "goad_tip_to_near_animal_surface_min_m": 0.0199,
+     "goad_mesh_vs_animals_min_signed_m": 0.0128,
+     "goad_mesh_min_time_s": null,
+     "goad_edges_piercing_animals_max": 0,
+     "goad_inside_frames_s": [],
+     "driver_body_vs_animals_min_signed_m": 0.1646,
+     "driver_lowest_shoe_z_m": -0.0,
+     "clips": {
+      "team": "team_turn_R",
+      "ploughman": "plough_turn_R",
+      "driver": "drive_turn_R",
+      "frame_step": 6
+     }
+    },
+    "team_idle+plough_clean": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": -0.0174
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.1891
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 2.467,
+      "R": 0.667
+     },
+     "hand_edges_piercing_plough_max": 23,
+     "handle_hold_vs_team_handle_max_m": 0.4831,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0101,
+     "ploughman_vs_animals_min_signed_m": 3.1345,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 76,
+     "staff_prop_vs_mouldboard_min_signed_m": -0.0143,
+     "staff_prop_vs_mouldboard_verts_inside_max": 34,
+     "staff_prop_vs_mouldboard_min_time_s": 2.133,
+     "staff_prop_edges_piercing_mouldboard_max": 43,
+     "staff_prop_inside_frames_s": [
+      0.933,
+      1.0,
+      1.067,
+      1.133,
+      1.2,
+      1.533,
+      1.6,
+      1.667,
+      1.733,
+      1.8,
+      1.867,
+      1.933,
+      2.0,
+      2.067,
+      2.133,
+      2.467,
+      2.533,
+      2.6,
+      2.667,
+      2.733,
+      2.8,
+      2.867,
+      2.933,
+      3.267,
+      3.333,
+      3.4,
+      3.467,
+      3.8,
+      3.867,
+      3.933,
+      4.0,
+      4.067
+     ],
+     "staff_prop_vs_plough_min_signed_m_(0.9-4.1s)": -0.0143,
+     "clips": {
+      "team": "team_idle",
+      "ploughman": "plough_clean",
+      "driver": null,
+      "frame_step": 2
+     }
+    }
+   },
+   "horse_plough": {
+    "kit_mouldboard_on_team_gear_max_m": 0.0,
+    "team_plough+plough_walk": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 0.0,
+      "R": 0.5
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0509,
+     "ploughman_vs_animals_min_signed_m": 3.9634,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 61,
+     "goad_tip_to_near_animal_surface_min_m": 0.0374,
+     "goad_mesh_vs_animals_min_signed_m": 0.0302,
+     "goad_mesh_min_time_s": 0.867,
+     "goad_edges_piercing_animals_max": 0,
+     "goad_inside_frames_s": [],
+     "driver_body_vs_animals_min_signed_m": 0.3236,
+     "driver_lowest_shoe_z_m": -0.0,
+     "clips": {
+      "team": "team_plough",
+      "ploughman": "plough_walk",
+      "driver": "drive_lead",
+      "frame_step": 1
+     }
+    },
+    "team_idle+plough_hold": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 1.6,
+      "R": 1.6
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0529,
+     "ploughman_vs_animals_min_signed_m": 3.9642,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 61,
+     "clips": {
+      "team": "team_idle",
+      "ploughman": "plough_hold",
+      "driver": null,
+      "frame_step": 1
+     }
+    },
+    "team_turn_L+plough_turn_horse": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": null,
+      "R": null
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0141,
+     "ploughman_vs_animals_min_signed_m": 2.4549,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 81,
+     "goad_tip_to_near_animal_surface_min_m": 0.0761,
+     "goad_mesh_vs_animals_min_signed_m": 0.0699,
+     "goad_mesh_min_time_s": null,
+     "goad_edges_piercing_animals_max": 0,
+     "goad_inside_frames_s": [],
+     "driver_body_vs_animals_min_signed_m": 0.3245,
+     "driver_lowest_shoe_z_m": -0.0,
+     "clips": {
+      "team": "team_turn_L",
+      "ploughman": "plough_turn_horse",
+      "driver": "drive_turn_horse",
+      "frame_step": 6
+     }
+    },
+    "team_turn_R+plough_turn_R_horse": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.0003
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": null,
+      "R": null
+     },
+     "hand_edges_piercing_plough_max": 14,
+     "handle_hold_vs_team_handle_max_m": 0.0,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0143,
+     "ploughman_vs_animals_min_signed_m": 2.4598,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 81,
+     "goad_tip_to_near_animal_surface_min_m": 0.0857,
+     "goad_mesh_vs_animals_min_signed_m": 0.079,
+     "goad_mesh_min_time_s": null,
+     "goad_edges_piercing_animals_max": 0,
+     "goad_inside_frames_s": [],
+     "driver_body_vs_animals_min_signed_m": 0.3137,
+     "driver_lowest_shoe_z_m": -0.0,
+     "clips": {
+      "team": "team_turn_R",
+      "ploughman": "plough_turn_R_horse",
+      "driver": "drive_turn_R_horse",
+      "frame_step": 6
+     }
+    },
+    "team_idle+plough_clean": {
+     "hand_vs_plough_min_signed_m": {
+      "L": 0.0003,
+      "R": -0.0174
+     },
+     "hand_vs_plough_max_of_frame_min_m": {
+      "L": 0.0003,
+      "R": 0.1891
+     },
+     "hand_vs_plough_min_time_s": {
+      "L": 3.8,
+      "R": 0.667
+     },
+     "hand_edges_piercing_plough_max": 23,
+     "handle_hold_vs_team_handle_max_m": 0.4831,
+     "ploughman_other_body_vs_plough_min_signed_m": 0.0101,
+     "ploughman_vs_animals_min_signed_m": 3.5804,
+     "ploughman_lowest_shoe_z_m": -0.0,
+     "frames_sampled": 76,
+     "staff_prop_vs_mouldboard_min_signed_m": -0.0143,
+     "staff_prop_vs_mouldboard_verts_inside_max": 34,
+     "staff_prop_vs_mouldboard_min_time_s": 2.133,
+     "staff_prop_edges_piercing_mouldboard_max": 43,
+     "staff_prop_inside_frames_s": [
+      0.933,
+      1.0,
+      1.067,
+      1.133,
+      1.2,
+      1.533,
+      1.6,
+      1.667,
+      1.733,
+      1.8,
+      1.867,
+      1.933,
+      2.0,
+      2.067,
+      2.133,
+      2.467,
+      2.533,
+      2.6,
+      2.667,
+      2.733,
+      2.8,
+      2.867,
+      2.933,
+      3.267,
+      3.333,
+      3.4,
+      3.467,
+      3.8,
+      3.867,
+      3.933,
+      4.0,
+      4.067
+     ],
+     "staff_prop_vs_plough_min_signed_m_(0.9-4.1s)": -0.0143,
+     "clips": {
+      "team": "team_idle",
+      "ploughman": "plough_clean",
+      "driver": null,
+      "frame_step": 2
+     }
+    }
+   }
+  },
+  "props": {
+   "staff_tip_vs_design_max_m": 9.39e-07,
+   "clean_shoulder_to_staff_grip_m": 0.481,
+   "goad_touch_frame": 29,
+   "goad_tip_at_touch_vs_design_m": 1.33e-07,
+   "goad": {
+    "length_m": 1.45,
+    "grip_from_butt_m": 0.3
+   },
+   "staff_length_m": 1.02,
+   "materials_after_props": [
+    "body",
+    "garment"
+   ],
+   "images_after_props": [
+    "person_palette"
+   ],
+   "handle_hold_vs_track_plough_walk_max_pos_m": 3.1e-07,
+   "handle_hold_vs_track_plough_walk_max_rot_deg": 0.0
+  }
+ },
+ "reopen_reexport_identical": {
+  "harness_collar": true,
+  "harrow_frame": true,
+  "person_plough": true,
+  "plough_wheeled": true,
+  "team_horse_harrow": true,
+  "team_horse_plough": true,
+  "team_ox_plough": true,
+  "yoke_withers": true
+ },
+ "person_parity": {
+  "body_geometry_skin_identical": true,
+  "fixture_actions_preserved": true,
+  "materials_identical": true,
+  "palette_image_identical": true
+ },
+ "reference_ids": [
+  "MED-S3 rp. 3, 12",
+  "MED-L2 (lead)",
+  "MA11 (comparator image, attribution unverified, not copied)",
+  "MA14 (comparator image, not copied)"
+ ],
+ "fixture_hashes": {
+  "source/fixtures/ANIMAL-001/gen_animals.py": "b5f6b5f236cdb6c40b25b3475be0645cffa6a743896c69121abfe910a82f6d84",
+  "source/fixtures/LT-HORSE-001/gen_horse_lt.py": "03781338c45b75aa408bc31c6d0c1c08b6a0f3e202bd7629567f676ac9237837",
+  "source/fixtures/MED-PERSON-001/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "source/fixtures/MED-PERSON-001/palette_a.png": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee",
+  "source/fixtures/MED-PERSON-001/person_med_a.blend": "fab6ad689de11cb53b35c70e20370d99cb3b3da74525143ae3291399719dc916"
+ },
+ "parts_and_uncertainties": [
+  "E (later comparator, 1606): a plough and two harrows in one farmstead inventory; no form taken from it",
+  "E (model): one team per medium farmstead -> one team per rig, no four-pair team",
+  "R: every form — wheeled plough with forecarriage, coulter, share, right-hand mouldboard, handles, staff; harrow; withers yoke with bows; padded collar with hames, traces, whippletrees; bridles",
+  "R: speed 1.0079 m/s, gait, headland turn paths (18 s ox / 16 s horse), furrow offset 2.95 m, share depth 1.2 cm below the surface in the stand-in ground and lift +5.8 cm in turns",
+  "R: beam 2.61 m (brief 2.6 m), handles 1.18 m path length (brief 1.0 m); grips at 0.91 m, 3 cm above the stand-in hip joint",
+  "F: ploughman and driver roles and placement (driver at the near leader's head with a goad)",
+  "Open question (research §9 q. 4): plough type, harness and team composition around 1320 in the Kolín lowland"
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "what": "ANIMAL-001 r001 gen_animals.py",
+   "how": "executed unchanged as a library (cattle mesh, rig, weights, coat)",
+   "licence": "private project material"
+  },
+  {
+   "what": "LT-HORSE-001 r001 gen_horse_lt.py",
+   "how": "executed unchanged as a library (horse_lt_tall mesh, rig, weights, coat)",
+   "licence": "private project material"
+  },
+  {
+   "what": "MED-PERSON-001 r001 person_med_a.blend, palette_a.png, gen_person_r002.py",
+   "how": "byte-identical copies; new clips keyed with the unchanged pose solver",
+   "licence": "private project material"
+  }
+ ],
+ "deviations": [
+  "Extra clips beyond the brief: plough_hold, plough_start, plough_stop, plough_turn_R, plough_turn_horse, plough_turn_R_horse, plough_enter, plough_exit, drive_enter, drive_exit, drive_turn, drive_turn_R, drive_turn_horse, drive_turn_R_horse",
+  "Extra anchors: ploughman_root, hitch, draught_ring, collar_L/R, harrow_center, trace_ring, yoke_seat_L/R; on the person handle_hold_L/R, staff_tip, goad_tip, goad_hold",
+  "Turn clips carry root motion on bone 'team' (end transform per clip); the in-place loops do not",
+  "person_plough.glb carries the five MED-PERSON-001 actions unchanged plus the new clips",
+  "Staff and goad are separate props toggled game-side (person_report.json prop_visibility)",
+  "Field strips are flat labelled stand-ins (MED-FIELD-001 not available)",
+  "Ox draught chain is two stretched bones (draught, draught2); in the turns it bends round the inner ox (solved bend point, not a chain simulation)"
+ ],
+ "godot_import": {
+  "recommended_configuration": "B",
+  "configuration_B": "PATH:AnimationPlayer optimizer/enabled=false; loop modes set per clip (source/godot/set_import.py)",
+  "why": "with the default optimizer (configuration A) the ploughman's hand-to-handle error in turns grows to 19.6 mm versus 0.0029 mm in B",
+  "loop_modes": {
+   "person_plough": {
+    "carry_walk": 1,
+    "drive_enter": 0,
+    "drive_exit": 0,
+    "drive_lead": 1,
+    "drive_turn": 0,
+    "drive_turn_R": 0,
+    "drive_turn_R_horse": 0,
+    "drive_turn_horse": 0,
+    "idle": 1,
+    "plough_clean": 0,
+    "plough_enter": 0,
+    "plough_exit": 0,
+    "plough_hold": 1,
+    "plough_start": 0,
+    "plough_stop": 0,
+    "plough_turn": 0,
+    "plough_turn_R": 0,
+    "plough_turn_R_horse": 0,
+    "plough_turn_horse": 0,
+    "plough_walk": 1,
+    "rest": 1,
+    "walk": 1,
+    "work": 1
+   },
+   "team_horse_harrow": {
+    "harrow_turn": 0,
+    "harrow_walk": 1,
+    "team_idle": 1,
+    "team_rest": 1
+   },
+   "team_horse_plough": {
+    "team_idle": 1,
+    "team_plough": 1,
+    "team_rest": 1,
+    "team_turn_L": 0,
+    "team_turn_R": 0
+   },
+   "team_ox_plough": {
+    "team_idle": 1,
+    "team_plough": 1,
+    "team_rest": 1,
+    "team_turn_L": 0,
+    "team_turn_R": 0
+   }
+  },
+  "files": "checks/godot_*.glb.import.txt"
+ },
+ "prop_visibility": {
+  "Staff_prop": "show only in plough_clean between 0.9 s and 4.1 s, and hide the team GLB's Staff node for the same interval (both coincide at the swap times)",
+  "Goad_prop": "show only in drive_lead / drive_enter / drive_exit / drive_turn*"
+ }
+}

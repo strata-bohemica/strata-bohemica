@@ -1,0 +1,1090 @@
+{
+  "example_only": false,
+  "spec_version": "1.0",
+  "asset_id": "MED-PERSON-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "MED-PERSON-001 r001 — high medieval villager appearance on the exact PERSON r002 rig (art/briefs/medieval-batch2/MED-PERSON-001.md, high medieval batch 2 proposal, around 1320; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, person metadata spec 1.0 as the brief requires)",
+  "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller; model identity as stated by the dispatching harness) for the Bronze Bohemia project",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, re-import check) with Khronos glTF Blender I/O (GLB export)",
+    "4.5.1-stable (official) (headless import; windowed state checks and GPU captures, gl_compatibility / opengl3, adapter Apple M1 Pro)",
+    "Python 3.9.6 + NumPy (independent GLB parser, skinning evaluator, crossing test), Pillow",
+    "FFmpeg (MP4)"
+  ],
+  "model": "model.glb",
+  "model_sha256": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+  "model_note": "model.glb is byte-identical to models/person_med_a.glb (default 'tunic and hose' silhouette)",
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "floor point between the feet (0,0,0); root node PERSON_rig stores no transform (identity), as in PERSON r002",
+  "export_bounds_m": {
+    "width": 0.6069,
+    "height": 1.7,
+    "depth": 0.414
+  },
+  "export_bounds_note": "bind pose, GLB POSITION accessors of model.glb (= person_med_a); every model's bounds are in `models`",
+  "physical_dimensions_m": {
+    "width": null,
+    "height": null,
+    "depth": null
+  },
+  "scale_basis": "project_fit",
+  "scale_note": "fixed PERSON r002 body (1.70 m; bob and veil crown = r002 hair crown); no medieval stature data inspected; child/elder bodies are PERSON-VAR-001",
+  "historical_status": "provisional_reconstruction",
+  "triangles": 2288,
+  "triangles_per_material": {
+    "body": 856,
+    "garment": 1432
+  },
+  "vertices_exported": 1619,
+  "materials": 2,
+  "material_details": [
+    {
+      "name": "body",
+      "doubleSided": "absent",
+      "alphaMode": "absent",
+      "godot_import": "CULL_BACK",
+      "use": "skin, hair, braids, beard and moustache"
+    },
+    {
+      "name": "garment",
+      "doubleSided": "absent",
+      "alphaMode": "absent",
+      "godot_import": "CULL_BACK",
+      "use": "tunic/gown incl. long sleeves, cuff and hem linings, girdle band (non-metal), linen shirt edge (a), veil (b), hose, shoes"
+    }
+  ],
+  "gltf_extensions": [],
+  "textures": [
+    {
+      "model": "person_med_a",
+      "name": "palette_a",
+      "file": "source/palette_a.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_med_b",
+      "name": "palette_b",
+      "file": "source/palette_b.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_med_c",
+      "name": "palette_c",
+      "file": "source/palette_c.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_med_d",
+      "name": "palette_d",
+      "file": "source/palette_d.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    }
+  ],
+  "skeleton": {
+    "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "clavicle.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "fingers.L",
+      "clavicle.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "fingers.R",
+      "neck",
+      "head",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "deforming_bones": 23,
+    "max_weights_per_vertex": 4,
+    "parity_with_r002": "23 joints (order, names, bind TRS, hierarchy), inverse bind matrices, root and carry_anchor identical; only additions are the 6 attachment empties (checks/parity_r002_*.json)"
+  },
+  "anchors": {
+    "carry_anchor": {
+      "parent_bone": "hand.R",
+      "local_translation_m_gltf": [
+        0.2235044538974762,
+        -0.1527375727891922,
+        -0.06773355603218079
+      ],
+      "local_rotation_xyzw_gltf": [
+        0.04663475975394249,
+        0.08431489765644073,
+        -0.05528111010789871,
+        0.9938109517097473
+      ],
+      "unchanged_from_r002": true,
+      "pot_adapter_rule": "unchanged r002 rule: POT-001 under carry_anchor at translation(0, 0.25, 0) x inverse(pot carry_grip local transform); 0.25 m lift is GAME-FIT",
+      "measured_contact_all_models": {
+        "person_med_a": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324,
+          "pot_base_gap_above_head_top_any_material_m": [
+            0.008,
+            0.008
+          ]
+        },
+        "person_med_b": {
+          "pot_base_gap_above_hair_m": [
+            0.018,
+            0.018
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324,
+          "pot_base_gap_above_head_top_any_material_m": [
+            0.008,
+            0.008
+          ]
+        },
+        "person_med_c": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324,
+          "pot_base_gap_above_head_top_any_material_m": [
+            0.008,
+            0.008
+          ]
+        },
+        "person_med_d": {
+          "pot_base_gap_above_hair_m": [
+            0.018,
+            0.018
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324,
+          "pot_base_gap_above_head_top_any_material_m": [
+            0.008,
+            0.008
+          ]
+        }
+      },
+      "measured_contact_b_veil_off": {
+        "pot_base_gap_above_head_top_any_material_m": [
+          0.008,
+          0.008
+        ]
+      },
+      "contact_note": "pot_base_gap_above_hair_m is r002's unchanged metric (head vertices of the body material); in b/d it measures the hair tucked 10 mm lower under the veil. pot_base_gap_above_head_top_any_material_m (source/carry_headtop_check.py) includes the veil (crown = r002 hair crown 1.700 m) and, with veil_off, the full hair shell. MED-POTTERY-001 `pitcher` is not merged and was not tested.",
+      "valid_in_clips": [
+        "carry_walk"
+      ]
+    },
+    "head_wear": {
+      "use": "hood, brimmed hat, veil variants (MED-DRESSACC-001); at the crown, on the r002 hair crown / veil crown (1.700 m)",
+      "silhouette_a": {
+        "parent_bone": "head",
+        "local_translation_m_gltf": [
+          0,
+          0.2,
+          -0.009
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.7, -0.004)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "silhouette_b": {
+        "parent_bone": "head",
+        "local_translation_m_gltf": [
+          0,
+          0.2,
+          -0.009
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.7, -0.004)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "head_wear",
+      "godot_parent": "BoneAttachment3D (bone head)"
+    },
+    "belt_front": {
+      "use": "purse (MED-DRESSACC-001, MED-EXCHANGE-001); on the girdle surface at the front",
+      "silhouette_a": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0,
+          0.098,
+          0.126
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 0.998, 0.126)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "silhouette_b": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0,
+          0.098,
+          0.124
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 0.998, 0.124)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_front",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "belt_side.R": {
+      "use": "knife sheath, keys, spindle tuck; on the girdle surface at the right hip",
+      "silhouette_a": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          -0.164,
+          0.098,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(-0.164, 0.998, 0.0)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "silhouette_b": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          -0.162,
+          0.098,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(-0.162, 0.998, 0.0)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_side_R",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "belt_side.L": {
+      "use": "knife sheath, keys, spindle tuck; on the girdle surface at the left hip",
+      "silhouette_a": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0.164,
+          0.098,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.164, 0.998, 0.0)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "silhouette_b": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0.162,
+          0.098,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.162, 0.998, 0.0)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_side_L",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "shoulder_cape": {
+      "use": "hood cape (winter); base of the neck at shoulder height",
+      "silhouette_a": {
+        "parent_bone": "chest",
+        "local_translation_m_gltf": [
+          0,
+          0.27,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.44, 0.0)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "silhouette_b": {
+        "parent_bone": "chest",
+        "local_translation_m_gltf": [
+          0,
+          0.27,
+          0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.44, 0.0)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "shoulder_cape",
+      "godot_parent": "BoneAttachment3D (bone chest)"
+    },
+    "waist_tuck": {
+      "use": "hitched-up hem for fieldwork (alternative to the hem_hitched shape key); lower edge of the girdle at the front",
+      "silhouette_a": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0,
+          0.086,
+          0.126
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 0.986, 0.126)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "silhouette_b": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0,
+          0.086,
+          0.124
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 0.986, 0.124)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "waist_tuck",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    }
+  },
+  "anchor_conventions": "Attachment empties are the only hierarchy additions. In bind pose every node is world-aligned (+Y up, +Z front), so a prop modelled +Z-front attaches without rotation. head_wear: crown point (0, 1.700, -0.004) on the r002 hair crown = veil crown; a hat or hood is modelled hanging down from it. belt_front / belt_side.*: 4 mm outside the girdle band surface at its mid-height (0.998 m), front and hips; waist_tuck: same front point at the girdle's lower edge (0.986 m); shoulder_cape: neck base at 1.440 m. Girdle radii differ by 2 mm between a and b, so belt node positions differ by 2 mm; c/d use the a/b positions. Godot replaces '.' in node names with '_' (belt_side_R, belt_side_L).",
+  "animations": [
+    {
+      "name": "carry_walk",
+      "duration_s": 1,
+      "fps": 30,
+      "keys": 31,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.078 deg",
+      "sole_min_y_mm": {
+        "person_med_a": -0.359,
+        "person_med_b": -0.359,
+        "person_med_c": -0.359,
+        "person_med_d": -0.359
+      }
+    },
+    {
+      "name": "idle",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.055 deg",
+      "sole_min_y_mm": {
+        "person_med_a": -0.002,
+        "person_med_b": -0.002,
+        "person_med_c": -0.002,
+        "person_med_d": -0.002
+      }
+    },
+    {
+      "name": "rest",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.034 deg",
+      "sole_min_y_mm": {
+        "person_med_a": -0.0,
+        "person_med_b": -0.0,
+        "person_med_c": -0.0,
+        "person_med_d": -0.0
+      }
+    },
+    {
+      "name": "walk",
+      "duration_s": 1,
+      "fps": 30,
+      "keys": 31,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.040 deg",
+      "sole_min_y_mm": {
+        "person_med_a": -0.383,
+        "person_med_b": -0.383,
+        "person_med_c": -0.383,
+        "person_med_d": -0.383
+      }
+    },
+    {
+      "name": "work",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.047 deg",
+      "sole_min_y_mm": {
+        "person_med_a": -0.002,
+        "person_med_b": -0.002,
+        "person_med_c": -0.002,
+        "person_med_d": -0.002
+      }
+    }
+  ],
+  "animation_notes": [
+    "The five r002 clips are byte-identical (key times, values, interpolation) in all four models; root is never animated; no clip animates the morph weights.",
+    "glTF has no loop flag. Godot import (checks/person_med_a.glb.import.recommended.txt): settings/loop_mode = 1 for all five clips and nodes/PATH:AnimationPlayer/optimizer/enabled = false (same as r002). Verified LOOP_LINEAR x5 and wrap after 1.25 x length in every model."
+  ],
+  "models": [
+    {
+      "path": "models/person_med_a.glb",
+      "sha256": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+      "bytes": 450276,
+      "silhouette": "tunic and hose (knee-length wool tunic, long sleeves slightly wide at the cuff, girdled and pouched over a leather girdle; close hose; low leather shoes with a slight point; bobbed hair to the ears, short beard)",
+      "palette": "source/palette_a.png",
+      "bounds_m": {
+        "min": [
+          -0.3035,
+          0,
+          -0.201
+        ],
+        "max": [
+          0.3035,
+          1.7,
+          0.213
+        ],
+        "width": 0.6069,
+        "height": 1.7,
+        "depth": 0.414
+      },
+      "triangles": 2288,
+      "triangles_per_material": {
+        "body": 856,
+        "garment": 1432
+      },
+      "vertices": 1619,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_a",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "head_wear",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "shoulder_cape",
+        "waist_tuck"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "shape_keys": [
+        {
+          "name": "hem_hitched",
+          "default_weight": 0,
+          "moved_vertices": 154,
+          "max_displacement_m": 0.2654,
+          "bind_bounds_at_weight_1_m": {
+            "min": [
+              -0.3035,
+              0.0,
+              -0.1968
+            ],
+            "max": [
+              0.3035,
+              1.7,
+              0.213
+            ],
+            "width": 0.6069,
+            "height": 1.7,
+            "depth": 0.4098
+          }
+        }
+      ],
+      "budget_ok": true,
+      "same_mesh_as": null,
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_med_b.glb",
+      "sha256": "afa9d0b9190995fd9cd3e719ea914a87998468239c018b4b49851caa0f7c5366",
+      "bytes": 504496,
+      "silhouette": "gown and veil (ankle-length girdled gown with long fitted sleeves; linen veil over the head falling to the shoulders; hose; low leather shoes; hair and two braids under the veil, shown by veil_off)",
+      "palette": "source/palette_b.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.3245
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.3245
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.6489
+      },
+      "triangles": 2492,
+      "triangles_per_material": {
+        "body": 820,
+        "garment": 1672
+      },
+      "vertices": 1752,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_b",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "head_wear",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "shoulder_cape",
+        "waist_tuck"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "shape_keys": [
+        {
+          "name": "hem_hitched",
+          "default_weight": 0,
+          "moved_vertices": 176,
+          "max_displacement_m": 0.4352,
+          "bind_bounds_at_weight_1_m": {
+            "min": [
+              -0.3023,
+              0.0,
+              -0.2977
+            ],
+            "max": [
+              0.3023,
+              1.7,
+              0.2306
+            ],
+            "width": 0.6045,
+            "height": 1.7,
+            "depth": 0.5284
+          }
+        },
+        {
+          "name": "veil_off",
+          "default_weight": 0,
+          "moved_vertices": 392,
+          "max_displacement_m": 0.3869,
+          "bind_bounds_at_weight_1_m": {
+            "min": [
+              -0.3023,
+              0.0,
+              -0.3245
+            ],
+            "max": [
+              0.3023,
+              1.7,
+              0.3245
+            ],
+            "width": 0.6045,
+            "height": 1.7,
+            "depth": 0.6489
+          }
+        }
+      ],
+      "budget_ok": true,
+      "same_mesh_as": null,
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_med_c.glb",
+      "sha256": "a439c27814ef44773d894e4a039184dd92510449e42c7b6085d5788d5a68e068",
+      "bytes": 450212,
+      "silhouette": "tunic and hose (knee-length wool tunic, long sleeves slightly wide at the cuff, girdled and pouched over a leather girdle; close hose; low leather shoes with a slight point; bobbed hair to the ears, short beard)",
+      "palette": "source/palette_c.png",
+      "bounds_m": {
+        "min": [
+          -0.3035,
+          0,
+          -0.201
+        ],
+        "max": [
+          0.3035,
+          1.7,
+          0.213
+        ],
+        "width": 0.6069,
+        "height": 1.7,
+        "depth": 0.414
+      },
+      "triangles": 2288,
+      "triangles_per_material": {
+        "body": 856,
+        "garment": 1432
+      },
+      "vertices": 1619,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_c",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "head_wear",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "shoulder_cape",
+        "waist_tuck"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "shape_keys": [
+        {
+          "name": "hem_hitched",
+          "default_weight": 0,
+          "moved_vertices": 154,
+          "max_displacement_m": 0.2654,
+          "bind_bounds_at_weight_1_m": {
+            "min": [
+              -0.3035,
+              0.0,
+              -0.1968
+            ],
+            "max": [
+              0.3035,
+              1.7,
+              0.213
+            ],
+            "width": 0.6069,
+            "height": 1.7,
+            "depth": 0.4098
+          }
+        }
+      ],
+      "budget_ok": true,
+      "same_mesh_as": "person_med_a",
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_med_d.glb",
+      "sha256": "5dbb757408d381e359d2c1959b96625c5ead5324f858a4872a869ae61e42be1e",
+      "bytes": 504488,
+      "silhouette": "gown and veil (ankle-length girdled gown with long fitted sleeves; linen veil over the head falling to the shoulders; hose; low leather shoes; hair and two braids under the veil, shown by veil_off)",
+      "palette": "source/palette_d.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.3245
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.3245
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.6489
+      },
+      "triangles": 2492,
+      "triangles_per_material": {
+        "body": 820,
+        "garment": 1672
+      },
+      "vertices": 1752,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_d",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "head_wear",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "shoulder_cape",
+        "waist_tuck"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "shape_keys": [
+        {
+          "name": "hem_hitched",
+          "default_weight": 0,
+          "moved_vertices": 176,
+          "max_displacement_m": 0.4352,
+          "bind_bounds_at_weight_1_m": {
+            "min": [
+              -0.3023,
+              0.0,
+              -0.2977
+            ],
+            "max": [
+              0.3023,
+              1.7,
+              0.2306
+            ],
+            "width": 0.6045,
+            "height": 1.7,
+            "depth": 0.5284
+          }
+        },
+        {
+          "name": "veil_off",
+          "default_weight": 0,
+          "moved_vertices": 392,
+          "max_displacement_m": 0.3869,
+          "bind_bounds_at_weight_1_m": {
+            "min": [
+              -0.3023,
+              0.0,
+              -0.3245
+            ],
+            "max": [
+              0.3023,
+              1.7,
+              0.3245
+            ],
+            "width": 0.6045,
+            "height": 1.7,
+            "depth": 0.6489
+          }
+        }
+      ],
+      "budget_ok": true,
+      "same_mesh_as": "person_med_b",
+      "parity_with_r002": "no unintended differences"
+    }
+  ],
+  "dress_silhouette_delivery": "Silhouette b ('gown and veil') is a second skinned model sharing the rig (person_med_b.glb), not a shape key of a: tunic/hose with bob and beard and gown/veil with braids need different topology. Within each model, shape keys (glTF morph targets, default weight 0, never animated): hem_hitched (a and b: hem gathered up into the girdle for fieldwork) and veil_off (b only: the veil folds into the head and two long braids hang over the shoulders, for girls; basis = married woman with veil). person_med_c/_d reuse the a/b meshes and shape keys byte-for-byte with palettes c/d (checks/variant_check.json). Beard by palette: a brown short beard, c fair stubble.",
+  "shape_key_usage": "Godot: MeshInstance3D.set_blend_shape_value(find_blend_shape_by_name('hem_hitched' | 'veil_off'), 1.0). Values between 0 and 1 are not designed states (use 0 or 1).",
+  "budget": {
+    "per_model_limit": "<= 2500 tris, <= 2 materials, one 256x256 palette",
+    "per_model": {
+      "models/person_med_a.glb": 2288,
+      "models/person_med_b.glb": 2492,
+      "models/person_med_c.glb": 2288,
+      "models/person_med_d.glb": 2492
+    },
+    "unique_meshes": 2,
+    "unique_materials_per_model": 2,
+    "unique_textures_all_models": 4,
+    "village_demo_instances": "4 medieval villagers + PERSON r002 fixture = 11612 instantiated character triangles",
+    "shape_keys_add_no_triangles": true
+  },
+  "contacts": {
+    "sole_min_y_mm_all_clips_all_models": -0.383,
+    "garment_crossing_worst_mm": {
+      "a": {
+        "legs_vs_skirt (walk, carry_walk)": 0.0,
+        "hem_vs_shins (walk, carry_walk)": 0.0,
+        "legs_vs_skirt (all clips)": 0.0,
+        "arms_vs_pouch (work)": 0.0,
+        "arms_vs_pouch (all clips)": 23.11,
+        "forearms_vs_torso (all clips)": 0.0,
+        "forearms_vs_skirt (all clips)": 0.0,
+        "hair_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 443.81
+      },
+      "b": {
+        "legs_vs_skirt (walk, carry_walk)": 0.0,
+        "hem_vs_shins (walk, carry_walk)": 0.0,
+        "legs_vs_skirt (all clips)": 0.0,
+        "arms_vs_girdle (work)": 0.0,
+        "arms_vs_girdle (all clips)": 5.72,
+        "veil_vs_shoulders (work, rest)": 0.0,
+        "veil_vs_shoulders (all clips)": 0.0,
+        "veil_vs_head (all clips)": 0.0,
+        "forearms_vs_torso (all clips)": 2.81,
+        "forearms_vs_skirt (all clips)": 0.0,
+        "hair_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 43.16
+      },
+      "a_hem_hitched": {
+        "legs_vs_skirt (walk, carry_walk)": 0.0,
+        "hem_vs_shins (walk, carry_walk)": 0.0,
+        "legs_vs_skirt (all clips)": 0.0,
+        "arms_vs_pouch (work)": 0.0,
+        "arms_vs_pouch (all clips)": 23.11,
+        "forearms_vs_torso (all clips)": 0.0,
+        "forearms_vs_skirt (all clips)": 33.15,
+        "hair_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 537.16
+      },
+      "b_hem_hitched": {
+        "legs_vs_skirt (walk, carry_walk)": 0.0,
+        "hem_vs_shins (walk, carry_walk)": 0.0,
+        "legs_vs_skirt (all clips)": 0.0,
+        "arms_vs_girdle (work)": 0.0,
+        "arms_vs_girdle (all clips)": 5.72,
+        "veil_vs_shoulders (work, rest)": 0.0,
+        "veil_vs_shoulders (all clips)": 0.0,
+        "veil_vs_head (all clips)": 0.0,
+        "forearms_vs_torso (all clips)": 2.81,
+        "forearms_vs_skirt (all clips)": 29.48,
+        "hair_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 280.77
+      },
+      "b_veil_off": {
+        "legs_vs_skirt (walk, carry_walk)": 0.0,
+        "hem_vs_shins (walk, carry_walk)": 0.0,
+        "legs_vs_skirt (all clips)": 0.0,
+        "arms_vs_girdle (work)": 0.0,
+        "arms_vs_girdle (all clips)": 5.72,
+        "veil_off_hidden (all clips)": 0.0,
+        "arms_vs_braids (all clips)": 0.0,
+        "forearms_vs_torso (all clips)": 2.81,
+        "forearms_vs_skirt (all clips)": 0.0,
+        "hair_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 43.16
+      },
+      "b_hem_hitched_veil_off": {
+        "legs_vs_skirt (walk, carry_walk)": 0.0,
+        "hem_vs_shins (walk, carry_walk)": 0.0,
+        "legs_vs_skirt (all clips)": 0.0,
+        "arms_vs_girdle (work)": 0.0,
+        "arms_vs_girdle (all clips)": 5.72,
+        "veil_off_hidden (all clips)": 0.0,
+        "arms_vs_braids (all clips)": 0.0,
+        "forearms_vs_torso (all clips)": 2.81,
+        "forearms_vs_skirt (all clips)": 29.48,
+        "hair_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 280.77
+      }
+    },
+    "method": "edge/triangle crossings of the skinned GLB parts at 16 samples per clip and at every key plus midpoints (source/garment_check.py)"
+  },
+  "reference_ids": [
+    "MED-B6",
+    "MED-B13",
+    "MED-B14",
+    "MED-S2",
+    "MED-B3"
+  ],
+  "reference_locators": {
+    "MED-B6": "Blažková-Dubská 2008, review of Březinová 2007, Archeologické rozhledy 60: p. 164 (285 textiles of the 13th-15th c. from the Czech lands, dominated by fulled and unfulled wool; linen survives badly; silk only at richer sites) — via review",
+    "MED-B13": "Hoch – Staněk 2015, Archaeologia historica 40(2): abstract (nearly 300 leather finds from Brno cesspits, almost all shoe parts, 13th-15th c.; Moravian town comparator)",
+    "MED-B14": "Velislav Bible, Prague NK XXIII.C.124, fols. 185r (MB01: knee-length tunics pouched over a girdle, close hose, one pair green, pointed low shoes, bobbed hair, some beards; a woman in a long gown with a head veil) and 182r (MB02: short belted tunics); elite Prague manuscript, date c. 1340 is a lead (L); Commons scans",
+    "MED-S2": "Klápště 2016, Archeologické rozhledy 68: p. 128 (large S-shaped temple rings in local churchyards, mid-12th to mid-13th c.: not part of the 1320 look)",
+    "MED-B3": "Suchomasty: p. 115 (brass ring buckle with pin, Ø 3 cm) — context only; fittings are MED-DRESSACC-001",
+    "note": "No Bohemian village textile, garment or dress find was inspected. The Velislav Bible is an elite Prague manuscript of about 1340 (date L). Manuscript drawings are comparators, not measurements; no pixels were copied into textures."
+  },
+  "parts_and_uncertainties": [
+    {
+      "part": "rig, body proportions, 1.70 m, clips, carry_anchor",
+      "status": "R (unchanged PERSON r002)"
+    },
+    {
+      "part": "wool as the main garment fibre",
+      "status": "E that surviving 13th-15th c. textiles are mostly wool (MED-B6 p. 164); R which garment uses which fibre (tunic/gown/hose wool, veil and shirt edge linen)"
+    },
+    {
+      "part": "knee-length tunic pouched over a girdle, close hose, pointed low shoes, bobbed hair, beards; long gown and head veil",
+      "status": "E as drawn in an elite Prague manuscript c. 1340 (MED-B14 fols. 182r, 185r; L date); R for village dress around 1320, cut, lengths and fit"
+    },
+    {
+      "part": "leather shoes",
+      "status": "E for leather shoes in a Moravian town (MED-B13 abstract); R for shoe shape (low, slight point) and village use"
+    },
+    {
+      "part": "colours (undyed grey-brown, grey, dark brown; one muted accent per figure: green hose on a, woad-blue gown on b, madder red-brown tunic on c, weld-yellow girdle on d; off-white linen veil and shirt edge)",
+      "status": "R; no peasant dye evidence inspected; no embroidery, stripes, checks or heraldic colours"
+    },
+    {
+      "part": "veil for married women, braids for girls (veil_off), hem hitched for fieldwork",
+      "status": "R (research §4.1 design choice)"
+    },
+    {
+      "part": "no temple rings",
+      "status": "E that large S-shaped temple rings belong to the mid-12th to mid-13th c. (MED-S2 p. 128)"
+    },
+    {
+      "part": "sex/role/age/marital status of a given villager",
+      "status": "F"
+    },
+    {
+      "part": "attachment-node positions",
+      "status": "R game-fit; girdle fittings, purse, knife, hood, hats come from MED-DRESSACC-001 / MED-IRONKIT-001"
+    },
+    {
+      "part": "gown skinning (shin follow, hem flare)",
+      "status": "R animation-fit, measured against leg crossings (fit tables from SLAV-PERSON-001 r001, re-measured)"
+    }
+  ],
+  "own_work_license": "Not selected. Original project work; no licence granted. The project owner decides.",
+  "incorporated_resources": [],
+  "fixtures_used_not_incorporated": [
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (f2be7a0f…4706)",
+      "use": "parity baseline, 1.70 m fixture in previews"
+    },
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py (61b95fd8…2928)",
+      "use": "copied unchanged as source/gen_person_r002.py; executed for rig/clips/anchor"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb (9ea20160…20a0)",
+      "use": "carry contact and previews"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb (14be154b…c88a)",
+      "use": "village-angle scale only (MED-FARMHOUSE-001 not merged); not a medieval house"
+    },
+    {
+      "file": "NEO-, EBA-, LT- and SLAV-PERSON-001 r001 models/person_*_a.glb and person_*_b.glb from their unmerged PR branches (origin/art/neo-person-001-r001@fb789d60, origin/art/eba-person-001-r001@fded89f6, origin/art/lt-person-001-r001@6ba3a730, origin/art/slav-person-001-r001@0ea85e59)",
+      "use": "ortho-16 side-by-side comparison only (read-only); SLAV-PERSON-001's check/preview scripts and ankle-length dress fit table were adapted and re-measured"
+    }
+  ],
+  "deviations": [
+    "Metadata follows templates/person-asset.json spec 1.0 as the brief requires for PERSON jobs; a `models` list with kit-style per-GLB fields is added.",
+    "Silhouette b is a second model sharing the rig; hem_hitched and veil_off are shape keys within the a/b meshes.",
+    "Gown (b) skirt is skinned to thighs and shins with a widened hem; it swings visibly in walk (stylised).",
+    "Godot node names use '_' for '.' (Godot import behaviour): belt_side_R, belt_side_L.",
+    "MED-FARMHOUSE-001 is not merged: HOUSE-001 stages the village views for scale only. The ortho-16 comparison uses PERSON r002 plus NEO-, EBA-, LT- and SLAV-PERSON-001 r001 a/b read from their unmerged PR branches (not merged; may change).",
+    "MED-POTTERY-001 is not merged: the carry contact is reported with POT-001 only.",
+    "Scratch/Godot projects outside the repository; repository intake tool not used (it does not know this ID), independent checks in checks/ instead."
+  ]
+}

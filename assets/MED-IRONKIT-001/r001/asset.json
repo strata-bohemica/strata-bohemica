@@ -1,0 +1,1335 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-IRONKIT-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "GitHub Copilot CLI (Opus modeller, autonomous run)",
+ "actual_agent_model": "claude-opus-5.5",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator + glTF exporter v5.2.41)",
+  "Godot 4.5.1.stable (gl_compatibility / opengl3, Apple M1 Pro)",
+  "Python 3 + NumPy + PIL",
+  "ffmpeg"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "Semonice-measured items (MED-B4) are matched within 5 mm (checks/dimensions.json), but the kit as a whole is project_fit; physical_dimensions_m stays null.",
+ "rest_pose": "Each tool GLB lies in a physically settled rest pose on the floor (min y = 0, origin on the floor); anchors carry the in-hand/belt/rack frames. toolrack_med: back on local z=0, front +Z, lowest point 0.21 m.",
+ "label": "Iron tools around 1320 — sizes after a manor near Jaroměř (c. 1300); forms partly reconstructed.",
+ "models": [
+  {
+   "file": "models/auger_spoon.glb",
+   "triangles": 86,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.49095,
+    "height": 0.03306,
+    "depth": 0.30052,
+    "min": [
+     -0.24548,
+     0.0,
+     -0.15026
+    ],
+    "max": [
+     0.24548,
+     0.03306,
+     0.15026
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "auger": 86
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "auger_spoon",
+     "position_m": [
+      -0.22646,
+      0.01873,
+      -0.09497
+     ]
+    },
+    "grip_R": {
+     "parent": "auger_spoon",
+     "position_m": [
+      -0.22649,
+      0.01432,
+      0.09497
+     ]
+    },
+    "hang": {
+     "parent": "auger_spoon",
+     "position_m": [
+      -0.20748,
+      0.01563,
+      0.03199
+     ]
+    },
+    "label_anchor": {
+     "parent": "auger_spoon",
+     "position_m": [
+      0.0,
+      0.13306,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/axe_felling.glb",
+   "triangles": 184,
+   "triangle_budget": 300,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.75036,
+    "height": 0.04982,
+    "depth": 0.2,
+    "min": [
+     -0.37518,
+     0.0,
+     -0.1
+    ],
+    "max": [
+     0.37518,
+     0.04982,
+     0.1
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "axe": 184
+   },
+   "anchors": {
+    "blade_contact": {
+     "parent": "axe_felling",
+     "position_m": [
+      0.30197,
+      0.0246,
+      -0.1
+     ]
+    },
+    "grip_L": {
+     "parent": "axe_felling",
+     "position_m": [
+      -0.30498,
+      0.01649,
+      0.0525
+     ]
+    },
+    "grip_R": {
+     "parent": "axe_felling",
+     "position_m": [
+      0.00499,
+      0.02063,
+      0.0525
+     ]
+    },
+    "hang": {
+     "parent": "axe_felling",
+     "position_m": [
+      0.29247,
+      0.02447,
+      0.0525
+     ]
+    },
+    "label_anchor": {
+     "parent": "axe_felling",
+     "position_m": [
+      0.0,
+      0.14982,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Semonice axe 197 mm, edge 120 mm, haft hole 45 x 35 mm (E); haft c. 0.75 m R."
+  },
+  {
+   "file": "models/broadaxe.glb",
+   "triangles": 172,
+   "triangle_budget": 320,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.59,
+    "height": 0.0813,
+    "depth": 0.23814,
+    "min": [
+     -0.295,
+     -0.0,
+     -0.11907
+    ],
+    "max": [
+     0.295,
+     0.0813,
+     0.11907
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "broad_axe": 172
+   },
+   "anchors": {
+    "blade_contact": {
+     "parent": "broadaxe",
+     "position_m": [
+      0.1865,
+      0.0,
+      -0.11904
+     ]
+    },
+    "grip_L": {
+     "parent": "broadaxe",
+     "position_m": [
+      -0.225,
+      0.06538,
+      0.08648
+     ]
+    },
+    "grip_R": {
+     "parent": "broadaxe",
+     "position_m": [
+      -0.025,
+      0.05888,
+      0.08675
+     ]
+    },
+    "hang": {
+     "parent": "broadaxe",
+     "position_m": [
+      0.15608,
+      0.01099,
+      0.02864
+     ]
+    },
+    "label_anchor": {
+     "parent": "broadaxe",
+     "position_m": [
+      0.0,
+      0.1813,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Semonice broadaxe 238 mm, socket 135 mm, edge 157 mm (E); haft R."
+  },
+  {
+   "file": "models/drawknife.glb",
+   "triangles": 114,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_iron",
+    "MED_IRONKIT_matte"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.312,
+    "height": 0.02467,
+    "depth": 0.12838,
+    "min": [
+     -0.156,
+     0.0,
+     -0.06419
+    ],
+    "max": [
+     0.156,
+     0.02467,
+     0.06419
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "draw_knife": 114
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "drawknife",
+     "position_m": [
+      -0.142,
+      0.01212,
+      -0.01087
+     ]
+    },
+    "grip_R": {
+     "parent": "drawknife",
+     "position_m": [
+      0.142,
+      0.01212,
+      -0.01087
+     ]
+    },
+    "hang": {
+     "parent": "drawknife",
+     "position_m": [
+      0.0,
+      0.00967,
+      0.06409
+     ]
+    },
+    "label_anchor": {
+     "parent": "drawknife",
+     "position_m": [
+      0.0,
+      0.12467,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/flail.glb",
+   "triangles": 208,
+   "triangle_budget": 300,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MED_IRONKIT_matte"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 2.26017,
+    "height": 0.0526,
+    "depth": 0.0433,
+    "min": [
+     -1.13009,
+     0.0,
+     -0.02165
+    ],
+    "max": [
+     1.13009,
+     0.0526,
+     0.02165
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "handle": 120,
+    "swingle": 88
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "flail",
+     "position_m": [
+      -1.02999,
+      0.01901,
+      0.0
+     ]
+    },
+    "grip_R": {
+     "parent": "flail",
+     "position_m": [
+      -0.51,
+      0.02166,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "flail",
+     "position_m": [
+      0.29999,
+      0.02579,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "flail",
+     "position_m": [
+      0.0,
+      0.1526,
+      0.0
+     ]
+    },
+    "swingle_tip": {
+     "parent": "swingle",
+     "position_m": [
+      1.12998,
+      0.03001,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Two mesh nodes: 'handle' (incl. leather link) and 'swingle'; swingle can be hinged about the link in game."
+  },
+  {
+   "file": "models/fork_wood.glb",
+   "triangles": 144,
+   "triangle_budget": 250,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MED_IRONKIT_matte"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 1.64045,
+    "height": 0.06557,
+    "depth": 0.15278,
+    "min": [
+     -0.82023,
+     0.0,
+     -0.07639
+    ],
+    "max": [
+     0.82023,
+     0.06557,
+     0.07639
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "fork": 144
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "fork_wood",
+     "position_m": [
+      -0.72021,
+      0.01611,
+      0.0
+     ]
+    },
+    "grip_R": {
+     "parent": "fork_wood",
+     "position_m": [
+      -0.20021,
+      0.01659,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "fork_wood",
+     "position_m": [
+      0.46768,
+      0.0172,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "fork_wood",
+     "position_m": [
+      0.0,
+      0.16557,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/hoe_iron.glb",
+   "triangles": 112,
+   "triangle_budget": 200,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 1.03524,
+    "height": 0.12429,
+    "depth": 0.22781,
+    "min": [
+     -0.51762,
+     0.0,
+     -0.11391
+    ],
+    "max": [
+     0.51762,
+     0.12429,
+     0.11391
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "hoe": 112
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "hoe_iron",
+     "position_m": [
+      -0.44748,
+      0.01865,
+      -0.08753
+     ]
+    },
+    "grip_R": {
+     "parent": "hoe_iron",
+     "position_m": [
+      0.0325,
+      0.02239,
+      -0.08753
+     ]
+    },
+    "hang": {
+     "parent": "hoe_iron",
+     "position_m": [
+      0.47343,
+      0.03223,
+      -0.05822
+     ]
+    },
+    "label_anchor": {
+     "parent": "hoe_iron",
+     "position_m": [
+      0.0,
+      0.22429,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/knife_med.glb",
+   "triangles": 160,
+   "triangle_budget": 180,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.19026,
+    "height": 0.03377,
+    "depth": 0.03056,
+    "min": [
+     -0.09513,
+     0.0,
+     -0.01528
+    ],
+    "max": [
+     0.09513,
+     0.03377,
+     0.01528
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "knife": 114,
+    "sheath": 46
+   },
+   "anchors": {
+    "belt_hook": {
+     "parent": "knife_med",
+     "position_m": [
+      -0.09473,
+      0.03263,
+      0.00214
+     ]
+    },
+    "grip_R": {
+     "parent": "knife_med",
+     "position_m": [
+      -0.05129,
+      0.01305,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "knife_med",
+     "position_m": [
+      -0.09488,
+      0.03095,
+      0.00191
+     ]
+    },
+    "label_anchor": {
+     "parent": "knife_med",
+     "position_m": [
+      0.0,
+      0.13377,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {
+    "Bare": "hide node 'sheath'",
+    "Sheathed": "show node 'sheath' (default)"
+   },
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Semonice knives 150-170 mm (E); carries smith_mark_detail; states Bare/Sheathed by sheath node visibility."
+  },
+  {
+   "file": "models/rake_wood.glb",
+   "triangles": 212,
+   "triangle_budget": 250,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MED_IRONKIT_matte"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 1.64,
+    "height": 0.1055,
+    "depth": 0.5,
+    "min": [
+     -0.82,
+     0.0,
+     -0.25
+    ],
+    "max": [
+     0.82,
+     0.1055,
+     0.25
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "rake": 212
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "rake_wood",
+     "position_m": [
+      -0.72,
+      0.0175,
+      0.0
+     ]
+    },
+    "grip_R": {
+     "parent": "rake_wood",
+     "position_m": [
+      -0.17,
+      0.0175,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "rake_wood",
+     "position_m": [
+      0.78,
+      0.0175,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "rake_wood",
+     "position_m": [
+      0.0,
+      0.2055,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/scythe_hay.glb",
+   "triangles": 250,
+   "triangle_budget": 350,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 1.54634,
+    "height": 0.13667,
+    "depth": 0.70329,
+    "min": [
+     -0.77317,
+     0.0,
+     -0.35165
+    ],
+    "max": [
+     0.77317,
+     0.13667,
+     0.35165
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "scythe": 250
+   },
+   "anchors": {
+    "blade_contact": {
+     "parent": "scythe_hay",
+     "position_m": [
+      0.68977,
+      0.01509,
+      -0.01118
+     ]
+    },
+    "grip_L": {
+     "parent": "scythe_hay",
+     "position_m": [
+      -0.70253,
+      0.02091,
+      0.32381
+     ]
+    },
+    "grip_R": {
+     "parent": "scythe_hay",
+     "position_m": [
+      -0.19053,
+      0.08926,
+      0.32979
+     ]
+    },
+    "hang": {
+     "parent": "scythe_hay",
+     "position_m": [
+      0.76956,
+      0.04797,
+      0.24449
+     ]
+    },
+    "label_anchor": {
+     "parent": "scythe_hay",
+     "position_m": [
+      0.0,
+      0.23667,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Hay only (research A decision). Form and size R."
+  },
+  {
+   "file": "models/shears_spring.glb",
+   "triangles": 128,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.2494,
+    "height": 0.012,
+    "depth": 0.0468,
+    "min": [
+     -0.1247,
+     0.0,
+     -0.0234
+    ],
+    "max": [
+     0.1247,
+     0.012,
+     0.0234
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "shears": 128
+   },
+   "anchors": {
+    "grip_R": {
+     "parent": "shears_spring",
+     "position_m": [
+      -0.0503,
+      0.006,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "shears_spring",
+     "position_m": [
+      -0.1219,
+      0.006,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "shears_spring",
+     "position_m": [
+      0.0,
+      0.112,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/sickle_serrated.glb",
+   "triangles": 174,
+   "triangle_budget": 220,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.2548,
+    "height": 0.03138,
+    "depth": 0.22406,
+    "min": [
+     -0.1274,
+     0.0,
+     -0.11203
+    ],
+    "max": [
+     0.1274,
+     0.03138,
+     0.11203
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "sickle": 174
+   },
+   "anchors": {
+    "blade_contact": {
+     "parent": "sickle_serrated",
+     "position_m": [
+      0.09557,
+      0.00343,
+      0.02494
+     ]
+    },
+    "grip_R": {
+     "parent": "sickle_serrated",
+     "position_m": [
+      -0.06917,
+      0.01461,
+      0.09703
+     ]
+    },
+    "hang": {
+     "parent": "sickle_serrated",
+     "position_m": [
+      0.02062,
+      0.00863,
+      0.08215
+     ]
+    },
+    "label_anchor": {
+     "parent": "sickle_serrated",
+     "position_m": [
+      0.0,
+      0.13138,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Semonice 375 mm sickle (E); serration is an atlas strip on the upper bevel (texture detail)."
+  },
+  {
+   "file": "models/sickle_smooth.glb",
+   "triangles": 218,
+   "triangle_budget": 220,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.27035,
+    "height": 0.03039,
+    "depth": 0.27395,
+    "min": [
+     -0.13517,
+     0.0,
+     -0.13697
+    ],
+    "max": [
+     0.13517,
+     0.03039,
+     0.13697
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "sickle": 218
+   },
+   "anchors": {
+    "blade_contact": {
+     "parent": "sickle_smooth",
+     "position_m": [
+      0.09728,
+      0.00347,
+      0.02693
+     ]
+    },
+    "grip_R": {
+     "parent": "sickle_smooth",
+     "position_m": [
+      -0.07949,
+      0.01411,
+      0.12197
+     ]
+    },
+    "hang": {
+     "parent": "sickle_smooth",
+     "position_m": [
+      0.0457,
+      0.00657,
+      0.08807
+     ]
+    },
+    "label_anchor": {
+     "parent": "sickle_smooth",
+     "position_m": [
+      0.0,
+      0.13039,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Semonice 430 mm sickle (E); carries smith_mark_detail (6 mm stamped mark, geometry)."
+  },
+  {
+   "file": "models/spade_ironshod.glb",
+   "triangles": 244,
+   "triangle_budget": 250,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 1.38334,
+    "height": 0.06044,
+    "depth": 0.176,
+    "min": [
+     -0.69167,
+     -0.0,
+     -0.088
+    ],
+    "max": [
+     0.69167,
+     0.06044,
+     0.088
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "spade": 244
+   },
+   "anchors": {
+    "grip_L": {
+     "parent": "spade_ironshod",
+     "position_m": [
+      -0.54993,
+      0.04149,
+      0.0
+     ]
+    },
+    "grip_R": {
+     "parent": "spade_ironshod",
+     "position_m": [
+      -0.06012,
+      0.02812,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "spade_ironshod",
+     "position_m": [
+      -0.68718,
+      0.02997,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "spade_ironshod",
+     "position_m": [
+      0.0,
+      0.16044,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  },
+  {
+   "file": "models/toolrack_med.glb",
+   "triangles": 1508,
+   "triangle_budget": 2000,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MED_IRONKIT_matte",
+    "MED_IRONKIT_iron"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 2.03551,
+    "height": 1.64441,
+    "depth": 0.1605,
+    "min": [
+     -1.01775,
+     0.21059,
+     0.0
+    ],
+    "max": [
+     1.01775,
+     1.855,
+     0.1605
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "rack_axe": 184,
+    "rack_flail": 192,
+    "rack_rake": 212,
+    "rack_sickle_serrated": 174,
+    "rack_sickle_smooth": 218,
+    "rack_spade": 244,
+    "rack_whetstone": 80,
+    "rails": 204
+   },
+   "anchors": {
+    "hang_axe_felling": {
+     "parent": "toolrack_med",
+     "position_m": [
+      0.20825,
+      1.51059,
+      0.06191
+     ]
+    },
+    "hang_flail": {
+     "parent": "toolrack_med",
+     "position_m": [
+      -0.19025,
+      1.81049,
+      0.062
+     ]
+    },
+    "hang_rake_wood": {
+     "parent": "toolrack_med",
+     "position_m": [
+      -0.52175,
+      1.81059,
+      0.125
+     ]
+    },
+    "hang_sickle_serrated": {
+     "parent": "toolrack_med",
+     "position_m": [
+      0.41815,
+      1.51152,
+      0.04999
+     ]
+    },
+    "hang_sickle_smooth": {
+     "parent": "toolrack_med",
+     "position_m": [
+      0.73707,
+      1.51176,
+      0.05
+     ]
+    },
+    "hang_spade_ironshod": {
+     "parent": "toolrack_med",
+     "position_m": [
+      -0.88975,
+      1.81319,
+      0.05345
+     ]
+    },
+    "hang_whetstone_med": {
+     "parent": "toolrack_med",
+     "position_m": [
+      0.96425,
+      1.50366,
+      0.0445
+     ]
+    },
+    "label_anchor": {
+     "parent": "toolrack_med",
+     "position_m": [
+      0.0,
+      1.955,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Wall rack with pegs holding sickle_serrated, sickle_smooth, flail, axe_felling, spade_ironshod, rake_wood, whetstone_med (baked copies of the kit meshes). Back face at local z=0, front +Z."
+  },
+  {
+   "file": "models/whetstone_med.glb",
+   "triangles": 80,
+   "triangle_budget": 100,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MED_IRONKIT_matte"
+   ],
+   "textures": [
+    "med_ironkit_atlas 512x512 (embedded PNG)"
+   ],
+   "export_bounds_m": {
+    "width": 0.12819,
+    "height": 0.015,
+    "depth": 0.027,
+    "min": [
+     -0.0641,
+     0.0,
+     -0.0135
+    ],
+    "max": [
+     0.0641,
+     0.015,
+     0.0135
+    ]
+   },
+   "root_transform": "identity",
+   "mesh_nodes": {
+    "whetstone": 80
+   },
+   "anchors": {
+    "grip_R": {
+     "parent": "whetstone_med",
+     "position_m": [
+      0.0226,
+      0.0075,
+      0.0
+     ]
+    },
+    "hang": {
+     "parent": "whetstone_med",
+     "position_m": [
+      -0.05717,
+      0.0075,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "whetstone_med",
+     "position_m": [
+      0.0,
+      0.115,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "states": {},
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "absent (=OPAQUE)"
+   ],
+   "gltf_extensions_used": [],
+   "notes": "Form and size R."
+  }
+ ],
+ "kit_triangles_excluding_rack": 2486,
+ "kit_triangle_budget_excluding_rack": 4500,
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "MED_IRONKIT_iron",
+  "MED_IRONKIT_matte"
+ ],
+ "kit_unique_textures": [
+  "med_ironkit_atlas 512x512 (embedded PNG)"
+ ],
+ "ownership_rule": {
+  "label": "R",
+  "per_farmstead": {
+   "sickle": "2-4",
+   "scythe_hay": 1,
+   "flail": 2,
+   "axe_felling": 1,
+   "spade_ironshod": 1,
+   "hoe_iron": 1,
+   "knife_med": "one per adult"
+  },
+  "some_farmsteads_only": [
+   "broadaxe",
+   "auger_spoon"
+  ],
+  "note": "Ownership counts are R (brief); Semonice is a manor comparator, not a village inventory."
+ },
+ "reference_ids": [
+  "MED-B4 (Hosek 2006, PA 97, pp. 266, 270, 274, 293, 300-302)",
+  "MED-B6 (review, AR 60, p. 165)",
+  "MED-B14 / MB01 (Velislav Bible fol. 185r)",
+  "Research A MA09-MA12, A s3.13"
+ ],
+ "fixture_hashes": {
+  "MED-PERSON-001/r001/models/person_med_a.glb": "sha256:656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+  "MED-PERSON-001/r001/models/person_med_b.glb": "sha256:afa9d0b9190995fd9cd3e719ea914a87998468239c018b4b49851caa0f7c5366",
+  "MED-FARMHOUSE-001/r001/models/farmhouse_three_part.glb": "sha256:7b3727a2b1cedfacfd9f21b0c5bf1dbd373c28042b4bb95f48eab27afc1bfbf8",
+  "MED-FARMHOUSE-001/r001/models/farmhouse_three_part_roofoff.glb": "sha256:5cc24094bca1b981167130fe5d5129333e85c2915e17cffbe0bae9a0d820cf04"
+ },
+ "parts_and_uncertainties": [
+  "E: Semonice lengths of sickles, axe, broadaxe, knife; stamped smith's mark on one sickle and one knife.",
+  "E: serrated edges common but not universal; two axe forms (extended-socket broadaxe, little-offset haft hole).",
+  "R: scythe, flail, spade, hoe, fork, rake, auger, drawknife, shears, whetstone forms and sizes; all haft lengths; rack layout; ownership counts.",
+  "R: smith's mark design (a 6 mm stamped cross outline, 0.15 mm proud; real Semonice mark shapes not inspected).",
+  "F: which farmstead owns which tool; persons in previews."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "MED-PERSON-001 r001 and MED-FARMHOUSE-001 r001 used as fixtures are unmerged drafts (read-only from their origin branches); hashes in fixture_hashes.",
+  "Axe still uses the idle clip at t=1.5 s (no axe clip in MED-PERSON-001); over the whole idle clip the axe crosses the body (info row in checks/contact_check.json) - the still, not a loop, is the deliverable.",
+  "toolrack_med has per-tool hang_<tool> anchors instead of a single 'hang' (the rack is the hanger).",
+  "repo tools/inspect_asset.py does not know this ID and was not run or edited; independent checks/ supplied."
+ ]
+}
