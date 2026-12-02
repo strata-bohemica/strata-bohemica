@@ -2,7 +2,7 @@
   "id": "high_medieval",
   "schema": 1,
   "disc_radius_m": 70.0,
-  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared Březnice terrain, with no claim of settlement at a specific site. Two rows of four parcels around a 90 x 24 m common; the common length is R (Horní Lhotka 155 x 33 m is E; Berounsko 140 x 160 m with 35 x 50-60 m parcels is an E comparator). The parcels are reduced to 22.5 x 28 m (R) so the whole 90 x 80 m built area, farthest corner 66.4 m, fits the shared 70 m disc, which is left unchanged. Pond on the common (R); field strips and the side tract (R); the hollow way is F in its course. Terrain pads come in MED-14.",
+  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared Březnice terrain, with no claim of settlement at a specific site. Two rows of four parcels around a 90 x 24 m common; the common length is R (Horní Lhotka 155 x 33 m is E; Berounsko 140 x 160 m with 35 x 50-60 m parcels is an E comparator). The parcels are reduced to 22.5 x 28 m (R) so the whole 90 x 80 m built area, farthest corner 66.4 m, fits the shared 70 m disc, which is left unchanged. Pond on the common (R); the two back field strips and the side tract are R, the hollow way is F in its course; the back 6 m of each parcel is its záhumenice strip. Terrain pads come in MED-14.",
   "layout": {
     "extent_m": [
       90.0,
@@ -19,7 +19,7 @@
     ],
     "max_corner_radius_m": 66.4,
     "class": "R",
-    "note": "R: the built rectangle is reduced from the plan's 100 x 90 m to 90 x 80 m so it fits the 70 m disc without touching epoch 1."
+    "note": "R: the built rectangle is reduced from the plan's 100 x 90 m to 90 x 80 m so it fits the 70 m disc without touching epoch 1; class (R)."
   },
   "common": {
     "pos": [
@@ -29,7 +29,7 @@
     "length_m": 90.0,
     "width_m": 24.0,
     "class": "R",
-    "note": "R: regular common 90 x 24 m; Horní Lhotka is 155 x 33 m (E) and Berounsko 140 x 160 m (E comparator)."
+    "note": "R: regular common 90 x 24 m (class R); Horní Lhotka is 155 x 33 m (E) and Berounsko 140 x 160 m (E comparator)."
   },
   "pond": {
     "pos": [
@@ -359,6 +359,7 @@
   "paths": [
     {
       "kind": "lane_north",
+      "class": "R",
       "points": [
         [
           -35.0,
@@ -380,6 +381,7 @@
     },
     {
       "kind": "lane_south",
+      "class": "R",
       "points": [
         [
           -35.0,
@@ -401,18 +403,19 @@
     },
     {
       "kind": "hollow_way",
+      "class": "F",
       "points": [
         [
-          66.0,
-          38.0
+          58.0,
+          32.0
         ],
         [
-          62.0,
-          26.0
+          56.0,
+          22.0
         ],
         [
-          57.0,
-          15.0
+          52.0,
+          14.0
         ],
         [
           51.0,
@@ -422,6 +425,7 @@
     },
     {
       "kind": "lane_east",
+      "class": "R",
       "points": [
         [
           51.0,

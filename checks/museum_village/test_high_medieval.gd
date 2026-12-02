@@ -72,26 +72,37 @@ func _init() -> void:
 	t.ok(layout.has("extent_m") and layout.extent_m.size() == 2, "the village extent is recorded")
 	t.ok(layout.has("parcel_m") and layout.parcel_m.size() == 2, "the parcel size is recorded")
 
-	# The common, the pond and the field strips fit as well.
-	for key in ["common", "pond"]:
-		var box: Dictionary = v.get(key, {})
-		t.ok(not box.is_empty(), "the village has a %s" % key)
-		if not box.is_empty():
-			box = box.duplicate(true)
+	# The common, the pond, the field strips and the paths fit as well.
+	var common: Dictionary = v.get("common", {})
+	var centre := Vector2(float(common.pos[0]), float(common.pos[1]))
+	var half := Vector2(float(common.length_m), float(common.width_m)) * 0.5
+	var common_far := 0.0
+	for dx in [-half.x, half.x]:
+		for dz in [-half.y, half.y]:
+			common_far = maxf(common_far, (centre + Vector2(dx, dz)).length())
+	t.ok(common_far <= radius + 1e-6, "every corner of the common lies inside the disc (%.2f m)" % common_far)
+	var pond: Dictionary = v.get("pond", {})
+	t.ok(Vector2(float(pond.pos[0]), float(pond.pos[1])).length() + float(pond.radius_m) <= radius + 1e-6, "the pond lies inside the disc")
 	for f in v.fields:
 		var inside_field := true
 		for c in f:
 			inside_field = inside_field and Vector2(float(c[0]), float(c[1])).length() <= radius + 1e-6
 		t.ok(inside_field, "every field corner lies inside the disc")
-	var common: Dictionary = v.get("common", {})
-	var centre := Vector2(float(common.get("pos", [0, 0])[0]), float(common.get("pos", [0, 0])[1]))
-	t.ok(centre.length() + float(common.get("length_m", 0.0)) * 0.5 <= radius + 1e-6 or centre.length() + float(common.get("width_m", 0.0)) * 0.5 <= radius + 1e-6, "the common lies inside the disc")
+	for path in v.paths:
+		var far_path := 0.0
+		for c in path.points:
+			far_path = maxf(far_path, Vector2(float(c[0]), float(c[1])).length())
+		t.ok(far_path <= radius + 1e-6, "path %s stays inside the disc (%.2f m)" % [path.kind, far_path])
+		t.ok(str(path.get("class", "")) in ["E", "R", "F"], "path %s carries a class" % path.kind)
+	var furrows: Dictionary = Schema.load_json("res://museum/data/villages/breznice-furrows.json")
+	var furrow_errors := Schema.validate_furrows(furrows, v.fields.size())
+	t.eq(furrow_errors.size(), 0, "the three shared furrow records fit the three fields %s" % [furrow_errors])
 
 	# Every note carries the evidence class it rests on.
 	t.ok(str(v.note).contains("(F)"), "the village note carries class (F)")
 	for p in parcels:
 		t.ok(str(p.get("note", "")).contains("(R)") or str(p.get("note", "")).contains("(E)"), "parcel %s: the note carries a class" % p.get("id", "?"))
-	for key in ["common", "pond"]:
+	for key in ["layout", "common", "pond"]:
 		t.ok(str(v.get(key, {}).get("note", "")).contains("(R)") or str(v.get(key, {}).get("note", "")).contains("(E)"), "the %s note carries a class" % key)
 
 	# Control: a parcel corner beyond the radius is caught by the same calculation.

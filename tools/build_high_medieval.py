@@ -67,10 +67,10 @@ fields = [
 ]
 
 paths = [
-    {"kind": "lane_north", "points": [[X0 + 2, -10.0], [CX - 20, -10.0], [CX + 20, -10.0], [X1 - 2, -10.0]]},
-    {"kind": "lane_south", "points": [[X0 + 2, 10.0], [CX - 20, 10.0], [CX + 20, 10.0], [X1 - 2, 10.0]]},
-    {"kind": "hollow_way", "points": [[X1 + 13.0, 38.0], [X1 + 9.0, 26.0], [X1 + 4.0, 15.0], [X1 - 2.0, 10.0]]},
-    {"kind": "lane_east", "points": [[X1 - 2.0, -10.0], [X1 + 2.0, 0.0], [X1 - 2.0, 10.0]]},
+    {"kind": "lane_north", "class": "R", "points": [[X0 + 2, -10.0], [CX - 20, -10.0], [CX + 20, -10.0], [X1 - 2, -10.0]]},
+    {"kind": "lane_south", "class": "R", "points": [[X0 + 2, 10.0], [CX - 20, 10.0], [CX + 20, 10.0], [X1 - 2, 10.0]]},
+    {"kind": "hollow_way", "class": "F", "points": [[58.0, 32.0], [56.0, 22.0], [52.0, 14.0], [X1 - 2.0, 10.0]]},
+    {"kind": "lane_east", "class": "R", "points": [[X1 - 2.0, -10.0], [X1 + 2.0, 0.0], [X1 - 2.0, 10.0]]},
 ]
 
 def in_rect(x, z, xa, xb, za, zb, margin=0.0):
@@ -109,7 +109,8 @@ village = {
              "the common length is R (Horní Lhotka 155 x 33 m is E; Berounsko 140 x 160 m with 35 x 50-60 m parcels "
              "is an E comparator). The parcels are reduced to 22.5 x 28 m (R) so the whole 90 x 80 m built area, "
              "farthest corner %.1f m, fits the shared 70 m disc, which is left unchanged. Pond on the common (R); "
-             "field strips and the side tract (R); the hollow way is F in its course. Terrain pads come in MED-14."
+             "the two back field strips and the side tract are R, the hollow way is F in its course; the back 6 m "
+             "of each parcel is its záhumenice strip. Terrain pads come in MED-14."
              % max_corner),
     "layout": {
         "extent_m": [COMMON_L, PARCEL_D * 2.0 + COMMON_W],
@@ -118,10 +119,10 @@ village = {
         "parcel_m": [PARCEL_W, PARCEL_D],
         "max_corner_radius_m": round(max_corner, 2),
         "class": "R",
-        "note": "R: the built rectangle is reduced from the plan's 100 x 90 m to 90 x 80 m so it fits the 70 m disc without touching epoch 1.",
+        "note": "R: the built rectangle is reduced from the plan's 100 x 90 m to 90 x 80 m so it fits the 70 m disc without touching epoch 1; class (R).",
     },
     "common": {"pos": [CX, CZ], "length_m": COMMON_L, "width_m": COMMON_W, "class": "R",
-               "note": "R: regular common 90 x 24 m; Horní Lhotka is 155 x 33 m (E) and Berounsko 140 x 160 m (E comparator)."},
+               "note": "R: regular common 90 x 24 m (class R); Horní Lhotka is 155 x 33 m (E) and Berounsko 140 x 160 m (E comparator)."},
     "pond": {"pos": [CX, CZ], "radius_m": 8.0, "class": "R",
              "note": "R: a pond on the common; the plan places a rybník on the náves (R)."},
     "houses": houses,
