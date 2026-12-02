@@ -1,0 +1,510 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "WATERCARRY-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/economy-batch6/WATERCARRY-001.md + README.md (economy batch 6, proposal, not a frozen pack); shared rules art/briefs/economy-batch4/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+ "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural Blender generator on the frozen PERSON-001 r002 rig), 2026-11-07",
+ "actual_agent_model": "unknown - requested Opus 5.5; the running agent cannot independently verify its underlying model identity",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, GLB export, Workbench stills, clean re-import, contact check)",
+  "Khronos glTF Blender I/O (GLB export/import, version as bundled with Blender 5.2.3)",
+  "Godot Engine 4.5.1-stable (official) (headless import/state check; GPU viewport captures, Compatibility renderer, OpenGL on Apple M1 Pro)",
+  "Python 3 + NumPy (independent GLB parser), Pillow (sheets/GIF)",
+  "ffmpeg (MP4/GIF)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "PERSON root = floor point between the feet (unchanged r002); clips are in place",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/person_water.glb",
+   "role": "PERSON-001 r002 body/rig/skin/bind pose/palette byte-identical + in-place clips fill_enter, fill_kneel, fill_exit, pot_lift + nodes pot_lift_grip (hand.L), pot_floor_spot, water_dip_target; carry_anchor unchanged",
+   "triangles": 2052,
+   "triangles_per_primitive": {
+    "body": 1016,
+    "garment": 1036
+   },
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "material_details": [
+    {
+     "name": "body",
+     "doubleSided": false,
+     "doubleSided_key_present": false,
+     "alphaMode": "OPAQUE",
+     "alphaMode_key_present": false,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.8500000238418579
+    },
+    {
+     "name": "garment",
+     "doubleSided": false,
+     "doubleSided_key_present": false,
+     "alphaMode": "OPAQUE",
+     "alphaMode_key_present": false,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.8999999761581421
+    }
+   ],
+   "textures": [
+    {
+     "name": "person_palette",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.4,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.2
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.2
+    ],
+    "note": "bind (rest) pose from the POSITION accessors, identical to PERSON r002; animated poses differ"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "pot_lift_grip": {
+     "parent": "hand.L",
+     "local_translation": [
+      -0.26236,
+      0.17381,
+      -0.04022
+     ],
+     "local_rotation_xyzw": [
+      -0.98966,
+      -0.05338,
+      -0.12384,
+      0.0488
+     ],
+     "note": "NEW, child of bone hand.L: POT-001 root (base_center) pose while the left hand holds the pot in pot_lift keys 57..96 (t=1.900..3.200 s); place the pot root directly on this node"
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "local_translation": [
+      0.2235,
+      -0.15274,
+      -0.06773
+     ],
+     "local_rotation_xyzw": [
+      0.04663,
+      0.08431,
+      -0.05528,
+      0.99381
+     ],
+     "note": "UNCHANGED PERSON-001 r002 node under hand.R. POT-001 root = carry_anchor * T(0, 0.25, 0) * inverse(carry_grip local) in every frame of fill_enter, fill_kneel and fill_exit and in pot_lift from key 97 (t=3.233 s) to the end"
+    },
+    "pot_floor_spot": {
+     "parent": "PERSON_rig",
+     "local_translation": [
+      0.0,
+      0.0,
+      0.78
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "note": "NEW, child of PERSON_rig: POT-001 root (base_center) on the floor in pot_lift keys 0..56 (person-local)"
+    },
+    "water_dip_target": {
+     "parent": "PERSON_rig",
+     "local_translation": [
+      0.0,
+      -0.105,
+      0.9
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "note": "NEW, child of PERSON_rig: person-local point of the lowest pot lip at the deepest fill_kneel dip (design target; measured lip depth in checks/contact_check.json). With the person root on WATER-001 'collection' it lies 0.10 m beyond WATER-001 'water_touch' where the water is deeper"
+    }
+   },
+   "animations": [
+    {
+     "name": "fill_enter",
+     "duration_s": 3.2,
+     "keys_per_channel": [
+      97
+     ],
+     "fps": 30,
+     "intended_loop": "none (one-shot): starts on r002 carry_walk t=0, ends on fill_kneel t=0",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_last_pose": "first key = r002 carry_walk t=0 (pot on the head); last key = fill_kneel t=0",
+     "behaviour": "right foot steps back beside the planted left toe, kneels on both knees (toes tucked) with the pot steadied on the head, left hand joins, the pot rolls forward over the crown and comes down to an upright front hold",
+     "first_vs_last_key_max_rotation_deg": 132.7927,
+     "max_per_key_rotation_step_deg": 11.378,
+     "root_node_animated": false,
+     "in_place": true,
+     "pelvis_local_translation_range": [
+      [
+       0.0,
+       0.4448,
+       -0.0256
+      ],
+      [
+       0.0,
+       0.8587,
+       0.28
+      ]
+     ],
+     "measured_contact": {
+      "body_min_above_ground_m": -0.0002,
+      "knee_min_above_ground_m": -0.0,
+      "foot_min_above_ground_m": -0.0002,
+      "body_excl_hands_vs_pot_min_signed_m": 0.008,
+      "body_excl_hands_vs_pot_penetrating_joints": [],
+      "hand_R_vs_pot_min_signed_m": 0.0005,
+      "hand_L_vs_pot_min_signed_m": 0.0005,
+      "pot_min_above_ground_m": 0.5269,
+      "max_rim_depth_below_surface_m": -0.9936,
+      "min_clearance_below_rim_band_above_surface_m": 0.58,
+      "rim_below_surface_time_s": null
+     }
+    },
+    {
+     "name": "fill_exit",
+     "duration_s": 3.2,
+     "keys_per_channel": [
+      97
+     ],
+     "fps": 30,
+     "intended_loop": "none (one-shot): starts on fill_kneel t=0, ends on r002 carry_walk t=0",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_last_pose": "first key = fill_kneel t=0; last key = r002 carry_walk t=0 (pot on the head); key poses of fill_enter in reverse order",
+     "behaviour": "front hold -> pot rolled back onto the head -> left hand releases -> stand up -> right foot steps forward into the carry_walk stride",
+     "first_vs_last_key_max_rotation_deg": 132.7927,
+     "max_per_key_rotation_step_deg": 11.378,
+     "root_node_animated": false,
+     "in_place": true,
+     "pelvis_local_translation_range": [
+      [
+       0.0,
+       0.4448,
+       -0.0256
+      ],
+      [
+       0.0,
+       0.8587,
+       0.28
+      ]
+     ],
+     "measured_contact": {
+      "body_min_above_ground_m": -0.0002,
+      "knee_min_above_ground_m": -0.0,
+      "foot_min_above_ground_m": -0.0002,
+      "body_excl_hands_vs_pot_min_signed_m": 0.008,
+      "body_excl_hands_vs_pot_penetrating_joints": [],
+      "hand_R_vs_pot_min_signed_m": 0.0005,
+      "hand_L_vs_pot_min_signed_m": 0.0005,
+      "pot_min_above_ground_m": 0.5269,
+      "max_rim_depth_below_surface_m": -0.9936,
+      "min_clearance_below_rim_band_above_surface_m": 0.58,
+      "rim_below_surface_time_s": null
+     }
+    },
+    {
+     "name": "fill_kneel",
+     "duration_s": 3.0,
+     "keys_per_channel": [
+      91
+     ],
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR: kneel, dip POT-001 mouth into the water, lift",
+     "godot_imported_loop_mode": "LOOP_LINEAR",
+     "first_last_pose": "first = last key (kneeling upright, pot held in front of the chest)",
+     "behaviour": "from the front hold the trunk bows, the pot moves out and tips mouth-first (135 deg) so the lip goes under the WATER-001 surface, gentle filling rock, lift back to the front hold",
+     "first_vs_last_key_max_rotation_deg": 0.0,
+     "max_per_key_rotation_step_deg": 9.0761,
+     "root_node_animated": false,
+     "in_place": true,
+     "pelvis_local_translation_range": [
+      [
+       0.0,
+       0.42,
+       0.28
+      ],
+      [
+       0.0,
+       0.4448,
+       0.4202
+      ]
+     ],
+     "measured_contact": {
+      "body_min_above_ground_m": -0.0032,
+      "knee_min_above_ground_m": -0.0032,
+      "foot_min_above_ground_m": -0.0,
+      "body_excl_hands_vs_pot_min_signed_m": 0.016,
+      "body_excl_hands_vs_pot_penetrating_joints": [],
+      "hand_R_vs_pot_min_signed_m": 0.0005,
+      "hand_L_vs_pot_min_signed_m": 0.0005,
+      "pot_min_above_ground_m": 0.0349,
+      "max_rim_depth_below_surface_m": 0.023,
+      "min_clearance_below_rim_band_above_surface_m": 0.0291,
+      "rim_below_surface_time_s": [
+       0.85,
+       2.1
+      ]
+     }
+    },
+    {
+     "name": "pot_lift",
+     "duration_s": 6.9,
+     "keys_per_channel": [
+      208
+     ],
+     "fps": 30,
+     "intended_loop": "none (one-shot): starts on r002 idle t=0 (pot on the floor), ends on r002 carry_walk t=0 (pot on the head)",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_last_pose": "first key = r002 idle t=0 (pot on pot_floor_spot); last key = r002 carry_walk t=0 (pot on the head)",
+     "behaviour": "steps back, kneels, grips the floor pot at the belly with fingers down the wall, lifts it to the chest, turns the right then the left grip to the carry grip, raises it onto the head, left hand releases, stands and steps into the carry_walk stride",
+     "first_vs_last_key_max_rotation_deg": 131.76436,
+     "max_per_key_rotation_step_deg": 16.6076,
+     "root_node_animated": false,
+     "in_place": true,
+     "pelvis_local_translation_range": [
+      [
+       0.0,
+       0.4326,
+       -0.238
+      ],
+      [
+       0.0,
+       0.884,
+       0.3792
+      ]
+     ],
+     "measured_contact": {
+      "body_min_above_ground_m": -0.0034,
+      "knee_min_above_ground_m": -0.0034,
+      "foot_min_above_ground_m": -0.0008,
+      "body_excl_hands_vs_pot_min_signed_m": -0.0075,
+      "body_excl_hands_vs_pot_penetrating_joints": [
+       "forearm.L",
+       "forearm.R"
+      ],
+      "hand_R_vs_pot_min_signed_m": -0.0005,
+      "hand_L_vs_pot_min_signed_m": -0.0007,
+      "pot_min_above_ground_m": -0.0002
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "budget": {
+    "triangles": "PERSON-001 r002 mesh reused byte-identical (2052)",
+    "materials": 2,
+    "textures": "1 x 256x256 palette (unchanged)"
+   },
+   "fixture_identity_vs_PERSON_r002": {
+    "vertex_streams_and_indices_byte_identical": true,
+    "inverse_bind_matrices_byte_identical": true,
+    "joint_names_order_equal": true,
+    "joint_rest_trs_max_abs_diff": 0.0,
+    "palette_image_byte_identical": true,
+    "carry_anchor_unchanged": true,
+    "material_differences": [
+     {},
+     {}
+    ]
+   },
+   "bytes": 597944,
+   "sha256": "9f93a6cb316c7d5a8ef9cc83e34255ab328940fa354a346e374744a63f5bb18f"
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "body",
+  "garment"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "person_palette",
+   "width": 256,
+   "height": 256
+  }
+ ],
+ "kit_instance_budget": {
+  "person_water_triangles": 2052,
+  "with_one_POT_001": 2976,
+  "materials_with_pot": 3,
+  "visible_meshes_with_pot": 2,
+  "note": "POT-001 (924 triangles, 1 material, 512x512) is the read-only fixture, not part of this kit; no new prop or water GLB is returned (brief: pottery only)"
+ },
+ "placement": {
+  "water_demo": "person root on WATER-001 r001 bank.glb 'collection' anchor (bank-local 0,0,0), yaw 0 (person +Z towards the water); bank and water GLBs unchanged",
+  "pot_lift": "any flat ground; place the POT-001 root on pot_floor_spot before playing"
+ },
+ "pot_attachment_contract": {
+  "rule": "POT-001 root = carry_anchor * T(0, 0.25, 0) * inverse(carry_grip local) (PERSON r002 rule; = T(0, 0.02, 0) for POT-001 r001)",
+  "fill_enter_fill_kneel_fill_exit": "carry_anchor rule in every frame (the right hand keeps the r002 carry_walk hand-to-pot relation throughout; the left hand takes the mirror-image grip)",
+  "pot_lift": [
+   {
+    "keys": [
+     0,
+     56
+    ],
+    "pot_root": "pot_floor_spot"
+   },
+   {
+    "keys": [
+     57,
+     96
+    ],
+    "pot_root": "bone hand.L * pot_lift_grip"
+   },
+   {
+    "keys": [
+     97,
+     207
+    ],
+    "pot_root": "carry_anchor rule"
+   }
+  ],
+  "handover_measured": {
+   "grab_key": 57,
+   "grab_time_s": 1.9,
+   "switch_key": 97,
+   "switch_time_s": 3.2333,
+   "at_grab_key_pot_lift_grip_vs_pot_floor_spot": {
+    "pos_m": 0.0,
+    "rot_deg": 0.0
+   },
+   "pot_lift_grip_move_from_floor_at_key_58_m": 0.0,
+   "pot_lift_grip_move_from_floor_at_key_60_m": 0.04097,
+   "pot_lift_grip_move_from_floor_at_key_63_m": 0.13344,
+   "at_switch_key_carry_anchor_rule_vs_pot_lift_grip": {
+    "pos_m": 0.0,
+    "rot_deg": 0.0
+   }
+  },
+  "godot_vs_blender_pot_root": {
+   "compared_samples": 167,
+   "max_abs_component_diff_m": 5e-05
+  },
+  "why_two_nodes_in_pot_lift": "an upright pot on the floor cannot be gripped with the r002 carry hand relation (fingers up the wall) by arms coming from above without a 180 deg wrist; the left hand lifts it with fingers down the wall and both hands turn to the carry grip at chest height"
+ },
+ "godot_import_settings": {
+  "person_water.glb.import": "_subresources animations: fill_kneel settings/loop_mode=1 (LOOP_LINEAR); fill_enter, fill_exit, pot_lift settings/loop_mode=0 (LOOP_NONE); nodes PATH:AnimationPlayer optimizer/enabled=false",
+  "file": "checks/godot_person_water.glb.import.txt",
+  "r002_clips_for_blending": "the host can add the PERSON r002 AnimationLibrary (same skeleton paths) to this AnimationPlayer; demonstrated in previews/watercarry_bank_sequence.mp4"
+ },
+ "reference_ids": [
+  "S22 (Salkova et al. 2022, via content/research/economy/subsistence.md 2.10)",
+  "WATER-001 r001",
+  "POT-001 r001",
+  "PERSON-001 r002"
+ ],
+ "fixture_hashes": {
+  "returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_001.blend": "b2138f9094984ac041984d50f4694a1bc296a3f81847eb5d06f8d5cb492e7963",
+  "returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_palette.png": "9f2b4fc161398577c6912e2f282bac259df02745cba90f0fd156350c6c4c22fe",
+  "handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+  "handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "handoffs/bronze-bohemia-opus-v2/fixtures/PERSON-001/model.glb": "a72da131e98c532bf0db6934bd70568fc5d1083d9c3fcd8d11f4083f52cccc12",
+  "returns/bronze-bohemia-opus-v2/WATER-001/r001/models/bank.glb": "1511aad7d2659094744a971665c8a1dafe32b34a75d0c3c9a116901417c110ca",
+  "returns/bronze-bohemia-opus-v2/WATER-001/r001/models/water.glb": "2779163477eee591c0649ac70ed74be8f57e090ada89195a47e9fb91f1747578",
+  "returns/bronze-bohemia-opus-v2/WATER-001/r001/asset.json": "2aa81ec81fe5398cd0ba897a967e0541b47d0e49010ce684650fe4745381c81e",
+  "briefs/economy-batch6/WATERCARRY-001.md": "8c9f9541f546641356f7ff7976efc10b400d430e68243a34c2ef57c3a883f7cf",
+  "briefs/economy-batch6/README.md": "c8dc1d65e6b6989548e3e96a57f6cfa57698a3dda153e1ebdea80ecdced5a0eb",
+  "handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+  "handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+  "handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "water collection at a stream bank",
+   "status": "E/R",
+   "note": "E: the site lies above stream valleys (S22 p. 3; subsistence.md 2.10). No ancient water point, vessel use or filling technique is evidenced; WATER-001 collection point is R"
+  },
+  {
+   "part": "kneeling on both knees with tucked toes; bowing over the water",
+   "status": "R",
+   "note": "game-fit posture; not a documented technique"
+  },
+  {
+   "part": "tipping the pot mouth-first 135 deg so only the neck/lip goes under",
+   "status": "R",
+   "note": "readable filling action; dip depth 2-3 cm is a design value for WATER-001's shallow edge"
+  },
+  {
+   "part": "head-carry and the roll of the pot over the crown",
+   "status": "R",
+   "note": "continues the r002 carry_walk head-carry (itself R)"
+  },
+  {
+   "part": "hand grips (r002 carry grip, mirrored left grip, fingers-down floor grip, regrip)",
+   "status": "R",
+   "note": "integration choices so that one attachment rule holds; not evidence of handling technique"
+  },
+  {
+   "part": "POT-001 as water vessel and its fill state",
+   "status": "F/R",
+   "note": "game role; no water mesh is returned (brief: pottery only); the pot is the unchanged fixture"
+  },
+  {
+   "part": "people, identity, roles",
+   "status": "F",
+   "note": "fictional population; one neutral figure"
+  }
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "pot_lift needs a second hand attachment (pot_lift_grip under hand.L) for keys 57..96; carry_anchor alone cannot hold an upright floor pot (see pot_attachment_contract)",
+  "fill_enter starts on r002 carry_walk t=0 (arriving with the pot on the head) rather than idle; fill_exit/pot_lift end on carry_walk t=0 as the brief asks; pot_lift starts on idle t=0",
+  "Forearms rest against the POT-001 belly by up to 7.5 mm while lifting it from the floor (pot_lift); knees press up to 3.4 mm into the ground in the deepest bow",
+  "water_dip_target lies 0.10 m beyond WATER-001's water_touch anchor (0,-0.08,0.8), where the bed is only 1.9 cm under the surface; the dip uses deeper water at z 0.90 (bed about -0.145)",
+  "Godot projects, XDG roots and raw frames lived in a scratch folder outside the repository (/tmp is blocked in this environment)",
+  "The repository intake tool tools/inspect_asset.py does not know this batch; independent measurements are in checks/ instead (not edited)"
+ ],
+ "standard_previews": {
+  "front": "previews/front.png",
+  "side": "previews/side.png",
+  "back": "previews/back.png",
+  "top": "previews/top.png",
+  "isometric": "previews/isometric.png",
+  "wireframe": "previews/wireframe.png",
+  "isometric_clean": "previews/isometric_clean.png",
+  "village_size25": "previews/godot_village_ortho25_grid.png",
+  "village_size16": "previews/godot_village_ortho16_grid.png",
+  "village_clean": [
+   "previews/godot_village_ortho25_clean.png",
+   "previews/godot_village_ortho16_clean.png"
+  ],
+  "motion": [
+   "previews/watercarry_bank_sequence.mp4",
+   "previews/watercarry_bank_sequence.gif",
+   "previews/watercarry_pot_lift.mp4",
+   "previews/watercarry_pot_lift.gif"
+  ]
+ }
+}

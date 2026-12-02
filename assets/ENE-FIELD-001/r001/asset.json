@@ -1,0 +1,2103 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ENE-FIELD-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/eneolithic-batch1/ENE-FIELD-001.md (Eneolithic batch 1)",
+  "author": "GitHub Copilot CLI agent (assigned 3D modeller role for ENE-FIELD-001)",
+  "actual_agent_model": "claude-opus-5.5 (self-reported)",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF exporter, re-import, reopen/re-export)",
+    "Godot 4.5.1 stable (gl_compatibility / OpenGL GPU renders on Apple M1 Pro, import probe)",
+    "Python 3.9 + numpy 1.26.4 (geometry, procedural atlas, independent GLB inspector and contact checks)",
+    "Pillow (atlas PNG encode; preview sheet / GIF)",
+    "ffmpeg (ard pass GIF / MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation_note": "Origin = module centre at ground level (y = 0). North = -Z, east = +X. Soil/fallow modules are 10 x 10 m with relief that fades to exactly y = 0 at the outer edge (modules meet in any order and any 90-deg turn), side skirts down to y = -0.12. furrow_start_x faces +X (first pass), furrow_start_z faces +Z (cross pass); passes are 0.25 m apart (40 per direction per module, pass k at -4.875 + 0.25 k).",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "plot_layout_rule": "45 x 45 m plot (0.2 ha, inside the 1/4-1/5 ha analogy) = 5 x 5 modules at c + (-17.5 + 10 i, 0, -17.5 + 10 j); in column i = 4 hide q_ne/q_se, in row j = 4 hide q_sw/q_se. Balk lines on the 45 m grid: balk_10m at start + d (5 + 10 i), i = 0..4, the 5th with balk_e hidden; corner markers at the crossings. Fallow modules may be turned by multiples of 90 deg to break the 10 m repeat (hide the quadrants whose centre falls outside the plot). Soil modules: keep yaw 0 or 180 deg so the crisp scratch pass keeps one direction.",
+  "models": [
+    {
+      "file": "models/plot_10m_ploughed_cross.glb",
+      "role": "10 x 10 m soil module, cross-ploughed: two ard scratch directions at 90 deg, 0.25 m apart (texture), first pass softened by the second, low clods; gentle relief (fades to y = 0 at the edges). Four quadrant nodes q_nw/q_ne/q_sw/q_se so a 45 m plot can drop the outer half-module.",
+      "sha256": "8964f7ac9444d6cd3d012bb7e264ab44eeeb31f9288aadbcd1f057edf92c959e",
+      "bytes": 1375024,
+      "triangles": 720,
+      "triangle_budget": 800,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_ground": 720
+      },
+      "godot_imported_triangles": 720,
+      "blender_reimport_triangles": 720,
+      "vertices_exported": 998,
+      "materials": 1,
+      "material_names": [
+        "ene_field_ground"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 202,
+        "q_nw": 134,
+        "q_se": 198,
+        "q_sw": 186
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.2088,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          0.0888,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.0106,
+        0.01
+      ],
+      "anchors": {
+        "furrow_start_x": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            -5.0,
+            0.0,
+            -4.875
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "furrow_start_z": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            -4.875,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "plot_10m_ploughed_cross",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/plot_10m_sown.glb",
+      "role": "10 x 10 m soil module, sown: harrowed/brushed smooth with faint scratch ghosts and a few clods; crop_spot_grid (19 x 19 spots, 0.5 m) for host-placed crop cards (FIELD-002 1 m tiles use the even spots).",
+      "sha256": "efe50e08c5b48b8a2a202f311827de6e7be10a8c94b78a6a464ac60c09058e6e",
+      "bytes": 1391396,
+      "triangles": 552,
+      "triangle_budget": 800,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_ground": 552
+      },
+      "godot_imported_triangles": 552,
+      "blender_reimport_triangles": 552,
+      "vertices_exported": 686,
+      "materials": 1,
+      "material_names": [
+        "ene_field_ground"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 134,
+        "q_nw": 166,
+        "q_se": 134,
+        "q_sw": 118
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.1602,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          0.0402,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.0055,
+        0.0064
+      ],
+      "anchors": {
+        "crop_spot_grid": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "children": "361 empties crop_spot_II_JJ at (-4.5 + 0.5 I, 0, -4.5 + 0.5 J), y = soil height"
+        },
+        "furrow_start_x": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            -5.0,
+            0.0,
+            -4.875
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "furrow_start_z": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            -4.875,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "plot_10m_sown",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/plot_10m_stubble.glb",
+      "role": "10 x 10 m soil module after harvest: straw litter, short stubble cards (MASK), a few weeds and dung pats.",
+      "sha256": "911ac6f5f5ce6cc141606efac565e0cc3d18c6c0d54e512d895ecc005d8edcfa",
+      "bytes": 1379704,
+      "triangles": 742,
+      "triangle_budget": 800,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_card": 256,
+        "ene_field_ground": 486
+      },
+      "godot_imported_triangles": 742,
+      "blender_reimport_triangles": 742,
+      "vertices_exported": 1057,
+      "materials": 2,
+      "material_names": [
+        "ene_field_ground",
+        "ene_field_card"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 214,
+        "q_nw": 176,
+        "q_se": 190,
+        "q_sw": 162
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.569,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          0.449,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.0063,
+        0.0075
+      ],
+      "anchors": {
+        "furrow_start_x": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            -5.0,
+            0.0,
+            -4.875
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "furrow_start_z": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            -4.875,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "plot_10m_stubble",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [
+        {
+          "material": "ene_field_card",
+          "reason": "vegetation cards (single quads seen from both sides), alphaMode MASK cutoff 0.5"
+        }
+      ],
+      "alpha_modes": {
+        "ene_field_card": [
+          "MASK",
+          null
+        ],
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/fallow_10m_young.glb",
+      "role": "Young fallow (1st-2nd year): weedy patchy grass over old scratches, thistle / goosefoot / dock clumps and grass tufts (cards, MASK), a few clods; graze_spot_1..3.",
+      "sha256": "50c2bba67c31eacca1543d92dcec97af4724598d7ba7ffd9626f7aa8937eb627",
+      "bytes": 1407860,
+      "triangles": 1154,
+      "triangle_budget": 1200,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_card": 508,
+        "ene_field_ground": 646
+      },
+      "godot_imported_triangles": 1154,
+      "blender_reimport_triangles": 1154,
+      "vertices_exported": 1861,
+      "materials": 2,
+      "material_names": [
+        "ene_field_ground",
+        "ene_field_card"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 290,
+        "q_nw": 272,
+        "q_se": 296,
+        "q_sw": 296
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.861,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          0.741,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.0154,
+        0.0162
+      ],
+      "anchors": {
+        "graze_spot_1": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            -2.2,
+            -0.0094,
+            -1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.30071,
+            0.0,
+            0.95372
+          ],
+          "yaw_deg_about_plusY": 35.0
+        },
+        "graze_spot_2": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            2.6,
+            -0.0029,
+            1.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.86603,
+            0.0,
+            0.5
+          ],
+          "yaw_deg_about_plusY": -120.0
+        },
+        "graze_spot_3": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            -0.6,
+            -0.0133,
+            3.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.98481,
+            0.0,
+            0.17365
+          ],
+          "yaw_deg_about_plusY": 160.0
+        },
+        "label_anchor": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "fallow_10m_young",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [
+        {
+          "material": "ene_field_card",
+          "reason": "vegetation cards (single quads seen from both sides), alphaMode MASK cutoff 0.5"
+        }
+      ],
+      "alpha_modes": {
+        "ene_field_card": [
+          "MASK",
+          null
+        ],
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/fallow_10m_grazed.glb",
+      "role": "Grazed fallow: short turf with trodden bare spots and hoof prints (texture), dung pats, a few stones, ungrazed thistles and dock left standing (cards, MASK); graze_spot_1..3 kept free of lumps.",
+      "sha256": "5b11194a08556cd0f788285c5109403daee1927d03e77861f89005e6b3e25721",
+      "bytes": 1404920,
+      "triangles": 1138,
+      "triangle_budget": 1200,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_card": 384,
+        "ene_field_ground": 754
+      },
+      "godot_imported_triangles": 1138,
+      "blender_reimport_triangles": 1138,
+      "vertices_exported": 1765,
+      "materials": 2,
+      "material_names": [
+        "ene_field_ground",
+        "ene_field_card"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 242,
+        "q_nw": 316,
+        "q_se": 220,
+        "q_sw": 360
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.8041,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          0.6841,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.0235,
+        0.0246
+      ],
+      "anchors": {
+        "graze_spot_1": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            -2.6,
+            0.0025,
+            -2.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.17365,
+            0.0,
+            0.98481
+          ],
+          "yaw_deg_about_plusY": 20.0
+        },
+        "graze_spot_2": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            2.3,
+            0.0054,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.60876,
+            0.0,
+            0.79335
+          ],
+          "yaw_deg_about_plusY": -75.0
+        },
+        "graze_spot_3": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            0.4,
+            0.0202,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.98481,
+            0.0,
+            0.17365
+          ],
+          "yaw_deg_about_plusY": -160.0
+        },
+        "label_anchor": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "fallow_10m_grazed",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [
+        {
+          "material": "ene_field_card",
+          "reason": "vegetation cards (single quads seen from both sides), alphaMode MASK cutoff 0.5"
+        }
+      ],
+      "alpha_modes": {
+        "ene_field_card": [
+          "MASK",
+          null
+        ],
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/fallow_10m_old.glb",
+      "role": "Old fallow: tall grass tussocks, thistles, dock and a few hawthorn and hazel seedlings up to c. 1.9 m (cards, MASK); graze_spot_1..3.",
+      "sha256": "8e361f98e340a6807b6c0a2f7a86bd1a054f5a3aeb6af497e9bc879fb770db84",
+      "bytes": 1397432,
+      "triangles": 980,
+      "triangle_budget": 1200,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_card": 520,
+        "ene_field_ground": 460
+      },
+      "godot_imported_triangles": 980,
+      "blender_reimport_triangles": 980,
+      "vertices_exported": 1542,
+      "materials": 2,
+      "material_names": [
+        "ene_field_ground",
+        "ene_field_card"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 318,
+        "q_nw": 234,
+        "q_se": 216,
+        "q_sw": 212
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 1.9759,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          1.8559,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.0334,
+        0.0243
+      ],
+      "anchors": {
+        "graze_spot_1": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            -1.9,
+            -0.0237,
+            -2.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.5,
+            0.0,
+            0.86603
+          ],
+          "yaw_deg_about_plusY": 60.0
+        },
+        "graze_spot_2": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            2.8,
+            0.0139,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.93969,
+            0.0,
+            0.34202
+          ],
+          "yaw_deg_about_plusY": -140.0
+        },
+        "graze_spot_3": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            -0.9,
+            -0.011,
+            2.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.81915,
+            0.0,
+            0.57358
+          ],
+          "yaw_deg_about_plusY": 110.0
+        },
+        "label_anchor": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "fallow_10m_old",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [
+        {
+          "material": "ene_field_card",
+          "reason": "vegetation cards (single quads seen from both sides), alphaMode MASK cutoff 0.5"
+        }
+      ],
+      "alpha_modes": {
+        "ene_field_card": [
+          "MASK",
+          null
+        ],
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/turf_breaking_10m.glb",
+      "role": "Transitional state: first ard pass through an old fallow - ragged torn soil strips in the turf (texture) with upturned turf sods (low solids) and surviving tufts (cards).",
+      "sha256": "d05d00c414d90631d699389f1e81e0669722b10d22139f753c407ecc70fb53e3",
+      "bytes": 1386804,
+      "triangles": 848,
+      "triangle_budget": 900,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_card": 88,
+        "ene_field_ground": 760
+      },
+      "godot_imported_triangles": 848,
+      "blender_reimport_triangles": 848,
+      "vertices_exported": 1252,
+      "materials": 2,
+      "material_names": [
+        "ene_field_ground",
+        "ene_field_card"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "q_ne",
+        "q_nw",
+        "q_se",
+        "q_sw"
+      ],
+      "triangles_by_node": {
+        "q_ne": 230,
+        "q_nw": 198,
+        "q_se": 170,
+        "q_sw": 250
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.6145,
+        "depth": 10.0,
+        "min": [
+          -5.0,
+          -0.12,
+          -5.0
+        ],
+        "max": [
+          5.0,
+          0.4945,
+          5.0
+        ]
+      },
+      "soil_relief_m": [
+        -0.011,
+        0.0103
+      ],
+      "anchors": {
+        "furrow_start_x": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            -5.0,
+            0.0,
+            -4.875
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "furrow_start_z": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            -4.875,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            0.0,
+            0.0,
+            -5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "turf_breaking_10m",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [
+        {
+          "material": "ene_field_card",
+          "reason": "vegetation cards (single quads seen from both sides), alphaMode MASK cutoff 0.5"
+        }
+      ],
+      "alpha_modes": {
+        "ene_field_card": [
+          "MASK",
+          null
+        ],
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/balk_10m.glb",
+      "role": "Grassy balk 10 x 0.8 m, crest c. 0.15 m (+-18 mm jitter), foot buried to y = -0.06 so it covers a module seam; halves balk_w / balk_e so a 45 m line can end on a half; grass cards (MASK).",
+      "sha256": "04f939dd554e18d61b7b29c5aabae7b00662480078df5487aab9ac854a2ed13b",
+      "bytes": 1347004,
+      "triangles": 192,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_card": 40,
+        "ene_field_ground": 152
+      },
+      "godot_imported_triangles": 192,
+      "blender_reimport_triangles": 192,
+      "vertices_exported": 228,
+      "materials": 2,
+      "material_names": [
+        "ene_field_ground",
+        "ene_field_card"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 2,
+      "mesh_nodes": [
+        "balk_e",
+        "balk_w"
+      ],
+      "triangles_by_node": {
+        "balk_e": 96,
+        "balk_w": 96
+      },
+      "export_bounds_m": {
+        "width": 10.0,
+        "height": 0.7037,
+        "depth": 0.8,
+        "min": [
+          -5.0,
+          -0.06,
+          -0.4
+        ],
+        "max": [
+          5.0,
+          0.6437,
+          0.4
+        ]
+      },
+      "soil_relief_m": null,
+      "anchors": {
+        "label_anchor": {
+          "parent": "balk_10m",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_e": {
+          "parent": "balk_10m",
+          "translation": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "snap_n": {
+          "parent": "balk_10m",
+          "translation": [
+            0.0,
+            0.0,
+            -0.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "snap_s": {
+          "parent": "balk_10m",
+          "translation": [
+            0.0,
+            0.0,
+            0.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "snap_w": {
+          "parent": "balk_10m",
+          "translation": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [
+        {
+          "material": "ene_field_card",
+          "reason": "vegetation cards (single quads seen from both sides), alphaMode MASK cutoff 0.5"
+        }
+      ],
+      "alpha_modes": {
+        "ene_field_card": [
+          "MASK",
+          null
+        ],
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/plot_corner_marker.glb",
+      "role": "Plot corner marker: a set boulder (bedded 0.08 m) and a weathered stake (driven 0.25 m, top 1.05 m).",
+      "sha256": "ec8b540432abd53637a37ef1248c15745523411e4303a7c5ba04ac995b26d535",
+      "bytes": 1341396,
+      "triangles": 76,
+      "triangle_budget": 100,
+      "budget_ok": true,
+      "triangles_by_material": {
+        "ene_field_ground": 76
+      },
+      "godot_imported_triangles": 76,
+      "blender_reimport_triangles": 76,
+      "vertices_exported": 128,
+      "materials": 1,
+      "material_names": [
+        "ene_field_ground"
+      ],
+      "textures": [
+        {
+          "name": "ene_field_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1"
+        }
+      ],
+      "visible_meshes": 2,
+      "mesh_nodes": [
+        "stake",
+        "stone"
+      ],
+      "triangles_by_node": {
+        "stake": 20,
+        "stone": 56
+      },
+      "export_bounds_m": {
+        "width": 0.6684,
+        "height": 1.3,
+        "depth": 0.6871,
+        "min": [
+          -0.2707,
+          -0.25,
+          -0.3039
+        ],
+        "max": [
+          0.3977,
+          1.05,
+          0.3832
+        ]
+      },
+      "soil_relief_m": null,
+      "anchors": {
+        "label_anchor": {
+          "parent": "plot_corner_marker",
+          "translation": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "ene_field_ground": [
+          "OPAQUE",
+          null
+        ]
+      },
+      "gltf_extensions": []
+    }
+  ],
+  "kit_unique_materials": 2,
+  "kit_material_names": [
+    "ene_field_card",
+    "ene_field_ground"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "ene_field_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "cc5130a78fdd55340c96c3e0c53d2c005035c625a441d8c849aa67947953adf1",
+      "note": "one procedural 1024 px atlas, 4 x 4 cells of 256 px (12 periodic 2.5 m ground cells used with plain repeat + 4 card cells with 2 sprites each), embedded in each GLB"
+    }
+  ],
+  "kit_gltf_extensions": [],
+  "kit_double_sided_true": [
+    "balk_10m.glb:ene_field_card",
+    "fallow_10m_grazed.glb:ene_field_card",
+    "fallow_10m_old.glb:ene_field_card",
+    "fallow_10m_young.glb:ene_field_card",
+    "plot_10m_stubble.glb:ene_field_card",
+    "turf_breaking_10m.glb:ene_field_card"
+  ],
+  "kit_alpha_modes": [
+    "ene_field_card:MASK",
+    "ene_field_ground:OPAQUE"
+  ],
+  "budgets": {
+    "per_model": {
+      "models/plot_10m_ploughed_cross.glb": [
+        720,
+        800
+      ],
+      "models/plot_10m_sown.glb": [
+        552,
+        800
+      ],
+      "models/plot_10m_stubble.glb": [
+        742,
+        800
+      ],
+      "models/fallow_10m_young.glb": [
+        1154,
+        1200
+      ],
+      "models/fallow_10m_grazed.glb": [
+        1138,
+        1200
+      ],
+      "models/fallow_10m_old.glb": [
+        980,
+        1200
+      ],
+      "models/turf_breaking_10m.glb": [
+        848,
+        900
+      ],
+      "models/balk_10m.glb": [
+        192,
+        300
+      ],
+      "models/plot_corner_marker.glb": [
+        76,
+        100
+      ]
+    },
+    "all_nine_models_once_triangles": 6402,
+    "godot_instantiated": {
+      "all_nine_models_once": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 6402,
+        "triangles_by_material": {
+          "ene_field_card": 1796,
+          "ene_field_ground": 4606
+        },
+        "visible_meshes": 32
+      },
+      "balk_10m": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 192,
+        "triangles_by_material": {
+          "ene_field_card": 40,
+          "ene_field_ground": 152
+        },
+        "visible_meshes": 2
+      },
+      "balk_45m_one_side": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 864,
+        "triangles_by_material": {
+          "ene_field_card": 180,
+          "ene_field_ground": 684
+        },
+        "visible_meshes": 9
+      },
+      "fallow_10m_grazed": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 1138,
+        "triangles_by_material": {
+          "ene_field_card": 384,
+          "ene_field_ground": 754
+        },
+        "visible_meshes": 4
+      },
+      "fallow_10m_old": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 980,
+        "triangles_by_material": {
+          "ene_field_card": 520,
+          "ene_field_ground": 460
+        },
+        "visible_meshes": 4
+      },
+      "fallow_10m_young": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 1154,
+        "triangles_by_material": {
+          "ene_field_card": 508,
+          "ene_field_ground": 646
+        },
+        "visible_meshes": 4
+      },
+      "plot45_fallow_10m_grazed": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 23076,
+        "triangles_by_material": {
+          "ene_field_card": 7796,
+          "ene_field_ground": 15280
+        },
+        "visible_meshes": 81
+      },
+      "plot45_fallow_10m_old": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 19834,
+        "triangles_by_material": {
+          "ene_field_card": 10506,
+          "ene_field_ground": 9328
+        },
+        "visible_meshes": 81
+      },
+      "plot45_fallow_10m_young": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 23352,
+        "triangles_by_material": {
+          "ene_field_card": 10288,
+          "ene_field_ground": 13064
+        },
+        "visible_meshes": 81
+      },
+      "plot45_plot_10m_ploughed_cross": {
+        "materials": [
+          "ene_field_ground"
+        ],
+        "triangles": 14278,
+        "triangles_by_material": {
+          "ene_field_ground": 14278
+        },
+        "visible_meshes": 81
+      },
+      "plot45_plot_10m_sown": {
+        "materials": [
+          "ene_field_ground"
+        ],
+        "triangles": 11334,
+        "triangles_by_material": {
+          "ene_field_ground": 11334
+        },
+        "visible_meshes": 81
+      },
+      "plot45_plot_10m_stubble": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 14960,
+        "triangles_by_material": {
+          "ene_field_card": 5008,
+          "ene_field_ground": 9952
+        },
+        "visible_meshes": 81
+      },
+      "plot45_sown_with_emmer_standins": {
+        "crop_tiles": 2025,
+        "materials": [
+          "ene_field_ground",
+          "field_plant"
+        ],
+        "triangles": 594534,
+        "triangles_by_material": {
+          "ene_field_ground": 11334,
+          "field_plant": 583200
+        },
+        "visible_meshes": 8181
+      },
+      "plot45_turf_breaking_10m": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 17270,
+        "triangles_by_material": {
+          "ene_field_card": 1840,
+          "ene_field_ground": 15430
+        },
+        "visible_meshes": 81
+      },
+      "plot_10m_ploughed_cross": {
+        "materials": [
+          "ene_field_ground"
+        ],
+        "triangles": 720,
+        "triangles_by_material": {
+          "ene_field_ground": 720
+        },
+        "visible_meshes": 4
+      },
+      "plot_10m_sown": {
+        "materials": [
+          "ene_field_ground"
+        ],
+        "triangles": 552,
+        "triangles_by_material": {
+          "ene_field_ground": 552
+        },
+        "visible_meshes": 4
+      },
+      "plot_10m_stubble": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 742,
+        "triangles_by_material": {
+          "ene_field_card": 256,
+          "ene_field_ground": 486
+        },
+        "visible_meshes": 4
+      },
+      "plot_corner_marker": {
+        "materials": [
+          "ene_field_ground"
+        ],
+        "triangles": 76,
+        "triangles_by_material": {
+          "ene_field_ground": 76
+        },
+        "visible_meshes": 2
+      },
+      "repeat_demo_6_plots_kit_only": {
+        "crop_tiles": 0,
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 118808,
+        "triangles_by_material": {
+          "ene_field_card": 31650,
+          "ene_field_ground": 87158
+        },
+        "visible_meshes": 663
+      },
+      "repeat_demo_6_plots_with_crop_standins": {
+        "crop_tiles": 4050,
+        "materials": [
+          "ene_field_ground",
+          "field_plant",
+          "ene_field_card"
+        ],
+        "triangles": 1188008,
+        "triangles_by_material": {
+          "ene_field_card": 31650,
+          "ene_field_ground": 87158,
+          "field_plant": 1069200
+        },
+        "visible_meshes": 16863
+      },
+      "turf_breaking_10m": {
+        "materials": [
+          "ene_field_ground",
+          "ene_field_card"
+        ],
+        "triangles": 848,
+        "triangles_by_material": {
+          "ene_field_card": 88,
+          "ene_field_ground": 760
+        },
+        "visible_meshes": 4
+      }
+    },
+    "repeat_demo": {
+      "layout": "6 plots of 45 x 45 m (emmer stand-ins, lentil stand-ins, ploughed | young, grazed, old fallow) + 4 x 3 balk lines + 12 corner markers",
+      "kit_only_triangles": 118808,
+      "with_crop_standins_triangles": 1188008,
+      "note": "the crop stand-ins (FIELD-002 wheat_mature / legume_mature, 288 tris per 1 m tile, 2025 tiles per plot) dominate; a host should use MultiMesh/LOD for crops"
+    }
+  },
+  "measured": {
+    "seams_outer_edge_abs_max_m": 0.0,
+    "tilled_soil_relief_m": [
+      -0.011,
+      0.0103
+    ],
+    "person_sole_gap_on_furrow_lines_mm": {
+      "plot_10m_ploughed_cross": [
+        -9.6,
+        10.3
+      ],
+      "plot_10m_sown": [
+        -6.3,
+        5.4
+      ],
+      "plot_10m_stubble": [
+        -7.5,
+        6.3
+      ],
+      "turf_breaking_10m": [
+        -10.0,
+        10.7
+      ]
+    },
+    "ard_share_working_depth_mm": {
+      "plot_10m_ploughed_cross": [
+        61.4,
+        81.4
+      ],
+      "plot_10m_sown": [
+        66.3,
+        78.1
+      ],
+      "plot_10m_stubble": [
+        65.5,
+        79.2
+      ],
+      "turf_breaking_10m": [
+        61.0,
+        81.7
+      ]
+    },
+    "ard_share_drop_source": "ARD-001 r001 PR #56 models/ard.glb lowest vertex below its origin (pre-merge, read-only)",
+    "graze_spot_hoof_gap_mm": {
+      "fallow_10m_young": {
+        "graze_spot_1": [
+          -12.7,
+          5.4
+        ],
+        "graze_spot_2": [
+          -6.6,
+          0.8
+        ],
+        "graze_spot_3": [
+          -9.4,
+          1.3
+        ]
+      },
+      "fallow_10m_grazed": {
+        "graze_spot_1": [
+          -0.0,
+          7.2
+        ],
+        "graze_spot_2": [
+          -2.5,
+          22.1
+        ],
+        "graze_spot_3": [
+          -2.6,
+          18.7
+        ]
+      },
+      "fallow_10m_old": {
+        "graze_spot_1": [
+          -29.8,
+          4.7
+        ],
+        "graze_spot_2": [
+          -1.5,
+          16.7
+        ],
+        "graze_spot_3": [
+          -29.5,
+          22.3
+        ]
+      }
+    },
+    "balk": {
+      "long_edge_vertices": 116,
+      "long_edge_y_m": [
+        -0.06,
+        -0.06
+      ],
+      "crest_y_m": 0.164,
+      "width_m": 0.8,
+      "note": "the long edges sit at/below y = 0 (module seam level), so a balk laid on a module seam hides it",
+      "ok": true
+    },
+    "corner_marker": {
+      "stake": {
+        "bottom_y_m": -0.25,
+        "top_y_m": 1.05
+      },
+      "stone": {
+        "bottom_y_m": -0.08,
+        "top_y_m": 0.337
+      }
+    },
+    "contact_check_all_ok": true,
+    "reopen_reexport_identical": true
+  },
+  "reference_ids": [
+    "ENE-S1 p. 18 (light ard with livestock, stable fields with fallows, c. 6 years then fallow; Lom 1960, Peške 1994)",
+    "ENE-S1 p. 19 (balks, square cross-ploughed fields 1/4-1/5 ha by analogy; Březno u Loun ard marks; cattle traction)",
+    "ENE-S1 p. 23 (all-wooden ard; Březno ploughing evidence)",
+    "ENE-S1 p. 110 (Denemark: exclusively emmer, small-seeded lentil)"
+  ],
+  "fixture_hashes": {
+    "art/briefs/eneolithic-batch1/ENE-FIELD-001.md": "d9ac228f4ba5d01ab5420bc32fcedd3b3526982ada0ab249679902614ce1203e",
+    "art/briefs/eneolithic-batch1/README.md": "f72417d2d46535b1e4a8cd8f0678bf4e238ad110dcd909741342d25859db5ba0",
+    "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/sheep.glb": "beefdac8b2a2f427f62e6254ff4a56ffa0f07893a460fc240b136d52a96611b0",
+    "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/legume_mature.glb": "b25856b6b395b52a75b35a600eca6539c69216c919d0025355736950ea085ff0",
+    "art/returns/bronze-bohemia-v3/FIELD-002/r001/models/wheat_mature.glb": "02db9ea38063f88dab63c0e4ec2ceac1a0e3fb8ef4d4c2c1e6975ab0635904b2",
+    "content/research/eneolithic/README.md": "598368527c0ae16dd60ff69fe30b488cc0680e6097171730b6f1eefb30095a64",
+    "content/research/eneolithic/references/CREDITS.md": "9f11f8a99c20fc122b0a0e0f49cb2ec4c65e930dc6f81addd2741eec39422bac",
+    "content/research/eneolithic/references/ENEregistry.json": "d72796604e54d0271b7cea8ca33f36d2a8952d910eb8e51f3146ac8330c5b9d6",
+    "content/research/epochs/README.md": "4a0b0da2defbf0c9eda87979ef50b024db97ee07d0322bf8360a1fd8778be83b"
+  },
+  "pr_preview_fixture_hashes": {
+    "ard001_ard.glb": {
+      "sha256": "64fa243b1ae6b21eae7a4f6dafc7330b7930559ba0b85daae2c7df4c89f31773",
+      "source": "ARD-001 r001 PR #56 (origin branch art/ard-001-r001, not merged) models/ard.glb"
+    },
+    "ard001_person_ploughing.glb": {
+      "sha256": "d6069163be8ccf783b80da705960b920017d85fa4fe8099bc7506b4d71246b6d",
+      "source": "ARD-001 r001 PR #56 (origin branch art/ard-001-r001, not merged) models/person_ploughing.glb"
+    },
+    "ard001_yoke_pair.glb": {
+      "sha256": "d1d66e5301798b0a34a150e6e6962f9db64a143e92a8529edf1d50878c64f05f",
+      "source": "ARD-001 r001 PR #56 (origin branch art/ard-001-r001, not merged) models/yoke_pair.glb"
+    },
+    "ene_person.glb": {
+      "sha256": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+      "source": "ENE-PERSON-001 PR #275 (origin branch art/ene-person-001-r001, not merged) model.glb"
+    }
+  },
+  "parts_and_uncertainties": [
+    "E (handbook model): light ard + obligatory livestock, relatively stable fields with fallows, fields moved after c. 6 years and grassed over helped by grazing (ENE-S1 p. 18).",
+    "E (statement by analogy, outside Bohemia): balks, near-square cross-ploughed plots of 1/4-1/5 ha (ENE-S1 p. 19); all-wooden ard (p. 23); emmer + lentil at Denemark (p. 110). The square plot and cross-ploughing are R for this plateau.",
+    "R: 45 x 45 m plot of 10 m modules, 0.25 m scratch spacing, soil relief (tilled +-11 mm, fallow up to 34 mm), balk 0.8 x 0.15 m with a buried foot, stone + stake corner marker, fallow vegetation mix and density, hawthorn/hazel seedlings, turf-breaking look, all anchors.",
+    "R: ard working depth: the soil surface is measured against the share tip of the (unmerged) ARD-001 PR ard placed at anchor level; 61-82 mm results are reported, the 40-100 mm acceptance window is our assumption.",
+    "F: which plot is in which state; the timing of the cycle.",
+    "Crops are not modelled (brief): NEO-FIELD-001/002 emmer/lentil are not merged, so previews use FIELD-002 wheat_mature / legume_mature as labelled stand-ins on the crop_spot_grid.",
+    "Fixtures: PERSON-001 r002 1.70 m (scale/contact); ANIMAL-001 cattle/sheep; ENE-PERSON-001 (PR #275) and ARD-001 r001 (PR #56) are NOT merged and appear only in labelled pre-merge previews."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "ARD-001 is not merged: the required ploughing-pass demo uses boxes labelled 'ARD-001 pending' (sized from the PR bounds); an additional labelled pre-merge preview assembles the PR #56 GLBs with ANIMAL-001 cattle by the PR's own anchor rule.",
+    "Extra nodes beyond the brief: quadrant nodes q_nw/q_ne/q_sw/q_se per module and balk_w/balk_e per balk (for 45 m plots that end on a half module); crop_spot_grid carries 361 crop_spot_II_JJ child empties.",
+    "Fallow relief exceeds the 15 mm tilled-soil contact target (up to 34 mm, turf undulation); graze spots are placed on measured heights and kept within 30 mm over a cattle footprint."
+  ]
+}

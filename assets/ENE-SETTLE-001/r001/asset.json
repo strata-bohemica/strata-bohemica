@@ -1,0 +1,1138 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ENE-SETTLE-001",
+ "revision": "r001",
+ "brief": "ENE-SETTLE-001 r001 — Spur hamlet layout: acropolis, outer-settlement arc, outlying farmstead, paths (art/briefs/eneolithic-batch1/ENE-SETTLE-001.md; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md/RETURN.md)",
+ "status": "draft",
+ "author": "GitHub Copilot CLI autonomous modelling agent (detached run, assigned as the Opus 5.5 3D modeller); procedural generator, atlas and layout written for this job",
+ "actual_agent_model": "Runtime reports Claude Opus 5.5 (model id claude-opus-5.5); not independently verifiable by the agent",
+ "tools": [
+  "Blender 5.2.3 (bpy generator, delaunay_2d_cdt ground meshing, GLB export, clean re-import check)",
+  "Khronos glTF Blender I/O 5.2.41",
+  "Godot Engine 4.5.1.stable.official.f62fdbde1 (headless import check; GL Compatibility / OpenGL 4.1 Metal GPU captures on Apple M1 Pro)",
+  "Python 3.9.6 + Pillow 11.3.0 + numpy 1.26.4 (layout validation, atlas painting, independent GLB inspection, contact sheets)",
+  "macOS 26.7.1"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "model_front_note": "World frame of the hamlet: +Z = south/downhill, -Z = north toward the neck and gate. House anchors use the house convention (entrance on local +Z after anchor yaw). palisade_line_* run from the gate eastward/clockwise; segment local +X follows the line, +Z points inside. path_steep_10m descends toward +Z.",
+ "root_transform": "identity on every root node (verified in GLB JSON by checks/glb_inspection.json and in Godot by checks/godot_import_check.json)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/layout_acropolis.glb",
+   "content": "50 x 35 m spur-top ground patch: trampled earth, thin soil with grey rock outcrops on the crown, worn paths gate->open centre with communal hearth ring, two small middens baked as low mounds, pig wallow by the west palisade; open holes (+ flush Plug_* nodes) at sunken houses, pits and ovens; no houses/palisade baked in",
+   "origin": "patch centre at x/z 0; y = absolute shared terrain height (y=0 = palisade gate level datum); host places at identity",
+   "triangles": 3365,
+   "budget_triangles": 4000,
+   "within_budget": true,
+   "triangles_per_mesh_node": {
+    "acropolis_dressing": 512,
+    "acropolis_ground": 2629,
+    "Plug_house_A1": 18,
+    "Plug_house_A2": 14,
+    "Plug_house_A3": 14,
+    "Plug_house_A4": 20,
+    "Plug_house_A5": 14,
+    "Plug_house_A6": 14,
+    "Plug_oven_A1": 10,
+    "Plug_oven_A2": 10,
+    "Plug_oven_A3": 10,
+    "Plug_pit_A1": 10,
+    "Plug_pit_A2": 10,
+    "Plug_pit_A3": 10,
+    "Plug_pit_A4": 10,
+    "Plug_pit_A5": 10,
+    "Plug_pit_A6": 10,
+    "Plug_pit_A7": 10,
+    "Plug_pit_A8": 10,
+    "Plug_pit_A9": 10,
+    "Plug_pit_A10": 10
+   },
+   "mesh_nodes": 21,
+   "materials": 1,
+   "material_names": [
+    "ene_settle_atlas"
+   ],
+   "textures": [
+    {
+     "name": "ene_settle_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "PNG (embedded, sRGB base colour)",
+     "bytes": 734890,
+     "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 50.0,
+    "height": 3.3939,
+    "depth": 35.0
+   },
+   "export_bounds_min_max_m": {
+    "min": [
+     -25.0,
+     -2.1911,
+     -17.5
+    ],
+    "max": [
+     25.0,
+     1.2028,
+     17.5
+    ]
+   },
+   "root_node": "layout_acropolis (identity transform)",
+   "anchors": {
+    "central_hearth": {
+     "position_m": [
+      3.0,
+      0.233,
+      -2.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "gate_spot": {
+     "position_m": [
+      0.0,
+      -0.0424,
+      -15.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "gather_spot": {
+     "position_m": [
+      5.8,
+      0.0471,
+      0.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "house_A1": {
+     "position_m": [
+      -10.0,
+      0.2116,
+      8.9
+     ],
+     "yaw_deg": 180.0
+    },
+    "house_A2": {
+     "position_m": [
+      -1.5,
+      0.0551,
+      9.4
+     ],
+     "yaw_deg": 180.0
+    },
+    "house_A3": {
+     "position_m": [
+      7.0,
+      -0.1122,
+      9.0
+     ],
+     "yaw_deg": 180.0
+    },
+    "house_A4": {
+     "position_m": [
+      16.6,
+      -0.0099,
+      0.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "house_A5": {
+     "position_m": [
+      16.4,
+      -0.0671,
+      -6.4
+     ],
+     "yaw_deg": -75.0
+    },
+    "house_A6": {
+     "position_m": [
+      14.6,
+      -0.0575,
+      7.6
+     ],
+     "yaw_deg": -150.0
+    },
+    "house_S1": {
+     "position_m": [
+      -12.2,
+      0.6653,
+      -6.6
+     ],
+     "yaw_deg": 90.0
+    },
+    "house_S2": {
+     "position_m": [
+      -5.6,
+      0.767,
+      -0.4
+     ],
+     "yaw_deg": 120.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      6.3804,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "midden_1": {
+     "position_m": [
+      -16.4,
+      0.133,
+      7.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "midden_2": {
+     "position_m": [
+      7.6,
+      0.1049,
+      -11.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_A1": {
+     "position_m": [
+      -7.2,
+      0.628,
+      -5.6
+     ],
+     "yaw_deg": 160.0
+    },
+    "oven_A2": {
+     "position_m": [
+      3.6,
+      0.1074,
+      5.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_A3": {
+     "position_m": [
+      10.6,
+      -0.0192,
+      -0.6
+     ],
+     "yaw_deg": -110.0
+    },
+    "palisade_line_0": {
+     "position_m": [
+      0.0,
+      -0.0424,
+      -15.5
+     ],
+     "yaw_deg": -4.8
+    },
+    "palisade_line_1": {
+     "position_m": [
+      5.7728,
+      0.0562,
+      -15.015
+     ],
+     "yaw_deg": -14.41
+    },
+    "palisade_line_2": {
+     "position_m": [
+      11.3838,
+      -0.0049,
+      -13.5737
+     ],
+     "yaw_deg": -24.01
+    },
+    "palisade_line_3": {
+     "position_m": [
+      16.6756,
+      -0.0583,
+      -11.2164
+     ],
+     "yaw_deg": -33.62
+    },
+    "palisade_line_4": {
+     "position_m": [
+      21.5,
+      0.0101,
+      -8.0092
+     ],
+     "yaw_deg": -90.0
+    },
+    "palisade_line_5": {
+     "position_m": [
+      21.5,
+      0.0696,
+      -2.8395
+     ],
+     "yaw_deg": -90.0
+    },
+    "palisade_line_6": {
+     "position_m": [
+      21.5,
+      0.0815,
+      2.3303
+     ],
+     "yaw_deg": -90.0
+    },
+    "palisade_line_7": {
+     "position_m": [
+      21.5,
+      -0.0985,
+      7.5
+     ],
+     "yaw_deg": -125.48
+    },
+    "palisade_line_8": {
+     "position_m": [
+      19.8634,
+      -0.1229,
+      9.7961
+     ],
+     "yaw_deg": -157.33
+    },
+    "palisade_line_9": {
+     "position_m": [
+      15.2028,
+      -0.0581,
+      11.7426
+     ],
+     "yaw_deg": -169.44
+    },
+    "palisade_line_10": {
+     "position_m": [
+      8.2277,
+      -0.213,
+      13.0433
+     ],
+     "yaw_deg": -176.82
+    },
+    "palisade_line_11": {
+     "position_m": [
+      0.0,
+      -0.1313,
+      13.5
+     ],
+     "yaw_deg": 176.82
+    },
+    "palisade_line_12": {
+     "position_m": [
+      -8.2277,
+      0.1099,
+      13.0433
+     ],
+     "yaw_deg": 169.44
+    },
+    "palisade_line_13": {
+     "position_m": [
+      -15.2028,
+      -0.0428,
+      11.7426
+     ],
+     "yaw_deg": 157.33
+    },
+    "palisade_line_14": {
+     "position_m": [
+      -19.8634,
+      0.0463,
+      9.7961
+     ],
+     "yaw_deg": 125.48
+    },
+    "palisade_line_15": {
+     "position_m": [
+      -21.5,
+      0.103,
+      7.5
+     ],
+     "yaw_deg": 90.0
+    },
+    "palisade_line_16": {
+     "position_m": [
+      -21.5,
+      0.1924,
+      2.3303
+     ],
+     "yaw_deg": 90.0
+    },
+    "palisade_line_17": {
+     "position_m": [
+      -21.5,
+      0.1947,
+      -2.8395
+     ],
+     "yaw_deg": 90.0
+    },
+    "palisade_line_18": {
+     "position_m": [
+      -21.5,
+      0.1687,
+      -8.0092
+     ],
+     "yaw_deg": 33.62
+    },
+    "palisade_line_19": {
+     "position_m": [
+      -16.6756,
+      0.2328,
+      -11.2164
+     ],
+     "yaw_deg": 24.01
+    },
+    "palisade_line_20": {
+     "position_m": [
+      -11.3838,
+      0.2382,
+      -13.5737
+     ],
+     "yaw_deg": 14.41
+    },
+    "palisade_line_21": {
+     "position_m": [
+      -5.7728,
+      0.1932,
+      -15.015
+     ],
+     "yaw_deg": 4.8
+    },
+    "pigpen_spot": {
+     "position_m": [
+      -17.6,
+      0.4769,
+      -3.0
+     ],
+     "yaw_deg": 90.0
+    },
+    "pit_A1": {
+     "position_m": [
+      -14.4,
+      0.672,
+      -1.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A2": {
+     "position_m": [
+      -7.4,
+      0.3229,
+      -10.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A3": {
+     "position_m": [
+      -2.4,
+      0.5775,
+      -3.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A4": {
+     "position_m": [
+      -14.6,
+      0.0895,
+      9.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A5": {
+     "position_m": [
+      3.0,
+      -0.1602,
+      11.3
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A6": {
+     "position_m": [
+      10.9,
+      -0.0698,
+      10.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A7": {
+     "position_m": [
+      12.2,
+      -0.0545,
+      3.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A8": {
+     "position_m": [
+      19.3,
+      -0.0465,
+      5.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A9": {
+     "position_m": [
+      12.6,
+      -0.063,
+      -9.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_A10": {
+     "position_m": [
+      12.4,
+      0.0015,
+      -3.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "postern_path_snap": {
+     "position_m": [
+      -25.0,
+      -0.8269,
+      4.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "postern_spot": {
+     "position_m": [
+      -21.5,
+      -0.3046,
+      4.6
+     ],
+     "yaw_deg": 90.0
+    },
+    "wallow": {
+     "position_m": [
+      -18.6,
+      0.1096,
+      0.9
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "skins": 0,
+   "double_sided_exceptions": [],
+   "alpha_exceptions": [],
+   "gltf_extensions": [],
+   "bytes": 920976,
+   "sha256": "2063bc1e40512f11361c071300d224ea10c51bb1e05ebee367c24994549707a4"
+  },
+  {
+   "file": "models/layout_outer_arc.glb",
+   "content": "60 x 25 m neck patch (local origin = 30 m north of the acropolis origin): worn track neck->gate, five house platforms 21-24 m outside the palisade line, pits, workshop/butcher spots",
+   "origin": "patch centre; host places it at (0,0,-30) relative to layout_acropolis with no rotation or y offset (shared absolute heights)",
+   "triangles": 2058,
+   "budget_triangles": 3000,
+   "within_budget": true,
+   "triangles_per_mesh_node": {
+    "outer_arc_ground": 1902,
+    "Plug_house_O1": 14,
+    "Plug_house_O2": 14,
+    "Plug_house_O3": 14,
+    "Plug_house_O4": 20,
+    "Plug_house_O5": 14,
+    "Plug_pit_O1": 10,
+    "Plug_pit_O2": 10,
+    "Plug_pit_O3": 10,
+    "Plug_pit_O4": 10,
+    "Plug_pit_O5": 10,
+    "Plug_pit_O6": 10,
+    "Plug_pit_O7": 10,
+    "Plug_pit_O8": 10
+   },
+   "mesh_nodes": 14,
+   "materials": 1,
+   "material_names": [
+    "ene_settle_atlas"
+   ],
+   "textures": [
+    {
+     "name": "ene_settle_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "PNG (embedded, sRGB base colour)",
+     "bytes": 734890,
+     "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 60.0,
+    "height": 2.7016,
+    "depth": 25.0
+   },
+   "export_bounds_min_max_m": {
+    "min": [
+     -30.0,
+     -1.9518,
+     -12.5
+    ],
+    "max": [
+     30.0,
+     0.7499,
+     12.5
+    ]
+   },
+   "root_node": "layout_outer_arc (identity transform)",
+   "anchors": {
+    "butcher_spot": {
+     "position_m": [
+      -13.0,
+      0.1281,
+      5.4
+     ],
+     "yaw_deg": 55.01
+    },
+    "house_O1": {
+     "position_m": [
+      -22.8,
+      0.3681,
+      -1.478
+     ],
+     "yaw_deg": 54.98
+    },
+    "house_O2": {
+     "position_m": [
+      -14.2,
+      0.4979,
+      -7.113
+     ],
+     "yaw_deg": 33.31
+    },
+    "house_O3": {
+     "position_m": [
+      -5.6,
+      0.4698,
+      -7.107
+     ],
+     "yaw_deg": 14.53
+    },
+    "house_O4": {
+     "position_m": [
+      8.6,
+      0.5344,
+      -8.848
+     ],
+     "yaw_deg": -20.22
+    },
+    "house_O5": {
+     "position_m": [
+      18.6,
+      0.4795,
+      -3.827
+     ],
+     "yaw_deg": -45.42
+    },
+    "palisade_ref": {
+     "position_m": [
+      0.0,
+      -0.0424,
+      14.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O1": {
+     "position_m": [
+      -21.553,
+      0.5008,
+      -5.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O2": {
+     "position_m": [
+      -25.357,
+      0.3708,
+      1.126
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O3": {
+     "position_m": [
+      -17.538,
+      0.5515,
+      -5.637
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O4": {
+     "position_m": [
+      -11.96,
+      0.5262,
+      -10.26
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O5": {
+     "position_m": [
+      -9.386,
+      0.4672,
+      -7.365
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O6": {
+     "position_m": [
+      13.193,
+      0.5148,
+      -8.009
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O7": {
+     "position_m": [
+      21.697,
+      0.394,
+      -1.824
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_O8": {
+     "position_m": [
+      17.142,
+      0.5292,
+      -7.444
+     ],
+     "yaw_deg": 0.0
+    },
+    "track_0": {
+     "position_m": [
+      3.2,
+      0.6624,
+      -12.5
+     ],
+     "yaw_deg": -11.31
+    },
+    "track_1": {
+     "position_m": [
+      2.0,
+      0.4953,
+      -6.5
+     ],
+     "yaw_deg": -9.35
+    },
+    "track_2": {
+     "position_m": [
+      0.6,
+      0.2299,
+      2.0
+     ],
+     "yaw_deg": -3.27
+    },
+    "track_3": {
+     "position_m": [
+      0.0,
+      -0.1128,
+      12.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "workshop_spot": {
+     "position_m": [
+      7.573,
+      0.3899,
+      -4.324
+     ],
+     "yaw_deg": -20.22
+    }
+   },
+   "animations": [],
+   "skins": 0,
+   "double_sided_exceptions": [],
+   "alpha_exceptions": [],
+   "gltf_extensions": [],
+   "bytes": 831776,
+   "sha256": "e5559a193c935d6000e6ac563d1a45af0eb1915f87319d2948a9276d7726d05f"
+  },
+  {
+   "file": "models/layout_farmstead.glb",
+   "content": "20 x 15 m terrace patch: house platform (hole + plug), 4 pit holes, woodpile spot, path toward the fields and path toward the hamlet",
+   "origin": "patch centre on the terrace (house platform level ~0); host places it freely 250-400 m from gate_spot (R), yaw so path_to_hamlet points at the hamlet",
+   "triangles": 810,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "triangles_per_mesh_node": {
+    "farmstead_ground": 756,
+    "Plug_house_F1": 14,
+    "Plug_pit_F1": 10,
+    "Plug_pit_F2": 10,
+    "Plug_pit_F3": 10,
+    "Plug_pit_F4": 10
+   },
+   "mesh_nodes": 6,
+   "materials": 1,
+   "material_names": [
+    "ene_settle_atlas"
+   ],
+   "textures": [
+    {
+     "name": "ene_settle_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "PNG (embedded, sRGB base colour)",
+     "bytes": 734890,
+     "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 1.7314,
+    "depth": 15.0
+   },
+   "export_bounds_min_max_m": {
+    "min": [
+     -10.0,
+     -1.472,
+     -7.5
+    ],
+    "max": [
+     10.0,
+     0.2594,
+     7.5
+    ]
+   },
+   "root_node": "layout_farmstead (identity transform)",
+   "anchors": {
+    "house_F1": {
+     "position_m": [
+      -2.0,
+      0.0164,
+      -0.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "path_to_fields": {
+     "position_m": [
+      5.6,
+      -0.0028,
+      -7.5
+     ],
+     "yaw_deg": -173.77
+    },
+    "path_to_hamlet": {
+     "position_m": [
+      -10.0,
+      -0.3538,
+      4.6
+     ],
+     "yaw_deg": -84.29
+    },
+    "pit_F1": {
+     "position_m": [
+      2.4,
+      0.0604,
+      -2.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_F2": {
+     "position_m": [
+      2.7,
+      -0.0598,
+      1.3
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_F3": {
+     "position_m": [
+      -6.3,
+      0.0797,
+      -1.9
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_F4": {
+     "position_m": [
+      -5.9,
+      -0.0595,
+      1.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "woodpile": {
+     "position_m": [
+      -6.6,
+      0.2061,
+      -5.2
+     ],
+     "yaw_deg": 15.0
+    }
+   },
+   "animations": [],
+   "skins": 0,
+   "double_sided_exceptions": [],
+   "alpha_exceptions": [],
+   "gltf_extensions": [],
+   "bytes": 773232,
+   "sha256": "09bd7e8e4effdb1ad297c96cce6d62154516e8b947b6f083e811495a651dfa1c"
+  },
+  {
+   "file": "models/path_steep_10m.glb",
+   "content": "3 m wide steep path slab, exactly 30 deg and 10 m along the slope, trough with roots and stones; snap_top at origin, snap_bottom at (0,-5,8.6603); chains by snap_bottom->snap_top",
+   "origin": "snap_top = top centre of the path trough at (0,0,0); the slope descends toward +Z",
+   "triangles": 446,
+   "budget_triangles": 600,
+   "within_budget": true,
+   "triangles_per_mesh_node": {
+    "path_steep_dressing": 186,
+    "path_steep_slab": 260
+   },
+   "mesh_nodes": 2,
+   "materials": 1,
+   "material_names": [
+    "ene_settle_atlas"
+   ],
+   "textures": [
+    {
+     "name": "ene_settle_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "PNG (embedded, sRGB base colour)",
+     "bytes": 734890,
+     "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.3205,
+    "height": 6.0,
+    "depth": 8.6603
+   },
+   "export_bounds_min_max_m": {
+    "min": [
+     -1.6595,
+     -6.0,
+     0.0
+    ],
+    "max": [
+     1.661,
+     0.0,
+     8.6603
+    ]
+   },
+   "root_node": "path_steep_10m (identity transform)",
+   "anchors": {
+    "snap_bottom": {
+     "position_m": [
+      0.0,
+      -5.0,
+      8.6603
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_top": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "skins": 0,
+   "double_sided_exceptions": [],
+   "alpha_exceptions": [],
+   "gltf_extensions": [],
+   "bytes": 761152,
+   "sha256": "ad7073064f9379cf33da042ec170ab03990e3ef9c8f7a3da0c537c5b314f7501"
+  },
+  {
+   "file": "models/midden_small.glb",
+   "content": "1.65 x 1.24 m refuse heap 0.27 m high: ash, sherds, bones, a spilite tool fragment; buried base skirt to y=-0.255",
+   "origin": "heap centre on ground y=0",
+   "triangles": 236,
+   "budget_triangles": 400,
+   "within_budget": true,
+   "triangles_per_mesh_node": {
+    "midden_small_mesh": 236
+   },
+   "mesh_nodes": 1,
+   "materials": 1,
+   "material_names": [
+    "ene_settle_atlas"
+   ],
+   "textures": [
+    {
+     "name": "ene_settle_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "PNG (embedded, sRGB base colour)",
+     "bytes": 734890,
+     "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.6499,
+    "height": 0.5215,
+    "depth": 1.2443
+   },
+   "export_bounds_min_max_m": {
+    "min": [
+     -0.7466,
+     -0.255,
+     -0.6021
+    ],
+    "max": [
+     0.9033,
+     0.2665,
+     0.6421
+    ]
+   },
+   "root_node": "midden_small (identity transform)",
+   "anchors": {},
+   "animations": [],
+   "skins": 0,
+   "double_sided_exceptions": [],
+   "alpha_exceptions": [],
+   "gltf_extensions": [],
+   "bytes": 759616,
+   "sha256": "8ba8796cc03bf98d3f9dccf903ce006708db7cc54bd35d8811ac28deb21c1312"
+  },
+  {
+   "file": "models/midden_large.glb",
+   "content": "3.58 x 2.54 m refuse heap 0.53 m high: ash, sherds, bones, broken tools incl. a quern fragment; buried base skirt to y=-0.255",
+   "origin": "heap centre on ground y=0",
+   "triangles": 358,
+   "budget_triangles": 400,
+   "within_budget": true,
+   "triangles_per_mesh_node": {
+    "midden_large_mesh": 358
+   },
+   "mesh_nodes": 1,
+   "materials": 1,
+   "material_names": [
+    "ene_settle_atlas"
+   ],
+   "textures": [
+    {
+     "name": "ene_settle_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "PNG (embedded, sRGB base colour)",
+     "bytes": 734890,
+     "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.5776,
+    "height": 0.7841,
+    "depth": 2.5367
+   },
+   "export_bounds_min_max_m": {
+    "min": [
+     -1.6132,
+     -0.255,
+     -1.2269
+    ],
+    "max": [
+     1.9644,
+     0.5291,
+     1.3099
+    ]
+   },
+   "root_node": "midden_large (identity transform)",
+   "anchors": {},
+   "animations": [],
+   "skins": 0,
+   "double_sided_exceptions": [],
+   "alpha_exceptions": [],
+   "gltf_extensions": [],
+   "bytes": 771936,
+   "sha256": "1931a4c8c2d7c494327d715793ca0d59ea66491172f8eeb4275ff16439d42d52"
+  }
+ ],
+ "design_targets_m": {
+  "acropolis_patch": [
+   50,
+   35
+  ],
+  "outer_arc_patch": [
+   60,
+   25
+  ],
+  "farmstead_patch": [
+   20,
+   15
+  ],
+  "palisade_enclosed_area_m2": 1080.5,
+  "outer_houses_distance_to_palisade_m": {
+   "house_O1": 21.0,
+   "house_O2": 23.5,
+   "house_O3": 22.0,
+   "house_O4": 24.0,
+   "house_O5": 21.5
+  },
+  "path_slope_deg": 30,
+  "path_length_along_slope_m": 10,
+  "farmstead_to_gate_m_suggested": "250-400 (R); demo uses 313-315",
+  "farmstead_cluster_spacing_m_suggested": "50-100 (E); demo uses 78"
+ },
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "ene_settle_atlas"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "ene_settle_atlas",
+   "width": 1024,
+   "height": 1024,
+   "sha256": "0ce1019ae203cbe3b6afba52d0fe7498551e3dc2a146f98a6325386235bc3889",
+   "source_file": "source/textures/ene_settle_atlas.png",
+   "role": "base colour (sRGB), opaque; embedded once per GLB"
+  }
+ ],
+ "kit_budget_compliance": {
+  "layout_acropolis_le_4000": true,
+  "layout_outer_arc_le_3000": true,
+  "layout_farmstead_le_1500": true,
+  "path_steep_10m_le_600": true,
+  "midden_small_le_400": true,
+  "midden_large_le_400": true,
+  "alpha_blend_used": false,
+  "alpha_mask_used": false,
+  "double_sided_used": false,
+  "gltf_extensions": [],
+  "animations": 0
+ },
+ "kit_total_triangles": 7273,
+ "layout_demo": {
+  "scene": "source/godot/shot.gd + source/godot/layout.json (preview-only placeholders for houses, palisade, pits, ovens, pig pen)",
+  "hamlet_kit_triangles_in_village_views": 5965,
+  "hamlet_kit_triangles_note": "acropolis + outer arc + 2 chained path pieces = 6315 exported; Plug_* nodes are hidden where a placeholder insert stands, leaving 5965 visible (measured in Godot)",
+  "report": "checks/godot_render_report_preview_settings.json",
+  "placements": "acropolis at identity, outer arc at (0,0,-30), two path_steep_10m chained from postern_path_snap, middens baked; two farmstead patches 313-315 m from the gate, 78 m apart"
+ },
+ "host_placement": {
+  "layout_acropolis": "identity",
+  "layout_outer_arc": "translate (0,0,-30), seam at acropolis z=-17.5 / outer-arc local z=+12.5 (44 shared seam vertices)",
+  "path_steep_10m": "first piece at layout_acropolis/postern_path_snap; further pieces at previous snap_bottom",
+  "middens": "free props; sink so the skirt stays buried (skirt reaches y=-0.255)",
+  "plugs": "each sunken house/pit/oven anchor has a Plug_<anchor> node: show for infilled/empty spots, hide when the matching ENE-HOUSE-001 / ENE-PIT-001 asset is placed in the hole"
+ },
+ "reference_ids": [
+  "ENE-S1 pp. 16, 20, 36, 98, 99, 101-102 (via art/briefs/eneolithic-batch1/ENE-SETTLE-001.md and content/research/eneolithic/README.md §3.1, §2.5)"
+ ],
+ "fixture_hashes": {
+  "fixtures/PERSON-001/model.glb (PERSON r002, scale figure in all scale views)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "ENE-PERSON-001 person_ene_a.glb (origin/art/ene-person-001-r001 @ 802aeedcbc60e306c6a75b08ae270e42463b0660, UNMERGED PR; population still only)": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e"
+ },
+ "parts_and_uncertainties": [
+  "E: two-tier pattern (fenced acropolis + outer settlement), houses along the perimeter and in the centre, corridor gate and postern (ENE-S1 pp. 101-102).",
+  "E: Denemark acropolis c. 1100 m2 -> enclosed area 1080.5 m2; sunken houses on S and E sides, surface houses on the rocky crown; outer arc 20-25 m from the palisade (ENE-S1 p. 101).",
+  "E: lowland clusters 50-100 m apart, houses standing alone (ENE-S1 p. 102); ~3 families (p. 16); not all houses contemporaneous (p. 20).",
+  "R: all other distances, patch sizes, terrain relief, the open centre, hearth ring, midden, wallow, path and woodpile placement, path width and 30 deg slope, hole depths.",
+  "F: the hamlet itself, every placement and yaw, the household population states in the population still.",
+  "Hole sizes are nominal brief sizes (sunken 4x4, 2-room 6x4.5, rock-cut 5x4.5, silo mouth 1.0 / rock silo 0.9, oven 1.2): matching ENE-HOUSE-001 / ENE-PIT-001 returns were still unmerged; see checks/sibling_fit_informational.json."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "Middens: the brief lists two small middens on the acropolis and separate midden GLBs; both are delivered. The acropolis middens are baked low mounds in acropolis_dressing; midden_1/midden_2 anchors are informational (do not place midden GLBs there unless the baked mounds are acceptable underneath).",
+  "Extra anchors beyond the brief: postern_path_snap, wallow, midden_1/2 (acropolis); palisade_ref (outer arc, = gate_spot in world); path_to_hamlet (farmstead); snap_top/snap_bottom (path).",
+  "Sunken features are real holes with inward 1.0 m walls and a removable flush Plug_<anchor> node, instead of flat markers, so ENE-HOUSE-001/ENE-PIT-001 inserts sit in the ground without z-fighting.",
+  "Village views at ortho 25 / 16 cannot show the whole 60 x 60 m layout; they frame the acropolis centre, and an extra size-58 overview plus the size-67 top plan show the whole layout.",
+  "Houses, palisade, pits and ovens in previews are preview-only Godot placeholders (sibling GLBs unmerged); they are not part of the kit."
+ ]
+}

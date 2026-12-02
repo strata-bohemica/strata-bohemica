@@ -1,0 +1,638 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ENE-ADORN-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "ENE-ADORN-001 r001 — antler belt hook, bone discs, tooth necklace, children's clay bracelets (art/briefs/eneolithic-batch1/ENE-ADORN-001.md; batch README; research content/research/eneolithic/README.md §3.12; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, kit spec 2.0)",
+  "author": "GitHub Copilot (autonomous AI modelling agent, Claude Opus 5.5 as stated by the dispatching harness) for the Bronze Bohemia project",
+  "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5) as reported by the harness; not independently verifiable",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, re-import check) with Khronos glTF Blender I/O (GLB export)",
+    "Godot 4.5.1-stable (official) (headless import/state checks; windowed GPU captures, gl_compatibility / opengl3, adapter Apple M1 Pro)",
+    "Python 3 + NumPy (independent GLB parser, glb_eval skinning evaluator, clipping check), Pillow",
+    "FFmpeg (MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "every GLB: origin = its attachment point (see models[].anchors)",
+  "scale_basis": "project_fit",
+  "scale_note": "fitted to the ENE-PERSON-001 r001 bind-pose surface (1.70 m PERSON r002 body) and the PERSON-VAR-001 child wrist; sizes are R",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "label": "Řivnáč ornaments — types after ENE-S1 p. 109; wearing reconstructed",
+  "models": [
+    {
+      "file": "models/belt_hook_antler.glb",
+      "sha256": "0f6f26ae4c07bc5f43b789562e4b12d74474dae81abd29330d89cabb2e918078",
+      "bytes": 16952,
+      "role": "antler bar belt hook (type Ig after ENE-S1 p. 109): flat bar 0.10 x 0.02 m, 6.5 mm thick, small hook on the outer face; back curved to the ENE-PERSON belt",
+      "triangles": 132,
+      "vertices": 260,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.1,
+        "height": 0.02,
+        "depth": 0.01947,
+        "min": [
+          -0.05,
+          -0.01,
+          -0.00329
+        ],
+        "max": [
+          0.05,
+          0.01,
+          0.01618
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "belt_front"
+          ],
+          "godot_node_names": [
+            "belt_front"
+          ],
+          "body": "ENE-PERSON-001 person_ene_a/b/c"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "belt_hook_antler"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          2.52,
+          "person_ene_c.glb belt_front idle t=0.233 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          3.45,
+          "person_ene_c.glb belt_front rest t=0.500 s"
+        ]
+      }
+    },
+    {
+      "file": "models/bone_disc_1hole.glb",
+      "sha256": "2e11df89c9c32d3f24f94ad61d96054714d571157a4eaaa60ab25c4e6e9dfcaf",
+      "bytes": 16136,
+      "role": "bone disc, diameter 30 mm, 4 mm thick, one central hole (5 mm) with a sinew tie; chest fastener / appliqué",
+      "triangles": 108,
+      "vertices": 239,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.03,
+        "height": 0.035,
+        "depth": 0.00637,
+        "min": [
+          -0.015,
+          -0.015,
+          -0.00321
+        ],
+        "max": [
+          0.015,
+          0.02,
+          0.00315
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "chest_fastener"
+          ],
+          "godot_node_names": [
+            "chest_fastener"
+          ],
+          "body": "ENE-PERSON-001 person_ene_a/b/c"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "bone_disc_1hole"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          0.0,
+          "person_ene_c.glb chest_fastener work t=0.000 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          0.0,
+          "person_ene_c.glb chest_fastener work t=0.000 s"
+        ]
+      }
+    },
+    {
+      "file": "models/bone_disc_2hole.glb",
+      "sha256": "f6c4bd7020e8e6209e42353bb87fe58584b4c69979a9b26bf27ed31a33c84a33",
+      "bytes": 17932,
+      "role": "bone disc, diameter 30 mm, 4 mm thick, two holes (5 mm) with a sinew stitch; chest fastener / button",
+      "triangles": 130,
+      "vertices": 291,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.03,
+        "height": 0.03,
+        "depth": 0.00598,
+        "min": [
+          -0.015,
+          -0.015,
+          -0.00321
+        ],
+        "max": [
+          0.015,
+          0.015,
+          0.00277
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "chest_fastener"
+          ],
+          "godot_node_names": [
+            "chest_fastener"
+          ],
+          "body": "ENE-PERSON-001 person_ene_a/b/c"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "bone_disc_2hole"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          0.0,
+          "person_ene_c.glb chest_fastener work t=0.000 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          0.0,
+          "person_ene_c.glb chest_fastener work t=0.000 s"
+        ]
+      }
+    },
+    {
+      "file": "models/necklace_teeth_discs.glb",
+      "sha256": "a96e0dd1653934b7d01e991ce46ff1468712bd40c10c942cb7dc525f06ddb4d6",
+      "bytes": 25956,
+      "role": "short necklace: 8 perforated red deer canines, 1 boar tusk segment, 3 bone discs on a cord fitted to the ENE-PERSON collar",
+      "triangles": 234,
+      "vertices": 522,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.29462,
+        "height": 0.10834,
+        "depth": 0.19017,
+        "min": [
+          -0.14793,
+          -0.11442,
+          -0.07322
+        ],
+        "max": [
+          0.14669,
+          -0.00608,
+          0.11695
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "neck_ornament"
+          ],
+          "godot_node_names": [
+            "neck_ornament"
+          ],
+          "body": "ENE-PERSON-001 person_ene_a/b/c"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "necklace_teeth_discs"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          0.0,
+          "person_ene_c.glb neck_ornament work t=0.000 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          3.19,
+          "person_ene_c.glb neck_ornament carry_walk t=0.867 s"
+        ]
+      }
+    },
+    {
+      "file": "models/necklace_discs.glb",
+      "sha256": "9dfb2d74d8302a871b43d4101d53523ce2261cdbdbce6f48b6e82f7674bd384e",
+      "bytes": 22188,
+      "role": "simpler necklace: 6 perforated bone discs on the same cord",
+      "triangles": 216,
+      "vertices": 408,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.29462,
+        "height": 0.09189,
+        "depth": 0.1838,
+        "min": [
+          -0.14793,
+          -0.09796,
+          -0.07322
+        ],
+        "max": [
+          0.14669,
+          -0.00608,
+          0.11058
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "neck_ornament"
+          ],
+          "godot_node_names": [
+            "neck_ornament"
+          ],
+          "body": "ENE-PERSON-001 person_ene_a/b/c"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "necklace_discs"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          0.0,
+          "person_ene_c.glb neck_ornament work t=0.000 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          3.19,
+          "person_ene_c.glb neck_ornament carry_walk t=0.867 s"
+        ]
+      }
+    },
+    {
+      "file": "models/bracelet_clay_child.glb",
+      "sha256": "9338ae3c20c2a2285195cf10050f9714aef0022a8556a7b971520bf404205cb8",
+      "bytes": 11620,
+      "role": "small fired-clay ring bracelet, inner diameter 45 mm across flats (46.6 mm at the 12-gon corners), 7 mm wall, 6.9 mm high (6-sided D-section), outer 60.6 mm; child only",
+      "triangles": 144,
+      "vertices": 91,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.06059,
+        "height": 0.00693,
+        "depth": 0.06059,
+        "min": [
+          -0.03029,
+          -0.00346,
+          -0.03029
+        ],
+        "max": [
+          0.03029,
+          0.00346,
+          0.03029
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "wrist_ornament.L",
+            "wrist_ornament.R"
+          ],
+          "godot_node_names": [
+            "wrist_ornament_L",
+            "wrist_ornament_R"
+          ],
+          "body": "PERSON-VAR-001 person_child via BoneAttachment3D(forearm.L/.R) + (0, 0.146, 0)"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "bracelet_clay_child"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          0.0,
+          "person_child.glb forearm.R work t=0.000 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          0.0,
+          "person_child.glb forearm.R work t=0.000 s"
+        ]
+      }
+    },
+    {
+      "file": "models/spiral_copper_wire.glb",
+      "sha256": "465110b982b6f3e81e65b76ea89977425f4f2318def3ffbfdc20b7a36fa8774b",
+      "bytes": 24008,
+      "role": "rare: one copper wire spiral (outer diameter 20 mm, 2.25 turns, wire 1.6 mm) on the same cord",
+      "triangles": 230,
+      "vertices": 462,
+      "materials": 1,
+      "material": {
+        "name": "adorn",
+        "doubleSided": false,
+        "alphaMode": "OPAQUE",
+        "metallicFactor": 0,
+        "roughnessFactor": 0.85,
+        "godot_import": "CULL_BACK, transparency 0"
+      },
+      "textures": [
+        {
+          "name": "adorn_atlas",
+          "width": 256,
+          "height": 256,
+          "file": "source/adorn_atlas.png (embedded)"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.29462,
+        "height": 0.08569,
+        "depth": 0.1822,
+        "min": [
+          -0.14793,
+          -0.09176,
+          -0.07322
+        ],
+        "max": [
+          0.14669,
+          -0.00608,
+          0.10898
+        ]
+      },
+      "anchors": {
+        "origin": {
+          "meaning": "GLB origin = attachment point; parent the GLB scene to the attachment node with identity local transform",
+          "attaches_to": [
+            "neck_ornament"
+          ],
+          "godot_node_names": [
+            "neck_ornament"
+          ],
+          "body": "ENE-PERSON-001 person_ene_a/b/c"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "nodes": [
+        "spiral_copper_wire"
+      ],
+      "budget_ok": true,
+      "worst_body_penetration_mm": {
+        "idle_walk_work": [
+          0.0,
+          "person_ene_c.glb neck_ornament work t=0.000 s"
+        ],
+        "all_clips_incl_carry_walk_rest": [
+          3.19,
+          "person_ene_c.glb neck_ornament carry_walk t=0.867 s"
+        ]
+      }
+    }
+  ],
+  "ornament_sets": {
+    "file": "ornament_sets.json",
+    "sets": {
+      "adult_plain": [
+        "belt_hook_antler -> belt_front"
+      ],
+      "adult_necklace": [
+        "belt_hook_antler -> belt_front",
+        "necklace_teeth_discs -> neck_ornament"
+      ],
+      "adult_fastener": [
+        "belt_hook_antler -> belt_front",
+        "bone_disc_2hole -> chest_fastener"
+      ],
+      "adult_disc_necklace": [
+        "belt_hook_antler -> belt_front",
+        "necklace_discs -> neck_ornament"
+      ],
+      "child": [
+        "bracelet_clay_child -> wrist_ornament.L"
+      ],
+      "rare_copper": [
+        "belt_hook_antler -> belt_front",
+        "spiral_copper_wire -> neck_ornament"
+      ]
+    }
+  },
+  "child_adapter": "PERSON-VAR-001 person_child (no attachment nodes): BoneAttachment3D(bone forearm.L or forearm.R) + child Node3D at local (0, 0.146, 0), identity rotation; the bracelet goes under that node",
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [
+    {
+      "name": "adorn_atlas",
+      "file": "source/adorn_atlas.png",
+      "sha256": "fd9bc8f70f23395f9cf1c5a0c6cda98565ce56594679c46c4716eca8eda79a70",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 cells of 64 px (bone, antler, tooth, tusk, cord, clay, copper ...)",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST",
+      "embedded_in": "all seven GLBs (identical bytes)"
+    }
+  ],
+  "gltf_extensions": [],
+  "animation_check": {
+    "method": "source/ornament_motion_check.py: ornament vertices, triangle centroids and edge midpoints placed on the anchor's animated world matrix (glb_eval, 30 samples/s incl. both loop ends) vs signed distance to the skinned body (all body + garment triangles, sign from the nearest triangles' normals)",
+    "limit_mm": 5.0,
+    "worst_required_mm": 2.52,
+    "worst_required_at": [
+      "person_ene_c.glb",
+      "belt_hook_antler@belt_front",
+      "idle",
+      0.233
+    ],
+    "worst_any_clip_mm": 3.45,
+    "pass": true,
+    "godot_anchor_agreement": "Godot-evaluated anchor transforms vs glb_eval over every clip, 9 samples each: worst 0.0009 mm / rotation entry 0.000001"
+  },
+  "reference_ids": [
+    "ENE-S1"
+  ],
+  "reference_locators": {
+    "ENE-S1": "Neustupný, E. (ed.) – Dobeš, M. – Turek, J. – Zápotocký, M. 2008, Archeologie pravěkých Čech 4. Eneolit (printed pages), as summarised in content/research/eneolithic/README.md §3.12: p. 24 (Eneolithic ornaments mostly neck ornaments: perforated teeth, shells, mother-of-pearl or bone discs; no bracelets outside Corded Ware / Velvary), p. 109 (Řivnáč bone discs with one or two holes as ornaments, appliqués or fasteners — Březno, Hradenín, Homolka; antler bar belt hooks type Ig with a back hook on the outer face — Řivnáč, Bylany–Okrouhlík), pp. 109–110 (small clay ring bracelets, probably for children — author's reading), p. 110 (metal rare: one small wire spiral, Denemark). The book itself was not opened in this session; locators are taken from the research file."
+  },
+  "fixture_hashes": {
+    "ENE-PERSON-001 r001 models/person_ene_a.glb": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+    "ENE-PERSON-001 r001 models/person_ene_b.glb": "a82142cd4a8155d044273e931bed6d85117e8bf34a48b241e587bd82c29cab03",
+    "ENE-PERSON-001 r001 models/person_ene_c.glb": "0dcd35b8127b6eef9ad245ae3d6c33448db5464a504d9360029e5484b793490f",
+    "PERSON-VAR-001 r001 models/person_child.glb": "0c3477f9fb558fba91c67dfa078682c4d642a61487ce54ea9eccbceb4f6e0a20",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0"
+  },
+  "parts_and_uncertainties": [
+    {
+      "part": "object types (antler belt hook, bone discs 1/2 holes, perforated teeth / bone discs as neck ornament, clay ring bracelet, wire spiral)",
+      "status": "E (ENE-S1 pp. 24, 109, 109–110, 110)"
+    },
+    {
+      "part": "sizes, proportions, hook form, curvature, number and order of teeth, boar tusk segment",
+      "status": "R (game fit; brief sizes)"
+    },
+    {
+      "part": "wearing positions and combinations (sets)",
+      "status": "R"
+    },
+    {
+      "part": "bracelets for children only",
+      "status": "R (handbook author's reading, ENE-S1 pp. 109–110)"
+    },
+    {
+      "part": "copper spiral worn on a neck cord",
+      "status": "R (find exists, wearing not stated)"
+    },
+    {
+      "part": "colours (bone/antler cream, cord brown, clay red-brown, copper warm reddish-brown)",
+      "status": "R / F"
+    },
+    {
+      "part": "cord material (sinew/fibre), knots, attachment of discs",
+      "status": "R — shown as a simple 3-sided tube"
+    }
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "fixtures_used_not_incorporated": [
+    {
+      "file": "ENE-PERSON-001 r001 models/person_ene_{a,b,c}.glb (origin/art/ene-person-001-r001, PR #275, unmerged)",
+      "use": "attachment nodes, bind surface the generator fits to, clipping check, previews"
+    },
+    {
+      "file": "PERSON-VAR-001 r001 models/person_child.glb (origin/art/person-var-001-r001, PR #57, unmerged)",
+      "use": "child body for the bracelet (adapter, clipping check, previews)"
+    },
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb",
+      "use": "1.70 m fixture in the village preview"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb, POT-001/model.glb",
+      "use": "village scale only (house); pot copied into the check project, not shown"
+    },
+    {
+      "file": "ENE-PERSON-001 r001 source/glb_eval.py (= PERSON r002 evaluator)",
+      "use": "copied unchanged as source/glb_eval.py"
+    }
+  ],
+  "deviations": [
+    "ENE-PERSON-001 already models a flat antler hook plate in its garment mesh at belt_front; belt_hook_antler.glb is an overlay with the separate hook detail. Its back sits up to ~3.5 mm inside that in-mesh plate (the 'worst penetration' figure of the hook is this overlap, not skin or tunic). The in-mesh plate (0.10 x 0.032 m) stays visible around the 0.10 x 0.02 m bar.",
+    "Child bodies (PERSON-VAR-001) have no wrist_ornament nodes; the bracelet uses a preview/game adapter BoneAttachment3D(forearm.L/.R) + (0, 0.146, 0). Adult wrists (radius 28–32 mm at wrist_ornament) would intersect the 45 mm bracelet — child only, as the brief says.",
+    "Necklaces and the spiral share one cord fitted to the ENE-PERSON collar; on other bodies (PERSON r002, child) they would need refitting (re-run gen_adorn.py with another ENE_PERSON_GLB).",
+    "In carry_walk (arms raised) and rest the collar moves up to 3.2 mm over the rigid cord (informative clips; the brief limit applies to idle/walk/work, which show 0.0 mm for the necklaces).",
+    "Extra set adult_disc_necklace added (brief lists necklace_discs but no set for it).",
+    "tools/inspect_asset.py was not run or edited (does not know this ID); own measurements in CHECKS.md."
+  ]
+}

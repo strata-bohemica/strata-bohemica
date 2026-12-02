@@ -1,0 +1,1224 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ANIMAL-003",
+  "revision": "r001",
+  "brief": "ANIMAL-003 r001 goat and young livestock \u2014 art/briefs/economy-batch11/ANIMAL-003.md + README.md (economy batch 11, proposal, not a frozen pack), shared rules of art/briefs/economy-batch4/README.md; executed under art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md following ANIMAL-001 r001 conventions",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generator adapted from the accepted ANIMAL-001 r001 generator)",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, Workbench stills, re-import/contact check)",
+    "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+    "Godot Engine 4.5.1-stable (official) (headless import checks; GPU viewport captures with the Compatibility renderer, gl_compatibility)",
+    "Python 3.9.6 + numpy 1.26.4 (independent GLB parser, skinning, suckle fit) + Pillow 11.3.0 (sheets)",
+    "ffmpeg 9.0.2 (MP4/GIF)",
+    "macOS 26.7.1, Apple M1 Pro (OpenGL 4.1 Metal-90.5)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "floor point between the four hooves (0,0,0); scene root node identity",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No measured source exists: animal bones did not survive at Brezice (S22 p. 12, as cited in subsistence.md 2.8); goat presence is regional only (KY16, sheep commoner than goats). Every size is an R design value.",
+  "models": [
+    {
+      "file": "models/goat.glb",
+      "role": "small generic goat (R; regionally attested but rarer than sheep, KY16): lean body, short upright tail, small backswept horns, beard; rigged, seven in-place clips; origin on the floor between the hooves, +Z front",
+      "triangles": 788,
+      "triangle_budget": 900,
+      "budget_ok": true,
+      "vertices_exported": 670,
+      "materials": 1,
+      "material_budget": 2,
+      "material_names": [
+        "ANIMAL003_coat"
+      ],
+      "textures": [
+        {
+          "name": "animal003_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "eb41709f06e9ab25fe1114af52af8765abc9fede8c652f241cee7bd4ab700bf6",
+          "role": "base colour only (sRGB), shared kit atlas"
+        }
+      ],
+      "texture_budget": "<= 1024 x 1024",
+      "visible_meshes": 1,
+      "glb_bytes": 550136,
+      "glb_sha256": "856724f3d4e599406ab529389d71dfa3e09362930f4288ac72a0889f99a9503f",
+      "export_bounds_m": {
+        "width": 0.344,
+        "height": 0.965,
+        "depth": 1.0403,
+        "min": [
+          -0.172,
+          0.0,
+          -0.405
+        ],
+        "max": [
+          0.172,
+          0.965,
+          0.6353
+        ]
+      },
+      "export_bounds_note": "rest/bind pose from the POSITION accessor; animated envelopes per clip below (animated_bounds_m)",
+      "design_dimensions_R": {
+        "withers_height_m": 0.65,
+        "nose_to_tail_length_m": "see export_bounds_m depth",
+        "note": "R design value: sheep-sized (ANIMAL-001 sheep withers 0.63 m); no source size"
+      },
+      "skeleton": {
+        "joints": 20,
+        "deforming_bones": 19,
+        "deforming_bone_budget": 24,
+        "max_weights_per_vertex": 2,
+        "weights_budget": 4,
+        "bones": [
+          "root",
+          "pelvis",
+          "leg_HL_1",
+          "leg_HL_2",
+          "leg_HL_3",
+          "leg_HR_1",
+          "leg_HR_2",
+          "leg_HR_3",
+          "spine1",
+          "spine2",
+          "leg_FL_1",
+          "leg_FL_2",
+          "leg_FL_3",
+          "leg_FR_1",
+          "leg_FR_2",
+          "leg_FR_3",
+          "neck",
+          "head",
+          "tail1",
+          "tail2"
+        ],
+        "naming": "ANIMAL-001 shared quadruped scheme: root (non-deforming, never animated), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}; F/H = front/hind, L/R = animal's left (+X) / right (-X), 1/2/3 = upper/middle/lower (3 carries the hoof); no jaw bone"
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "goat_rig",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rest_world_position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_lead": {
+          "parent": "head",
+          "translation": [
+            0.0,
+            0.06,
+            0.04533
+          ],
+          "rotation_xyzw": [
+            -0.92116,
+            -0.0,
+            -0.0,
+            0.38918
+          ],
+          "rest_world_position": [
+            0.0,
+            0.7257,
+            0.4714
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "exported node on the root (identity, floor point between the hooves)",
+        "head_lead": "exported node on bone 'head' at the throat (halter/rope attachment point, as ANIMAL-001); Godot imports it as Skeleton3D/head (BoneAttachment3D)/head_lead; world rotation is identity at rest"
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "godot_import_name": "idle",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "neutral stand",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -1e-05,
+            "FR": -1e-05,
+            "HL": -0.0,
+            "HR": -0.0
+          },
+          "muzzle_min_y_m": 0.61175,
+          "head_max_y_m": 0.96928,
+          "min_hooves_in_contact_2mm": 4,
+          "animated_bounds_m": {
+            "min": [
+              -0.1734,
+              -0.0,
+              -0.4055
+            ],
+            "max": [
+              0.1734,
+              0.9693,
+              0.6346
+            ]
+          },
+          "behaviour": "standing; weight sway, two breaths, slow head turn, tail flick; all four hooves planted"
+        },
+        {
+          "name": "walk",
+          "godot_import_name": "walk",
+          "duration_s": 1.0,
+          "fps": 30,
+          "keys_per_channel": 31,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "HL at touchdown",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -0.00029,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -0.00028,
+            "FR": -0.00028,
+            "HL": -0.00029,
+            "HR": -0.00029
+          },
+          "muzzle_min_y_m": 0.59937,
+          "head_max_y_m": 0.95497,
+          "min_hooves_in_contact_2mm": 2,
+          "animated_bounds_m": {
+            "min": [
+              -0.1812,
+              -0.0003,
+              -0.4412
+            ],
+            "max": [
+              0.1814,
+              0.955,
+              0.6352
+            ]
+          },
+          "behaviour": "in-place lateral-sequence walk (HL, FL, HR, FR at 0, 0.25, 0.5, 0.75 of a cycle), duty 0.62, 2 stride cycles per 1 s loop (stride 0.4 m); planted hooves move back at the authored ground speed",
+          "authored_ground_speed_m_per_s": 0.8,
+          "measured_planted_hoof_speed_z_m_per_s_median": {
+            "FL": -0.794,
+            "FR": -0.794,
+            "HL": -0.795,
+            "HR": -0.793
+          },
+          "measured_contact2mm_hoof_speed_z_m_per_s_median": {
+            "FL": -0.794,
+            "FR": -0.794,
+            "HL": -0.795,
+            "HR": -0.793
+          },
+          "speed_note": "planted = lowest hoof vertex within 1 mm of the floor at both samples; contact2mm = within 2 mm and not rising/falling by more than 0.5 mm between the samples (stance hooves of the trot and skip ride 0.1-1.9 mm above the floor after the playback-dip lift)"
+        },
+        {
+          "name": "graze",
+          "godot_import_name": "graze",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "head down, nibble start",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -0.0,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -0.0,
+            "FR": -0.0,
+            "HL": -0.0,
+            "HR": -0.0
+          },
+          "muzzle_min_y_m": 0.00996,
+          "head_max_y_m": 0.32988,
+          "min_hooves_in_contact_2mm": 4,
+          "animated_bounds_m": {
+            "min": [
+              -0.174,
+              -0.0,
+              -0.4106
+            ],
+            "max": [
+              0.174,
+              0.6804,
+              0.7278
+            ]
+          },
+          "behaviour": "front legs splayed slightly forward and chest lowered 35 mm, neck down 75 deg, muzzle 10 mm above y=0 at its lowest, two nibble cycles, slow head sweep; hooves planted"
+        },
+        {
+          "name": "browse_up",
+          "godot_import_name": "browse_up",
+          "duration_s": 3.0,
+          "fps": 30,
+          "keys_per_channel": 91,
+          "channels": 60,
+          "loop_mode_intended": "loop (or play once: first = last = idle frame 0)",
+          "godot_import_loop_mode": 1,
+          "first_pose": "= idle frame 0",
+          "last_pose": "= idle frame 0 (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -3e-05,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -3e-05,
+            "FR": -3e-05,
+            "HL": -1e-05,
+            "HR": -1e-05
+          },
+          "muzzle_min_y_m": 0.61227,
+          "head_max_y_m": 1.33021,
+          "min_hooves_in_contact_2mm": 2,
+          "animated_bounds_m": {
+            "min": [
+              -0.172,
+              -0.0,
+              -0.5206
+            ],
+            "max": [
+              0.172,
+              1.3302,
+              0.6434
+            ]
+          },
+          "behaviour": "from idle frame 0: head up (0.3 s) -> rears onto the hind legs, body pitched 48 deg, forelegs folded forward as if resting on a shrub/branch (0.85 s) -> two upward stripping tugs (to 2.05 s) -> drops onto the forelegs (2.6 s) -> idle frame 0 (3.0 s); hind hooves planted throughout",
+          "front_lower_legs_highest_lowest_point_m": 0.6394,
+          "shrub_contact_note": "R: at full rear the forelegs hang over a branch ~0.64 m high, 0.29 m in front of the root; the muzzle reaches 1.33 m (head top 1.33 m). Place browse foliage there (preview: VEG-001 hazel_leafed 1.05 m ahead)"
+        },
+        {
+          "name": "lie_down",
+          "godot_import_name": "lie_down",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "once",
+          "godot_import_loop_mode": 0,
+          "first_pose": "= idle frame 0",
+          "last_pose": "= lie_idle frame 0",
+          "first_last_key_max_quat_diff": 0.884236,
+          "first_last_key_max_translation_diff_m": 0.316801,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -0.00023,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -0.00023,
+            "FR": -0.00023,
+            "HL": -0.0,
+            "HR": -0.0
+          },
+          "muzzle_min_y_m": 0.37329,
+          "head_max_y_m": 0.96159,
+          "min_hooves_in_contact_2mm": 0,
+          "animated_bounds_m": {
+            "min": [
+              -0.2232,
+              -0.0002,
+              -0.4532
+            ],
+            "max": [
+              0.2204,
+              0.9616,
+              0.6619
+            ]
+          },
+          "behaviour": "stand -> head lowered -> front carpi (knees) to the floor while hind legs stay planted -> hindquarters fold down -> sternal lying; ends on lie_idle frame 0"
+        },
+        {
+          "name": "lie_idle",
+          "godot_import_name": "lie_idle",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "sternal lying",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": 0.001,
+          "blender_reimport_min_vertex_y_m": 0.001,
+          "hoof_min_y_m": {
+            "FL": 0.04223,
+            "FR": 0.052,
+            "HL": 0.04806,
+            "HR": 0.05716
+          },
+          "muzzle_min_y_m": 0.36993,
+          "head_max_y_m": 0.70549,
+          "min_hooves_in_contact_2mm": 0,
+          "animated_bounds_m": {
+            "min": [
+              -0.2232,
+              0.001,
+              -0.4532
+            ],
+            "max": [
+              0.2204,
+              0.7055,
+              0.5983
+            ]
+          },
+          "behaviour": "sternal lying, legs folded, breathing, slow head turn, small rumination nod"
+        },
+        {
+          "name": "stand_up",
+          "godot_import_name": "stand_up",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "once",
+          "godot_import_loop_mode": 0,
+          "first_pose": "= lie_idle frame 0",
+          "last_pose": "= idle frame 0",
+          "first_last_key_max_quat_diff": 0.884236,
+          "first_last_key_max_translation_diff_m": 0.316801,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -0.00021,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -0.00021,
+            "FR": -0.00021,
+            "HL": -1e-05,
+            "HR": -1e-05
+          },
+          "muzzle_min_y_m": 0.27746,
+          "head_max_y_m": 0.96159,
+          "min_hooves_in_contact_2mm": 0,
+          "animated_bounds_m": {
+            "min": [
+              -0.2232,
+              -0.0002,
+              -0.4532
+            ],
+            "max": [
+              0.2204,
+              0.9616,
+              0.6319
+            ]
+          },
+          "behaviour": "lying -> head lunge -> hindquarters rise first (front still kneeling) -> front legs unfold -> standing; ends on idle frame 0"
+        }
+      ],
+      "coat_variants": {
+        "default_column": 0,
+        "columns": [
+          "grey-brown",
+          "brown / reddish fawn",
+          "dark brown",
+          "pale cream"
+        ],
+        "selection": "same GLB + same atlas; set StandardMaterial3D.uv1_offset = (0.25 * k, 0, 0) on a duplicate of the imported material (k = 0..3), exactly as ANIMAL-001",
+        "matching": "own colours"
+      },
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "double_sided_flags": [
+        false
+      ],
+      "gltf_extensions": [],
+      "design_solves": {
+        "lie_pelvis_drop_m": 0.3168,
+        "kneel_body_pitch_deg": 20.932,
+        "graze_head_pitch_deg": -30.0,
+        "graze_neck_pitch_deg": 75.113,
+        "browse_rear_pelvis_drop_m": 0.03,
+        "browse_rear_body_pitch_deg": 48.0,
+        "browse_rear_n0_muzzle_max_y_m": 1.3173,
+        "browse_rear_n0_front_lower_legs": {
+          "FL": {
+            "lowest_y_m": 0.6394,
+            "forward_z_m": 0.2934
+          },
+          "FR": {
+            "lowest_y_m": 0.6394,
+            "forward_z_m": 0.2934
+          }
+        },
+        "browse_rear_n1_muzzle_max_y_m": 1.3303,
+        "browse_rear_n1_front_lower_legs": {
+          "FL": {
+            "lowest_y_m": 0.6394,
+            "forward_z_m": 0.2934
+          },
+          "FR": {
+            "lowest_y_m": 0.6394,
+            "forward_z_m": 0.2934
+          }
+        }
+      }
+    },
+    {
+      "file": "models/calf.glb",
+      "role": "young calf of the ANIMAL-001 cattle (R, a few weeks old): long legs, big head, no horns; rigged, four in-place clips incl. suckle_loop placed beside ANIMAL-001 cattle; origin on the floor between the hooves, +Z front",
+      "triangles": 692,
+      "triangle_budget": 700,
+      "budget_ok": true,
+      "vertices_exported": 570,
+      "materials": 1,
+      "material_budget": 2,
+      "material_names": [
+        "ANIMAL003_coat"
+      ],
+      "textures": [
+        {
+          "name": "animal003_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "eb41709f06e9ab25fe1114af52af8765abc9fede8c652f241cee7bd4ab700bf6",
+          "role": "base colour only (sRGB), shared kit atlas"
+        }
+      ],
+      "texture_budget": "<= 1024 x 1024",
+      "visible_meshes": 1,
+      "glb_bytes": 318568,
+      "glb_sha256": "40989d72fcf181a34bf29b5b04e1d2b882b7e23ed4304d764ee4768c19200a1e",
+      "export_bounds_m": {
+        "width": 0.29,
+        "height": 0.8072,
+        "depth": 0.9685,
+        "min": [
+          -0.145,
+          0.0,
+          -0.391
+        ],
+        "max": [
+          0.145,
+          0.8072,
+          0.5775
+        ]
+      },
+      "export_bounds_note": "rest/bind pose from the POSITION accessor; animated envelopes per clip below (animated_bounds_m)",
+      "design_dimensions_R": {
+        "withers_height_m": 0.75,
+        "note": "R: about 65 % of the ANIMAL-001 cow (1.15 m), i.e. a few weeks old; no source size"
+      },
+      "skeleton": {
+        "joints": 20,
+        "deforming_bones": 19,
+        "deforming_bone_budget": 24,
+        "max_weights_per_vertex": 2,
+        "weights_budget": 4,
+        "bones": [
+          "root",
+          "pelvis",
+          "leg_HL_1",
+          "leg_HL_2",
+          "leg_HL_3",
+          "leg_HR_1",
+          "leg_HR_2",
+          "leg_HR_3",
+          "spine1",
+          "spine2",
+          "leg_FL_1",
+          "leg_FL_2",
+          "leg_FL_3",
+          "leg_FR_1",
+          "leg_FR_2",
+          "leg_FR_3",
+          "neck",
+          "head",
+          "tail1",
+          "tail2"
+        ],
+        "naming": "ANIMAL-001 shared quadruped scheme: root (non-deforming, never animated), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}; F/H = front/hind, L/R = animal's left (+X) / right (-X), 1/2/3 = upper/middle/lower (3 carries the hoof); no jaw bone"
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "calf_rig",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rest_world_position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_lead": {
+          "parent": "head",
+          "translation": [
+            -0.0,
+            0.07,
+            0.06591
+          ],
+          "rotation_xyzw": [
+            -0.92388,
+            0.0,
+            0.0,
+            0.38268
+          ],
+          "rest_world_position": [
+            0.0,
+            0.6439,
+            0.4029
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "exported node on the root (identity, floor point between the hooves)",
+        "head_lead": "exported node on bone 'head' at the throat (halter/rope attachment point, as ANIMAL-001); Godot imports it as Skeleton3D/head (BoneAttachment3D)/head_lead; world rotation is identity at rest"
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "godot_import_name": "idle",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "neutral stand",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -1e-05,
+            "FR": -1e-05,
+            "HL": -0.0,
+            "HR": -0.0
+          },
+          "muzzle_min_y_m": 0.5453,
+          "head_max_y_m": 0.81084,
+          "min_hooves_in_contact_2mm": 4,
+          "animated_bounds_m": {
+            "min": [
+              -0.1475,
+              -0.0,
+              -0.392
+            ],
+            "max": [
+              0.1475,
+              0.8108,
+              0.5782
+            ]
+          },
+          "behaviour": "standing; weight sway, breaths, head turn, tail swish; all four hooves planted"
+        },
+        {
+          "name": "walk",
+          "godot_import_name": "walk",
+          "duration_s": 1.0,
+          "fps": 30,
+          "keys_per_channel": 31,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "HL at touchdown",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -0.00027,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -0.00026,
+            "FR": -0.00027,
+            "HL": -0.00025,
+            "HR": -0.00025
+          },
+          "muzzle_min_y_m": 0.52991,
+          "head_max_y_m": 0.79342,
+          "min_hooves_in_contact_2mm": 2,
+          "animated_bounds_m": {
+            "min": [
+              -0.1568,
+              -0.0003,
+              -0.399
+            ],
+            "max": [
+              0.157,
+              0.7934,
+              0.578
+            ]
+          },
+          "behaviour": "in-place lateral-sequence walk, duty 0.62, 2 stride cycles per 1 s loop (stride 0.4 m) at the herd speed 0.8 m/s",
+          "authored_ground_speed_m_per_s": 0.8,
+          "measured_planted_hoof_speed_z_m_per_s_median": {
+            "FL": -0.794,
+            "FR": -0.793,
+            "HL": -0.794,
+            "HR": -0.793
+          },
+          "measured_contact2mm_hoof_speed_z_m_per_s_median": {
+            "FL": -0.793,
+            "FR": -0.794,
+            "HL": -0.794,
+            "HR": -0.793
+          },
+          "speed_note": "planted = lowest hoof vertex within 1 mm of the floor at both samples; contact2mm = within 2 mm and not rising/falling by more than 0.5 mm between the samples (stance hooves of the trot and skip ride 0.1-1.9 mm above the floor after the playback-dip lift)"
+        },
+        {
+          "name": "follow_trot",
+          "godot_import_name": "follow_trot",
+          "duration_s": 1.0,
+          "fps": 30,
+          "keys_per_channel": 31,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "HL+FR at touchdown",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -5e-05,
+          "blender_reimport_min_vertex_y_m": 0.00109,
+          "hoof_min_y_m": {
+            "FL": -5e-05,
+            "FR": 0.00014,
+            "HL": 0.00075,
+            "HR": 0.00067
+          },
+          "muzzle_min_y_m": 0.56581,
+          "head_max_y_m": 0.80582,
+          "min_hooves_in_contact_2mm": 0,
+          "animated_bounds_m": {
+            "min": [
+              -0.1508,
+              -0.0001,
+              -0.4502
+            ],
+            "max": [
+              0.1507,
+              0.8058,
+              0.5757
+            ]
+          },
+          "behaviour": "in-place two-beat diagonal trot (HL+FR, HR+FL), duty 0.50, 2 cycles per 1 s loop (stride 0.7 m), head carried up, tail raised; authored 1.4 m/s = catching up with a cow walking at 0.8 m/s",
+          "authored_ground_speed_m_per_s": 1.4,
+          "measured_planted_hoof_speed_z_m_per_s_median": {
+            "FL": -0.407,
+            "FR": -1.394,
+            "HL": -1.396,
+            "HR": -1.395
+          },
+          "measured_contact2mm_hoof_speed_z_m_per_s_median": {
+            "FL": -1.388,
+            "FR": -1.388,
+            "HL": -1.39,
+            "HR": -1.387
+          },
+          "speed_note": "planted = lowest hoof vertex within 1 mm of the floor at both samples; contact2mm = within 2 mm and not rising/falling by more than 0.5 mm between the samples (stance hooves of the trot and skip ride 0.1-1.9 mm above the floor after the playback-dip lift)"
+        },
+        {
+          "name": "suckle_loop",
+          "godot_import_name": "suckle",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "muzzle under the belly, between nudges",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -0.0,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -0.0,
+            "FR": -0.0,
+            "HL": -0.0,
+            "HR": -0.0
+          },
+          "muzzle_min_y_m": 0.42377,
+          "head_max_y_m": 0.56875,
+          "min_hooves_in_contact_2mm": 4,
+          "animated_bounds_m": {
+            "min": [
+              -0.1526,
+              -0.0,
+              -0.3524
+            ],
+            "max": [
+              0.3137,
+              0.7133,
+              0.6694
+            ]
+          },
+          "behaviour": "braced stance (forelegs slightly forward), neck lowered and turned 30 deg to the calf's left, head tipped nose-up; two upward butting nudges per loop (t = 0.25 s and 1.25 s), fast tail wag; placed beside ANIMAL-001 cattle playing idle with the documented offset",
+          "placement": {
+            "partner": "ANIMAL-001 r001 models/cattle.glb playing 'idle' (2 s loop), started at the same time",
+            "calf_root_offset_in_cattle_root_space": {
+              "space": "ANIMAL-001 cattle root (glTF: +Y up, +Z cow front, +X cow's left)",
+              "calf_root_translation_m": [
+                0.7143,
+                0.0,
+                -0.1065
+              ],
+              "calf_root_yaw_deg_about_+Y": 235,
+              "godot": "calf.position = cow.transform * Vector3(0.7143, 0, -0.1065); calf.rotation.y = cow.rotation.y + deg_to_rad(235)"
+            },
+            "udder_point_cow_space_xz_m": [
+              0.06,
+              -0.25
+            ],
+            "measured_nose_gap_m": [
+              -0.0091,
+              0.0093
+            ],
+            "max_calf_vertices_inside_cow_excl_nose": 4,
+            "max_depth_inside_cow_m": 0.007,
+            "max_cow_vertices_inside_calf": 0,
+            "min_clearance_calf_excl_nose_to_cow_m": 0.026,
+            "evidence": "checks/suckle_fit.json, previews/godot_suckle_*.png, previews/clips_calf.mp4"
+          }
+        }
+      ],
+      "coat_variants": {
+        "default_column": 0,
+        "columns": [
+          "red-brown",
+          "dun / grey-fawn",
+          "dark brown",
+          "pale tan"
+        ],
+        "selection": "same GLB + same atlas; set StandardMaterial3D.uv1_offset = (0.25 * k, 0, 0) on a duplicate of the imported material (k = 0..3), exactly as ANIMAL-001",
+        "matching": "column k = ANIMAL-001 cattle column k colours"
+      },
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "double_sided_flags": [
+        false
+      ],
+      "gltf_extensions": [],
+      "design_solves": {
+        "suckle_neck_pitch_deg": 47.855,
+        "suckle_nose_top_y_at_rest_m": 0.527,
+        "suckle_nose_top_y_at_nudge_m": 0.5479,
+        "suckle_nose_vertex_count": 16
+      }
+    },
+    {
+      "file": "models/lamb.glb",
+      "role": "young lamb of the ANIMAL-001 sheep (R, a few weeks old): short fleece, long legs, short tail, polled; rigged, three in-place clips; origin on the floor between the hooves, +Z front",
+      "triangles": 496,
+      "triangle_budget": 500,
+      "budget_ok": true,
+      "vertices_exported": 468,
+      "materials": 1,
+      "material_budget": 2,
+      "material_names": [
+        "ANIMAL003_coat"
+      ],
+      "textures": [
+        {
+          "name": "animal003_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "eb41709f06e9ab25fe1114af52af8765abc9fede8c652f241cee7bd4ab700bf6",
+          "role": "base colour only (sRGB), shared kit atlas"
+        }
+      ],
+      "texture_budget": "<= 1024 x 1024",
+      "visible_meshes": 1,
+      "glb_bytes": 254876,
+      "glb_sha256": "289886651534983437044cfc62d6a847c93434a52b40f9046c938e78a7378a83",
+      "export_bounds_m": {
+        "width": 0.2453,
+        "height": 0.5314,
+        "depth": 0.6158,
+        "min": [
+          -0.1232,
+          0.0,
+          -0.2539
+        ],
+        "max": [
+          0.1222,
+          0.5314,
+          0.3619
+        ]
+      },
+      "export_bounds_note": "rest/bind pose from the POSITION accessor; animated envelopes per clip below (animated_bounds_m)",
+      "design_dimensions_R": {
+        "withers_height_m": 0.44,
+        "note": "R: about 70 % of the ANIMAL-001 sheep (0.63 m), i.e. a few weeks old; no source size"
+      },
+      "skeleton": {
+        "joints": 20,
+        "deforming_bones": 19,
+        "deforming_bone_budget": 24,
+        "max_weights_per_vertex": 2,
+        "weights_budget": 4,
+        "bones": [
+          "root",
+          "pelvis",
+          "leg_HL_1",
+          "leg_HL_2",
+          "leg_HL_3",
+          "leg_HR_1",
+          "leg_HR_2",
+          "leg_HR_3",
+          "spine1",
+          "spine2",
+          "leg_FL_1",
+          "leg_FL_2",
+          "leg_FL_3",
+          "leg_FR_1",
+          "leg_FR_2",
+          "leg_FR_3",
+          "neck",
+          "head",
+          "tail1",
+          "tail2"
+        ],
+        "naming": "ANIMAL-001 shared quadruped scheme: root (non-deforming, never animated), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}; F/H = front/hind, L/R = animal's left (+X) / right (-X), 1/2/3 = upper/middle/lower (3 carries the hoof); no jaw bone"
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "lamb_rig",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "rest_world_position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "head_lead": {
+          "parent": "head",
+          "translation": [
+            0.0,
+            0.035,
+            0.05035
+          ],
+          "rotation_xyzw": [
+            -0.90367,
+            -0.0,
+            0.0,
+            0.42823
+          ],
+          "rest_world_position": [
+            -0.0,
+            0.4189,
+            0.2452
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "exported node on the root (identity, floor point between the hooves)",
+        "head_lead": "exported node on bone 'head' at the throat (halter/rope attachment point, as ANIMAL-001); Godot imports it as Skeleton3D/head (BoneAttachment3D)/head_lead; world rotation is identity at rest"
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "godot_import_name": "idle",
+          "duration_s": 2.0,
+          "fps": 30,
+          "keys_per_channel": 61,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "neutral stand",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+          "blender_reimport_min_vertex_y_m": -0.0,
+          "hoof_min_y_m": {
+            "FL": -1e-05,
+            "FR": -1e-05,
+            "HL": -0.0,
+            "HR": -0.0
+          },
+          "muzzle_min_y_m": 0.37312,
+          "head_max_y_m": 0.53398,
+          "min_hooves_in_contact_2mm": 4,
+          "animated_bounds_m": {
+            "min": [
+              -0.1246,
+              -0.0,
+              -0.2569
+            ],
+            "max": [
+              0.1237,
+              0.534,
+              0.3626
+            ]
+          },
+          "behaviour": "standing; weight sway, breaths, head turn, tail wag; all four hooves planted"
+        },
+        {
+          "name": "walk",
+          "godot_import_name": "walk",
+          "duration_s": 1.0,
+          "fps": 30,
+          "keys_per_channel": 31,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "HL at touchdown",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": 0.00031,
+          "blender_reimport_min_vertex_y_m": 0.00069,
+          "hoof_min_y_m": {
+            "FL": 0.00031,
+            "FR": 0.00032,
+            "HL": 0.00031,
+            "HR": 0.00031
+          },
+          "muzzle_min_y_m": 0.36391,
+          "head_max_y_m": 0.52276,
+          "min_hooves_in_contact_2mm": 2,
+          "animated_bounds_m": {
+            "min": [
+              -0.1291,
+              0.0003,
+              -0.2676
+            ],
+            "max": [
+              0.1304,
+              0.5228,
+              0.3624
+            ]
+          },
+          "behaviour": "in-place lateral-sequence walk, duty 0.60, 3 stride cycles per 1 s loop (stride 0.27 m) at the herd speed 0.8 m/s",
+          "authored_ground_speed_m_per_s": 0.8,
+          "measured_planted_hoof_speed_z_m_per_s_median": {
+            "FL": -0.796,
+            "FR": -0.796,
+            "HL": -0.799,
+            "HR": -0.799
+          },
+          "measured_contact2mm_hoof_speed_z_m_per_s_median": {
+            "FL": -0.793,
+            "FR": -0.793,
+            "HL": -0.793,
+            "HR": -0.794
+          },
+          "speed_note": "planted = lowest hoof vertex within 1 mm of the floor at both samples; contact2mm = within 2 mm and not rising/falling by more than 0.5 mm between the samples (stance hooves of the trot and skip ride 0.1-1.9 mm above the floor after the playback-dip lift)"
+        },
+        {
+          "name": "skip",
+          "godot_import_name": "skip",
+          "duration_s": 1.0,
+          "fps": 30,
+          "keys_per_channel": 31,
+          "channels": 60,
+          "loop_mode_intended": "loop",
+          "godot_import_loop_mode": 1,
+          "first_pose": "all four hooves at touchdown, hop 1",
+          "last_pose": "= first pose (seamless)",
+          "first_last_key_max_quat_diff": 0.0,
+          "first_last_key_max_translation_diff_m": 0.0,
+          "in_place": true,
+          "root_joint_moves_m": 0.0,
+          "min_vertex_y_m_incl_interpolated_playback": 8e-05,
+          "blender_reimport_min_vertex_y_m": 0.0012,
+          "hoof_min_y_m": {
+            "FL": 8e-05,
+            "FR": 8e-05,
+            "HL": 0.00075,
+            "HR": 0.00075
+          },
+          "muzzle_min_y_m": 0.34232,
+          "head_max_y_m": 0.62882,
+          "min_hooves_in_contact_2mm": 0,
+          "animated_bounds_m": {
+            "min": [
+              -0.1232,
+              0.0001,
+              -0.3017
+            ],
+            "max": [
+              0.1594,
+              0.6288,
+              0.3681
+            ]
+          },
+          "behaviour": "two playful pronk-like hops per 1 s loop: stance 0.25 s with all four hooves planted and moving back at 1.0 m/s (body crouches 28 mm), then 0.25 s ballistic flight (apex 77 mm) with the legs tucked and swung forward; hop 1 tosses the head, hop 2 kinks the body sideways; tail wag",
+          "authored_ground_speed_m_per_s": 1.0,
+          "measured_planted_hoof_speed_z_m_per_s_median": {
+            "FL": -1.003,
+            "FR": -1.003,
+            "HL": -0.998,
+            "HR": -0.998
+          },
+          "measured_contact2mm_hoof_speed_z_m_per_s_median": {
+            "FL": -0.992,
+            "FR": -0.992,
+            "HL": -0.99,
+            "HR": -0.99
+          },
+          "speed_note": "planted = lowest hoof vertex within 1 mm of the floor at both samples; contact2mm = within 2 mm and not rising/falling by more than 0.5 mm between the samples (stance hooves of the trot and skip ride 0.1-1.9 mm above the floor after the playback-dip lift)"
+        }
+      ],
+      "coat_variants": {
+        "default_column": 0,
+        "columns": [
+          "oatmeal / cream",
+          "brown",
+          "dark brown-black",
+          "grey"
+        ],
+        "selection": "same GLB + same atlas; set StandardMaterial3D.uv1_offset = (0.25 * k, 0, 0) on a duplicate of the imported material (k = 0..3), exactly as ANIMAL-001",
+        "matching": "column k = ANIMAL-001 sheep column k colours"
+      },
+      "double_sided_exceptions": [],
+      "alpha_mode": [
+        "OPAQUE"
+      ],
+      "double_sided_flags": [
+        false
+      ],
+      "gltf_extensions": []
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "ANIMAL003_coat"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "animal003_atlas",
+      "width": 512,
+      "height": 512,
+      "sha256_embedded": "eb41709f06e9ab25fe1114af52af8765abc9fede8c652f241cee7bd4ab700bf6",
+      "source_file": "source/textures/animal003_atlas.png",
+      "layout": "4 coat columns x 128 px; blocks of 170 rows: goat 0-169, calf 170-339, lamb 340-509 (510-511 padding); per block: 120-row coat gradient (back -> belly) + four 32 px detail cells (points, dark hoof/nose/eye, horn or inner ear, muzzle)"
+    }
+  ],
+  "kit_totals": {
+    "triangles_all_models": 1976,
+    "village_demo": {
+      "new_kit_instances": {
+        "goat": 2,
+        "calf": 2,
+        "lamb": 3
+      },
+      "new_kit_triangles": 4448,
+      "animal001_instances": {
+        "cattle": 3,
+        "sheep": 6
+      },
+      "note": "ANIMAL-001 cattle/sheep, PERSON r002, HOUSE, POT and VEG-001 hazel are read-only context copies; each animal instance duplicates its material only to set a coat uv1_offset",
+      "visible_meshes_new_kit": 7,
+      "materials_unique_new_kit": 1
+    }
+  },
+  "reference_ids": [
+    "KY16 (cite only)",
+    "S22",
+    "economy research subsistence.md 2.8 / F8 / F10 (branch docs/economy-research)",
+    "brief ANIMAL-003 r001"
+  ],
+  "reference_note": "No reference image was adopted. KY16 (Kysely 2016, Ziva 2016/5: 225-229) is cite-only per the research register and was not opened; its statements are used as quoted in subsistence.md 2.8. No breed, colour or horn form is implied.",
+  "fixture_hashes": {
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/asset.json": "2361eb662a3cddc040881d136bbc74c0b7561db234dc1d22730605143ba3f114",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/asset.json": "f439769f9cc9f2565480f7ca9ead711c4adcf1602941a168e9812bc688637a4f",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/asset.json": "f7b53f4fcf11071247ffd3580596cccfcb9b4b774118025226e105c63c7ec34a",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/sheep.glb": "beefdac8b2a2f427f62e6254ff4a56ffa0f07893a460fc240b136d52a96611b0",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/asset.json": "2d741734ca4e3a58c04a5f562cff309e9ce2b29f84e49e4c728b7004a6583d9d",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/hazel_leafed.glb": "03f7640274b5a18eb0990036183d488946ff158f4e15cb0661bec31756585045",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/source/gen_animals.py": "b5f6b5f236cdb6c40b25b3475be0645cffa6a743896c69121abfe910a82f6d84",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/source/inspect_glb.py": "537a491a9deef0a69e46e345cd543df208f79a236ddb198d9fdc8b07c7f7c9f9"
+  },
+  "parts_and_uncertainties": [
+    "E (negative, S22 p. 12 via subsistence.md 2.8): no animal bones survive at Brezice; any animal there is a regional R",
+    "E (regional, KY16 p. 227 via subsistence.md 2.8): sheep/goat usually rank third, with sheep commoner than goats; species presence only. Goats must not be presented as locally evidenced (subsistence.md F8 risk note)",
+    "R: goat body size, proportions, horn form (small backswept, both sexes), beard, upright tail, coat colours and variant set",
+    "R: calf and lamb age (a few weeks), proportions (long legs, big heads), colour columns copied from ANIMAL-001 parents",
+    "R: gaits and timings (walk 0.8 m/s, calf trot 1.4 m/s, lamb skip 1.0 m/s), browse rearing posture, suckling posture and placement; no lambing/calving season is implied (subsistence.md 2.8: no number in inspected sources)",
+    "F: herd composition and placement in the demo (preview only)"
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "Draft brief (proposal, not a frozen pack): executed under the opus-v2 COMMON/RETURN contract; the repo intake tool does not know the ID, so independent measurements are supplied in checks/ instead (tools/inspect_asset.py not run or edited)",
+    "Godot 4.5.1 imports the GLB clip 'suckle_loop' as 'suckle' (the glTF importer strips a trailing '_loop' and enables looping); the GLB keeps the brief's name and the .import key must be 'suckle' (checks/godot_loop_suffix_probe.json)",
+    "ANIMAL-001 cattle have no udder mesh (read-only, unchanged): the calf muzzle meets the cow's inguinal belly surface; the nudges press up to 9 mm into it",
+    "browse_up is a single 3 s clip that starts and ends on idle frame 0 (rise, two tugs, drop) so it can loop or play once without separate in/out clips",
+    "Walk loops hold 2 (goat, calf) or 3 (lamb) stride cycles per 1 s loop to keep the herd's 0.8 m/s with smaller strides; the calf trot holds 2 cycles",
+    "Preview sun uses shadow_bias 0.2 / normal_bias 4.0, as ANIMAL-001 (renderer setting, not part of the asset)",
+    "No pen (FENCE-001) or fodder props in the demo: not required by this brief"
+  ]
+}

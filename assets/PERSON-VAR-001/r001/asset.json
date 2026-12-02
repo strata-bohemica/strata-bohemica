@@ -1,0 +1,374 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "PERSON-VAR-001",
+  "revision": "r001",
+  "brief": "PERSON-VAR-001 r001 child and elder variants (art/briefs/economy-batch6/PERSON-VAR-001.md; batch README; shared rules art/briefs/economy-batch4/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md, kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generator written for this job, derived from the PERSON-001 r002 generator)",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, Workbench stills, re-import checks)",
+    "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+    "Godot Engine 4.5.1.stable.official.f62fdbde1 (headless import/state checks; GPU viewport captures, Compatibility renderer, OpenGL 4.1 Metal-90.5 on Apple M1 Pro)",
+    "Python 3.9.6 + numpy 1.26.4 (independent GLB parser/evaluator) + Pillow 11.3.0 (sheets)",
+    "ffmpeg 9.0.2 (MP4/GIF)",
+    "macOS 26.7.1, Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/person_child.glb",
+      "role": "child inhabitant (~1.15 m), r002 rig/topology, 5 in-place clips with follow_walk instead of carry_walk; no carry_anchor",
+      "triangles": 1988,
+      "triangle_budget": 2500,
+      "budget_ok": true,
+      "triangles_per_material": {
+        "body": 952,
+        "garment": 1036
+      },
+      "vertices_exported": 1409,
+      "materials": 2,
+      "material_budget": 2,
+      "material_names": [
+        "body",
+        "garment"
+      ],
+      "textures": [
+        {
+          "name": "person_var_palette",
+          "width": 256,
+          "height": 256,
+          "format": "image/png",
+          "embedded": true,
+          "bytes": 2008
+        }
+      ],
+      "visible_meshes": 1,
+      "skin_joints": 23,
+      "max_influences_per_vertex": 3,
+      "export_bounds_m": {
+        "width": 0.4126,
+        "height": 1.1448,
+        "depth": 0.2703,
+        "min": [
+          -0.2063,
+          0.0,
+          -0.1352
+        ],
+        "max": [
+          0.2063,
+          1.1448,
+          0.1352
+        ]
+      },
+      "export_bounds_note": "rest (bind) pose; root PERSON_rig at the floor origin, identity transform; +Z front",
+      "rest_head_top_m": 1.1448,
+      "anchors": {},
+      "animations": [
+        {
+          "name": "idle",
+          "duration_s": 2,
+          "keys": 121,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.037 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.0,
+          "min_skinned_vertex_y_m_godot_recommended": 0.0,
+          "note": "r002 idle retargeted, livelier head turn"
+        },
+        {
+          "name": "walk",
+          "duration_s": 0.8,
+          "keys": 49,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.033 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.000102,
+          "min_skinned_vertex_y_m_godot_recommended": -0.000102,
+          "note": "r002 gait, 0.8 s, 0.62 m/cycle",
+          "in_place_ground_speed_m_per_s": 0.775,
+          "stance_contact_slip_per_key_m": 0.000157
+        },
+        {
+          "name": "follow_walk",
+          "duration_s": 0.8,
+          "keys": 49,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.033 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.000539,
+          "min_skinned_vertex_y_m_godot_recommended": -0.000539,
+          "note": "replaces carry_walk for the child: brisk 0.8 s, 0.80 m/cycle = 1.0 m/s (r002 walk speed); right hand reaches forward-up to ~0.70 m as if holding a leading adult's hand (no contact constraint, R/F)",
+          "in_place_ground_speed_m_per_s": 1.0,
+          "stance_contact_slip_per_key_m": 0.000158
+        },
+        {
+          "name": "work",
+          "duration_s": 2,
+          "keys": 121,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.035 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.0,
+          "min_skinned_vertex_y_m_godot_recommended": 0.0,
+          "note": "r002 generic two-hand rubbing/kneading, targets rescaled"
+        },
+        {
+          "name": "rest",
+          "duration_s": 2,
+          "keys": 121,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.033 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.0,
+          "min_skinned_vertex_y_m_godot_recommended": 0.0,
+          "note": "r002 weight-shift rest, hands clasped"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "material_flags": [
+        {
+          "name": "body",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "garment",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "sha256": "0c3477f9fb558fba91c67dfa078682c4d642a61487ce54ea9eccbceb4f6e0a20"
+    },
+    {
+      "file": "models/person_elder.glb",
+      "role": "elder inhabitant (~1.62 m incl. slight stoop baked into the bind pose), r002 rig/topology, 5 in-place clips incl. carry_walk + carry_anchor",
+      "triangles": 2052,
+      "triangle_budget": 2500,
+      "budget_ok": true,
+      "triangles_per_material": {
+        "body": 1016,
+        "garment": 1036
+      },
+      "vertices_exported": 1443,
+      "materials": 2,
+      "material_budget": 2,
+      "material_names": [
+        "body",
+        "garment"
+      ],
+      "textures": [
+        {
+          "name": "person_var_palette",
+          "width": 256,
+          "height": 256,
+          "format": "image/png",
+          "embedded": true,
+          "bytes": 2008
+        }
+      ],
+      "visible_meshes": 1,
+      "skin_joints": 23,
+      "max_influences_per_vertex": 3,
+      "export_bounds_m": {
+        "width": 0.5722,
+        "height": 1.6148,
+        "depth": 0.3971,
+        "min": [
+          -0.2861,
+          -0.0,
+          -0.1881
+        ],
+        "max": [
+          0.2861,
+          1.6148,
+          0.209
+        ]
+      },
+      "export_bounds_note": "rest (bind) pose; root PERSON_rig at the floor origin, identity transform; +Z front",
+      "rest_head_top_m": 1.6148,
+      "anchors": {
+        "carry_anchor": {
+          "parent": "hand.R",
+          "translation": [
+            0.22384,
+            -0.15274,
+            -0.06661
+          ],
+          "rotation_xyzw": [
+            0.04677,
+            0.08183,
+            -0.05516,
+            0.99402
+          ],
+          "meaning": "r002 contract: POT-001 base on the hair dome at carry_walk t=0; pot = carry_anchor x T(0,0.25,0) x inverse(carry_grip)"
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "duration_s": 2,
+          "keys": 61,
+          "key_rate_fps": 30,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.048 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -1e-06,
+          "min_skinned_vertex_y_m_godot_recommended": -1e-06,
+          "note": "r002 idle on the stooped bind pose, slower/smaller head motion"
+        },
+        {
+          "name": "walk",
+          "duration_s": 1,
+          "keys": 31,
+          "key_rate_fps": 30,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.041 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.00019,
+          "min_skinned_vertex_y_m_godot_recommended": -0.00019,
+          "note": "r002 gait, 1.0 s, 0.72 m/cycle, lower lift, softer push-off, smaller arm swing",
+          "in_place_ground_speed_m_per_s": 0.72,
+          "stance_contact_slip_per_key_m": 8.9e-05
+        },
+        {
+          "name": "carry_walk",
+          "duration_s": 1,
+          "keys": 31,
+          "key_rate_fps": 30,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.025 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.000179,
+          "min_skinned_vertex_y_m_godot_recommended": -0.000179,
+          "note": "r002 head carry (actual POT-001 by the r002 adapter rule) with the elder gait, 1.0 s, 0.66 m/cycle",
+          "in_place_ground_speed_m_per_s": 0.66,
+          "stance_contact_slip_per_key_m": 8.9e-05
+        },
+        {
+          "name": "work",
+          "duration_s": 2,
+          "keys": 61,
+          "key_rate_fps": 30,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.045 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -1e-06,
+          "min_skinned_vertex_y_m_godot_recommended": -1e-06,
+          "note": "r002 rubbing/kneading with reduced extra trunk flexion"
+        },
+        {
+          "name": "rest",
+          "duration_s": 2,
+          "keys": 61,
+          "key_rate_fps": 30,
+          "intended_loop": "LOOP_LINEAR (set in the Godot import settings; glTF has no loop flag)",
+          "first_last_pose": "periodic: last key = first key (max first-vs-last rotation 0.029 deg, translation 0 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.0,
+          "min_skinned_vertex_y_m_godot_recommended": 0.0,
+          "note": "r002 weight-shift rest, hands clasped"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "material_flags": [
+        {
+          "name": "body",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "garment",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "sha256": "6ef446e395764afde8b020996476c6ddd282f4a6d722882d06499928c0f7d290"
+    }
+  ],
+  "kit_unique_materials": 2,
+  "kit_unique_materials_note": "both GLBs use the same two materials (body, garment; r002 split) sampling one palette; each GLB embeds its own copy",
+  "kit_unique_textures": [
+    {
+      "name": "person_var_palette",
+      "width": 256,
+      "height": 256,
+      "format": "image/png",
+      "bytes": 2008,
+      "sha256": "988cfdc5b8bb6ebd5d2ad14c9805a09a05ed918989088a19d8371b145a0e8a88",
+      "note": "byte-identical in both GLBs (checks/rig_parity.json); r002 4x4 cell layout, r002 colours kept in cells 0,1,4-7, variant tones in cells 2,3,8-12"
+    }
+  ],
+  "rig": {
+    "bones": 23,
+    "names_order_parents_identical_to_r002": true,
+    "evidence": "checks/rig_parity.json (GLB JSON), checks/godot_check_*_recommended.json rig_parity_with_r002 (Godot Skeleton3D)",
+    "proportion_method": "per-bone rest retarget A_b = Rx(pitch) * diag(sx,sy,sz) applied to the r002 rest skeleton and skinned mesh; table in CHANGELOG.md and source/gen_report_<variant>.json 'rig'",
+    "clips": "re-authored with the unchanged r002 pose solver/gait code on the variant skeleton; positional targets rescaled (arm length, leg length, hip width ratios)"
+  },
+  "game_integration": {
+    "godot_import": "_subresources: every clip settings/loop_mode=1; nodes PATH:AnimationPlayer optimizer/enabled=false; person_child.glb additionally animation/fps=60 (clips keyed at 60 fps)",
+    "carry": "elder only: pot = carry_anchor x T(0,0.25,0) x inverse(carry_grip), visible only in carry_walk (r002 rule)",
+    "follow_offset_suggestion": "child root at leading adult root + (0.60, 0, -0.20) (adult-local: to the adult's left, slightly behind), both facing +Z, both at 1.0 m/s; min vertex clearance to the r002 walk over 4 s in checks/follow_pair_clearance.json; R",
+    "ground_speed": "play gait clips at sim_speed / in_place_ground_speed (see animations)"
+  },
+  "reference_ids": [
+    "S22 = Šálková et al. 2022, Sci Rep 12:20323, Table 2 p. 11 (5 people per house, implied model input) via content/research/economy/subsistence.md M10 and §2.11 (branch docs/economy-research)",
+    "subsistence.md §2.11: age/sex labour division, child labour, elders — nothing inspected (R/F)"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/PERSON-001/model.glb": "a72da131e98c532bf0db6934bd70568fc5d1083d9c3fcd8d11f4083f52cccc12"
+  },
+  "parts_and_uncertainties": [
+    "Statures (~1.15 m child, ~1.62 m elder), body proportions, stoop, grey hair, tunic tones and child hairstyle are R/F game-fit choices; no stature, age or dress source was inspected",
+    "Garment (belted knee-length tunic, leg wraps, shoes) is the r002 R design reused, not evidence",
+    "Child and elder activity roles are not asserted (subsistence.md §2.11); clips are generic game motions",
+    "follow_walk hand reach does not solve contact with an adult's swinging hand; an exact hand-in-hand pair would need a matched adult clip",
+    "Elder head carry of POT-001 reuses the r002 technique; whether elders carried loads this way is unknown (R/F)"
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [
+    {
+      "name": "PERSON-001 r002 generator, mesh/rig/weights/palette layout and check scripts",
+      "source": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/ (project-internal)",
+      "licence": "private project material, licence unselected",
+      "modification": "variant retarget, palette cells, clips re-tuned, scripts parametrised"
+    },
+    {
+      "name": "POT-001 r001, HOUSE-001 r001 fixtures",
+      "source": "art/handoffs/bronze-bohemia-opus-v2/fixtures/ (project-internal)",
+      "licence": "private project material",
+      "modification": "none; preview/contact only, not exported"
+    }
+  ],
+  "deviations": [
+    "Child has no carry_walk and no carry_anchor (brief: carry_walk optional for child -> follow_walk); all other node/bone names match r002",
+    "Child clips keyed at 60 fps (elder and r002: 30 fps) to keep between-key sole minima >= -1 mm; requires Godot animation/fps=60 import setting",
+    "Clip durations differ from r002 for gait clips (child walk/follow 0.8 s, elder walk/carry 1.0 s) so all variant clips share a 4.0 s common loop",
+    "Child mesh drops the r002 back hair knot (1988 vs 2052 triangles)"
+  ]
+}

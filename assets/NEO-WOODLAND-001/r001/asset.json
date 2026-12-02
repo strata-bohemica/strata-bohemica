@@ -1,0 +1,2025 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "NEO-WOODLAND-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/neolithic-batch1/NEO-WOODLAND-001.md + README.md (Neolithic batch 1 proposal); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+  "author": "GitHub Copilot AI modelling agent (sub-agent for the Bronze Age / Neolithic Bohemia project); original procedural work",
+  "actual_agent_model": "Assigned as Opus 5.5 (Claude Opus 5.5) by the coordinator; ran as a GitHub Copilot CLI sub-agent. Model identity is as assigned, not independently verifiable from inside the session.",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator; Khronos glTF Blender I/O exporter/importer)",
+    "Godot 4.5.1-stable official: headless import/check + real GPU viewport captures, Compatibility renderer (gl_compatibility), OpenGL 4.1 via Metal on Apple M1 Pro",
+    "Python 3 + Pillow + numpy (procedural atlases, independent GLB inspector, pixel analysis), ffmpeg (MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/ash_tree.glb",
+      "state_group": "-",
+      "triangles": 875,
+      "triangles_by_material": {
+        "wl_card": 128,
+        "wl_leafmass": 360,
+        "wl_wood": 387
+      },
+      "triangle_budget": 1000,
+      "triangle_budget_pass": true,
+      "materials": 3,
+      "material_names": [
+        "wl_wood",
+        "wl_leafmass",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 8.9444,
+        "height": 13.5405,
+        "depth": 7.5269,
+        "min": [
+          -4.7789,
+          0.0,
+          -4.0473
+        ],
+        "max": [
+          4.1655,
+          13.5405,
+          3.4796
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_leafmass": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 3,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 49,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 875,
+      "godot_import": {
+        "triangles": 875,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 387,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_leafmass",
+            "triangles": 360,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 128,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0467,
+        0.0331
+      ],
+      "glb_bytes": 1516580,
+      "sha256": "d8ba9c8f430a439ee77217fd40c228328f40578156f38e149c0ab6d83730beac",
+      "notes": "R: minor deciduous tree (ash 7-8 % of charcoal, NA-S10 pp. 341-342), summer, airy pinnate cards"
+    },
+    {
+      "file": "models/brush_pile.glb",
+      "state_group": "-",
+      "triangles": 424,
+      "triangles_by_material": {
+        "wl_card": 200,
+        "wl_wood": 224
+      },
+      "triangle_budget": 500,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 3.3014,
+        "height": 1.6565,
+        "depth": 2.9082,
+        "min": [
+          -1.4324,
+          0.0,
+          -1.5378
+        ],
+        "max": [
+          1.8691,
+          1.6565,
+          1.3703
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 62,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 424,
+      "godot_import": {
+        "triangles": 424,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 224,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 200,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0288,
+        0.0403
+      ],
+      "glb_bytes": 1486024,
+      "sha256": "1d57bd1209e5ddcf502d967f172bceab77971d44c717ac3685ee6ae1572fba30",
+      "notes": "R: heap of lopped oak branches with withered leaves"
+    },
+    {
+      "file": "models/clearing_patch_burnt.glb",
+      "state_group": "clearing (mutually exclusive alternatives: fresh|burnt)",
+      "triangles": 754,
+      "triangles_by_material": {
+        "wl_card": 122,
+        "wl_wood": 632
+      },
+      "triangle_budget": 1500,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 7.7572,
+        "height": 1.0078,
+        "depth": 7.8044,
+        "min": [
+          -3.8749,
+          0.0,
+          -3.8712
+        ],
+        "max": [
+          3.8823,
+          1.0078,
+          3.9331
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        },
+        "burn_center": {
+          "position_m": [
+            1.3,
+            0.02,
+            -1.6
+          ],
+          "meaning": "floor centre of the burnt brush/ash disc inside the patch"
+        },
+        "stump_a_work_point": {
+          "position_m": [
+            -1.95158,
+            0.55385,
+            -1.379
+          ],
+          "meaning": "work point of stump A inside the patch"
+        },
+        "stump_b_work_point": {
+          "position_m": [
+            1.87813,
+            0.51166,
+            2.01322
+          ],
+          "meaning": "work point of stump B inside the patch"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 172,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 754,
+      "godot_import": {
+        "triangles": 754,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 632,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 122,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0,
+        0.0
+      ],
+      "glb_bytes": 1497384,
+      "sha256": "98277f725605595f917019f220f7dc3ad2165790c0ccfbec823d934f2e593d3f",
+      "notes": "R option (burning not evidenced): same layout, charred brush remains, ash disc, blackened stumps"
+    },
+    {
+      "file": "models/clearing_patch_fresh.glb",
+      "state_group": "clearing (mutually exclusive alternatives: fresh|burnt)",
+      "triangles": 1046,
+      "triangles_by_material": {
+        "wl_card": 252,
+        "wl_wood": 794
+      },
+      "triangle_budget": 1500,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 7.5705,
+        "height": 1.9655,
+        "depth": 7.9052,
+        "min": [
+          -3.7761,
+          0.0,
+          -3.9641
+        ],
+        "max": [
+          3.7944,
+          1.9655,
+          3.9411
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        },
+        "brush_pile_center": {
+          "position_m": [
+            1.3,
+            0.02,
+            -1.6
+          ],
+          "meaning": "floor centre of the brush pile inside the patch"
+        },
+        "stump_a_work_point": {
+          "position_m": [
+            -1.95158,
+            0.55385,
+            -1.379
+          ],
+          "meaning": "work point of stump A inside the patch"
+        },
+        "stump_b_work_point": {
+          "position_m": [
+            1.87813,
+            0.51166,
+            2.01322
+          ],
+          "meaning": "work point of stump B inside the patch"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 323,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 1046,
+      "godot_import": {
+        "triangles": 1046,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 794,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 252,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0,
+        0.0
+      ],
+      "glb_bytes": 1516312,
+      "sha256": "fabc9fd8be0f33906d63328d7aa8497686c5506211a3cc6e90cc41f75c47dc9b",
+      "notes": "R: 8 x 8 m overlay: trampled ground, chips, two adze stumps, brush pile, dead leaves"
+    },
+    {
+      "file": "models/elm_tree.glb",
+      "state_group": "-",
+      "triangles": 863,
+      "triangles_by_material": {
+        "wl_card": 152,
+        "wl_leafmass": 360,
+        "wl_wood": 351
+      },
+      "triangle_budget": 1000,
+      "triangle_budget_pass": true,
+      "materials": 3,
+      "material_names": [
+        "wl_wood",
+        "wl_leafmass",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 11.6134,
+        "height": 13.5806,
+        "depth": 12.0732,
+        "min": [
+          -6.261,
+          0.0,
+          -6.3531
+        ],
+        "max": [
+          5.3524,
+          13.5806,
+          5.7201
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_leafmass": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 3,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 49,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 863,
+      "godot_import": {
+        "triangles": 863,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 351,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_leafmass",
+            "triangles": 360,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 152,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0259,
+        0.0101
+      ],
+      "glb_bytes": 1523356,
+      "sha256": "ade552a3ad38deaa68b133c63857cf95ad6541fbdde166cc8599c28d2f9705df",
+      "notes": "R: minor deciduous tree (elm declining, NA-S10), summer, vase-shaped dense dark crown"
+    },
+    {
+      "file": "models/hazel_edge_clump.glb",
+      "state_group": "hazel season (mutually exclusive: leafed|bare)",
+      "triangles": 543,
+      "triangles_by_material": {
+        "wl_card": 126,
+        "wl_leafmass": 252,
+        "wl_wood": 165
+      },
+      "triangle_budget": 600,
+      "triangle_budget_pass": true,
+      "materials": 3,
+      "material_names": [
+        "wl_wood",
+        "wl_leafmass",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 5.0701,
+        "height": 4.6121,
+        "depth": 4.2219,
+        "min": [
+          -2.3636,
+          0.0,
+          -2.2262
+        ],
+        "max": [
+          2.7065,
+          4.6121,
+          1.9957
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_leafmass": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 3,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 44,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 543,
+      "godot_import": {
+        "triangles": 543,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 165,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_leafmass",
+            "triangles": 252,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 126,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0182,
+        0.0239
+      ],
+      "glb_bytes": 1501908,
+      "sha256": "0e0200a46c5a242f9a9474d1c815a42918b23bd0ce84b638fd0b2647ae6c3585",
+      "notes": "R: 11-rod multi-stem hazel of the light woodland edge, summer"
+    },
+    {
+      "file": "models/hazel_edge_clump_bare.glb",
+      "state_group": "hazel season (mutually exclusive: leafed|bare)",
+      "triangles": 297,
+      "triangles_by_material": {
+        "wl_card": 132,
+        "wl_wood": 165
+      },
+      "triangle_budget": 300,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 4.51,
+        "height": 4.79,
+        "depth": 4.1662,
+        "min": [
+          -2.2329,
+          0.0,
+          -2.2026
+        ],
+        "max": [
+          2.2771,
+          4.79,
+          1.9636
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 44,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 297,
+      "godot_import": {
+        "triangles": 297,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 165,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 132,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0001,
+        0.0001
+      ],
+      "glb_bytes": 1477788,
+      "sha256": "46cc25d5dfea971be69c7058530d1ee73b350a0ab5a6a01612fe96f59a6f56dc",
+      "notes": "R: same rods, leafless; two-sided MASK rod sprays"
+    },
+    {
+      "file": "models/oak_dead_standing.glb",
+      "state_group": "girdling sequence: ringbarked -> dead_standing -> (felled/stump)",
+      "triangles": 514,
+      "triangles_by_material": {
+        "wl_card": 48,
+        "wl_wood": 466
+      },
+      "triangle_budget": 600,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 14.8517,
+        "height": 12.5273,
+        "depth": 12.2645,
+        "min": [
+          -7.6283,
+          0.0,
+          -6.2122
+        ],
+        "max": [
+          7.2233,
+          12.5273,
+          6.0523
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 60,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 514,
+      "godot_import": {
+        "triangles": 514,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 466,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 48,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0,
+        0.0
+      ],
+      "glb_bytes": 1483136,
+      "sha256": "aac43536a1c7aaf8f3931a441950053d1aefc83f97d47a505a55d8a7aa35bd8c",
+      "notes": "R option: same tree 1-2 years after girdling: bare crown, broken limb ends, bark sheets peeling"
+    },
+    {
+      "file": "models/oak_open_grown_summer.glb",
+      "state_group": "oak_open_grown season (mutually exclusive: summer|winter)",
+      "triangles": 1107,
+      "triangles_by_material": {
+        "wl_card": 192,
+        "wl_leafmass": 432,
+        "wl_wood": 483
+      },
+      "triangle_budget": 1200,
+      "triangle_budget_pass": true,
+      "materials": 3,
+      "material_names": [
+        "wl_wood",
+        "wl_leafmass",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 17.2261,
+        "height": 15.0998,
+        "depth": 19.3243,
+        "min": [
+          -8.182,
+          0.0,
+          -9.4467
+        ],
+        "max": [
+          9.0441,
+          15.0998,
+          9.8776
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_leafmass": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 3,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 59,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 1107,
+      "godot_import": {
+        "triangles": 1107,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 483,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_leafmass",
+            "triangles": 432,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 192,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0183,
+        0.0179
+      ],
+      "glb_bytes": 1538368,
+      "sha256": "92f415db92a5930143172ca010256d9d9d7379dd9e7e509b658221ef99d94e93",
+      "notes": "R: broad, low-branched open-woodland oak (old patch-core oak, NA-S6 p. 61), opaque leaf masses + outward MASK leaf cards"
+    },
+    {
+      "file": "models/oak_open_grown_winter.glb",
+      "state_group": "oak_open_grown season (mutually exclusive: summer|winter)",
+      "triangles": 699,
+      "triangles_by_material": {
+        "wl_card": 216,
+        "wl_wood": 483
+      },
+      "triangle_budget": 700,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 17.2112,
+        "height": 15.7104,
+        "depth": 18.0627,
+        "min": [
+          -8.3669,
+          0.0,
+          -9.2944
+        ],
+        "max": [
+          8.8443,
+          15.7104,
+          8.7683
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 59,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 699,
+      "godot_import": {
+        "triangles": 699,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 483,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 216,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0001,
+        0.0001
+      ],
+      "glb_bytes": 1495080,
+      "sha256": "20344ac24848981ae086eb4158551ae13972abc81dd533d36365178ac817f109",
+      "notes": "R: same woody layout, leafless; two-sided MASK twig sprays"
+    },
+    {
+      "file": "models/oak_ringbarked_standing.glb",
+      "state_group": "girdling sequence: ringbarked -> dead_standing -> (felled/stump)",
+      "triangles": 871,
+      "triangles_by_material": {
+        "wl_card": 340,
+        "wl_wood": 531
+      },
+      "triangle_budget": 900,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 16.8999,
+        "height": 14.8344,
+        "depth": 14.5442,
+        "min": [
+          -9.2779,
+          0.0,
+          -7.7039
+        ],
+        "max": [
+          7.622,
+          14.8344,
+          6.8403
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 60,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 871,
+      "godot_import": {
+        "triangles": 871,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 531,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 340,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0001,
+        0.0001
+      ],
+      "glb_bytes": 1505492,
+      "sha256": "ccefd6bfaf7eff10162e8ac298ea07be31c9e5a2307ac5b08ac4ef8bddfc7151",
+      "notes": "R option (ring-barking not evidenced in sources inspected): 0.30 m recessed sapwood band at 0.85-1.15 m x 1.13 scale, thinning yellowing crown"
+    },
+    {
+      "file": "models/oak_stump_adze.glb",
+      "state_group": "-",
+      "triangles": 237,
+      "triangles_by_material": {
+        "wl_card": 12,
+        "wl_wood": 225
+      },
+      "triangle_budget": 300,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 2.8224,
+        "height": 0.5559,
+        "depth": 2.7565,
+        "min": [
+          -1.4021,
+          0.0,
+          -1.5914
+        ],
+        "max": [
+          1.4203,
+          0.5559,
+          1.1651
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        },
+        "work_point": {
+          "position_m": [
+            0.00282,
+            0.55595,
+            -0.00726
+          ],
+          "meaning": "top of the stump (adze apex / work surface) for an actor's tool or hand target"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 130,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 237,
+      "godot_import": {
+        "triangles": 237,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 225,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 12,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0,
+        0.0
+      ],
+      "glb_bytes": 1475176,
+      "sha256": "927d4664f8ec15a1faa9fb201ca7e0a86503449db286024e5138af58b4ed9d07",
+      "notes": "R: stone-adze stump, 0.6 m dia, conical faceted 'pencil' top (no saw cut), chips"
+    },
+    {
+      "file": "models/oak_stump_old.glb",
+      "state_group": "-",
+      "triangles": 182,
+      "triangles_by_material": {
+        "wl_card": 22,
+        "wl_leafmass": 24,
+        "wl_wood": 136
+      },
+      "triangle_budget": 300,
+      "triangle_budget_pass": true,
+      "materials": 3,
+      "material_names": [
+        "wl_wood",
+        "wl_leafmass",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 2.3297,
+        "height": 0.8572,
+        "depth": 2.1241,
+        "min": [
+          -1.0357,
+          0.0,
+          -1.3196
+        ],
+        "max": [
+          1.294,
+          0.8572,
+          0.8045
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        },
+        "work_point": {
+          "position_m": [
+            0.03,
+            0.34,
+            0.02
+          ],
+          "meaning": "top of the stump (adze apex / work surface) for an actor's tool or hand target"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_leafmass": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 3,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 69,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 182,
+      "godot_import": {
+        "triangles": 182,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 136,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_leafmass",
+            "triangles": 24,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 22,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0,
+        0.0
+      ],
+      "glb_bytes": 1471180,
+      "sha256": "a079b2f945ca3a3de84d043f4ad46ff2ebce0affe2b1543147aecfd467107525",
+      "notes": "R: weathered stump with rotten broken top, moss cushion, epicormic sprouts"
+    },
+    {
+      "file": "models/oak_trunk_felled.glb",
+      "state_group": "-",
+      "triangles": 450,
+      "triangles_by_material": {
+        "wl_card": 10,
+        "wl_wood": 440
+      },
+      "triangle_budget": 700,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "wl_wood",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 8.7452,
+        "height": 1.0103,
+        "depth": 2.7981,
+        "min": [
+          -3.9535,
+          0.0,
+          -1.4496
+        ],
+        "max": [
+          4.7916,
+          1.0103,
+          1.3485
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        },
+        "chop_point": {
+          "position_m": [
+            -1.0,
+            0.67533,
+            0.0
+          ],
+          "meaning": "top surface of the log at the crosscut/debranching position (x=-1.0 m)"
+        },
+        "chop_stand": {
+          "position_m": [
+            -1.0,
+            0.0,
+            0.95
+          ],
+          "meaning": "floor point 0.95 m in front (+Z) of chop_point; an actor standing here faces -Z toward the log"
+        },
+        "drag_point": {
+          "position_m": [
+            3.45,
+            0.4148,
+            0.0
+          ],
+          "meaning": "on the trunk axis 0.30 m in from the butt end: where a drag rope is tied"
+        },
+        "split_point": {
+          "position_m": [
+            3.4,
+            0.82787,
+            0.0
+          ],
+          "meaning": "top of the butt end, 0.35 m in from the butt, where wedges start a split"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 2,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 68,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 450,
+      "godot_import": {
+        "triangles": 450,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 440,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 10,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0,
+        0.0
+      ],
+      "glb_bytes": 1490624,
+      "sha256": "4439b6a1a18a8e99b30ae38fd190157425608023c83b175ed86e7cdefce59510",
+      "notes": "R: felled oak c. 8 m (7.5 m body + adze-faceted ends), branches lopped to faceted stubs"
+    },
+    {
+      "file": "models/oak_young_edge.glb",
+      "state_group": "-",
+      "triangles": 547,
+      "triangles_by_material": {
+        "wl_card": 74,
+        "wl_leafmass": 216,
+        "wl_wood": 257
+      },
+      "triangle_budget": 700,
+      "triangle_budget_pass": true,
+      "materials": 3,
+      "material_names": [
+        "wl_wood",
+        "wl_leafmass",
+        "wl_card"
+      ],
+      "textures": [
+        {
+          "name": "wl_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "sha256": "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+          "embedded": true
+        },
+        {
+          "name": "wl_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "sha256": "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 3.8325,
+        "height": 6.8761,
+        "depth": 4.8854,
+        "min": [
+          -1.771,
+          0.0,
+          -2.3257
+        ],
+        "max": [
+          2.0616,
+          6.8761,
+          2.5597
+        ],
+        "note": "measured from GLB POSITION data incl. card corners and ground scatter (X=width, Y=height, Z=depth)"
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "model origin on the floor plane; +Y up, +Z front"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "wl_wood": "OPAQUE",
+        "wl_leafmass": "OPAQUE",
+        "wl_card": "MASK cutoff 0.5"
+      },
+      "gltf_extensions": [],
+      "mesh_nodes": 1,
+      "draw_surfaces": 3,
+      "root_transform_identity": true,
+      "ground_contact": {
+        "min_y": 0.0,
+        "vertices_at_floor_y_le_0.001": 37,
+        "vertices_below_floor_y_lt_-0.001": 0
+      },
+      "blender_reimport_triangles": 547,
+      "godot_import": {
+        "triangles": 547,
+        "mesh_instances": 1,
+        "surfaces": [
+          {
+            "material": "wl_wood",
+            "triangles": 257,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_leafmass",
+            "triangles": 216,
+            "cull_mode": "CULL_BACK",
+            "transparency": "DISABLED"
+          },
+          {
+            "material": "wl_card",
+            "triangles": 74,
+            "cull_mode": "CULL_BACK",
+            "transparency": "ALPHA_SCISSOR"
+          }
+        ]
+      },
+      "culling_hole_fraction_iso_a_b": [
+        0.0313,
+        0.009
+      ],
+      "glb_bytes": 1487204,
+      "sha256": "511eed45844a2ddd745b3f6a840323a1210c9431c4ee90d9e96d8748c7a27dad",
+      "notes": "R: slender young oak for patch edges (NA-S6 p. 61), summer"
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_material_names": [
+    "wl_wood",
+    "wl_leafmass",
+    "wl_card"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "wl_atlas_opaque",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB"
+    },
+    {
+      "name": "wl_atlas_cards",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGBA"
+    }
+  ],
+  "kit_unique_texture_sha256": [
+    "b306aebbcfea97259e8ec5d08b990a9dc8cb3e5bc9936907eb323c987ee2a91a",
+    "ccb4d38e665433cead8c42c41e8bc5aa092cf90002836ef9dcf8073c87afe3f8"
+  ],
+  "budgets": {
+    "per_model": {
+      "models/ash_tree.glb": [
+        875,
+        1000,
+        true
+      ],
+      "models/brush_pile.glb": [
+        424,
+        500,
+        true
+      ],
+      "models/clearing_patch_burnt.glb": [
+        754,
+        1500,
+        true
+      ],
+      "models/clearing_patch_fresh.glb": [
+        1046,
+        1500,
+        true
+      ],
+      "models/elm_tree.glb": [
+        863,
+        1000,
+        true
+      ],
+      "models/hazel_edge_clump.glb": [
+        543,
+        600,
+        true
+      ],
+      "models/hazel_edge_clump_bare.glb": [
+        297,
+        300,
+        true
+      ],
+      "models/oak_dead_standing.glb": [
+        514,
+        600,
+        true
+      ],
+      "models/oak_open_grown_summer.glb": [
+        1107,
+        1200,
+        true
+      ],
+      "models/oak_open_grown_winter.glb": [
+        699,
+        700,
+        true
+      ],
+      "models/oak_ringbarked_standing.glb": [
+        871,
+        900,
+        true
+      ],
+      "models/oak_stump_adze.glb": [
+        237,
+        300,
+        true
+      ],
+      "models/oak_stump_old.glb": [
+        182,
+        300,
+        true
+      ],
+      "models/oak_trunk_felled.glb": [
+        450,
+        700,
+        true
+      ],
+      "models/oak_young_edge.glb": [
+        547,
+        700,
+        true
+      ]
+    },
+    "all_models_together_triangles": 9409,
+    "state_groups": {
+      "-": [
+        [
+          "models/ash_tree.glb",
+          875
+        ],
+        [
+          "models/brush_pile.glb",
+          424
+        ],
+        [
+          "models/elm_tree.glb",
+          863
+        ],
+        [
+          "models/oak_stump_adze.glb",
+          237
+        ],
+        [
+          "models/oak_stump_old.glb",
+          182
+        ],
+        [
+          "models/oak_trunk_felled.glb",
+          450
+        ],
+        [
+          "models/oak_young_edge.glb",
+          547
+        ]
+      ],
+      "clearing (mutually exclusive alternatives: fresh|burnt)": [
+        [
+          "models/clearing_patch_burnt.glb",
+          754
+        ],
+        [
+          "models/clearing_patch_fresh.glb",
+          1046
+        ]
+      ],
+      "hazel season (mutually exclusive: leafed|bare)": [
+        [
+          "models/hazel_edge_clump.glb",
+          543
+        ],
+        [
+          "models/hazel_edge_clump_bare.glb",
+          297
+        ]
+      ],
+      "girdling sequence: ringbarked -> dead_standing -> (felled/stump)": [
+        [
+          "models/oak_dead_standing.glb",
+          514
+        ],
+        [
+          "models/oak_ringbarked_standing.glb",
+          871
+        ]
+      ],
+      "oak_open_grown season (mutually exclusive: summer|winter)": [
+        [
+          "models/oak_open_grown_summer.glb",
+          1107
+        ],
+        [
+          "models/oak_open_grown_winter.glb",
+          699
+        ]
+      ]
+    },
+    "note": "Seasonal states and the fresh/burnt clearing are mutually exclusive in production; the all-models sum is an inventory total, not a scene."
+  },
+  "repeated_instance_demos": {
+    "density_40_trees_summer": {
+      "kit_instances": {
+        "ash_tree": 4,
+        "elm_tree": 4,
+        "hazel_edge_clump": 10,
+        "oak_open_grown_summer": 16,
+        "oak_young_edge": 6,
+        "person": 3
+      },
+      "kit_instantiated_triangles": 33376,
+      "frame_primitives": 110210,
+      "frame_draw_calls": 350,
+      "frame_objects": 350,
+      "trees": 40
+    },
+    "density_40_trees_winter": {
+      "kit_instances": {
+        "hazel_edge_clump_bare": 16,
+        "oak_dead_standing": 4,
+        "oak_open_grown_winter": 20,
+        "person": 3
+      },
+      "kit_instantiated_triangles": 20788,
+      "frame_primitives": 75016,
+      "frame_draw_calls": 240,
+      "frame_objects": 240,
+      "trees": 40
+    },
+    "woodland_edge_scene_ortho25": {
+      "kit_instances": {
+        "ash_tree": 1,
+        "brush_pile": 1,
+        "cattle": 2,
+        "clearing_patch_fresh": 1,
+        "elm_tree": 1,
+        "hazel_edge_clump": 6,
+        "oak_open_grown_summer": 6,
+        "oak_ringbarked_standing": 1,
+        "oak_stump_adze": 2,
+        "oak_stump_old": 1,
+        "oak_trunk_felled": 1,
+        "oak_young_edge": 3,
+        "person": 1
+      },
+      "kit_instantiated_triangles": 16726,
+      "frame_primitives": 55536,
+      "frame_draw_calls": 184,
+      "frame_objects": 184
+    },
+    "note": "kit_instantiated_triangles = sum of imported kit mesh triangles over all instances (fixtures excluded); frame_primitives = Godot RenderingServer TOTAL_PRIMITIVES_IN_FRAME incl. shadow passes, ground, grid and fixtures."
+  },
+  "godot_import_settings": {
+    "renderer": "gl_compatibility",
+    "scene_import": "meshes/generate_lods=false (project [importer_defaults]); all other scene import options at Godot defaults",
+    "reason": "Godot's default automatic mesh LODs collapse the disconnected MASK twig/leaf cards at village distance (winter crowns render bare); see checks/lod_import_comparison.png",
+    "animations": "none in this kit (no loop settings needed)"
+  },
+  "reference_ids": [
+    "NA-S10 pp. 341-342",
+    "NA-S6 pp. 61, 88, 97-98",
+    "NA-S7 pp. 216, 221",
+    "NA29",
+    "NA30",
+    "NA31"
+  ],
+  "fixture_hashes": {
+    "NEO-PERSON-001 r001 models/person_neo_a.glb (origin/art/neo-person-001-r001, unmerged PR #100; read via git show)": {
+      "sha256": "211f4c20c280268a47802ea84b151d1dae29e6037665482d5fcbf8bb12299bfc",
+      "use": "used as the 1.70 m scale/contact figure in every Godot preview"
+    },
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": {
+      "sha256": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+      "use": "rig/scale reference (copied into the Godot project, identical skeleton)"
+    },
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": {
+      "sha256": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+      "use": "grazing cattle in the woodland-edge scene (graze clip, paused)"
+    }
+  },
+  "parts_and_uncertainties": [
+    "All tree silhouettes, heights, crown shapes and leaf colours are R (game-fit); species presence only is E (NA-S10).",
+    "Ring-barking (girdling) and burning are R options, not evidenced in the sources inspected; labelled in previews.",
+    "Adze-faceted 'pencil' stump/log ends follow the E that LBK polished-stone adzes felled large oaks (NA-S7 p. 221); facet count and cone angle are R.",
+    "Felling season (winter, leafless brush) and which trees are cut are F/R.",
+    "Hazel coppicing is not modelled as a state (R option only, not requested as a GLB).",
+    "Scale: the open-grown oak family is c. 15 m (brief 14-18 m) and is much larger than the project_fit VEG-001 oak (c. 4.8 m); mixing the two kits in one scene needs a host-side scale decision."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "Kit uses 3 materials (wl_wood, wl_leafmass, wl_card) and 2 atlases, within the brief's <= 3 / <= 2 limits.",
+    "No material is doubleSided; two-sided twig/leaf/bark-strip cards are separate reversed faces on single-sided MASK material.",
+    "Extra anchors beyond the brief: oak_trunk_felled chop_stand; clearing patches stump_a/b_work_point and brush_pile_center/burn_center.",
+    "Seasonal GIF uses ortho 30 (raised target) so the oak crowns are in frame; village views are ortho 25 and 16 as required."
+  ]
+}

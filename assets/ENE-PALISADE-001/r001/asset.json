@@ -1,0 +1,1664 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ENE-PALISADE-001",
+ "revision": "r001",
+ "status": "submitted",
+ "author": "GitHub Copilot CLI agent (procedural, original work)",
+ "actual_agent_model": "claude-opus-5.5 (GitHub Copilot CLI 1.0.108-1)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy, --factory-startup; glTF exporter)",
+  "Python 3 + numpy (independent GLB parser, ray measurements)",
+  "Pillow (procedural atlas)",
+  "Godot 4.5.1-stable (official) (gl_compatibility, opengl3, Apple M1 Pro) for import, renders and in-engine measurements",
+  "ffmpeg (GIF/MP4 encode)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z = inside of the enclosure for all segments (segments run along X; outside is -Z); gate corridors turn inward toward +Z",
+ "scale_basis": "real-world metres; ENE-PERSON-001 person (1.68 m) and HOUSE-001 for scale only",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": {
+  "palisade_post_diameter": "0.18-0.25 (R)",
+  "palisade_post_height_above_ground": "2.55-2.83 incl. pointed tops; cut height 2.54-2.66 (R, brief 2.6)",
+  "rail_height": "1.75-1.86 (R, brief 1.8)",
+  "corridor_gate_clear_width": "3.01-3.22 (Cimburk c. 3 m, E comparator)",
+  "corridor_gate_length": "12 / 25 (Cimburk / Certovka comparators, E)",
+  "postern_clear_width": 1.0,
+  "postern_steps": "10 log treads, rise 0.19-0.20, 30 deg, 2.0 m drop over 4.0 m of slope (R)",
+  "ditch_finished": "width at ground 3.86-3.90, depth 1.51-1.54, floor ~1.1-1.3 (R, brief 4 x 1.5, floor 1.2)",
+  "ditch_unfinished": "depth 0.78-0.82 (half depth)",
+  "fortress_wall_height": 1.635,
+  "fortress_ditch_inner": "~5.0 wide, 2.04-2.08 deep",
+  "fortress_ditch_middle": "~6.9 wide, 2.05-2.08 deep",
+  "fortress_ditch_outer_unfinished": "5.4-5.5 wide, 0.46-1.03 deep, ragged",
+  "fortress_causeway": 4.0,
+  "evidence": "checks/measure_kit.json (independent ray measurements on the GLBs)"
+ },
+ "models": [
+  {
+   "file": "models/ditch_10m_finished.glb",
+   "triangles": 340,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "ditch_finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.0,
+    "height": 2.173,
+    "depth": 7.6,
+    "min": [
+     -5.0,
+     -1.5526,
+     -8.45
+    ],
+    "max": [
+     5.0,
+     0.62,
+     -0.85
+    ]
+   },
+   "mesh_nodes": [
+    "ditch_10m_finished_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -1.5093,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.2,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Ditch finished: shares the palisade origin (posts on z = 0); inner lip z = -4.0, outer lip z = -8.0, depth 1.50 m, floor 1.20 m wide, spoil bank on the inner side. Host ground must be cut over x -5..5, z -8.0..-4.0.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -5.0,
+     "x1": 5.0,
+     "z0": -8.0,
+     "z1": -4.0
+    }
+   ]
+  },
+  {
+   "file": "models/ditch_10m_unfinished.glb",
+   "triangles": 552,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "ditch_unfinished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.0,
+    "height": 1.441,
+    "depth": 7.044,
+    "min": [
+     -5.0,
+     -0.8767,
+     -8.45
+    ],
+    "max": [
+     5.0,
+     0.564,
+     -1.4056
+    ]
+   },
+   "mesh_nodes": [
+    "ditch_10m_unfinished_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -0.7831,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.2,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot_1": {
+     "pos": [
+      -2.4,
+      -0.8694,
+      -6.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "work_spot_2": {
+     "pos": [
+      0.9,
+      -0.7972,
+      -5.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot_3": {
+     "pos": [
+      1.2,
+      0.0,
+      -1.2
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Ditch unfinished (half depth): shares the palisade origin (posts on z = 0); inner lip z = -4.0, outer lip z = -8.0, depth 0.75 m, floor 2.60 m wide, spoil heaps, ladder, baskets. Host ground must be cut over x -5..5, z -8.0..-4.0.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -5.0,
+     "x1": 5.0,
+     "z0": -8.0,
+     "z1": -4.0
+    }
+   ]
+  },
+  {
+   "file": "models/ditch_causeway.glb",
+   "triangles": 432,
+   "triangle_budget": 600,
+   "within_budget": true,
+   "state": "ditch_finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 6.0,
+    "height": 2.15,
+    "depth": 7.6,
+    "min": [
+     -3.0,
+     -1.53,
+     -8.45
+    ],
+    "max": [
+     3.0,
+     0.62,
+     -0.85
+    ]
+   },
+   "mesh_nodes": [
+    "ditch_causeway_mesh"
+   ],
+   "anchors": {
+    "causeway_mid": {
+     "pos": [
+      0.0,
+      0.015,
+      -6.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "ditch_floor_mid": {
+     "pos": [
+      -2.75,
+      -1.3393,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.2,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "3 m earth causeway across the finished ditch, 6 m piece matching gate_corridor_*; ditch terminals at x = +-1.5 m slope down to the full profile at x = +-3 m; bank interrupted for the path.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -3.0,
+     "x1": 3.0,
+     "z0": -8.0,
+     "z1": -4.0
+    }
+   ]
+  },
+  {
+   "file": "models/ditch_terminal_end.glb",
+   "triangles": 342,
+   "triangle_budget": 600,
+   "within_budget": true,
+   "state": "ditch_finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 3.5,
+    "height": 2.15,
+    "depth": 7.6,
+    "min": [
+     -3.0,
+     -1.53,
+     -8.45
+    ],
+    "max": [
+     0.5,
+     0.62,
+     -0.85
+    ]
+   },
+   "mesh_nodes": [
+    "ditch_terminal_end_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      -2.0,
+      -1.53,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      -1.5,
+      1.2,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Rounded ditch terminal (finished profile) for a ditch arm that stops (e.g. an arm never dug, Cimburk/Certovka comparators). End variant: ditch arrives at snap_start x = -3 and ends at x = 0. Host ground cut x -3.0..0.0, z -8.0..-4.0; mesh skirt overlaps the host ground by 0.5 m.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -3.0,
+     "x1": 0.0,
+     "z0": -8.0,
+     "z1": -4.0
+    }
+   ]
+  },
+  {
+   "file": "models/ditch_terminal_start.glb",
+   "triangles": 342,
+   "triangle_budget": 600,
+   "within_budget": true,
+   "state": "ditch_finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 3.5,
+    "height": 2.15,
+    "depth": 7.6,
+    "min": [
+     -0.5,
+     -1.53,
+     -8.45
+    ],
+    "max": [
+     3.0,
+     0.62,
+     -0.85
+    ]
+   },
+   "mesh_nodes": [
+    "ditch_terminal_start_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      2.0,
+      -1.53,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      1.5,
+      1.2,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Rounded ditch terminal (finished profile) for a ditch arm that stops (e.g. an arm never dug, Cimburk/Certovka comparators). Start variant: ditch begins at x = 0 and continues to snap_end at x = +3. Host ground cut x 0.0..3.0, z -8.0..-4.0; mesh skirt overlaps the host ground by 0.5 m.",
+   "host_ground_cut_xz": [
+    {
+     "x0": 0.0,
+     "x1": 3.0,
+     "z0": -8.0,
+     "z1": -4.0
+    }
+   ]
+  },
+  {
+   "file": "models/fortress_causeway_4m.glb",
+   "triangles": 688,
+   "triangle_budget": 1800,
+   "within_budget": true,
+   "state": "optional_late_state_denemark_younger_phase",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 0.954,
+    "depth": 6.7,
+    "min": [
+     -4.0,
+     -0.9238,
+     -27.6
+    ],
+    "max": [
+     4.0,
+     0.03,
+     -20.9
+    ]
+   },
+   "mesh_nodes": [
+    "fortress_causeway_4m_mesh"
+   ],
+   "anchors": {
+    "causeway_mid": {
+     "pos": [
+      0.0,
+      0.015,
+      -24.25
+     ],
+     "yaw_deg": -180.0
+    },
+    "ditch_floor_mid": {
+     "pos": [
+      -3.0,
+      -0.79,
+      -24.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.4,
+      -24.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      4.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -4.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Rock-cut ditch (fortress_causeway_4m): lips z = -21.50 / -27.00, depth 0.45-1.15 ragged m; shares the wall/palisade origin.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -4.0,
+     "x1": 4.0,
+     "z0": -27.0,
+     "z1": -21.5
+    }
+   ]
+  },
+  {
+   "file": "models/fortress_ditch_rock_10m_inner.glb",
+   "triangles": 840,
+   "triangle_budget": 1800,
+   "within_budget": true,
+   "state": "optional_late_state_denemark_younger_phase",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.0,
+    "height": 2.125,
+    "depth": 6.2,
+    "min": [
+     -5.0,
+     -2.0954,
+     -9.1
+    ],
+    "max": [
+     5.0,
+     0.03,
+     -2.9
+    ]
+   },
+   "mesh_nodes": [
+    "fortress_ditch_rock_10m_inner_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -2.0752,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.4,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Rock-cut ditch (fortress_ditch_rock_10m_inner): lips z = -3.50 / -8.50, depth 2.00 m; shares the wall/palisade origin.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -5.0,
+     "x1": 5.0,
+     "z0": -8.5,
+     "z1": -3.5
+    }
+   ]
+  },
+  {
+   "file": "models/fortress_ditch_rock_10m_middle.glb",
+   "triangles": 920,
+   "triangle_budget": 1800,
+   "within_budget": true,
+   "state": "optional_late_state_denemark_younger_phase",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.0,
+    "height": 2.113,
+    "depth": 8.2,
+    "min": [
+     -5.0,
+     -2.0829,
+     -19.1
+    ],
+    "max": [
+     5.0,
+     0.03,
+     -10.9
+    ]
+   },
+   "mesh_nodes": [
+    "fortress_ditch_rock_10m_middle_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -2.0528,
+      -15.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.4,
+      -15.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Rock-cut ditch (fortress_ditch_rock_10m_middle): lips z = -11.50 / -18.50, depth 2.00 m; shares the wall/palisade origin.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -5.0,
+     "x1": 5.0,
+     "z0": -18.5,
+     "z1": -11.5
+    }
+   ]
+  },
+  {
+   "file": "models/fortress_ditch_rock_10m_outer_unfinished.glb",
+   "triangles": 992,
+   "triangle_budget": 1800,
+   "within_budget": true,
+   "state": "optional_late_state_denemark_younger_phase",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.0,
+    "height": 1.393,
+    "depth": 7.745,
+    "min": [
+     -5.0,
+     -1.132,
+     -28.6453
+    ],
+    "max": [
+     5.0,
+     0.261,
+     -20.9
+    ]
+   },
+   "mesh_nodes": [
+    "fortress_ditch_rock_10m_outer_unfinished_mesh"
+   ],
+   "anchors": {
+    "ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -0.4563,
+      -24.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.4,
+      -24.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Rock-cut ditch (fortress_ditch_rock_10m_outer_unfinished): lips z = -21.50 / -27.00, depth 0.45-1.15 ragged m; shares the wall/palisade origin.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -5.0,
+     "x1": 5.0,
+     "z0": -27.0,
+     "z1": -21.5
+    }
+   ]
+  },
+  {
+   "file": "models/fortress_wall_10m.glb",
+   "triangles": 1268,
+   "triangle_budget": 1800,
+   "within_budget": true,
+   "state": "optional_late_state_denemark_younger_phase",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.054,
+    "height": 1.732,
+    "depth": 5.704,
+    "min": [
+     -5.0,
+     -0.0849,
+     -2.2539
+    ],
+    "max": [
+     5.0543,
+     1.6475,
+     3.45
+    ]
+   },
+   "mesh_nodes": [
+    "fortress_wall_10m_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      2.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "wall_top_mid": {
+     "pos": [
+      0.0,
+      1.6346,
+      -0.1
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Optional late state after Denemark (younger phase): earth bank 1.6 m high with a face of large boulders on the outside (-Z); stands on the palisade line."
+  },
+  {
+   "file": "models/gate_corridor_12m.glb",
+   "triangles": 2006,
+   "triangle_budget": 2500,
+   "within_budget": true,
+   "state": "finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 6.023,
+    "height": 3.19,
+    "depth": 17.9,
+    "min": [
+     -3.0117,
+     -0.3,
+     -2.95
+    ],
+    "max": [
+     3.0114,
+     2.8899,
+     14.95
+    ]
+   },
+   "mesh_nodes": [
+    "GateLeaf",
+    "gate_corridor_12m_mesh"
+   ],
+   "anchors": {
+    "gate_inner": {
+     "pos": [
+      0.0,
+      0.02,
+      13.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "gate_leaf_hinge": {
+     "pos": [
+      -1.54,
+      0.0,
+      12.22
+     ],
+     "yaw_deg": 0.0
+    },
+    "gate_outer": {
+     "pos": [
+      0.0,
+      0.02,
+      -1.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.4,
+      6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Corridor gate: wall centre lines at x = +-1.62 m (clear width ~3.0 m between post faces), 12 m long, turning inward (+Z) from a 6 m line piece; plank leaf at the inner end, node GateLeaf (rotate about its local +Y: 0 deg closed, -92 deg fully open, swinging inward).",
+   "animated_nodes": {
+    "GateLeaf": {
+     "origin": [
+      -1.54,
+      0.0,
+      12.22
+     ],
+     "triangles": 114,
+     "use": "rotate about local +Y at runtime",
+     "closed_deg": 0,
+     "open_deg": -92
+    }
+   },
+   "post_count": 138
+  },
+  {
+   "file": "models/gate_corridor_25m.glb",
+   "triangles": 3456,
+   "triangle_budget": 3500,
+   "within_budget": true,
+   "state": "finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 6.044,
+    "height": 3.19,
+    "depth": 30.9,
+    "min": [
+     -3.0155,
+     -0.3,
+     -2.95
+    ],
+    "max": [
+     3.0285,
+     2.8905,
+     27.95
+    ]
+   },
+   "mesh_nodes": [
+    "GateLeaf",
+    "gate_corridor_25m_mesh"
+   ],
+   "anchors": {
+    "gate_inner": {
+     "pos": [
+      0.0,
+      0.02,
+      26.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "gate_leaf_hinge": {
+     "pos": [
+      -1.54,
+      0.0,
+      25.22
+     ],
+     "yaw_deg": 0.0
+    },
+    "gate_outer": {
+     "pos": [
+      0.0,
+      0.02,
+      -1.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.4,
+      12.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Corridor gate: wall centre lines at x = +-1.62 m (clear width ~3.0 m between post faces), 25 m long, turning inward (+Z) from a 6 m line piece; plank leaf at the inner end, node GateLeaf (rotate about its local +Y: 0 deg closed, -92 deg fully open, swinging inward).",
+   "animated_nodes": {
+    "GateLeaf": {
+     "origin": [
+      -1.54,
+      0.0,
+      25.22
+     ],
+     "triangles": 114,
+     "use": "rotate about local +Y at runtime",
+     "closed_deg": 0,
+     "open_deg": -92
+    }
+   },
+   "post_count": 275
+  },
+  {
+   "file": "models/palisade_10m.glb",
+   "triangles": 610,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.028,
+    "height": 3.161,
+    "depth": 0.9,
+    "min": [
+     -5.0146,
+     -0.3,
+     -0.45
+    ],
+    "max": [
+     5.0131,
+     2.8615,
+     0.45
+    ]
+   },
+   "mesh_nodes": [
+    "palisade_10m_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Straight 10 m run; posts on z = 0; rail on the inside (+Z) face at 1.8 m; backfilled trench strip.",
+   "post_count": 53
+  },
+  {
+   "file": "models/palisade_10m_decayed.glb",
+   "triangles": 648,
+   "triangle_budget": 1000,
+   "within_budget": true,
+   "state": "decayed",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.026,
+    "height": 3.166,
+    "depth": 4.865,
+    "min": [
+     -5.0145,
+     -0.3,
+     -2.4829
+    ],
+    "max": [
+     5.0116,
+     2.8663,
+     2.3826
+    ]
+   },
+   "mesh_nodes": [
+    "palisade_10m_decayed_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Decayed (interval after the chapter): grey posts leaning outward in groups, gaps with stumps, one post fallen outside, one inside, rail broken and sagging; trench strip grassed over.",
+   "post_count": 48
+  },
+  {
+   "file": "models/palisade_10m_halfbuilt.glb",
+   "triangles": 928,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "construction_2_halfbuilt",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.019,
+    "height": 3.654,
+    "depth": 4.31,
+    "min": [
+     -5.0188,
+     -0.8823,
+     -1.2
+    ],
+    "max": [
+     5.0,
+     2.7719,
+     3.1101
+    ]
+   },
+   "mesh_nodes": [
+    "palisade_10m_halfbuilt_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot_1": {
+     "pos": [
+      1.45,
+      0.0,
+      1.55
+     ],
+     "yaw_deg": -180.0
+    },
+    "work_spot_2": {
+     "pos": [
+      3.4,
+      -0.8295,
+      0.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "work_spot_3": {
+     "pos": [
+      -0.7,
+      0.03,
+      0.75
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Construction state 2: posts set and backfilled from x = -5 to 0 (fresh oak, no rail yet); open trench from x = 0.02 to 4.92; one post being raised on a forked prop; 5 posts still stacked.",
+   "host_ground_cut_xz": [
+    {
+     "x0": 0.02,
+     "x1": 4.92,
+     "z0": -0.36,
+     "z1": 0.36
+    }
+   ],
+   "post_count": 27
+  },
+  {
+   "file": "models/palisade_10m_trench.glb",
+   "triangles": 1074,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "construction_1_trench",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.0,
+    "height": 1.461,
+    "depth": 4.476,
+    "min": [
+     -5.0,
+     -0.8877,
+     -1.2672
+    ],
+    "max": [
+     5.0,
+     0.5735,
+     3.2087
+    ]
+   },
+   "mesh_nodes": [
+    "palisade_10m_trench_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot_1": {
+     "pos": [
+      -2.0,
+      -0.8863,
+      0.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "work_spot_2": {
+     "pos": [
+      2.4,
+      -0.8797,
+      0.0
+     ],
+     "yaw_deg": -180.0
+    },
+    "work_spot_3": {
+     "pos": [
+      -1.9,
+      0.0,
+      2.05
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Construction state 1: open post trench 0.72 m wide, 0.85 m deep, dug between x = -4.92 and 4.92 (terminals leave a 0.16 m balk at each seam: stretches dug by separate gangs, R); spoil on the inside; 14 fresh oak posts stacked at z = +2.75 m.",
+   "host_ground_cut_xz": [
+    {
+     "x0": -4.92,
+     "x1": 4.92,
+     "z0": -0.36,
+     "z1": 0.36
+    }
+   ]
+  },
+  {
+   "file": "models/palisade_corner.glb",
+   "triangles": 668,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 5.463,
+    "height": 3.176,
+    "depth": 5.488,
+    "min": [
+     -5.0126,
+     -0.3,
+     -0.45
+    ],
+    "max": [
+     0.45,
+     2.876,
+     5.0377
+    ]
+   },
+   "mesh_nodes": [
+    "palisade_corner_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      -1.2,
+      3.2,
+      1.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "90 deg convex corner turning toward the inside (+Z); arms 5 m to the corner vertex at the origin, 0.8 m fillet.",
+   "post_count": 51
+  },
+  {
+   "file": "models/palisade_curve_15deg.glb",
+   "triangles": 710,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "state": "finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 10.029,
+    "height": 3.153,
+    "depth": 2.188,
+    "min": [
+     -5.0335,
+     -0.3,
+     -0.4499
+    ],
+    "max": [
+     4.9955,
+     2.8531,
+     1.7381
+    ]
+   },
+   "mesh_nodes": [
+    "palisade_curve_15deg_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.2,
+      0.33
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "pos": [
+      4.8862,
+      0.0,
+      1.3015
+     ],
+     "yaw_deg": -15.0
+    },
+    "snap_start": {
+     "pos": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "10 m arc (radius 38.20 m) turning 15 deg toward the inside (+Z).",
+   "post_count": 54
+  },
+  {
+   "file": "models/postern.glb",
+   "triangles": 1056,
+   "triangle_budget": 1500,
+   "within_budget": true,
+   "state": "finished",
+   "materials": 1,
+   "textures": [
+    "ene_palisade_atlas (embedded JPEG 1024x1024, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 6.036,
+    "height": 4.874,
+    "depth": 7.514,
+    "min": [
+     -3.0191,
+     -2.02,
+     -5.3641
+    ],
+    "max": [
+     3.0166,
+     2.8539,
+     2.15
+    ]
+   },
+   "mesh_nodes": [
+    "PosternDoor",
+    "postern_mesh"
+   ],
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "path_bottom": {
+     "pos": [
+      0.0,
+      -1.988,
+      -4.6641
+     ],
+     "yaw_deg": -180.0
+    },
+    "path_top": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.8
+     ],
+     "yaw_deg": -180.0
+    },
+    "postern_door_hinge": {
+     "pos": [
+      -0.5,
+      0.0,
+      0.19
+     ],
+     "yaw_deg": 0.0
+    },
+    "postern_inner": {
+     "pos": [
+      0.0,
+      0.015,
+      1.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "postern_outer": {
+     "pos": [
+      0.0,
+      0.015,
+      -0.5
+     ],
+     "yaw_deg": -180.0
+    },
+    "snap_end": {
+     "pos": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "pos": [
+      -3.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Postern: 1.0 m clear opening in a 6 m run; wattle hurdle door node PosternDoor (0 deg closed, -95 deg open inward); 10 log steps on a 30 deg slope that starts 0.8 m outside the post line and runs 4.0 m along the slope (2.0 m drop). Host terrain must provide that slope; the steps stand proud of it, so no ground cut is needed.",
+   "animated_nodes": {
+    "PosternDoor": {
+     "origin": [
+      -0.5,
+      0.0,
+      0.19
+     ],
+     "closed_deg": 0,
+     "open_deg": -95,
+     "use": "rotate about local +Y at runtime"
+    }
+   },
+   "host_terrain": "30 deg slope outside the post line from z=-0.8 (y 0) to z=-4.26 (y -2.0), flat terrace beyond; steps stand proud of it",
+   "post_count": 25
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "ene_palisade_atlas_mat"
+ ],
+ "kit_unique_textures": [
+  "ene_palisade_atlas (embedded JPEG 1024x1024, procedural, source/textures/)"
+ ],
+ "extensions_used": [],
+ "double_sided_exceptions": [],
+ "alpha_mode_exceptions": [],
+ "kit_triangles_all_models_once": 17872,
+ "repeated_instance_demo": {
+  "instances": {
+   "palisade_corner": 4,
+   "palisade_10m": 8,
+   "gate_corridor_12m": 1,
+   "postern": 1,
+   "ditch_causeway": 1,
+   "ditch_10m_finished": 2,
+   "ditch_terminal_start": 1,
+   "ditch_terminal_end": 1
+  },
+  "instance_count": 19,
+  "instantiated_triangles": 12410,
+  "mesh_instances": 21,
+  "palisade_line_length_m": 132.0,
+  "closure_error_m": 0.0,
+  "sides_m": [
+   36,
+   30,
+   36,
+   30
+  ],
+  "evidence": "checks/godot/godot_shots.json measure.repeated_enclosure; previews/repeated_enclosure.png"
+ },
+ "reference_ids": [
+  "ENE-S1 p. 65 (Cimburk corridor gate, ditches)",
+  "ENE-S1 p. 99 (Homolka, Certovka)",
+  "ENE-S1 p. 101 (Denemark older/younger phase)",
+  "ENE-S1 pp. 101-102 (standard enclosed scheme, unfinished ditches)",
+  "content/research/eneolithic/README.md §3.5, §2.2"
+ ],
+ "fixture_hashes": {
+  "ENE-PERSON-001 person_ene_a.glb (origin/art/ENE-PERSON-001-r002, PR #275; render/measure fixture only)": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+  "ENE-PERSON-001 person_ene_b.glb (same branch; render fixture only)": "a82142cd4a8155d044273e931bed6d85117e8bf34a48b241e587bd82c29cab03",
+  "HOUSE-001 model.glb (art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001; scale only)": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "palisade enclosing the settlement",
+   "status": "E",
+   "source": "ENE-S1 pp. 101-102"
+  },
+  {
+   "part": "corridor gate (12 m, 3 m wide; 25 m variant)",
+   "status": "E",
+   "source": "ENE-S1 pp. 65, 99, 101-102"
+  },
+  {
+   "part": "back postern toward water",
+   "status": "E",
+   "source": "ENE-S1 pp. 101-102"
+  },
+  {
+   "part": "ditch in front of the palisade",
+   "status": "E (probable)",
+   "source": "ENE-S1 pp. 101-102"
+  },
+  {
+   "part": "unfinished ditch state",
+   "status": "E pattern",
+   "source": "ENE-S1 pp. 99, 102"
+  },
+  {
+   "part": "post diameter, height, spacing, pointed tops, rail at 1.8 m, lashing",
+   "status": "R",
+   "note": "no Rivnac post size found in the inspected texts"
+  },
+  {
+   "part": "gate leaf (planks) and hurdle postern door, hinge posts",
+   "status": "R"
+  },
+  {
+   "part": "default ditch profile 4 x 1.5 m, spoil bank inside, terminals",
+   "status": "R inside E ranges (Cimburk/Denemark)"
+  },
+  {
+   "part": "postern log steps on a 30 deg slope",
+   "status": "R"
+  },
+  {
+   "part": "construction states (trench by gangs, posts stacked, forked prop), ladder, baskets",
+   "status": "R"
+  },
+  {
+   "part": "decayed state",
+   "status": "R"
+  },
+  {
+   "part": "fortress wall (bank with boulder face 1.6 m), rock ditches 5/7/5.5 m, 4 m causeway",
+   "status": "E dimensions (Denemark younger phase, ENE-S1 p. 101) / R form; optional late state after Denemark (younger phase)"
+  },
+  {
+   "part": "exact course on the spur",
+   "status": "F"
+  }
+ ],
+ "historical_boundary": "No towers, walkways, battlements, gatehouses, spikes in front, timber-box ramparts, burning or violence. Fortress pieces are labelled 'optional late state after Denemark (younger phase)'.",
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "Added ditch_terminal_start.glb and ditch_terminal_end.glb (rounded ditch ends, 342 tris each, own budget 600) so a ditch arm can stop (Certovka/Homolka pattern) and so the repeated demo closes cleanly.",
+  "Extra anchors beyond the brief list: path_top and postern_door_hinge (postern), causeway_mid (ditch_causeway, fortress_causeway_4m), wall_top_mid (fortress_wall_10m). gate_leaf_hinge is on both gate corridors; ditch_floor_mid on all ditch pieces; work_spot_1..3 on trench, halfbuilt and ditch_10m_unfinished.",
+  "Repeated-instance demo is a closed 132 m rectangle (36/30/36/30 m) instead of exactly 120 m, because 10 m pieces, 6 m gate/postern line pieces and corners do not close at 120 m.",
+  "Village arc is ~52 m (brief: 50 m).",
+  "Fortress causeway is a 4 m piece in the outer ditch row (outer_unfinished + fortress_causeway_4m + outer_unfinished); the c. 2 m causeway splitting the inner ditch (ENE-S1 p. 101) is not a separate piece.",
+  "Ditches need the host terrain cut over host_ground_cut_xz (listed per model); the GLBs carry a 0.5 m skirt onto the host ground. The postern needs the host to provide the 30 deg slope.",
+  "Test terrain in the previews is a local escarpment helper (preview only); LAND-001 was not used."
+ ],
+ "known_limits": [
+  "ditch_10m_unfinished ends are half depth: it snaps to itself but not to finished ditch pieces (0.75 m step at the seam, checks/measure_kit.json seams). Use a finished terminal or keep states per arm.",
+  "No stair clip in ENE-PERSON-001: the flat walk penetrates the postern steps up to 200 mm; the preview fits the root (lift 152-200 mm) so the trailing foot floats.",
+  "Finished ditch floor relief puts some sole vertices 11.7 mm below the surface at the idle spot.",
+  "Per-model thumbnails in previews/models are downscaled to 640x400 to keep the ZIP small; the main stills are full 1280x800."
+ ]
+}

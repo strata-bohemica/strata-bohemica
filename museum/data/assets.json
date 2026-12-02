@@ -4193,5 +4193,9138 @@
     }
    }
   }
+ },
+ "ENE-HOUSE-001": {
+  "source": "eneolithic-batch1/ENE-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "sunken_2room": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_2room.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0345,
+       3.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.9
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       -0.5,
+       -0.1
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0854,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "oven_mouth": {
+      "translation": [
+       -1.33,
+       -0.5,
+       1.32
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -5.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "pit_spot_2": {
+      "translation": [
+       5.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       3.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.5
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "roof_repair_point": {
+      "translation": [
+       1.252,
+       1.6402,
+       1.19
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.1,
+       -0.41,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       1.1,
+       -0.41,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -2.2,
+       -0.5,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.58,
+       -0.5,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.58,
+       -0.5,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_3": {
+      "translation": [
+       -2.58,
+       -0.5,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_4": {
+      "translation": [
+       2.58,
+       -0.5,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "work_spot": {
+      "translation": [
+       1.3,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     }
+    }
+   },
+   "sunken_2room_roofoff": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_2room_roofoff.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0345,
+       3.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.9
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       -0.5,
+       -0.1
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0854,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "oven_mouth": {
+      "translation": [
+       -1.33,
+       -0.5,
+       1.32
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -5.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "pit_spot_2": {
+      "translation": [
+       5.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       3.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.5
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.1,
+       -0.41,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       1.1,
+       -0.41,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -2.2,
+       -0.5,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.58,
+       -0.5,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.58,
+       -0.5,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "store_spot_3": {
+      "translation": [
+       -2.58,
+       -0.5,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "store_spot_4": {
+      "translation": [
+       2.58,
+       -0.5,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     },
+     "work_spot": {
+      "translation": [
+       1.3,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room_roofoff"
+     }
+    }
+   },
+   "sunken_4x4": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_4x4.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0346,
+       3.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.65
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       0.45
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "interior_center": {
+      "translation": [
+       -1.0,
+       -0.5,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.9,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -4.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "pit_spot_2": {
+      "translation": [
+       4.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       2.75
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.25
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.852,
+       1.5475,
+       1.065
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -0.8,
+       -0.41,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.8,
+       -0.41,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.55,
+       -0.5,
+       -0.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_3": {
+      "translation": [
+       -1.58,
+       -0.5,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_4": {
+      "translation": [
+       1.58,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "work_spot": {
+      "translation": [
+       1.0,
+       -0.5,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     }
+    }
+   },
+   "sunken_4x4_roofoff": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_4x4_roofoff.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0346,
+       3.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.65
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       0.45
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "interior_center": {
+      "translation": [
+       -1.0,
+       -0.5,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.9,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -4.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "pit_spot_2": {
+      "translation": [
+       4.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       2.75
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.25
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -0.8,
+       -0.41,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.8,
+       -0.41,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.55,
+       -0.5,
+       -0.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "store_spot_3": {
+      "translation": [
+       -1.58,
+       -0.5,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "store_spot_4": {
+      "translation": [
+       1.58,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     },
+     "work_spot": {
+      "translation": [
+       1.0,
+       -0.5,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_roofoff"
+     }
+    }
+   },
+   "sunken_rockcut": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_rockcut.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.026,
+       3.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.314,
+       1.65
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "hearth_center": {
+      "translation": [
+       -0.75,
+       -0.285,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.42,
+       -0.2937,
+       0.1
+      ],
+      "yaw_deg_about_plusY": -111.0,
+      "yaw_deg": -111.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "interior_center": {
+      "translation": [
+       1.05,
+       -0.2885,
+       0.15
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.1288,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "oven_mouth": {
+      "translation": [
+       0.6899,
+       -0.2871,
+       -0.6477
+      ],
+      "yaw_deg_about_plusY": -55.0,
+      "yaw_deg": -55.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -5.6,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "pit_spot_2": {
+      "translation": [
+       5.6,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.15,
+       2.45
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "roof_repair_point": {
+      "translation": [
+       1.0,
+       1.6339,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.2,
+       -0.21,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -0.6,
+       -0.21,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.9,
+       -0.309,
+       -0.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.9,
+       -0.3364,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.75,
+       -0.2859,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.0,
+       -0.2744,
+       -0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "store_spot_4": {
+      "translation": [
+       -0.2,
+       -0.2855,
+       -1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     },
+     "work_spot": {
+      "translation": [
+       0.9,
+       -0.3027,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut"
+     }
+    }
+   },
+   "sunken_rockcut_roofoff": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_rockcut_roofoff.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.026,
+       3.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.314,
+       1.65
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "hearth_center": {
+      "translation": [
+       -0.75,
+       -0.285,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.42,
+       -0.2937,
+       0.1
+      ],
+      "yaw_deg_about_plusY": -111.0,
+      "yaw_deg": -111.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "interior_center": {
+      "translation": [
+       1.05,
+       -0.2885,
+       0.15
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.1288,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "oven_mouth": {
+      "translation": [
+       0.6899,
+       -0.2871,
+       -0.6477
+      ],
+      "yaw_deg_about_plusY": -55.0,
+      "yaw_deg": -55.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -5.6,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "pit_spot_2": {
+      "translation": [
+       5.6,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.15,
+       2.45
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.2,
+       -0.21,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -0.6,
+       -0.21,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.9,
+       -0.309,
+       -0.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.9,
+       -0.3364,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.75,
+       -0.2859,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.0,
+       -0.2744,
+       -0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "store_spot_4": {
+      "translation": [
+       -0.2,
+       -0.2855,
+       -1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     },
+     "work_spot": {
+      "translation": [
+       0.9,
+       -0.3027,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_rockcut_roofoff"
+     }
+    }
+   }
+  }
+ },
+ "ENE-HOUSE-002": {
+  "source": "eneolithic-batch1/ENE-HOUSE-002",
+  "rev": "r001",
+  "models": {
+   "surface_5x4": {
+    "file": "ENE-HOUSE-002/r001/models/surface_5x4.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.85,
+       0.0,
+       3.2
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "entry_inside": {
+      "translation": [
+       0.85,
+       0.02,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.3,
+       0.02,
+       0.3
+      ],
+      "yaw_deg_about_plusY": -135.0,
+      "yaw_deg": -135.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "interior_center": {
+      "translation": [
+       0.45,
+       0.02,
+       0.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -1.2,
+       2.6267,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.15,
+       0.02,
+       -1.72
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.8,
+       0.02,
+       -1.72
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.9,
+       0.02,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.05,
+       0.02,
+       -1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.05,
+       0.02,
+       -0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.02,
+       0.02,
+       1.78
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "store_spot_4": {
+      "translation": [
+       -2.0,
+       0.02,
+       1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     },
+     "work_spot": {
+      "translation": [
+       -0.35,
+       0.02,
+       1.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4"
+     }
+    }
+   },
+   "surface_5x4_roofoff": {
+    "file": "ENE-HOUSE-002/r001/models/surface_5x4_roofoff.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.85,
+       0.0,
+       3.2
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "entry_inside": {
+      "translation": [
+       0.85,
+       0.02,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.3,
+       0.02,
+       0.3
+      ],
+      "yaw_deg_about_plusY": -135.0,
+      "yaw_deg": -135.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "interior_center": {
+      "translation": [
+       0.45,
+       0.02,
+       0.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -1.2,
+       2.6267,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.15,
+       0.02,
+       -1.72
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.8,
+       0.02,
+       -1.72
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.9,
+       0.02,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.05,
+       0.02,
+       -1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.05,
+       0.02,
+       -0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.02,
+       0.02,
+       1.78
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "store_spot_4": {
+      "translation": [
+       -2.0,
+       0.02,
+       1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     },
+     "work_spot": {
+      "translation": [
+       -0.35,
+       0.02,
+       1.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "surface_5x4_roofoff"
+     }
+    }
+   }
+  }
+ },
+ "ENE-PIT-001": {
+  "source": "eneolithic-batch1/ENE-PIT-001",
+  "rev": "r001",
+  "models": {
+   "claypit_fresh": {
+    "file": "ENE-PIT-001/r001/models/claypit_fresh.glb",
+    "animations": {},
+    "anchors": {
+     "basket_spot": {
+      "translation": [
+       1.8,
+       0.018,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "dig_spot": {
+      "translation": [
+       -0.45,
+       -0.7975,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pit_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "claypit_old": {
+    "file": "ENE-PIT-001/r001/models/claypit_old.glb",
+    "animations": {},
+    "anchors": {
+     "basket_spot": {
+      "translation": [
+       1.8,
+       0.018,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "dig_spot": {
+      "translation": [
+       -0.45,
+       -0.409,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "dump_spot": {
+      "translation": [
+       0.1,
+       -0.4105,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pit_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "oven_dome_cold": {
+    "file": "ENE-PIT-001/r001/models/oven_dome_cold.glb",
+    "animations": {},
+    "anchors": {
+     "fuel_spot": {
+      "translation": [
+       0.98,
+       0.0117,
+       -0.3
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_mouth": {
+      "translation": [
+       0.0,
+       0.15,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_1": {
+      "translation": [
+       -0.64,
+       0.0113,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_2": {
+      "translation": [
+       0.64,
+       0.0114,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_3": {
+      "translation": [
+       -0.94,
+       0.0132,
+       0.25
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stoker_spot": {
+      "translation": [
+       0.0,
+       0.0073,
+       1.14
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "oven_dome_collapsed": {
+    "file": "ENE-PIT-001/r001/models/oven_dome_collapsed.glb",
+    "animations": {},
+    "anchors": {
+     "fuel_spot": {
+      "translation": [
+       0.98,
+       0.0119,
+       -0.3
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_mouth": {
+      "translation": [
+       0.0,
+       0.08,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_1": {
+      "translation": [
+       -0.64,
+       0.0114,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_2": {
+      "translation": [
+       0.64,
+       0.0112,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_3": {
+      "translation": [
+       -0.94,
+       0.0129,
+       0.25
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stoker_spot": {
+      "translation": [
+       0.0,
+       0.0073,
+       1.14
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "oven_dome_use": {
+    "file": "ENE-PIT-001/r001/models/oven_dome_use.glb",
+    "animations": {},
+    "anchors": {
+     "fuel_spot": {
+      "translation": [
+       0.98,
+       0.0145,
+       -0.3
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_mouth": {
+      "translation": [
+       0.0,
+       0.15,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_1": {
+      "translation": [
+       -0.64,
+       0.0113,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_2": {
+      "translation": [
+       0.64,
+       0.0114,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pot_spot_3": {
+      "translation": [
+       -0.94,
+       0.0139,
+       0.25
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stoker_spot": {
+      "translation": [
+       0.0,
+       0.0073,
+       1.14
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "ENE-PALISADE-001": {
+  "source": "eneolithic-batch1/ENE-PALISADE-001",
+  "rev": "r001",
+  "models": {
+   "ditch_10m_finished": {
+    "file": "ENE-PALISADE-001/r001/models/ditch_10m_finished.glb",
+    "animations": {},
+    "anchors": {
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -1.5093,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "ditch_10m_unfinished": {
+    "file": "ENE-PALISADE-001/r001/models/ditch_10m_unfinished.glb",
+    "animations": {},
+    "anchors": {
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -0.7831,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_spot_1": {
+      "translation": [
+       -2.4,
+       -0.8694,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_spot_2": {
+      "translation": [
+       0.9,
+       -0.7972,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_spot_3": {
+      "translation": [
+       1.2,
+       0.0,
+       -1.2
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "ditch_causeway": {
+    "file": "ENE-PALISADE-001/r001/models/ditch_causeway.glb",
+    "animations": {},
+    "anchors": {
+     "causeway_mid": {
+      "translation": [
+       0.0,
+       0.015,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -2.75,
+       -1.3393,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       -6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       3.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -3.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "gate_corridor_12m": {
+    "file": "ENE-PALISADE-001/r001/models/gate_corridor_12m.glb",
+    "animations": {},
+    "anchors": {
+     "gate_inner": {
+      "translation": [
+       0.0,
+       0.02,
+       13.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "gate_leaf_hinge": {
+      "translation": [
+       -1.54,
+       0.0,
+       12.22
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "gate_outer": {
+      "translation": [
+       0.0,
+       0.02,
+       -1.0
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.4,
+       6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       3.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -3.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "palisade_10m": {
+    "file": "ENE-PALISADE-001/r001/models/palisade_10m.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "palisade_10m_halfbuilt": {
+    "file": "ENE-PALISADE-001/r001/models/palisade_10m_halfbuilt.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_spot_1": {
+      "translation": [
+       1.45,
+       0.0,
+       1.55
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_spot_2": {
+      "translation": [
+       3.4,
+       -0.8295,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_spot_3": {
+      "translation": [
+       -0.7,
+       0.03,
+       0.75
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "palisade_corner": {
+    "file": "ENE-PALISADE-001/r001/models/palisade_corner.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       -1.2,
+       3.2,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       0.0,
+       0.0,
+       5.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "palisade_curve_15deg": {
+    "file": "ENE-PALISADE-001/r001/models/palisade_curve_15deg.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.2,
+       0.33
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       4.8862,
+       0.0,
+       1.3015
+      ],
+      "yaw_deg_about_plusY": -15.0,
+      "yaw_deg": -15.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "postern": {
+    "file": "ENE-PALISADE-001/r001/models/postern.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "path_bottom": {
+      "translation": [
+       0.0,
+       -1.988,
+       -4.6641
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "path_top": {
+      "translation": [
+       0.0,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "postern_door_hinge": {
+      "translation": [
+       -0.5,
+       0.0,
+       0.19
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "postern_inner": {
+      "translation": [
+       0.0,
+       0.015,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "postern_outer": {
+      "translation": [
+       0.0,
+       0.015,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_end": {
+      "translation": [
+       3.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "snap_start": {
+      "translation": [
+       -3.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   }
+  }
+ },
+ "ENE-SETTLE-001": {
+  "source": "eneolithic-batch1/ENE-SETTLE-001",
+  "rev": "r001",
+  "models": {
+   "midden_small": {
+    "file": "ENE-SETTLE-001/r001/models/midden_small.glb",
+    "animations": {},
+    "anchors": {}
+   },
+   "path_steep_10m": {
+    "file": "ENE-SETTLE-001/r001/models/path_steep_10m.glb",
+    "animations": {},
+    "anchors": {
+     "snap_bottom": {
+      "translation": [
+       0.0,
+       -5.0,
+       8.6603
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "snap_top": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "ENE-FIELD-001": {
+  "source": "eneolithic-batch1/ENE-FIELD-001",
+  "rev": "r001",
+  "models": {
+   "balk_10m": {
+    "file": "ENE-FIELD-001/r001/models/balk_10m.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "balk_10m"
+     },
+     "snap_e": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "balk_10m"
+     },
+     "snap_n": {
+      "translation": [
+       0.0,
+       0.0,
+       -0.4
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "balk_10m"
+     },
+     "snap_s": {
+      "translation": [
+       0.0,
+       0.0,
+       0.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "balk_10m"
+     },
+     "snap_w": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "balk_10m"
+     }
+    }
+   },
+   "fallow_10m_grazed": {
+    "file": "ENE-FIELD-001/r001/models/fallow_10m_grazed.glb",
+    "animations": {},
+    "anchors": {
+     "graze_spot_1": {
+      "translation": [
+       -2.6,
+       0.0025,
+       -2.0
+      ],
+      "yaw_deg_about_plusY": 20.0,
+      "yaw_deg": 20.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "graze_spot_2": {
+      "translation": [
+       2.3,
+       0.0054,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": -75.0,
+      "yaw_deg": -75.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "graze_spot_3": {
+      "translation": [
+       0.4,
+       0.0202,
+       2.7
+      ],
+      "yaw_deg_about_plusY": -160.0,
+      "yaw_deg": -160.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "snap_e": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "snap_n": {
+      "translation": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "snap_s": {
+      "translation": [
+       0.0,
+       0.0,
+       5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     },
+     "snap_w": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fallow_10m_grazed"
+     }
+    }
+   },
+   "plot_10m_ploughed_cross": {
+    "file": "ENE-FIELD-001/r001/models/plot_10m_ploughed_cross.glb",
+    "animations": {},
+    "anchors": {
+     "furrow_start_x": {
+      "translation": [
+       -5.0,
+       0.0,
+       -4.875
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     },
+     "furrow_start_z": {
+      "translation": [
+       -4.875,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     },
+     "snap_e": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     },
+     "snap_n": {
+      "translation": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     },
+     "snap_s": {
+      "translation": [
+       0.0,
+       0.0,
+       5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     },
+     "snap_w": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_ploughed_cross"
+     }
+    }
+   },
+   "plot_10m_sown": {
+    "file": "ENE-FIELD-001/r001/models/plot_10m_sown.glb",
+    "animations": {},
+    "anchors": {
+     "crop_spot_grid": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "furrow_start_x": {
+      "translation": [
+       -5.0,
+       0.0,
+       -4.875
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "furrow_start_z": {
+      "translation": [
+       -4.875,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "snap_e": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "snap_n": {
+      "translation": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "snap_s": {
+      "translation": [
+       0.0,
+       0.0,
+       5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     },
+     "snap_w": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_sown"
+     }
+    }
+   },
+   "plot_10m_stubble": {
+    "file": "ENE-FIELD-001/r001/models/plot_10m_stubble.glb",
+    "animations": {},
+    "anchors": {
+     "furrow_start_x": {
+      "translation": [
+       -5.0,
+       0.0,
+       -4.875
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     },
+     "furrow_start_z": {
+      "translation": [
+       -4.875,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     },
+     "snap_e": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     },
+     "snap_n": {
+      "translation": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     },
+     "snap_s": {
+      "translation": [
+       0.0,
+       0.0,
+       5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     },
+     "snap_w": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "plot_10m_stubble"
+     }
+    }
+   },
+   "turf_breaking_10m": {
+    "file": "ENE-FIELD-001/r001/models/turf_breaking_10m.glb",
+    "animations": {},
+    "anchors": {
+     "furrow_start_x": {
+      "translation": [
+       -5.0,
+       0.0,
+       -4.875
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     },
+     "furrow_start_z": {
+      "translation": [
+       -4.875,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     },
+     "snap_e": {
+      "translation": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     },
+     "snap_n": {
+      "translation": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     },
+     "snap_s": {
+      "translation": [
+       0.0,
+       0.0,
+       5.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     },
+     "snap_w": {
+      "translation": [
+       -5.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "turf_breaking_10m"
+     }
+    }
+   }
+  }
+ },
+ "ENE-POTTERY-001": {
+  "source": "eneolithic-batch1/ENE-POTTERY-001",
+  "rev": "r001",
+  "models": {
+   "amphora_plain": {
+    "file": "ENE-POTTERY-001/r001/models/amphora_plain.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "amphora_plain"
+     },
+     "carry_grip": {
+      "translation": [
+       0.0,
+       0.23,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "amphora_plain"
+     },
+     "grip": {
+      "translation": [
+       -0.122,
+       0.125,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "amphora_plain"
+     },
+     "grip_secondary": {
+      "translation": [
+       0.122,
+       0.125,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "amphora_plain"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.30163,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "amphora_plain"
+     }
+    }
+   },
+   "bowl_funnel_rim": {
+    "file": "ENE-POTTERY-001/r001/models/bowl_funnel_rim.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_funnel_rim"
+     },
+     "grip": {
+      "translation": [
+       -0.12,
+       0.108,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_funnel_rim"
+     },
+     "grip_secondary": {
+      "translation": [
+       0.12,
+       0.108,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_funnel_rim"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.11011,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_funnel_rim"
+     }
+    }
+   },
+   "bowl_inturned_rim": {
+    "file": "ENE-POTTERY-001/r001/models/bowl_inturned_rim.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_inturned_rim"
+     },
+     "grip": {
+      "translation": [
+       -0.1,
+       0.068,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_inturned_rim"
+     },
+     "grip_secondary": {
+      "translation": [
+       0.1,
+       0.068,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_inturned_rim"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.082,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bowl_inturned_rim"
+     }
+    }
+   },
+   "cup_bernburg": {
+    "file": "ENE-POTTERY-001/r001/models/cup_bernburg.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cup_bernburg"
+     },
+     "grip": {
+      "translation": [
+       -0.066,
+       0.072,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cup_bernburg"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.09109,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cup_bernburg"
+     }
+    }
+   },
+   "cup_raised_handle": {
+    "file": "ENE-POTTERY-001/r001/models/cup_raised_handle.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cup_raised_handle"
+     },
+     "grip": {
+      "translation": [
+       -0.0685,
+       0.066,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cup_raised_handle"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.08,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cup_raised_handle"
+     }
+    }
+   },
+   "jug_lunata_large": {
+    "file": "ENE-POTTERY-001/r001/models/jug_lunata_large.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_large"
+     },
+     "carry_grip": {
+      "translation": [
+       0.0,
+       0.23,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_large"
+     },
+     "grip": {
+      "translation": [
+       -0.11953,
+       0.16867,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_large"
+     },
+     "pour_spot": {
+      "translation": [
+       0.08507,
+       0.22215,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_large"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.22215,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_large"
+     }
+    }
+   },
+   "jug_lunata_small": {
+    "file": "ENE-POTTERY-001/r001/models/jug_lunata_small.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_small"
+     },
+     "grip": {
+      "translation": [
+       -0.0815,
+       0.115,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_small"
+     },
+     "pour_spot": {
+      "translation": [
+       0.058,
+       0.15158,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_small"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.15158,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_lunata_small"
+     }
+    }
+   },
+   "jug_strap": {
+    "file": "ENE-POTTERY-001/r001/models/jug_strap.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_strap"
+     },
+     "grip": {
+      "translation": [
+       -0.0915,
+       0.118,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_strap"
+     },
+     "pour_spot": {
+      "translation": [
+       0.055,
+       0.16117,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_strap"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.16117,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "jug_strap"
+     }
+    }
+   },
+   "ladle_clay": {
+    "file": "ENE-POTTERY-001/r001/models/ladle_clay.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "ladle_clay"
+     },
+     "grip": {
+      "translation": [
+       -0.1,
+       0.058,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "ladle_clay"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.045,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "ladle_clay"
+     }
+    }
+   },
+   "sherds_pile": {
+    "file": "ENE-POTTERY-001/r001/models/sherds_pile.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sherds_pile"
+     }
+    }
+   },
+   "spoon_clay": {
+    "file": "ENE-POTTERY-001/r001/models/spoon_clay.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "spoon_clay"
+     },
+     "grip": {
+      "translation": [
+       -0.07,
+       0.0085,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "spoon_clay"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.018,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "spoon_clay"
+     }
+    }
+   },
+   "storage_roughened_large": {
+    "file": "ENE-POTTERY-001/r001/models/storage_roughened_large.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_large"
+     },
+     "grip": {
+      "translation": [
+       -0.245,
+       0.36,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_large"
+     },
+     "grip_secondary": {
+      "translation": [
+       0.245,
+       0.36,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_large"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.60361,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_large"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.60361,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_large"
+     }
+    }
+   },
+   "storage_roughened_medium": {
+    "file": "ENE-POTTERY-001/r001/models/storage_roughened_medium.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_medium"
+     },
+     "grip": {
+      "translation": [
+       -0.165,
+       0.245,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_medium"
+     },
+     "grip_secondary": {
+      "translation": [
+       0.165,
+       0.245,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_medium"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.40316,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_medium"
+     },
+     "rim_center": {
+      "translation": [
+       0.0,
+       0.40316,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "storage_roughened_medium"
+     }
+    }
+   }
+  }
+ },
+ "ENE-TOOLKIT-001": {
+  "source": "eneolithic-batch1/ENE-TOOLKIT-001",
+  "rev": "r001",
+  "models": {
+   "adze_spilite_hafted": {
+    "file": "ENE-TOOLKIT-001/r001/models/adze_spilite_hafted.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.07,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "adze_spilite_hafted"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.31018,
+       0.17798
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "adze_spilite_hafted"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "adze_spilite_hafted"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.0235,
+       0.15888,
+       0.08098
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "adze_spilite_hafted"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.32613,
+       0.14129
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "adze_spilite_hafted"
+     }
+    }
+   },
+   "antler_dagger": {
+    "file": "ENE-TOOLKIT-001/r001/models/antler_dagger.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_dagger"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01442,
+       0.0465,
+       0.00948
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_dagger"
+     },
+     "tip": {
+      "translation": [
+       0.0,
+       0.163,
+       0.037
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_dagger"
+     }
+    }
+   },
+   "antler_hammer_axe": {
+    "file": "ENE-TOOLKIT-001/r001/models/antler_hammer_axe.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.085,
+       -0.004
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_hammer_axe"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.385,
+       0.105
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_hammer_axe"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_hammer_axe"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.02679,
+       0.1725,
+       0.01
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_hammer_axe"
+     },
+     "hammer_face": {
+      "translation": [
+       0.0,
+       0.385,
+       -0.085
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_hammer_axe"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.385,
+       0.005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_hammer_axe"
+     }
+    }
+   },
+   "antler_maul_decorated": {
+    "file": "ENE-TOOLKIT-001/r001/models/antler_maul_decorated.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.07,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_maul_decorated"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.36,
+       0.08
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_maul_decorated"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_maul_decorated"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.03187,
+       0.166,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_maul_decorated"
+     },
+     "hammer_face": {
+      "translation": [
+       0.0,
+       0.36,
+       -0.08
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_maul_decorated"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.36,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "antler_maul_decorated"
+     }
+    }
+   },
+   "arrow_bone_tang": {
+    "file": "ENE-TOOLKIT-001/r001/models/arrow_bone_tang.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_bone_tang"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01329,
+       0.0,
+       0.00349
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_bone_tang"
+     },
+     "nock": {
+      "translation": [
+       0.0,
+       -0.375,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_bone_tang"
+     },
+     "tip": {
+      "translation": [
+       0.0,
+       0.375,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_bone_tang"
+     }
+    }
+   },
+   "arrow_heart": {
+    "file": "ENE-TOOLKIT-001/r001/models/arrow_heart.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_heart"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01329,
+       0.0,
+       0.0021
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_heart"
+     },
+     "nock": {
+      "translation": [
+       0.0,
+       -0.375,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_heart"
+     },
+     "tip": {
+      "translation": [
+       0.0,
+       0.375,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_heart"
+     }
+    }
+   },
+   "arrow_triangular": {
+    "file": "ENE-TOOLKIT-001/r001/models/arrow_triangular.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_triangular"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01329,
+       0.0,
+       0.0029
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_triangular"
+     },
+     "nock": {
+      "translation": [
+       0.0,
+       -0.375,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_triangular"
+     },
+     "tip": {
+      "translation": [
+       0.0,
+       0.375,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "arrow_triangular"
+     }
+    }
+   },
+   "axe_banded_flint": {
+    "file": "ENE-TOOLKIT-001/r001/models/axe_banded_flint.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.055
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_banded_flint"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_banded_flint"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.0135,
+       0.0,
+       -0.00279
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_banded_flint"
+     }
+    }
+   },
+   "axe_spilite_hafted": {
+    "file": "ENE-TOOLKIT-001/r001/models/axe_spilite_hafted.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.085,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_spilite_hafted"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.425,
+       0.065
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_spilite_hafted"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_spilite_hafted"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01848,
+       0.19,
+       0.00721
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_spilite_hafted"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.425,
+       0.01
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "axe_spilite_hafted"
+     }
+    }
+   },
+   "blade_core_crystal": {
+    "file": "ENE-TOOLKIT-001/r001/models/blade_core_crystal.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blade_core_crystal"
+     },
+     "ground_rest": {
+      "translation": [
+       0.00024,
+       0.0,
+       -0.01143
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blade_core_crystal"
+     },
+     "platform": {
+      "translation": [
+       0.0,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blade_core_crystal"
+     }
+    }
+   },
+   "blank_spilite_ground": {
+    "file": "ENE-TOOLKIT-001/r001/models/blank_spilite_ground.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blank_spilite_ground"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.0135,
+       0.0,
+       -0.00248
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blank_spilite_ground"
+     }
+    }
+   },
+   "blank_spilite_pecked": {
+    "file": "ENE-TOOLKIT-001/r001/models/blank_spilite_pecked.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blank_spilite_pecked"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01679,
+       2e-05,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blank_spilite_pecked"
+     }
+    }
+   },
+   "blank_spilite_roughout": {
+    "file": "ENE-TOOLKIT-001/r001/models/blank_spilite_roughout.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blank_spilite_roughout"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.02095,
+       -0.00195,
+       0.00033
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "blank_spilite_roughout"
+     }
+    }
+   },
+   "bone_awl_coarse": {
+    "file": "ENE-TOOLKIT-001/r001/models/bone_awl_coarse.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_awl_coarse"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01212,
+       0.02,
+       -0.0001
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_awl_coarse"
+     },
+     "tip": {
+      "translation": [
+       0.0,
+       0.085,
+       0.002
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_awl_coarse"
+     }
+    }
+   },
+   "bone_awl_fine": {
+    "file": "ENE-TOOLKIT-001/r001/models/bone_awl_fine.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_awl_fine"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.00918,
+       0.015,
+       9e-05
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_awl_fine"
+     },
+     "tip": {
+      "translation": [
+       0.0,
+       0.065,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_awl_fine"
+     }
+    }
+   },
+   "bone_chisel": {
+    "file": "ENE-TOOLKIT-001/r001/models/bone_chisel.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.06,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_chisel"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_chisel"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.006,
+       0.005,
+       -0.00025
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_chisel"
+     }
+    }
+   },
+   "bone_spatula": {
+    "file": "ENE-TOOLKIT-001/r001/models/bone_spatula.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.082,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_spatula"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_spatula"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.00508,
+       0.011,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bone_spatula"
+     }
+    }
+   },
+   "bow_simple": {
+    "file": "ENE-TOOLKIT-001/r001/models/bow_simple.glb",
+    "animations": {},
+    "anchors": {
+     "arrow_rest": {
+      "translation": [
+       -0.012,
+       0.048,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bow_simple"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bow_simple"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01689,
+       0.0,
+       -0.05802
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bow_simple"
+     },
+     "nock_bottom": {
+      "translation": [
+       0.0,
+       -0.728,
+       -0.12249
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bow_simple"
+     },
+     "nock_top": {
+      "translation": [
+       0.0,
+       0.728,
+       -0.12249
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bow_simple"
+     },
+     "string_center": {
+      "translation": [
+       0.0,
+       0.0,
+       -0.12249
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "bow_simple"
+     }
+    }
+   },
+   "chisel_spilite": {
+    "file": "ENE-TOOLKIT-001/r001/models/chisel_spilite.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.036,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "chisel_spilite"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.08,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "chisel_spilite"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "chisel_spilite"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01709,
+       0.022,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "chisel_spilite"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.055,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "chisel_spilite"
+     }
+    }
+   },
+   "copper_flat_axe": {
+    "file": "ENE-TOOLKIT-001/r001/models/copper_flat_axe.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.07,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "copper_flat_axe"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.375,
+       0.14
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "copper_flat_axe"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "copper_flat_axe"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.01802,
+       0.16425,
+       0.05923
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "copper_flat_axe"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.375,
+       0.095
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "copper_flat_axe"
+     }
+    }
+   },
+   "hammerstone": {
+    "file": "ENE-TOOLKIT-001/r001/models/hammerstone.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hammerstone"
+     },
+     "ground_rest": {
+      "translation": [
+       -8e-05,
+       0.0,
+       -0.02672
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hammerstone"
+     },
+     "strike_point": {
+      "translation": [
+       0.0,
+       0.04,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hammerstone"
+     }
+    }
+   },
+   "harvest_knife": {
+    "file": "ENE-TOOLKIT-001/r001/models/harvest_knife.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.12,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "harvest_knife"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.11598,
+       0.02774
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "harvest_knife"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "harvest_knife"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.014,
+       0.0266,
+       0.00703
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "harvest_knife"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.11369,
+       0.01447
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "harvest_knife"
+     }
+    }
+   },
+   "maul_grooved": {
+    "file": "ENE-TOOLKIT-001/r001/models/maul_grooved.glb",
+    "animations": {},
+    "anchors": {
+     "butt_end": {
+      "translation": [
+       0.0,
+       -0.08,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "maul_grooved"
+     },
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.3,
+       0.07
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "maul_grooved"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "maul_grooved"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.04274,
+       0.12964,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "maul_grooved"
+     },
+     "head_center": {
+      "translation": [
+       0.0,
+       0.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "maul_grooved"
+     }
+    }
+   },
+   "scraper": {
+    "file": "ENE-TOOLKIT-001/r001/models/scraper.glb",
+    "animations": {},
+    "anchors": {
+     "edge_center": {
+      "translation": [
+       0.0,
+       0.023,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "scraper"
+     },
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "scraper"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.004,
+       0.0005,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "scraper"
+     }
+    }
+   },
+   "shaft_smoother_pair": {
+    "file": "ENE-TOOLKIT-001/r001/models/shaft_smoother_pair.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shaft_smoother_pair"
+     },
+     "groove_a": {
+      "translation": [
+       -0.027,
+       0.0,
+       0.0084
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shaft_smoother_pair"
+     },
+     "groove_b": {
+      "translation": [
+       0.027,
+       0.0,
+       0.0084
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shaft_smoother_pair"
+     },
+     "ground_rest": {
+      "translation": [
+       0.00025,
+       0.0,
+       -0.01436
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shaft_smoother_pair"
+     }
+    }
+   },
+   "sickle_blade_loose": {
+    "file": "ENE-TOOLKIT-001/r001/models/sickle_blade_loose.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sickle_blade_loose"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.0031,
+       -0.00025,
+       -0.0001
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sickle_blade_loose"
+     }
+    }
+   },
+   "whetstone_sandstone": {
+    "file": "ENE-TOOLKIT-001/r001/models/whetstone_sandstone.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whetstone_sandstone"
+     },
+     "ground_rest": {
+      "translation": [
+       -0.0004,
+       0.0,
+       -0.01745
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whetstone_sandstone"
+     }
+    }
+   }
+  }
+ },
+ "ENE-TEXTILE-001": {
+  "source": "eneolithic-batch1/ENE-TEXTILE-001",
+  "rev": "r001",
+  "models": {
+   "basket_whorls_weights": {
+    "file": "ENE-TEXTILE-001/r001/models/basket_whorls_weights.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "basket_whorls_weights"
+     }
+    }
+   },
+   "spool_clay": {
+    "file": "ENE-TEXTILE-001/r001/models/spool_clay.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "spool_clay"
+     }
+    }
+   },
+   "weight_conical": {
+    "file": "ENE-TEXTILE-001/r001/models/weight_conical.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weight_conical"
+     },
+     "hang_point": {
+      "translation": [
+       0.0,
+       0.084728,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weight_conical"
+     }
+    }
+   },
+   "weight_cylindrical": {
+    "file": "ENE-TEXTILE-001/r001/models/weight_cylindrical.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weight_cylindrical"
+     },
+     "hang_point": {
+      "translation": [
+       0.0,
+       0.080228,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weight_cylindrical"
+     }
+    }
+   },
+   "weight_spherical": {
+    "file": "ENE-TEXTILE-001/r001/models/weight_spherical.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weight_spherical"
+     },
+     "hang_point": {
+      "translation": [
+       0.0,
+       0.068228,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weight_spherical"
+     }
+    }
+   },
+   "weights_row_loom": {
+    "file": "ENE-TEXTILE-001/r001/models/weights_row_loom.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weights_row_loom"
+     },
+     "beam_left": {
+      "translation": [
+       -0.32,
+       1.74,
+       -0.14394
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weights_row_loom"
+     },
+     "beam_right": {
+      "translation": [
+       0.32,
+       1.74,
+       -0.14394
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "weights_row_loom"
+     }
+    }
+   },
+   "whorl_biconical": {
+    "file": "ENE-TEXTILE-001/r001/models/whorl_biconical.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whorl_biconical"
+     },
+     "spindle_axis": {
+      "translation": [
+       0.0,
+       0.0112,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whorl_biconical"
+     }
+    }
+   },
+   "whorl_flat": {
+    "file": "ENE-TEXTILE-001/r001/models/whorl_flat.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whorl_flat"
+     },
+     "spindle_axis": {
+      "translation": [
+       0.0,
+       0.0066,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whorl_flat"
+     }
+    }
+   },
+   "whorl_heavy": {
+    "file": "ENE-TEXTILE-001/r001/models/whorl_heavy.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whorl_heavy"
+     },
+     "spindle_axis": {
+      "translation": [
+       0.0,
+       0.01825,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "whorl_heavy"
+     }
+    }
+   }
+  }
+ },
+ "ENE-ADORN-001": {
+  "source": "eneolithic-batch1/ENE-ADORN-001",
+  "rev": "r001",
+  "models": {
+   "belt_hook_antler": {
+    "file": "ENE-ADORN-001/r001/models/belt_hook_antler.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "belt_front"
+     }
+    }
+   },
+   "bone_disc_1hole": {
+    "file": "ENE-ADORN-001/r001/models/bone_disc_1hole.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "chest_fastener"
+     }
+    }
+   },
+   "bone_disc_2hole": {
+    "file": "ENE-ADORN-001/r001/models/bone_disc_2hole.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "chest_fastener"
+     }
+    }
+   },
+   "bracelet_clay_child": {
+    "file": "ENE-ADORN-001/r001/models/bracelet_clay_child.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "wrist_ornament.L"
+     }
+    }
+   },
+   "necklace_discs": {
+    "file": "ENE-ADORN-001/r001/models/necklace_discs.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "neck_ornament"
+     }
+    }
+   },
+   "necklace_teeth_discs": {
+    "file": "ENE-ADORN-001/r001/models/necklace_teeth_discs.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "neck_ornament"
+     }
+    }
+   },
+   "spiral_copper_wire": {
+    "file": "ENE-ADORN-001/r001/models/spiral_copper_wire.glb",
+    "animations": {},
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "parent",
+      "bone_attached": true,
+      "parent": "neck_ornament"
+     }
+    }
+   }
+  }
+ },
+ "ENE-PERSON-001": {
+  "source": "eneolithic-batch1/ENE-PERSON-001",
+  "rev": "r001",
+  "models": {
+   "person_ene_a": {
+    "file": "ENE-PERSON-001/r001/models/person_ene_a.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "chest_fastener": {
+      "translation": [
+       0.0,
+       0.16,
+       0.12057
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.17916,
+       0.127,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.17916,
+       0.127,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "back_carry": {
+      "translation": [
+       -0.0,
+       0.08,
+       -0.12733
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     }
+    }
+   },
+   "person_ene_b": {
+    "file": "ENE-PERSON-001/r001/models/person_ene_b.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "chest_fastener": {
+      "translation": [
+       0.0,
+       0.16,
+       0.12057
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.17916,
+       0.127,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.17916,
+       0.127,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "back_carry": {
+      "translation": [
+       -0.0,
+       0.08,
+       -0.12733
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     }
+    }
+   },
+   "person_ene_c": {
+    "file": "ENE-PERSON-001/r001/models/person_ene_c.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       0.07006,
+       -0.0005
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "neck"
+     },
+     "chest_fastener": {
+      "translation": [
+       0.0,
+       0.16,
+       0.12057
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.127,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.17916,
+       0.127,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.17916,
+       0.127,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       -0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       0.0,
+       0.207,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "forearm.R"
+     },
+     "back_carry": {
+      "translation": [
+       -0.0,
+       0.08,
+       -0.12733
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     }
+    }
+   }
+  }
+ },
+ "ENE-HUNT-001": {
+  "source": "eneolithic-batch1/ENE-HUNT-001",
+  "rev": "r001",
+  "models": {
+   "boar_carcass": {
+    "file": "ENE-HUNT-001/r001/models/boar_carcass.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "deer_carcass_pole": {
+    "file": "ENE-HUNT-001/r001/models/deer_carcass_pole.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "drop_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       -0.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "pole_back": {
+      "translation": [
+       0.0,
+       1.4404,
+       -1.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "pole_front": {
+      "translation": [
+       0.0,
+       1.4404,
+       1.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "meat_rack": {
+    "file": "ENE-HUNT-001/r001/models/meat_rack.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_back": {
+      "translation": [
+       0.0,
+       0.0,
+       -0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "work_front": {
+      "translation": [
+       0.0,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "person_butcher": {
+    "file": "ENE-HUNT-001/r001/models/person_butcher.glb",
+    "animations": {
+     "butcher_cut": 2,
+     "butcher_exit": 1.4,
+     "butcher_kneel_enter": 1.4
+    },
+    "anchors": {
+     "back_carry": {
+      "translation": [
+       -0.0,
+       1.25,
+       -0.1273
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "chest"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       1.027,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.1792,
+       1.027,
+       -0.0197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.1792,
+       1.027,
+       -0.0197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "pelvis"
+     },
+     "blade_hold": {
+      "translation": [
+       -0.2415,
+       0.7632,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "hand.R"
+     },
+     "carry_anchor": {
+      "translation": [
+       -0.0089,
+       0.9484,
+       0.0279
+      ],
+      "yaw_deg_about_plusY": 179.57,
+      "yaw_deg": 179.57,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "hand.R"
+     },
+     "chest_fastener": {
+      "translation": [
+       0.0,
+       1.33,
+       0.1206
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "chest"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       1.47,
+       0.003
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "neck"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       0.2563,
+       0.8806,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -0.0,
+      "yaw_deg": -0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       -0.2563,
+       0.8806,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "forearm.R"
+     }
+    }
+   },
+   "person_pole_carry": {
+    "file": "ENE-HUNT-001/r001/models/person_pole_carry.glb",
+    "animations": {
+     "pole_carry_enter": 1.2,
+     "pole_carry_enter_b": 1.2,
+     "pole_carry_exit": 1.2,
+     "pole_carry_exit_b": 1.2,
+     "pole_carry_walk": 1.2
+    },
+    "anchors": {
+     "back_carry": {
+      "translation": [
+       -0.0,
+       1.25,
+       -0.1273
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "chest"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       1.027,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.1792,
+       1.027,
+       -0.0197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.1792,
+       1.027,
+       -0.0197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "pelvis"
+     },
+     "carry_anchor": {
+      "translation": [
+       -0.0089,
+       0.9484,
+       0.0279
+      ],
+      "yaw_deg_about_plusY": 179.57,
+      "yaw_deg": 179.57,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "hand.R"
+     },
+     "chest_fastener": {
+      "translation": [
+       0.0,
+       1.33,
+       0.1206
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "chest"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       1.47,
+       0.003
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "neck"
+     },
+     "pole_contact": {
+      "translation": [
+       -0.17,
+       1.4404,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "PERSON_rig"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       0.2563,
+       0.8806,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -0.0,
+      "yaw_deg": -0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "forearm.L"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       -0.2563,
+       0.8806,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "forearm.R"
+     }
+    }
+   }
+  }
+ },
+ "ENE-WORKSHOP-001": {
+  "source": "eneolithic-batch1/ENE-WORKSHOP-001",
+  "rev": "r001",
+  "models": {
+   "debris_spilite": {
+    "file": "ENE-WORKSHOP-001/r001/models/debris_spilite.glb",
+    "animations": {},
+    "anchors": {
+     "debris_center": {
+      "translation": [
+       0.0,
+       0.004,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "debris_spilite"
+     }
+    }
+   },
+   "stone_spot_idle": {
+    "file": "ENE-WORKSHOP-001/r001/models/stone_spot_idle.glb",
+    "animations": {},
+    "anchors": {
+     "anvil_spot": {
+      "translation": [
+       -0.75,
+       0.19,
+       0.01
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "blank_spot_1": {
+      "translation": [
+       -1.06,
+       0.006,
+       0.82
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "blank_spot_2": {
+      "translation": [
+       -0.82,
+       0.006,
+       0.82
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "blank_spot_3": {
+      "translation": [
+       -0.58,
+       0.006,
+       0.82
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "finished_spot": {
+      "translation": [
+       -0.03,
+       0.014,
+       0.98
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "grind_slab_spot": {
+      "translation": [
+       0.62,
+       0.063,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "grind_worker": {
+      "translation": [
+       0.62,
+       0.0,
+       -0.54
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "seat_top": {
+      "translation": [
+       -0.75,
+       0.3,
+       -0.38
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "water_bowl_spot": {
+      "translation": [
+       1.06,
+       0.0,
+       -0.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     },
+     "worker_seat": {
+      "translation": [
+       -0.75,
+       0.0,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_idle"
+     }
+    }
+   },
+   "stone_spot_working": {
+    "file": "ENE-WORKSHOP-001/r001/models/stone_spot_working.glb",
+    "animations": {},
+    "anchors": {
+     "anvil_spot": {
+      "translation": [
+       -0.75,
+       0.19,
+       0.01
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "blank_spot_1": {
+      "translation": [
+       -1.06,
+       0.006,
+       0.82
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "blank_spot_2": {
+      "translation": [
+       -0.82,
+       0.006,
+       0.82
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "blank_spot_3": {
+      "translation": [
+       -0.58,
+       0.006,
+       0.82
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "finished_spot": {
+      "translation": [
+       -0.03,
+       0.014,
+       0.98
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "grind_slab_spot": {
+      "translation": [
+       0.62,
+       0.063,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "grind_worker": {
+      "translation": [
+       0.62,
+       0.0,
+       -0.54
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "seat_top": {
+      "translation": [
+       -0.75,
+       0.3,
+       -0.38
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "water_bowl_spot": {
+      "translation": [
+       1.06,
+       0.0,
+       -0.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     },
+     "worker_seat": {
+      "translation": [
+       -0.75,
+       0.0,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "stone_spot_working"
+     }
+    }
+   }
+  }
+ },
+ "ENE-HERD-001": {
+  "source": "eneolithic-batch2/ENE-HERD-001",
+  "rev": "r001",
+  "models": {
+   "herd_props": {
+    "file": "ENE-HERD-001/r001/models/herd_props.glb",
+    "animations": {},
+    "anchors": {
+     "fodder_armful_grip_L": {
+      "translation": [
+       1.82,
+       0.075,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "fodder_armful_grip_R": {
+      "translation": [
+       1.38,
+       0.075,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "herd_staff_grip": {
+      "translation": [
+       0.55,
+       0.0396,
+       -0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "herd_staff_tip": {
+      "translation": [
+       1.6,
+       0.022,
+       -0.9088
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "refuse_basket_grip_L": {
+      "translation": [
+       1.105,
+       0.22,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "refuse_basket_grip_R": {
+      "translation": [
+       0.695,
+       0.22,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "refuse_basket_mouth": {
+      "translation": [
+       0.9,
+       0.34,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "switch_leaf_grip": {
+      "translation": [
+       0.12,
+       0.012,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "person_herd": {
+    "file": "ENE-HERD-001/r001/models/person_herd.glb",
+    "animations": {
+     "bar_drop": 3,
+     "bar_lift": 3,
+     "carry_walk": 1,
+     "count_through_enter": 0.8,
+     "count_through_exit": 0.8,
+     "count_through_loop": 2,
+     "fodder_throw": 2,
+     "gate_pull_shut": 3.5,
+     "gate_push_open": 3.5,
+     "idle": 2,
+     "pen_door_open": 2.5,
+     "pen_door_shut": 2.5,
+     "rest": 2,
+     "trough_tip": 2.5,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "back_carry": {
+      "translation": [
+       -0.0,
+       1.25,
+       -0.1273
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       1.027,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.1792,
+       1.027,
+       -0.0197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.1792,
+       1.027,
+       -0.0197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "carry_anchor": {
+      "translation": [
+       -0.0089,
+       0.9484,
+       0.0279
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "chest_fastener": {
+      "translation": [
+       0.0,
+       1.33,
+       0.1206
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "hand.L_prop": {
+      "translation": [
+       0.2472,
+       0.7591,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "hand.R_prop": {
+      "translation": [
+       -0.2472,
+       0.7591,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       1.47,
+       0.003
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       0.2563,
+       0.8806,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       -0.2563,
+       0.8806,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "pigpen_hurdle": {
+    "file": "ENE-HERD-001/r001/models/pigpen_hurdle.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "pen_door_grip": {
+      "translation": [
+       -0.3,
+       0.905,
+       1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "pen_door_pivot": {
+      "translation": [
+       -0.9,
+       0.0,
+       1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "pen_door_spot": {
+      "translation": [
+       -0.3,
+       0.0,
+       1.83
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "trough_fill_point": {
+      "translation": [
+       1.059,
+       0.135,
+       0.481
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "trough_spot": {
+      "translation": [
+       1.893,
+       0.0,
+       1.036
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
+ },
+ "ANIMAL-003": {
+  "source": "economy-batch11/ANIMAL-003",
+  "rev": "r001",
+  "models": {
+   "calf": {
+    "file": "ANIMAL-003/r001/models/calf.glb",
+    "animations": {
+     "follow_trot": 1,
+     "idle": 2,
+     "suckle_loop": 2,
+     "walk": 1
+    },
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "calf_rig"
+     },
+     "head_lead": {
+      "translation": [
+       -0.0,
+       0.07,
+       0.06591
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "head"
+     }
+    }
+   },
+   "goat": {
+    "file": "ANIMAL-003/r001/models/goat.glb",
+    "animations": {
+     "browse_up": 3,
+     "graze": 2,
+     "idle": 2,
+     "lie_down": 2,
+     "lie_idle": 2,
+     "stand_up": 2,
+     "walk": 1
+    },
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "goat_rig"
+     },
+     "head_lead": {
+      "translation": [
+       0.0,
+       0.06,
+       0.04533
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "head"
+     }
+    }
+   },
+   "lamb": {
+    "file": "ANIMAL-003/r001/models/lamb.glb",
+    "animations": {
+     "idle": 2,
+     "skip": 1,
+     "walk": 1
+    },
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "lamb_rig"
+     },
+     "head_lead": {
+      "translation": [
+       0.0,
+       0.035,
+       0.05035
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "head"
+     }
+    }
+   }
+  }
+ },
+ "PERSON-VAR-001": {
+  "source": "economy-batch6/PERSON-VAR-001",
+  "rev": "r001",
+  "models": {
+   "person_child": {
+    "file": "PERSON-VAR-001/r001/models/person_child.glb",
+    "animations": {
+     "follow_walk": 0.8,
+     "idle": 2,
+     "rest": 2,
+     "walk": 0.8,
+     "work": 2
+    },
+    "anchors": {}
+   },
+   "person_elder": {
+    "file": "PERSON-VAR-001/r001/models/person_elder.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.22384,
+       -0.15274,
+       -0.06661
+      ],
+      "yaw_deg_about_plusY": 9.111,
+      "yaw_deg": 9.111,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hand.R"
+     }
+    }
+   }
+  }
+ },
+ "WATERCARRY-001": {
+  "source": "economy-batch6/WATERCARRY-001",
+  "rev": "r001",
+  "models": {
+   "person_water": {
+    "file": "WATERCARRY-001/r001/models/person_water.glb",
+    "animations": {
+     "fill_enter": 3.2,
+     "fill_exit": 3.2,
+     "fill_kneel": 3,
+     "pot_lift": 6.9
+    },
+    "anchors": {
+     "pot_lift_grip": {
+      "translation": [
+       -0.26236,
+       0.17381,
+       -0.04022
+      ],
+      "yaw_deg_about_plusY": 166.0325,
+      "yaw_deg": 166.0325,
+      "frame": "local",
+      "source_key": "local_translation",
+      "parent": "hand.L"
+     },
+     "carry_anchor": {
+      "translation": [
+       0.2235,
+       -0.15274,
+       -0.06773
+      ],
+      "yaw_deg_about_plusY": 9.3969,
+      "yaw_deg": 9.3969,
+      "frame": "local",
+      "source_key": "local_translation",
+      "parent": "hand.R"
+     },
+     "pot_floor_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       0.78
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation",
+      "parent": "PERSON_rig"
+     },
+     "water_dip_target": {
+      "translation": [
+       0.0,
+       -0.105,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation",
+      "parent": "PERSON_rig"
+     }
+    }
+   }
+  }
+ },
+ "FENCE-001": {
+  "source": "economy-batch4/FENCE-001",
+  "rev": "r001",
+  "models": {
+   "gate_hurdle_closed": {
+    "file": "FENCE-001/r001/models/gate_hurdle_closed.glb",
+    "animations": {},
+    "anchors": {
+     "end_a": {
+      "translation": [
+       -0.075,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_closed"
+     },
+     "end_b": {
+      "translation": [
+       0.925,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_closed"
+     },
+     "hinge": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_closed"
+     },
+     "latch": {
+      "translation": [
+       0.835,
+       1.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_leaf"
+     },
+     "open_stand": {
+      "translation": [
+       0.62,
+       0.0,
+       0.42
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_closed"
+     }
+    }
+   },
+   "gate_hurdle_open": {
+    "file": "FENCE-001/r001/models/gate_hurdle_open.glb",
+    "animations": {},
+    "anchors": {
+     "end_a": {
+      "translation": [
+       -0.075,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_open"
+     },
+     "end_b": {
+      "translation": [
+       0.925,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_open"
+     },
+     "hinge": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_open"
+     },
+     "latch": {
+      "translation": [
+       0.0,
+       1.0,
+       -0.835
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_leaf"
+     },
+     "open_stand": {
+      "translation": [
+       0.62,
+       0.0,
+       0.42
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "gate_hurdle_open"
+     }
+    }
+   },
+   "pen_demo": {
+    "file": "FENCE-001/r001/models/pen_demo.glb",
+    "animations": {},
+    "anchors": {
+     "gate_center": {
+      "translation": [
+       0.0,
+       0.0,
+       2.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "pen_demo"
+     },
+     "gate_hinge": {
+      "translation": [
+       -0.425,
+       0.0,
+       2.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "pen_demo"
+     },
+     "inside_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "pen_demo"
+     }
+    }
+   }
+  }
+ },
+ "LAND-003": {
+  "source": "eba-batch1/LAND-003",
+  "rev": "r001",
+  "models": {
+   "barrow_long_eroded": {
+    "file": "LAND-003/r001/models/barrow_long_eroded.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "crest_point": {
+      "translation": [
+       12.0,
+       0.3211,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       12.0,
+       2.8211,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "barrow_long_fresh": {
+    "file": "LAND-003/r001/models/barrow_long_fresh.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "crest_point": {
+      "translation": [
+       12.0,
+       1.1943,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       12.0,
+       3.6943,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "barrow_long_grassed": {
+    "file": "LAND-003/r001/models/barrow_long_grassed.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "crest_point": {
+      "translation": [
+       12.0,
+       0.8062,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       12.0,
+       3.3062,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_corner_open": {
+    "file": "LAND-003/r001/models/ditch_corner_open.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -2.441,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.5417,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       5.694,
+       0.0,
+       -0.7496
+      ],
+      "yaw_deg_about_plusY": 15.0,
+      "yaw_deg": 15.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -5.694,
+       0.0,
+       -0.7496
+      ],
+      "yaw_deg_about_plusY": -15.0,
+      "yaw_deg": -15.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_corner_silted": {
+    "file": "LAND-003/r001/models/ditch_corner_silted.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -0.2544,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.678,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       5.694,
+       0.0,
+       -0.7496
+      ],
+      "yaw_deg_about_plusY": 15.0,
+      "yaw_deg": 15.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -5.694,
+       0.0,
+       -0.7496
+      ],
+      "yaw_deg_about_plusY": -15.0,
+      "yaw_deg": -15.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_corner_silting": {
+    "file": "LAND-003/r001/models/ditch_corner_silting.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -1.1489,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0587,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       5.694,
+       0.0,
+       -0.7496
+      ],
+      "yaw_deg_about_plusY": 15.0,
+      "yaw_deg": 15.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -5.694,
+       0.0,
+       -0.7496
+      ],
+      "yaw_deg_about_plusY": -15.0,
+      "yaw_deg": -15.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_entrance_gap_open": {
+    "file": "LAND-003/r001/models/ditch_entrance_gap_open.glb",
+    "animations": {},
+    "anchors": {
+     "causeway_mid": {
+      "translation": [
+       0.0,
+       0.0438,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -6.5,
+       -2.47,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.4843,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       8.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -8.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_entrance_gap_silted": {
+    "file": "LAND-003/r001/models/ditch_entrance_gap_silted.glb",
+    "animations": {},
+    "anchors": {
+     "causeway_mid": {
+      "translation": [
+       0.0,
+       0.0438,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -6.5,
+       -0.27,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.6674,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       8.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -8.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_entrance_gap_silting": {
+    "file": "LAND-003/r001/models/ditch_entrance_gap_silting.glb",
+    "animations": {},
+    "anchors": {
+     "causeway_mid": {
+      "translation": [
+       0.0,
+       0.0438,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -6.5,
+       -1.17,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0273,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       8.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -8.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_segment_open": {
+    "file": "LAND-003/r001/models/ditch_segment_open.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -2.441,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.5417,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_segment_silted": {
+    "file": "LAND-003/r001/models/ditch_segment_silted.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -0.2544,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.6788,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_segment_silting": {
+    "file": "LAND-003/r001/models/ditch_segment_silting.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -1.1489,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0587,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_terminal_end_open": {
+    "file": "LAND-003/r001/models/ditch_terminal_end_open.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -3.0,
+       -2.47,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.5183,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "terminal_tip": {
+      "translation": [
+       1.0,
+       0.0293,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_terminal_end_silted": {
+    "file": "LAND-003/r001/models/ditch_terminal_end_silted.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -3.0,
+       -0.27,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.6738,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "terminal_tip": {
+      "translation": [
+       1.0,
+       0.0293,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_terminal_end_silting": {
+    "file": "LAND-003/r001/models/ditch_terminal_end_silting.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       -3.0,
+       -1.17,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0461,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "terminal_tip": {
+      "translation": [
+       1.0,
+       0.0293,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_terminal_start_open": {
+    "file": "LAND-003/r001/models/ditch_terminal_start_open.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       3.0,
+       -2.47,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.511,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       4.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "terminal_tip": {
+      "translation": [
+       -1.0,
+       0.0352,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_terminal_start_silted": {
+    "file": "LAND-003/r001/models/ditch_terminal_start_silted.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       3.0,
+       -0.27,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.6727,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       4.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "terminal_tip": {
+      "translation": [
+       -1.0,
+       0.0352,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "ditch_terminal_start_silting": {
+    "file": "LAND-003/r001/models/ditch_terminal_start_silting.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "ditch_floor_mid": {
+      "translation": [
+       3.0,
+       -1.17,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0423,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       4.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "terminal_tip": {
+      "translation": [
+       -1.0,
+       0.0352,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "field_balk": {
+    "file": "LAND-003/r001/models/field_balk.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "crest_point": {
+      "translation": [
+       0.0,
+       0.4317,
+       0.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.4,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       20.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -20.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "hollow_way_fresh": {
+    "file": "LAND-003/r001/models/hollow_way_fresh.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.5395,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "path_floor_mid": {
+      "translation": [
+       0.0,
+       -0.2804,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       15.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -15.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "hollow_way_old": {
+    "file": "LAND-003/r001/models/hollow_way_old.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.5394,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "path_floor_mid": {
+      "translation": [
+       0.0,
+       -1.0253,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       15.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -15.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "rampart_remnant_low": {
+    "file": "LAND-003/r001/models/rampart_remnant_low.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "crest_point": {
+      "translation": [
+       0.0,
+       0.8106,
+       -0.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.8668,
+       -0.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "rampart_remnant_overgrown": {
+    "file": "LAND-003/r001/models/rampart_remnant_overgrown.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "crest_point": {
+      "translation": [
+       0.0,
+       1.4899,
+       -0.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.8661,
+       -0.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_end": {
+      "translation": [
+       10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "snap_start": {
+      "translation": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   }
+  }
+ },
+ "NEO-WOODLAND-001": {
+  "source": "neolithic-batch1/NEO-WOODLAND-001",
+  "rev": "r001",
+  "models": {
+   "ash_tree": {
+    "file": "NEO-WOODLAND-001/r001/models/ash_tree.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "elm_tree": {
+    "file": "NEO-WOODLAND-001/r001/models/elm_tree.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "hazel_edge_clump": {
+    "file": "NEO-WOODLAND-001/r001/models/hazel_edge_clump.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "oak_open_grown_summer": {
+    "file": "NEO-WOODLAND-001/r001/models/oak_open_grown_summer.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "oak_open_grown_winter": {
+    "file": "NEO-WOODLAND-001/r001/models/oak_open_grown_winter.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "HAL-FIELD-001": {
+  "source": "hallstatt-batch1/HAL-FIELD-001",
+  "rev": "r001",
+  "models": {
+   "tree_lopped_ash": {
+    "file": "HAL-FIELD-001/r001/models/tree_lopped_ash.glb",
+    "animations": {},
+    "anchors": {
+     "branch_cut_1": {
+      "translation": [
+       -0.1921,
+       2.3825,
+       0.0365
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_2": {
+      "translation": [
+       -0.08,
+       2.4178,
+       0.1918
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_3": {
+      "translation": [
+       0.0102,
+       2.4344,
+       0.2067
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_4": {
+      "translation": [
+       0.1347,
+       2.3592,
+       0.1625
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "lop_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       0.62
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "tree_lopped_elm": {
+    "file": "HAL-FIELD-001/r001/models/tree_lopped_elm.glb",
+    "animations": {},
+    "anchors": {
+     "branch_cut_1": {
+      "translation": [
+       -0.219,
+       2.1673,
+       0.1142
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_2": {
+      "translation": [
+       -0.1082,
+       2.1647,
+       0.2154
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_3": {
+      "translation": [
+       0.0023,
+       2.1939,
+       0.231
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_4": {
+      "translation": [
+       0.135,
+       2.1195,
+       0.2066
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "lop_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       0.64
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "tree_lopped_lime": {
+    "file": "HAL-FIELD-001/r001/models/tree_lopped_lime.glb",
+    "animations": {},
+    "anchors": {
+     "branch_cut_1": {
+      "translation": [
+       -0.1362,
+       2.312,
+       0.1677
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_2": {
+      "translation": [
+       -0.032,
+       2.2971,
+       0.2152
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_3": {
+      "translation": [
+       0.0469,
+       2.2699,
+       0.2171
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "branch_cut_4": {
+      "translation": [
+       0.1606,
+       2.2773,
+       0.1629
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "lop_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       0.66
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
  }
 }

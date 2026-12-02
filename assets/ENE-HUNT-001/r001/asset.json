@@ -1,0 +1,1006 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ENE-HUNT-001",
+ "revision": "r001",
+ "status": "submitted",
+ "author": "GitHub Copilot CLI agent (procedural, original work)",
+ "actual_agent_model": "claude-opus-5.5 (GitHub Copilot CLI 1.0.108-1)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy, --factory-startup; glTF exporter and re-import)",
+  "Python 3 + numpy (independent GLB evaluator: skinning, LINEAR/slerp sampling, distances)",
+  "Pillow (palette texture, preview composition)",
+  "4.5.1.stable.official.f62fdbde1 (gl_compatibility, opengl3, Apple M1 Pro) for import, in-engine evaluation and renders",
+  "ffmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z for every GLB (people face +Z; deer head towards +Z; worker_knee/carcass_spot carry their own yaw)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/antler_stock.glb",
+   "triangles": 518,
+   "vertices": 628,
+   "triangle_budget": 800,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 1.0915,
+    "height": 0.225,
+    "depth": 0.93,
+    "min": [
+     -0.576,
+     -0.012,
+     -0.5191
+    ],
+    "max": [
+     0.5155,
+     0.213,
+     0.4109
+    ]
+   },
+   "lowest_rest_vertex_y_m": -0.012,
+   "anchors": {
+    "base_center": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "take_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      0.75
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Pile of shed and cut red-deer antlers: cut beam sections, tine offcuts, a hammer-axe blank with a shaft hole, a perforated sleeve. take_spot faces the pile from +Z."
+  },
+  {
+   "file": "models/boar_carcass.glb",
+   "triangles": 536,
+   "vertices": 529,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 0.9551,
+    "height": 0.37,
+    "depth": 1.5341,
+    "min": [
+     -0.6353,
+     0.0,
+     -0.764
+    ],
+    "max": [
+     0.3198,
+     0.37,
+     0.7701
+    ]
+   },
+   "lowest_rest_vertex_y_m": 0.0,
+   "anchors": {
+    "base_center": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Wild boar lying on its side; placed on carcass_spot its back faces the worker. No wounds or blood."
+  },
+  {
+   "file": "models/butcher_spot_done.glb",
+   "triangles": 544,
+   "vertices": 1035,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 2.9856,
+    "height": 0.3046,
+    "depth": 1.4134,
+    "min": [
+     -1.5,
+     -0.0046,
+     -0.9232
+    ],
+    "max": [
+     1.4856,
+     0.3,
+     0.4902
+    ]
+   },
+   "lowest_rest_vertex_y_m": -0.0046,
+   "anchors": {
+    "base_center": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "carcass_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     "yaw_deg": -90.0
+    },
+    "hide_center": {
+     "pos": [
+      0.0,
+      0.012,
+      -0.26
+     ],
+     "yaw_deg": 0.0
+    },
+    "meat_spot_1": {
+     "pos": [
+      0.8,
+      0.012,
+      -0.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "meat_spot_2": {
+     "pos": [
+      0.74,
+      0.012,
+      -0.58
+     ],
+     "yaw_deg": 0.0
+    },
+    "meat_spot_3": {
+     "pos": [
+      1.3,
+      0.3,
+      0.02
+     ],
+     "yaw_deg": 0.0
+    },
+    "worker_knee": {
+     "pos": [
+      0.0,
+      0.0,
+      0.52
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Same footprint and anchors: trampled, darkened loam, left-over bones (long bones, ribs, scapula, vertebrae, jaw), rolled hide, block and basket. No blood pools. Mutually exclusive with butcher_spot_fresh in production.",
+   "state": "done"
+  },
+  {
+   "file": "models/butcher_spot_fresh.glb",
+   "triangles": 424,
+   "vertices": 502,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 2.9856,
+    "height": 0.399,
+    "depth": 1.283,
+    "min": [
+     -1.5,
+     0.0,
+     -0.7928
+    ],
+    "max": [
+     1.4856,
+     0.399,
+     0.4902
+    ]
+   },
+   "lowest_rest_vertex_y_m": 0.0,
+   "anchors": {
+    "base_center": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "carcass_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     "yaw_deg": -90.0
+    },
+    "hide_center": {
+     "pos": [
+      0.0,
+      0.012,
+      -0.26
+     ],
+     "yaw_deg": 0.0
+    },
+    "meat_spot_1": {
+     "pos": [
+      0.8,
+      0.012,
+      -0.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "meat_spot_2": {
+     "pos": [
+      0.74,
+      0.012,
+      -0.58
+     ],
+     "yaw_deg": 0.0
+    },
+    "meat_spot_3": {
+     "pos": [
+      1.3,
+      0.3,
+      0.02
+     ],
+     "yaw_deg": 0.0
+    },
+    "worker_knee": {
+     "pos": [
+      0.0,
+      0.0,
+      0.52
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Hide spread on the ground, log block, three joints on meat_spot_1..3, basket; carcass_spot carries position AND yaw for boar_carcass (attach identity); worker_knee carries position AND yaw for person_butcher (attach identity).",
+   "state": "fresh"
+  },
+  {
+   "file": "models/deer_carcass_pole.glb",
+   "triangles": 776,
+   "vertices": 776,
+   "triangle_budget": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 0.8,
+    "height": 1.17,
+    "depth": 2.6,
+    "min": [
+     -0.4,
+     0.36,
+     -1.3
+    ],
+    "max": [
+     0.4,
+     1.53,
+     1.3
+    ]
+   },
+   "lowest_rest_vertex_y_m": 0.36,
+   "anchors": {
+    "base_center": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "drop_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.05
+     ],
+     "yaw_deg": 0.0
+    },
+    "pole_back": {
+     "pos": [
+      0.0,
+      1.4404,
+      -1.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pole_front": {
+     "pos": [
+      0.0,
+      1.4404,
+      1.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Red deer stag (R form), legs tied in pairs over a 2.6 m pole (axis along Z at y 1.4404); antlers attached. pole_front/pole_back 0.3 m from the pole ends (z +-1.0). Carriers stand at anchor + (0.17, 0, 0) facing +Z; their pole_contact node then coincides with the anchor."
+  },
+  {
+   "file": "models/flint_blade.glb",
+   "triangles": 58,
+   "vertices": 120,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 0.009,
+    "height": 0.022,
+    "depth": 0.115,
+    "min": [
+     -0.0045,
+     -0.012,
+     -0.035
+    ],
+    "max": [
+     0.0045,
+     0.01,
+     0.08
+    ]
+   },
+   "lowest_rest_vertex_y_m": -0.012,
+   "anchors": {
+    "grip": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Plain flint blade (ENE-TOOLKIT-001 not available). grip node = point held in the hand; attach grip to person_butcher blade_hold (identity). Edge along +Z, belly towards -Y."
+  },
+  {
+   "file": "models/meat_rack.glb",
+   "triangles": 448,
+   "vertices": 876,
+   "triangle_budget": 600,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "hunt_kit"
+   ],
+   "textures": [
+    "hunt_palette (embedded PNG 256x256, shared)"
+   ],
+   "export_bounds_m": {
+    "width": 2.0,
+    "height": 1.3702,
+    "depth": 0.2174,
+    "min": [
+     -1.0,
+     -0.0008,
+     -0.1087
+    ],
+    "max": [
+     1.0,
+     1.3694,
+     0.1087
+    ]
+   },
+   "lowest_rest_vertex_y_m": -0.0008,
+   "anchors": {
+    "base_center": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_back": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_front": {
+     "pos": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "Two forked posts, cross-bar, 11 drying strips. work_front/work_back are standing spots."
+  },
+  {
+   "file": "models/person_butcher.glb",
+   "triangles": 2370,
+   "vertices": 1827,
+   "triangle_budget": "per r002 rules (fixture mesh unchanged)",
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "palette_a (embedded PNG 256x256, ENE-PERSON-001)"
+   ],
+   "export_bounds_m": {
+    "width": 0.6046,
+    "height": 1.7,
+    "depth": 0.412,
+    "min": [
+     -0.3023,
+     -0.0,
+     -0.206
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.206
+    ]
+   },
+   "lowest_rest_vertex_y_m": -0.0,
+   "anchors": {
+    "back_carry": {
+     "pos": [
+      -0.0,
+      1.25,
+      -0.1273
+     ],
+     "yaw_deg": 0.0,
+     "parent": "chest"
+    },
+    "belt_front": {
+     "pos": [
+      0.0,
+      1.027,
+      0.138
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "belt_side.L": {
+     "pos": [
+      0.1792,
+      1.027,
+      -0.0197
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "belt_side.R": {
+     "pos": [
+      -0.1792,
+      1.027,
+      -0.0197
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "blade_hold": {
+     "pos": [
+      -0.2415,
+      0.7632,
+      0.0
+     ],
+     "yaw_deg": -90.0,
+     "parent": "hand.R"
+    },
+    "carry_anchor": {
+     "pos": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "yaw_deg": 179.57,
+     "parent": "hand.R"
+    },
+    "chest_fastener": {
+     "pos": [
+      0.0,
+      1.33,
+      0.1206
+     ],
+     "yaw_deg": 0.0,
+     "parent": "chest"
+    },
+    "neck_ornament": {
+     "pos": [
+      0.0,
+      1.47,
+      0.003
+     ],
+     "yaw_deg": 0.0,
+     "parent": "neck"
+    },
+    "wrist_ornament.L": {
+     "pos": [
+      0.2563,
+      0.8806,
+      0.0
+     ],
+     "yaw_deg": -0.0,
+     "parent": "forearm.L"
+    },
+    "wrist_ornament.R": {
+     "pos": [
+      -0.2563,
+      0.8806,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "forearm.R"
+    }
+   },
+   "animations": [
+    {
+     "name": "butcher_cut",
+     "duration_s": 2.0,
+     "keys": 61,
+     "interpolation": "LINEAR",
+     "loop": true,
+     "first_last_key_max_diff": 0.0
+    },
+    {
+     "name": "butcher_exit",
+     "duration_s": 1.4,
+     "keys": 43,
+     "interpolation": "LINEAR",
+     "loop": false
+    },
+    {
+     "name": "butcher_kneel_enter",
+     "duration_s": 1.4,
+     "keys": 43,
+     "interpolation": "LINEAR",
+     "loop": false
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "ENE-PERSON-001 person_ene_a mesh/skin/palette unchanged; new clips; node blade_hold under hand.R holds flint_blade; kneels on worker_knee of butcher_spot_*.",
+   "skin": {
+    "joints": 23,
+    "max_influences": 4
+   },
+   "parity_with_ENE-PERSON-001_person_ene_a": {
+    "palette_image_sha256_equal": true,
+    "material_textures_equal": true,
+    "fixture": "person_ene_a.glb",
+    "joint_names_equal": true,
+    "ibm_max_diff": 0.0,
+    "position_max_diff_m": 0.0,
+    "weight_max_diff": 0.0,
+    "indices_equal": true,
+    "fixture_triangles": 2370
+   }
+  },
+  {
+   "file": "models/person_pole_carry.glb",
+   "triangles": 2370,
+   "vertices": 1827,
+   "triangle_budget": "per r002 rules (fixture mesh unchanged)",
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "palette_a (embedded PNG 256x256, ENE-PERSON-001)"
+   ],
+   "export_bounds_m": {
+    "width": 0.6046,
+    "height": 1.7,
+    "depth": 0.412,
+    "min": [
+     -0.3023,
+     -0.0,
+     -0.206
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.206
+    ]
+   },
+   "lowest_rest_vertex_y_m": -0.0,
+   "anchors": {
+    "back_carry": {
+     "pos": [
+      -0.0,
+      1.25,
+      -0.1273
+     ],
+     "yaw_deg": 0.0,
+     "parent": "chest"
+    },
+    "belt_front": {
+     "pos": [
+      0.0,
+      1.027,
+      0.138
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "belt_side.L": {
+     "pos": [
+      0.1792,
+      1.027,
+      -0.0197
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "belt_side.R": {
+     "pos": [
+      -0.1792,
+      1.027,
+      -0.0197
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "carry_anchor": {
+     "pos": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "yaw_deg": 179.57,
+     "parent": "hand.R"
+    },
+    "chest_fastener": {
+     "pos": [
+      0.0,
+      1.33,
+      0.1206
+     ],
+     "yaw_deg": 0.0,
+     "parent": "chest"
+    },
+    "neck_ornament": {
+     "pos": [
+      0.0,
+      1.47,
+      0.003
+     ],
+     "yaw_deg": 0.0,
+     "parent": "neck"
+    },
+    "pole_contact": {
+     "pos": [
+      -0.17,
+      1.4404,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "PERSON_rig"
+    },
+    "wrist_ornament.L": {
+     "pos": [
+      0.2563,
+      0.8806,
+      0.0
+     ],
+     "yaw_deg": -0.0,
+     "parent": "forearm.L"
+    },
+    "wrist_ornament.R": {
+     "pos": [
+      -0.2563,
+      0.8806,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "forearm.R"
+    }
+   },
+   "animations": [
+    {
+     "name": "pole_carry_enter",
+     "duration_s": 1.2,
+     "keys": 37,
+     "interpolation": "LINEAR",
+     "loop": false
+    },
+    {
+     "name": "pole_carry_enter_b",
+     "duration_s": 1.2,
+     "keys": 37,
+     "interpolation": "LINEAR",
+     "loop": false
+    },
+    {
+     "name": "pole_carry_exit",
+     "duration_s": 1.2,
+     "keys": 37,
+     "interpolation": "LINEAR",
+     "loop": false
+    },
+    {
+     "name": "pole_carry_exit_b",
+     "duration_s": 1.2,
+     "keys": 37,
+     "interpolation": "LINEAR",
+     "loop": false
+    },
+    {
+     "name": "pole_carry_walk",
+     "duration_s": 1.2,
+     "keys": 37,
+     "interpolation": "LINEAR",
+     "loop": true,
+     "first_last_key_max_diff": 0.0
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "notes": "ENE-PERSON-001 person_ene_a mesh/skin/palette unchanged (bit-identical, see checks); new clips; pole on the RIGHT shoulder; node pole_contact (child of root) marks the pole axis. Front carrier plays enter/walk/exit; back carrier plays enter_b/walk(+0.6 s)/exit_b.",
+   "skin": {
+    "joints": 23,
+    "max_influences": 4
+   },
+   "parity_with_ENE-PERSON-001_person_ene_a": {
+    "palette_image_sha256_equal": true,
+    "material_textures_equal": true,
+    "fixture": "person_ene_a.glb",
+    "joint_names_equal": true,
+    "ibm_max_diff": 0.0,
+    "position_max_diff_m": 0.0,
+    "weight_max_diff": 0.0,
+    "indices_equal": true,
+    "fixture_triangles": 2370
+   }
+  }
+ ],
+ "kit_triangles_all_models_once": 8044,
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "body",
+  "garment",
+  "hunt_kit"
+ ],
+ "kit_unique_textures": [
+  "hunt_palette (embedded PNG 256x256, procedural, source/textures/hunt_palette.png; all 7 props)",
+  "palette_a (embedded PNG 256x256, ENE-PERSON-001 r001, unchanged; both person GLBs)"
+ ],
+ "extensions_used": [],
+ "gltf_generator": [
+  "Khronos glTF Blender I/O v5.2.41"
+ ],
+ "double_sided_exceptions": [],
+ "alpha_mode_exceptions": [],
+ "states": {
+  "butcher_spot": [
+   "fresh",
+   "done"
+  ],
+  "rule": "fresh and done are mutually exclusive; test one state in a scene; previews/state_strip*.png shows both side by side for review only",
+  "fresh_scene_godot": {
+   "mesh_instances": 4,
+   "triangles": 3388,
+   "unique_materials": [
+    "body",
+    "garment",
+    "hunt_kit"
+   ]
+  },
+  "done_scene_godot": {
+   "mesh_instances": 1,
+   "triangles": 544,
+   "unique_materials": [
+    "hunt_kit"
+   ]
+  }
+ },
+ "repeated_instance_demo": {
+  "scene": "deer team (deer_carcass_pole + 2 x person_pole_carry) walking through ENE-PALISADE-001 gate_corridor_12m towards butcher_spot_fresh (+ boar_carcass, person_butcher, flint_blade), meat_rack, antler_stock, person_ene_a",
+  "kit_instances_only": {
+   "mesh_instances": 9,
+   "triangles": 9870,
+   "unique_materials": [
+    "body",
+    "garment",
+    "hunt_kit"
+   ]
+  },
+  "with_fixtures": {
+   "mesh_instances": 12,
+   "triangles": 14246,
+   "unique_materials": [
+    "body",
+    "ene_palisade_atlas_mat",
+    "garment",
+    "hunt_kit"
+   ]
+  },
+  "evidence": "checks/godot_gpu_shots.json; previews/godot_village_ortho25_*.png, godot_village_ortho16_*.png"
+ },
+ "motion_contact_measured": {
+  "method": "checks/motion_contact.json: NumPy skinning of the exported GLBs, 4 sub-samples per key",
+  "pole_carry_shoulder_to_pole_gap_mm": {
+   "pole_carry_enter": [
+    0.255,
+    1.4
+   ],
+   "pole_carry_enter_b": [
+    0.192,
+    2.041
+   ],
+   "pole_carry_exit": [
+    0.255,
+    1.4
+   ],
+   "pole_carry_exit_b": [
+    0.192,
+    2.041
+   ],
+   "pole_carry_walk": [
+    0.99,
+    1.271
+   ]
+  },
+  "pole_carry_hand_gap_min_mm": 1.996,
+  "pole_carry_min_vertex_y_mm": {
+   "pole_carry_enter": -0.037,
+   "pole_carry_enter_b": -0.037,
+   "pole_carry_exit": -0.037,
+   "pole_carry_exit_b": -0.037,
+   "pole_carry_walk": -0.277
+  },
+  "pole_contact_vs_deer_anchor_mm": 0.014,
+  "butcher_blade_edge_to_boar_on_contact_samples_mm": [
+   -2.543,
+   8.838
+  ],
+  "butcher_blade_contact_samples": 156,
+  "butcher_min_vertex_y_mm": {
+   "butcher_cut": 0.5,
+   "butcher_exit": -0.188,
+   "butcher_kneel_enter": -0.188
+  },
+  "butcher_left_hand_to_boar_min_mm": {
+   "butcher_cut": 1.877,
+   "butcher_exit": 2.0,
+   "butcher_kneel_enter": 2.0
+  },
+  "godot_vs_numpy": {
+   "max_position_mm": 0.001,
+   "max_rotation_deg": 0.0001,
+   "evidence": "checks/godot_compare.json"
+  }
+ },
+ "reference_ids": [
+  "ENE-S1 p. 110 (Denemark fauna: red deer 2nd, wild boar 3rd; Homolka 10:1)",
+  "ENE-S1 p. 81 (Cimburk: red deer dominate wild species, kitchen chopping/breaking, worked antler)",
+  "ENE-S1 p. 109 (bone/antler tools, antler hammer-axes, arrowheads)",
+  "content/research/eneolithic/README.md §3.7"
+ ],
+ "fixture_hashes": {
+  "source/fixture_ENE-PERSON-001/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "source/fixture_ENE-PERSON-001/palette_a.png": "1da96de250490722fee1c4f68ea50257f958c1f5d750e12eaa6b6734259a8199",
+  "source/fixture_ENE-PERSON-001/person_ene_a.blend": "4aa14eb64f271bcb4f455e505a25ee3d446919a65f40987be1ad43b96a197171",
+  "ENE-PERSON-001 r001 models/person_ene_a.glb (origin/art/ene-person-001-r001 802aeedc, PR #275; parity + 1.70 m reference)": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+  "ENE-PALISADE-001 r001 models/gate_corridor_12m.glb (origin/art/ene-palisade-001-r001 0be594fe, PR #286; preview only)": "f8635d2203d0b45eaaecfc7b1602bef6782d6a04740efb3bb1fe9506738ab034"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "red deer and wild boar as prominent game at Denemark",
+   "status": "E",
+   "source": "ENE-S1 p. 110"
+  },
+  {
+   "part": "worked red-deer antler (antler_stock)",
+   "status": "E",
+   "source": "ENE-S1 pp. 81, 109"
+  },
+  {
+   "part": "kitchen processing of carcasses (chopping/breaking)",
+   "status": "E (older local comparator)",
+   "source": "ENE-S1 p. 81"
+  },
+  {
+   "part": "carrying on a pole, legs tied, two carriers, right shoulder",
+   "status": "R"
+  },
+  {
+   "part": "butchering at a spot on a spread hide, kneeling, flint blade, meat on a drying rack",
+   "status": "R"
+  },
+  {
+   "part": "flint blade form (plain blade; ENE-TOOLKIT-001 not available)",
+   "status": "R"
+  },
+  {
+   "part": "animal proportions, coat colours, stag antler size",
+   "status": "R"
+  },
+  {
+   "part": "persons, clothing and events",
+   "status": "F (person appearance from ENE-PERSON-001, itself a reconstruction)"
+  },
+  {
+   "part": "frogs (ENE-S7 title only), bear/aurochs carcasses, killing, wounds, blood pools, dogs",
+   "status": "not modelled (brief boundary)"
+  }
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  "ENE-PERSON-001 r001 person_ene_a.blend + palette_a.png (project work, unmerged PR #275): mesh, skin, palette, attachment nodes",
+  "PERSON-001 r002 gen_person.py (project work, merged): pose solver executed unchanged"
+ ],
+ "deviations": [
+  "Extra clips pole_carry_enter_b / pole_carry_exit_b for the back carrier (the brief names only enter/walk/exit).",
+  "Extra model flint_blade.glb (the brief allows a plain flint blade under hand.R) and extra nodes pole_contact, blade_hold, carcass_spot, grip, base_center, meat_rack work_front/work_back.",
+  "ENE-WORKSHOP-001 and ENE-TOOLKIT-001 do not exist: state strip shows antler_stock beside person_ene_a; plain blade.",
+  "ENE-PERSON-001 and ENE-PALISADE-001 are unmerged siblings; used from their origin branches (hashes above).",
+  "Ground props sink slightly into the soil (antler_stock -12 mm, butcher_spot_done -4.6 mm, meat_rack -0.8 mm) by design.",
+  "Person GLBs keep the fixture's node names with dots (belt_side.L ...); Godot renames them to belt_side_L ..."
+ ]
+}
