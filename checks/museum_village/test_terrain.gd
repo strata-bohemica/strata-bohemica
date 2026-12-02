@@ -2,6 +2,7 @@ extends SceneTree
 ## Level 2c: the ground. Houses stand on level platforms inside the disc, away from the stream; paths and fields fit.
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
+const Terrain = preload("res://museum/core/terrain.gd")
 
 func _init() -> void:
 	var t := T.new()
@@ -26,6 +27,19 @@ func _init() -> void:
 	var mid: float = terrain.height_at(terrain.x0 + 10.5, terrain.z0 - 20.0)
 	t.ok(mid >= minf(terrain.heights[20 * terrain.size + 10], terrain.heights[20 * terrain.size + 11]) - 1e-5 and mid <= maxf(terrain.heights[20 * terrain.size + 10], terrain.heights[20 * terrain.size + 11]) + 1e-5, "height_at interpolates between grid points")
 	t.ok(terrain.normal_at(0, 0).y > 0.5, "the ground faces up")
+
+	# (SB-096) a cut is a local depression in the height field; the ground outside stays exactly as it was
+	var flat_data := {"schema": 1, "size": 9, "step_m": 1.0, "x0": -4.0, "z0": 4.0, "heights_cm": []}
+	for i in range(81):
+		flat_data.heights_cm.append(1000)
+	var carved := flat_data.duplicate(true)
+	carved["cuts"] = [{"x": 0.0, "z": 0.0, "radius_m": 2.0, "edge_m": 1.0, "depth_m": 0.6}]
+	var cut_terrain = Terrain.from_dict(carved)
+	t.ok(absf(cut_terrain.height_at(0.0, 0.0) - 9.4) < 1e-4, "a cut lowers the ground by its depth")
+	t.ok(absf(cut_terrain.height_at(-4.0, 0.0) - 10.0) < 1e-6, "the ground beyond the cut is unchanged")
+	t.ok(absf(cut_terrain.height_at(0.0, -4.0) - 10.0) < 1e-6, "the ground beyond the cut is unchanged on the other side")
+	t.ok(absf(cut_terrain.height_at(0.0, 3.0) - 10.0) < 1e-6, "the cut stops at radius_m plus edge_m")
+	t.ok(absf(Terrain.from_dict(flat_data).height_at(0.0, 0.0) - 10.0) < 1e-6, "without a cut the ground stays flat (positive control)")
 
 	var houses: Array = village.houses
 	t.eq(houses.size(), 12, "twelve houses")
