@@ -136,6 +136,13 @@
       "models": [
         "hal_interval_lbahouse_states"
       ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-HOUSE-002",
+      "models": [
+        "house_state_dig",
+        "house_state_frame"
+      ]
     }
   ]
 }

@@ -4065,5 +4065,133 @@
     }
    }
   }
+ },
+ "SLAV-HOUSE-002": {
+  "source": "slavic-batch1/SLAV-HOUSE-002",
+  "rev": "r001",
+  "models": {
+   "house_state_dig": {
+    "file": "SLAV-HOUSE-002/r001/models/house_state_dig.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.75,
+       0.0,
+       2.2
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_corner": {
+      "translation": [
+       -0.92,
+       -0.35,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "spoil_drop": {
+      "translation": [
+       2.35,
+       0.2185,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stone_pick": {
+      "translation": [
+       -1.4,
+       0.0,
+       -3.1
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "house_state_frame": {
+    "file": "SLAV-HOUSE-002/r001/models/house_state_frame.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.75,
+       0.0,
+       2.2
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.05,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_corner": {
+      "translation": [
+       -0.92,
+       -0.6,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "spoil_drop": {
+      "translation": [
+       -0.8,
+       0.0,
+       2.05
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stone_pick": {
+      "translation": [
+       -1.4,
+       0.0,
+       -3.1
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
  }
 }
