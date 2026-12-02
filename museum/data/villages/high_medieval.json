@@ -1,0 +1,685 @@
+{
+  "id": "high_medieval",
+  "schema": 1,
+  "disc_radius_m": 70.0,
+  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared Březnice terrain, with no claim of settlement at a specific site. Two rows of four parcels around a 90 x 24 m common; the common length is R (Horní Lhotka 155 x 33 m is E; Berounsko 140 x 160 m with 35 x 50-60 m parcels is an E comparator). The parcels are reduced to 22.5 x 28 m (R) so the whole 90 x 80 m built area, farthest corner 66.4 m, fits the shared 70 m disc, which is left unchanged. Pond on the common (R); the two back field strips and the side tract are R, the hollow way is F in its course; the back 6 m of each parcel is its záhumenice strip. Terrain pads come in MED-14.",
+  "layout": {
+    "extent_m": [
+      90.0,
+      80.0
+    ],
+    "area_m2": 7200.0,
+    "common_m": [
+      90.0,
+      24.0
+    ],
+    "parcel_m": [
+      22.5,
+      28.0
+    ],
+    "max_corner_radius_m": 66.4,
+    "class": "R",
+    "note": "R: the built rectangle is reduced from the plan's 100 x 90 m to 90 x 80 m so it fits the 70 m disc without touching epoch 1; class (R)."
+  },
+  "common": {
+    "pos": [
+      8.0,
+      0.0
+    ],
+    "length_m": 90.0,
+    "width_m": 24.0,
+    "class": "R",
+    "note": "R: regular common 90 x 24 m (class R); Horní Lhotka is 155 x 33 m (E) and Berounsko 140 x 160 m (E comparator)."
+  },
+  "pond": {
+    "pos": [
+      8.0,
+      0.0
+    ],
+    "radius_m": 8.0,
+    "class": "R",
+    "note": "R: a pond on the common; the plan places a rybník on the náves (R)."
+  },
+  "houses": [
+    {
+      "id": 1,
+      "cluster": "north",
+      "label": "Usedlost 1",
+      "pos": [
+        -25.75,
+        -26.0
+      ],
+      "y": 11.27,
+      "yaw_deg": 0.0,
+      "door": "S",
+      "row": "north"
+    },
+    {
+      "id": 2,
+      "cluster": "north",
+      "label": "Usedlost 2",
+      "pos": [
+        -3.25,
+        -26.0
+      ],
+      "y": 13.25,
+      "yaw_deg": 0.0,
+      "door": "S",
+      "row": "north"
+    },
+    {
+      "id": 3,
+      "cluster": "north",
+      "label": "Usedlost 3",
+      "pos": [
+        19.25,
+        -26.0
+      ],
+      "y": 15.21,
+      "yaw_deg": 0.0,
+      "door": "S",
+      "row": "north"
+    },
+    {
+      "id": 4,
+      "cluster": "north",
+      "label": "Usedlost 4",
+      "pos": [
+        41.75,
+        -26.0
+      ],
+      "y": 14.23,
+      "yaw_deg": 0.0,
+      "door": "S",
+      "row": "north"
+    },
+    {
+      "id": 5,
+      "cluster": "south",
+      "label": "Usedlost 5",
+      "pos": [
+        -25.75,
+        26.0
+      ],
+      "y": 7.77,
+      "yaw_deg": 180.0,
+      "door": "N",
+      "row": "south"
+    },
+    {
+      "id": 6,
+      "cluster": "south",
+      "label": "Usedlost 6",
+      "pos": [
+        -3.25,
+        26.0
+      ],
+      "y": 10.39,
+      "yaw_deg": 180.0,
+      "door": "N",
+      "row": "south"
+    },
+    {
+      "id": 7,
+      "cluster": "south",
+      "label": "Usedlost 7",
+      "pos": [
+        19.25,
+        26.0
+      ],
+      "y": 11.01,
+      "yaw_deg": 180.0,
+      "door": "N",
+      "row": "south"
+    },
+    {
+      "id": 8,
+      "cluster": "south",
+      "label": "Usedlost 8",
+      "pos": [
+        41.75,
+        26.0
+      ],
+      "y": 10.55,
+      "yaw_deg": 180.0,
+      "door": "N",
+      "row": "south"
+    }
+  ],
+  "parcels": [
+    {
+      "id": 1,
+      "house_id": 1,
+      "row": "north",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          -37.0,
+          -40.0
+        ],
+        [
+          -14.5,
+          -40.0
+        ],
+        [
+          -14.5,
+          -12.0
+        ],
+        [
+          -37.0,
+          -12.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 2,
+      "house_id": 2,
+      "row": "north",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          -14.5,
+          -40.0
+        ],
+        [
+          8.0,
+          -40.0
+        ],
+        [
+          8.0,
+          -12.0
+        ],
+        [
+          -14.5,
+          -12.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 3,
+      "house_id": 3,
+      "row": "north",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          8.0,
+          -40.0
+        ],
+        [
+          30.5,
+          -40.0
+        ],
+        [
+          30.5,
+          -12.0
+        ],
+        [
+          8.0,
+          -12.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 4,
+      "house_id": 4,
+      "row": "north",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          30.5,
+          -40.0
+        ],
+        [
+          53.0,
+          -40.0
+        ],
+        [
+          53.0,
+          -12.0
+        ],
+        [
+          30.5,
+          -12.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 5,
+      "house_id": 5,
+      "row": "south",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          -37.0,
+          12.0
+        ],
+        [
+          -14.5,
+          12.0
+        ],
+        [
+          -14.5,
+          40.0
+        ],
+        [
+          -37.0,
+          40.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 6,
+      "house_id": 6,
+      "row": "south",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          -14.5,
+          12.0
+        ],
+        [
+          8.0,
+          12.0
+        ],
+        [
+          8.0,
+          40.0
+        ],
+        [
+          -14.5,
+          40.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 7,
+      "house_id": 7,
+      "row": "south",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          8.0,
+          12.0
+        ],
+        [
+          30.5,
+          12.0
+        ],
+        [
+          30.5,
+          40.0
+        ],
+        [
+          8.0,
+          40.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    },
+    {
+      "id": 8,
+      "house_id": 8,
+      "row": "south",
+      "width_m": 22.5,
+      "depth_m": 28.0,
+      "corners": [
+        [
+          30.5,
+          12.0
+        ],
+        [
+          53.0,
+          12.0
+        ],
+        [
+          53.0,
+          40.0
+        ],
+        [
+          30.5,
+          40.0
+        ]
+      ],
+      "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
+    }
+  ],
+  "paths": [
+    {
+      "kind": "lane_north",
+      "class": "R",
+      "points": [
+        [
+          -35.0,
+          -10.0
+        ],
+        [
+          -12.0,
+          -10.0
+        ],
+        [
+          28.0,
+          -10.0
+        ],
+        [
+          51.0,
+          -10.0
+        ]
+      ]
+    },
+    {
+      "kind": "lane_south",
+      "class": "R",
+      "points": [
+        [
+          -35.0,
+          10.0
+        ],
+        [
+          -12.0,
+          10.0
+        ],
+        [
+          28.0,
+          10.0
+        ],
+        [
+          51.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "kind": "hollow_way",
+      "class": "F",
+      "points": [
+        [
+          58.0,
+          32.0
+        ],
+        [
+          56.0,
+          22.0
+        ],
+        [
+          52.0,
+          14.0
+        ],
+        [
+          51.0,
+          10.0
+        ]
+      ]
+    },
+    {
+      "kind": "lane_east",
+      "class": "R",
+      "points": [
+        [
+          51.0,
+          -10.0
+        ],
+        [
+          55.0,
+          0.0
+        ],
+        [
+          51.0,
+          10.0
+        ]
+      ]
+    }
+  ],
+  "fields": [
+    [
+      [
+        -37.0,
+        -40.0
+      ],
+      [
+        53.0,
+        -40.0
+      ],
+      [
+        53.0,
+        -34.0
+      ],
+      [
+        -37.0,
+        -34.0
+      ]
+    ],
+    [
+      [
+        -37.0,
+        34.0
+      ],
+      [
+        53.0,
+        34.0
+      ],
+      [
+        53.0,
+        40.0
+      ],
+      [
+        -37.0,
+        40.0
+      ]
+    ],
+    [
+      [
+        53.0,
+        -10.0
+      ],
+      [
+        64.0,
+        -10.0
+      ],
+      [
+        64.0,
+        10.0
+      ],
+      [
+        53.0,
+        10.0
+      ]
+    ]
+  ],
+  "stream": {
+    "points": [
+      [
+        -52.09,
+        43.71
+      ],
+      [
+        -52.68,
+        40.0
+      ],
+      [
+        -53.82,
+        36.0
+      ],
+      [
+        -55.21,
+        32.0
+      ],
+      [
+        -56.39,
+        28.0
+      ],
+      [
+        -56.86,
+        24.0
+      ],
+      [
+        -56.23,
+        20.0
+      ],
+      [
+        -54.38,
+        16.0
+      ],
+      [
+        -51.52,
+        12.0
+      ],
+      [
+        -48.13,
+        8.0
+      ],
+      [
+        -44.84,
+        4.0
+      ],
+      [
+        -42.25,
+        -0.0
+      ],
+      [
+        -40.8,
+        -4.0
+      ],
+      [
+        -40.61,
+        -8.0
+      ],
+      [
+        -41.49,
+        -12.0
+      ],
+      [
+        -43.02,
+        -16.0
+      ],
+      [
+        -44.65,
+        -20.0
+      ],
+      [
+        -45.95,
+        -24.0
+      ],
+      [
+        -46.67,
+        -28.0
+      ],
+      [
+        -46.86,
+        -32.0
+      ],
+      [
+        -46.81,
+        -36.0
+      ],
+      [
+        -46.94,
+        -40.0
+      ],
+      [
+        -47.65,
+        -44.0
+      ],
+      [
+        -48.84,
+        -47.31
+      ]
+    ],
+    "width_m": 4.0
+  },
+  "trees": [
+    {
+      "kind": "oak_summer",
+      "pos": [
+        -13.68,
+        46.65
+      ],
+      "yaw_deg": 309.0,
+      "scale": 1.14
+    },
+    {
+      "kind": "oak_summer",
+      "pos": [
+        2.28,
+        -56.04
+      ],
+      "yaw_deg": 180.1,
+      "scale": 1.01
+    },
+    {
+      "kind": "oak_summer",
+      "pos": [
+        34.95,
+        -47.81
+      ],
+      "yaw_deg": 263.7,
+      "scale": 0.9
+    },
+    {
+      "kind": "oak_summer",
+      "pos": [
+        -37.62,
+        44.51
+      ],
+      "yaw_deg": 74.6,
+      "scale": 0.93
+    },
+    {
+      "kind": "oak_summer",
+      "pos": [
+        43.36,
+        46.99
+      ],
+      "yaw_deg": 77.0,
+      "scale": 1.13
+    },
+    {
+      "kind": "hazel_leafed",
+      "pos": [
+        -59.3,
+        1.05
+      ],
+      "yaw_deg": 122.3,
+      "scale": 0.89
+    },
+    {
+      "kind": "hazel_leafed",
+      "pos": [
+        -27.21,
+        52.46
+      ],
+      "yaw_deg": 57.3,
+      "scale": 1.0
+    },
+    {
+      "kind": "hazel_leafed",
+      "pos": [
+        -53.97,
+        -7.04
+      ],
+      "yaw_deg": 99.4,
+      "scale": 1.07
+    },
+    {
+      "kind": "hazel_leafed",
+      "pos": [
+        -8.27,
+        44.46
+      ],
+      "yaw_deg": 358.5,
+      "scale": 1.21
+    }
+  ]
+}
