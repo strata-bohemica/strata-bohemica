@@ -1,0 +1,6415 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "MED-FIELD-001",
+  "revision": "r001",
+  "brief": "art/briefs/medieval-batch1/MED-FIELD-001.md (r001) + art/briefs/medieval-batch1/README.md",
+  "status": "draft",
+  "author": "GitHub Copilot CLI agent (detached run, job MED-FIELD-001)",
+  "actual_agent_model": "Requested Opus 5.5; the agent runtime does not expose a verifiable model identifier to the agent - recorded as requested-model only (unverified)",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, clean re-import, .blend re-export)",
+    "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+    "Godot Engine 4.5.1-stable (official) (headless import + scene check; GL Compatibility / OpenGL 4.1 Metal GPU viewport captures on Apple M1 Pro)",
+    "Python 3.9.6 + Pillow 11.3.0 + numpy 1.26.4 (texture painting, GLB inspection, parity, preview sheets/GIF)",
+    "macOS"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "model_front_note": "Strip long axis on Z; +Z is the near / farmstead end (strip_start). Tiles repeat lengthwise along Z and side by side along X (12 m pitch).",
+  "origin": "Tile centre on the furrow level y=0 (strip edges x=+-6 are the furrow bottoms at y=0, crown +0.15 m at x=0). Terrace steps: origin at the step centre, lower level y=0, upper level y=+0.30 / +1.20.",
+  "root_transform": "identity on every root and mesh node (checks/glb_inspect.json all_roots_identity / all_mesh_nodes_identity)",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "Scaled game tiles: 12 x 60 m strip tile stands for E strips about 25-40 m wide and 200-400 m long (MED-S1 p. 9); the host repeats tiles lengthwise.",
+  "design_targets_m": {
+    "strip_tile": [
+      12.0,
+      60.0
+    ],
+    "crown_height": 0.15,
+    "balk_width": 1.5,
+    "balk_height": 0.15,
+    "terrace_step_low": 0.3,
+    "terrace_step_high": 1.2,
+    "terrace_segment": 20.0,
+    "headland": [
+      12.0,
+      8.0
+    ],
+    "ripe_canopy_above_local_ground": {
+      "strip_rye_ripe": 1.2,
+      "strip_wheat_ripe": 0.95,
+      "strip_oats_ripe": 0.9,
+      "strip_barley_ripe": 0.72
+    }
+  },
+  "label": "Strip fields of a colonisation village — strip pattern after Horní Lhotka; three courses and crops are reconstruction",
+  "models": [
+    {
+      "file": "models/balk_20m.glb",
+      "sha256": "026b16413b5f9c3c2c24b0b1cb40c556a14451bdbe33f13661dd1dc767ff9d3d",
+      "bytes": 1213552,
+      "content": "balk (mez): 1.5 m grass strip 0.15 m high with dry-grass and weed tufts, 20 m tileable segment along Z",
+      "triangles": 264,
+      "triangles_per_material": {
+        "medf_ground": 76,
+        "medf_cards": 188
+      },
+      "budget_triangles": 300,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 1.5,
+        "height": 0.8833,
+        "depth": 20.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -0.75,
+          -0.25,
+          -10.0
+        ],
+        "max": [
+          0.75,
+          0.6333,
+          10.0
+        ]
+      },
+      "anchors": {
+        "balk_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "node": "Node3D/empty child of root balk_20m"
+        },
+        "balk_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "node": "Node3D/empty child of root balk_20m"
+        },
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root balk_20m"
+        }
+      },
+      "nodes": [
+        "balk_20m (root, identity)",
+        "balk",
+        "balk_end",
+        "balk_start",
+        "label_anchor"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 264,
+        "anchors_match": true
+      },
+      "design_width_m": 1.5,
+      "design_height_m": 0.15
+    },
+    {
+      "file": "models/field_stone_pile.glb",
+      "sha256": "c1d1bf1d481d750dd1e8aeca4915c967e4e6f0d362fcdc15186a9496f03f7810",
+      "bytes": 1211872,
+      "content": "small pile of cleared field stones (optional) for balk edges, 1.7 m across",
+      "triangles": 194,
+      "triangles_per_material": {
+        "medf_ground": 170,
+        "medf_cards": 24
+      },
+      "budget_triangles": 300,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 1.5321,
+        "height": 0.441,
+        "depth": 1.6621
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -0.8484,
+          -0.045,
+          -0.8055
+        ],
+        "max": [
+          0.6837,
+          0.396,
+          0.8566
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "position_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "node": "Node3D/empty child of root field_stone_pile"
+        }
+      },
+      "nodes": [
+        "field_stone_pile (root, identity)",
+        "pile",
+        "base_center"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 194,
+        "anchors_match": true
+      },
+      "design_diameter_m": 1.7
+    },
+    {
+      "file": "models/headland_tile.glb",
+      "sha256": "a202dd0c6c133675b27b75d5ccbf256280d650e63d7e63222e69cd36e2bcfef8",
+      "bytes": 1221120,
+      "content": "headland (uvrat) 12 x 8 m: trampled, rougher and flatter turning ground with weed tufts and a few stones; its +-Z edges match the strip profile exactly",
+      "triangles": 460,
+      "triangles_per_material": {
+        "medf_ground": 304,
+        "medf_cards": 156
+      },
+      "budget_triangles": 600,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.8141,
+        "depth": 8.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -4.0
+        ],
+        "max": [
+          6.0,
+          0.5641,
+          4.0
+        ]
+      },
+      "anchors": {
+        "edge_far": {
+          "position_m": [
+            0.0,
+            0.0,
+            -4.0
+          ],
+          "node": "Node3D/empty child of root headland_tile"
+        },
+        "edge_near": {
+          "position_m": [
+            0.0,
+            0.0,
+            4.0
+          ],
+          "node": "Node3D/empty child of root headland_tile"
+        },
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "node": "Node3D/empty child of root headland_tile"
+        },
+        "turn_center": {
+          "position_m": [
+            0.0,
+            0.2026,
+            0.0
+          ],
+          "node": "Node3D/empty child of root headland_tile"
+        }
+      },
+      "nodes": [
+        "headland_tile (root, identity)",
+        "headland",
+        "edge_far",
+        "edge_near",
+        "label_anchor",
+        "turn_center"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 460,
+        "anchors_match": true
+      },
+      "design_size_m": [
+        12.0,
+        8.0
+      ]
+    },
+    {
+      "file": "models/strip_barley_green.glb",
+      "sha256": "840a100921fd58983979f8b0455cc4121e8d5e7b6e90706d05a03d1355242cdf",
+      "bytes": 1371172,
+      "content": "barley, green: leafy green spring crop before heading, denser and taller than the winter-corn green haze (spring corn has no separate tall state) [spring corn]",
+      "triangles": 2748,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2136
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0016,
+        "height": 1.0359,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0016,
+          0.7859,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_green",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_barley_green (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2748,
+        "anchors_match": true
+      },
+      "crop": "barley",
+      "state": "green",
+      "design_canopy_height_m": 0.4
+    },
+    {
+      "file": "models/strip_barley_ripe.glb",
+      "sha256": "2877732b7207e4558074f9a81c7d5c80c998ce748abeb9372aff30188c828f2d",
+      "bytes": 1400568,
+      "content": "barley, ripe: ripe standing crop: ear/panicle tuft canopy with outward-facing canopy walls; cornflower, corncockle, poppy and mayweed at the strip edges [spring corn minority variant: shorter, nodding awned ears]",
+      "triangles": 3168,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2556
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.4012,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.1512,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_ripe",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_barley_ripe (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 3168,
+        "anchors_match": true
+      },
+      "crop": "barley",
+      "state": "ripe",
+      "design_canopy_height_m": 0.72
+    },
+    {
+      "file": "models/strip_barley_sown.glb",
+      "sha256": "4e267a874655062823069ae9f96cd8ddae5836db6b030c74a87ceaa5d7925181",
+      "bytes": 983728,
+      "content": "barley, sown: harrowed brown seedbed on the 0.15 m ridge-and-furrow crown with a few turned-up field stones; ground only [spring corn]",
+      "triangles": 412,
+      "triangles_per_material": {
+        "medf_ground": 412
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 1,
+      "material_slots": [
+        "medf_ground"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        }
+      ],
+      "draw_surfaces": 1,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.4695,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.2195,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_sown",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_barley_sown (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 412,
+        "anchors_match": true
+      },
+      "crop": "barley",
+      "state": "sown"
+    },
+    {
+      "file": "models/strip_barley_stubble.glb",
+      "sha256": "0f76fe32eb8f525846be5e1bcbfd8537bfae1c493d1622268daf9e9bfd9ba190",
+      "bytes": 1379516,
+      "content": "barley, stubble: cut stubble ground with stubble tufts and edge weeds; separate node `harvest_standin` with 3 stooks + 6 bound sheaves (stand-ins for MED-HARVEST-001) [spring corn]",
+      "triangles": 2626,
+      "triangles_per_material": {
+        "medf_ground": 544,
+        "medf_cards": 2082
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 4,
+      "export_bounds_m": {
+        "width": 12.0012,
+        "height": 1.551,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0012,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.301,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_barley_stubble",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_barley_stubble (root, identity)",
+        "crop",
+        "harvest_standin",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2626,
+        "anchors_match": true
+      },
+      "crop": "barley",
+      "state": "stubble",
+      "harvest_standin": "3 stooks + 6 bound sheaves at shock_spot/sheaf_spot anchors; separate node, hide when MED-HARVEST-001 props are used"
+    },
+    {
+      "file": "models/strip_fallow_grazed.glb",
+      "sha256": "79fe7feedce628e6c216e0de07cb06fc2633196b958716266f5bf31fae42424f",
+      "bytes": 1263436,
+      "content": "fallow, grazed: short weedy turf with 28 dung pats, grass/dock/thistle tufts and a few stones",
+      "triangles": 952,
+      "triangles_per_material": {
+        "medf_ground": 532,
+        "medf_cards": 420
+      },
+      "budget_triangles": 1500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.8245,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.5745,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_grazed",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_fallow_grazed (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 952,
+        "anchors_match": true
+      },
+      "crop": "fallow",
+      "state": "grazed"
+    },
+    {
+      "file": "models/strip_fallow_ploughed.glb",
+      "sha256": "5fb393fcdcff6ea773e566046af7eaf848dc36e916fc0bbe2d80fcb083b58835",
+      "bytes": 1032224,
+      "content": "summer fallow, ploughed: 20 plough slices (0.6 m) running the length of the strip on the crown, with clods; ground only",
+      "triangles": 1324,
+      "triangles_per_material": {
+        "medf_ground": 1324
+      },
+      "budget_triangles": 1500,
+      "within_budget": true,
+      "materials": 1,
+      "material_slots": [
+        "medf_ground"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        }
+      ],
+      "draw_surfaces": 1,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.5418,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.2918,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_ploughed",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_fallow_ploughed (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 1324,
+        "anchors_match": true
+      },
+      "crop": "fallow",
+      "state": "ploughed"
+    },
+    {
+      "file": "models/strip_fallow_weedy.glb",
+      "sha256": "7991f580c84cbe65f90d44999aee8099400604404a5c1ff7c788d0a39c203dfa",
+      "bytes": 1286688,
+      "content": "fallow, weedy: rough turf with thistle, dock, mayweed and grass; poppies, cornflowers and corncockle concentrated at the edges",
+      "triangles": 1372,
+      "triangles_per_material": {
+        "medf_ground": 292,
+        "medf_cards": 1080
+      },
+      "budget_triangles": 1500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.0022,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.7522,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_fallow_weedy",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_fallow_weedy (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 1372,
+        "anchors_match": true
+      },
+      "crop": "fallow",
+      "state": "weedy"
+    },
+    {
+      "file": "models/strip_oats_green.glb",
+      "sha256": "44739d034cdbc12b158f860574bcce4c6aeb5501ef7c472508d6d2777dcf96d4",
+      "bytes": 1371168,
+      "content": "oats, green: leafy green spring crop before heading, denser and taller than the winter-corn green haze (spring corn has no separate tall state) [spring corn]",
+      "triangles": 2748,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2136
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.0877,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.8377,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_green",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_oats_green (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2748,
+        "anchors_match": true
+      },
+      "crop": "oats",
+      "state": "green",
+      "design_canopy_height_m": 0.45
+    },
+    {
+      "file": "models/strip_oats_ripe.glb",
+      "sha256": "2f495619d618363b24049806d040dc62a5927771a05edb358ab61a651a69f363",
+      "bytes": 1400564,
+      "content": "oats, ripe: ripe standing crop: ear/panicle tuft canopy with outward-facing canopy walls; cornflower, corncockle, poppy and mayweed at the strip edges [spring corn: open drooping panicles]",
+      "triangles": 3168,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2556
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0044,
+        "height": 1.5741,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0044,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.3241,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_ripe",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_oats_ripe (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 3168,
+        "anchors_match": true
+      },
+      "crop": "oats",
+      "state": "ripe",
+      "design_canopy_height_m": 0.9
+    },
+    {
+      "file": "models/strip_oats_sown.glb",
+      "sha256": "a7d29a59b0f13e2a317d9e1a749ca26508a2ba4c1e55b617fb669e9d41b93215",
+      "bytes": 983724,
+      "content": "oats, sown: harrowed brown seedbed on the 0.15 m ridge-and-furrow crown with a few turned-up field stones; ground only [spring corn]",
+      "triangles": 412,
+      "triangles_per_material": {
+        "medf_ground": 412
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 1,
+      "material_slots": [
+        "medf_ground"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        }
+      ],
+      "draw_surfaces": 1,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.4726,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.2226,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_sown",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_oats_sown (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 412,
+        "anchors_match": true
+      },
+      "crop": "oats",
+      "state": "sown"
+    },
+    {
+      "file": "models/strip_oats_stubble.glb",
+      "sha256": "2ebef84bf53a83cde0dbc52a4c109d556c4416065bd548f3b7c7d2aebde097b9",
+      "bytes": 1379512,
+      "content": "oats, stubble: cut stubble ground with stubble tufts and edge weeds; separate node `harvest_standin` with 3 stooks + 6 bound sheaves (stand-ins for MED-HARVEST-001) [spring corn]",
+      "triangles": 2626,
+      "triangles_per_material": {
+        "medf_ground": 544,
+        "medf_cards": 2082
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 4,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.551,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.301,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_oats_stubble",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_oats_stubble (root, identity)",
+        "crop",
+        "harvest_standin",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2626,
+        "anchors_match": true
+      },
+      "crop": "oats",
+      "state": "stubble",
+      "harvest_standin": "3 stooks + 6 bound sheaves at shock_spot/sheaf_spot anchors; separate node, hide when MED-HARVEST-001 props are used"
+    },
+    {
+      "file": "models/strip_rye_green.glb",
+      "sha256": "1667cd87907e882f2dc824ec201f17d29309239aa92e549043d9a7c88480e127",
+      "bytes": 1223672,
+      "content": "rye, green: autumn/winter seedling haze painted into the ground texture plus sparse low tufts [winter corn]",
+      "triangles": 472,
+      "triangles_per_material": {
+        "medf_ground": 292,
+        "medf_cards": 180
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.6029,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.3529,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_green",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_rye_green (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 472,
+        "anchors_match": true
+      },
+      "crop": "rye",
+      "state": "green"
+    },
+    {
+      "file": "models/strip_rye_ripe.glb",
+      "sha256": "1eff7dd3041483079bb9b96afe280b3269915a77dd544a923482c861645f4b1e",
+      "bytes": 1400564,
+      "content": "rye, ripe: ripe standing crop: ear/panicle tuft canopy with outward-facing canopy walls; cornflower, corncockle, poppy and mayweed at the strip edges [winter corn, main crop: tallest, pale gold, nodding awned ears]",
+      "triangles": 3168,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2556
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0003,
+        "height": 1.9453,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0003,
+          1.6953,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_ripe",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_rye_ripe (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 3168,
+        "anchors_match": true
+      },
+      "crop": "rye",
+      "state": "ripe",
+      "design_canopy_height_m": 1.2
+    },
+    {
+      "file": "models/strip_rye_sown.glb",
+      "sha256": "a0cfaaa069455038ec55fdcf7f1396a4208533338bc3d00c20d7bc350795b51b",
+      "bytes": 983720,
+      "content": "rye, sown: harrowed brown seedbed on the 0.15 m ridge-and-furrow crown with a few turned-up field stones; ground only [winter corn]",
+      "triangles": 412,
+      "triangles_per_material": {
+        "medf_ground": 412
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 1,
+      "material_slots": [
+        "medf_ground"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        }
+      ],
+      "draw_surfaces": 1,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.4791,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.2291,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_sown",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_rye_sown (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 412,
+        "anchors_match": true
+      },
+      "crop": "rye",
+      "state": "sown"
+    },
+    {
+      "file": "models/strip_rye_stubble.glb",
+      "sha256": "05b93f4593970d09afb0da17f8ae9f529727edf5a856ed553ec65d5c13b6ab7b",
+      "bytes": 1379508,
+      "content": "rye, stubble: cut stubble ground with stubble tufts and edge weeds; separate node `harvest_standin` with 3 stooks + 6 bound sheaves (stand-ins for MED-HARVEST-001) [winter corn]",
+      "triangles": 2626,
+      "triangles_per_material": {
+        "medf_ground": 544,
+        "medf_cards": 2082
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 4,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.551,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.301,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_stubble",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_rye_stubble (root, identity)",
+        "crop",
+        "harvest_standin",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2626,
+        "anchors_match": true
+      },
+      "crop": "rye",
+      "state": "stubble",
+      "harvest_standin": "3 stooks + 6 bound sheaves at shock_spot/sheaf_spot anchors; separate node, hide when MED-HARVEST-001 props are used"
+    },
+    {
+      "file": "models/strip_rye_tall.glb",
+      "sha256": "c27b7b945c5cc31964b4ebc7fa1c42420ab01e4a81cc2003e00d3ad85d543fab",
+      "bytes": 1379564,
+      "content": "rye, tall: standing unripe crop: tuft canopy with outward-facing canopy walls along the strip edges; grass, mayweed and cornflower at the edges [winter corn]",
+      "triangles": 2868,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2256
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0045,
+        "height": 1.6746,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0045,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.4246,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_rye_tall",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_rye_tall (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2868,
+        "anchors_match": true
+      },
+      "crop": "rye",
+      "state": "tall",
+      "design_canopy_height_m": 0.95
+    },
+    {
+      "file": "models/strip_snow_overlay.glb",
+      "sha256": "9481bd510b49f10bd61572bde650bc2e8beb408f88469a62b729b99445e0efda",
+      "bytes": 247252,
+      "content": "winter snow overlay for any 12 x 60 m strip: snow sheet following the crown 0.03 m above the ground surface (SNOW-001 compatible; extra, not in the brief table)",
+      "triangles": 240,
+      "triangles_per_material": {
+        "medf_snow": 240
+      },
+      "budget_triangles": null,
+      "within_budget": null,
+      "materials": 1,
+      "material_slots": [
+        "medf_snow"
+      ],
+      "alpha_modes": {
+        "medf_snow": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 1,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.15,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          0.03,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.18,
+          30.0
+        ]
+      },
+      "anchors": {
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_snow_overlay"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_snow_overlay"
+        }
+      },
+      "nodes": [
+        "strip_snow_overlay (root, identity)",
+        "snow",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 240,
+        "anchors_match": true
+      },
+      "design_offset_above_crown_m": 0.03
+    },
+    {
+      "file": "models/strip_wheat_green.glb",
+      "sha256": "2b7b9cb6ec8747db1c6499e2196c5c3776f2ba5e224f956115aa00eb58ccc704",
+      "bytes": 1223672,
+      "content": "wheat, green: autumn/winter seedling haze painted into the ground texture plus sparse low tufts [winter corn]",
+      "triangles": 472,
+      "triangles_per_material": {
+        "medf_ground": 292,
+        "medf_cards": 180
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.5904,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.3404,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_green",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_wheat_green (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 472,
+        "anchors_match": true
+      },
+      "crop": "wheat",
+      "state": "green"
+    },
+    {
+      "file": "models/strip_wheat_ripe.glb",
+      "sha256": "a16acb6aea2d33a82cbc1507ae84219520911ecb88d34a7a177da4d163b4a4e9",
+      "bytes": 1400564,
+      "content": "wheat, ripe: ripe standing crop: ear/panicle tuft canopy with outward-facing canopy walls; cornflower, corncockle, poppy and mayweed at the strip edges [winter corn minority variant: shorter, redder gold]",
+      "triangles": 3168,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2556
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.6298,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.3798,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_ripe",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_wheat_ripe (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 3168,
+        "anchors_match": true
+      },
+      "crop": "wheat",
+      "state": "ripe",
+      "design_canopy_height_m": 0.95
+    },
+    {
+      "file": "models/strip_wheat_sown.glb",
+      "sha256": "617aeea197a93bffcf34c34688c14b4e6e986248bcc14d982cca91078a410186",
+      "bytes": 983724,
+      "content": "wheat, sown: harrowed brown seedbed on the 0.15 m ridge-and-furrow crown with a few turned-up field stones; ground only [winter corn]",
+      "triangles": 412,
+      "triangles_per_material": {
+        "medf_ground": 412
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 1,
+      "material_slots": [
+        "medf_ground"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        }
+      ],
+      "draw_surfaces": 1,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 0.4692,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          0.2192,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_sown",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_wheat_sown (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 412,
+        "anchors_match": true
+      },
+      "crop": "wheat",
+      "state": "sown"
+    },
+    {
+      "file": "models/strip_wheat_stubble.glb",
+      "sha256": "739f23c58f5922e9b7ff7ee39d302ba425bcee6953d06c8055c3cc7eaaeedd9d",
+      "bytes": 1379508,
+      "content": "wheat, stubble: cut stubble ground with stubble tufts and edge weeds; separate node `harvest_standin` with 3 stooks + 6 bound sheaves (stand-ins for MED-HARVEST-001) [winter corn]",
+      "triangles": 2626,
+      "triangles_per_material": {
+        "medf_ground": 544,
+        "medf_cards": 2082
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 4,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.551,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.301,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_stubble",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_wheat_stubble (root, identity)",
+        "crop",
+        "harvest_standin",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2626,
+        "anchors_match": true
+      },
+      "crop": "wheat",
+      "state": "stubble",
+      "harvest_standin": "3 stooks + 6 bound sheaves at shock_spot/sheaf_spot anchors; separate node, hide when MED-HARVEST-001 props are used"
+    },
+    {
+      "file": "models/strip_wheat_tall.glb",
+      "sha256": "4fd670cafbb968c8d056b402f9e048a784c6a7830e23d6d2528bf5d5860f4dde",
+      "bytes": 1379564,
+      "content": "wheat, tall: standing unripe crop: tuft canopy with outward-facing canopy walls along the strip edges; grass, mayweed and cornflower at the edges [winter corn]",
+      "triangles": 2868,
+      "triangles_per_material": {
+        "medf_ground": 612,
+        "medf_cards": 2256
+      },
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 12.0,
+        "height": 1.4979,
+        "depth": 60.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -6.0,
+          -0.25,
+          -30.0
+        ],
+        "max": [
+          6.0,
+          1.2479,
+          30.0
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "manure_drop_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "manure_drop_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            27.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "manure_drop_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "manure_drop_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            22.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "plough_line_L": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "plough_line_R": {
+          "position_m": [
+            3.0,
+            0.1334,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "reap_row_1": {
+          "position_m": [
+            -4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "reap_row_2": {
+          "position_m": [
+            -1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "reap_row_3": {
+          "position_m": [
+            1.5,
+            0.1458,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "reap_row_4": {
+          "position_m": [
+            4.5,
+            0.1126,
+            29.5
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "sheaf_spot_1": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "sheaf_spot_2": {
+          "position_m": [
+            3.0,
+            0.1334,
+            24.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "sheaf_spot_3": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "sheaf_spot_4": {
+          "position_m": [
+            3.0,
+            0.1334,
+            12.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "sheaf_spot_5": {
+          "position_m": [
+            -3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "sheaf_spot_6": {
+          "position_m": [
+            3.0,
+            0.1334,
+            0.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "shock_spot_1": {
+          "position_m": [
+            0.0,
+            0.15,
+            20.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "shock_spot_2": {
+          "position_m": [
+            0.0,
+            0.15,
+            6.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "shock_spot_3": {
+          "position_m": [
+            0.0,
+            0.15,
+            -8.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall"
+        },
+        "strip_end": {
+          "position_m": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall",
+          "note": "-Z end centre"
+        },
+        "strip_start": {
+          "position_m": [
+            0.0,
+            0.0,
+            30.0
+          ],
+          "node": "Node3D/empty child of root strip_wheat_tall",
+          "note": "+Z (farmstead) end centre on the furrow level y=0; snaps to MED-VILLAGE-001 plot_NN_strip_start"
+        }
+      },
+      "nodes": [
+        "strip_wheat_tall (root, identity)",
+        "crop",
+        "label_anchor",
+        "manure_drop_1",
+        "manure_drop_2",
+        "manure_drop_3",
+        "manure_drop_4",
+        "plough_line_L",
+        "plough_line_R",
+        "reap_row_1",
+        "reap_row_2",
+        "reap_row_3",
+        "reap_row_4",
+        "sheaf_spot_1",
+        "sheaf_spot_2",
+        "sheaf_spot_3",
+        "sheaf_spot_4",
+        "sheaf_spot_5",
+        "sheaf_spot_6",
+        "shock_spot_1",
+        "shock_spot_2",
+        "shock_spot_3",
+        "strip_end",
+        "strip_start"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2868,
+        "anchors_match": true
+      },
+      "crop": "wheat",
+      "state": "tall",
+      "design_canopy_height_m": 0.8
+    },
+    {
+      "file": "models/terrace_step_20m_high.glb",
+      "sha256": "5a6cee8c139182ec7d5920cd3caf561f837fc7d2117055f64d6ec54fbdb3e206",
+      "bytes": 1232188,
+      "content": "terrace step between furlongs: 1.20 m drop (E maximum) over a 5 m deep segment, 20 m tileable along X; grassed lip and toe, earthy face, 16 field stones, tufts, 3 bushes; upper level at -Z",
+      "triangles": 550,
+      "triangles_per_material": {
+        "medf_ground": 424,
+        "medf_cards": 126
+      },
+      "budget_triangles": 600,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 20.0,
+        "height": 2.0603,
+        "depth": 5.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -10.0,
+          -0.25,
+          -2.5
+        ],
+        "max": [
+          10.0,
+          1.8103,
+          2.5
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            2.2,
+            0.0
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_high"
+        },
+        "lower_edge": {
+          "position_m": [
+            0.0,
+            0.0,
+            2.5
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_high"
+        },
+        "segment_end": {
+          "position_m": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_high"
+        },
+        "segment_start": {
+          "position_m": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_high"
+        },
+        "upper_edge": {
+          "position_m": [
+            0.0,
+            1.2,
+            -2.5
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_high"
+        }
+      },
+      "nodes": [
+        "terrace_step_20m_high (root, identity)",
+        "terrace",
+        "label_anchor",
+        "lower_edge",
+        "segment_end",
+        "segment_start",
+        "upper_edge"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 550,
+        "anchors_match": true
+      },
+      "design_step_height_m": 1.2,
+      "design_upper_level_y": 1.2,
+      "design_lower_level_y": 0.0,
+      "design_depth_m": 5.0
+    },
+    {
+      "file": "models/terrace_step_20m_low.glb",
+      "sha256": "4f40417e470ae91409d5581d09e4366ac6690b3091f88b1558d248df3458ac03",
+      "bytes": 1221524,
+      "content": "terrace step between furlongs: 0.30 m drop over a 5 m deep segment, 20 m tileable along X; grassed lip and toe, earthy face, 10 field stones, tufts, 2 small bushes; upper level at -Z",
+      "triangles": 416,
+      "triangles_per_material": {
+        "medf_ground": 304,
+        "medf_cards": 112
+      },
+      "budget_triangles": 600,
+      "within_budget": true,
+      "materials": 2,
+      "material_slots": [
+        "medf_ground",
+        "medf_cards"
+      ],
+      "alpha_modes": {
+        "medf_ground": "OPAQUE",
+        "medf_cards": "MASK"
+      },
+      "textures": [
+        {
+          "name": "medf_ground",
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG RGB (embedded)",
+          "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8"
+        },
+        {
+          "name": "medf_cards",
+          "width": 1024,
+          "height": 1024,
+          "format": "PNG RGBA (embedded)",
+          "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619"
+        }
+      ],
+      "draw_surfaces": 2,
+      "export_bounds_m": {
+        "width": 20.0,
+        "height": 1.4001,
+        "depth": 5.0
+      },
+      "export_bounds_min_max_m": {
+        "min": [
+          -10.0,
+          -0.25,
+          -2.5
+        ],
+        "max": [
+          10.0,
+          1.1501,
+          2.5
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "position_m": [
+            0.0,
+            1.3,
+            0.0
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_low"
+        },
+        "lower_edge": {
+          "position_m": [
+            0.0,
+            0.0,
+            2.5
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_low"
+        },
+        "segment_end": {
+          "position_m": [
+            10.0,
+            0.0,
+            0.0
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_low"
+        },
+        "segment_start": {
+          "position_m": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_low"
+        },
+        "upper_edge": {
+          "position_m": [
+            0.0,
+            0.3,
+            -2.5
+          ],
+          "node": "Node3D/empty child of root terrace_step_20m_low"
+        }
+      },
+      "nodes": [
+        "terrace_step_20m_low (root, identity)",
+        "terrace",
+        "label_anchor",
+        "lower_edge",
+        "segment_end",
+        "segment_start",
+        "upper_edge"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 416,
+        "anchors_match": true
+      },
+      "design_step_height_m": 0.3,
+      "design_upper_level_y": 0.3,
+      "design_lower_level_y": 0.0,
+      "design_depth_m": 5.0
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_unique_material_names": [
+    "medf_cards",
+    "medf_ground",
+    "medf_snow"
+  ],
+  "kit_unique_material_note": "medf_ground OPAQUE; medf_cards MASK (cutoff default 0.5); medf_snow MASK (cutoff default 0.5, shares the medf_cards atlas). No material is doubleSided.",
+  "kit_unique_textures": [
+    {
+      "name": "medf_ground",
+      "width": 2048,
+      "height": 2048,
+      "format": "JPEG RGB (embedded)",
+      "sha256": "c6e6afab60d88986b777d898df313eb3564aaf3a0d4d21f48d2587bb7c5018a8",
+      "source_file": "source/textures/medf_ground.jpg",
+      "role": "base colour (sRGB, opaque) for medf_ground: soil, turf, stubble, terrace, headland swatches"
+    },
+    {
+      "name": "medf_cards",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA (embedded)",
+      "sha256": "36e5c104b0dd1d6cde29bcdc2b6bc3e728d9adea0f3bd79002d48bac7051b619",
+      "source_file": "source/textures/medf_cards.png",
+      "role": "base colour (sRGB) + alpha mask for medf_cards and medf_snow: crop tufts, canopy walls, weeds, sheaves, bushes, snow"
+    }
+  ],
+  "kit_budget_compliance": {
+    "balk_20m": "264 / 300 PASS",
+    "field_stone_pile": "194 / 300 PASS",
+    "headland_tile": "460 / 600 PASS",
+    "strip_barley_green": "2748 / 3500 PASS",
+    "strip_barley_ripe": "3168 / 3500 PASS",
+    "strip_barley_sown": "412 / 3500 PASS",
+    "strip_barley_stubble": "2626 / 3500 PASS",
+    "strip_fallow_grazed": "952 / 1500 PASS",
+    "strip_fallow_ploughed": "1324 / 1500 PASS",
+    "strip_fallow_weedy": "1372 / 1500 PASS",
+    "strip_oats_green": "2748 / 3500 PASS",
+    "strip_oats_ripe": "3168 / 3500 PASS",
+    "strip_oats_sown": "412 / 3500 PASS",
+    "strip_oats_stubble": "2626 / 3500 PASS",
+    "strip_rye_green": "472 / 3500 PASS",
+    "strip_rye_ripe": "3168 / 3500 PASS",
+    "strip_rye_sown": "412 / 3500 PASS",
+    "strip_rye_stubble": "2626 / 3500 PASS",
+    "strip_rye_tall": "2868 / 3500 PASS",
+    "strip_snow_overlay": "240 (no brief budget; extra overlay)",
+    "strip_wheat_green": "472 / 3500 PASS",
+    "strip_wheat_ripe": "3168 / 3500 PASS",
+    "strip_wheat_sown": "412 / 3500 PASS",
+    "strip_wheat_stubble": "2626 / 3500 PASS",
+    "strip_wheat_tall": "2868 / 3500 PASS",
+    "terrace_step_20m_high": "550 / 600 PASS",
+    "terrace_step_20m_low": "416 / 600 PASS"
+  },
+  "kit_extensions_used": [],
+  "kit_glb_total_bytes": 32933868,
+  "repeat_demo": {
+    "layout": "furlongs at z-offsets 0/-128/-256 (each 2 tiles = 120 m long, 8 m gap), 9 strips = 108 m wide",
+    "strip_tiles": 54,
+    "kit_mesh_instances": 56,
+    "kit_surfaces": 108,
+    "kit_triangles_instantiated": 124868,
+    "draw_calls_in_frame": 219,
+    "primitives_in_frame": 217240,
+    "note": "Godot 4.5.1 GL Compatibility, Apple M1 Pro, 1280x800, directional shadows on; draw calls and primitives include shadow passes and helper meshes. Evidence: checks/godot_render_report.json, previews/repeat_3x9x2.png"
+  },
+  "demo_layout": {
+    "village": {
+      "layout": "upper furlong y=1.2: x -37.5..36 (3 strips | balk 1.5 m | 3 strips), strips z -60..0; terrace_step_20m_high x4 z 0..5; fallow_grazed x6 z 5..65 y=0",
+      "kit_triangles_instantiated": 27170,
+      "draw_calls_in_frame_size25": 115,
+      "previews": [
+        "previews/village_size25.png",
+        "previews/village_size16.png",
+        "previews/village_size25_clean.png",
+        "previews/village_size16_clean.png"
+      ]
+    },
+    "three_course_overview": {
+      "layout": "3 furlongs x 6 strips (x -110.25..110.25), balks between, headland tiles at -Z ends (z -38..-30)",
+      "kit_triangles_instantiated": 51694,
+      "draw_calls_in_frame": 325,
+      "previews": [
+        "previews/overview_three_courses_top.png",
+        "previews/overview_three_courses_iso.png"
+      ]
+    }
+  },
+  "reference_ids": [
+    "MED-S1 pp. 9-10",
+    "MED-S3 rp. 3 (1606, later comparator)",
+    "MED-S4 pp. 54-55 (comparator)",
+    "MED-S5 pp. 8, 10",
+    "MED-L2 (cs Trojpolni system rev. 24759254, lead)",
+    "MA15",
+    "MA16",
+    "MA17",
+    "MA18 (visual comparators, not incorporated)"
+  ],
+  "fixture_hashes": {
+    "MED-PERSON-001 r001 models/person_med_a.glb (origin/art/med-person-001-r001 @ 5beb904c2a145c44c39bee2a62e7a7eb581e2d9d, PR #229 open)": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+    "MED-PERSON-001 r001 models/person_med_b.glb (same commit)": "afa9d0b9190995fd9cd3e719ea914a87998468239c018b4b49851caa0f7c5366",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (hash-checked only; not placed - MED-PERSON-001 used per batch rule)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "parts_and_uncertainties": [
+    "Strip, balk, terrace-step and furlong arrangement: E pattern (MED-S1 pp. 9-10); tile size, crown height, edge furrow, balk and headland forms are R at game scale.",
+    "Three-course rotation (winter corn / spring corn / fallow): L (MED-L2), lead to be confirmed; the state sets and seasonal timing are R.",
+    "Crops rye, wheat, oats, barley: E only via a later 1606 comparator (MED-S3 rp. 3) and the absence of millet in 14th-c. Kutna Hora (MED-S5 pp. 8, 10); proportions (rye main, wheat/barley minority) are R.",
+    "Plant heights, densities, colours, weeds (cornflower, corncockle, poppy, thistle) and stubble form: R.",
+    "Stooks and sheaves on stubble are stand-ins (node harvest_standin) until MED-HARVEST-001; hide that node when the harvest props are placed.",
+    "Manure-drop anchors only mark the near (farmstead) end (MED-S4 pp. 54-55 comparator); no dung heaps are modelled on the strips.",
+    "strip_snow_overlay is an extra model for winter (SNOW-001 compatible) and has no brief budget."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "visual_references_not_incorporated": [
+    "MA15 Field with mixed intercropping of oat and rye.jpg (W.carter, CC0, rev 1227470356)",
+    "MA16 Secale cereale sl2.jpg (Stefan.lefnaer, CC BY-SA 4.0, rev 1214542670)",
+    "MA17 Avena sativa, Haver rijp.jpg (Rasbak, CC BY-SA 3.0, rev 1081970033)",
+    "MA18 Skopirka207112119460 0008.jpg (Jan Pesta, CC BY-SA 4.0, rev 1048996123)"
+  ],
+  "deviations": [
+    "Tile is 12 x 60 m (brief's game scale) for E strips about 25-40 x 200-400 m; one village plot frontage corresponds to about 3 tiles side by side in the demo.",
+    "Villagers in previews are MED-PERSON-001 r001 (person_med_a / person_med_b, 1.70 m, draft PR #229) instead of PERSON r002, per the medieval batch rule to use MED-PERSON-001 once its PR exists.",
+    "No doubleSided materials at all: crop cards are single-sided outward-facing 3-quad clumps and back-to-back pairs (Godot flips normals on back faces of cull-disabled materials, which darkened up-biased card normals). double_sided_exceptions is empty everywhere.",
+    "Spring corn (oats, barley) has 4 states (sown, green, ripe, stubble) per the brief table; winter corn has 5 (sown, green, tall, ripe, stubble).",
+    "Extra model models/strip_snow_overlay.glb (winter overlay); not in the brief table.",
+    "Stubble states include a separate harvest_standin node (3 stooks + 6 sheaves) pending MED-HARVEST-001.",
+    "Terrain boxes, metre grids, labels and the dark underlay in seam views are preview helpers only, not part of any GLB.",
+    "Godot orthographic camera size is the vertical extent of the 1280x800 frame (size 25 / 16 m)."
+  ]
+}

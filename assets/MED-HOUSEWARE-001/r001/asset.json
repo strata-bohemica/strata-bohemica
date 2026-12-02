@@ -1,0 +1,1440 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-HOUSEWARE-001",
+ "revision": "r001",
+ "brief": "art/briefs/medieval-batch2/MED-HOUSEWARE-001.md + art/briefs/medieval-batch2/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (procedural Blender generator written for this job)",
+ "actual_agent_model": "Copilot CLI reports claude-opus-5.5; not independently verifiable from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, re-import check, determinism rebuild)",
+  "Khronos glTF Blender I/O v5.2.41 (bundled)",
+  "Godot Engine 4.5.1-stable (official) (import + GPU captures, gl_compatibility / opengl3, Apple M1 Pro)",
+  "Python 3 + NumPy (independent GLB parser, contact/IK evaluator), Pillow (atlas)",
+  "FFmpeg (GIF/MP4 of Godot frames)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "base centre on the floor (y = 0) for every model; yoke_pails: wearer floor point (Carried) — the Resting state sits on the same floor plane",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "Composite kit: null per the batch rule; no measured source for any of these objects. Sizes are R; the measured export sizes are in models[].export_bounds_m.",
+ "label": "Household goods around 1320 — reconstruction; cast metal cauldrons were rare and belonged to wealthier homes.",
+ "notes": [
+  "cauldron_cast_tripod is gated: better_off_household ('better-off household / priest's house'); it is excluded from the default set and its budget total.",
+  "States are mutually exclusive mesh nodes under the root; Godot's default import shows all of them, so the adapter must hide the inactive ones (bucket Full = Body + Full_water; chest Body + Lid_Closed or Lid_Open; trough Default = Body + Dough, Empty = Body; yoke node groups Carried / Resting). The only open-edge parts are the up-facing opaque liquid discs (bucket Full_water, the lamp oil surface inside Body, the yoke pail water).",
+  "Bucket head carry (R adapter, after the POT-001 r002 rule): bucket.transform under PERSON carry_anchor = T(0, 0.02, 0) x inverse(carry_point); carry_point = (0.073, 0, 0); carry_anchor unchanged.",
+  "Back basket (R adapter; r002 has no back node): BoneAttachment3D(chest) > back_carry = inverse(chest rest, person space) x T(0, 0.83, -0.275) > basket_back.",
+  "Yoke Carried: identity at the wearer floor point on the PERSON r002 rest pose plus two-bone IK arm rotations (checks/yoke_pose_r002.json); no carry clip exists for the yoke.",
+  "Person fixture: PERSON-001 r002 as a labelled rig/scale stand-in ('appearance pending MED-PERSON-001'); MED-PERSON-001 is unmerged (PR #229).",
+  "MED-FARMHOUSE-001 (PR #228) and MED-POTTERY-001 (PR #230) are unmerged: the main interior still uses a labelled floor patch; extra previews use read-only copies of their GLBs, labelled preview only."
+ ],
+ "models": [
+  {
+   "file": "models/barrel_small.glb",
+   "role": "small barrel with wooden hoops and a head",
+   "triangles": 320,
+   "triangles_all_nodes": 320,
+   "triangles_per_state": {
+    "Default": 320
+   },
+   "triangle_budget_per_state": 350,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.4154,
+    "height": 0.6,
+    "depth": 0.4257,
+    "min": [
+     -0.2077,
+     0.0,
+     -0.2077
+    ],
+    "max": [
+     0.2077,
+     0.6,
+     0.218
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.4153,
+     0.6,
+     0.4257
+    ]
+   },
+   "root_node": "BARREL_SMALL",
+   "root_transform": "identity",
+   "anchors": {
+    "carry_point": [
+     0.0,
+     0.3,
+     0.0
+    ],
+    "label_anchor": [
+     0.0,
+     0.72,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 154284,
+   "sha256": "c1f91e221225fe20547b90d902645d54f0a7e1b84038ae55b134185bf29ebf6b",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 320,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 320
+  },
+  {
+   "file": "models/basket_back.glb",
+   "role": "wicker back basket with straps (market and field); worn via the back-carry adapter",
+   "triangles": 260,
+   "triangles_all_nodes": 260,
+   "triangles_per_state": {
+    "Default": 260
+   },
+   "triangle_budget_per_state": 300,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.468,
+    "height": 0.6667,
+    "depth": 0.6825,
+    "min": [
+     -0.234,
+     0.0,
+     -0.269
+    ],
+    "max": [
+     0.234,
+     0.6667,
+     0.4135
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.4679,
+     0.6667,
+     0.6825
+    ]
+   },
+   "root_node": "BASKET_BACK",
+   "root_transform": "identity",
+   "anchors": {
+    "carry_point": [
+     0.0,
+     0.32,
+     0.12
+    ],
+    "label_anchor": [
+     0.0,
+     0.8,
+     -0.07
+    ],
+    "shoulder": [
+     0.0,
+     0.658,
+     0.255
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 153172,
+   "sha256": "86c6d8429b68930a2abc0fd8c68236c64811d9bcecf97f9ffa079df355f4a8f1",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 260,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 260
+  },
+  {
+   "file": "models/basket_round.glb",
+   "role": "round wicker basket with handle",
+   "triangles": 232,
+   "triangles_all_nodes": 232,
+   "triangles_per_state": {
+    "Default": 232
+   },
+   "triangle_budget_per_state": 300,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.396,
+    "height": 0.4278,
+    "depth": 0.396,
+    "min": [
+     -0.198,
+     0.0,
+     -0.198
+    ],
+    "max": [
+     0.198,
+     0.4278,
+     0.198
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.396,
+     0.4278,
+     0.396
+    ]
+   },
+   "root_node": "BASKET_ROUND",
+   "root_transform": "identity",
+   "anchors": {
+    "carry_point": [
+     0.0,
+     0.42,
+     0.0
+    ],
+    "grip": [
+     0.0,
+     0.42,
+     0.0
+    ],
+    "label_anchor": [
+     0.0,
+     0.55,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 150320,
+   "sha256": "49646638db12a6f660ab8fb1a3bbda13d9027a477261cb91ab6ce3b63604f2c4",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 232,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 232
+  },
+  {
+   "file": "models/bowl_wood_set.glb",
+   "role": "three turned wooden bowls, two spoons, a ladle",
+   "triangles": 298,
+   "triangles_all_nodes": 298,
+   "triangles_per_state": {
+    "Default": 298
+   },
+   "triangle_budget_per_state": 300,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.7869,
+    "height": 0.085,
+    "depth": 0.5325,
+    "min": [
+     -0.317,
+     0.0,
+     -0.2364
+    ],
+    "max": [
+     0.4699,
+     0.085,
+     0.2961
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.7869,
+     0.085,
+     0.5325
+    ]
+   },
+   "root_node": "BOWL_WOOD_SET",
+   "root_transform": "identity",
+   "anchors": {
+    "bowl_large": [
+     -0.2,
+     0.085,
+     0.02
+    ],
+    "bowl_medium": [
+     0.08,
+     0.065,
+     -0.06
+    ],
+    "bowl_small": [
+     0.29,
+     0.05,
+     0.06
+    ],
+    "label_anchor": [
+     0.0,
+     0.25,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 155500,
+   "sha256": "635e1cc683e438e035aa585716905b7b8673a77a167719a5e7dd34bdcc94637f",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 298,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 298
+  },
+  {
+   "file": "models/bucket_coopered.glb",
+   "role": "coopered stave bucket, two wooden hoops, rope bail; states Empty / Full (opaque water disc); carry bucket for WATERCARRY-001",
+   "triangles": 278,
+   "triangles_all_nodes": 278,
+   "triangles_per_state": {
+    "Empty": 268,
+    "Full": 278
+   },
+   "triangle_budget_per_state": 300,
+   "budget_ok": true,
+   "default_state": "Empty",
+   "states": {
+    "Empty": [
+     "Body"
+    ],
+    "Full": [
+     "Body",
+     "Full_water"
+    ]
+   },
+   "materials": 2,
+   "material_names": [
+    "HW_organic",
+    "HW_wet"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.302,
+    "height": 0.4443,
+    "depth": 0.282,
+    "min": [
+     -0.151,
+     0.0,
+     -0.141
+    ],
+    "max": [
+     0.151,
+     0.4443,
+     0.141
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Empty": [
+     0.302,
+     0.4443,
+     0.2821
+    ],
+    "Full": [
+     0.302,
+     0.4443,
+     0.2821
+    ]
+   },
+   "root_node": "BUCKET_COOPERED",
+   "root_transform": "identity",
+   "anchors": {
+    "bail": [
+     0.0,
+     0.44,
+     0.0
+    ],
+    "carry_point": [
+     0.073,
+     0.0,
+     0.0
+    ],
+    "grip": [
+     0.137,
+     0.17,
+     0.0
+    ],
+    "label_anchor": [
+     0.0,
+     0.56,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 154536,
+   "sha256": "d00c6d05b66f6817612abc87f6a236d2f720e10045058ecce292e8b9818d22dc",
+   "open_edge_components": [
+    {
+     "node": "Full_water",
+     "triangles": 10,
+     "closed": false,
+     "signed_volume_m3": 0.0033535,
+     "area_weighted_normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 278,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 278
+  },
+  {
+   "file": "models/cauldron_cast_tripod.glb",
+   "role": "GATED variant 'better-off household / priest's house': cast copper-alloy cauldron on three faceted legs",
+   "triangles": 380,
+   "triangles_all_nodes": 380,
+   "triangles_per_state": {
+    "Default": 380
+   },
+   "triangle_budget_per_state": 400,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_metal"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.4292,
+    "height": 0.421,
+    "depth": 0.3611,
+    "min": [
+     -0.2146,
+     0.0,
+     -0.1811
+    ],
+    "max": [
+     0.2146,
+     0.421,
+     0.18
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.4293,
+     0.421,
+     0.3611
+    ]
+   },
+   "root_node": "CAULDRON_CAST_TRIPOD",
+   "root_transform": "identity",
+   "anchors": {
+    "fire_hook": [
+     0.0,
+     0.41,
+     0.0
+    ],
+    "label_anchor": [
+     0.0,
+     0.6,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 157128,
+   "sha256": "cbe604bc1c26023cac3879735db999035a1052a6537ba2f13537517c2cb172b8",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 380,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 380,
+   "gated": "better_off_household",
+   "gated_label": "better-off household / priest's house"
+  },
+  {
+   "file": "models/chest_plank.glb",
+   "role": "plank chest, iron straps and hasp, no lock face detail; states Closed / Open (lid -100 deg about lid_hinge)",
+   "triangles": 204,
+   "triangles_all_nodes": 276,
+   "triangles_per_state": {
+    "Closed": 204,
+    "Open": 204
+   },
+   "triangle_budget_per_state": 350,
+   "budget_ok": true,
+   "default_state": "Closed",
+   "states": {
+    "Closed": [
+     "Body",
+     "Lid_Closed"
+    ],
+    "Open": [
+     "Body",
+     "Lid_Open"
+    ]
+   },
+   "materials": 2,
+   "material_names": [
+    "HW_organic",
+    "HW_metal"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.92,
+    "height": 1.0319,
+    "depth": 0.5992,
+    "min": [
+     -0.46,
+     0.0,
+     -0.3522
+    ],
+    "max": [
+     0.46,
+     1.0319,
+     0.247
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Closed": [
+     0.92,
+     0.59,
+     0.482
+    ],
+    "Open": [
+     0.92,
+     1.0319,
+     0.5942
+    ]
+   },
+   "root_node": "CHEST_PLANK",
+   "root_transform": "identity",
+   "anchors": {
+    "hasp": [
+     0.0,
+     0.5,
+     0.25
+    ],
+    "label_anchor": [
+     0.0,
+     0.8,
+     0.0
+    ],
+    "lid_hinge": [
+     0.0,
+     0.55,
+     -0.23
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 164128,
+   "sha256": "b539e12775f63938c3e52ce9699555053bc503ad7401aa635275e9db076c8a4a",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 276,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 276
+  },
+  {
+   "file": "models/lamp_clay.glb",
+   "role": "small clay oil lamp/bowl with wick (R)",
+   "triangles": 96,
+   "triangles_all_nodes": 96,
+   "triangles_per_state": {
+    "Default": 96
+   },
+   "triangle_budget_per_state": 100,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 2,
+   "material_names": [
+    "HW_organic",
+    "HW_wet"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.1,
+    "height": 0.0434,
+    "depth": 0.12,
+    "min": [
+     -0.05,
+     0.0,
+     -0.05
+    ],
+    "max": [
+     0.05,
+     0.0434,
+     0.07
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.1,
+     0.0434,
+     0.12
+    ]
+   },
+   "root_node": "LAMP_CLAY",
+   "root_transform": "identity",
+   "anchors": {
+    "label_anchor": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "wick_tip": [
+     0.0,
+     0.044,
+     0.068
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 146332,
+   "sha256": "1cfc016e5c64d0649b37760ed8d6ff2104a025447c12d2a9f1bd9bb6ce070d9f",
+   "open_edge_components": [
+    {
+     "node": "Body",
+     "triangles": 6,
+     "closed": false,
+     "signed_volume_m3": 3.62e-05,
+     "area_weighted_normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 96,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 96
+  },
+  {
+   "file": "models/pothook_trivet.glb",
+   "role": "iron pot hook for the oven mouth and an iron trivet",
+   "triangles": 148,
+   "triangles_all_nodes": 148,
+   "triangles_per_state": {
+    "Default": 148
+   },
+   "triangle_budget_per_state": 200,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_metal"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.9708,
+    "height": 0.138,
+    "depth": 0.4924,
+    "min": [
+     -0.4648,
+     0.0,
+     -0.1169
+    ],
+    "max": [
+     0.506,
+     0.138,
+     0.3755
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.9708,
+     0.138,
+     0.4924
+    ]
+   },
+   "root_node": "POTHOOK_TRIVET",
+   "root_transform": "identity",
+   "anchors": {
+    "fire_hook": [
+     0.46,
+     0.0365,
+     0.37
+    ],
+    "grip": [
+     -0.43,
+     0.0065,
+     0.295
+    ],
+    "label_anchor": [
+     0.0,
+     0.4,
+     0.15
+    ],
+    "trivet_seat": [
+     0.0,
+     0.138,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 150216,
+   "sha256": "e4b7909e97969158416a6d9c2179a30f17589f62a8bec83290459bb182446ced",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 148,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 148
+  },
+  {
+   "file": "models/trough_kneading.glb",
+   "role": "hewn kneading trough on a trestle (R); states Default (dough lump) / Empty",
+   "triangles": 208,
+   "triangles_all_nodes": 208,
+   "triangles_per_state": {
+    "Default": 208,
+    "Empty": 176
+   },
+   "triangle_budget_per_state": 300,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {
+    "Default": [
+     "Body",
+     "Dough"
+    ],
+    "Empty": [
+     "Body"
+    ]
+   },
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.0,
+    "height": 0.8,
+    "depth": 0.5,
+    "min": [
+     -0.5,
+     0.0,
+     -0.25
+    ],
+    "max": [
+     0.5,
+     0.8,
+     0.25
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "Empty": [
+     1.0,
+     0.8,
+     0.5
+    ]
+   },
+   "root_node": "TROUGH_KNEADING",
+   "root_transform": "identity",
+   "anchors": {
+    "label_anchor": [
+     0.0,
+     1.05,
+     0.0
+    ],
+    "work_point": [
+     0.0,
+     0.8,
+     0.3
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 153672,
+   "sha256": "765635fba5aef287897ea7121e4bd9a2b609f92328177a26cdef2bcb3e058d9f",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 208,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 208
+  },
+  {
+   "file": "models/tub_coopered.glb",
+   "role": "low coopered washtub with two lug handles",
+   "triangles": 272,
+   "triangles_all_nodes": 272,
+   "triangles_per_state": {
+    "Default": 272
+   },
+   "triangle_budget_per_state": 300,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.598,
+    "height": 0.37,
+    "depth": 0.5792,
+    "min": [
+     -0.299,
+     0.0,
+     -0.2896
+    ],
+    "max": [
+     0.299,
+     0.37,
+     0.2896
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.598,
+     0.37,
+     0.5791
+    ]
+   },
+   "root_node": "TUB_COOPERED",
+   "root_transform": "identity",
+   "anchors": {
+    "grip_L": [
+     0.3,
+     0.33,
+     0.0
+    ],
+    "grip_R": [
+     -0.3,
+     0.33,
+     0.0
+    ],
+    "label_anchor": [
+     0.0,
+     0.5,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 152956,
+   "sha256": "8200ddc4631c76e8717c9d1a3fbb25d52bb079114fbddff73ded7def3a086ed9",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 272,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 272
+  },
+  {
+   "file": "models/winnowing_basket.glb",
+   "role": "shallow two-handled winnowing basket (R); for MED-HARVEST-001 threshing",
+   "triangles": 236,
+   "triangles_all_nodes": 236,
+   "triangles_per_state": {
+    "Default": 236
+   },
+   "triangle_budget_per_state": 250,
+   "budget_ok": true,
+   "default_state": "Default",
+   "states": {},
+   "materials": 1,
+   "material_names": [
+    "HW_organic"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.7098,
+    "height": 0.2757,
+    "depth": 0.5941,
+    "min": [
+     -0.3549,
+     0.0,
+     -0.32
+    ],
+    "max": [
+     0.3549,
+     0.2757,
+     0.2741
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Default": [
+     0.7098,
+     0.2757,
+     0.5941
+    ]
+   },
+   "root_node": "WINNOWING_BASKET",
+   "root_transform": "identity",
+   "anchors": {
+    "grip_L": [
+     0.34001,
+     0.2119,
+     -0.162
+    ],
+    "grip_R": [
+     -0.34001,
+     0.2119,
+     -0.162
+    ],
+    "label_anchor": [
+     0.0,
+     0.46,
+     0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 150360,
+   "sha256": "002061e2374d0276a16b397870e305e85b076e88a1543612b6ac1c238224a268",
+   "open_edge_components": [],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 236,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 236
+  },
+  {
+   "file": "models/yoke_pails.glb",
+   "role": "shoulder yoke with two pails (R); states Carried (worn, origin = wearer floor point) / Resting (on the floor)",
+   "triangles": 368,
+   "triangles_all_nodes": 736,
+   "triangles_per_state": {
+    "Carried": 368,
+    "Resting": 368
+   },
+   "triangle_budget_per_state": 400,
+   "budget_ok": true,
+   "default_state": "Carried",
+   "states": {
+    "Carried": [
+     "Carried"
+    ],
+    "Resting": [
+     "Resting"
+    ]
+   },
+   "materials": 2,
+   "material_names": [
+    "HW_organic",
+    "HW_wet"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.164,
+    "height": 1.53,
+    "depth": 0.565,
+    "min": [
+     -0.582,
+     0.0,
+     -0.1625
+    ],
+    "max": [
+     0.582,
+     1.53,
+     0.4025
+    ],
+    "note": "all mesh nodes (every state)"
+   },
+   "state_size_m": {
+    "Carried": [
+     1.164,
+     1.23,
+     0.2335
+    ],
+    "Resting": [
+     1.164,
+     0.3335,
+     0.5635
+    ]
+   },
+   "root_node": "YOKE_PAILS",
+   "root_transform": "identity",
+   "anchors": {
+    "carry_point": [
+     0.0,
+     1.455,
+     -0.045
+    ],
+    "grip_L": [
+     0.46,
+     1.0,
+     -0.045
+    ],
+    "grip_R": [
+     -0.46,
+     1.0,
+     -0.045
+    ],
+    "label_anchor": [
+     0.0,
+     1.85,
+     0.0
+    ],
+    "shoulder": [
+     0.0,
+     1.455,
+     -0.045
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "file_bytes": 176916,
+   "sha256": "fd54eff6c7227bea2b686b613362ea3621a70634d7332959cbd729ccef04f77e",
+   "open_edge_components": [
+    {
+     "node": "Carried",
+     "triangles": 8,
+     "closed": false,
+     "signed_volume_m3": 0.0057516,
+     "area_weighted_normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "node": "Carried",
+     "triangles": 8,
+     "closed": false,
+     "signed_volume_m3": 0.0057516,
+     "area_weighted_normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "node": "Resting",
+     "triangles": 8,
+     "closed": false,
+     "signed_volume_m3": 0.0024012,
+     "area_weighted_normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "node": "Resting",
+     "triangles": 8,
+     "closed": false,
+     "signed_volume_m3": 0.0024012,
+     "area_weighted_normal": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "godot_import": {
+    "root_class": "Node3D",
+    "triangles_all_mesh_nodes": 736,
+    "cull_modes": [
+     "CULL_BACK"
+    ],
+    "transparency": [
+     0
+    ]
+   },
+   "blender_reimport_triangles_all_mesh_objects": 736
+  }
+ ],
+ "kit_totals": {
+  "default_set_excluding_gated_cauldron": [
+   "barrel_small",
+   "basket_back",
+   "basket_round",
+   "bowl_wood_set",
+   "bucket_coopered",
+   "chest_plank",
+   "lamp_clay",
+   "pothook_trivet",
+   "trough_kneading",
+   "tub_coopered",
+   "winnowing_basket",
+   "yoke_pails"
+  ],
+  "triangles_default_states": 2910,
+  "triangles_max_state_each": 2920,
+  "triangles_all_nodes_all_states": 3360,
+  "brief_limit_default_set": 4000,
+  "within_limit": true,
+  "gated_cauldron_triangles": 380,
+  "instancing_demo": {
+   "instances": 48,
+   "note": "sum over visible MeshInstance3D surfaces of 48 instantiated GLB scenes (4 x 12 default-set models, default states)",
+   "per_model_default_state": {
+    "barrel_small.glb": 320,
+    "basket_back.glb": 260,
+    "basket_round.glb": 232,
+    "bowl_wood_set.glb": 298,
+    "bucket_coopered.glb": 268,
+    "chest_plank.glb": 204,
+    "lamp_clay.glb": 96,
+    "pothook_trivet.glb": 148,
+    "trough_kneading.glb": 208,
+    "tub_coopered.glb": 272,
+    "winnowing_basket.glb": 236,
+    "yoke_pails.glb": 368
+   },
+   "visible_triangles_sum": 11640
+  }
+ },
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "HW_metal",
+  "HW_organic",
+  "HW_wet"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "houseware_atlas",
+   "width": 512,
+   "height": 512,
+   "format": "image/png",
+   "sha256": "2b1f42d2360a2113e0da5e70309aaed0eb292d2134cca497c9a723a316f43496",
+   "embedded": true,
+   "role": "base colour (sRGB) atlas",
+   "source": "source/textures/houseware_atlas.png (procedural, source/make_atlas.py)"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_true_materials": [],
+ "alpha_mode_not_opaque_materials": [],
+ "reference_ids": [
+  "MED-B3 p. 115",
+  "MED-B2 pp. 628, 630",
+  "research A §3.4 (requests)",
+  "research B §4.6"
+ ],
+ "fixture_hashes": {
+  "art/briefs/medieval-batch2/MED-HOUSEWARE-001.md": "29897774924daa2f25c46c8b472705022c56b3b5e840c86b1f76903afa634fd5",
+  "art/briefs/medieval-batch2/README.md": "e3da8d5e5050717266739536af9582fd4c72fdffca180df84e391cd745a65094",
+  "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+  "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+  "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+  "content/research/medieval/people-crafts.md": "52f8f20abc1081a901acfee54e85a54a4a5f57ed717ccc9b6a8435d8c9797240",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "preview-only copy: farmhouse_three_part_roofoff.glb (origin/art/med-farmhouse-001-r001 @ b4675ac, PR #228)": "5cc24094bca1b981167130fe5d5129333e85c2915e17cffbe0bae9a0d820cf04",
+  "preview-only copy: shelf_set_med.glb (origin/art/med-pottery-001-r001 @ 562110e, PR #230)": "82833d5ede5544e6c3a5690a9b025de6bf75ab6ad5daa254af582ae9727cd2b4"
+ },
+ "parts_and_uncertainties": [
+  "E: a massive faceted copper-alloy foot/handle (606 g) from Suchomasty probably from a cast three-legged cauldron or pan; such vessels served a higher social environment; few Czech medieval finds (MED-B3 p. 115) -> gated cauldron only.",
+  "E: a wooden barrel lid among 14th-century finds in a town pit, Ceske Budejovice (MED-B2 p. 630) -> barrel head (form R).",
+  "E: graphite storage jars and bell lids around 1300 (MED-B2 p. 628) belong to MED-POTTERY-001; not modelled here.",
+  "E: research A requests a winnowing basket (MED-HARVEST-001) and a medieval vessel (WATERCARRY-001).",
+  "R: every form, size, hoop count, wicker pattern, colour, the trough trestle, the lamp, the yoke, the pot-hook rod length; how many of each a household owns.",
+  "F: ownership and placement in the household.",
+  "Open: no Bohemian village wooden vessel or basket was inspected."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "Interior still: MED-FARMHOUSE-001 not merged -> labelled floor patch with preview walls/bench/hearth block; extra stills dress the unmerged farmhouse and shelf copies (preview only, not shipped).",
+  "Person: PERSON r002 stand-in (MED-PERSON-001 unmerged).",
+  "Back basket: r002 has no back node; the adapter hangs it from BoneAttachment3D(chest). Strap/armpit contact is -3 to -7 mm on r002 (fixture arm already touches the torso there); see checks/contact.json.",
+  "Yoke: posed still on the r002 rest pose with computed arm rotations, not a clip.",
+  "Anchors grip_L / grip_R use '_' (Godot replaces '.' in node names)."
+ ]
+}

@@ -1,0 +1,1400 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-HORSE-001",
+ "revision": "r001",
+ "brief": "art/briefs/medieval-batch1/MED-HORSE-001.md (High medieval batch 1 proposal, not a frozen pack), under art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+ "status": "submitted",
+ "author": "GitHub Copilot CLI agent (3D modeller slot), detached run for job MED-HORSE-001",
+ "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5) via GitHub Copilot CLI 1.0.108",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF exporter, re-import check)",
+  "Python 3 + numpy (independent GLB inspector, paired-clip, tack-clearance and parity checks)",
+  "Godot 4.5.1 (headless import + real GPU captures, Compatibility / OpenGL 3)",
+  "Pillow + ffmpeg (preview composition, GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "every GLB: scene root identity at (0,0,0) = floor point between the hooves / feet; harness GLBs share the adult rig origin (collar) or the horse `bridle` node frame (bridle)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "design_dimensions_m": {
+  "mare_gelding_withers": 1.4,
+  "foal_withers": 0.95,
+  "team_pair_offset_lateral": 0.9,
+  "note": "R (reconstruction / game fit); no Bohemian high-medieval horse size was found in any source read"
+ },
+ "label": "Farm horses — size and harness are reconstruction; mares and a foal are listed in a later village inventory",
+ "models": [
+  {
+   "file": "models/horse_mare.glb",
+   "role": "sturdy medieval farm mare, withers 1.40 m (R), bay coat (atlas column 0), short thick neck, heavy head, light feathering, unshod, small udder; rigged (ANIMAL-001 / LT-HORSE-001 bone scheme, 20 bones); 10 in-place clips; origin on the floor between the hooves, +Z front",
+   "triangles": 2650,
+   "triangle_budget": 4500,
+   "vertices": 1651,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "HORSE_MED_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    "horse_med_atlas 512x256 (embedded PNG, sha256 f4b29d0bb45e0236)"
+   ],
+   "export_bounds_m": {
+    "width": 0.6369,
+    "height": 1.6985,
+    "depth": 2.4508,
+    "min": [
+     -0.3184,
+     0.0,
+     -1.0351
+    ],
+    "max": [
+     0.3184,
+     1.6985,
+     1.4157
+    ],
+    "note": "rest/bind pose, glTF metres, X = width, Y = height, Z = depth (+Z front)"
+   },
+   "triangles_per_mesh_node": {
+    "mare_body": 2650
+   },
+   "skin_joints": 20,
+   "anchors": {
+    "ground_center": {
+     "parent": "mare_rig",
+     "rest_world_position_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "mare_rig",
+     "rest_world_position_m": [
+      0.0,
+      2.0091,
+      0.2652
+     ]
+    },
+    "bridle": {
+     "parent": "head",
+     "rest_world_position_m": [
+      0.0,
+      1.5196,
+      1.0161
+     ]
+    },
+    "lead_rope_end": {
+     "parent": "head",
+     "rest_world_position_m": [
+      0.4,
+      0.9744,
+      1.0047
+     ]
+    },
+    "mouth": {
+     "parent": "head",
+     "rest_world_position_m": [
+      0.0,
+      1.0519,
+      1.363
+     ]
+    },
+    "collar": {
+     "parent": "spine2",
+     "rest_world_position_m": [
+      0.0,
+      1.1398,
+      0.6581
+     ]
+    },
+    "trace_L": {
+     "parent": "pelvis",
+     "rest_world_position_m": [
+      0.36,
+      0.66,
+      -1.3
+     ]
+    },
+    "trace_R": {
+     "parent": "pelvis",
+     "rest_world_position_m": [
+      -0.36,
+      0.66,
+      -1.3
+     ]
+    },
+    "stall_root": {
+     "parent": "mare_rig",
+     "rest_world_position_m": [
+      0.0,
+      0.0,
+      -0.1356
+     ]
+    },
+    "team_pair_offset": {
+     "parent": "mare_rig",
+     "rest_world_position_m": [
+      -0.9,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "drink",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "drink",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.13,
+     "behaviour": "neck stretched down, muzzle 0.13 m BELOW the hoof plane (water below a bank edge), three sips; synchronised with person_horse water_horse",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": 0.0,
+      "HL": -0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": -0.13
+    },
+    {
+     "name": "eat_manger",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "eat_manger",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "stands at stall_root, muzzle in manger_1 of MED-BARN-001 stable_leanto (fit checked in Godot), chewing",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": -0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.68999
+    },
+    {
+     "name": "graze_loop",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "graze",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "head down, muzzle 12 mm above y=0, nibbling with slow head sweep (Godot imports it as `graze`)",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": 0.0,
+      "HL": -0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.012
+    },
+    {
+     "name": "harness_stand",
+     "duration_s": 6.0,
+     "fps": 30,
+     "keys_per_channel": 181,
+     "loop_mode_intended": "once",
+     "godot_imported_name": "harness_stand",
+     "godot_loop_mode": 0,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "6 s, play once: patient stand for harnessing; head lowered for the collar (1.0-2.4 s), then raised; paired with person_horse harness_collar",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.63786
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "idle",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "stand, weight sway, breathing, ear/head turn, tail swish; hooves planted",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": -0.0,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.99989
+    },
+    {
+     "name": "pull_walk",
+     "duration_s": 1.6,
+     "fps": 30,
+     "keys_per_channel": 49,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "pull_walk",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00029,
+     "behaviour": "in-place walk leaning into the collar, head lowered, shorter stride, authored 0.8 m/s (teams; trace_L/R carry the draught)",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.794,
+      "FR": -0.794,
+      "HL": -0.794,
+      "HR": -0.794
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.69222
+    },
+    {
+     "name": "stand_rest",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys_per_channel": 121,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "stand_rest",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "standing rest, right hind hoof cocked on its toe, hip dropped, head low; the mare's half of the suckle pair",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.79057
+    },
+    {
+     "name": "tail_swish",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "tail_swish",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "standing, vigorous tail swishes (flies), skin twitch of the head/neck",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": -0.0,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 1.03684
+    },
+    {
+     "name": "trot",
+     "duration_s": 0.7,
+     "fps": 30,
+     "keys_per_channel": 22,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "trot",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00057,
+     "behaviour": "in-place 2-beat diagonal trot, 0.7 s loop, authored 3.0 m/s; stance hooves within 12 mm of the floor",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -2.976,
+      "FR": -2.978,
+      "HL": -2.966,
+      "HR": -2.96
+     },
+     "contact_threshold_m": 0.012,
+     "muzzle_min_y_m": 0.9799
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.4,
+     "fps": 30,
+     "keys_per_channel": 43,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "walk",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00024,
+     "behaviour": "in-place 4-beat walk, 1.4 s loop (one cycle), authored 0.9 m/s; synchronised with person_horse lead_horse",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.894,
+      "FR": -0.894,
+      "HL": -0.894,
+      "HR": -0.894
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.92414
+    }
+   ],
+   "double_sided_exceptions": [],
+   "godot_import": {
+    "imported": true,
+    "all_surfaces_cull_back": true
+   },
+   "coat_atlas_column": 0
+  },
+  {
+   "file": "models/horse_gelding.glb",
+   "role": "same rig, clips and anchors as the mare, gelding proportions (heavier neck/crest, no udder, sheath), chestnut coat (atlas column 1)",
+   "triangles": 2650,
+   "triangle_budget": 4500,
+   "vertices": 1651,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "HORSE_MED_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    "horse_med_atlas 512x256 (embedded PNG, sha256 f4b29d0bb45e0236)"
+   ],
+   "export_bounds_m": {
+    "width": 0.6369,
+    "height": 1.6985,
+    "depth": 2.4508,
+    "min": [
+     -0.3184,
+     0.0,
+     -1.0351
+    ],
+    "max": [
+     0.3184,
+     1.6985,
+     1.4157
+    ],
+    "note": "rest/bind pose, glTF metres, X = width, Y = height, Z = depth (+Z front)"
+   },
+   "triangles_per_mesh_node": {
+    "gelding_body": 2650
+   },
+   "skin_joints": 20,
+   "anchors": {
+    "bridle": {
+     "parent": "head",
+     "rest_world_position_m": [
+      0.0,
+      1.5196,
+      1.0161
+     ]
+    },
+    "lead_rope_end": {
+     "parent": "head",
+     "rest_world_position_m": [
+      0.4,
+      0.9744,
+      1.0047
+     ]
+    },
+    "mouth": {
+     "parent": "head",
+     "rest_world_position_m": [
+      0.0,
+      1.0519,
+      1.363
+     ]
+    },
+    "collar": {
+     "parent": "spine2",
+     "rest_world_position_m": [
+      0.0,
+      1.1398,
+      0.6581
+     ]
+    },
+    "trace_L": {
+     "parent": "pelvis",
+     "rest_world_position_m": [
+      0.36,
+      0.66,
+      -1.3
+     ]
+    },
+    "trace_R": {
+     "parent": "pelvis",
+     "rest_world_position_m": [
+      -0.36,
+      0.66,
+      -1.3
+     ]
+    },
+    "ground_center": {
+     "parent": "gelding_rig",
+     "rest_world_position_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "gelding_rig",
+     "rest_world_position_m": [
+      0.0,
+      2.0091,
+      0.2652
+     ]
+    },
+    "stall_root": {
+     "parent": "gelding_rig",
+     "rest_world_position_m": [
+      0.0,
+      0.0,
+      -0.1356
+     ]
+    },
+    "team_pair_offset": {
+     "parent": "gelding_rig",
+     "rest_world_position_m": [
+      -0.9,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "drink",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "drink",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.13,
+     "behaviour": "neck stretched down, muzzle 0.13 m BELOW the hoof plane (water below a bank edge), three sips; synchronised with person_horse water_horse",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": 0.0,
+      "HL": -0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": -0.13
+    },
+    {
+     "name": "eat_manger",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "eat_manger",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "stands at stall_root, muzzle in manger_1 of MED-BARN-001 stable_leanto (fit checked in Godot), chewing",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": -0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.68999
+    },
+    {
+     "name": "graze_loop",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "graze",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "head down, muzzle 12 mm above y=0, nibbling with slow head sweep (Godot imports it as `graze`)",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": 0.0,
+      "HL": -0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.012
+    },
+    {
+     "name": "harness_stand",
+     "duration_s": 6.0,
+     "fps": 30,
+     "keys_per_channel": 181,
+     "loop_mode_intended": "once",
+     "godot_imported_name": "harness_stand",
+     "godot_loop_mode": 0,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "6 s, play once: patient stand for harnessing; head lowered for the collar (1.0-2.4 s), then raised; paired with person_horse harness_collar",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.63786
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "idle",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "stand, weight sway, breathing, ear/head turn, tail swish; hooves planted",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": -0.0,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.99989
+    },
+    {
+     "name": "pull_walk",
+     "duration_s": 1.6,
+     "fps": 30,
+     "keys_per_channel": 49,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "pull_walk",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00029,
+     "behaviour": "in-place walk leaning into the collar, head lowered, shorter stride, authored 0.8 m/s (teams; trace_L/R carry the draught)",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.794,
+      "FR": -0.794,
+      "HL": -0.794,
+      "HR": -0.794
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.69222
+    },
+    {
+     "name": "stand_rest",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys_per_channel": 121,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "stand_rest",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "standing rest, right hind hoof cocked on its toe, hip dropped, head low; the mare's half of the suckle pair",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.79057
+    },
+    {
+     "name": "tail_swish",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "tail_swish",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "standing, vigorous tail swishes (flies), skin twitch of the head/neck",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.0,
+      "FR": -0.0,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 1.03684
+    },
+    {
+     "name": "trot",
+     "duration_s": 0.7,
+     "fps": 30,
+     "keys_per_channel": 22,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "trot",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00057,
+     "behaviour": "in-place 2-beat diagonal trot, 0.7 s loop, authored 3.0 m/s; stance hooves within 12 mm of the floor",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -2.976,
+      "FR": -2.978,
+      "HL": -2.966,
+      "HR": -2.96
+     },
+     "contact_threshold_m": 0.012,
+     "muzzle_min_y_m": 0.9799
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.4,
+     "fps": 30,
+     "keys_per_channel": 43,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "walk",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00024,
+     "behaviour": "in-place 4-beat walk, 1.4 s loop (one cycle), authored 0.9 m/s; synchronised with person_horse lead_horse",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.894,
+      "FR": -0.894,
+      "HL": -0.894,
+      "HR": -0.894
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.92414
+    }
+   ],
+   "double_sided_exceptions": [],
+   "godot_import": {
+    "imported": true,
+    "all_surfaces_cull_back": true
+   },
+   "coat_atlas_column": 1
+  },
+  {
+   "file": "models/horse_foal.glb",
+   "role": "foal, withers 0.95 m (R), long legs, short body, brush mane, dun coat with dorsal stripe (atlas column 2); same bone names; 5 clips; `mare_root_suckle` = where a host puts the mare root (and yaw) for the suckle pair",
+   "triangles": 2590,
+   "triangle_budget": 3000,
+   "vertices": 1615,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "HORSE_MED_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    "horse_med_atlas 512x256 (embedded PNG, sha256 f4b29d0bb45e0236)"
+   ],
+   "export_bounds_m": {
+    "width": 0.2852,
+    "height": 1.1625,
+    "depth": 1.4656,
+    "min": [
+     -0.1426,
+     0.0,
+     -0.5856
+    ],
+    "max": [
+     0.1426,
+     1.1625,
+     0.8801
+    ],
+    "note": "rest/bind pose, glTF metres, X = width, Y = height, Z = depth (+Z front)"
+   },
+   "triangles_per_mesh_node": {
+    "foal_body": 2590
+   },
+   "skin_joints": 20,
+   "anchors": {
+    "mouth": {
+     "parent": "head",
+     "rest_world_position_m": [
+      -0.0,
+      0.7035,
+      0.8443
+     ]
+    },
+    "ground_center": {
+     "parent": "foal_rig",
+     "rest_world_position_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "label_anchor": {
+     "parent": "foal_rig",
+     "rest_world_position_m": [
+      0.0,
+      1.338,
+      0.15
+     ]
+    },
+    "mare_root_suckle": {
+     "parent": "foal_rig",
+     "rest_world_position_m": [
+      0.753,
+      0.0,
+      0.011
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "follow_trot",
+     "duration_s": 0.5,
+     "fps": 30,
+     "keys_per_channel": 16,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "follow_trot",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": 0.00015,
+     "behaviour": "foal: in-place trot, 0.5 s loop, authored 2.0 m/s (following the mare)",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -1.963,
+      "FR": -1.981,
+      "HL": -1.99,
+      "HR": -1.952
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.66238
+    },
+    {
+     "name": "graze_loop",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "graze",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "head down, muzzle 12 mm above y=0, nibbling with slow head sweep (Godot imports it as `graze`)",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": -0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.01016
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "idle",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -1e-05,
+     "behaviour": "stand, weight sway, breathing, ear/head turn, tail swish; hooves planted",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": -0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.67004
+    },
+    {
+     "name": "suckle",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys_per_channel": 121,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "suckle",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "foal: 4 s loop beside the mare's left flank (mare root/yaw = foal node mare_root_suckle), neck turned in under the belly, muzzle at the udder with four small nudges; paired with horse_mare stand_rest",
+     "planted_speed_z_m_per_s_median": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": 0.0
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.55709
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.0,
+     "fps": 30,
+     "keys_per_channel": 31,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "walk",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00038,
+     "behaviour": "in-place 4-beat walk, 1.4 s loop (one cycle), authored 0.9 m/s; synchronised with person_horse lead_horse",
+     "planted_speed_z_m_per_s_median": {
+      "FL": -0.886,
+      "FR": -0.886,
+      "HL": -0.886,
+      "HR": -0.886
+     },
+     "contact_threshold_m": 0.002,
+     "muzzle_min_y_m": 0.65569
+    }
+   ],
+   "double_sided_exceptions": [],
+   "godot_import": {
+    "imported": true,
+    "all_surfaces_cull_back": true
+   },
+   "coat_atlas_column": 2
+  },
+  {
+   "file": "models/horse_harness_collar.glb",
+   "role": "padded collar (rolled straw-stuffed leather), wooden hames with iron fittings, backband and rope traces; skinned to a copy of the adult rig (same joint names and bind pose as horse_mare / horse_gelding): a host reassigns its Skeleton3D to the horse's; shared basis for MED-PLOUGH-001 harness_collar.glb",
+   "triangles": 820,
+   "triangle_budget": 900,
+   "vertices": 704,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "HORSE_MED_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    "horse_med_atlas 512x256 (embedded PNG, sha256 f4b29d0bb45e0236)"
+   ],
+   "export_bounds_m": {
+    "width": 0.7435,
+    "height": 0.9177,
+    "depth": 2.207,
+    "min": [
+     -0.3717,
+     0.6485,
+     -1.3025
+    ],
+    "max": [
+     0.3717,
+     1.5663,
+     0.9045
+    ],
+    "note": "rest/bind pose, glTF metres, X = width, Y = height, Z = depth (+Z front)"
+   },
+   "triangles_per_mesh_node": {
+    "backband": 100,
+    "collar_roll": 352,
+    "hames": 152,
+    "traces": 216
+   },
+   "skin_joints": 20,
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [],
+   "godot_import": {
+    "imported": true,
+    "all_surfaces_cull_back": true
+   }
+  },
+  {
+   "file": "models/horse_harness_bridle.glb",
+   "role": "rigid tack set; root `bridle` = the horse's `bridle` node (identity local). Nodes: headstall (leather), bit_rings + bit_mouthpiece (iron jointed snaffle), reins_rope (knotted under the throat), halter (rope), lead_rope_walk (walk / lead_horse) and lead_rope_water (drink / water_horse) with their hand ends lead_rope_end and lead_rope_end_water; a host shows one lead rope per clip",
+   "triangles": 446,
+   "triangle_budget": 500,
+   "vertices": 562,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "IRON_bit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "HORSE_MED_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    "horse_med_atlas 512x256 (embedded PNG, sha256 f4b29d0bb45e0236)"
+   ],
+   "export_bounds_m": {
+    "width": 0.5809,
+    "height": 1.2435,
+    "depth": 0.9338,
+    "min": [
+     -0.1531,
+     -1.1427,
+     -0.6247
+    ],
+    "max": [
+     0.4278,
+     0.1008,
+     0.3091
+    ],
+    "note": "rest/bind pose, glTF metres, X = width, Y = height, Z = depth (+Z front)"
+   },
+   "triangles_per_mesh_node": {
+    "bit_mouthpiece": 14,
+    "bit_rings": 72,
+    "halter": 90,
+    "headstall": 120,
+    "lead_rope_walk": 62,
+    "lead_rope_water": 62,
+    "reins_rope": 26
+   },
+   "skin_joints": null,
+   "anchors": {
+    "lead_rope_end": {
+     "parent": "bridle",
+     "rest_world_position_m": [
+      0.4,
+      -0.5453,
+      -0.0114
+     ]
+    },
+    "lead_rope_end_water": {
+     "parent": "bridle",
+     "rest_world_position_m": [
+      0.36,
+      0.0677,
+      -0.6202
+     ]
+    },
+    "bridle": {
+     "parent": null,
+     "rest_world_position_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "godot_import": {
+    "imported": true,
+    "all_surfaces_cull_back": true
+   }
+  },
+  {
+   "file": "models/person_horse.glb",
+   "role": "the exact MED-PERSON-001 r001 person_med_a mesh, skin, bind pose, palette, carry_anchor and attachment empties (byte parity: checks/person_parity_med_person_a.json; MED-PERSON-001 is open PR #229, not merged) with 4 new clips, `rope_grip` (child of hand.R) and two props: straw_wisp (rigid on hand.R, 84 tris) and collar_prop (animated in harness_collar only, 504 tris, hidden by scale 1e-4 outside its visible span)",
+   "triangles": 2876,
+   "triangle_budget": null,
+   "vertices": 2043,
+   "materials": 3,
+   "material_inventory": [
+    {
+     "name": "HORSE_MED_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "body",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "garment",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    "horse_med_atlas 512x256 (embedded PNG, sha256 f4b29d0bb45e0236)",
+    "palette_a 256x256 (embedded PNG, sha256 3c4e8015e9c8d306)"
+   ],
+   "export_bounds_m": {
+    "width": 0.6435,
+    "height": 1.7,
+    "depth": 0.521,
+    "min": [
+     -0.3035,
+     0.0,
+     -0.201
+    ],
+    "max": [
+     0.34,
+     1.7,
+     0.32
+    ],
+    "note": "rest/bind pose, glTF metres, X = width, Y = height, Z = depth (+Z front)"
+   },
+   "triangles_per_mesh_node": {
+    "collar_prop": 504,
+    "straw_wisp": 84,
+    "PERSON_body": 2288
+   },
+   "skin_joints": 23,
+   "anchors": {
+    "carry_anchor": {
+     "parent": "hand.R",
+     "rest_world_position_m": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ]
+    },
+    "rope_grip": {
+     "parent": "hand.R",
+     "rest_world_position_m": [
+      -0.2545,
+      0.7756,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "groom",
+     "duration_s": 4.0,
+     "fps": 30,
+     "keys_per_channel": 121,
+     "loop_mode_intended": "once",
+     "godot_imported_name": "groom",
+     "godot_loop_mode": 0,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "4 s, starts/ends on r002 idle(0): two and a half circles of the straw wisp on the near-side barrel of a horse playing idle; person root (0.717, 0, 0.15), yaw -90",
+     "planted_speed_z_m_per_s_median": {
+      "L": 0.0,
+      "R": -0.0
+     },
+     "contact_threshold_m": 0.002
+    },
+    {
+     "name": "harness_collar",
+     "duration_s": 6.0,
+     "fps": 30,
+     "keys_per_channel": 181,
+     "loop_mode_intended": "once",
+     "godot_imported_name": "harness_collar",
+     "godot_loop_mode": 0,
+     "first_last_key_max_quat_diff": 0.353362,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00062,
+     "behaviour": "6 s, starts/ends on r002 idle(0): crouch, lift the collar, offer it over the lowered muzzle, slide it up the head and down the neck onto the shoulders, let go; collar_prop visible 0-5.4 s, then the host shows horse_harness_collar.glb; person root (0.6, 0, 0.9), yaw -90",
+     "planted_speed_z_m_per_s_median": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "contact_threshold_m": 0.002
+    },
+    {
+     "name": "lead_horse",
+     "duration_s": 1.4,
+     "fps": 30,
+     "keys_per_channel": 43,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "lead_horse",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.00044,
+     "behaviour": "1.4 s loop = horse walk: r002 walk legs, right hand (rope_grip) on the bridle lead_rope_end at every key; person root (0.628, 0, 0.676) glTF, same facing",
+     "planted_speed_z_m_per_s_median": {
+      "L": -0.896,
+      "R": -0.896
+     },
+     "contact_threshold_m": 0.002
+    },
+    {
+     "name": "water_horse",
+     "duration_s": 2.0,
+     "fps": 30,
+     "keys_per_channel": 61,
+     "loop_mode_intended": "loop",
+     "godot_imported_name": "water_horse",
+     "godot_loop_mode": 1,
+     "first_last_key_max_quat_diff": 0.0,
+     "in_place": true,
+     "min_vertex_y_m_incl_interpolated_playback": -0.0,
+     "behaviour": "2.0 s loop = horse drink: idle stance, right hand on lead_rope_end_water; person root (0.6, 0, 0.315), same facing",
+     "planted_speed_z_m_per_s_median": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "contact_threshold_m": 0.002
+    }
+   ],
+   "double_sided_exceptions": [],
+   "godot_import": {
+    "imported": true,
+    "all_surfaces_cull_back": true
+   }
+  }
+ ],
+ "kit_unique_materials": 4,
+ "kit_unique_material_names": [
+  "HORSE_MED_kit",
+  "IRON_bit",
+  "body",
+  "garment"
+ ],
+ "kit_unique_material_note": "HORSE_MED_kit (horses, collar, bridle leather/rope, person props) + IRON_bit (bridle bit) + MED-PERSON-001 body/garment (unchanged)",
+ "kit_unique_textures": [
+  "horse_med_atlas 512x256 sha256 f4b29d0bb45e0236253b1c33edcf78eb9c6675df015ccef87021824b9389bde8",
+  "palette_a 256x256 sha256 3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee"
+ ],
+ "kit_totals": {
+  "triangles_all_glbs": 12032,
+  "glbs": 6,
+  "mare_with_collar_and_bridle_triangles": 3916
+ },
+ "coat_variants": {
+  "atlas_columns": {
+   "0": "bay (mare)",
+   "1": "chestnut (gelding)",
+   "2": "dun with dorsal stripe (foal)",
+   "3": "dark bay (spare)"
+  },
+  "how": "every horse UV lies in its own 128 px column; a host offsets UV.x by k x 0.25 (or a uv1_offset in the material) to show coat k"
+ },
+ "pairings_glTF": {
+  "lead_horse": "horse (mare or gelding) at origin playing walk; person_horse at (0.62843, 0, 0.67639), yaw 0, playing lead_horse at the same clip time; bridle shows lead_rope_walk",
+  "water_horse": "horse_mare at origin playing drink; person at (0.6, 0, 0.31454), yaw 0, water_horse; bridle shows lead_rope_water",
+  "groom": "horse at origin playing idle; person at (0.71664, 0, 0.15), yaw -90 deg, groom",
+  "harness_collar": "horse at origin playing harness_stand; person at (0.6, 0, 0.9), yaw -90 deg, harness_collar; at 5.4 s hide person collar_prop (its scale key goes to 1e-4) and show horse_harness_collar.glb skinned to the horse",
+  "suckle": "foal at origin playing suckle; mare root at the foal node mare_root_suckle (glTF (0.7530, 0, 0.0110), yaw 170 deg) playing stand_rest"
+ },
+ "measured_pair_results": {
+  "lead_horse_rope_grip_gap_max_m": {
+   "horse_mare": 0.002224,
+   "horse_gelding": 0.002224
+  },
+  "water_horse_rope_grip_gap_max_m": 0.000253,
+  "groom_person_verts_inside_horse": 0,
+  "harness_collar_person_verts_inside_horse": 0,
+  "collar_prop_vs_skinned_collar_at_swap_max_m": 4.4e-05,
+  "suckle_mouth_to_teat_m": [
+   0.05433,
+   0.06492
+  ],
+  "suckle_foal_verts_inside_mare": 0,
+  "tack_inside_body_max_vertices": {
+   "horse_mare": {
+    "headstall": [
+     16,
+     23
+    ],
+    "bit_rings": [
+     0,
+     0
+    ],
+    "reins_rope": [
+     0,
+     0
+    ],
+    "halter": [
+     15,
+     15
+    ],
+    "lead_rope_water": [
+     0,
+     0
+    ],
+    "collar_roll": [
+     31,
+     31
+    ],
+    "hames": [
+     6,
+     6
+    ],
+    "traces": [
+     0,
+     0
+    ],
+    "backband": [
+     0,
+     0
+    ],
+    "lead_rope_walk": [
+     0,
+     0
+    ]
+   },
+   "horse_gelding": {
+    "headstall": [
+     16,
+     23
+    ],
+    "bit_rings": [
+     0,
+     0
+    ],
+    "reins_rope": [
+     0,
+     0
+    ],
+    "halter": [
+     15,
+     15
+    ],
+    "lead_rope_water": [
+     0,
+     0
+    ],
+    "collar_roll": [
+     31,
+     31
+    ],
+    "hames": [
+     6,
+     6
+    ],
+    "traces": [
+     0,
+     0
+    ],
+    "backband": [
+     0,
+     0
+    ],
+    "lead_rope_walk": [
+     0,
+     0
+    ]
+   }
+  },
+  "tack_inside_body_note": "[inside body without hair parts, inside incl. hair parts], max over all clips and samples; lead ropes only in their design clip; bit_mouthpiece excluded (max over ALL clips, incl. graze_loop/drink/trot where the collar is not worn; per-clip table in checks/tack_clearance.json and CHECKS.md)",
+  "godot_suckle_foal_vs_mare_min_signed_m": 0.00061,
+  "godot_manger_mouth_to_manger_1_m": [
+   0.18191,
+   0.19578
+  ],
+  "godot_manger_horse_vs_stable_excl_floor_min_signed_m": 0.04271
+ },
+ "reference_ids": [
+  "MED-S3 rp. 3",
+  "MED-S3 rp. 12",
+  "MED-L2",
+  "MA11"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c"
+ },
+ "unmerged_input_hashes": {
+  "ref/art/returns/latene-batch1/LT-HORSE-001/r001/source/gen_horse_lt.py": {
+   "sha256": "03781338c45b75aa408bc31c6d0c1c08b6a0f3e202bd7629567f676ac9237837",
+   "origin": "LT-HORSE-001 r001, open PR #188 branch art/lt-horse-001-r001 @ 2473f87bb8d95ea4bc72818a10615e3505d7c4f8 (code basis of gen_horse_med.py, adapted)"
+  },
+  "ref/art/returns/latene-batch1/LT-HORSE-001/r001/models/horse_lt.glb": {
+   "sha256": "1761901990c8aee958437f0680b71c58fa42ccdfa31535bb073d8bc2a1a396d4",
+   "origin": "LT-HORSE-001 r001, open PR #188 branch art/lt-horse-001-r001 @ 2473f87bb8d95ea4bc72818a10615e3505d7c4f8 (Godot side-by-side fixture, preview only)"
+  },
+  "med_src/person_med_a.blend": {
+   "sha256": "fab6ad689de11cb53b35c70e20370d99cb3b3da74525143ae3291399719dc916",
+   "origin": "MED-PERSON-001 r001, open PR #229 branch art/med-person-001-r001 @ 5beb904c2a145c44c39bee2a62e7a7eb581e2d9d source/person_med_a.blend (copied; the copy is opened by gen_person_horse.py)"
+  },
+  "med_src/palette_a.png": {
+   "sha256": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee",
+   "origin": "MED-PERSON-001 r001, open PR #229 branch art/med-person-001-r001 @ 5beb904c2a145c44c39bee2a62e7a7eb581e2d9d source/palette_a.png"
+  },
+  "med_src/gen_person_r002.py": {
+   "sha256": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+   "origin": "MED-PERSON-001 r001, open PR #229 branch art/med-person-001-r001 @ 5beb904c2a145c44c39bee2a62e7a7eb581e2d9d source/gen_person_r002.py (= PERSON r002 gen_person.py)"
+  },
+  "ref/art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_a.glb": {
+   "sha256": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+   "origin": "MED-PERSON-001 r001, open PR #229 branch art/med-person-001-r001 @ 5beb904c2a145c44c39bee2a62e7a7eb581e2d9d models/person_med_a.glb (parity reference)"
+  },
+  "ref/art/returns/medieval-batch1/MED-VILLAGE-001/r001/models/village_green_pond.glb": {
+   "sha256": "fda8552127f4782e559da6b5cf240ff93b6185767824bc9349383416effd387b",
+   "origin": "MED-VILLAGE-001 r001, open PR #235 @ 050edd4b35c3ffa1d1e0d5953ed5ad2d50fb9f4a (preview fixture)"
+  },
+  "ref/art/returns/medieval-batch1/MED-VILLAGE-001/r001/models/village_layout_patch.glb": {
+   "sha256": "435f1955490318648a41d5da5b80962bd79471c9b65a6b7b71030096ffc018a5",
+   "origin": "MED-VILLAGE-001 r001, open PR #235 @ 050edd4 (preview fixture)"
+  },
+  "ref/art/returns/medieval-batch1/MED-FARMSTEAD-001/r001/models/gate_yard.glb": {
+   "sha256": "668c245fae63d0a7fe0b00d647cca20c5117f25eabd7aae2f9ca93e3e7460241",
+   "origin": "MED-FARMSTEAD-001 r001, open PR #234 @ 723e3b192c71c9e4da0e212148f8d7e1c2a83e30 (preview fixture)"
+  },
+  "ref/art/returns/medieval-batch1/MED-FARMSTEAD-001/r001/models/fence_wattle_5m.glb": {
+   "sha256": "8ccd8994adfaebc3e41cea6cbd71dbdc0485e184990ec4a8e5459e755cbaa105",
+   "origin": "MED-FARMSTEAD-001 r001, open PR #234 @ 723e3b1 (preview fixture)"
+  },
+  "ref/art/returns/medieval-batch1/MED-BARN-001/r001/models/stable_leanto.glb": {
+   "sha256": "6839d33d24524b35adada9d01fb1e3d9893380bf6ca73fc078161131015dcf03",
+   "origin": "MED-BARN-001 r001, open PR #233 @ 022cd0d0961cbd0b9212ea11ed79c5d934d3fb7e (stable fit fixture)"
+  },
+  "ref/art/returns/medieval-batch1/MED-BARN-001/r001/models/stable_leanto_roofoff.glb": {
+   "sha256": "74944c65ff031ca90834317d3e08d50b20289ed97b3fdb9f7a0cf755752039dd",
+   "origin": "MED-BARN-001 r001, open PR #233 @ 022cd0d (stable fit fixture)"
+  }
+ },
+ "parts_and_uncertainties": [
+  "Horse size, build, coat colours: R. Only a later (1606) inventory lists mares and a foal; no Bohemian high-medieval horse bones or sizes were found in the sources read.",
+  "Collar harness with hames and rope traces: R, from the MA11 image (attribution to the Velislav Bible unverified) and general European practice; breeching not modelled (optional in the brief).",
+  "Bridle with a simple jointed snaffle and rope reins, rope halter, lead ropes: R.",
+  "The collar is put on the right way up over the lowered head; the practice of putting it on upside down and turning it on the neck is not shown.",
+  "Feathering is suggested by the dark lower-leg atlas cell and a slight flare, not modelled as hair cards."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "what": "MED-PERSON-001 r001 person_med_a (mesh, skin, palette, attachment empties) inside person_horse.glb",
+   "origin": "open PR #229, branch art/med-person-001-r001 @ 5beb904 (project work, NOT merged)",
+   "license": "project work"
+  },
+  {
+   "what": "generator code basis gen_horse_lt.py",
+   "origin": "LT-HORSE-001 r001, open PR #188 @ 2473f87 (project work, NOT merged), itself from EBA-HORSE-001 r001 (PR #159)",
+   "license": "project work"
+  }
+ ],
+ "deviations": [
+  "person_horse uses MED-PERSON-001 r001 (open PR #229, not merged) instead of PERSON r002 directly; the rig is byte-identical to r002 (checks/person_parity_r002_rig.json).",
+  "Godot renames the clip graze_loop to `graze` on import (its loop-suffix convention); the GLB clip name is graze_loop as the brief asks.",
+  "Lead ropes are rigid, one per paired clip (lead_rope_walk for walk / lead_horse, lead_rope_water for drink / water_horse); in other clips the host hides them.",
+  "Throat straps (bridle throatlatch midline, halter throat rope and its knot) lie inside the horse's NECK volume where it overlaps the jaw (head/neck union): 6 headstall (up to 16 with the head turned in idle / tail_swish / graze_loop) + up to 15 halter vertices of 158 / 120; hidden in the throat, no visible pierce (checks/tack_clearance.json, CHECKS.md).",
+  "The collar roll dips 1.6-2.5 cm into the neck in graze_loop and drink (head fully down); the collar is not worn in those clips by design (harness clips: walk, pull_walk, harness_stand, idle). In walk / pull_walk 3 / 6 of 176 collar_roll vertices touch mm-deep into the neck at mid-stride (Godot signed gap at its samples stays >= +3 mm).",
+  "Trot / follow_trot stance hooves sit within 12 mm of the floor rather than 2 mm (fast stance arc compromise).",
+  "Suckle: the foal's mouth node ends 5-6 cm from the udder target point (contact by the lips/muzzle surface); no foal vertex is inside the mare."
+ ]
+}

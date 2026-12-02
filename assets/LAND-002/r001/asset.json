@@ -1,0 +1,894 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "LAND-002",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/eba-batch1/LAND-002.md + README.md (EBA batch 1 proposal, not a frozen pack); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+  "author": "GitHub Copilot AI modelling agent (sub-agent); original procedural work",
+  "actual_agent_model": "Assigned as Opus 5.5 (Claude Opus 5.5) by the coordinator; ran as a GitHub Copilot CLI sub-agent. Model identity is as assigned, not independently verifiable from inside the session.",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF 2.0 exporter/importer)",
+    "Godot 4.5.1-stable official (f62fdbde1): headless import + import check, GPU viewport captures, Compatibility renderer (gl_compatibility), OpenGL 4.1 Metal on Apple M1 Pro",
+    "Python 3 + numpy 1.26.4 + Pillow 11.3.0 (atlases, independent GLB inspector, measurements, sheets)",
+    "ffmpeg 9.0.2 (GIF/MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/ruin_postframe_low.glb",
+      "state_group": "ruin",
+      "state_rule": "interval stage 2 at a former house plot; mutually exclusive with the chapter house and ruin_mound_grassed on that plot",
+      "triangles": 2674,
+      "triangles_unique_mesh_data": 2674,
+      "triangles_by_material": {
+        "land2_cards": 544,
+        "land2_opaque": 2130
+      },
+      "triangle_budget": 3000,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_opaque",
+        "land2_cards"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        },
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        }
+      ],
+      "mesh_nodes": 1,
+      "export_bounds_m": {
+        "width": 18.8564,
+        "height": 2.8218,
+        "depth": 11.1405,
+        "min": [
+          -9.107,
+          -0.3326,
+          -5.5918
+        ],
+        "max": [
+          9.7494,
+          2.4892,
+          5.5487
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "16 x 7 m wall line (X x Z) of a collapsed two-aisled post building; debris spreads to the measured bounds",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          3.0,
+          0.0
+        ]
+      },
+      "extra_nodes": [],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2422400,
+      "glb_sha256": "137d802823ebd8f277c5b94837432756a0ca9dadfc173340129eb3486ceb4edb",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 2674,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      }
+    },
+    {
+      "file": "models/ruin_mound_grassed.glb",
+      "state_group": "ruin",
+      "state_rule": "interval stage 3 at a former house plot; mutually exclusive with the chapter house and ruin_postframe_low",
+      "triangles": 1476,
+      "triangles_unique_mesh_data": 1476,
+      "triangles_by_material": {
+        "land2_cards": 380,
+        "land2_opaque": 1096
+      },
+      "triangle_budget": 1500,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_opaque",
+        "land2_cards"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        },
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        }
+      ],
+      "mesh_nodes": 4,
+      "export_bounds_m": {
+        "width": 20.4,
+        "height": 3.3819,
+        "depth": 11.4,
+        "min": [
+          -10.2,
+          -0.2,
+          -5.7
+        ],
+        "max": [
+          10.2,
+          3.1819,
+          5.7
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "same 16 x 7 m wall line; grassy rubble mound, ground surface max 0.379 m (brief <= 0.4)",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          3.6,
+          0.0
+        ]
+      },
+      "extra_nodes": [
+        "elder_1",
+        "elder_2",
+        "elder_3"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2332516,
+      "glb_sha256": "51c5051a8189b4da77c504ec37326824fa7677ed5af38956a820d6c60caa34ee",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 1476,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      },
+      "host_counter_scale_nodes": [
+        "elder_1",
+        "elder_2",
+        "elder_3"
+      ]
+    },
+    {
+      "file": "models/pit_sinking.glb",
+      "state_group": "pit",
+      "state_rule": "stages 2-3 at a former pit; replaces the chapter's pit model on that spot; ground-cut model",
+      "triangles": 248,
+      "triangles_unique_mesh_data": 248,
+      "triangles_by_material": {
+        "land2_cards": 72,
+        "land2_opaque": 176
+      },
+      "triangle_budget": 300,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_opaque",
+        "land2_cards"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        },
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        }
+      ],
+      "mesh_nodes": 1,
+      "export_bounds_m": {
+        "width": 2.6961,
+        "height": 0.9181,
+        "depth": 2.7799,
+        "min": [
+          -1.3784,
+          -0.2112,
+          -1.3705
+        ],
+        "max": [
+          1.3176,
+          0.707,
+          1.4094
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "bowl 1.95 x 2.01 m, depth 0.200 m below y=0; apron to r=1.38 m hides the host's terrain cut (r=1.05 recommended)",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          1.4,
+          0.0
+        ]
+      },
+      "extra_nodes": [],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2237980,
+      "glb_sha256": "3566567ec903bae5f30ba537ef41167cbf77bfe2b4caffadd7bf651d91feba14",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 248,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      }
+    },
+    {
+      "file": "models/field_fallow_weedy.glb",
+      "state_group": "field",
+      "state_rule": "stage 2 on a former field patch; mutually exclusive with crop states, field_scrub, regrowth_young_wood",
+      "triangles": 2238,
+      "triangles_unique_mesh_data": 2238,
+      "triangles_by_material": {
+        "land2_cards": 1768,
+        "land2_opaque": 470
+      },
+      "triangle_budget": 2500,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_opaque",
+        "land2_cards"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        },
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        }
+      ],
+      "mesh_nodes": 1,
+      "export_bounds_m": {
+        "width": 21.0629,
+        "height": 1.2893,
+        "depth": 20.9326,
+        "min": [
+          -10.5235,
+          -0.03,
+          -10.6904
+        ],
+        "max": [
+          10.5394,
+          1.2593,
+          10.2422
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "20 x 20 m patch (ground faces 21.06 x 20.93 incl. fringe skirt), furrow ridges <= 0.095 m",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          1.6,
+          0.0
+        ]
+      },
+      "extra_nodes": [],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2376624,
+      "glb_sha256": "88406113a072f49ddc2f045f37f4160310493cb7ce149f3a4cd2c33154685cb0",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 2238,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      }
+    },
+    {
+      "file": "models/field_scrub.glb",
+      "state_group": "field",
+      "state_rule": "stage 3 on a former field patch; mutually exclusive with field_fallow_weedy, regrowth_young_wood",
+      "triangles": 2456,
+      "triangles_unique_mesh_data": 2456,
+      "triangles_by_material": {
+        "land2_cards": 1156,
+        "land2_opaque": 1300
+      },
+      "triangle_budget": 3000,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_opaque",
+        "land2_cards"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        },
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        }
+      ],
+      "mesh_nodes": 1,
+      "export_bounds_m": {
+        "width": 21.0629,
+        "height": 2.8614,
+        "depth": 20.9326,
+        "min": [
+          -10.5235,
+          -0.1064,
+          -10.6904
+        ],
+        "max": [
+          10.5394,
+          2.755,
+          10.2422
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "same 20 x 20 m patch; 3 sloe thickets, 3 hawthorns, 4 first saplings (birch/oak)",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          3.4,
+          0.0
+        ]
+      },
+      "extra_nodes": [],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2401480,
+      "glb_sha256": "17a5282255411a46c3b23ddc574155c3a9956e14bfd8d62d91f0ab9789630b98",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 2456,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      }
+    },
+    {
+      "file": "models/regrowth_saplings.glb",
+      "state_group": "regrowth",
+      "state_rule": "stage 3 cluster (10 x 10 m) on open ground near the woodland edge; replaced by regrowth_young_wood",
+      "triangles": 2696,
+      "triangles_unique_mesh_data": 1072,
+      "triangles_by_material": {
+        "land2_cards": 116,
+        "land2_opaque": 2580
+      },
+      "triangle_budget": 3000,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_cards",
+        "land2_opaque"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        },
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        }
+      ],
+      "mesh_nodes": 17,
+      "export_bounds_m": {
+        "width": 9.7611,
+        "height": 3.9294,
+        "depth": 9.7876,
+        "min": [
+          -5.0489,
+          -0.1148,
+          -5.1149
+        ],
+        "max": [
+          4.7122,
+          3.8146,
+          4.6727
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "10 x 10 m cluster, 16 palette-indexed slots, sapling tops 1.06-3.81 m (brief 1-4 m)",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          4.6,
+          0.0
+        ]
+      },
+      "extra_nodes": [
+        "regrowth_saplings_ground",
+        "slot_00_p0",
+        "slot_01_p1",
+        "slot_02_p2",
+        "slot_03_p0",
+        "slot_04_p1",
+        "slot_05_p2",
+        "slot_06_p0",
+        "slot_07_p1",
+        "slot_08_p2",
+        "slot_09_p0",
+        "slot_10_p1",
+        "slot_11_p2",
+        "slot_12_p0",
+        "slot_13_p1",
+        "slot_14_p2",
+        "slot_15_p0"
+      ],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2310448,
+      "glb_sha256": "fcdf11060e51f95705af4e30e7b5beb9c8b055a53f8bd9120959a4b1ef83304a",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 2696,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      },
+      "palette": {
+        "slots": 16,
+        "rule": "node slot_NN_pK (extras palette_index=K, size_class) -> host assigns mesh sap_<species>_<size_class>; all six prototypes ship in the GLB",
+        "default_mapping": {
+          "0": "oak",
+          "1": "birch",
+          "2": "hazel"
+        },
+        "prototype_meshes": [
+          "sap_oak_small",
+          "sap_oak_tall",
+          "sap_birch_small",
+          "sap_birch_tall",
+          "sap_hazel_small",
+          "sap_hazel_tall"
+        ],
+        "demo": "previews/godot_palette_saplings_size16.png / _size25.png (left default, middle oak/oak/hazel, right birch/birch/oak)"
+      }
+    },
+    {
+      "file": "models/regrowth_young_wood.glb",
+      "state_group": "regrowth",
+      "state_rule": "stage 4 (20 x 20 m) over any former plot, field or sapling spot; mutually exclusive with all earlier states on that spot",
+      "triangles": 4401,
+      "triangles_unique_mesh_data": 4401,
+      "triangles_by_material": {
+        "land2_cards": 384,
+        "land2_opaque": 4017
+      },
+      "triangle_budget": 5000,
+      "triangle_budget_pass": true,
+      "materials": 2,
+      "material_names": [
+        "land2_opaque",
+        "land2_cards"
+      ],
+      "textures": [
+        {
+          "name": "land2_atlas_opaque",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGB",
+          "embedded": true,
+          "sha256_pixels": "c4630a584be5e8e291a4ba15ce76b7e0f72c225658a6d93cb7d7441f66d05ff6"
+        },
+        {
+          "name": "land2_atlas_cards",
+          "size": [
+            1024,
+            1024
+          ],
+          "channels": "RGBA",
+          "embedded": true,
+          "sha256_pixels": "7fd91c2a09e365485e086a434b6a6032676310c42d9bc4adf8bc77b7d86826d7"
+        }
+      ],
+      "mesh_nodes": 1,
+      "export_bounds_m": {
+        "width": 21.4148,
+        "height": 9.9513,
+        "depth": 21.6653,
+        "min": [
+          -10.8689,
+          -0.1566,
+          -11.3085
+        ],
+        "max": [
+          10.5459,
+          9.7948,
+          10.3569
+        ],
+        "note": "GLB POSITION data incl. card corners and below-ground parts (X=width, Y=height, Z=depth)"
+      },
+      "design_extent": "20 x 20 m, 12 trees with canopy tops 6.51-8.97 m (brief 6-10 m) + 4 hazel shrubs",
+      "anchors": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          10.8,
+          0.0
+        ]
+      },
+      "extra_nodes": [],
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mask_materials": [
+        "land2_cards"
+      ],
+      "glb_bytes": 2566924,
+      "glb_sha256": "f9ca571ba7c687351cb6ac63b758e634f116eb9742f5ebe7f08da12236796cd5",
+      "root_transform_identity": true,
+      "godot_import": {
+        "triangles": 4401,
+        "materials": {
+          "land2_cards": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "ALPHA_SCISSOR",
+            "vertex_color_use_as_albedo": false
+          },
+          "land2_opaque": {
+            "albedo_texture": "(1024.0, 1024.0)",
+            "alpha_scissor_threshold": 0.5,
+            "cull_mode": "BACK",
+            "metallic": 0.0,
+            "roughness": 0.949999988079071,
+            "transparency": "DISABLED",
+            "vertex_color_use_as_albedo": false
+          }
+        }
+      }
+    }
+  ],
+  "kit_unique_materials": 2,
+  "kit_unique_materials_detail": {
+    "land2_opaque": "OPAQUE, doubleSided=false, baseColorTexture land2_atlas_opaque, metallic 0, roughness 0.95",
+    "land2_cards": "MASK (alphaCutoff 0.5), doubleSided=false (explicit reversed back faces), baseColorTexture land2_atlas_cards, metallic 0, roughness 0.95"
+  },
+  "kit_unique_textures": [
+    {
+      "name": "land2_atlas_opaque",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGB",
+      "file": "source/textures/land2_atlas_opaque.png"
+    },
+    {
+      "name": "land2_atlas_cards",
+      "size": [
+        1024,
+        1024
+      ],
+      "channels": "RGBA",
+      "file": "source/textures/land2_atlas_cards.png",
+      "note": "cell 'litter' (3,2) is painted but unused in r001"
+    }
+  ],
+  "gltf_extensions": [],
+  "budgets": {
+    "per_model": {
+      "ruin_postframe_low": 2674,
+      "ruin_mound_grassed": 1476,
+      "pit_sinking": 248,
+      "field_fallow_weedy": 2238,
+      "field_scrub": 2456,
+      "regrowth_saplings": 2696,
+      "regrowth_young_wood": 4401
+    },
+    "all_states_one_each": 16189,
+    "interval_demo_stages": {
+      "stage2": 8082,
+      "stage3": 8600,
+      "stage4": 13203
+    },
+    "repeated_instance_demo": {
+      "6_ruins_plus_1ha_young_wood": 126069,
+      "6_ruins_plus_1ha_saplings": 285644
+    },
+    "repeated_instance_demo_godot": {
+      "repeat_6ruins_1ha_wood": {
+        "layout": "6 x ruin_postframe_low + 25 x regrowth_young_wood (100 x 100 m)",
+        "kit_instances": 31,
+        "kit_triangles_instantiated_godot": 126069,
+        "godot_primitives_in_frame_incl_ground_shadow_passes": 487675,
+        "godot_draw_calls_in_frame": 227
+      },
+      "repeat_6ruins_1ha_saplings": {
+        "layout": "6 x ruin_postframe_low + 100 x regrowth_saplings (100 x 100 m)",
+        "kit_instances": 106,
+        "kit_triangles_instantiated_godot": 285644,
+        "godot_primitives_in_frame_incl_ground_shadow_passes": 982086,
+        "godot_draw_calls_in_frame": 6750
+      }
+    },
+    "evidence": "checks/budget_report.json"
+  },
+  "states": {
+    "sequence": "chapter village -> ruin_postframe_low + field_fallow_weedy (+ pit_sinking) -> ruin_mound_grassed + field_scrub + regrowth_saplings (+ pit_sinking) -> regrowth_young_wood",
+    "rule": "states are mutually exclusive per spot; the host swaps models per spot; no extra combined model",
+    "demo": "previews/interval_sequence.gif / .mp4 (11.0 s, 10 fps, Godot 4.5.1 GPU)"
+  },
+  "host_rules": [
+    "Ruins: scale X/Z to the chapter house footprint, Y scale 1 (tested 0.42-1.31 per axis in previews; HOUSE-001 demo used 0.42 x 0.82 = footprint x 1.6). Counter-scale ruin_mound_grassed elder_1..3 by (1/sx, 1, 1/sz).",
+    "pit_sinking is a ground-cut model: cut or decal the host terrain within r = 1.05 m (bowl reaches y = -0.20); otherwise the bowl is hidden (previews/godot_contact_pit_nocut_host_warning.png).",
+    "regrowth_saplings: map palette_index -> species per chapter (EBA default oak-led, research EBA-S8 pp. 341-342); assign mesh sap_<species>_<size_class>.",
+    "Godot import: meshes/generate_lods=false recommended (used for all evidence); no animations.",
+    "All overlays are authored on flat ground at y=0; on sloping terrain tilt each overlay to the plane fitted under its footprint (tested on LAND-001 r001 plots at 1.67-1.74 deg: residual <= 11 mm, absorbed by the skirts)."
+  ],
+  "reference_ids": [
+    "EBA-S1 p. 38",
+    "EBA-S2 Tables 2-3 pp. 370, 378",
+    "EBA-S1 p. 33",
+    "EBA-S8 pp. 341-342",
+    "framework content/research/epochs/README.md §1.5 rule 2-3",
+    "economy research subsistence.md S22 p. 9 (grazing vs regrowth, cited as context)",
+    "EB01, EB16 (viewed as landscape comparators only)"
+  ],
+  "supplementary_inputs": {
+    "LAND-001 r001 terrain_base.glb (unmerged)": "87220061a226d449eeb249b98dba940b0193747ab867ca909e6dc7e237260f34",
+    "LAND-001 r001 terrain_brook.glb (unmerged)": "7423af15084c51139e6ecb8f50d7ef83fd7fb4faa4c97a57ad3bab542ed08734",
+    "LAND-001 r001 zones.json (unmerged)": "2a041f900f27081516443bb48a1b8017096d70fb1901c6b4cca6b5d21c26d699"
+  },
+  "fixture_hashes": {
+    "PERSON-001 r002 model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "HOUSE-001 r001 model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "FIELD-001 r001 models/barley_mature.glb": "1b84e13ee53f3310da1d707b3794bed14f3bc9855056cdf8bb907f1d9623b095"
+  },
+  "parts_and_uncertainties": [
+    "All decay stages, their order, durations, plant succession, species shapes and every dimension are R (design), not evidence.",
+    "Pit end-state as a slowly filling refuse pit follows EBA-S1 p. 38 (E); the 2 m / 0.2 m shape is the brief's R value.",
+    "Woodland mix per chapter is a host decision; EBA-S8 (E, national charcoal) says lowland oak > 50 % with ash still present in the EBA.",
+    "No burning, violence, bodies, looting, contents or modern litter are modelled.",
+    "GIF/MP4 on a flat test plane (LAND-001 not merged); supplementary stills on the unmerged LAND-001 r001 terrain with plane-fitted tilt (checks/land001_fit.json); slopes > ~2 deg untested."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "Interval GIF/MP4 on a flat test plane because LAND-001 is not merged; supplementary stills on the unmerged LAND-001 r001 sibling return (previews/godot_land001_*).",
+    "Vegetation cards ship with doubleSided=false and explicit reversed back faces (like VEG-001/FIELD-001/FIELD-002) instead of doubleSided=true; no doubleSided exceptions are needed.",
+    "Demo ruins at HOUSE-001 plots use host X/Z scale 0.42 x 0.82 (HOUSE-001 footprint x 1.6) because HOUSE-001 (4.2 x 3.6 m) is far smaller than the 16 x 7 m design footprint; native-size views are in godot_village_* and godot_hostscale_*.",
+    "regrowth_saplings uses per-slot nodes (17 mesh nodes) for the palette; for 1 ha coverage use regrowth_young_wood tiles or a MultiMesh (draw calls in checks/budget_report.json)."
+  ]
+}

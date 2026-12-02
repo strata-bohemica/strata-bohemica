@@ -13326,5 +13326,2098 @@
     }
    }
   }
+ },
+ "MED-FARMHOUSE-001": {
+  "source": "medieval-batch1/MED-FARMHOUSE-001",
+  "rev": "r001",
+  "models": {
+   "farmhouse_three_part": {
+    "file": "MED-FARMHOUSE-001/r001/models/farmhouse_three_part.glb",
+    "animations": {},
+    "anchors": {
+     "bed_1": {
+      "translation": [
+       -2.425,
+       0.48,
+       6.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "entry_inside": {
+      "translation": [
+       2.45,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "entry_yard": {
+      "translation": [
+       3.6,
+       0.04,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "garden_door": {
+      "translation": [
+       -3.6,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       7.4185,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "living_center": {
+      "translation": [
+       0.0,
+       0.0,
+       4.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "oven_bench": {
+      "translation": [
+       -1.53,
+       0.42,
+       3.02
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "oven_mouth": {
+      "translation": [
+       -2.33,
+       0.0,
+       4.57
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "roof_ladder_top": {
+      "translation": [
+       -1.45,
+       2.5,
+       2.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "roof_repair_point": {
+      "translation": [
+       1.8,
+       4.6734,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "smoke_gap": {
+      "translation": [
+       0.0,
+       5.974,
+       -7.55
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "store_spot_1": {
+      "translation": [
+       1.42,
+       -0.6,
+       -4.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "store_spot_2": {
+      "translation": [
+       -1.4,
+       -0.6,
+       -4.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "store_spot_3": {
+      "translation": [
+       1.2,
+       -0.6,
+       -6.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "store_spot_4": {
+      "translation": [
+       -0.8,
+       -0.6,
+       -6.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "table_seat_1": {
+      "translation": [
+       2.69,
+       0.47,
+       5.6
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "table_seat_2": {
+      "translation": [
+       2.69,
+       0.47,
+       6.4
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "table_seat_3": {
+      "translation": [
+       1.75,
+       0.47,
+       7.14
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "table_seat_4": {
+      "translation": [
+       0.93,
+       0.46,
+       5.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART"
+     }
+    }
+   }
+  }
+ },
+ "MED-FARMSTEAD-001": {
+  "source": "medieval-batch1/MED-FARMSTEAD-001",
+  "rev": "r001",
+  "models": {
+   "fence_wattle_5m": {
+    "file": "MED-FARMSTEAD-001/r001/models/fence_wattle_5m.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "fence_wattle_5m"
+     }
+    }
+   },
+   "well_sweep": {
+    "file": "MED-FARMSTEAD-001/r001/models/well_sweep.glb",
+    "animations": {
+     "sweep_raise": 2,
+     "sweep_lower": 2
+    },
+    "anchors": {
+     "bucket_hand": {
+      "translation": [
+       0.0,
+       -3.55,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sweep_rod"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "well_sweep"
+     },
+     "well_draw": {
+      "translation": [
+       -0.17,
+       0.0,
+       1.18
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "well_sweep"
+     }
+    }
+   }
+  }
+ },
+ "MED-BARN-001": {
+  "source": "medieval-batch1/MED-BARN-001",
+  "rev": "r001",
+  "models": {
+   "barn_through": {
+    "file": "MED-BARN-001/r001/models/barn_through.glb",
+    "animations": {},
+    "anchors": {
+     "bay_L_stack": {
+      "translation": [
+       -4.685,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "bay_R_stack": {
+      "translation": [
+       4.685,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "door_back": {
+      "translation": [
+       0.0,
+       0.0,
+       -4.8
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "door_front": {
+      "translation": [
+       0.0,
+       0.0,
+       4.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       8.9215,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "pitch_spot_L": {
+      "translation": [
+       -1.55,
+       0.06,
+       -0.6
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "pitch_spot_R": {
+      "translation": [
+       1.55,
+       0.06,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "threshing_1": {
+      "translation": [
+       -1.0,
+       0.06,
+       2.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "threshing_2": {
+      "translation": [
+       1.0,
+       0.06,
+       2.9
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "threshing_3": {
+      "translation": [
+       -1.0,
+       0.06,
+       -2.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "threshing_4": {
+      "translation": [
+       1.0,
+       0.06,
+       -2.9
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "wagon_stop": {
+      "translation": [
+       0.0,
+       0.06,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "granary_log": {
+    "file": "MED-BARN-001/r001/models/granary_log.glb",
+    "animations": {},
+    "anchors": {
+     "granary_door": {
+      "translation": [
+       0.0,
+       0.5,
+       1.7
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "granary_step": {
+      "translation": [
+       0.0,
+       0.25,
+       2.05
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.9921,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sack_spot_1": {
+      "translation": [
+       -0.7,
+       0.74,
+       -0.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sack_spot_2": {
+      "translation": [
+       0.0,
+       0.74,
+       -0.75
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sack_spot_3": {
+      "translation": [
+       0.7,
+       0.74,
+       -0.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   }
+  }
+ },
+ "MED-FIELD-001": {
+  "source": "medieval-batch1/MED-FIELD-001",
+  "rev": "r001",
+  "models": {
+   "strip_fallow_grazed": {
+    "file": "MED-FIELD-001/r001/models/strip_fallow_grazed.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_1": {
+      "translation": [
+       -3.0,
+       0.1334,
+       27.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_2": {
+      "translation": [
+       3.0,
+       0.1334,
+       27.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_3": {
+      "translation": [
+       -3.0,
+       0.1334,
+       22.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_4": {
+      "translation": [
+       3.0,
+       0.1334,
+       22.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "plough_line_L": {
+      "translation": [
+       -3.0,
+       0.1334,
+       30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "plough_line_R": {
+      "translation": [
+       3.0,
+       0.1334,
+       30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_1": {
+      "translation": [
+       -4.5,
+       0.1126,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_2": {
+      "translation": [
+       -1.5,
+       0.1458,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_3": {
+      "translation": [
+       1.5,
+       0.1458,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_4": {
+      "translation": [
+       4.5,
+       0.1126,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_1": {
+      "translation": [
+       -3.0,
+       0.1334,
+       24.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_2": {
+      "translation": [
+       3.0,
+       0.1334,
+       24.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_3": {
+      "translation": [
+       -3.0,
+       0.1334,
+       12.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_4": {
+      "translation": [
+       3.0,
+       0.1334,
+       12.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_5": {
+      "translation": [
+       -3.0,
+       0.1334,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_6": {
+      "translation": [
+       3.0,
+       0.1334,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "shock_spot_1": {
+      "translation": [
+       0.0,
+       0.15,
+       20.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "shock_spot_2": {
+      "translation": [
+       0.0,
+       0.15,
+       6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "shock_spot_3": {
+      "translation": [
+       0.0,
+       0.15,
+       -8.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "strip_end": {
+      "translation": [
+       0.0,
+       0.0,
+       -30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "strip_start": {
+      "translation": [
+       0.0,
+       0.0,
+       30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "strip_wheat_ripe": {
+    "file": "MED-FIELD-001/r001/models/strip_wheat_ripe.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_1": {
+      "translation": [
+       -3.0,
+       0.1334,
+       27.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_2": {
+      "translation": [
+       3.0,
+       0.1334,
+       27.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_3": {
+      "translation": [
+       -3.0,
+       0.1334,
+       22.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "manure_drop_4": {
+      "translation": [
+       3.0,
+       0.1334,
+       22.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "plough_line_L": {
+      "translation": [
+       -3.0,
+       0.1334,
+       30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "plough_line_R": {
+      "translation": [
+       3.0,
+       0.1334,
+       30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_1": {
+      "translation": [
+       -4.5,
+       0.1126,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_2": {
+      "translation": [
+       -1.5,
+       0.1458,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_3": {
+      "translation": [
+       1.5,
+       0.1458,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "reap_row_4": {
+      "translation": [
+       4.5,
+       0.1126,
+       29.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_1": {
+      "translation": [
+       -3.0,
+       0.1334,
+       24.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_2": {
+      "translation": [
+       3.0,
+       0.1334,
+       24.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_3": {
+      "translation": [
+       -3.0,
+       0.1334,
+       12.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_4": {
+      "translation": [
+       3.0,
+       0.1334,
+       12.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_5": {
+      "translation": [
+       -3.0,
+       0.1334,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "sheaf_spot_6": {
+      "translation": [
+       3.0,
+       0.1334,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "shock_spot_1": {
+      "translation": [
+       0.0,
+       0.15,
+       20.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "shock_spot_2": {
+      "translation": [
+       0.0,
+       0.15,
+       6.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "shock_spot_3": {
+      "translation": [
+       0.0,
+       0.15,
+       -8.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "strip_end": {
+      "translation": [
+       0.0,
+       0.0,
+       -30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "strip_start": {
+      "translation": [
+       0.0,
+       0.0,
+       30.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "MED-PLOUGH-001": {
+  "source": "medieval-batch1/MED-PLOUGH-001",
+  "rev": "r001",
+  "models": {
+   "plough_wheeled": {
+    "file": "MED-PLOUGH-001/r001/models/plough_wheeled.glb",
+    "animations": {},
+    "anchors": {}
+   },
+   "team_ox_plough": {
+    "file": "MED-PLOUGH-001/r001/models/team_ox_plough.glb",
+    "animations": {
+     "team_idle": 2,
+     "team_plough": 2,
+     "team_rest": 4,
+     "team_turn_L": 18,
+     "team_turn_R": 18
+    },
+    "anchors": {}
+   }
+  }
+ },
+ "MED-HORSE-001": {
+  "source": "medieval-batch1/MED-HORSE-001",
+  "rev": "r001",
+  "models": {
+   "horse_mare": {
+    "file": "MED-HORSE-001/r001/models/horse_mare.glb",
+    "animations": {
+     "drink": 2,
+     "eat_manger": 2,
+     "graze_loop": 2,
+     "harness_stand": 6,
+     "idle": 2,
+     "pull_walk": 1.6,
+     "stand_rest": 4,
+     "tail_swish": 2,
+     "trot": 0.7,
+     "walk": 1.4
+    },
+    "anchors": {
+     "ground_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "mare_rig"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.0091,
+       0.2652
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "mare_rig"
+     },
+     "bridle": {
+      "translation": [
+       0.0,
+       1.5196,
+       1.0161
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "head"
+     },
+     "lead_rope_end": {
+      "translation": [
+       0.4,
+       0.9744,
+       1.0047
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "head"
+     },
+     "mouth": {
+      "translation": [
+       0.0,
+       1.0519,
+       1.363
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "head"
+     },
+     "collar": {
+      "translation": [
+       0.0,
+       1.1398,
+       0.6581
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "spine2"
+     },
+     "trace_L": {
+      "translation": [
+       0.36,
+       0.66,
+       -1.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "pelvis"
+     },
+     "trace_R": {
+      "translation": [
+       -0.36,
+       0.66,
+       -1.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "pelvis"
+     },
+     "stall_root": {
+      "translation": [
+       0.0,
+       0.0,
+       -0.1356
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "mare_rig"
+     },
+     "team_pair_offset": {
+      "translation": [
+       -0.9,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "rest_world_position_m",
+      "parent": "mare_rig"
+     }
+    }
+   }
+  }
+ },
+ "MED-HARVEST-001": {
+  "source": "medieval-batch1/MED-HARVEST-001",
+  "rev": "r001",
+  "models": {
+   "sheaves": {
+    "file": "MED-HARVEST-001/r001/models/sheaves.glb",
+    "animations": {},
+    "anchors": {
+     "sheaf_lying/carry_point": {
+      "translation": [
+       0.75,
+       0.0954,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_lying/ground_base": {
+      "translation": [
+       0.75,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_lying/label_anchor": {
+      "translation": [
+       0.75,
+       0.45,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_oats/carry_point": {
+      "translation": [
+       0.0,
+       0.47,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_oats/ground_base": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_oats/label_anchor": {
+      "translation": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_rye/carry_point": {
+      "translation": [
+       -0.35,
+       0.68,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_rye/ground_base": {
+      "translation": [
+       -0.35,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "sheaf_rye/label_anchor": {
+      "translation": [
+       -0.35,
+       1.25,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
+ },
+ "MED-MILL-001": {
+  "source": "medieval-batch1/MED-MILL-001",
+  "rev": "r001",
+  "models": {
+   "mill_house": {
+    "file": "MED-MILL-001/r001/models/mill_house.glb",
+    "animations": {
+     "wheel_turn": 4,
+     "wheel_stop": 1
+    },
+    "anchors": {
+     "cart_stop": {
+      "translation": [
+       1.6,
+       0.0,
+       5.4
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     },
+     "door_yard": {
+      "translation": [
+       -1.1,
+       0.0,
+       3.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       7.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     },
+     "leat_join": {
+      "translation": [
+       4.4,
+       -0.3,
+       -4.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     },
+     "loading_door": {
+      "translation": [
+       1.65,
+       0.9,
+       3.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     },
+     "tailrace_join": {
+      "translation": [
+       4.4,
+       -0.75,
+       8.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     },
+     "wheel_axis": {
+      "translation": [
+       4.4,
+       0.55,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "MillHouse"
+     }
+    }
+   }
+  }
+ },
+ "MED-CHURCH-001": {
+  "source": "medieval-batch1/MED-CHURCH-001",
+  "rev": "r001",
+  "models": {
+   "church_parish": {
+    "file": "MED-CHURCH-001/r001/models/church_parish.glb",
+    "animations": {
+     "bell_swing": 1.6
+    },
+    "anchors": {
+     "bell_rope_top": {
+      "translation": [
+       -7.48,
+       13.8,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "bell_pivot"
+     },
+     "door_south": {
+      "translation": [
+       -3.0,
+       0.0,
+       4.87
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "church_parish"
+     },
+     "bell_axis": {
+      "translation": [
+       -8.4,
+       13.8,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "church_parish"
+     },
+     "gather_front": {
+      "translation": [
+       -3.0,
+       0.0,
+       9.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "church_parish"
+     },
+     "label_anchor": {
+      "translation": [
+       -8.4,
+       21.5,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "church_parish"
+     },
+     "nave_floor_center": {
+      "translation": [
+       0.0,
+       0.45,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "church_parish"
+     }
+    }
+   }
+  }
+ },
+ "MED-POULTRY-001": {
+  "source": "medieval-batch1/MED-POULTRY-001",
+  "rev": "r001",
+  "models": {
+   "hen": {
+    "file": "MED-POULTRY-001/r001/models/hen.glb",
+    "animations": {
+     "idle": 2,
+     "peck_loop": 1.2,
+     "roost": 2,
+     "run_flap": 0.5,
+     "scratch": 1.6,
+     "walk": 0.9
+    },
+    "anchors": {
+     "origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "rest_position_m_gltf"
+     }
+    }
+   }
+  }
+ },
+ "MED-WOODLAND-001": {
+  "source": "medieval-batch1/MED-WOODLAND-001",
+  "rev": "r001",
+  "models": {
+   "coppice_stool": {
+    "file": "MED-WOODLAND-001/r001/models/coppice_stool.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos_m"
+     },
+     "cut_target_1": {
+      "translation": [
+       0.0333,
+       0.3,
+       0.1527
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos_m"
+     },
+     "cut_target_2": {
+      "translation": [
+       0.1487,
+       0.3,
+       -0.1197
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos_m"
+     },
+     "stool_cut_1": {
+      "translation": [
+       0.0659,
+       0.0,
+       0.8622
+      ],
+      "yaw_deg_about_plusY": -169.27,
+      "yaw_deg": -169.27,
+      "frame": "model",
+      "source_key": "pos_m"
+     },
+     "stool_cut_2": {
+      "translation": [
+       0.7328,
+       0.0,
+       -0.5238
+      ],
+      "yaw_deg_about_plusY": -47.23,
+      "yaw_deg": -47.23,
+      "frame": "model",
+      "source_key": "pos_m"
+     }
+    }
+   }
+  }
+ },
+ "LAND-002": {
+  "source": "eba-batch1/LAND-002",
+  "rev": "r001",
+  "models": {
+   "field_fallow_weedy": {
+    "file": "LAND-002/r001/models/field_fallow_weedy.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "field_scrub": {
+    "file": "LAND-002/r001/models/field_scrub.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.4,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "pit_sinking": {
+    "file": "LAND-002/r001/models/pit_sinking.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   },
+   "regrowth_saplings": {
+    "file": "LAND-002/r001/models/regrowth_saplings.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
+ },
+ "MED-PERSON-001": {
+  "source": "medieval-batch2/MED-PERSON-001",
+  "rev": "r001",
+  "models": {
+   "person_med_a": {
+    "file": "MED-PERSON-001/r001/models/person_med_a.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "head_wear": {
+      "translation": [
+       0.0,
+       0.2,
+       -0.009
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "head"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.098,
+       0.126
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.164,
+       0.098,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.164,
+       0.098,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "shoulder_cape": {
+      "translation": [
+       0.0,
+       0.27,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "waist_tuck": {
+      "translation": [
+       0.0,
+       0.086,
+       0.126
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     }
+    }
+   },
+   "person_med_b": {
+    "file": "MED-PERSON-001/r001/models/person_med_b.glb",
+    "animations": {
+     "carry_walk": 1,
+     "idle": 2,
+     "rest": 2,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "carry_anchor": {
+      "translation": [
+       0.2235044538974762,
+       -0.1527375727891922,
+       -0.06773355603218079
+      ],
+      "yaw_deg_about_plusY": 9.3974,
+      "yaw_deg": 9.3974,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "hand.R"
+     },
+     "head_wear": {
+      "translation": [
+       0.0,
+       0.2,
+       -0.009
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "head"
+     },
+     "belt_front": {
+      "translation": [
+       0.0,
+       0.098,
+       0.124
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.R": {
+      "translation": [
+       -0.162,
+       0.098,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "belt_side.L": {
+      "translation": [
+       0.162,
+       0.098,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     },
+     "shoulder_cape": {
+      "translation": [
+       0.0,
+       0.27,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "chest"
+     },
+     "waist_tuck": {
+      "translation": [
+       0.0,
+       0.086,
+       0.124
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "local_translation_m_gltf",
+      "parent": "pelvis"
+     }
+    }
+   }
+  }
+ },
+ "MED-IRONKIT-001": {
+  "source": "medieval-batch2/MED-IRONKIT-001",
+  "rev": "r001",
+  "models": {
+   "axe_felling": {
+    "file": "MED-IRONKIT-001/r001/models/axe_felling.glb",
+    "animations": {},
+    "anchors": {
+     "blade_contact": {
+      "translation": [
+       0.30197,
+       0.0246,
+       -0.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "axe_felling"
+     },
+     "grip_L": {
+      "translation": [
+       -0.30498,
+       0.01649,
+       0.0525
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "axe_felling"
+     },
+     "grip_R": {
+      "translation": [
+       0.00499,
+       0.02063,
+       0.0525
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "axe_felling"
+     },
+     "hang": {
+      "translation": [
+       0.29247,
+       0.02447,
+       0.0525
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "axe_felling"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       0.14982,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "position_m",
+      "parent": "axe_felling"
+     }
+    }
+   }
+  }
+ },
+ "MED-HOUSEWARE-001": {
+  "source": "medieval-batch2/MED-HOUSEWARE-001",
+  "rev": "r001",
+  "models": {
+   "barrel_small": {
+    "file": "MED-HOUSEWARE-001/r001/models/barrel_small.glb",
+    "animations": {},
+    "anchors": {
+     "carry_point": {
+      "translation": [
+       0.0,
+       0.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       0.72,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
+ },
+ "MED-LOOM-001": {
+  "source": "medieval-batch2/MED-LOOM-001",
+  "rev": "r001",
+  "models": {
+   "loom_vertical_twobeam": {
+    "file": "MED-LOOM-001/r001/models/loom_vertical_twobeam.glb",
+    "animations": {
+     "weave_vertical": 3.0
+    },
+    "anchors": {
+     "beater_grip": {
+      "translation": [
+       0.93,
+       1.12,
+       -0.0186
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "weaving_sword"
+     },
+     "stand_weaver": {
+      "translation": [
+       0.0,
+       0.0,
+       0.38
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "loom_vertical_twobeam"
+     },
+     "shuttle_path_start": {
+      "translation": [
+       0.46,
+       1.15,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "loom_vertical_twobeam"
+     },
+     "shuttle_path_end": {
+      "translation": [
+       -0.46,
+       1.15,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "loom_vertical_twobeam"
+     },
+     "cloth_out": {
+      "translation": [
+       0.0,
+       0.3,
+       0.02
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "loom_vertical_twobeam"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "loom_vertical_twobeam"
+     }
+    }
+   }
+  }
  }
 }

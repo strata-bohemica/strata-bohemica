@@ -1,0 +1,2433 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-FARMHOUSE-001",
+ "revision": "r001",
+ "brief": "art/briefs/medieval-batch1/MED-FARMHOUSE-001.md + art/briefs/medieval-batch1/README.md (High medieval batch 1, proposal, not a frozen pack); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (procedural generator written for this job)",
+ "actual_agent_model": "Dispatched as the 'Opus 5.5' 3D-modeller slot (GitHub Copilot CLI session, reports itself as Claude Opus 5.5); the underlying model identity cannot be independently verified from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, GLB export, re-import + BVH contact checks, .blend reopen/re-export)",
+  "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+  "Godot 4.5.1-stable (official) (headless import + probe; GPU viewport captures, Compatibility renderer over OpenGL, 1280x800)",
+  "Python 3 + numpy (atlas generator, independent GLB parser), Pillow (GIFs, contact sheets)",
+  "macOS, Apple M1 Pro"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "houses: footprint centre at hall/living floor level y=0 (terrain line; the stone sill sits 0.05 m below, the store-room floor at y=-0.60 and its slab to -0.70 are below terrain, the host must cut terrain under the store room); half-hip module: same origin as the house it swaps onto; oven: plinth centre on the floor",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": {
+  "footprint_width_x": 6.3,
+  "footprint_length_z": 15.2,
+  "height": null
+ },
+ "physical_dimensions_note": "Outer footprint 6.3 x 15.2 m after the Brezova Lhota plot II house (MED-S3 rp. 9-10): surface relic, phase uncertain (14th-17th c.), regional comparator. All heights are R and stay null. Measured: the wall outer faces (Walls_frame bounds x +-3.15, z +-7.60) give exactly 6.3 x 15.2 m; export bounds are larger because of the irregular sill stones (up to 0.07 m proud), saddle-notch log overhangs (0.18 m), eave/verge overhangs, the ridge cap and the 0.8 m zaprazi strip on +X.",
+ "states": {
+  "description": "Mutually exclusive in production: farmhouse_three_part OR _limewashed OR _roofoff (interior view); the half-hip module replaces Roof+Ridge of a full house; farmhouse_small OR _small_roofoff; oven_clay.glb shows oven_cold OR oven_lit (hide the other node) + optional bread_peel. The full houses already contain their own Oven node (cold); oven_clay.glb is the stand-alone state source.",
+  "godot_instantiated_totals": {
+   "half_hip_swap_instantiated": {
+    "materials": [
+     "MEDFH_atlas"
+    ],
+    "mesh_instances": 23,
+    "texture_sizes": [
+     "(1024.0, 1024.0)"
+    ],
+    "triangles": 4401
+   },
+   "oven_cold_state_plus_peel": {
+    "materials": [
+     "MEDFH_atlas"
+    ],
+    "mesh_instances": 2,
+    "texture_sizes": [
+     "(1024.0, 1024.0)"
+    ],
+    "triangles": 165
+   },
+   "oven_lit_state_plus_peel": {
+    "materials": [
+     "MEDFH_atlas",
+     "MEDFH_ember"
+    ],
+    "mesh_instances": 2,
+    "texture_sizes": [
+     "(1024.0, 1024.0)"
+    ],
+    "triangles": 165
+   }
+  },
+  "all_state_overview": "previews/godot_variants_ortho25.png, previews/cycle_0..3.png + previews/cycle_states.gif, previews/godot_oven_states_day.png + previews/oven_cold_lit.gif"
+ },
+ "repeat_demo": {
+  "composition": "6 x farmhouse_three_part + 2 x farmhouse_three_part_roofoff + 2 x farmhouse_small, instanced from the imported Godot scenes (checks/godot_check.json, people/terrain excluded); the preview shows the same 10 instances in 2 rows x 5 columns, the opposite row mirrored by the host (scale z -1) so both rows face a common green",
+  "godot_instantiated": {
+   "materials": [
+    "MEDFH_atlas"
+   ],
+   "mesh_instances": 214,
+   "texture_sizes": [
+    "(1024.0, 1024.0)"
+   ],
+   "triangles": 40442
+  },
+  "previews": [
+   "previews/godot_repeat_demo_grid.png",
+   "previews/godot_repeat_demo_clean.png"
+  ]
+ },
+ "models": [
+  {
+   "file": "models/farmhouse_three_part.glb",
+   "role": "full three-part house, variant_unwashed: living room (log, +Z, gable to the green) / hall / partly sunk store room (frame + daub, -Z), rye-thatch roof on couples, smoke gap under the rear ridge, no chimney; Store_props_placeholder = grey stand-ins until batch2 props merge",
+   "sha256": "7b3727a2b1cedfacfd9f21b0c5bf1dbd373c28042b4bb95f48eab27afc1bfbf8",
+   "bytes": 859508,
+   "triangles": 4433,
+   "triangle_budget": 7000,
+   "budget_ok": true,
+   "godot_imported_triangles": 4433,
+   "blender_reimport_triangles": 4433,
+   "materials": 1,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 23,
+   "mesh_node_triangles": {
+    "Bench_oven": 12,
+    "Couples": 528,
+    "Door_garden": 96,
+    "Door_living": 96,
+    "Door_store": 96,
+    "Door_yard": 96,
+    "Floor_hall": 22,
+    "Floor_living": 22,
+    "Floor_store_sunk": 70,
+    "Furniture": 444,
+    "Infill_daub": 120,
+    "Oven": 141,
+    "Ridge": 28,
+    "Roof": 96,
+    "RoofSpace": 172,
+    "Shutter_front": 24,
+    "Shutter_yard": 24,
+    "Sill": 640,
+    "Steps_store": 24,
+    "Store_props_placeholder": 176,
+    "Walls_frame": 456,
+    "Walls_log": 852,
+    "Zaprazi": 198
+   },
+   "group_nodes": [
+    "Doors",
+    "Shutters"
+   ],
+   "root_node": "MED_FARMHOUSE_THREE_PART",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 7.8341,
+    "height": 7.6785,
+    "depth": 16.1,
+    "min": [
+     -3.6702,
+     -0.7,
+     -8.05
+    ],
+    "max": [
+     4.1639,
+     6.9785,
+     8.05
+    ]
+   },
+   "anchors": {
+    "bed_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -2.425,
+      0.48,
+      6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "entry_inside": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      2.45,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "hall floor just inside the yard door, facing into the hall"
+    },
+    "entry_yard": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      3.6,
+      0.04,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "garden_door": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -3.6,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "outside the optional -X garden door, facing the door (+X)"
+    },
+    "label_anchor": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      0.0,
+      7.4185,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "label position above the ridge"
+    },
+    "living_center": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      0.0,
+      0.0,
+      4.8
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "living-room floor centre"
+    },
+    "oven_bench": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -1.53,
+      0.42,
+      3.02
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "seat surface of the clay bench along the oven, facing +X"
+    },
+    "oven_mouth": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -2.33,
+      0.0,
+      4.57
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "floor in front of the hearth ledge, facing the oven mouth (-Z)"
+    },
+    "roof_ladder_top": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -1.45,
+      2.5,
+      2.4
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "loft boards at the ladder top (roof space over the living room)"
+    },
+    "roof_repair_point": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      1.8,
+      4.6734,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.422618,
+      0.906308
+     ],
+     "yaw_deg_about_plusY": null,
+     "note": "on the +X thatch surface above the yard door; local +Y = slope normal (rot -50 deg about Z)"
+    },
+    "smoke_gap": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      0.0,
+      5.974,
+      -7.55
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "centre of the open apex of the rear gable (smoke outlet)"
+    },
+    "store_spot_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      1.42,
+      -0.6,
+      -4.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_2": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -1.4,
+      -0.6,
+      -4.4
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_3": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      1.2,
+      -0.6,
+      -6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_4": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      -0.8,
+      -0.6,
+      -6.1
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "table_seat_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      2.69,
+      0.47,
+      5.6
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_2": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      2.69,
+      0.47,
+      6.4
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_3": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      1.75,
+      0.47,
+      7.14
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "front-wall bench seat surface, facing the table"
+    },
+    "table_seat_4": {
+     "parent": "MED_FARMHOUSE_THREE_PART",
+     "translation": [
+      0.93,
+      0.46,
+      5.9
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "stool seat surface, facing the table"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": [],
+   "door_shutter_pivots_godot": {
+    "Door_garden": {
+     "leaf_dir_plusX": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot": [
+      -3.05,
+      0.0,
+      -0.625
+     ]
+    },
+    "Door_living": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.85,
+      0.0,
+      2.11
+     ]
+    },
+    "Door_store": {
+     "leaf_dir_plusX": [
+      0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      -2.4
+     ]
+    },
+    "Door_yard": {
+     "leaf_dir_plusX": [
+      -0.9848,
+      0.0,
+      -0.1736
+     ],
+     "pivot": [
+      3.05,
+      0.0,
+      0.325
+     ]
+    },
+    "Shutter_front": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      -0.9962
+     ],
+     "pivot": [
+      1.53,
+      1.2,
+      7.38
+     ]
+    },
+    "Shutter_yard": {
+     "leaf_dir_plusX": [
+      -0.9962,
+      0.0,
+      0.0872
+     ],
+     "pivot": [
+      2.93,
+      1.2,
+      6.22
+     ]
+    }
+   },
+   "door_shutter_note": "Each leaf is its own mesh node whose origin is the hinge axis (vertical, +Y) under the Doors / Shutters group; rotate the node about +Y to open/close. Exported poses: Door_yard open 80 deg inward, Door_living and Door_store open 85 deg, Door_garden closed, shutters open 95 deg. No animation clips are shipped.",
+   "anchor_surface_check": "checks/blender_reimport_contact.json (ray cast down from each floor/seat anchor: gap 0.000 m for every anchor with a surface below)"
+  },
+  {
+   "file": "models/farmhouse_three_part_limewashed.glb",
+   "role": "identical geometry, framed-wall daub panels limewashed (atlas tile swap only)",
+   "sha256": "3d6edc8469293893933766aef4924289785b69a91c705c660177456a804effe9",
+   "bytes": 859516,
+   "triangles": 4433,
+   "triangle_budget": 7000,
+   "budget_ok": true,
+   "godot_imported_triangles": 4433,
+   "blender_reimport_triangles": 4433,
+   "materials": 1,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 23,
+   "mesh_node_triangles": {
+    "Bench_oven": 12,
+    "Couples": 528,
+    "Door_garden": 96,
+    "Door_living": 96,
+    "Door_store": 96,
+    "Door_yard": 96,
+    "Floor_hall": 22,
+    "Floor_living": 22,
+    "Floor_store_sunk": 70,
+    "Furniture": 444,
+    "Infill_daub": 120,
+    "Oven": 141,
+    "Ridge": 28,
+    "Roof": 96,
+    "RoofSpace": 172,
+    "Shutter_front": 24,
+    "Shutter_yard": 24,
+    "Sill": 640,
+    "Steps_store": 24,
+    "Store_props_placeholder": 176,
+    "Walls_frame": 456,
+    "Walls_log": 852,
+    "Zaprazi": 198
+   },
+   "group_nodes": [
+    "Doors",
+    "Shutters"
+   ],
+   "root_node": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 7.8341,
+    "height": 7.6785,
+    "depth": 16.1,
+    "min": [
+     -3.6702,
+     -0.7,
+     -8.05
+    ],
+    "max": [
+     4.1639,
+     6.9785,
+     8.05
+    ]
+   },
+   "anchors": {
+    "bed_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -2.425,
+      0.48,
+      6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "entry_inside": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      2.45,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "hall floor just inside the yard door, facing into the hall"
+    },
+    "entry_yard": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      3.6,
+      0.04,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "garden_door": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -3.6,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "outside the optional -X garden door, facing the door (+X)"
+    },
+    "label_anchor": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      0.0,
+      7.4185,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "label position above the ridge"
+    },
+    "living_center": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      0.0,
+      0.0,
+      4.8
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "living-room floor centre"
+    },
+    "oven_bench": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -1.53,
+      0.42,
+      3.02
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "seat surface of the clay bench along the oven, facing +X"
+    },
+    "oven_mouth": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -2.33,
+      0.0,
+      4.57
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "floor in front of the hearth ledge, facing the oven mouth (-Z)"
+    },
+    "roof_ladder_top": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -1.45,
+      2.5,
+      2.4
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "loft boards at the ladder top (roof space over the living room)"
+    },
+    "roof_repair_point": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      1.8,
+      4.6734,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.422618,
+      0.906308
+     ],
+     "yaw_deg_about_plusY": null,
+     "note": "on the +X thatch surface above the yard door; local +Y = slope normal (rot -50 deg about Z)"
+    },
+    "smoke_gap": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      0.0,
+      5.974,
+      -7.55
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "centre of the open apex of the rear gable (smoke outlet)"
+    },
+    "store_spot_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      1.42,
+      -0.6,
+      -4.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_2": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -1.4,
+      -0.6,
+      -4.4
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_3": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      1.2,
+      -0.6,
+      -6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_4": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      -0.8,
+      -0.6,
+      -6.1
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "table_seat_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      2.69,
+      0.47,
+      5.6
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_2": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      2.69,
+      0.47,
+      6.4
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_3": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      1.75,
+      0.47,
+      7.14
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "front-wall bench seat surface, facing the table"
+    },
+    "table_seat_4": {
+     "parent": "MED_FARMHOUSE_THREE_PART_LIMEWASHED",
+     "translation": [
+      0.93,
+      0.46,
+      5.9
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "stool seat surface, facing the table"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": [],
+   "door_shutter_pivots_godot": {
+    "Door_garden": {
+     "leaf_dir_plusX": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot": [
+      -3.05,
+      0.0,
+      -0.625
+     ]
+    },
+    "Door_living": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.85,
+      0.0,
+      2.11
+     ]
+    },
+    "Door_store": {
+     "leaf_dir_plusX": [
+      0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      -2.4
+     ]
+    },
+    "Door_yard": {
+     "leaf_dir_plusX": [
+      -0.9848,
+      0.0,
+      -0.1736
+     ],
+     "pivot": [
+      3.05,
+      0.0,
+      0.325
+     ]
+    },
+    "Shutter_front": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      -0.9962
+     ],
+     "pivot": [
+      1.53,
+      1.2,
+      7.38
+     ]
+    },
+    "Shutter_yard": {
+     "leaf_dir_plusX": [
+      -0.9962,
+      0.0,
+      0.0872
+     ],
+     "pivot": [
+      2.93,
+      1.2,
+      6.22
+     ]
+    }
+   },
+   "door_shutter_note": "Each leaf is its own mesh node whose origin is the hinge axis (vertical, +Y) under the Doors / Shutters group; rotate the node about +Y to open/close. Exported poses: Door_yard open 80 deg inward, Door_living and Door_store open 85 deg, Door_garden closed, shutters open 95 deg. No animation clips are shipped.",
+   "anchor_surface_check": "checks/blender_reimport_contact.json (ray cast down from each floor/seat anchor: gap 0.000 m for every anchor with a surface below)"
+  },
+  {
+   "file": "models/farmhouse_three_part_roofoff.glb",
+   "role": "full house without Roof, Ridge, Couples, RoofSpace (wall plates and top logs kept) for interior views; roof-only anchors removed",
+   "sha256": "5cc24094bca1b981167130fe5d5129333e85c2915e17cffbe0bae9a0d820cf04",
+   "bytes": 798872,
+   "triangles": 3609,
+   "triangle_budget": 5500,
+   "budget_ok": true,
+   "godot_imported_triangles": 3609,
+   "blender_reimport_triangles": 3609,
+   "materials": 1,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 19,
+   "mesh_node_triangles": {
+    "Bench_oven": 12,
+    "Door_garden": 96,
+    "Door_living": 96,
+    "Door_store": 96,
+    "Door_yard": 96,
+    "Floor_hall": 22,
+    "Floor_living": 22,
+    "Floor_store_sunk": 70,
+    "Furniture": 444,
+    "Infill_daub": 120,
+    "Oven": 141,
+    "Shutter_front": 24,
+    "Shutter_yard": 24,
+    "Sill": 640,
+    "Steps_store": 24,
+    "Store_props_placeholder": 176,
+    "Walls_frame": 456,
+    "Walls_log": 852,
+    "Zaprazi": 198
+   },
+   "group_nodes": [
+    "Doors",
+    "Shutters"
+   ],
+   "root_node": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 7.4939,
+    "height": 3.5604,
+    "depth": 15.4503,
+    "min": [
+     -3.33,
+     -0.7,
+     -7.6703
+    ],
+    "max": [
+     4.1639,
+     2.8604,
+     7.78
+    ]
+   },
+   "anchors": {
+    "bed_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      -2.425,
+      0.48,
+      6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "entry_inside": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      2.45,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "hall floor just inside the yard door, facing into the hall"
+    },
+    "entry_yard": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      3.6,
+      0.04,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "garden_door": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      -3.6,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "outside the optional -X garden door, facing the door (+X)"
+    },
+    "label_anchor": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      0.0,
+      7.4185,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "label position above the ridge"
+    },
+    "living_center": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      0.0,
+      0.0,
+      4.8
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "living-room floor centre"
+    },
+    "oven_bench": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      -1.53,
+      0.42,
+      3.02
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "seat surface of the clay bench along the oven, facing +X"
+    },
+    "oven_mouth": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      -2.33,
+      0.0,
+      4.57
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "floor in front of the hearth ledge, facing the oven mouth (-Z)"
+    },
+    "store_spot_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      1.42,
+      -0.6,
+      -4.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_2": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      -1.4,
+      -0.6,
+      -4.4
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_3": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      1.2,
+      -0.6,
+      -6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "store_spot_4": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      -0.8,
+      -0.6,
+      -6.1
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "sunk store floor (y = -0.60)"
+    },
+    "table_seat_1": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      2.69,
+      0.47,
+      5.6
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_2": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      2.69,
+      0.47,
+      6.4
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_3": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      1.75,
+      0.47,
+      7.14
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "front-wall bench seat surface, facing the table"
+    },
+    "table_seat_4": {
+     "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF",
+     "translation": [
+      0.93,
+      0.46,
+      5.9
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "stool seat surface, facing the table"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": [],
+   "door_shutter_pivots_godot": {
+    "Door_garden": {
+     "leaf_dir_plusX": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot": [
+      -3.05,
+      0.0,
+      -0.625
+     ]
+    },
+    "Door_living": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.85,
+      0.0,
+      2.11
+     ]
+    },
+    "Door_store": {
+     "leaf_dir_plusX": [
+      0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      -2.4
+     ]
+    },
+    "Door_yard": {
+     "leaf_dir_plusX": [
+      -0.9848,
+      0.0,
+      -0.1736
+     ],
+     "pivot": [
+      3.05,
+      0.0,
+      0.325
+     ]
+    },
+    "Shutter_front": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      -0.9962
+     ],
+     "pivot": [
+      1.53,
+      1.2,
+      7.38
+     ]
+    },
+    "Shutter_yard": {
+     "leaf_dir_plusX": [
+      -0.9962,
+      0.0,
+      0.0872
+     ],
+     "pivot": [
+      2.93,
+      1.2,
+      6.22
+     ]
+    }
+   },
+   "door_shutter_note": "Each leaf is its own mesh node whose origin is the hinge axis (vertical, +Y) under the Doors / Shutters group; rotate the node about +Y to open/close. Exported poses: Door_yard open 80 deg inward, Door_living and Door_store open 85 deg, Door_garden closed, shutters open 95 deg. No animation clips are shipped.",
+   "anchor_surface_check": "checks/blender_reimport_contact.json (ray cast down from each floor/seat anchor: gap 0.000 m for every anchor with a surface below)"
+  },
+  {
+   "file": "models/farmhouse_half_hip.glb",
+   "role": "roof module with half-hipped gables, swap for Roof + Ridge of farmhouse_three_part(_limewashed) at the same origin (Couples/RoofSpace kept)",
+   "sha256": "eb9f8af0dc3efe35c4b058bc3630436e6b424a3840442425cc35bb8186548071",
+   "bytes": 544480,
+   "triangles": 92,
+   "triangle_budget": 1500,
+   "budget_ok": true,
+   "godot_imported_triangles": 92,
+   "blender_reimport_triangles": 92,
+   "materials": 1,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 2,
+   "mesh_node_triangles": {
+    "Ridge_half_hip": 28,
+    "Roof_half_hip": 64
+   },
+   "group_nodes": [],
+   "root_node": "MED_FARMHOUSE_HALF_HIP",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 7.3404,
+    "height": 5.0785,
+    "depth": 16.0,
+    "min": [
+     -3.6702,
+     1.9,
+     -8.0
+    ],
+    "max": [
+     3.6702,
+     6.9785,
+     8.0
+    ]
+   },
+   "anchors": {
+    "label_anchor": {
+     "parent": "MED_FARMHOUSE_HALF_HIP",
+     "translation": [
+      0.0,
+      7.4185,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "label above ridge"
+    },
+    "roof_repair_point": {
+     "parent": "MED_FARMHOUSE_HALF_HIP",
+     "translation": [
+      1.8,
+      4.6734,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.422618,
+      0.906308
+     ],
+     "yaw_deg_about_plusY": null,
+     "note": "same point as the full roof (+X slope above the yard door)"
+    },
+    "smoke_gap": {
+     "parent": "MED_FARMHOUSE_HALF_HIP",
+     "translation": [
+      0.0,
+      4.4959,
+      -7.55
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "slot between the rear lower gable boards (y 4.40) and the rear half-hip underside (y 4.59)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": []
+  },
+  {
+   "file": "models/farmhouse_small.glb",
+   "role": "two-room cottage (living room + hall), 5.5 x 9.5 m, same materials and construction, no store room",
+   "sha256": "7120d99619cf636b86ca1a88fc6e9112360e346f1ff5351f041eec02b42ed3a7",
+   "bytes": 779080,
+   "triangles": 3313,
+   "triangle_budget": 4500,
+   "budget_ok": true,
+   "godot_imported_triangles": 3313,
+   "blender_reimport_triangles": 3313,
+   "materials": 1,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 19,
+   "mesh_node_triangles": {
+    "Bench_oven": 12,
+    "Couples": 288,
+    "Door_garden": 96,
+    "Door_living": 96,
+    "Door_yard": 96,
+    "Floor_hall": 18,
+    "Floor_living": 18,
+    "Furniture": 444,
+    "Infill_daub": 84,
+    "Oven": 141,
+    "Ridge": 28,
+    "Roof": 100,
+    "RoofSpace": 126,
+    "Shutter_front": 24,
+    "Shutter_yard": 24,
+    "Sill": 432,
+    "Walls_frame": 300,
+    "Walls_log": 852,
+    "Zaprazi": 134
+   },
+   "group_nodes": [
+    "Doors",
+    "Shutters"
+   ],
+   "root_node": "MED_FARMHOUSE_SMALL",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 7.0341,
+    "height": 6.6018,
+    "depth": 10.4,
+    "min": [
+     -3.2702,
+     -0.1,
+     -5.2
+    ],
+    "max": [
+     3.7639,
+     6.5018,
+     5.2
+    ]
+   },
+   "anchors": {
+    "bed_1": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      -2.025,
+      0.48,
+      3.45
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "entry_inside": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      2.05,
+      0.0,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "hall floor just inside the yard door, facing into the hall"
+    },
+    "entry_yard": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      3.2,
+      0.04,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "garden_door": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      -3.2,
+      0.0,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "outside the optional -X garden door, facing the door (+X)"
+    },
+    "label_anchor": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      0.0,
+      6.9418,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "label position above the ridge"
+    },
+    "living_center": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      0.0,
+      0.0,
+      2.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "living-room floor centre"
+    },
+    "oven_bench": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      -1.13,
+      0.42,
+      0.57
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "seat surface of the clay bench along the oven, facing +X"
+    },
+    "oven_mouth": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      -1.93,
+      0.0,
+      2.12
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "floor in front of the hearth ledge, facing the oven mouth (-Z)"
+    },
+    "roof_ladder_top": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      -1.05,
+      2.5,
+      -0.05
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "loft boards at the ladder top (roof space over the living room)"
+    },
+    "roof_repair_point": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      1.8,
+      4.1967,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.422618,
+      0.906308
+     ],
+     "yaw_deg_about_plusY": null,
+     "note": "on the +X thatch surface above the yard door; local +Y = slope normal (rot -50 deg about Z)"
+    },
+    "smoke_gap": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      0.0,
+      5.4973,
+      -4.7
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "centre of the open apex of the rear gable (smoke outlet)"
+    },
+    "table_seat_1": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      2.29,
+      0.47,
+      2.75
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_2": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      2.29,
+      0.47,
+      3.55
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_3": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      1.35,
+      0.47,
+      4.29
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "front-wall bench seat surface, facing the table"
+    },
+    "table_seat_4": {
+     "parent": "MED_FARMHOUSE_SMALL",
+     "translation": [
+      0.53,
+      0.46,
+      3.05
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "stool seat surface, facing the table"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": [],
+   "door_shutter_pivots_godot": {
+    "Door_garden": {
+     "leaf_dir_plusX": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot": [
+      -2.65,
+      0.0,
+      -2.975
+     ]
+    },
+    "Door_living": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.45,
+      0.0,
+      -0.34
+     ]
+    },
+    "Door_yard": {
+     "leaf_dir_plusX": [
+      -0.9848,
+      0.0,
+      -0.1736
+     ],
+     "pivot": [
+      2.65,
+      0.0,
+      -2.025
+     ]
+    },
+    "Shutter_front": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      -0.9962
+     ],
+     "pivot": [
+      1.13,
+      1.2,
+      4.53
+     ]
+    },
+    "Shutter_yard": {
+     "leaf_dir_plusX": [
+      -0.9962,
+      0.0,
+      0.0872
+     ],
+     "pivot": [
+      2.53,
+      1.2,
+      3.37
+     ]
+    }
+   },
+   "door_shutter_note": "Each leaf is its own mesh node whose origin is the hinge axis (vertical, +Y) under the Doors / Shutters group; rotate the node about +Y to open/close. Exported poses: Door_yard open 80 deg inward, Door_living and Door_store open 85 deg, Door_garden closed, shutters open 95 deg. No animation clips are shipped.",
+   "anchor_surface_check": "checks/blender_reimport_contact.json (ray cast down from each floor/seat anchor: gap 0.000 m for every anchor with a surface below)"
+  },
+  {
+   "file": "models/farmhouse_small_roofoff.glb",
+   "role": "roof-off of the cottage (no Roof, Ridge, Couples, RoofSpace)",
+   "sha256": "9ce5c5a5613431eaec1a9543c635a511ad223489d001eb4ff088935b88222579",
+   "bytes": 738224,
+   "triangles": 2771,
+   "triangle_budget": 3500,
+   "budget_ok": true,
+   "godot_imported_triangles": 2771,
+   "blender_reimport_triangles": 2771,
+   "materials": 1,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 15,
+   "mesh_node_triangles": {
+    "Bench_oven": 12,
+    "Door_garden": 96,
+    "Door_living": 96,
+    "Door_yard": 96,
+    "Floor_hall": 18,
+    "Floor_living": 18,
+    "Furniture": 444,
+    "Infill_daub": 84,
+    "Oven": 141,
+    "Shutter_front": 24,
+    "Shutter_yard": 24,
+    "Sill": 432,
+    "Walls_frame": 300,
+    "Walls_log": 852,
+    "Zaprazi": 134
+   },
+   "group_nodes": [
+    "Doors",
+    "Shutters"
+   ],
+   "root_node": "MED_FARMHOUSE_SMALL_ROOFOFF",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 6.6939,
+    "height": 2.9604,
+    "depth": 9.7503,
+    "min": [
+     -2.93,
+     -0.1,
+     -4.8203
+    ],
+    "max": [
+     3.7639,
+     2.8604,
+     4.93
+    ]
+   },
+   "anchors": {
+    "bed_1": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      -2.025,
+      0.48,
+      3.45
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "entry_inside": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      2.05,
+      0.0,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "hall floor just inside the yard door, facing into the hall"
+    },
+    "entry_yard": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      3.2,
+      0.04,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "garden_door": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      -3.2,
+      0.0,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "outside the optional -X garden door, facing the door (+X)"
+    },
+    "label_anchor": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      0.0,
+      6.9418,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "label position above the ridge"
+    },
+    "living_center": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      0.0,
+      0.0,
+      2.15
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "living-room floor centre"
+    },
+    "oven_bench": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      -1.13,
+      0.42,
+      0.57
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "seat surface of the clay bench along the oven, facing +X"
+    },
+    "oven_mouth": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      -1.93,
+      0.0,
+      2.12
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "floor in front of the hearth ledge, facing the oven mouth (-Z)"
+    },
+    "table_seat_1": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      2.29,
+      0.47,
+      2.75
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_2": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      2.29,
+      0.47,
+      3.55
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "yard-wall bench seat surface, facing the table"
+    },
+    "table_seat_3": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      1.35,
+      0.47,
+      4.29
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "front-wall bench seat surface, facing the table"
+    },
+    "table_seat_4": {
+     "parent": "MED_FARMHOUSE_SMALL_ROOFOFF",
+     "translation": [
+      0.53,
+      0.46,
+      3.05
+     ],
+     "rotation_xyzw": [
+      0,
+      0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "note": "stool seat surface, facing the table"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": [],
+   "door_shutter_pivots_godot": {
+    "Door_garden": {
+     "leaf_dir_plusX": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pivot": [
+      -2.65,
+      0.0,
+      -2.975
+     ]
+    },
+    "Door_living": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      0.9962
+     ],
+     "pivot": [
+      1.45,
+      0.0,
+      -0.34
+     ]
+    },
+    "Door_yard": {
+     "leaf_dir_plusX": [
+      -0.9848,
+      0.0,
+      -0.1736
+     ],
+     "pivot": [
+      2.65,
+      0.0,
+      -2.025
+     ]
+    },
+    "Shutter_front": {
+     "leaf_dir_plusX": [
+      -0.0872,
+      0.0,
+      -0.9962
+     ],
+     "pivot": [
+      1.13,
+      1.2,
+      4.53
+     ]
+    },
+    "Shutter_yard": {
+     "leaf_dir_plusX": [
+      -0.9962,
+      0.0,
+      0.0872
+     ],
+     "pivot": [
+      2.53,
+      1.2,
+      3.37
+     ]
+    }
+   },
+   "door_shutter_note": "Each leaf is its own mesh node whose origin is the hinge axis (vertical, +Y) under the Doors / Shutters group; rotate the node about +Y to open/close. Exported poses: Door_yard open 80 deg inward, Door_living and Door_store open 85 deg, Door_garden closed, shutters open 95 deg. No animation clips are shipped.",
+   "anchor_surface_check": "checks/blender_reimport_contact.json (ray cast down from each floor/seat anchor: gap 0.000 m for every anchor with a surface below)"
+  },
+  {
+   "file": "models/oven_clay.glb",
+   "role": "the living-room oven alone; state nodes oven_cold / oven_lit (mutually exclusive; same mesh, lit adds MEDFH_ember on the fire-mouth faces) + bread_peel prop",
+   "sha256": "ebe564d9daf6f7e0dae86db7c04801ee1ce07ee3613cff3fced86eaf8dcf2b0e",
+   "bytes": 553684,
+   "triangles": 306,
+   "triangle_budget": 900,
+   "budget_ok": true,
+   "godot_imported_triangles": 306,
+   "blender_reimport_triangles": 306,
+   "materials": 2,
+   "material_budget": 4,
+   "material_budget_ok": true,
+   "material_names": [
+    "MEDFH_atlas",
+    "MEDFH_ember"
+   ],
+   "textures": [
+    {
+     "name": "medfh_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8"
+    }
+   ],
+   "visible_meshes": 3,
+   "mesh_node_triangles": {
+    "bread_peel": 24,
+    "oven_cold": 141,
+    "oven_lit": 141
+   },
+   "group_nodes": [],
+   "root_node": "MED_FARMHOUSE_OVEN_CLAY",
+   "root_transform_identity": true,
+   "export_bounds_m": {
+    "width": 1.6677,
+    "height": 1.4214,
+    "depth": 2.0,
+    "min": [
+     -0.6,
+     -0.02,
+     -0.8
+    ],
+    "max": [
+     1.0677,
+     1.4014,
+     1.2
+    ]
+   },
+   "anchors": {
+    "bread_peel_rest": {
+     "parent": "MED_FARMHOUSE_OVEN_CLAY",
+     "translation": [
+      1.06,
+      0.0,
+      0.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "floor point where the peel blade rests (prop origin is the root)"
+    },
+    "mouth_center": {
+     "parent": "MED_FARMHOUSE_OVEN_CLAY",
+     "translation": [
+      0.0,
+      0.5,
+      0.84
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "centre of the oven mouth opening"
+    },
+    "oven_mouth": {
+     "parent": "MED_FARMHOUSE_OVEN_CLAY",
+     "translation": [
+      0.0,
+      0.0,
+      1.55
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "floor in front of the hearth ledge, facing the mouth (-Z)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions_used": []
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "MEDFH_atlas",
+  "MEDFH_ember"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "medfh_atlas",
+   "width": 1024,
+   "height": 1024,
+   "format": "image/png",
+   "sha256": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8",
+   "note": "the same embedded 1024x1024 atlas in every GLB (MEDFH_ember reuses it as baseColor and emissive texture); procedural numpy original work, source/textures/medfh_atlas.png + atlas_layout.json"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_inventory": [],
+ "alpha_mode_inventory": [
+  "OPAQUE"
+ ],
+ "emissive_note": "MEDFH_ember (oven_lit only) uses core emissiveTexture + emissiveFactor [1,1,1], no KHR_materials_emissive_strength; Godot imports it as emission_enabled, energy 1.0. No light is baked; the dusk preview has no OmniLight at the oven.",
+ "measured_contact": {
+  "source": "checks/blender_reimport_contact.json",
+  "anchor_floor_gaps_m": "0.000 for all floor/seat anchors with a surface below (entry_yard, entry_inside, living_center, oven_mouth, oven_bench, table_seat_1..4, bed_1, store_spot_1..4, roof_ladder_top); garden_door is outside on bare terrain (no house surface below by design)",
+  "store_spot_1_floor_y": -0.6,
+  "person_r002_idle_feet_gap_store_spot_1_m": 0.0,
+  "person_r002_walk_on_lower_tread": "feet_gap -0.0002 m; the generic flat walk clip's other foot penetrates the next tread (20 tri pairs after a 6 mm lift) - no stair clip exists in PERSON r002",
+  "roof_repair_point_to_thatch_m": 0.0
+ },
+ "reference_ids": [
+  "MED-S1 (Klir-Kypta-Marounek 2022, Horni Lhotka, pp. 4, 9, 10)",
+  "MED-S2 (Klapste 2016, pp. 124, 128)",
+  "MED-S3 (Sulista-Preusz 2022, Brezova Lhota, repository pages rp. 9-10)",
+  "MED-L1 Smetanka 1994 (cited by MED-S1; not read)",
+  "MA06, MA07, MA08 (Kourim open-air museum photographs; material comparators only)"
+ ],
+ "fixture_hashes": {
+  "bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "bronze-bohemia-v1/HOUSE-001/r001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+ },
+ "person_fixture_note": "MED-PERSON-001 had no origin branch or PR at build/verification time (checked with git ls-remote and gh pr list); all previews use PERSON-001 r002 as a labelled stand-in ('appearance pending MED-PERSON-001'). The oven_mouth figure uses the idle clip (kneel pose pending COOK-002).",
+ "parts_and_uncertainties": [
+  "E (MED-S1 p. 9, authors' inference): three-part houses on the Horni Lhotka platforms; gable to the green, living room at the green end, entrance side wall with zaprazi facing east.",
+  "E (MED-S3 rp. 9-10, regional comparator, phase uncertain): 6.3 x 15.2 m house, three rectangular spaces living room / hall / store room, store room partly sunk.",
+  "E (MED-S1 pp. 4, 10, inference): mostly timber construction.",
+  "R: room split 5.6 / 4.4 / 5.2 m, log living room vs frame-and-daub hall/store, store floor depth 0.60 m and two steps, all heights (sill 0.25, wall plate 2.30, eave 1.90, ridge cap 6.98 m), 50 deg roof pitch, rye thatch 0.35 m, couples, smoke gap, oven form/size and smoke path, doors/shutters/hinges, furniture, zaprazi width and edging.",
+  "R: the cottage (5.5 x 9.5 m, two rooms) and the half-hip roof module.",
+  "F: which family lives in which house; demo placements.",
+  "Not modelled by design: chimney, glazing, tiled stove, tiles/shingles, upper storey, carved/painted decoration."
+ ],
+ "label": "Three-part farmhouse — plan after surface relics at Horní Lhotka and Březová Lhota; construction and roof are reconstruction",
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "consulted_resources": [
+  {
+   "id": "MA06",
+   "file": "content/research/medieval/references/MA06-kourim-skanzen-rye-straw-thatch.jpg",
+   "commons_revision": 1291881737,
+   "author": "Juandev",
+   "license": "CC BY-SA 3.0",
+   "use": "viewed only (rye-straw thatch colour/texture comparator); no pixels or shapes copied"
+  },
+  {
+   "id": "MA07",
+   "file": "content/research/medieval/references/MA07-kourim-skanzen-zelejov-log-barn.jpg",
+   "commons_revision": 1115460127,
+   "author": "ŠJů",
+   "license": "CC BY-SA 3.0",
+   "use": "viewed only (post-medieval log barn comparator); no pixels or shapes copied; not a copy of the building"
+  },
+  {
+   "id": "MA08",
+   "file": "content/research/medieval/references/MA08-kourim-skanzen-tyrovice-log-farmhouse.jpg",
+   "commons_revision": 1115460386,
+   "author": "ŠJů",
+   "license": "CC BY-SA 3.0",
+   "use": "viewed only (post-medieval log farmhouse comparator); no pixels or shapes copied; not a copy of the building"
+  }
+ ],
+ "deviations": [
+  "D1 Roof-off models also drop Ridge (sits on the thatch) besides Roof, Couples, RoofSpace; wall plates/top logs are kept. Roof-only anchors roof_ladder_top, roof_repair_point, smoke_gap are not exported in roof-off models (the ladder mesh stays in Furniture).",
+  "D2 Extra mesh node Store_props_placeholder (grey barrels/chests/sacks, 176 tris) in the three-part models until batch2 props merge; hide or delete it when real props are placed at store_spot_1..4.",
+  "D3 Village views: the single-house views use ortho 25 targeted at the origin and ortho 16 REFRAMED to target (0,2,-1.5) to fit the 7 m roof. The two-house demo (35 m apart) at ortho 25 from the (18,18,18) offset crops the outer ends of both houses, ortho 16 is reframed on the east house (target (17.5,0,0)); an extra ortho 40 overview shows both houses, HOUSE-001 and the green complete (previews/godot_demo_two_houses_ortho40_overview.png).",
+  "D4 Repeat-demo preview uses compressed 14 m column spacing and rows 30 m apart so all 10 instances fit one frame; the triangle totals come from checks/godot_check.json and do not depend on spacing.",
+  "D5 PERSON-001 r002 stand-in instead of MED-PERSON-001 (not merged); oven_mouth figure in idle pose (kneel pending COOK-002); the walk-on-steps figure uses the flat walk clip and clips the next tread with its other foot.",
+  "D6 Door_garden (optional -X door) is included in every house model, closed by default; the garden_door anchor stands outside on bare terrain.",
+  "D7 Preview terrain has holes under the footprints; in production the host must cut terrain for the sunk store room (y -0.70)."
+ ]
+}

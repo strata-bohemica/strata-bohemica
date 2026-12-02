@@ -1,0 +1,1331 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-POULTRY-001",
+ "revision": "r001",
+ "status": "submitted_for_review",
+ "author": "GitHub Copilot CLI agent (assigned Opus 5.5 3D modeller, job MED-POULTRY-001)",
+ "actual_agent_model": "claude-opus-5.5",
+ "tools": [
+  "Blender 5.2.3 (bpy generators, glTF exporter Khronos glTF Blender I/O v5.2.41)",
+  "Godot 4.5.1-stable (official) (gl_compatibility, opengl3, Apple M1 Pro)",
+  "Python 3.9 + numpy + Pillow",
+  "ffmpeg"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Hens and geese — hens were part of the rent (charter of 1320, Beroun region)",
+ "models": [
+  {
+   "file": "models/hen.glb",
+   "sha256": "0711b96475e0b831f8f6f9175febd231469cde23b05fcb749bee002923e5b894",
+   "bytes": 415928,
+   "triangles": 410,
+   "triangles_per_material": {
+    "poultry_atlas": 410
+   },
+   "vertices": 563,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.1808,
+    "height": 0.3645,
+    "depth": 0.375
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.0904,
+     0.0015,
+     -0.185
+    ],
+    "max": [
+     0.0904,
+     0.366,
+     0.19
+    ],
+    "size_xyz": [
+     0.1808,
+     0.3645,
+     0.375
+    ]
+   },
+   "skin_joints": 14,
+   "max_weights_per_vertex": 2,
+   "anchors": {
+    "origin": {
+     "node": "hen_rig",
+     "rest_position_m_gltf": [
+      0,
+      0,
+      0
+     ],
+     "use": "between the feet on the ground"
+    }
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "godot_name": "idle",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.03,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "peck_loop",
+     "godot_name": "peck",
+     "duration_s": 1.2,
+     "fps": 30,
+     "keys": 37,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0111,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00131
+    },
+    {
+     "name": "roost",
+     "godot_name": "roost",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0089,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "run_flap",
+     "godot_name": "run_flap",
+     "duration_s": 0.5,
+     "fps": 30,
+     "keys": 16,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0148,
+     "godot_min_skinned_vertex_y_m_60hz": -0.0008
+    },
+    {
+     "name": "scratch",
+     "godot_name": "scratch",
+     "duration_s": 1.6,
+     "fps": 30,
+     "keys": 49,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0113,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00088
+    },
+    {
+     "name": "walk",
+     "godot_name": "walk",
+     "duration_s": 0.9,
+     "fps": 30,
+     "keys": 28,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.042,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00138
+    }
+   ],
+   "budget": {
+    "triangles": 410,
+    "budget": 500,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 410
+  },
+  {
+   "file": "models/cock.glb",
+   "sha256": "d9b4385eb42acc330fe6342905746b3e3e66728fcd6ff2e1f023821366786ebc",
+   "bytes": 475496,
+   "triangles": 480,
+   "triangles_per_material": {
+    "poultry_atlas": 480
+   },
+   "vertices": 701,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.1956,
+    "height": 0.4625,
+    "depth": 0.5292
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.0978,
+     0.0015,
+     -0.3032
+    ],
+    "max": [
+     0.0978,
+     0.464,
+     0.226
+    ],
+    "size_xyz": [
+     0.1956,
+     0.4625,
+     0.5292
+    ]
+   },
+   "skin_joints": 14,
+   "max_weights_per_vertex": 2,
+   "anchors": {
+    "origin": {
+     "node": "cock_rig",
+     "rest_position_m_gltf": [
+      0,
+      0,
+      0
+     ],
+     "use": "between the feet on the ground"
+    }
+   },
+   "animations": [
+    {
+     "name": "crow",
+     "godot_name": "crow",
+     "duration_s": 2.6,
+     "fps": 30,
+     "keys": 79,
+     "loop": false,
+     "godot_loop_mode": "LOOP_NONE",
+     "first_vs_last_max_rotation_deg": 0.03,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00148
+    },
+    {
+     "name": "idle",
+     "godot_name": "idle",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.03,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "peck_loop",
+     "godot_name": "peck",
+     "duration_s": 1.2,
+     "fps": 30,
+     "keys": 37,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0274,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00124
+    },
+    {
+     "name": "roost",
+     "godot_name": "roost",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0322,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "run_flap",
+     "godot_name": "run_flap",
+     "duration_s": 0.5,
+     "fps": 30,
+     "keys": 16,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.041,
+     "godot_min_skinned_vertex_y_m_60hz": -0.00069
+    },
+    {
+     "name": "scratch",
+     "godot_name": "scratch",
+     "duration_s": 1.6,
+     "fps": 30,
+     "keys": 49,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0271,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00074
+    },
+    {
+     "name": "walk",
+     "godot_name": "walk",
+     "duration_s": 1,
+     "fps": 30,
+     "keys": 31,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.042,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0014
+    }
+   ],
+   "budget": {
+    "triangles": 480,
+    "budget": 550,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 480
+  },
+  {
+   "file": "models/chick.glb",
+   "sha256": "3c153ae21beaa485548825538d6b065a5c651cb93c00b38dea884a2c2beaf720",
+   "bytes": 268764,
+   "triangles": 160,
+   "triangles_per_material": {
+    "poultry_atlas": 160
+   },
+   "vertices": 269,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.0659,
+    "height": 0.1128,
+    "depth": 0.114
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.033,
+     0.0015,
+     -0.046
+    ],
+    "max": [
+     0.033,
+     0.1143,
+     0.068
+    ],
+    "size_xyz": [
+     0.0659,
+     0.1128,
+     0.114
+    ]
+   },
+   "skin_joints": 11,
+   "max_weights_per_vertex": 2,
+   "anchors": {
+    "origin": {
+     "node": "chick_rig",
+     "rest_position_m_gltf": [
+      0,
+      0,
+      0
+     ],
+     "use": "between the feet on the ground"
+    }
+   },
+   "animations": [
+    {
+     "name": "follow",
+     "godot_name": "follow",
+     "duration_s": 0.4,
+     "fps": 30,
+     "keys": 13,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0348,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00106
+    },
+    {
+     "name": "idle",
+     "godot_name": "idle",
+     "duration_s": 1.6,
+     "fps": 30,
+     "keys": 49,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0401,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "peck_loop",
+     "godot_name": "peck",
+     "duration_s": 0.8,
+     "fps": 30,
+     "keys": 25,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0283,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00149
+    }
+   ],
+   "budget": {
+    "triangles": 160,
+    "budget": 200,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 160
+  },
+  {
+   "file": "models/goose.glb",
+   "sha256": "adfd2421ee29d372810cb49bfa9e13c5b9176a9fcd0fd761a22e3e0d4eac27d5",
+   "bytes": 533784,
+   "triangles": 480,
+   "triangles_per_material": {
+    "poultry_atlas": 480
+   },
+   "vertices": 541,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.327,
+    "height": 0.7143,
+    "depth": 0.788
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.1635,
+     0.0015,
+     -0.388
+    ],
+    "max": [
+     0.1635,
+     0.7158,
+     0.4
+    ],
+    "size_xyz": [
+     0.327,
+     0.7143,
+     0.788
+    ]
+   },
+   "skin_joints": 17,
+   "max_weights_per_vertex": 2,
+   "anchors": {
+    "origin": {
+     "node": "goose_rig",
+     "rest_position_m_gltf": [
+      0,
+      0,
+      0
+     ],
+     "use": "between the feet on the ground; in swim_idle the origin is the water surface"
+    }
+   },
+   "animations": [
+    {
+     "name": "graze_loop",
+     "godot_name": "graze",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0387,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "hiss_threat",
+     "godot_name": "hiss_threat",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0353,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "idle",
+     "godot_name": "idle",
+     "duration_s": 3,
+     "fps": 30,
+     "keys": 91,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.044,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "swim_idle",
+     "godot_name": "swim_idle",
+     "duration_s": 2.4,
+     "fps": 30,
+     "keys": 73,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.044,
+     "godot_min_skinned_vertex_y_m_60hz": -0.28649
+    },
+    {
+     "name": "walk_waddle",
+     "godot_name": "walk_waddle",
+     "duration_s": 0.6,
+     "fps": 30,
+     "keys": 19,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.044,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00131
+    },
+    {
+     "name": "wing_flap",
+     "godot_name": "wing_flap",
+     "duration_s": 2.4,
+     "fps": 30,
+     "keys": 73,
+     "loop": false,
+     "godot_loop_mode": "LOOP_NONE",
+     "first_vs_last_max_rotation_deg": 0.044,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    }
+   ],
+   "budget": {
+    "triangles": 480,
+    "budget": 700,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 480
+  },
+  {
+   "file": "models/gander.glb",
+   "sha256": "c9f0471970587e0f121f18b0138eb44c934a1eb0ccb311b51e60f24a59a29110",
+   "bytes": 533708,
+   "triangles": 480,
+   "triangles_per_material": {
+    "poultry_atlas": 480
+   },
+   "vertices": 541,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.363,
+    "height": 0.793,
+    "depth": 0.8747
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.1815,
+     0.0015,
+     -0.4307
+    ],
+    "max": [
+     0.1815,
+     0.7945,
+     0.444
+    ],
+    "size_xyz": [
+     0.363,
+     0.793,
+     0.8747
+    ]
+   },
+   "skin_joints": 17,
+   "max_weights_per_vertex": 2,
+   "anchors": {
+    "origin": {
+     "node": "gander_rig",
+     "rest_position_m_gltf": [
+      0,
+      0,
+      0
+     ],
+     "use": "between the feet on the ground; in swim_idle the origin is the water surface"
+    }
+   },
+   "animations": [
+    {
+     "name": "graze_loop",
+     "godot_name": "graze",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0484,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "hiss_threat",
+     "godot_name": "hiss_threat",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0424,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "idle",
+     "godot_name": "idle",
+     "duration_s": 3,
+     "fps": 30,
+     "keys": 91,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0455,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    },
+    {
+     "name": "swim_idle",
+     "godot_name": "swim_idle",
+     "duration_s": 2.4,
+     "fps": 30,
+     "keys": 73,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0311,
+     "godot_min_skinned_vertex_y_m_60hz": -0.31815
+    },
+    {
+     "name": "walk_waddle",
+     "godot_name": "walk_waddle",
+     "duration_s": 0.6,
+     "fps": 30,
+     "keys": 19,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0401,
+     "godot_min_skinned_vertex_y_m_60hz": 0.00134
+    },
+    {
+     "name": "wing_flap",
+     "godot_name": "wing_flap",
+     "duration_s": 2.4,
+     "fps": 30,
+     "keys": 73,
+     "loop": false,
+     "godot_loop_mode": "LOOP_NONE",
+     "first_vs_last_max_rotation_deg": 0.0455,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    }
+   ],
+   "budget": {
+    "triangles": 480,
+    "budget": 700,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 480
+  },
+  {
+   "file": "models/gosling.glb",
+   "sha256": "1d0a72ac8e0da65b30468e9d09e6a71d3fe3f432335b702b52f95172601e05e2",
+   "bytes": 257012,
+   "triangles": 224,
+   "triangles_per_material": {
+    "poultry_atlas": 224
+   },
+   "vertices": 282,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.106,
+    "height": 0.2155,
+    "depth": 0.22
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.053,
+     0.0015,
+     -0.082
+    ],
+    "max": [
+     0.053,
+     0.217,
+     0.138
+    ],
+    "size_xyz": [
+     0.106,
+     0.2155,
+     0.22
+    ]
+   },
+   "skin_joints": 12,
+   "max_weights_per_vertex": 2,
+   "anchors": {
+    "origin": {
+     "node": "gosling_rig",
+     "rest_position_m_gltf": [
+      0,
+      0,
+      0
+     ],
+     "use": "between the feet on the ground"
+    }
+   },
+   "animations": [
+    {
+     "name": "follow",
+     "godot_name": "follow",
+     "duration_s": 0.4,
+     "fps": 30,
+     "keys": 13,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.03,
+     "godot_min_skinned_vertex_y_m_60hz": 8e-05
+    },
+    {
+     "name": "graze_loop",
+     "godot_name": "graze",
+     "duration_s": 1.6,
+     "fps": 30,
+     "keys": 49,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0429,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0015
+    }
+   ],
+   "budget": {
+    "triangles": 224,
+    "budget": 250,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 224
+  },
+  {
+   "file": "models/poultry_props.glb",
+   "sha256": "877cc68e9bfdccf856c2ab7694f0981ca1dd78105a7cc6bdc0f0eb0ca7f33a74",
+   "bytes": 247852,
+   "triangles": 675,
+   "triangles_per_material": {
+    "poultry_atlas": 675
+   },
+   "vertices": 1396,
+   "materials": 1,
+   "material_names": [
+    "poultry_atlas"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.1593,
+    "height": 1.64,
+    "depth": 1.677
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.5797,
+     -0.0714,
+     -0.45
+    ],
+    "max": [
+     0.5797,
+     1.5686,
+     1.227
+    ],
+    "size_xyz": [
+     1.1593,
+     1.64,
+     1.677
+    ]
+   },
+   "skin_joints": 0,
+   "max_weights_per_vertex": 0,
+   "anchors": {
+    "perch_point": {
+     "node": "perch_point",
+     "parent": "hen_house",
+     "rest_position_m_gltf": [
+      0.0,
+      0.8775,
+      -0.06
+     ],
+     "use": "roost bar inside the hen-house (hen/cock `roost` clip stands here; feet on the bar)"
+    },
+    "nest_box": {
+     "node": "nest_box",
+     "parent": "hen_house",
+     "rest_position_m_gltf": [
+      -0.29,
+      0.765,
+      -0.19
+     ],
+     "use": "nest box floor inside the hen-house"
+    },
+    "basket_lid": {
+     "node": "basket_lid",
+     "parent": "hen_basket",
+     "rest_position_m_gltf": [
+      -1.05,
+      0.244,
+      0.55
+     ],
+     "use": "lid node of the hen basket (rotate about its local X to open; the node is the hinge)"
+    },
+    "basket_carry": {
+     "node": "basket_carry",
+     "parent": "hen_basket",
+     "rest_position_m_gltf": [
+      -1.05,
+      0.39,
+      0.55
+     ],
+     "use": "top of the basket handle: hand node target (person_poultry `grip.R` matches it in basket_handover/receive)"
+    },
+    "basket_inside": {
+     "node": "basket_inside",
+     "parent": "hen_basket",
+     "rest_position_m_gltf": [
+      -1.05,
+      0.014,
+      0.55
+     ],
+     "use": "floor of the basket (a rent hen placed by the host)"
+    },
+    "flock_center": {
+     "node": "flock_center",
+     "parent": "grain_scatter",
+     "rest_position_m_gltf": [
+      0.18,
+      0.0,
+      1.75
+     ],
+     "use": "centre of the grain scatter: host flocking target for hens/chicks"
+    },
+    "water_entry": {
+     "node": "water_entry",
+     "parent": null,
+     "rest_position_m_gltf": [
+      0.0,
+      0.0,
+      3.6
+     ],
+     "use": "where geese leave the bank for the water (host places it on the pond rim; swim_idle origin = water surface)"
+    },
+    "label_anchor": {
+     "node": "label_anchor",
+     "parent": "hen_house",
+     "rest_position_m_gltf": [
+      0.0,
+      1.85,
+      0.0
+     ],
+     "use": "label above the hen-house: “Hens and geese — hens were part of the rent (charter of 1320, Beroun region)”"
+    },
+    "ramp_foot": {
+     "node": "ramp_foot",
+     "parent": "hen_house",
+     "rest_position_m_gltf": [
+      0.18,
+      0.0,
+      1.02
+     ],
+     "use": "foot of the hen-house ramp (slatted ladder) on the ground: hens walk up from here"
+    },
+    "switch_grip": {
+     "node": "switch_grip",
+     "parent": "goose_switch",
+     "rest_position_m_gltf": [
+      1.1247,
+      0.0242,
+      -0.3957
+     ],
+     "use": "grip of the goose-herd's switch (matches person_poultry `grip.R` in herd_geese)"
+    }
+   },
+   "animations": [],
+   "budget": {
+    "triangles": 675,
+    "budget": 1200,
+    "within_budget": true
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 675
+  },
+  {
+   "file": "models/person_poultry.glb",
+   "sha256": "0ee6345fee5db45ed6c0ab9b47c84821b959b2ad2b7cb2f52709ea889519b094",
+   "bytes": 1233876,
+   "triangles": 3074,
+   "triangles_per_material": {
+    "poultry_atlas": 786,
+    "body": 856,
+    "garment": 1432
+   },
+   "vertices": 3336,
+   "materials": 3,
+   "material_names": [
+    "poultry_atlas",
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "poultry_atlas",
+     "width": 512,
+     "height": 512,
+     "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+    },
+    {
+     "name": "palette_a",
+     "width": 256,
+     "height": 256,
+     "sha256": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.6069,
+    "height": 1.8293,
+    "depth": 1.428
+   },
+   "rest_bounds_gltf_yup": {
+    "min": [
+     -0.3035,
+     -0.1293,
+     -0.201
+    ],
+    "max": [
+     0.3035,
+     1.7,
+     1.227
+    ],
+    "size_xyz": [
+     0.6069,
+     1.8293,
+     1.428
+    ]
+   },
+   "skin_joints": 23,
+   "max_weights_per_vertex": 3,
+   "anchors": {
+    "grip.R": {
+     "node": "grip.R",
+     "parent_bone": "hand.R",
+     "local_translation_m_gltf": [
+      0.0118,
+      0.1,
+      -0.0021
+     ],
+     "use": "new hand.R prop node: basket handle (basket_carry), switch grip (switch_grip), hen flank"
+    },
+    "grip.L": {
+     "node": "grip.L",
+     "parent_bone": "hand.L",
+     "local_translation_m_gltf": [
+      -0.0118,
+      0.1,
+      -0.0021
+     ],
+     "use": "new hand.L prop node: feed bowl (scatter_feed), hen flank"
+    },
+    "carry_anchor": {
+     "node": "carry_anchor",
+     "parent_bone": "hand.R",
+     "local_translation_m_gltf": [
+      0.2235,
+      -0.1527,
+      -0.0677
+     ],
+     "use": "unchanged MED-PERSON / r002 node"
+    },
+    "head_wear": {
+     "node": "head_wear",
+     "parent_bone": "head",
+     "local_translation_m_gltf": [
+      0,
+      0.2,
+      -0.009
+     ]
+    },
+    "belt_front": {
+     "node": "belt_front",
+     "parent_bone": "pelvis",
+     "local_translation_m_gltf": [
+      0,
+      0.098,
+      0.126
+     ]
+    },
+    "belt_side.L": {
+     "node": "belt_side.L",
+     "parent_bone": "pelvis",
+     "local_translation_m_gltf": [
+      0.164,
+      0.098,
+      0
+     ]
+    },
+    "belt_side.R": {
+     "node": "belt_side.R",
+     "parent_bone": "pelvis",
+     "local_translation_m_gltf": [
+      -0.164,
+      0.098,
+      0
+     ]
+    },
+    "shoulder_cape": {
+     "node": "shoulder_cape",
+     "parent_bone": "chest",
+     "local_translation_m_gltf": [
+      0,
+      0.27,
+      0
+     ]
+    },
+    "waist_tuck": {
+     "node": "waist_tuck",
+     "parent_bone": "pelvis",
+     "local_translation_m_gltf": [
+      0,
+      0.086,
+      0.126
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "basket_handover",
+     "godot_name": "basket_handover",
+     "duration_s": 3,
+     "fps": 30,
+     "keys": 91,
+     "loop": false,
+     "godot_loop_mode": "LOOP_NONE",
+     "first_vs_last_max_rotation_deg": 90.0,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    },
+    {
+     "name": "basket_receive",
+     "godot_name": "basket_receive",
+     "duration_s": 3,
+     "fps": 30,
+     "keys": 91,
+     "loop": false,
+     "godot_loop_mode": "LOOP_NONE",
+     "first_vs_last_max_rotation_deg": 90.0,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    },
+    {
+     "name": "carry_walk",
+     "godot_name": "carry_walk",
+     "duration_s": 1,
+     "fps": 30,
+     "keys": 31,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0778,
+     "godot_min_skinned_vertex_y_m_60hz": -0.00036
+    },
+    {
+     "name": "catch_hen",
+     "godot_name": "catch_hen",
+     "duration_s": 3,
+     "fps": 30,
+     "keys": 91,
+     "loop": false,
+     "godot_loop_mode": "LOOP_NONE",
+     "first_vs_last_max_rotation_deg": 71.3199,
+     "godot_min_skinned_vertex_y_m_60hz": -0.00031
+    },
+    {
+     "name": "herd_geese",
+     "godot_name": "herd_geese",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0401,
+     "godot_min_skinned_vertex_y_m_60hz": -0.00038
+    },
+    {
+     "name": "hold_hen",
+     "godot_name": "hold_hen",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0536,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    },
+    {
+     "name": "idle",
+     "godot_name": "idle",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0549,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    },
+    {
+     "name": "rest",
+     "godot_name": "rest",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0336,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    },
+    {
+     "name": "scatter_feed",
+     "godot_name": "scatter_feed",
+     "duration_s": 2.4,
+     "fps": 30,
+     "keys": 73,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0482,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    },
+    {
+     "name": "walk",
+     "godot_name": "walk",
+     "duration_s": 1,
+     "fps": 30,
+     "keys": 31,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0398,
+     "godot_min_skinned_vertex_y_m_60hz": -0.00038
+    },
+    {
+     "name": "work",
+     "godot_name": "work",
+     "duration_s": 2,
+     "fps": 30,
+     "keys": 61,
+     "loop": true,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "first_vs_last_max_rotation_deg": 0.0468,
+     "godot_min_skinned_vertex_y_m_60hz": 0.0
+    }
+   ],
+   "budget": {
+    "body_triangles": 2288,
+    "body_budget": 2500,
+    "prop_triangles": {
+     "basket_prop": 244,
+     "bowl_prop": 80,
+     "hen_prop": 410,
+     "switch_prop": 52
+    },
+    "body_within_budget": true,
+    "note": "props are hidden (scale 0) outside their clips; at most one prop is visible in any clip"
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "blender_reimport_triangles": 3074,
+   "base_parity_with_med_person_a": {
+    "all_identical": true,
+    "evidence": "checks/person_base_parity.json"
+   }
+  }
+ ],
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "body",
+  "garment",
+  "poultry_atlas"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "poultry_atlas",
+   "width": 512,
+   "height": 512,
+   "sha256": "290a2cb839b8026893b9cf63ebcf39ba27db6e2d76ca85c029dd2c567275d8d3"
+  },
+  {
+   "name": "palette_a",
+   "width": 256,
+   "height": 256,
+   "sha256": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee"
+  }
+ ],
+ "plumage_variants": {
+  "mechanism": "one material, one atlas; set the material's UV offset x (Godot uv1_offset.x / glTF KHR_texture_transform not used) to 0.25 * k on a per-instance material override",
+  "k": {
+   "0": "brown (partridge) hen / grey goose",
+   "1": "speckled (cuckoo) hen / pied grey-and-white goose",
+   "2": "white hen / white goose",
+   "3": "dark hen / dark-grey goose"
+  },
+  "applies_to": [
+   "hen",
+   "cock",
+   "chick",
+   "goose",
+   "gander",
+   "gosling"
+  ],
+  "evidence": "previews/variants.png"
+ },
+ "godot_import": {
+  "settings": "loop_mode 1 (LOOP_LINEAR) for every `loop: true` clip; AnimationPlayer optimizer disabled (source/godot_project.py patch recommended)",
+  "clip_name_note": "Godot 4.5 strips a trailing `_loop` from imported clip names (peck_loop -> peck, graze_loop -> graze); glTF names are unchanged",
+  "import_log": "checks/godot_import.log",
+  "import_excerpt": "checks/person_poultry.glb.import.txt"
+ },
+ "repeated_instance_demo": {
+  "scene": "previews/village_ortho25.png / village_ortho16.png",
+  "instances": {
+   "hen": 6,
+   "cock": 1,
+   "chick": 3,
+   "goose": 6,
+   "gander": 2,
+   "gosling": 3,
+   "person_poultry": 1,
+   "poultry_props": 1
+  },
+  "triangles_total": 11681,
+  "layout": {
+   "geese_on_water": 5,
+   "hens": 6,
+   "label_anchor": "poultry_props/label_anchor",
+   "yard": "5 x 8.66 m, fences x = -20 / -15, z = +-4.33 (MED-FARMSTEAD fence_wattle_5m, gate_yard open)"
+  }
+ },
+ "reference_ids": [
+  "MED-S3 rp. 2 (Březová Lhota charter 16 Oct 1320: 4 hens per hide; 60 hens in 1338)",
+  "MED-S3 rp. 3 (1606 inventory: 28 hens, 1 cock, 8 geese)",
+  "MED-S5 pp. 8, 10 (fowl and geese marginal in rural bone assemblages; citing Winklerová 2011)",
+  "content/research/medieval/settlement-subsistence.md §3.8"
+ ],
+ "fixture_hashes": {
+  "PERSON-001 r002 model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "MED-PERSON-001 r001 person_med_a.glb": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+  "MED-PERSON-001 r001 person_med_a.blend": "fab6ad689de11cb53b35c70e20370d99cb3b3da74525143ae3291399719dc916",
+  "MED-PERSON-001 r001 gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "MED-PERSON-001 r001 palette_a.png": "3c4e8015e9c8d3063dc8380c065702f4a6976b58d55f738c0e38aa72b59a71ee",
+  "SLAV-HEN-001 r001 hen.glb": "1df76d1982c9dbca480406305eec7704af4bada2943ddb751f4ee7ee2e9212ba",
+  "SLAV-HEN-001 r001 cock.glb": "1ad645f2422fdc5c97fb6d6c5e85ab53d2649830bb40735b6ebc886ce92183cc",
+  "SLAV-HEN-001 r001 chick.glb": "bb3b4eb36994df15e810a8f3c84794a3d0518ee230980974dc4973478df76226",
+  "MED-VILLAGE-001 r001 village_green_pond.glb": "fda8552127f4782e559da6b5cf240ff93b6185767824bc9349383416effd387b",
+  "MED-FARMSTEAD-001 r001 fence_wattle_5m.glb": "8ccd8994adfaebc3e41cea6cbd71dbdc0485e184990ec4a8e5459e755cbaa105",
+  "MED-FARMSTEAD-001 r001 gate_yard.glb": "668c245fae63d0a7fe0b00d647cca20c5117f25eabd7aae2f9ca93e3e7460241",
+  "MED-FARMSTEAD-001 r001 yard_props.glb": "9066a9b7e0ddaacf336c8d8838ea0447d0b766ebaf1f41f014dad8355a820b10",
+  "MED-FARMSTEAD-001 r001 dung_heap.glb": "4fc3163a72442856f05e36f83dc847905a103b7fe5515cf3fb7f64231498892e",
+  "PERSON-VAR-001 r001 person_child.glb": "0c3477f9fb558fba91c67dfa078682c4d642a61487ce54ea9eccbceb4f6e0a20"
+ },
+ "parts_and_uncertainties": [
+  "Bird sizes, plumage colours, proportions and behaviour are R (no breed standard or measured medieval bird).",
+  "Hen-house on stilts with a slatted ramp (the brief's ladder), wicker basket with lid, hazel switch, feed bowl and grain scatter are R.",
+  "Which household owes hens, and who herds geese, is F (placement left to the host).",
+  "Flock sizes in the demo are small on purpose (bones of both are rare in rural assemblages).",
+  "person_poultry wears MED-PERSON-001 r001 (unmerged branch, commit 5beb904) appearance; clothing is that job's reconstruction."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "what": "MED-PERSON-001 r001 person_med_a.blend, palette_a.png and gen_person_r002.py (project work, unmerged branch)",
+   "where": "source/med_person_base/ (byte copies) -> person_poultry.glb body, skin, palette and five r002 clips",
+   "hashes": "checks/input_hashes.json"
+  }
+ ],
+ "deviations": [
+  "SLAV-HEN-001 is not merged: the birds are built new (own generator); SLAV-HEN-001 r001 is used only as a read-only size comparator.",
+  "MED-PERSON-001, MED-VILLAGE-001, MED-FARMSTEAD-001, PERSON-VAR-001 and SLAV-HEN-001 are read from unmerged origin branches (commits in checks/input_hashes.json).",
+  "person_poultry carries its props (basket, feed bowl, held hen, switch) as children of the rig node, object-animated to follow the new grip.R / grip.L nodes under hand.R / hand.L (Godot-measured hand drift <= 1.05 mm) and shown/hidden by scale keys, rather than parented to the hand bones; the static rest scale is 1e-4, not 0, because Godot 4.5 rejects a zero basis on import.",
+  "Godot strips `_loop` from clip names (peck_loop -> peck, graze_loop -> graze).",
+  "The hen-house 'ladder' is a slatted ramp (the usual form for poultry).",
+  "The shared economy-batch4 README and econ research paths named in the assignment were not present in this environment; the medieval-batch1 README character rules were followed instead.",
+  "In the rent-hen GIF the held hen is put into the basket between clips (off-screen); the clips are separate."
+ ]
+}

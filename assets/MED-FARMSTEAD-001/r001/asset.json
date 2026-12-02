@@ -1,0 +1,1554 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-FARMSTEAD-001",
+ "revision": "r001",
+ "brief": "art/briefs/medieval-batch1/MED-FARMSTEAD-001.md + art/briefs/medieval-batch1/README.md (High medieval batch 1, proposal, not a frozen pack); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (procedural generator written for this job)",
+ "actual_agent_model": "Dispatched as the 'Opus 5.5' 3D-modeller slot (GitHub Copilot CLI, detached run); the underlying model identity cannot be independently verified from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, glTF export, re-import check)",
+  "Khronos glTF Blender I/O bundled with Blender 5.2.3",
+  "Godot 4.5.1-stable (headless import + probe; GPU captures, Compatibility renderer over OpenGL on Apple M1 Pro)",
+  "Python 3 + numpy (independent GLB parser source/inspect_glb.py)",
+  "ffmpeg (GIF assembly)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "ground line y=0 at the footprint centre (fence/gates: centre of the post line; wells: shaft axis; cellars: store-pit centre; props: layout centre)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": {
+  "well_outer_diameter": 1.8
+ },
+ "physical_dimensions_note": "Only the well's outer diameter 1.8 m is E (MED-S3 rp. 10, Březová Lhota, phase uncertain); well_windlass/well_sweep shaft lining is built to it. All other sizes are brief design values (R).",
+ "label": "Yard of a farmstead — wells and water tanks after Březová Lhota and Horní Lhotka; forms are reconstruction",
+ "models": [
+  {
+   "file": "models/cellar_small.glb",
+   "role": "Sunk store 2.5 x 3.0 m, floor y=-1.2, timber flat roof covered with an earth mound; stair pit on +Z with board hatch leaf (shown open).",
+   "sha256": "bb0603a61c623e564563d13e4956d24a599932909991ee36193b63aae14f92ca",
+   "bytes": 213504,
+   "triangles": 396,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 1200,
+   "worst_visible_triangles": 396,
+   "budget_ok": true,
+   "godot_imported_triangles": 396,
+   "blender_reimport_triangles": 396,
+   "vertices_exported": 838,
+   "visible_meshes": 2,
+   "mesh_nodes": {
+    "cellar_small": 346,
+    "cellar_hatch_leaf": 50
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.2,
+    "height": 3.5776,
+    "depth": 5.27,
+    "min": [
+     -2.1,
+     -1.2,
+     -2.35
+    ],
+    "max": [
+     2.1,
+     2.3776,
+     2.92
+    ]
+   },
+   "anchors": {
+    "cellar_floor_1": {
+     "parent": "cellar_small",
+     "translation": [
+      -0.6,
+      -1.2,
+      0.2
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      -0.6,
+      -1.2,
+      0.2
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "cellar_floor_2": {
+     "parent": "cellar_small",
+     "translation": [
+      0.6,
+      -1.2,
+      0.2
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.6,
+      -1.2,
+      0.2
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "cellar_hatch": {
+     "parent": "cellar_small",
+     "translation": [
+      0.0,
+      0.0,
+      3.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      3.15
+     ],
+     "yaw_deg_about_plusY": -180.0
+    },
+    "label_anchor": {
+     "parent": "cellar_small",
+     "translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true,
+   "terrain_cut": {
+    "stair_pit": [
+     [
+      -0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.8
+     ]
+    ],
+    "store_pit": [
+     [
+      -1.25,
+      -1.5
+     ],
+     [
+      1.25,
+      1.5
+     ]
+    ]
+   }
+  },
+  {
+   "file": "models/cellar_small_roofoff.glb",
+   "role": "Same cellar without roof/mound: open pit with plank-lined walls, steps and stored barrels; for cut-away views.",
+   "sha256": "64ee91835fad9677d9edd1d75b550c59a36628d0d3175de67f67142146fda353",
+   "bytes": 212148,
+   "triangles": 402,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 900,
+   "worst_visible_triangles": 402,
+   "budget_ok": true,
+   "godot_imported_triangles": 402,
+   "blender_reimport_triangles": 402,
+   "vertices_exported": 822,
+   "visible_meshes": 1,
+   "mesh_nodes": {
+    "cellar_small_roofoff": 402
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 2.88,
+    "height": 1.3379,
+    "depth": 4.6,
+    "min": [
+     -1.44,
+     -1.2,
+     -1.7
+    ],
+    "max": [
+     1.44,
+     0.1379,
+     2.9
+    ]
+   },
+   "anchors": {
+    "cellar_floor_1": {
+     "parent": "cellar_small_roofoff",
+     "translation": [
+      -0.6,
+      -1.2,
+      0.2
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      -0.6,
+      -1.2,
+      0.2
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "cellar_floor_2": {
+     "parent": "cellar_small_roofoff",
+     "translation": [
+      0.6,
+      -1.2,
+      0.2
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.6,
+      -1.2,
+      0.2
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "cellar_hatch": {
+     "parent": "cellar_small_roofoff",
+     "translation": [
+      0.0,
+      0.0,
+      3.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      3.15
+     ],
+     "yaw_deg_about_plusY": -180.0
+    },
+    "label_anchor": {
+     "parent": "cellar_small_roofoff",
+     "translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true,
+   "terrain_cut": {
+    "stair_pit": [
+     [
+      -0.5,
+      1.5
+     ],
+     [
+      0.5,
+      2.8
+     ]
+    ],
+    "store_pit": [
+     [
+      -1.25,
+      -1.5
+     ],
+     [
+      1.25,
+      1.5
+     ]
+    ]
+   }
+  },
+  {
+   "file": "models/dung_heap.glb",
+   "role": "Rectangular dung heap pad 4 x 3 m with a plank kerb; state nodes heap_low / heap_high (1.0 m peak) / heap_carted (flat stain).",
+   "sha256": "4fc3163a72442856f05e36f83dc847905a103b7fe5515cf3fb7f64231498892e",
+   "bytes": 228972,
+   "triangles": 556,
+   "triangles_note": "all nodes in the file; only one state node is meant to be visible",
+   "triangle_budget": 600,
+   "worst_visible_triangles": 294,
+   "budget_ok": true,
+   "godot_imported_triangles": 556,
+   "blender_reimport_triangles": 556,
+   "vertices_exported": 1248,
+   "visible_meshes": 4,
+   "mesh_nodes": {
+    "dung_heap": 94,
+    "heap_carted": 62,
+    "heap_high": 200,
+    "heap_low": 200
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.8,
+    "height": 1.3812,
+    "depth": 3.55,
+    "min": [
+     -2.4,
+     -0.2,
+     -1.6
+    ],
+    "max": [
+     2.4,
+     1.1812,
+     1.95
+    ]
+   },
+   "anchors": {
+    "heap_cart_spot": {
+     "parent": "dung_heap",
+     "translation": [
+      4.1,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      4.1,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "heap_fork_spot": {
+     "parent": "dung_heap",
+     "translation": [
+      0.0,
+      0.0,
+      2.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      2.15
+     ],
+     "yaw_deg_about_plusY": -180.0
+    },
+    "label_anchor": {
+     "parent": "dung_heap",
+     "translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true,
+   "states": {
+    "nodes": [
+     "heap_low",
+     "heap_high",
+     "heap_carted"
+    ],
+    "base_triangles": 94,
+    "per_state_triangles": {
+     "heap_carted": 156,
+     "heap_high": 294,
+     "heap_low": 294
+    },
+    "rule": "show exactly one state node; hide the others (Node3D.visible)"
+   }
+  },
+  {
+   "file": "models/fence_wattle_5m.glb",
+   "role": "5.0 m tileable wattle fence section: 10 stakes at 0.5 m pitch (x = -2.25..2.25, set 0.25 m into the ground, tops 1.22-1.28 m), woven wattle band y 0.08-1.12 m spanning x = -2.5..2.5 so tiles butt seamlessly at 5 m spacing.",
+   "sha256": "8ccd8994adfaebc3e41cea6cbd71dbdc0485e184990ec4a8e5459e755cbaa105",
+   "bytes": 207660,
+   "triangles": 374,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 400,
+   "worst_visible_triangles": 374,
+   "budget_ok": true,
+   "godot_imported_triangles": 374,
+   "blender_reimport_triangles": 374,
+   "vertices_exported": 698,
+   "visible_meshes": 1,
+   "mesh_nodes": {
+    "fence_wattle_5m": 374
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 5.0,
+    "height": 1.5312,
+    "depth": 0.12,
+    "min": [
+     -2.5,
+     -0.2509,
+     -0.06
+    ],
+    "max": [
+     2.5,
+     1.2803,
+     0.06
+    ]
+   },
+   "anchors": {
+    "label_anchor": {
+     "parent": "fence_wattle_5m",
+     "translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true
+  },
+  {
+   "file": "models/garden_beds.glb",
+   "role": "Four raised beds 1.2 x 8 m (cabbage, peas on sticks, onions, mixed), flax/hemp patch and two young fruit trees (apple, plum); season state nodes spring / summer / autumn / winter.",
+   "sha256": "6ac10fc8330ad312cb95e22bdb358d2c368d422aa6c74032d9622632cc4a57ed",
+   "bytes": 462084,
+   "triangles": 3314,
+   "triangles_note": "all nodes in the file; only one state node is meant to be visible",
+   "triangle_budget": 4000,
+   "worst_visible_triangles": 1728,
+   "budget_ok": true,
+   "godot_imported_triangles": 3314,
+   "blender_reimport_triangles": 3314,
+   "vertices_exported": 7984,
+   "visible_meshes": 5,
+   "mesh_nodes": {
+    "garden_beds": 196,
+    "autumn": 1532,
+    "spring": 348,
+    "summer": 1132,
+    "winter": 106
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 12.6712,
+    "height": 3.5848,
+    "depth": 8.6,
+    "min": [
+     -6.2712,
+     -0.2,
+     -4.3
+    ],
+    "max": [
+     6.4,
+     3.3848,
+     4.3
+    ]
+   },
+   "anchors": {
+    "garden_work_1": {
+     "parent": "garden_beds",
+     "translation": [
+      -3.4,
+      0.0,
+      -1.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "world_translation": [
+      -3.4,
+      0.0,
+      -1.0
+     ],
+     "yaw_deg_about_plusY": 90.0
+    },
+    "garden_work_2": {
+     "parent": "garden_beds",
+     "translation": [
+      -1.7,
+      0.0,
+      1.5
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "world_translation": [
+      -1.7,
+      0.0,
+      1.5
+     ],
+     "yaw_deg_about_plusY": 90.0
+    },
+    "garden_work_3": {
+     "parent": "garden_beds",
+     "translation": [
+      0.0,
+      0.0,
+      -1.5
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      -1.5
+     ],
+     "yaw_deg_about_plusY": 90.0
+    },
+    "garden_work_4": {
+     "parent": "garden_beds",
+     "translation": [
+      1.7,
+      0.0,
+      1.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "world_translation": [
+      1.7,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 90.0
+    },
+    "label_anchor": {
+     "parent": "garden_beds",
+     "translation": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true,
+   "states": {
+    "nodes": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ],
+    "base_triangles": 196,
+    "per_state_triangles": {
+     "autumn": 1728,
+     "spring": 544,
+     "summer": 1328,
+     "winter": 302
+    },
+    "rule": "show exactly one state node; hide the others (Node3D.visible)"
+   },
+   "all_states_budget": 9000
+  },
+  {
+   "file": "models/gate_wicket.glb",
+   "role": "Single-leaf board wicket, 1.02 m clear between posts, for the garden enclosure; clips swing it 100 deg into -Z.",
+   "sha256": "69dc880832b8c72b577ad02034e149872004897856aa9a919dbee81e709a5f49",
+   "bytes": 195756,
+   "triangles": 146,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 250,
+   "worst_visible_triangles": 146,
+   "budget_ok": true,
+   "godot_imported_triangles": 146,
+   "blender_reimport_triangles": 146,
+   "vertices_exported": 292,
+   "visible_meshes": 2,
+   "mesh_nodes": {
+    "gate_wicket": 20,
+    "wicket_leaf": 126
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.3,
+    "height": 1.73,
+    "depth": 0.14,
+    "min": [
+     -0.65,
+     -0.35,
+     -0.07
+    ],
+    "max": [
+     0.65,
+     1.38,
+     0.07
+    ]
+   },
+   "anchors": {
+    "label_anchor": {
+     "parent": "gate_wicket",
+     "translation": [
+      0.0,
+      1.7,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.7,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "wicket_center": {
+     "parent": "gate_wicket",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [
+    {
+     "name": "wicket_close",
+     "duration_s": 1.0,
+     "loop": false,
+     "channels": [
+      "wicket_leaf.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "wicket_open",
+     "duration_s": 1.0,
+     "loop": false,
+     "channels": [
+      "wicket_leaf.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true
+  },
+  {
+   "file": "models/gate_yard.glb",
+   "role": "Two-leaf board gate, 3.22 m clear between two posts; 5 boards per leaf with two rails and a brace on the yard side (-Z), iron strap hinges and latch on the green side (+Z); clips swing the leaves 95 deg into -Z.",
+   "sha256": "668c245fae63d0a7fe0b00d647cca20c5117f25eabd7aae2f9ca93e3e7460241",
+   "bytes": 210808,
+   "triangles": 320,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 600,
+   "worst_visible_triangles": 320,
+   "budget_ok": true,
+   "godot_imported_triangles": 320,
+   "blender_reimport_triangles": 320,
+   "vertices_exported": 640,
+   "visible_meshes": 3,
+   "mesh_nodes": {
+    "gate_yard": 20,
+    "leaf_L": 150,
+    "leaf_R": 150
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.66,
+    "height": 2.07,
+    "depth": 0.22,
+    "min": [
+     -1.83,
+     -0.45,
+     -0.11
+    ],
+    "max": [
+     1.83,
+     1.62,
+     0.11
+    ]
+   },
+   "anchors": {
+    "gate_center": {
+     "parent": "gate_yard",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "parent": "gate_yard",
+     "translation": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
+   "animations": [
+    {
+     "name": "gate_close",
+     "duration_s": 1.5,
+     "loop": false,
+     "channels": [
+      "leaf_L.rotation",
+      "leaf_R.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "gate_open",
+     "duration_s": 1.5,
+     "loop": false,
+     "channels": [
+      "leaf_L.rotation",
+      "leaf_R.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true
+  },
+  {
+   "file": "models/well_sweep.glb",
+   "role": "Same well base with a well sweep (vahadlo): forked post, pole on a pivot, stone counterweight, rod with the bucket.",
+   "sha256": "758aed55158bcef18353dd5b0a7dc784dca4e3deaa93bcfe77dc8649be6e2807",
+   "bytes": 251680,
+   "triangles": 864,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 1200,
+   "worst_visible_triangles": 864,
+   "budget_ok": true,
+   "godot_imported_triangles": 864,
+   "blender_reimport_triangles": 864,
+   "vertices_exported": 1752,
+   "visible_meshes": 3,
+   "mesh_nodes": {
+    "well_sweep": 562,
+    "sweep_pole": 126,
+    "sweep_rod": 176
+   },
+   "materials": 2,
+   "material_names": [
+    "MFS_kit",
+    "MFS_water"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 7.4271,
+    "height": 7.1714,
+    "depth": 3.5,
+    "min": [
+     -5.6771,
+     -2.4,
+     -1.75
+    ],
+    "max": [
+     1.75,
+     4.7714,
+     1.75
+    ]
+   },
+   "anchors": {
+    "bucket_hand": {
+     "parent": "sweep_rod",
+     "translation": [
+      0.0,
+      -3.55,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      -0.16729,
+      1.17143,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "parent": "well_sweep",
+     "translation": [
+      0.0,
+      2.6,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      2.6,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "well_draw": {
+     "parent": "well_sweep",
+     "translation": [
+      -0.17,
+      0.0,
+      1.18
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "world_translation": [
+      -0.17,
+      0.0,
+      1.18
+     ],
+     "yaw_deg_about_plusY": -180.0
+    }
+   },
+   "animations": [
+    {
+     "name": "sweep_lower",
+     "duration_s": 2.0,
+     "loop": false,
+     "channels": [
+      "sweep_pole.rotation",
+      "sweep_rod.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "sweep_raise",
+     "duration_s": 2.0,
+     "loop": false,
+     "channels": [
+      "sweep_pole.rotation",
+      "sweep_rod.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true
+  },
+  {
+   "file": "models/well_windlass.glb",
+   "role": "Dry-stone well: shaft lining Ø 1.8 m outer (E), visible shaft depth 2.4 m with a water disc at y=-2.2, curb 0.6 m, trampled apron; timber frame with windlass axle, crank, rope and wooden bucket with iron bail.",
+   "sha256": "49219ffe94105b74914037baa720ff789c38e8179911f0dc431674b970973793",
+   "bytes": 253352,
+   "triangles": 840,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 1800,
+   "worst_visible_triangles": 840,
+   "budget_ok": true,
+   "godot_imported_triangles": 840,
+   "blender_reimport_triangles": 840,
+   "vertices_exported": 1686,
+   "visible_meshes": 4,
+   "mesh_nodes": {
+    "well_windlass": 582,
+    "well_bucket": 156,
+    "well_rope": 10,
+    "windlass_axle": 92
+   },
+   "materials": 2,
+   "material_names": [
+    "MFS_kit",
+    "MFS_water"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.5,
+    "height": 4.2725,
+    "depth": 3.5,
+    "min": [
+     -1.75,
+     -2.4,
+     -1.75
+    ],
+    "max": [
+     1.75,
+     1.8725,
+     1.75
+    ]
+   },
+   "anchors": {
+    "bucket_hand": {
+     "parent": "well_bucket",
+     "translation": [
+      0.0,
+      0.48,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.2,
+      0.108
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "parent": "well_windlass",
+     "translation": [
+      0.0,
+      2.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      2.2,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "well_draw": {
+     "parent": "well_windlass",
+     "translation": [
+      1.8,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.70711,
+      0.0,
+      0.70711
+     ],
+     "world_translation": [
+      1.8,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0
+    }
+   },
+   "animations": [
+    {
+     "name": "bucket_lower",
+     "duration_s": 3.0,
+     "loop": false,
+     "channels": [
+      "well_bucket.translation",
+      "well_rope.scale",
+      "windlass_axle.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "bucket_raise",
+     "duration_s": 3.0,
+     "loop": false,
+     "channels": [
+      "well_bucket.translation",
+      "well_rope.scale",
+      "windlass_axle.rotation"
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true
+  },
+  {
+   "file": "models/yard_props.glb",
+   "role": "Wood stack, chopping block with chips, manure fork, hand barrow (nositka) and wooden bucket, laid out around the origin as separate child nodes.",
+   "sha256": "9066a9b7e0ddaacf336c8d8838ea0447d0b766ebaf1f41f014dad8355a820b10",
+   "bytes": 223244,
+   "triangles": 543,
+   "triangles_note": "all nodes in the file",
+   "triangle_budget": 1200,
+   "worst_visible_triangles": 543,
+   "budget_ok": true,
+   "godot_imported_triangles": 543,
+   "blender_reimport_triangles": 543,
+   "vertices_exported": 1041,
+   "visible_meshes": 5,
+   "mesh_nodes": {
+    "bucket": 156,
+    "chopping_block": 57,
+    "hand_barrow": 136,
+    "manure_fork": 58,
+    "wood_stack": 136
+   },
+   "materials": 1,
+   "material_names": [
+    "MFS_kit"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.2308,
+    "height": 1.6,
+    "depth": 3.185,
+    "min": [
+     -1.6804,
+     -0.3,
+     -1.575
+    ],
+    "max": [
+     2.5504,
+     1.3,
+     1.61
+    ]
+   },
+   "anchors": {
+    "label_anchor": {
+     "parent": "yard_props",
+     "translation": [
+      0.0,
+      1.8,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.8,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "wood_chop": {
+     "parent": "yard_props",
+     "translation": [
+      0.4,
+      0.0,
+      0.95
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "world_translation": [
+      0.4,
+      0.0,
+      0.95
+     ],
+     "yaw_deg_about_plusY": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true
+  },
+  {
+   "file": "models/yard_tank.glb",
+   "role": "Oval yard water tank hollow about 10 x 6 m, 1.0 m deep, with a low earth dam on the downslope (+Z) side; state nodes tank_full / tank_low / tank_dry (cracked mud).",
+   "sha256": "95d80dcebc63344b1c9e98b4892bf0231dea8a9291960aadee8344955fa7552c",
+   "bytes": 286868,
+   "triangles": 1418,
+   "triangles_note": "all nodes in the file; only one state node is meant to be visible",
+   "triangle_budget": 1500,
+   "worst_visible_triangles": 750,
+   "budget_ok": true,
+   "godot_imported_triangles": 1418,
+   "blender_reimport_triangles": 1418,
+   "vertices_exported": 2858,
+   "visible_meshes": 4,
+   "mesh_nodes": {
+    "yard_tank": 392,
+    "tank_dry": 358,
+    "tank_full": 334,
+    "tank_low": 334
+   },
+   "materials": 2,
+   "material_names": [
+    "MFS_kit",
+    "MFS_water"
+   ],
+   "textures": [
+    {
+     "name": "mfs_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.2,
+    "height": 1.605,
+    "depth": 8.52,
+    "min": [
+     -7.1,
+     -1.0,
+     -4.26
+    ],
+    "max": [
+     7.1,
+     0.605,
+     4.26
+    ]
+   },
+   "anchors": {
+    "label_anchor": {
+     "parent": "yard_tank",
+     "translation": [
+      0.0,
+      1.8,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      1.8,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "tank_edge_1": {
+     "parent": "yard_tank",
+     "translation": [
+      0.0,
+      0.0,
+      -3.3
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_translation": [
+      0.0,
+      0.0,
+      -3.3
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "tank_edge_2": {
+     "parent": "yard_tank",
+     "translation": [
+      -5.3,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "world_translation": [
+      -5.3,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 90.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "root_transform_identity": true,
+   "states": {
+    "nodes": [
+     "tank_full",
+     "tank_low",
+     "tank_dry"
+    ],
+    "base_triangles": 392,
+    "per_state_triangles": {
+     "tank_dry": 750,
+     "tank_full": 726,
+     "tank_low": 726
+    },
+    "rule": "show exactly one state node; hide the others (Node3D.visible)"
+   },
+   "terrain_cut": {
+    "semi_x": 5.0,
+    "semi_z": 3.0,
+    "shape": "ellipse"
+   }
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "MFS_kit",
+  "MFS_water"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "mfs_atlas",
+   "width": 512,
+   "height": 512,
+   "format": "image/png",
+   "sha256": "97578bc0aff5bcc910fa728d098cc46e464084d56c6fa65bc5f6cf5699e019f2",
+   "note": "same embedded atlas in every GLB; procedural original work (source/mfs_lib.py), copy at source/textures/mfs_atlas.png"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_inventory": [],
+ "alpha_mode_inventory": [
+  "OPAQUE"
+ ],
+ "all_models_together_triangles": 9173,
+ "godot_import_settings": "animated GLBs (gate_yard, gate_wicket, well_windlass, well_sweep): every clip loop_mode=0 (none) and AnimationPlayer optimizer disabled (source/godot/set_import.py; checks/godot_well_windlass.glb.import.txt). Static GLBs use defaults.",
+ "terrain_integration": "well_windlass, well_sweep, yard_tank and cellar_* reach below y=0: cut the terrain with the documented footprint (models[].terrain_cut; wells: circle r=0.56 m) — the kit's aprons/dams/collars cover the cut edge. See source/README.md.",
+ "reference_ids": [
+  "MED-S1",
+  "MED-S3",
+  "MED-S4"
+ ],
+ "fixture_hashes": {
+  "art/returns/medieval-batch1/MED-FARMHOUSE-001/r001/models/farmhouse_three_part.glb": {
+   "sha256": "7b3727a2b1cedfacfd9f21b0c5bf1dbd373c28042b4bb95f48eab27afc1bfbf8",
+   "source": "art/med-farmhouse-001-r001@b4675ac (PR #228)"
+  },
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_a.glb": {
+   "sha256": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+   "source": "art/med-person-001-r001@5beb904 (PR #229)"
+  },
+  "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_b.glb": {
+   "sha256": "afa9d0b9190995fd9cd3e719ea914a87998468239c018b4b49851caa0f7c5366",
+   "source": "art/med-person-001-r001@5beb904 (PR #229)"
+  }
+ },
+ "parts_and_uncertainties": [
+  "E (MED-S3 rp. 10): circular dry-stone-lined wells Ø 1.8 m next to houses at Březová Lhota (phase uncertain; one exposed to ~7 m).",
+  "E (MED-S1 pp. 4-5, 8): seasonally wet hollows read as water tanks placed centrally on plots at Horní Lhotka, one dam up to 1.2 m; size/form here R.",
+  "E/R (MED-S3 rp. 11): convex yard object 'possibly a dung heap'; slightly sunk oval objects compared with flat-roofed cellars.",
+  "E (MED-S3 rp. 12): garden/orchard behind the row; crops, beds and tree species R.",
+  "R: wattle fence type and height, gate/wicket construction, windlass frame, sweep geometry, bucket, cellar roof/hatch/steps, all heights.",
+  "F: preview staging (plot layout, placeholder barn, trees' seasonal colours, 9-plot layout). The persons and the farmhouse in the previews are sibling returns, not F."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "D1 Well shaft is modelled 2.4 m deep with a water disc at -2.2 m instead of the ~7 m exposed at Březová Lhota: a deeper shaft is invisible from the village camera and the 3.27 m rope reach keeps the windlass clip short; the cut-away previews label this.",
+  "D2 Persons in the previews are MED-PERSON-001 r001 person_med_a / person_med_b (1.70 m) read from the unmerged branch art/med-person-001-r001@5beb904 (PR #229). If that return changes before merge, the previews should be re-rendered. No new person clips were made; the existing work/idle/walk clips are used.",
+  "D3 The plot previews use MED-FARMHOUSE-001 r001 farmhouse_three_part.glb read from the unmerged branch art/med-farmhouse-001-r001@b4675ac (PR #228), placed at (-13, 0, 16.6) with its gable to the green and a terrain cut under its footprint. The barn is still a labelled grey placeholder (no barn job in batch 1). None of these fixtures are shipped in this return.",
+  "D4 Added anchor wicket_center (gate_wicket) and child-node layout of yard_props (one node per prop) for placement; not in the brief's anchor list but harmless.",
+  "D5 Waste pit (MED-S3 rp. 10) is listed as evidence in the brief but not requested as a GLB; not modelled."
+ ]
+}

@@ -1,0 +1,1111 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MED-BARN-001",
+ "revision": "r001",
+ "status": "submitted_for_review",
+ "author": "GitHub Copilot CLI agent (detached run agentMED1), for the project owner",
+ "actual_agent_model": "claude-opus-5.5 (GitHub Copilot CLI 1.0.108-1)",
+ "tools": [
+  "Blender 5.2.3 LTS (bmesh build, Khronos glTF exporter v5.2.41)",
+  "Godot 4.5.1.stable (gl_compatibility, opengl3 on Apple M1 Pro)",
+  "Python 3.9.6 + Pillow 11.3.0 (atlas, inspector, previews)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Barn, granary and stable — positions after deserted-village relics; forms are reconstruction",
+ "models": [
+  {
+   "file": "models/barn_closed_back.glb",
+   "triangles": 2828,
+   "triangles_detail": {
+    "static": 2404,
+    "heaviest_single_state": 2828,
+    "all_state_nodes_together": 3144,
+    "state_groups": {
+     "doors_front_closed": 144,
+     "doors_front_open": 144,
+     "fill_empty": 20,
+     "fill_full": 280,
+     "fill_half": 80,
+     "fill_straw": 72
+    },
+    "budget": 5500,
+    "budget_ok": true,
+    "godot_static": 2404,
+    "godot_all_nodes": 3144
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.973,
+    "height": 8.322,
+    "depth": 9.033,
+    "static_min": [
+     -7.487,
+     -0.1,
+     -4.487
+    ],
+    "static_max": [
+     7.487,
+     8.222,
+     4.547
+    ],
+    "all_nodes_min": [
+     -7.487,
+     -0.1,
+     -4.487
+    ],
+    "all_nodes_max": [
+     7.487,
+     8.222,
+     5.614
+    ]
+   },
+   "root_transform": "identity (root node 'barn_closed_back')",
+   "state_nodes": "doors_front_closed|doors_front_open, fill_empty|fill_half|fill_full|fill_straw (no back doors: rear wall is closed)",
+   "anchors": {
+    "bay_L_stack": {
+     "pos": [
+      -4.685,
+      0.02,
+      0
+     ],
+     "yaw_deg": 90.0
+    },
+    "bay_R_stack": {
+     "pos": [
+      4.685,
+      0.02,
+      0
+     ],
+     "yaw_deg": -90.0
+    },
+    "door_front": {
+     "pos": [
+      0,
+      0,
+      4.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0,
+      8.9215,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pitch_spot_L": {
+     "pos": [
+      -1.55,
+      0.06,
+      -0.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "pitch_spot_R": {
+     "pos": [
+      1.55,
+      0.06,
+      0.6
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_1": {
+     "pos": [
+      -1,
+      0.06,
+      2.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_2": {
+     "pos": [
+      1,
+      0.06,
+      2.9
+     ],
+     "yaw_deg": -90.0
+    },
+    "threshing_3": {
+     "pos": [
+      -1,
+      0.06,
+      -2.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_4": {
+     "pos": [
+      1,
+      0.06,
+      -2.9
+     ],
+     "yaw_deg": -90.0
+    },
+    "wagon_stop": {
+     "pos": [
+      0,
+      0.06,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "df74db84a7743dd6488afca375a6f438db670a8550c6faff1044477a9db83e45",
+   "bytes": 809424
+  },
+  {
+   "file": "models/barn_through.glb",
+   "triangles": 2942,
+   "triangles_detail": {
+    "static": 2374,
+    "heaviest_single_state": 2942,
+    "all_state_nodes_together": 3402,
+    "state_groups": {
+     "doors_back_closed": 144,
+     "doors_back_open": 144,
+     "doors_front_closed": 144,
+     "doors_front_open": 144,
+     "fill_empty": 20,
+     "fill_full": 280,
+     "fill_half": 80,
+     "fill_straw": 72
+    },
+    "budget": 6000,
+    "budget_ok": true,
+    "godot_static": 2374,
+    "godot_all_nodes": 3402
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.973,
+    "height": 8.322,
+    "depth": 9.093,
+    "static_min": [
+     -7.487,
+     -0.1,
+     -4.547
+    ],
+    "static_max": [
+     7.487,
+     8.222,
+     4.547
+    ],
+    "all_nodes_min": [
+     -7.487,
+     -0.1,
+     -5.614
+    ],
+    "all_nodes_max": [
+     7.487,
+     8.222,
+     5.614
+    ]
+   },
+   "root_transform": "identity (root node 'barn_through')",
+   "state_nodes": "doors_front_closed|doors_front_open, doors_back_closed|doors_back_open, fill_empty|fill_half|fill_full|fill_straw",
+   "anchors": {
+    "bay_L_stack": {
+     "pos": [
+      -4.685,
+      0.02,
+      0
+     ],
+     "yaw_deg": 90.0
+    },
+    "bay_R_stack": {
+     "pos": [
+      4.685,
+      0.02,
+      0
+     ],
+     "yaw_deg": -90.0
+    },
+    "door_back": {
+     "pos": [
+      0,
+      0,
+      -4.8
+     ],
+     "yaw_deg": -180.0
+    },
+    "door_front": {
+     "pos": [
+      0,
+      0,
+      4.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0,
+      8.9215,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pitch_spot_L": {
+     "pos": [
+      -1.55,
+      0.06,
+      -0.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "pitch_spot_R": {
+     "pos": [
+      1.55,
+      0.06,
+      0.6
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_1": {
+     "pos": [
+      -1,
+      0.06,
+      2.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_2": {
+     "pos": [
+      1,
+      0.06,
+      2.9
+     ],
+     "yaw_deg": -90.0
+    },
+    "threshing_3": {
+     "pos": [
+      -1,
+      0.06,
+      -2.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_4": {
+     "pos": [
+      1,
+      0.06,
+      -2.9
+     ],
+     "yaw_deg": -90.0
+    },
+    "wagon_stop": {
+     "pos": [
+      0,
+      0.06,
+      0
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "15bd471b72104fe9d1b6dbf5becc6110fa34481ed05f53f6d7caa4e535acbc2a",
+   "bytes": 828372
+  },
+  {
+   "file": "models/barn_through_roofoff.glb",
+   "triangles": 2518,
+   "triangles_detail": {
+    "static": 1950,
+    "heaviest_single_state": 2518,
+    "all_state_nodes_together": 2978,
+    "state_groups": {
+     "doors_back_closed": 144,
+     "doors_back_open": 144,
+     "doors_front_closed": 144,
+     "doors_front_open": 144,
+     "fill_empty": 20,
+     "fill_full": 280,
+     "fill_half": 80,
+     "fill_straw": 72
+    },
+    "budget": 4500,
+    "budget_ok": true,
+    "godot_static": 1950,
+    "godot_all_nodes": 2978
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.4,
+    "height": 3.8,
+    "depth": 8.4,
+    "static_min": [
+     -7.2,
+     -0.1,
+     -4.2
+    ],
+    "static_max": [
+     7.2,
+     3.7,
+     4.2
+    ],
+    "all_nodes_min": [
+     -7.2,
+     -0.1,
+     -5.614
+    ],
+    "all_nodes_max": [
+     7.2,
+     5.6,
+     5.614
+    ]
+   },
+   "root_transform": "identity (root node 'barn_through_roofoff')",
+   "state_nodes": "as barn_through",
+   "anchors": {
+    "bay_L_stack": {
+     "pos": [
+      -4.685,
+      0.02,
+      0
+     ],
+     "yaw_deg": 90.0
+    },
+    "bay_R_stack": {
+     "pos": [
+      4.685,
+      0.02,
+      0
+     ],
+     "yaw_deg": -90.0
+    },
+    "door_back": {
+     "pos": [
+      0,
+      0,
+      -4.8
+     ],
+     "yaw_deg": -180.0
+    },
+    "door_front": {
+     "pos": [
+      0,
+      0,
+      4.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "pos": [
+      0,
+      3.48,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pitch_spot_L": {
+     "pos": [
+      -1.55,
+      0.06,
+      -0.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "pitch_spot_R": {
+     "pos": [
+      1.55,
+      0.06,
+      0.6
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_1": {
+     "pos": [
+      -1,
+      0.06,
+      2.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_2": {
+     "pos": [
+      1,
+      0.06,
+      2.9
+     ],
+     "yaw_deg": -90.0
+    },
+    "threshing_3": {
+     "pos": [
+      -1,
+      0.06,
+      -2.9
+     ],
+     "yaw_deg": 90.0
+    },
+    "threshing_4": {
+     "pos": [
+      1,
+      0.06,
+      -2.9
+     ],
+     "yaw_deg": -90.0
+    },
+    "wagon_stop": {
+     "pos": [
+      0,
+      0.06,
+      0
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "65c0fa8bbd3a2dffd8218c138455ddbe96407326f756da4f5b09796b76df588f",
+   "bytes": 796464
+  },
+  {
+   "file": "models/granary_log.glb",
+   "triangles": 674,
+   "triangles_detail": {
+    "static": 602,
+    "heaviest_single_state": 674,
+    "all_state_nodes_together": 746,
+    "state_groups": {
+     "door_closed": 72,
+     "door_open": 72
+    },
+    "budget": 1500,
+    "budget_ok": true,
+    "godot_static": 602,
+    "godot_all_nodes": 746
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.7,
+    "height": 5.512,
+    "depth": 4.07,
+    "static_min": [
+     -1.85,
+     -0.12,
+     -1.85
+    ],
+    "static_max": [
+     1.85,
+     5.392,
+     2.22
+    ],
+    "all_nodes_min": [
+     -1.85,
+     -0.12,
+     -1.85
+    ],
+    "all_nodes_max": [
+     1.85,
+     5.392,
+     2.328
+    ]
+   },
+   "root_transform": "identity (root node 'granary_log')",
+   "state_nodes": "door_closed|door_open",
+   "anchors": {
+    "granary_door": {
+     "pos": [
+      0,
+      0.5,
+      1.7
+     ],
+     "yaw_deg": -180.0
+    },
+    "granary_step": {
+     "pos": [
+      0,
+      0.25,
+      2.05
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "pos": [
+      0,
+      5.9921,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sack_spot_1": {
+     "pos": [
+      -0.7,
+      0.74,
+      -0.7
+     ],
+     "yaw_deg": 0.0
+    },
+    "sack_spot_2": {
+     "pos": [
+      0,
+      0.74,
+      -0.75
+     ],
+     "yaw_deg": 0.0
+    },
+    "sack_spot_3": {
+     "pos": [
+      0.7,
+      0.74,
+      -0.7
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "0c7af57e8e28a6ae739d46fdb881268fcac63f999e53386399b3a927825e0441",
+   "bytes": 636024
+  },
+  {
+   "file": "models/granary_round.glb",
+   "triangles": 484,
+   "triangles_detail": {
+    "static": 412,
+    "heaviest_single_state": 484,
+    "all_state_nodes_together": 556,
+    "state_groups": {
+     "door_closed": 72,
+     "door_open": 72
+    },
+    "budget": 1200,
+    "budget_ok": true,
+    "godot_static": 412,
+    "godot_all_nodes": 556
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.4,
+    "height": 4.784,
+    "depth": 3.56,
+    "static_min": [
+     -1.7,
+     -0.08,
+     -1.7
+    ],
+    "static_max": [
+     1.7,
+     4.704,
+     1.86
+    ],
+    "all_nodes_min": [
+     -1.7,
+     -0.08,
+     -1.7
+    ],
+    "all_nodes_max": [
+     1.7,
+     4.704,
+     1.936
+    ]
+   },
+   "root_transform": "identity (root node 'granary_round')",
+   "state_nodes": "door_closed|door_open",
+   "anchors": {
+    "granary_door": {
+     "pos": [
+      0,
+      0,
+      2.15
+     ],
+     "yaw_deg": -180.0
+    },
+    "granary_step": {
+     "pos": [
+      0,
+      0.25,
+      1.67
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "pos": [
+      0,
+      5.3438,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sack_spot_1": {
+     "pos": [
+      -0.55,
+      0.55,
+      -0.45
+     ],
+     "yaw_deg": 0.0
+    },
+    "sack_spot_2": {
+     "pos": [
+      0,
+      0.55,
+      -0.7
+     ],
+     "yaw_deg": 0.0
+    },
+    "sack_spot_3": {
+     "pos": [
+      0.55,
+      0.55,
+      -0.45
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "5e1ca097e41eaa228dd7ac062bbacf9f7c96e572d8f669e24cb8ead2634f575a",
+   "bytes": 622632
+  },
+  {
+   "file": "models/pigsty.glb",
+   "triangles": 254,
+   "triangles_detail": {
+    "static": 194,
+    "heaviest_single_state": 254,
+    "all_state_nodes_together": 314,
+    "state_groups": {
+     "door_closed": 60,
+     "door_open": 60
+    },
+    "budget": 500,
+    "budget_ok": true,
+    "godot_static": 194,
+    "godot_all_nodes": 314
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.4,
+    "height": 1.64,
+    "depth": 2.4,
+    "static_min": [
+     -1.7,
+     -0.1,
+     -1.2
+    ],
+    "static_max": [
+     1.7,
+     1.54,
+     1.2
+    ],
+    "all_nodes_min": [
+     -1.7,
+     -0.1,
+     -1.2
+    ],
+    "all_nodes_max": [
+     1.7,
+     1.54,
+     1.768
+    ]
+   },
+   "root_transform": "identity (root node 'pigsty')",
+   "state_nodes": "door_closed|door_open (optional model per brief)",
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0,
+      2.35,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pig_spot": {
+     "pos": [
+      -0.55,
+      0.01,
+      -0.2
+     ],
+     "yaw_deg": 0.0
+    },
+    "sty_door": {
+     "pos": [
+      0.65,
+      0,
+      1.65
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "7052174a3b330f514eb5c5b04fa7cfea4ae6b3c2253264541764be1e0540edab",
+   "bytes": 603476
+  },
+  {
+   "file": "models/stable_leanto.glb",
+   "triangles": 1182,
+   "triangles_detail": {
+    "static": 1122,
+    "heaviest_single_state": 1182,
+    "all_state_nodes_together": 1242,
+    "state_groups": {
+     "door_closed": 60,
+     "door_open": 60,
+     "stalls_empty": 0,
+     "stalls_two_horses": 0,
+     "stalls_two_oxen": 0
+    },
+    "budget": 2500,
+    "budget_ok": true,
+    "godot_static": 1122,
+    "godot_all_nodes": 1242
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 7.34,
+    "height": 6.748,
+    "depth": 4.516,
+    "static_min": [
+     -3.67,
+     -0.1,
+     -2.43
+    ],
+    "static_max": [
+     3.67,
+     6.649,
+     2.086
+    ],
+    "all_nodes_min": [
+     -3.67,
+     -0.1,
+     -2.43
+    ],
+    "all_nodes_max": [
+     3.67,
+     6.649,
+     2.086
+    ]
+   },
+   "root_transform": "identity (root node 'stable_leanto')",
+   "state_nodes": "door_closed|door_open, stalls_empty|stalls_two_horses|stalls_two_oxen (stall groups hold only empty placement markers horse_1/2, ox_1/2)",
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0,
+      7.3485,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "litter_fork_spot": {
+     "pos": [
+      1.15,
+      0.01,
+      -0.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "manger_1": {
+     "pos": [
+      -2.22,
+      0.92,
+      1.55
+     ],
+     "yaw_deg": -180.0
+    },
+    "manger_2": {
+     "pos": [
+      -0.58,
+      0.92,
+      1.55
+     ],
+     "yaw_deg": -180.0
+    },
+    "stable_door": {
+     "pos": [
+      1.8,
+      0,
+      -2.75
+     ],
+     "yaw_deg": -180.0
+    },
+    "stall_1": {
+     "pos": [
+      -2.22,
+      0.07,
+      0.1
+     ],
+     "yaw_deg": 0.0
+    },
+    "stall_2": {
+     "pos": [
+      -0.58,
+      0.07,
+      0.1
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "6839d33d24524b35adada9d01fb1e3d9893380bf6ca73fc078161131015dcf03",
+   "bytes": 673152
+  },
+  {
+   "file": "models/stable_leanto_roofoff.glb",
+   "triangles": 998,
+   "triangles_detail": {
+    "static": 938,
+    "heaviest_single_state": 998,
+    "all_state_nodes_together": 1058,
+    "state_groups": {
+     "door_closed": 60,
+     "door_open": 60,
+     "stalls_empty": 0,
+     "stalls_two_horses": 0,
+     "stalls_two_oxen": 0
+    },
+    "budget": 1800,
+    "budget_ok": true,
+    "godot_static": 938,
+    "godot_all_nodes": 1058
+   },
+   "materials": 1,
+   "textures": [
+    {
+     "name": "medbarn_atlas",
+     "png_size": [
+      1024,
+      1024
+     ],
+     "embedded": true,
+     "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.494,
+    "height": 2.36,
+    "depth": 4.236,
+    "static_min": [
+     -3.242,
+     -0.1,
+     -2.15
+    ],
+    "static_max": [
+     3.252,
+     2.26,
+     2.086
+    ],
+    "all_nodes_min": [
+     -3.242,
+     -0.1,
+     -2.15
+    ],
+    "all_nodes_max": [
+     3.252,
+     2.26,
+     2.086
+    ]
+   },
+   "root_transform": "identity (root node 'stable_leanto_roofoff')",
+   "state_nodes": "as stable_leanto",
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0,
+      2.92,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "litter_fork_spot": {
+     "pos": [
+      1.15,
+      0.01,
+      -0.6
+     ],
+     "yaw_deg": -90.0
+    },
+    "manger_1": {
+     "pos": [
+      -2.22,
+      0.92,
+      1.55
+     ],
+     "yaw_deg": -180.0
+    },
+    "manger_2": {
+     "pos": [
+      -0.58,
+      0.92,
+      1.55
+     ],
+     "yaw_deg": -180.0
+    },
+    "stable_door": {
+     "pos": [
+      1.8,
+      0,
+      -2.75
+     ],
+     "yaw_deg": -180.0
+    },
+    "stall_1": {
+     "pos": [
+      -2.22,
+      0.07,
+      0.1
+     ],
+     "yaw_deg": 0.0
+    },
+    "stall_2": {
+     "pos": [
+      -0.58,
+      0.07,
+      0.1
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "sha256": "74944c65ff031ca90834317d3e08d50b20289ed97b3fdb9f7a0cf755752039dd",
+   "bytes": 657444
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "MEDBARN_atlas"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "medbarn_atlas",
+   "png_size": [
+    1024,
+    1024
+   ],
+   "sha256": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa",
+   "source": "source/textures/medbarn_atlas.png (embedded in every GLB)"
+  }
+ ],
+ "repeated_instance_demo": {
+  "content": "9 barn_through (doors closed, fill_half) + 9 granary_log (door closed) + 9 stable_leanto (door closed, stalls_empty)",
+  "visible_triangles_godot": 41382,
+  "materials": 1,
+  "texture": "1024x1024 x1",
+  "evidence": "previews/repeated_demo.png, checks/shot_results.json"
+ },
+ "reference_ids": [
+  "MED-S1 p.10",
+  "MED-S3 rp.9-13 (Březová Lhota)",
+  "MA07 (Želejov barn, Kouřim open-air museum; post-medieval comparator)",
+  "content/research/medieval/settlement-subsistence.md §3.3"
+ ],
+ "fixture_hashes": {
+  "PERSON-001 r002 model.glb (stand-in person, Godot fixture)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "ANIMAL-001 r001 cattle.glb (oxen stand-in, Godot fixture)": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+  "MED-FARMHOUSE-001 r001 three_part GLB (unmerged sibling snapshot, Godot fixture)": "7b3727a2b1cedfacfd9f21b0c5bf1dbd373c28042b4bb95f48eab27afc1bfbf8",
+  "MED-FARMHOUSE-001 r001 atlas png (snapshot; base of medbarn_atlas)": "1b4ebce0dc914e30571d23925be70831867d352c0afd54143c1297d576ab56a8",
+  "MED-FARMHOUSE-001 r001 gen_atlas.py (snapshot; adapted)": "b4d2f02532868615216efdbd8a7fb29819cd5c1cba28441ecf9c0dde2afdbbf7",
+  "MED-FARMHOUSE-001 r001 lib (snapshot; adapted to mb_lib.py)": "480229f1717686a49baefcd930eef06f413317b1a5f8c0ebbdc4041cb3f966b6",
+  "own source/textures/medbarn_atlas.png": "825ed400eaf2220e31f980dd10e90158ae273d6f68eee82922d2f7053cb1e7fa"
+ },
+ "parts_and_uncertainties": [
+  "All forms, construction, heights, doors and fittings are R (brief). Positions on the plot follow surface relics at Březová Lhota (comparator, phase uncertain).",
+  "Barn 14 x 8 m walls (x +-7, z +-4), log bays on stone sill, 4.5 m threshing floor of beaten clay, hipped thatch 50 deg to 2.2 m eaves, shed dormers over 3.0 x 3.2 m clear double doors.",
+  "Full sheaf stacks are stepped courses narrowed under the roof slopes (stylised); min 0.15 m to the hip rafter above.",
+  "Granary 3 x 3 m log body on four 0.5 m stone blocks, pyramid thatch; round granary 2.6 m dia. wattle-and-daub on a stone base, conical thatch (circular relic, form R).",
+  "Stable 6.3 x 4 m post-and-daub annex, two stalls, board manger, straw litter; animals are placement markers only."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  "Atlas rows 0-959 and generator code adapted from the unmerged sibling MED-FARMHOUSE-001 r001 (same project, own work); see PROVENANCE.md and checks/atlas_compare.json"
+ ],
+ "deviations": [
+  "stable_leanto is a gabled annex continuing the farmhouse roof 0.30 m lower, not a mono-pitch lean-to (a lean-to against the 6.3 m gable would be too flat for thatch).",
+  "barn_closed_back has no door_back anchor or back door nodes; its wagon_stop faces +Z (wagon backs in).",
+  "No mid-bay tie beams (removed so full stacks clear the roof structure); tie beams only over the bay partitions.",
+  "stalls_two_horses has markers only: no horse fixture exists (MED-HORSE-001 not merged); ANIMAL-001 cattle (rest pose) stand in for oxen and for the horse clearance check.",
+  "Persons are PERSON r002 stand-ins (appearance pending MED-PERSON-001); MED-HARVEST-001 not merged, so people at threshing_1..2 stand idle.",
+  "Farmhouse in village views is a snapshot of the unmerged MED-FARMHOUSE-001 r001 three_part GLB; that folder was later removed from the shared checkout.",
+  "tools/inspect_asset.py (PERSON v1.0 only) not used; own independent inspector source/inspect_glb.py plus Godot probe source/godot/check.gd.",
+  "Extra anchor pig_spot and sty_door on the optional pigsty (brief lists no pigsty anchors)."
+ ]
+}
