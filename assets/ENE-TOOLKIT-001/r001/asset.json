@@ -1,0 +1,3508 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ENE-TOOLKIT-001",
+  "revision": "r001",
+  "brief": "ENE-TOOLKIT-001 r001 Řivnáč hand-tool kit (art/briefs/eneolithic-batch1/ENE-TOOLKIT-001.md; shared rules art/briefs/eneolithic-batch1/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md, kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (detached Copilot CLI run) for the Bronze Bohemia project; procedural pure-Python geometry + Blender exporter written for this job",
+  "actual_agent_model": "Claude Opus 5.5 (model id claude-opus-5.5) as reported by the Copilot CLI session; not independently verifiable from inside the session",
+  "tools": [
+    "Python 3.9.6 + numpy 1.26.4 (geometry builder, atlas painter, independent GLB parser, hand-gap solver) + Pillow 11.3.0",
+    "Blender 5.2.3 LTS (bpy exporter, native .blend, re-import verification)",
+    "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+    "Godot Engine 4.5.1-stable (official) - headless import/probe and GPU captures, Compatibility renderer, OpenGL 4.1 Metal-90.5 on Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "front_convention": "tool long axis (haft/handle/shaft) +Y from the grip; working edge / point faces +Z (hafted) or +Y (small tools, arrows: tip +Y); see per-anchor rotations",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "model_count": 27,
+  "triangles_total": 3902,
+  "budget_rule": "each <= 300 tris; blank_spilite_* <= 150 tris; <= 2 materials; one 512x512 atlas",
+  "all_budgets_ok": true,
+  "models": [
+    {
+      "file": "models/adze_spilite_hafted.glb",
+      "role": "spilite adze, knee-shaft haft",
+      "group": "spilite",
+      "sha256": "71ba80c545f07d087913c172173749d1fef674aa742392a6942c1ef0b57b28e6",
+      "bytes": 216488,
+      "triangles": 272,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.047,
+        "height": 0.4578,
+        "depth": 0.193,
+        "min": [
+          -0.0235,
+          -0.07,
+          -0.0155
+        ],
+        "max": [
+          0.0235,
+          0.3878,
+          0.1775
+        ]
+      },
+      "root": {
+        "name": "adze_spilite_hafted",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "adze_spilite_hafted",
+          "translation": [
+            0.0,
+            -0.07,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "adze_spilite_hafted",
+          "translation": [
+            0.0,
+            0.31018,
+            0.17798
+          ],
+          "rotation_xyzw": [
+            0.203629,
+            0.0,
+            0.0,
+            0.979048
+          ]
+        },
+        "grip": {
+          "parent": "adze_spilite_hafted",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "adze_spilite_hafted",
+          "translation": [
+            -0.0235,
+            0.15888,
+            0.08098
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "adze_spilite_hafted",
+          "translation": [
+            0.0,
+            0.32613,
+            0.14129
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E type/section/material ENE-S1 pp. 107-109; R size 0.08 m, knee-shaft haft, lashing",
+      "notes": [
+        "handle 0.45 m butt to knee; foot 0.10 m at 66 deg; blade 0.080 m, edge 0.043 m, transverse (adze)"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.04122,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.04122
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 33.1,
+            "work_lowest_tool_y_m": 0.707
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 19.7,
+            "work_lowest_tool_y_m": 0.707
+          }
+        }
+      }
+    },
+    {
+      "file": "models/antler_dagger.glb",
+      "role": "antler 'dagger' (pointed tine, rare)",
+      "group": "antler",
+      "sha256": "6a65871ed8dc54623d564c573b2526389ee090a66936fd077e26b83b39bfc75c",
+      "bytes": 206848,
+      "triangles": 96,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0304,
+        "height": 0.233,
+        "depth": 0.055,
+        "min": [
+          -0.0144,
+          -0.07,
+          -0.018
+        ],
+        "max": [
+          0.016,
+          0.163,
+          0.037
+        ]
+      },
+      "root": {
+        "name": "antler_dagger",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "antler_dagger",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "antler_dagger",
+          "translation": [
+            -0.01442,
+            0.0465,
+            0.00948
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "tip": {
+          "parent": "antler_dagger",
+          "translation": [
+            0.0,
+            0.163,
+            0.037
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E antler 'daggers' ENE-S1 p. 109; R form",
+      "notes": [
+        "tine 0.235 m, cut base as the handle, gently curved point"
+      ]
+    },
+    {
+      "file": "models/antler_hammer_axe.glb",
+      "role": "antler hammer-axe, hafted",
+      "group": "antler",
+      "sha256": "c9aba2a613485d30837721b3669744b944cdce6502b0a31a4d2286ae79c677d9",
+      "bytes": 211176,
+      "triangles": 232,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0536,
+        "height": 0.515,
+        "depth": 0.19,
+        "min": [
+          -0.0268,
+          -0.085,
+          -0.085
+        ],
+        "max": [
+          0.0268,
+          0.43,
+          0.105
+        ]
+      },
+      "root": {
+        "name": "antler_hammer_axe",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "antler_hammer_axe",
+          "translation": [
+            0.0,
+            -0.085,
+            -0.004
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "antler_hammer_axe",
+          "translation": [
+            0.0,
+            0.385,
+            0.105
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.707107,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "antler_hammer_axe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "antler_hammer_axe",
+          "translation": [
+            -0.02679,
+            0.1725,
+            0.01
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "hammer_face": {
+          "parent": "antler_hammer_axe",
+          "translation": [
+            0.0,
+            0.385,
+            -0.085
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "antler_hammer_axe",
+          "translation": [
+            0.0,
+            0.385,
+            0.005
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E antler hammer-axes with shaft hole ENE-S1 p. 109; R haft",
+      "notes": [
+        "red-deer beam section 0.19 m with burr at the hammer end, oblique edge +Z; shaft hole filled by a 0.515 m haft"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.03875,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.038754
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 24.5,
+            "work_lowest_tool_y_m": 0.7056
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 10.5,
+            "work_lowest_tool_y_m": 0.7056
+          }
+        }
+      }
+    },
+    {
+      "file": "models/antler_maul_decorated.glb",
+      "role": "decorated antler hammer-maul (rare)",
+      "group": "antler",
+      "sha256": "aaa9c5f1182aa880686a512648ff6a60e6ee5fc1204c94d085342d05c20ae5bf",
+      "bytes": 210744,
+      "triangles": 216,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0638,
+        "height": 0.472,
+        "depth": 0.16,
+        "min": [
+          -0.0319,
+          -0.07,
+          -0.08
+        ],
+        "max": [
+          0.0319,
+          0.402,
+          0.08
+        ]
+      },
+      "root": {
+        "name": "antler_maul_decorated",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "antler_maul_decorated",
+          "translation": [
+            0.0,
+            -0.07,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "antler_maul_decorated",
+          "translation": [
+            0.0,
+            0.36,
+            0.08
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.707107,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "antler_maul_decorated",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "antler_maul_decorated",
+          "translation": [
+            -0.03187,
+            0.166,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "hammer_face": {
+          "parent": "antler_maul_decorated",
+          "translation": [
+            0.0,
+            0.36,
+            -0.08
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "antler_maul_decorated",
+          "translation": [
+            0.0,
+            0.36,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E incised decorated antler hammer-mauls ENE-S1 p. 109; R motif and haft",
+      "notes": [
+        "beam 0.16 m, incised hatched zig-zag bands (motif R), rectangular-section haft 0.47 m"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.03918,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.039181
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 36.4,
+            "work_lowest_tool_y_m": 0.7108
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 22.9,
+            "work_lowest_tool_y_m": 0.7108
+          }
+        }
+      }
+    },
+    {
+      "file": "models/arrow_bone_tang.glb",
+      "role": "arrow, bone tang head",
+      "group": "arrows",
+      "sha256": "626f67ceb440cfb0d52b8d709c5afc7a69444e18a21ce5749bcda2ee80466895",
+      "bytes": 213456,
+      "triangles": 198,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0266,
+        "height": 0.75,
+        "depth": 0.023,
+        "min": [
+          -0.0133,
+          -0.375,
+          -0.008
+        ],
+        "max": [
+          0.0133,
+          0.375,
+          0.015
+        ]
+      },
+      "root": {
+        "name": "arrow_bone_tang",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "arrow_bone_tang",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "arrow_bone_tang",
+          "translation": [
+            -0.01329,
+            0.0,
+            0.00349
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "nock": {
+          "parent": "arrow_bone_tang",
+          "translation": [
+            0.0,
+            -0.375,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "parent": "arrow_bone_tang",
+          "translation": [
+            0.0,
+            0.375,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E bone arrowhead with conical point and square tang ENE-S1 p. 109; R shaft",
+      "notes": [
+        "bone point: conical, square-section tang (ENE-S1 p. 109)",
+        "0.750 m nock to tip; shaft 9 mm; three 0.10 m vanes"
+      ]
+    },
+    {
+      "file": "models/arrow_heart.glb",
+      "role": "arrow, heart head",
+      "group": "arrows",
+      "sha256": "6d0d8cf09c43c9081fddfb18a77b160f3900dde873f279fde9ebb8816acdf49f",
+      "bytes": 213268,
+      "triangles": 180,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0266,
+        "height": 0.75,
+        "depth": 0.0258,
+        "min": [
+          -0.0133,
+          -0.375,
+          -0.0108
+        ],
+        "max": [
+          0.0133,
+          0.375,
+          0.015
+        ]
+      },
+      "root": {
+        "name": "arrow_heart",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "arrow_heart",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "arrow_heart",
+          "translation": [
+            -0.01329,
+            0.0,
+            0.0021
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "nock": {
+          "parent": "arrow_heart",
+          "translation": [
+            0.0,
+            -0.375,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "parent": "arrow_heart",
+          "translation": [
+            0.0,
+            0.375,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E heart-shaped arrowheads ENE-S1 p. 109; R shaft, fletching",
+      "notes": [
+        "0.750 m nock to tip; shaft 9 mm; three 0.10 m vanes"
+      ]
+    },
+    {
+      "file": "models/arrow_triangular.glb",
+      "role": "arrow, triangular head",
+      "group": "arrows",
+      "sha256": "be6f31ff4efadcdb9140f1d5926d2976bf1b29f18140dac905f371ba67ba1c15",
+      "bytes": 212468,
+      "triangles": 172,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0266,
+        "height": 0.75,
+        "depth": 0.0242,
+        "min": [
+          -0.0133,
+          -0.375,
+          -0.0092
+        ],
+        "max": [
+          0.0133,
+          0.375,
+          0.015
+        ]
+      },
+      "root": {
+        "name": "arrow_triangular",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "arrow_triangular",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "arrow_triangular",
+          "translation": [
+            -0.01329,
+            0.0,
+            0.0029
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "nock": {
+          "parent": "arrow_triangular",
+          "translation": [
+            0.0,
+            -0.375,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "tip": {
+          "parent": "arrow_triangular",
+          "translation": [
+            0.0,
+            0.375,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E triangular arrowheads ENE-S1 p. 109; R shaft, fletching, length 0.75 m",
+      "notes": [
+        "0.750 m nock to tip; shaft 9 mm; three 0.10 m vanes"
+      ]
+    },
+    {
+      "file": "models/axe_banded_flint.glb",
+      "role": "banded-flint axe (import, unhafted)",
+      "group": "flint",
+      "sha256": "0186e30a879890f831c8a914ad0cf7acf0b13512f87d1a7fb8d72167c7e7260f",
+      "bytes": 210600,
+      "triangles": 92,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.027,
+        "height": 0.049,
+        "depth": 0.1044,
+        "min": [
+          -0.0135,
+          -0.0245,
+          -0.055
+        ],
+        "max": [
+          0.0135,
+          0.0245,
+          0.0494
+        ]
+      },
+      "root": {
+        "name": "axe_banded_flint",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "edge_center": {
+          "parent": "axe_banded_flint",
+          "translation": [
+            0.0,
+            0.0,
+            0.055
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.707107,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "axe_banded_flint",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "axe_banded_flint",
+          "translation": [
+            -0.0135,
+            0.0,
+            -0.00279
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E one banded-flint axe (Krzemionki) ENE-S1 p. 107; R size",
+      "notes": [
+        "same form as the hafted spilite blade, 0.110 m; pale banded flint (ENE-S1 p. 107)"
+      ]
+    },
+    {
+      "file": "models/axe_spilite_hafted.glb",
+      "role": "thick-butted spilite axe, straight haft",
+      "group": "spilite",
+      "sha256": "603a9723995f16fe9d61de34d5d0f1543d116a70b56f05f1cc21ca3f2330307a",
+      "bytes": 215028,
+      "triangles": 232,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.037,
+        "height": 0.55,
+        "depth": 0.1044,
+        "min": [
+          -0.0185,
+          -0.085,
+          -0.045
+        ],
+        "max": [
+          0.0185,
+          0.465,
+          0.0594
+        ]
+      },
+      "root": {
+        "name": "axe_spilite_hafted",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "axe_spilite_hafted",
+          "translation": [
+            0.0,
+            -0.085,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "axe_spilite_hafted",
+          "translation": [
+            0.0,
+            0.425,
+            0.065
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.707107,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "axe_spilite_hafted",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "axe_spilite_hafted",
+          "translation": [
+            -0.01848,
+            0.19,
+            0.00721
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "axe_spilite_hafted",
+          "translation": [
+            0.0,
+            0.425,
+            0.01
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E thick-butted class C axe, rectangular section ENE-S1 p. 107; R haft and size",
+      "notes": [
+        "haft 0.55 m; blade 0.110 m (butt 0.015 m behind the haft), edge 0.050 m parallel to the haft"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.04086,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.040858
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 25.4,
+            "work_lowest_tool_y_m": 0.7012
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 10.9,
+            "work_lowest_tool_y_m": 0.7012
+          }
+        }
+      }
+    },
+    {
+      "file": "models/blade_core_crystal.glb",
+      "role": "small rock-crystal core",
+      "group": "flint",
+      "sha256": "41071d2f4d7cb0f2dd4b34da42419a5378283ba9206bb837202cf1d26b309f73",
+      "bytes": 209308,
+      "triangles": 56,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.026,
+        "height": 0.04,
+        "depth": 0.022,
+        "min": [
+          -0.0128,
+          -0.02,
+          -0.0114
+        ],
+        "max": [
+          0.0132,
+          0.02,
+          0.0106
+        ]
+      },
+      "root": {
+        "name": "blade_core_crystal",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "blade_core_crystal",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "blade_core_crystal",
+          "translation": [
+            0.00024,
+            0.0,
+            -0.01143
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "platform": {
+          "parent": "blade_core_crystal",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E local rock crystal ENE-S1 p. 109; R core form, opaque stylisation",
+      "notes": [
+        "0.040 m prismatic core, platform +Y; opaque milky stylisation"
+      ]
+    },
+    {
+      "file": "models/blank_spilite_ground.glb",
+      "role": "spilite blank: ground",
+      "group": "spilite",
+      "sha256": "4a0a277e4feb03be12e792be09c6350fa296955cda0d971ead4f084cc8116b28",
+      "bytes": 210620,
+      "triangles": 92,
+      "triangle_budget": 150,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.027,
+        "height": 0.046,
+        "depth": 0.11,
+        "min": [
+          -0.0135,
+          -0.023,
+          -0.0575
+        ],
+        "max": [
+          0.0135,
+          0.023,
+          0.0525
+        ]
+      },
+      "root": {
+        "name": "blank_spilite_ground",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "blank_spilite_ground",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "blank_spilite_ground",
+          "translation": [
+            -0.0135,
+            0.0,
+            -0.00248
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E spilite ENE-S1 pp. 108-109; R stage form",
+      "notes": [
+        "ground stage: polished faces, edge not yet sharpened (0.006 m)"
+      ]
+    },
+    {
+      "file": "models/blank_spilite_pecked.glb",
+      "role": "spilite blank: pecked",
+      "group": "spilite",
+      "sha256": "f713f2722f093f7b2bf852ee1a34403363c979f99b0f561aeb6389c8fc802b04",
+      "bytes": 207092,
+      "triangles": 108,
+      "triangle_budget": 150,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0343,
+        "height": 0.0481,
+        "depth": 0.12,
+        "min": [
+          -0.0168,
+          -0.024,
+          -0.06
+        ],
+        "max": [
+          0.0175,
+          0.0241,
+          0.06
+        ]
+      },
+      "root": {
+        "name": "blank_spilite_pecked",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "blank_spilite_pecked",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "blank_spilite_pecked",
+          "translation": [
+            -0.01679,
+            2e-05,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E spilite ENE-S1 pp. 108-109; R stage form",
+      "notes": []
+    },
+    {
+      "file": "models/blank_spilite_roughout.glb",
+      "role": "spilite blank: roughout",
+      "group": "spilite",
+      "sha256": "91f39406eb1db47ec614d56b2a2bb850d94ad1d41aa7b051b050fef49e1b7694",
+      "bytes": 213332,
+      "triangles": 92,
+      "triangle_budget": 150,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0415,
+        "height": 0.058,
+        "depth": 0.1361,
+        "min": [
+          -0.0209,
+          -0.0309,
+          -0.0677
+        ],
+        "max": [
+          0.0206,
+          0.027,
+          0.0684
+        ]
+      },
+      "root": {
+        "name": "blank_spilite_roughout",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "blank_spilite_roughout",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "blank_spilite_roughout",
+          "translation": [
+            -0.02095,
+            -0.00195,
+            0.00033
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E spilite raw material ENE-S1 pp. 108-109; R stage forms (reference EN12 comparator)",
+      "notes": []
+    },
+    {
+      "file": "models/bone_awl_coarse.glb",
+      "role": "bone awl (coarse)",
+      "group": "bone",
+      "sha256": "1f9412438b0d6efdb2a71d5a0aa7fa4318a0c3f2e7d944d21f99a64f9d48028f",
+      "bytes": 206516,
+      "triangles": 82,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0259,
+        "height": 0.13,
+        "depth": 0.021,
+        "min": [
+          -0.0121,
+          -0.045,
+          -0.0106
+        ],
+        "max": [
+          0.0137,
+          0.085,
+          0.0104
+        ]
+      },
+      "root": {
+        "name": "bone_awl_coarse",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "bone_awl_coarse",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "bone_awl_coarse",
+          "translation": [
+            -0.01212,
+            0.02,
+            -0.0001
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "tip": {
+          "parent": "bone_awl_coarse",
+          "translation": [
+            0.0,
+            0.085,
+            0.002
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E bone awls ENE-S1 p. 109; R size",
+      "notes": [
+        "0.130 m long-bone splinter awl"
+      ]
+    },
+    {
+      "file": "models/bone_awl_fine.glb",
+      "role": "bone awl (fine)",
+      "group": "bone",
+      "sha256": "e7eff4a23a06551aaed101e9cba4d1e8a27610401cd5b93c55a2f24fd33bd899",
+      "bytes": 205868,
+      "triangles": 58,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0185,
+        "height": 0.1,
+        "depth": 0.0138,
+        "min": [
+          -0.0092,
+          -0.035,
+          -0.0068
+        ],
+        "max": [
+          0.0093,
+          0.065,
+          0.007
+        ]
+      },
+      "root": {
+        "name": "bone_awl_fine",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "bone_awl_fine",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "bone_awl_fine",
+          "translation": [
+            -0.00918,
+            0.015,
+            9e-05
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "tip": {
+          "parent": "bone_awl_fine",
+          "translation": [
+            0.0,
+            0.065,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E bone awls ENE-S1 p. 109; R size",
+      "notes": [
+        "0.100 m splinter awl with an articular-end knob"
+      ]
+    },
+    {
+      "file": "models/bone_chisel.glb",
+      "role": "bone chisel",
+      "group": "bone",
+      "sha256": "6956478c62bbe009cee2dc04c108dea72cc3f0cc8558fe82bb7cd1317d36245c",
+      "bytes": 206516,
+      "triangles": 80,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0135,
+        "height": 0.11,
+        "depth": 0.0199,
+        "min": [
+          -0.006,
+          -0.05,
+          -0.0102
+        ],
+        "max": [
+          0.0075,
+          0.06,
+          0.0097
+        ]
+      },
+      "root": {
+        "name": "bone_chisel",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "edge_center": {
+          "parent": "bone_chisel",
+          "translation": [
+            0.0,
+            0.06,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "grip": {
+          "parent": "bone_chisel",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "bone_chisel",
+          "translation": [
+            -0.006,
+            0.005,
+            -0.00025
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E bone chisels ENE-S1 p. 109; R size",
+      "notes": [
+        "0.110 m split long bone, bevelled edge +Y (edge line along Z)"
+      ]
+    },
+    {
+      "file": "models/bone_spatula.glb",
+      "role": "bone spatula",
+      "group": "bone",
+      "sha256": "d138b4fdf8a6112bc6e0414a314a4be45aa5058af068bdac44895e87f84bfe5a",
+      "bytes": 207596,
+      "triangles": 124,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0102,
+        "height": 0.142,
+        "depth": 0.0292,
+        "min": [
+          -0.0051,
+          -0.06,
+          -0.0146
+        ],
+        "max": [
+          0.0051,
+          0.082,
+          0.0146
+        ]
+      },
+      "root": {
+        "name": "bone_spatula",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "edge_center": {
+          "parent": "bone_spatula",
+          "translation": [
+            0.0,
+            0.082,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "grip": {
+          "parent": "bone_spatula",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "bone_spatula",
+          "translation": [
+            -0.00508,
+            0.011,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E spatulas ENE-S1 p. 109; R size",
+      "notes": [
+        "0.142 m, flat rounded blade 0.032 m wide"
+      ]
+    },
+    {
+      "file": "models/bow_simple.glb",
+      "role": "plain self bow 1.5 m (R)",
+      "group": "arrows",
+      "sha256": "068e4c16b569ecabf35b406b149751fff35a735810fc22ede0b2d4f4d04d0586",
+      "bytes": 210088,
+      "triangles": 168,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0338,
+        "height": 1.5034,
+        "depth": 0.155,
+        "min": [
+          -0.0169,
+          -0.7517,
+          -0.1355
+        ],
+        "max": [
+          0.0169,
+          0.7517,
+          0.0195
+        ]
+      },
+      "root": {
+        "name": "bow_simple",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "arrow_rest": {
+          "parent": "bow_simple",
+          "translation": [
+            -0.012,
+            0.048,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "bow_simple",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "bow_simple",
+          "translation": [
+            -0.01689,
+            0.0,
+            -0.05802
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "nock_bottom": {
+          "parent": "bow_simple",
+          "translation": [
+            0.0,
+            -0.728,
+            -0.12249
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "nock_top": {
+          "parent": "bow_simple",
+          "translation": [
+            0.0,
+            0.728,
+            -0.12249
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "string_center": {
+          "parent": "bow_simple",
+          "translation": [
+            0.0,
+            0.0,
+            -0.12249
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "R entirely (no bow find inspected); plain self bow 1.5 m per brief",
+      "notes": [
+        "stave 1.50 m, braced: limb tips 0.13 m towards the string, string 0.122 m behind the grip"
+      ]
+    },
+    {
+      "file": "models/chisel_spilite.glb",
+      "role": "spilite chisel in antler sleeve",
+      "group": "spilite",
+      "sha256": "e811112cd7f557a7853e89ee1699387c23bee8630f80ab392e741e8c62f2afce",
+      "bytes": 212056,
+      "triangles": 168,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0342,
+        "height": 0.116,
+        "depth": 0.0323,
+        "min": [
+          -0.0171,
+          -0.036,
+          -0.0162
+        ],
+        "max": [
+          0.0171,
+          0.08,
+          0.0162
+        ]
+      },
+      "root": {
+        "name": "chisel_spilite",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "chisel_spilite",
+          "translation": [
+            0.0,
+            -0.036,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "chisel_spilite",
+          "translation": [
+            0.0,
+            0.08,
+            0.0
+          ],
+          "rotation_xyzw": [
+            -0.707107,
+            0.0,
+            0.0,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "chisel_spilite",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "chisel_spilite",
+          "translation": [
+            -0.01709,
+            0.022,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "chisel_spilite",
+          "translation": [
+            0.0,
+            0.055,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E chisels ENE-S1 p. 107; R size, antler sleeve",
+      "notes": [
+        "chisel 0.100 m x 0.019 m, 0.050 m exposed; sleeve 0.066 m"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.03917,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.039169
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 42.9,
+            "work_lowest_tool_y_m": 0.7212
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 40.7,
+            "work_lowest_tool_y_m": 0.7212
+          }
+        }
+      }
+    },
+    {
+      "file": "models/copper_flat_axe.glb",
+      "role": "copper flat axe x1 (Altheim-type, hafted R)",
+      "group": "copper",
+      "sha256": "7a73b0b5ec1cf2b9a5c95978459e63cd726483ba7226ef5af6574cdceff09d43",
+      "bytes": 215776,
+      "triangles": 244,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 2,
+      "material_names": [
+        "ene_tool_atlas",
+        "ene_tool_copper"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.036,
+        "height": 0.4685,
+        "depth": 0.148,
+        "min": [
+          -0.018,
+          -0.07,
+          -0.0148
+        ],
+        "max": [
+          0.018,
+          0.3985,
+          0.1333
+        ]
+      },
+      "root": {
+        "name": "copper_flat_axe",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "copper_flat_axe",
+          "translation": [
+            0.0,
+            -0.07,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "copper_flat_axe",
+          "translation": [
+            0.0,
+            0.375,
+            0.14
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.707107,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "copper_flat_axe",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "copper_flat_axe",
+          "translation": [
+            -0.01802,
+            0.16425,
+            0.05923
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "copper_flat_axe",
+          "translation": [
+            0.0,
+            0.375,
+            0.095
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E one short copper axe, slightly flared blade, prob. Altheim type ENE-S1 pp. 29, 110; R size and knee-shaft haft (Iceman-type analogy)",
+      "notes": [
+        "blade 0.090 m, butt 0.022 m, edge 0.047 m (slightly flared), 9 mm thick; knee-shaft haft 0.50 m (R)"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.04054,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.040537
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 34.3,
+            "work_lowest_tool_y_m": 0.7084
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 20.8,
+            "work_lowest_tool_y_m": 0.7084
+          }
+        }
+      }
+    },
+    {
+      "file": "models/hammerstone.glb",
+      "role": "hammerstone (cobble)",
+      "group": "stone",
+      "sha256": "0013f92a2d3af658fa10a0d85c2de08a4b3b58e583de04ecba88e2ed5347b734",
+      "bytes": 207128,
+      "triangles": 108,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0652,
+        "height": 0.08,
+        "depth": 0.053,
+        "min": [
+          -0.0327,
+          -0.04,
+          -0.0267
+        ],
+        "max": [
+          0.0325,
+          0.04,
+          0.0263
+        ]
+      },
+      "root": {
+        "name": "hammerstone",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "hammerstone",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "hammerstone",
+          "translation": [
+            -8e-05,
+            0.0,
+            -0.02672
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "strike_point": {
+          "parent": "hammerstone",
+          "translation": [
+            0.0,
+            0.04,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E hammerstones ENE-S1 p. 109; R size",
+      "notes": [
+        "0.080 x 0.066 x 0.054 m with battered flat ends"
+      ]
+    },
+    {
+      "file": "models/harvest_knife.glb",
+      "role": "harvest knife: one long flint blade set obliquely",
+      "group": "flint",
+      "sha256": "77a87db5009164cbf219084408311022e8e63f68619c12171a654582957873f1",
+      "bytes": 211960,
+      "triangles": 180,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.028,
+        "height": 0.2932,
+        "depth": 0.0521,
+        "min": [
+          -0.014,
+          -0.12,
+          -0.019
+        ],
+        "max": [
+          0.014,
+          0.1732,
+          0.0331
+        ]
+      },
+      "root": {
+        "name": "harvest_knife",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "harvest_knife",
+          "translation": [
+            0.0,
+            -0.12,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "harvest_knife",
+          "translation": [
+            0.0,
+            0.11598,
+            0.02774
+          ],
+          "rotation_xyzw": [
+            0.073913,
+            -0.073913,
+            0.703233,
+            0.703233
+          ]
+        },
+        "grip": {
+          "parent": "harvest_knife",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "harvest_knife",
+          "translation": [
+            -0.014,
+            0.0266,
+            0.00703
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "harvest_knife",
+          "translation": [
+            0.0,
+            0.11369,
+            0.01447
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E one long blade set obliquely in a simple wooden handle ENE-S1 p. 23; R sizes/angle",
+      "notes": [
+        "handle 0.25 m; blade 0.120 x 0.024 x 0.007 m at 12 deg to the handle, edge +Z, tip 0.05 m beyond the handle"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.03788,
+            0.058,
+            0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.037883
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 28.0,
+            "work_lowest_tool_y_m": 0.7017
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 13.9,
+            "work_lowest_tool_y_m": 0.7017
+          }
+        }
+      }
+    },
+    {
+      "file": "models/maul_grooved.glb",
+      "role": "oval grooved maul, withy haft",
+      "group": "stone",
+      "sha256": "14927d8bc361549e739416e87f509fdb0ed141e3ea596fd0cfa090eca84bf225",
+      "bytes": 212764,
+      "triangles": 280,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0859,
+        "height": 0.4193,
+        "depth": 0.14,
+        "min": [
+          -0.0427,
+          -0.08,
+          -0.07
+        ],
+        "max": [
+          0.0431,
+          0.3393,
+          0.07
+        ]
+      },
+      "root": {
+        "name": "maul_grooved",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "butt_end": {
+          "parent": "maul_grooved",
+          "translation": [
+            0.0,
+            -0.08,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "edge_center": {
+          "parent": "maul_grooved",
+          "translation": [
+            0.0,
+            0.3,
+            0.07
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.707107,
+            0.707107
+          ]
+        },
+        "grip": {
+          "parent": "maul_grooved",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "maul_grooved",
+          "translation": [
+            -0.04274,
+            0.12964,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        },
+        "head_center": {
+          "parent": "maul_grooved",
+          "translation": [
+            0.0,
+            0.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E oval maul with transverse groove ENE-S1 p. 109; R withy haft",
+      "notes": [
+        "stone 0.140 x 0.084 x 0.076 m with a transverse groove; withy bent round the groove, ends twisted to a 0.35 m handle"
+      ],
+      "hand_R": {
+        "bone": "hand.R",
+        "tool_root_in_hand_R": {
+          "translation": [
+            0.03665,
+            0.058,
+            -0.015
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.642788,
+            0.766044,
+            0.0
+          ],
+          "matrix_row_major": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.036649
+            ],
+            [
+              0.0,
+              -0.173648,
+              0.984808,
+              0.058
+            ],
+            [
+              0.0,
+              0.984808,
+              0.173648,
+              -0.015
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "usage": "BoneAttachment3D(hand.R) -> child tool root with this local transform (equivalently HOLD * inverse(grip); grip is identity)",
+        "hand_gap_mm": {
+          "PERSON_r002": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 33.4,
+            "work_lowest_tool_y_m": 0.7111
+          },
+          "ENE_PERSON_a_unmerged_PR275": {
+            "work_min": 0.5,
+            "work_max": 0.5,
+            "work_t0": 0.5,
+            "idle_min": 0.5,
+            "idle_max": 0.5,
+            "work_body_clearance_mm": 19.7,
+            "work_lowest_tool_y_m": 0.7111
+          }
+        }
+      }
+    },
+    {
+      "file": "models/scraper.glb",
+      "role": "end scraper",
+      "group": "flint",
+      "sha256": "957010f1011a61d21af871a305d45da42e184007caa86427d57aa4c926905a3b",
+      "bytes": 210844,
+      "triangles": 80,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0102,
+        "height": 0.045,
+        "depth": 0.028,
+        "min": [
+          -0.004,
+          -0.022,
+          -0.014
+        ],
+        "max": [
+          0.0062,
+          0.023,
+          0.014
+        ]
+      },
+      "root": {
+        "name": "scraper",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "edge_center": {
+          "parent": "scraper",
+          "translation": [
+            0.0,
+            0.023,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "grip": {
+          "parent": "scraper",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "scraper",
+          "translation": [
+            -0.004,
+            0.0005,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E scrapers ENE-S1 p. 109; R size",
+      "notes": [
+        "0.045 x 0.028 x 0.010 m, plano-convex, rounded steep end +Y"
+      ]
+    },
+    {
+      "file": "models/shaft_smoother_pair.glb",
+      "role": "two-part grooved shaft smoother (open pair)",
+      "group": "stone",
+      "sha256": "c2344402e9349e7c4aef6576146259d0a9ada4609858a4bf687598984b851bbb",
+      "bytes": 215080,
+      "triangles": 148,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.099,
+        "height": 0.085,
+        "depth": 0.0289,
+        "min": [
+          -0.0493,
+          -0.0425,
+          -0.0144
+        ],
+        "max": [
+          0.0498,
+          0.0425,
+          0.0145
+        ]
+      },
+      "root": {
+        "name": "shaft_smoother_pair",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "shaft_smoother_pair",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "groove_a": {
+          "parent": "shaft_smoother_pair",
+          "translation": [
+            -0.027,
+            0.0,
+            0.0084
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "groove_b": {
+          "parent": "shaft_smoother_pair",
+          "translation": [
+            0.027,
+            0.0,
+            0.0084
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "shaft_smoother_pair",
+          "translation": [
+            0.00025,
+            0.0,
+            -0.01436
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E two-part grooved arrow-shaft smoothers ENE-S1 p. 109; R size",
+      "notes": [
+        "each half 0.085 x 0.045 x 0.028 m, groove r 0.0055 m for a c. 9-10 mm shaft; shown open, grooves +Z"
+      ]
+    },
+    {
+      "file": "models/sickle_blade_loose.glb",
+      "role": "sickle blade (loose)",
+      "group": "flint",
+      "sha256": "cee5173661bbcfcad3bdfd84c170ddd65d48b5ae259c83d7b534458db78666ed",
+      "bytes": 206016,
+      "triangles": 20,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0062,
+        "height": 0.0555,
+        "depth": 0.0182,
+        "min": [
+          -0.0031,
+          -0.028,
+          -0.0092
+        ],
+        "max": [
+          0.0031,
+          0.0275,
+          0.009
+        ]
+      },
+      "root": {
+        "name": "sickle_blade_loose",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "sickle_blade_loose",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "sickle_blade_loose",
+          "translation": [
+            -0.0031,
+            -0.00025,
+            -0.0001
+          ],
+          "rotation_xyzw": [
+            0.707107,
+            0.707107,
+            0.0,
+            -0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E sickle blades ENE-S1 p. 109; R size",
+      "notes": [
+        "0.055 x 0.018 x 0.006 m, denticulated edge +Z"
+      ]
+    },
+    {
+      "file": "models/whetstone_sandstone.glb",
+      "role": "fine-sandstone whetstone",
+      "group": "stone",
+      "sha256": "1f521762c16f850ddabfad28fe01056e7283506289e27353e1c3414a7247b4ce",
+      "bytes": 207472,
+      "triangles": 124,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "ene_tool_atlas"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "textures": [
+        {
+          "name": "ene_tool_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.0521,
+        "height": 0.15,
+        "depth": 0.0337,
+        "min": [
+          -0.0265,
+          -0.075,
+          -0.0175
+        ],
+        "max": [
+          0.0257,
+          0.075,
+          0.0163
+        ]
+      },
+      "root": {
+        "name": "whetstone_sandstone",
+        "transform_identity": true,
+        "origin": "grip centre (anchor grip = identity at origin)"
+      },
+      "anchors": {
+        "grip": {
+          "parent": "whetstone_sandstone",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ground_rest": {
+          "parent": "whetstone_sandstone",
+          "translation": [
+            -0.0004,
+            0.0,
+            -0.01745
+          ],
+          "rotation_xyzw": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "evidence": "E fine-sandstone whetstones ENE-S1 p. 109; R form",
+      "notes": []
+    }
+  ],
+  "kit_unique_materials": 2,
+  "kit_unique_material_names": [
+    "ene_tool_atlas",
+    "ene_tool_copper"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "ene_tool_atlas",
+      "width": 512,
+      "height": 512,
+      "format": "image/png",
+      "note": "the same PNG is embedded in every GLB (self-contained files); source copy source/textures/ene_tool_atlas.png",
+      "sha256": "c807d174ed40e8d16d3fcc278600fe5db6e01388dfaae9048dc2a2027da6e24a"
+    }
+  ],
+  "double_sided_inventory": "none: every material doubleSided=false (Godot cull_mode BACK); all parts are closed outward-wound solids",
+  "alpha_mode_inventory": "OPAQUE only",
+  "gltf_extensions_inventory": "none used or required",
+  "animations_inventory": "none (static props; motion comes from PERSON clips via hand.R)",
+  "hand_attachment": {
+    "rig": "PERSON-001 r002 (art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb); also verified on ENE-PERSON-001 person_ene_a (unmerged PR #275)",
+    "bone": "hand.R",
+    "method": "ENE-TOOLKIT-001 r001 — hand.R attachment offsets and hand/body/ground contact checks.",
+    "target_gap_mm": 0.5,
+    "hafted_tools": [
+      "adze_spilite_hafted",
+      "antler_hammer_axe",
+      "antler_maul_decorated",
+      "axe_spilite_hafted",
+      "chisel_spilite",
+      "copper_flat_axe",
+      "harvest_knife",
+      "maul_grooved"
+    ],
+    "small_tools_note": "small tools and arrows/bow carry a grip anchor only; no hand.R offsets requested by the brief"
+  },
+  "reference_ids": [
+    "ENE-S1 pp. 23, 29, 107-110",
+    "content/research/eneolithic/README.md §3.9-3.10",
+    "EN12 (production stages, comparator only)",
+    "EN13 (Cham antler tools, comparator only)"
+  ],
+  "fixture_hashes": {
+    "person_r002": {
+      "path": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb",
+      "sha256": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+      "status": "merged"
+    },
+    "person_ene_a": {
+      "path": "art/returns/eneolithic-batch1/ENE-PERSON-001/r001/models/person_ene_a.glb",
+      "sha256": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+      "status": "UNMERGED, branch origin/art/ene-person-001-r001 commit 802aeedcbc60e306c6a75b08ae270e42463b0660 (PR #275), read-only"
+    },
+    "tool_rack_empty": {
+      "path": "art/returns/economy-batch10/TOOLRACK-001/r001/models/tool_rack_empty.glb",
+      "sha256": "ae016472162c9978f6baf0ce6e4586a7f6daeff265787d7d92800cba01325923",
+      "status": "UNMERGED, branch origin/art/toolrack-001-r001 commit a00aeeb78ca35d7f1991783eccf7ccde9cff5696 (PR #88), read-only"
+    }
+  },
+  "parts_and_uncertainties": [
+    "E: tool types, proportions, materials and the single copper axe follow Denemark (ENE-S1 pp. 107-110) and the harvest-knife description (p. 23).",
+    "R: every size, haft, binding, the bow, decoration motif, colour values and the knee-shaft haft of the copper axe.",
+    "Blade/stone colours are stylised atlas paint: spilite green-grey with dark bands; banded flint pale cream-grey; copper warm orange-red (metallic 0.3).",
+    "Rock crystal is opaque milky (no transparency, alphaMode OPAQUE by rule).",
+    "Hand grip is a bar grip solved against the PERSON r002 mitten hand: the haft touches the palm skin with 0.5 mm clearance on every work/idle frame; fingers are not posed around the haft (rig limit).",
+    "TOOLRACK-001 and ENE-PERSON-001 are unmerged sibling returns (PR #88, PR #275); dressing and second-rig checks use their branch files read-only."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [
+    {
+      "resource": "source/glb_eval.py",
+      "origin": "copied from PERSON-001 r002 return (art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source), project-internal",
+      "use": "skinned-vertex evaluation of PERSON GLBs in hand_attach.py"
+    }
+  ],
+  "deviations": [
+    "Hafted-tool anchors add butt_end and ground_rest (and hammer_face on antler hammers) beyond the brief's grip/head_center/edge_center; small tools add ground_rest and tip/edge/strike anchors where meaningful; arrows add grip and ground_rest.",
+    "TOOLRACK-001 is not merged; the dressed rack preview uses the unmerged PR #88 file and is labelled so.",
+    "Colour at ortho 16: blades are 2-4 px, so dark banding is not resolvable at that zoom; the green-grey vs warm-copper judgement is made on the GPU close-up (previews/colour_closeup.png, checks/cross_checks.json)."
+  ]
+}

@@ -1,0 +1,2630 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "HAL-FIELD-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "GitHub Copilot CLI agent (detached run) for the project owner",
+ "actual_agent_model": "claude-opus-5.5 (GitHub Copilot CLI 1.0.108-1)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, glTF exporter/importer)",
+  "Python 3 + Pillow (atlas painter, inspectors, preview labels)",
+  "Godot 4.5.1-stable Compatibility/OpenGL (Apple M1 Pro GPU) for import, animation checks and previews",
+  "ffmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/fallow_grazed_autumn.glb",
+   "bytes": 614172,
+   "sha256": "a81652bb484af6e5836c4d345c8f6e08936426f1c84614f237a9a8dd38e9e81f",
+   "triangles": 1915,
+   "materials": 3,
+   "material_list": [
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_ground_fallow_autumn",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_fallow_autumn",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.631,
+    "height": 0.808,
+    "depth": 10.562,
+    "min": [
+     -5.325,
+     -0.0296,
+     -5.2467
+    ],
+    "max": [
+     5.3058,
+     0.778,
+     5.3158
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "graze_spot_1": [
+     -2.769,
+     0.0268,
+     3.017
+    ],
+    "graze_spot_2": [
+     0.573,
+     0.0221,
+     -2.878
+    ],
+    "graze_spot_3": [
+     1.336,
+     0.0175,
+     -0.293
+    ],
+    "graze_spot_4": [
+     -3.415,
+     0.0317,
+     0.727
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2000,
+   "state_nodes_triangles": {
+    "Dung": 363,
+    "Ground": 288,
+    "Vegetation": 1264
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/fallow_grazed_spring.glb",
+   "bytes": 614512,
+   "sha256": "cc3f050040014c6bf6cb1d664395d853495c0937157f45d965658df5684f979b",
+   "triangles": 1875,
+   "materials": 3,
+   "material_list": [
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_ground_fallow_spring",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_fallow_spring",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.663,
+    "height": 0.542,
+    "depth": 10.555,
+    "min": [
+     -5.3382,
+     -0.0296,
+     -5.2534
+    ],
+    "max": [
+     5.3246,
+     0.5124,
+     5.3017
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "graze_spot_1": [
+     -2.769,
+     0.0268,
+     3.017
+    ],
+    "graze_spot_2": [
+     0.573,
+     0.0221,
+     -2.878
+    ],
+    "graze_spot_3": [
+     1.336,
+     0.0175,
+     -0.293
+    ],
+    "graze_spot_4": [
+     -3.415,
+     0.0317,
+     0.727
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2000,
+   "state_nodes_triangles": {
+    "Dung": 363,
+    "Ground": 288,
+    "Vegetation": 1224
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/fallow_grazed_summer.glb",
+   "bytes": 617420,
+   "sha256": "75284f3dfa0919723ea2f6754a479bd7d9f98ac6ef9e9b4cf8bbbc724ef40e2d",
+   "triangles": 1923,
+   "materials": 3,
+   "material_list": [
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_ground_fallow_summer",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_fallow_summer",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.61,
+    "height": 0.959,
+    "depth": 10.575,
+    "min": [
+     -5.301,
+     -0.0296,
+     -5.2861
+    ],
+    "max": [
+     5.3087,
+     0.929,
+     5.2888
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "graze_spot_1": [
+     -2.769,
+     0.0268,
+     3.017
+    ],
+    "graze_spot_2": [
+     0.573,
+     0.0221,
+     -2.878
+    ],
+    "graze_spot_3": [
+     1.336,
+     0.0175,
+     -0.293
+    ],
+    "graze_spot_4": [
+     -3.415,
+     0.0317,
+     0.727
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2000,
+   "state_nodes_triangles": {
+    "Dung": 363,
+    "Ground": 288,
+    "Vegetation": 1272
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/fallow_grazed_winter.glb",
+   "bytes": 612572,
+   "sha256": "10388aa191e11bfa9f9283d132dfa62c240942e0b03e1df35fde842fe0c0c9e5",
+   "triangles": 1879,
+   "materials": 3,
+   "material_list": [
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_ground_fallow_winter",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_fallow_winter",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.744,
+    "height": 0.577,
+    "depth": 10.754,
+    "min": [
+     -5.3697,
+     -0.0296,
+     -5.3193
+    ],
+    "max": [
+     5.3741,
+     0.5469,
+     5.4347
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "graze_spot_1": [
+     -2.769,
+     0.0268,
+     3.017
+    ],
+    "graze_spot_2": [
+     0.573,
+     0.0221,
+     -2.878
+    ],
+    "graze_spot_3": [
+     1.336,
+     0.0175,
+     -0.293
+    ],
+    "graze_spot_4": [
+     -3.415,
+     0.0317,
+     0.727
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2000,
+   "state_nodes_triangles": {
+    "Dung": 363,
+    "Ground": 288,
+    "Vegetation": 1228
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/field_fence_deadhedge_4m.glb",
+   "bytes": 473284,
+   "sha256": "f84e5e01a1bd9a4e31a3a8a5d6852d9f008f219c56e19e1021713a09c06ec62f",
+   "triangles": 542,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.432,
+    "height": 1.412,
+    "depth": 1.494,
+    "min": [
+     -2.23,
+     -0.3007,
+     -0.7909
+    ],
+    "max": [
+     2.2019,
+     1.1111,
+     0.7033
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "seg_end": [
+     2.0,
+     0.0,
+     -0.0
+    ],
+    "seg_start": [
+     -2.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 600,
+   "state_nodes_triangles": {
+    "Hedge": 542
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/field_fence_gap.glb",
+   "bytes": 105312,
+   "sha256": "0731909dbb721ca61655854d283a2296091c17b58f967affab76dcdac96a0a2f",
+   "triangles": 288,
+   "materials": 1,
+   "material_list": [
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 2.401,
+    "height": 1.67,
+    "depth": 1.808,
+    "min": [
+     -1.3693,
+     -0.45,
+     -1.7277
+    ],
+    "max": [
+     1.032,
+     1.22,
+     0.0801
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "pass_spot": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "seg_end": [
+     1.0,
+     0.0,
+     -0.0
+    ],
+    "seg_start": [
+     -1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "budget_tris": 300,
+   "state_nodes_triangles": {
+    "Closed": 116,
+    "Open": 116,
+    "Posts": 56
+   },
+   "per_state_triangles": {
+    "Closed": 172,
+    "Open": 172
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/field_fence_wattle_4m.glb",
+   "bytes": 106044,
+   "sha256": "30f00c9af7281681719d2df6cbd3eda865b2b2483ea71c1c4458b9840cbfc5af",
+   "triangles": 368,
+   "materials": 1,
+   "material_list": [
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.003,
+    "height": 1.34,
+    "depth": 0.118,
+    "min": [
+     -2.0014,
+     -0.3003,
+     -0.059
+    ],
+    "max": [
+     2.0014,
+     1.0397,
+     0.059
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "seg_end": [
+     2.0,
+     0.0,
+     -0.0
+    ],
+    "seg_start": [
+     -2.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "budget_tris": 400,
+   "state_nodes_triangles": {
+    "Fence": 368
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/leaf_bundle.glb",
+   "bytes": 457928,
+   "sha256": "8a48585a0fc6583fbd12487b3ff214c567b40196ac2a2e6c468521dcf3b5e52f",
+   "triangles": 184,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.05,
+    "height": 0.384,
+    "depth": 0.395,
+    "min": [
+     -0.5,
+     -0.0718,
+     -0.1975
+    ],
+    "max": [
+     0.55,
+     0.3118,
+     0.1975
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "grip": [
+     -0.32,
+     0.12,
+     -0.0
+    ],
+    "hang": [
+     -0.5,
+     0.12,
+     -0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 200,
+   "state_nodes_triangles": {
+    "Dried": 92,
+    "Fresh": 92
+   },
+   "per_state_triangles": {
+    "Fresh": 92,
+    "Dried": 92
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/leaf_fodder_rack.glb",
+   "bytes": 489560,
+   "sha256": "e9f2a957ffd03aa5b4a8f7a4049aaee78887f0524bd52d866e75a5d6898dc085",
+   "triangles": 868,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.56,
+    "height": 2.381,
+    "depth": 0.577,
+    "min": [
+     -1.7802,
+     -0.4,
+     -0.2888
+    ],
+    "max": [
+     1.7802,
+     1.9813,
+     0.2882
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "hang_spot_1": [
+     -1.225,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_2": [
+     -0.875,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_3": [
+     -0.525,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_4": [
+     -0.175,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_5": [
+     0.175,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_6": [
+     0.525,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_7": [
+     0.875,
+     1.895,
+     -0.0
+    ],
+    "hang_spot_8": [
+     1.225,
+     1.895,
+     -0.0
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 900,
+   "state_nodes_triangles": {
+    "Dried": 336,
+    "Frame": 196,
+    "Fresh": 336
+   },
+   "per_state_triangles": {
+    "Fresh": 532,
+    "Dried": 532
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/leaf_fodder_stack.glb",
+   "bytes": 474928,
+   "sha256": "f2384ca744140c3b46d7b1b5c619196bad4c61df25fdb1b112716ea900beed5f",
+   "triangles": 466,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 2.81,
+    "height": 1.422,
+    "depth": 1.826,
+    "min": [
+     -1.4265,
+     -0.0012,
+     -0.9354
+    ],
+    "max": [
+     1.3835,
+     1.4209,
+     0.8907
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "take_spot": [
+     0.0,
+     0.0,
+     1.25
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 700,
+   "state_nodes_triangles": {
+    "Stack": 466
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/person_feed_leaves.glb",
+   "bytes": 241060,
+   "sha256": "d5f17df5e9aa0531d11cb4ec9013f9b6e8dc57825486dd621ff87c7076ac1199",
+   "triangles": 2462,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "body",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "garment",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "mimeType": "image/png",
+     "size_px": [
+      256,
+      256
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.605,
+    "height": 1.7,
+    "depth": 0.424,
+    "min": [
+     -0.3023,
+     0,
+     -0.212
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.212
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "bundle_thrown": [
+     -0.015,
+     2.0132,
+     0.6506
+    ],
+    "wrist_ornament.L": [
+     0.2363,
+     0.857,
+     0.026
+    ],
+    "fibula_shoulder.L": [
+     0.1473,
+     1.3911,
+     0.0665
+    ],
+    "bundle_held": [
+     -0.465,
+     0.6906,
+     -0.1418
+    ],
+    "carry_anchor": [
+     -0.5166,
+     0.748,
+     0.2247
+    ],
+    "wrist_ornament.R": [
+     -0.366,
+     0.9847,
+     0.075
+    ],
+    "fibula_shoulder.R": [
+     -0.0549,
+     1.4377,
+     0.0972
+    ],
+    "neck_ring": [
+     0.0076,
+     1.4496,
+     -0.0119
+    ],
+    "fibula_chest": [
+     0.0213,
+     1.3242,
+     0.1298
+    ],
+    "ankle_ornament.L": [
+     0.0993,
+     0.1386,
+     0.0128
+    ],
+    "ankle_ornament.R": [
+     -0.0993,
+     0.1385,
+     0.0135
+    ],
+    "belt_front": [
+     0.0069,
+     1.007,
+     0.1308
+    ],
+    "belt_side.L": [
+     0.1731,
+     1.007,
+     -0.0211
+    ],
+    "belt_side.R": [
+     -0.0996,
+     1.007,
+     0.1329
+    ]
+   },
+   "animations": [
+    {
+     "name": "feed_leaves",
+     "length_s": 3.0,
+     "fps": 30,
+     "loop": false,
+     "godot_loop_mode": 0,
+     "keys_per_track": 91,
+     "tracks": 24,
+     "non_bone_tracks": [
+      "PERSON_rig/bundle_thrown",
+      "PERSON_rig/bundle_thrown",
+      "PERSON_rig/bundle_thrown",
+      "PERSON_rig/Skeleton3D/hand_R/bundle_held"
+     ],
+     "notes": "3.0 s one-shot; starts in a right-hip carry pose holding the bundle (deviation: not idle; the host blends from carry_walk/idle), ends on idle; release f46 (held/thrown nodes coincide, 0.0 m / 0.04 deg), landing f58 at (0.65, 0, 2.85); bundle crosses the fence plane z=0.55 m at f46 with its origin at 2.07 m."
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "skinned": true,
+   "base_character": "HAL-PERSON-001 r001 person_hal_a.glb (branch art/hal-person-001-r001 @ c3effde, PR #256 open/unmerged); mesh/skin/bind/palette byte-identical (checks/person_identity_vs_hal_person.json)",
+   "budget_basis": "character + hand props (no numeric budget in brief)"
+  },
+  {
+   "file": "models/person_lop_branches.glb",
+   "bytes": 225740,
+   "sha256": "48945bd804e6b97aacf13dbb45def70ec94c863010c8804c0f84e76abba5bf67",
+   "triangles": 2558,
+   "materials": 4,
+   "material_list": [
+    {
+     "name": "body",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "garment",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "wood",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "iron_proxy",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "mimeType": "image/png",
+     "size_px": [
+      256,
+      256
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.605,
+    "height": 1.8,
+    "depth": 0.424,
+    "min": [
+     -0.3023,
+     -0.1,
+     -0.212
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.212
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "wrist_ornament.L": [
+     0.1711,
+     1.4149,
+     0.4343
+    ],
+    "fibula_shoulder.L": [
+     0.1234,
+     1.4103,
+     0.0688
+    ],
+    "axe_grip": [
+     -0.24,
+     1.63,
+     -0.06
+    ],
+    "carry_anchor": [
+     -0.0081,
+     1.4934,
+     -0.1337
+    ],
+    "wrist_ornament.R": [
+     -0.2707,
+     1.6018,
+     -0.0704
+    ],
+    "fibula_shoulder.R": [
+     -0.0763,
+     1.4385,
+     0.0893
+    ],
+    "neck_ring": [
+     -0.015,
+     1.4406,
+     -0.0348
+    ],
+    "fibula_chest": [
+     0.0038,
+     1.3324,
+     0.1348
+    ],
+    "ankle_ornament.L": [
+     0.127,
+     0.1397,
+     0.1056
+    ],
+    "ankle_ornament.R": [
+     -0.1272,
+     0.1366,
+     -0.1102
+    ],
+    "belt_front": [
+     0.0024,
+     0.9948,
+     0.1485
+    ],
+    "belt_side.L": [
+     0.1739,
+     1.0035,
+     0.0027
+    ],
+    "belt_side.R": [
+     -0.1041,
+     0.995,
+     0.1469
+    ]
+   },
+   "animations": [
+    {
+     "name": "lop_branches",
+     "length_s": 2.5,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "keys_per_track": 76,
+     "tracks": 22,
+     "non_bone_tracks": [],
+     "notes": "2.5 s loop; seam f0=f75 (Godot first-vs-last max 0.056 deg rot, 0 m pos); feet planted (0.0 m drift); axe edge reaches branch_cut_2 at f19 and branch_cut_4 at f57 of tree_lopped_elm when the person root is placed on the elm's lop_spot; axe is a proxy labelled 'axe_proxy_prop_pending' (HAL-IRON-001 PR #266 unmerged)."
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "skinned": true,
+   "base_character": "HAL-PERSON-001 r001 person_hal_a.glb (branch art/hal-person-001-r001 @ c3effde, PR #256 open/unmerged); mesh/skin/bind/palette byte-identical (checks/person_identity_vs_hal_person.json)",
+   "budget_basis": "character + hand props (no numeric budget in brief)"
+  },
+  {
+   "file": "models/person_set_fence.glb",
+   "bytes": 239668,
+   "sha256": "87b9d4aea6f906eb1c43a7a37c5dfe62287603f183ca307b6f5df1ef2dfb57ed",
+   "triangles": 2568,
+   "materials": 4,
+   "material_list": [
+    {
+     "name": "body",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "garment",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "rod_hazel",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "wood",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "mimeType": "image/png",
+     "size_px": [
+      256,
+      256
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.605,
+    "height": 1.82,
+    "depth": 0.424,
+    "min": [
+     -0.3023,
+     -0.1201,
+     -0.212
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.212
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "rod_grip": [
+     0.12,
+     1.0969,
+     0.4058
+    ],
+    "wrist_ornament.L": [
+     0.1542,
+     1.0932,
+     0.3799
+    ],
+    "fibula_shoulder.L": [
+     0.1198,
+     1.3098,
+     0.2649
+    ],
+    "carry_anchor": [
+     -0.0081,
+     1.1749,
+     0.1489
+    ],
+    "mallet_grip": [
+     -0.24,
+     1.02,
+     0.16
+    ],
+    "wrist_ornament.R": [
+     -0.2691,
+     1.0459,
+     0.1417
+    ],
+    "fibula_shoulder.R": [
+     -0.0879,
+     1.3408,
+     0.2689
+    ],
+    "neck_ring": [
+     -0.0025,
+     1.3907,
+     0.1916
+    ],
+    "fibula_chest": [
+     -0.011,
+     1.2233,
+     0.272
+    ],
+    "ankle_ornament.L": [
+     0.1363,
+     0.1374,
+     0.0771
+    ],
+    "ankle_ornament.R": [
+     -0.1179,
+     0.1335,
+     -0.0729
+    ],
+    "belt_front": [
+     0.0,
+     0.9549,
+     0.1693
+    ],
+    "belt_side.L": [
+     0.174,
+     0.9773,
+     0.028
+    ],
+    "belt_side.R": [
+     -0.1064,
+     0.9555,
+     0.1658
+    ]
+   },
+   "animations": [
+    {
+     "name": "set_fence",
+     "length_s": 3.0,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "keys_per_track": 91,
+     "tracks": 22,
+     "non_bone_tracks": [],
+     "notes": "3.0 s loop; seam 0.04 deg; feet planted; mallet face within 2 cm (height) / 7 cm (horizontal) of the middle wattle stake top on frames 25-34 and 54-62 (two blows per loop); rod weave between blows."
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "skinned": true,
+   "base_character": "HAL-PERSON-001 r001 person_hal_a.glb (branch art/hal-person-001-r001 @ c3effde, PR #256 open/unmerged); mesh/skin/bind/palette byte-identical (checks/person_identity_vs_hal_person.json)",
+   "budget_basis": "character + hand props (no numeric budget in brief)"
+  },
+  {
+   "file": "models/person_tie_bundle.glb",
+   "bytes": 287608,
+   "sha256": "abf31106569e78a2bb5c7a97ba383a955e3296912b6bbfd7618cd9a0a2861214",
+   "triangles": 2462,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "body",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "garment",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "mimeType": "image/png",
+     "size_px": [
+      256,
+      256
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.605,
+    "height": 1.7,
+    "depth": 0.424,
+    "min": [
+     -0.3023,
+     0,
+     -0.212
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.212
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "bundle_spot": [
+     -0.24,
+     0.0,
+     0.82
+    ],
+    "wrist_ornament.L": [
+     0.2393,
+     0.8668,
+     0.0524
+    ],
+    "fibula_shoulder.L": [
+     0.1308,
+     1.3975,
+     0.091
+    ],
+    "carry_anchor": [
+     0.0055,
+     0.9498,
+     0.0768
+    ],
+    "wrist_ornament.R": [
+     -0.2393,
+     0.8687,
+     0.0666
+    ],
+    "fibula_shoulder.R": [
+     -0.0831,
+     1.4318,
+     0.0979
+    ],
+    "neck_ring": [
+     -0.0,
+     1.4539,
+     -0.0028
+    ],
+    "fibula_chest": [
+     0.0,
+     1.3259,
+     0.1374
+    ],
+    "ankle_ornament.L": [
+     0.0993,
+     0.1388,
+     0.0118
+    ],
+    "ankle_ornament.R": [
+     -0.0993,
+     0.1388,
+     0.0118
+    ],
+    "belt_front": [
+     0.0,
+     1.011,
+     0.131
+    ],
+    "belt_side.L": [
+     0.174,
+     1.011,
+     -0.012
+    ],
+    "belt_side.R": [
+     -0.1064,
+     1.011,
+     0.1275
+    ]
+   },
+   "animations": [
+    {
+     "name": "tie_bundle",
+     "length_s": 5.0,
+     "fps": 30,
+     "loop": false,
+     "godot_loop_mode": 0,
+     "keys_per_track": 151,
+     "tracks": 20,
+     "non_bone_tracks": [],
+     "notes": "5.0 s one-shot; starts and ends on HAL-PERSON idle frame 0 (0.056 deg); kneel, gather, two bast tie loops f51-105; feet move by design while kneeling; bundle rests at bundle_spot (-0.24, 0, 0.82)."
+    }
+   ],
+   "double_sided_exceptions": [],
+   "extensions_used": [],
+   "skinned": true,
+   "base_character": "HAL-PERSON-001 r001 person_hal_a.glb (branch art/hal-person-001-r001 @ c3effde, PR #256 open/unmerged); mesh/skin/bind/palette byte-identical (checks/person_identity_vs_hal_person.json)",
+   "budget_basis": "character + hand props (no numeric budget in brief)"
+  },
+  {
+   "file": "models/poppy_bed_capsule.glb",
+   "bytes": 440640,
+   "sha256": "baf1e222a235742cf7dfcf624d620fef4b15dc633e28f3b765f5fe1ab80e42fb",
+   "triangles": 592,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_ground_bed_soil_dry",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_ground_bed_soil_dry",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.3,
+    "height": 1.049,
+    "depth": 3.3,
+    "min": [
+     -2.15,
+     -0.0143,
+     -1.65
+    ],
+    "max": [
+     2.15,
+     1.0347,
+     1.65
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1500,
+   "state_nodes_triangles": {
+    "Ground": 160,
+    "Plants": 432
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/poppy_bed_flower.glb",
+   "bytes": 467088,
+   "sha256": "d03219a07db852963089fea92ce20394541d14d70a374625adc9a30b16c45ddc",
+   "triangles": 958,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_ground_bed_soil",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_ground_bed_soil",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.3,
+    "height": 1.029,
+    "depth": 3.3,
+    "min": [
+     -2.15,
+     -0.0143,
+     -1.65
+    ],
+    "max": [
+     2.15,
+     1.0146,
+     1.65
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1500,
+   "state_nodes_triangles": {
+    "Ground": 160,
+    "Plants": 798
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/poppy_bed_green.glb",
+   "bytes": 441464,
+   "sha256": "5eb702bc791fe9b39e5ff7916ea5e5dd6608bf86619bf32834bc66db837a8091",
+   "triangles": 592,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_ground_bed_soil",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_ground_bed_soil",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.3,
+    "height": 0.469,
+    "depth": 3.3,
+    "min": [
+     -2.15,
+     -0.0143,
+     -1.65
+    ],
+    "max": [
+     2.15,
+     0.4547,
+     1.65
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1500,
+   "state_nodes_triangles": {
+    "Ground": 160,
+    "Plants": 432
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/spelt_green.glb",
+   "bytes": 557456,
+   "sha256": "d1a1e57c8740f21654b74d0e738fc02fc7e633059b3325e24ad274452c1d91fd",
+   "triangles": 2194,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_ground_spelt_shaded",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_spelt_shaded",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.115,
+    "height": 1.02,
+    "depth": 10.118,
+    "min": [
+     -5.0703,
+     -0.0298,
+     -5.1009
+    ],
+    "max": [
+     5.0446,
+     0.9904,
+     5.017
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2500,
+   "state_nodes_triangles": {
+    "Crop": 2066,
+    "Ground": 128
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/spelt_ripe.glb",
+   "bytes": 557456,
+   "sha256": "40c79d874c27636522601fc533db764cbdd1cf513d8d86a2d094cdf6cd69fbd3",
+   "triangles": 2194,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_ground_spelt_shaded",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_spelt_shaded",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.157,
+    "height": 1.172,
+    "depth": 10.133,
+    "min": [
+     -5.0647,
+     -0.0298,
+     -5.0477
+    ],
+    "max": [
+     5.0918,
+     1.1422,
+     5.085
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2500,
+   "state_nodes_triangles": {
+    "Crop": 2066,
+    "Ground": 128
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/spelt_stubble.glb",
+   "bytes": 541520,
+   "sha256": "f6fdafc5aee7b7609c34e35dbeaaf47b28a07c811a41db3aee80df956a943501",
+   "triangles": 1524,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_ground_spelt_stubble",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_spelt_stubble",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10.001,
+    "height": 0.32,
+    "depth": 10.033,
+    "min": [
+     -5.0011,
+     -0.0298,
+     -5
+    ],
+    "max": [
+     5,
+     0.2899,
+     5.0332
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2500,
+   "state_nodes_triangles": {
+    "Crop": 1396,
+    "Ground": 128
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/spelt_young.glb",
+   "bytes": 520560,
+   "sha256": "9d7cf168cc6777b053375463158329f5836800ad783f5e343e6e9fd77ecab7cd",
+   "triangles": 1468,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_ground_spelt_sown",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_ground_spelt_sown",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 10,
+    "height": 0.575,
+    "depth": 10.005,
+    "min": [
+     -5,
+     -0.0298,
+     -5
+    ],
+    "max": [
+     5,
+     0.5456,
+     5.0055
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 2500,
+   "state_nodes_triangles": {
+    "Crop": 1340,
+    "Ground": 128
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/tree_lopped_ash.glb",
+   "bytes": 505976,
+   "sha256": "a65dd08f440a77fd1ead853643a79cc555373c06da8f4898e93669b9dbdcec5b",
+   "triangles": 1381,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.501,
+    "height": 5.352,
+    "depth": 4.351,
+    "min": [
+     -1.6357,
+     -0.1529,
+     -1.5812
+    ],
+    "max": [
+     1.8649,
+     5.199,
+     2.7703
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "branch_cut_1": [
+     -0.1921,
+     2.3825,
+     0.0365
+    ],
+    "branch_cut_2": [
+     -0.08,
+     2.4178,
+     0.1918
+    ],
+    "branch_cut_3": [
+     0.0102,
+     2.4344,
+     0.2067
+    ],
+    "branch_cut_4": [
+     0.1347,
+     2.3592,
+     0.1625
+    ],
+    "lop_spot": [
+     0.0,
+     0.0,
+     0.62
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1800,
+   "state_nodes_triangles": {
+    "Leafy": 522,
+    "Lopped": 293,
+    "Trunk": 134,
+    "Winter": 432
+   },
+   "per_state_triangles": {
+    "Leafy": 656,
+    "Lopped": 427,
+    "Winter": 566
+   },
+   "budget_basis": "per state",
+   "within_budget": true
+  },
+  {
+   "file": "models/tree_lopped_elm.glb",
+   "bytes": 520516,
+   "sha256": "19f6ddac0a6fe41006d9c122255c8ed7b92355773632e238e17e616d55c1d88a",
+   "triangles": 1768,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.679,
+    "height": 4.499,
+    "depth": 5.617,
+    "min": [
+     -2.3162,
+     -0.1544,
+     -2.5112
+    ],
+    "max": [
+     2.3633,
+     4.3444,
+     3.1054
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "branch_cut_1": [
+     -0.219,
+     2.1673,
+     0.1142
+    ],
+    "branch_cut_2": [
+     -0.1082,
+     2.1647,
+     0.2154
+    ],
+    "branch_cut_3": [
+     0.0023,
+     2.1939,
+     0.231
+    ],
+    "branch_cut_4": [
+     0.135,
+     2.1195,
+     0.2066
+    ],
+    "lop_spot": [
+     0.0,
+     0.0,
+     0.64
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1800,
+   "state_nodes_triangles": {
+    "Leafy": 696,
+    "Lopped": 362,
+    "Trunk": 134,
+    "Winter": 576
+   },
+   "per_state_triangles": {
+    "Leafy": 830,
+    "Lopped": 496,
+    "Winter": 710
+   },
+   "budget_basis": "per state",
+   "within_budget": true
+  },
+  {
+   "file": "models/tree_lopped_lime.glb",
+   "bytes": 530244,
+   "sha256": "8ebba92c4b3a18c5f41725b5dfea5405c7f434ee6418a427ae832fde8ec725f1",
+   "triangles": 2026,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    },
+    {
+     "name": "hf_solid",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_solid",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      640
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.204,
+    "height": 5.116,
+    "depth": 4.329,
+    "min": [
+     -1.4565,
+     -0.1504,
+     -1.3829
+    ],
+    "max": [
+     1.7472,
+     4.966,
+     2.9463
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {
+    "branch_cut_1": [
+     -0.1362,
+     2.312,
+     0.1677
+    ],
+    "branch_cut_2": [
+     -0.032,
+     2.2971,
+     0.2152
+    ],
+    "branch_cut_3": [
+     0.0469,
+     2.2699,
+     0.2171
+    ],
+    "branch_cut_4": [
+     0.1606,
+     2.2773,
+     0.1629
+    ],
+    "lop_spot": [
+     0.0,
+     0.0,
+     0.66
+    ]
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1800,
+   "state_nodes_triangles": {
+    "Leafy": 812,
+    "Lopped": 408,
+    "Trunk": 134,
+    "Winter": 672
+   },
+   "per_state_triangles": {
+    "Leafy": 946,
+    "Lopped": 542,
+    "Winter": 806
+   },
+   "budget_basis": "per state",
+   "within_budget": true
+  },
+  {
+   "file": "models/vetch_bed_flower.glb",
+   "bytes": 450428,
+   "sha256": "ce9ac0a5d48f42030d0405a7ba1d75eb47ae6703ba812ddce74f2808a1d1e1c1",
+   "triangles": 720,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_ground_bed_soil",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_ground_bed_soil",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.308,
+    "height": 0.571,
+    "depth": 3.332,
+    "min": [
+     -2.1577,
+     -0.0176,
+     -1.6823
+    ],
+    "max": [
+     2.15,
+     0.5531,
+     1.65
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1200,
+   "state_nodes_triangles": {
+    "Ground": 160,
+    "Plants": 560
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  },
+  {
+   "file": "models/vetch_bed_green.glb",
+   "bytes": 450424,
+   "sha256": "cec90ae9a59b60e84871c63115657122e51f5a46be658896ba4916f5897b4104",
+   "triangles": 720,
+   "materials": 2,
+   "material_list": [
+    {
+     "name": "hf_ground_bed_soil",
+     "alphaMode": "OPAQUE",
+     "doubleSided": false
+    },
+    {
+     "name": "hf_card",
+     "alphaMode": "MASK",
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "hf_ground_bed_soil",
+     "mimeType": "image/png",
+     "size_px": [
+      512,
+      512
+     ],
+     "embedded": true
+    },
+    {
+     "name": "hf_cards",
+     "mimeType": "image/png",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.318,
+    "height": 0.571,
+    "depth": 3.354,
+    "min": [
+     -2.168,
+     -0.0176,
+     -1.7044
+    ],
+    "max": [
+     2.15,
+     0.5531,
+     1.65
+    ]
+   },
+   "root_transform": "identity (single root node at origin; Blender reimport + glTF parse)",
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [
+    "hf_card (alphaMode=MASK vegetation/foliage cards)"
+   ],
+   "extensions_used": [],
+   "budget_tris": 1200,
+   "state_nodes_triangles": {
+    "Ground": 160,
+    "Plants": 560
+   },
+   "budget_basis": "whole file",
+   "within_budget": true
+  }
+ ],
+ "kit_unique_materials": 11,
+ "kit_unique_material_names": [
+  "hf_card",
+  "hf_ground_bed_soil",
+  "hf_ground_bed_soil_dry",
+  "hf_ground_fallow_autumn",
+  "hf_ground_fallow_spring",
+  "hf_ground_fallow_summer",
+  "hf_ground_fallow_winter",
+  "hf_ground_spelt_shaded",
+  "hf_ground_spelt_sown",
+  "hf_ground_spelt_stubble",
+  "hf_solid"
+ ],
+ "all_files_unique_materials": [
+  "body",
+  "garment",
+  "hf_card",
+  "hf_ground_bed_soil",
+  "hf_ground_bed_soil_dry",
+  "hf_ground_fallow_autumn",
+  "hf_ground_fallow_spring",
+  "hf_ground_fallow_summer",
+  "hf_ground_fallow_winter",
+  "hf_ground_spelt_shaded",
+  "hf_ground_spelt_sown",
+  "hf_ground_spelt_stubble",
+  "hf_solid",
+  "iron_proxy",
+  "rod_hazel",
+  "wood"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "hf_cards",
+   "size_px": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "hf_ground_bed_soil",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_bed_soil_dry",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_fallow_autumn",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_fallow_spring",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_fallow_summer",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_fallow_winter",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_spelt_shaded",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_spelt_sown",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_ground_spelt_stubble",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "hf_solid",
+   "size_px": [
+    512,
+    640
+   ]
+  },
+  {
+   "name": "palette_a",
+   "size_px": [
+    256,
+    256
+   ]
+  }
+ ],
+ "kit_texture_note": "12 unique images: 11 kit atlases shared across the 22 static GLBs (source/textures/*.png) + HAL-PERSON palette_a (256x256, unchanged) in the 4 person files. Each GLB is self-contained and embeds only the images it uses. 11 unique kit materials (static GLBs); person files add body, garment (HAL-PERSON) and prop materials wood, iron_proxy, rod_hazel.",
+ "measured_dimensions_m": {
+  "tree_trunk_node_top_y": {
+   "ash": 2.413,
+   "elm": 2.201,
+   "lime": 2.325
+  },
+  "field_fence_wattle_4m": {
+   "panel_and_binding_top_y": 0.919,
+   "stake_tops_y": 1.04,
+   "stake_bottom_y": -0.3,
+   "segment_length": 4.0
+  },
+  "field_fence_deadhedge_4m_top_y": 1.111,
+  "leaf_bundle_length": 1.05,
+  "bed_footprint_poppy_vetch": "4.3 x 3.3 incl. soil rim (4 x 3 planted)",
+  "patch_tiles": "10 x 10 m ground, vegetation overhangs to about 10.7 m",
+  "source": "vertex parse of the exported GLBs (checks/blender_reimport.json state-node bounds; wattle/deadhedge by pure-Python vertex scan)"
+ },
+ "states": {
+  "mutually_exclusive_state_nodes": {
+   "tree_lopped_*": [
+    "Leafy",
+    "Lopped",
+    "Winter"
+   ],
+   "leaf_bundle": [
+    "Fresh",
+    "Dried"
+   ],
+   "leaf_fodder_rack": [
+    "Fresh",
+    "Dried"
+   ],
+   "field_fence_gap": [
+    "Closed",
+    "Open"
+   ]
+  },
+  "always_visible_nodes": {
+   "tree_lopped_*": [
+    "Trunk"
+   ],
+   "leaf_fodder_rack": [
+    "Frame"
+   ],
+   "field_fence_gap": [
+    "Posts"
+   ]
+  },
+  "seasonal_files": {
+   "fallow_grazed": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+   ],
+   "spelt": [
+    "young",
+    "green",
+    "ripe",
+    "stubble"
+   ],
+   "poppy_bed": [
+    "green",
+    "flower",
+    "capsule"
+   ],
+   "vetch_bed": [
+    "green",
+    "flower"
+   ]
+  },
+  "host_rule": "Show exactly one state node of each group; hide the others (visible=false). Files of one seasonal family are alternatives."
+ },
+ "repeated_instance_demo": {
+  "preview": "previews/village_zoneD_ortho25_grid.png",
+  "log": "checks/godot_render_log_kit.json",
+  "instances": "4 x fallow_grazed_summer, 1 x spelt_ripe, 80 x FIELD-001 barley_mature (1 m tiles), 1 x poppy_bed_flower, 15 x field_fence_wattle_4m, 1 x field_fence_gap, 1 x person_set_fence, 3 cattle + 2 sheep (ANIMAL-001), 1 PERSON r002"
+ },
+ "reference_ids": [
+  "HAL-S1 p.32",
+  "HAL-S1 p.33",
+  "HAL-S2 p.25",
+  "HA16 (comparator only)",
+  "content/research/hallstatt/README.md §3.6-3.8"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/hallstatt-batch1/HAL-PERSON-001/r001/models/person_hal_a.glb (origin/art/hal-person-001-r001 @ c3effde8)": "dd991fc036e582d61cddbee3e84f4363d4176d34e4e73694c7416ef691dfd8f9",
+  "art/returns/bronze-bohemia-opus-v2/FIELD-001/r001/models/barley_mature.glb": "1b84e13ee53f3310da1d707b3794bed14f3bc9855056cdf8bb907f1d9623b095",
+  "art/returns/bronze-bohemia-opus-v2/FIELD-001/r001/models/barley_growing.glb": "836e37cd681730c96fc319e509d46c4c8039783eea649310d526384f02e47055",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/sheep.glb": "beefdac8b2a2f427f62e6254ff4a56ffa0f07893a460fc240b136d52a96611b0"
+ },
+ "parts_and_uncertainties": [
+  "Fallow ratio, grazing/manuring and winter leaf fodder: E (Vinoř model Ha D1-LT A, HAL-S1 pp.32-33); weed species mix, dung-pat density and furrow ghosts: R.",
+  "Crops spelt, opium poppy, common vetch: E on the national list (mostly late Hallstatt samples; open for c.650 BCE); plot sizes and plant look: R.",
+  "Field-fence design (wattle on stakes, dead hedge, hurdle gate): R from the authors' inference that fields were protected from stock.",
+  "Lopped trees elm/ash/lime: taxa E locally (Hradenín charcoal, HAL-S2 p.25); pollard form, lopping technique and season: R.",
+  "Leaf bundle, drying rack and roofed stack: R. Which plot belongs to whom: F (not modelled).",
+  "Axe in person_lop_branches is a proxy pending HAL-IRON-001; person appearance is HAL-PERSON-001 r001 (unmerged PR #256)."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  "HAL-PERSON-001 r001 person_hal_a mesh/skin/palette (project-internal, unmerged branch) inside person_*.glb, byte-identical",
+  "No third-party textures, scans or photos; all atlases procedurally painted by source/paint_atlas.py"
+ ],
+ "deviations": [
+  "Motions are built on HAL-PERSON-001 person_hal_a from the open PR #256 branch (assignment note: use it once its PR exists) instead of the README's 'merged only' rule; if #256 changes, re-run source/gen_motions.py against the merged source.",
+  "feed_leaves starts in a hip-carry pose with the bundle (brief: 'carrying ... and throwing'), not on idle; it ends on idle.",
+  "Axe is a labelled proxy (axe_proxy_prop_pending) because HAL-IRON-001 (PR #266) is unmerged.",
+  "spelt_* are delivered by this job because LT-FIELD-001 (PR #179) is unmerged.",
+  "Zone D demo: the main ortho-25 view uses four abutting fallow tiles (400 m2 vs 200 m2 crop) so fallow visibly dominates; a brief-literal three-tile variant is also rendered (previews/village_zoneD_ortho25_3tiles_clean.png).",
+  "Character Godot .import must set gltf/naming_version=2 (see checks/*.import.recommended.txt); without it Godot 4.5.1 drops the bone-attached empties (carry_anchor, axe_grip, bundle_held ...)."
+ ]
+}

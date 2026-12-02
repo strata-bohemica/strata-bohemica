@@ -143,6 +143,72 @@
         "house_state_dig",
         "house_state_frame"
       ]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-HOUSE-001",
+      "models": ["sunken_4x4", "sunken_4x4_roofoff", "sunken_2room", "sunken_2room_roofoff", "sunken_rockcut", "sunken_rockcut_roofoff"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-HOUSE-002",
+      "models": ["surface_5x4", "surface_5x4_roofoff"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-PIT-001",
+      "models": ["oven_dome_cold", "oven_dome_use", "oven_dome_collapsed", "claypit_fresh", "claypit_old"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-PALISADE-001",
+      "models": ["palisade_10m", "palisade_corner", "palisade_curve_15deg", "palisade_10m_halfbuilt", "gate_corridor_12m", "postern", "ditch_10m_finished", "ditch_10m_unfinished", "ditch_causeway"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-SETTLE-001",
+      "models": ["midden_small", "path_steep_10m"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-FIELD-001",
+      "models": ["balk_10m", "plot_10m_ploughed_cross", "plot_10m_sown", "plot_10m_stubble", "fallow_10m_grazed", "turf_breaking_10m"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-POTTERY-001",
+      "models": ["amphora_plain", "bowl_funnel_rim", "bowl_inturned_rim", "cup_bernburg", "cup_raised_handle", "jug_lunata_large", "jug_lunata_small", "jug_strap", "storage_roughened_large", "storage_roughened_medium", "ladle_clay", "spoon_clay", "sherds_pile"]
+    },
+    "eneolithic-batch1/ENE-TOOLKIT-001",
+    "eneolithic-batch1/ENE-TEXTILE-001",
+    "eneolithic-batch1/ENE-ADORN-001",
+    {
+      "id": "eneolithic-batch1/ENE-PERSON-001",
+      "models": ["person_ene_a", "person_ene_b", "person_ene_c"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-HUNT-001",
+      "models": ["person_butcher", "person_pole_carry", "deer_carcass_pole", "boar_carcass", "meat_rack"]
+    },
+    {
+      "id": "eneolithic-batch1/ENE-WORKSHOP-001",
+      "models": ["stone_spot_idle", "stone_spot_working", "debris_spilite"]
+    },
+    {
+      "id": "eneolithic-batch2/ENE-HERD-001",
+      "models": ["pigpen_hurdle", "person_herd", "herd_props"]
+    },
+    "economy-batch11/ANIMAL-003",
+    "economy-batch6/PERSON-VAR-001",
+    "economy-batch6/WATERCARRY-001",
+    {
+      "id": "economy-batch4/FENCE-001",
+      "models": ["pen_demo", "gate_hurdle_closed", "gate_hurdle_open"]
+    },
+    {
+      "id": "eba-batch1/LAND-003",
+      "models": ["barrow_long_fresh", "barrow_long_grassed", "barrow_long_eroded", "ditch_corner_open", "ditch_corner_silting", "ditch_corner_silted", "ditch_entrance_gap_open", "ditch_entrance_gap_silting", "ditch_entrance_gap_silted", "ditch_segment_open", "ditch_segment_silting", "ditch_segment_silted", "ditch_terminal_end_open", "ditch_terminal_end_silting", "ditch_terminal_end_silted", "ditch_terminal_start_open", "ditch_terminal_start_silting", "ditch_terminal_start_silted", "rampart_remnant_low", "rampart_remnant_overgrown", "hollow_way_fresh", "hollow_way_old", "field_balk"]
+    },
+    {
+      "id": "neolithic-batch1/NEO-WOODLAND-001",
+      "models": ["oak_open_grown_summer", "oak_open_grown_winter", "ash_tree", "elm_tree", "hazel_edge_clump"]
+    },
+    {
+      "id": "hallstatt-batch1/HAL-FIELD-001",
+      "models": ["tree_lopped_ash", "tree_lopped_elm", "tree_lopped_lime"]
     }
   ]
 }

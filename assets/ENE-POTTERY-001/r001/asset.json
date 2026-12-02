@@ -1,0 +1,2502 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ENE-POTTERY-001",
+  "revision": "r001",
+  "brief": "art/briefs/eneolithic-batch1/ENE-POTTERY-001.md (+ README.md shared rules); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md; kit spec 2.0",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (detached CLI run, job ENE-POTTERY-001); procedural generator written for this job",
+  "actual_agent_model": "Dispatched as a Claude Opus 5.5 Copilot CLI session; the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, re-import / contact / reopen checks)",
+    "Khronos glTF Blender I/O (bundled with Blender 5.2.3; GLB export/import)",
+    "Godot Engine 4.5.1-stable (official) (headless import check; GPU viewport captures, Compatibility renderer, OpenGL 4.1 Metal - 90.5 on Apple M1 Pro)",
+    "Python 3.9.6 + numpy 1.26.4 (independent GLB parser) + Pillow 11.3.0 (crops/sheet)",
+    "ffmpeg 9.0.2 (GIF/MP4 from the rendered frames)",
+    "macOS (Apple Silicon)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No measured vessel profile was used. All sizes are R design values from the brief; the only E-sourced figure (EN09 Butovice jug 190 mm, Commons caption) sits between jug_lunata_small (body 0.15 m, handle top 0.209 m) and jug_lunata_large (rim 0.222 m, crest top 0.306 m).",
+  "preview_label": "Řivnáč pottery set — forms after ENE-S1; sizes reconstructed",
+  "models": [
+    {
+      "file": "models/amphora_2h.glb",
+      "state": "intact",
+      "role": "two-handled amphora, height 0.32 m, vertical cordon bundles between the handles",
+      "triangles": 580,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 728,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.286,
+        "height": 0.32137,
+        "depth": 0.24617,
+        "min": [
+          -0.143,
+          0.0,
+          -0.12309
+        ],
+        "max": [
+          0.143,
+          0.32137,
+          0.12309
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "amphora_2h",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "carry_grip": {
+          "parent": "amphora_2h",
+          "translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "amphora_2h",
+          "translation": [
+            -0.1365,
+            0.176,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "amphora_2h",
+          "translation": [
+            0.1365,
+            0.176,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "amphora_2h",
+          "translation": [
+            0.0,
+            0.32137,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "carry_grip": "added (jug_lunata_large, amphora_2h, amphora_plain): point 0.23 m above the base on the axis for the CARRYLOAD/POT-001 head-carry adapter (prop root = carry_anchor * T(0, 0.25, 0) * inverse(carry_grip)); sized as POT-001 r001's carry_grip so the same adapter puts the base 7.6-7.8 mm above the head top",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "9c16da12d81c705f8f89786491b8988724476571f406fdcd885148cb7b5bf8a5",
+      "measured_wall_thickness_mm_normal_range": [
+        6.15,
+        21.35
+      ],
+      "measured_capacity_to_rim_litres": 2.743
+    },
+    {
+      "file": "models/amphora_gac_import.glb",
+      "state": "intact",
+      "role": "OPTIONAL: Globular Amphora-style amphora, incised shoulder band, four small lugs - 'import, learning prop'",
+      "triangles": 584,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 543,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.276,
+        "height": 0.28137,
+        "depth": 0.276,
+        "min": [
+          -0.138,
+          0.0,
+          -0.138
+        ],
+        "max": [
+          0.138,
+          0.28137,
+          0.138
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "amphora_gac_import",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "amphora_gac_import",
+          "translation": [
+            -0.138,
+            0.105,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "amphora_gac_import",
+          "translation": [
+            0.138,
+            0.105,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "amphora_gac_import",
+          "translation": [
+            0.0,
+            0.28137,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "51296aa2efdef050590aa194e82fe95e56adcd8fd1277b787f0f9cba5bcab5c6",
+      "measured_wall_thickness_mm_normal_range": [
+        4.27,
+        11.27
+      ],
+      "measured_capacity_to_rim_litres": 2.559
+    },
+    {
+      "file": "models/amphora_plain.glb",
+      "state": "intact",
+      "role": "handleless amphora, height 0.30 m",
+      "triangles": 540,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 454,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.244,
+        "height": 0.30163,
+        "depth": 0.24029,
+        "min": [
+          -0.122,
+          0.0,
+          -0.12015
+        ],
+        "max": [
+          0.122,
+          0.30163,
+          0.12015
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "amphora_plain",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "carry_grip": {
+          "parent": "amphora_plain",
+          "translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "amphora_plain",
+          "translation": [
+            -0.122,
+            0.125,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "amphora_plain",
+          "translation": [
+            0.122,
+            0.125,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "amphora_plain",
+          "translation": [
+            0.0,
+            0.30163,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "carry_grip": "added (jug_lunata_large, amphora_2h, amphora_plain): point 0.23 m above the base on the axis for the CARRYLOAD/POT-001 head-carry adapter (prop root = carry_anchor * T(0, 0.25, 0) * inverse(carry_grip)); sized as POT-001 r001's carry_grip so the same adapter puts the base 7.6-7.8 mm above the head top",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "8a562d1cb5daefba394094815d91f2c22a51013f8c3e52e39c88e87c2f7a63d1",
+      "measured_wall_thickness_mm_normal_range": [
+        6.07,
+        10.7
+      ],
+      "measured_capacity_to_rim_litres": 2.405
+    },
+    {
+      "file": "models/bowl_funnel_rim.glb",
+      "state": "intact",
+      "role": "bowl rim diameter 0.24 m, funnel rim, vertical bundles of three cordons on the shoulder (front and back)",
+      "triangles": 564,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 583,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.24,
+        "height": 0.11011,
+        "depth": 0.24,
+        "min": [
+          -0.12,
+          0.0,
+          -0.12
+        ],
+        "max": [
+          0.12,
+          0.11011,
+          0.12
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "bowl_funnel_rim",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "bowl_funnel_rim",
+          "translation": [
+            -0.12,
+            0.108,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "bowl_funnel_rim",
+          "translation": [
+            0.12,
+            0.108,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "bowl_funnel_rim",
+          "translation": [
+            0.0,
+            0.11011,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "655717388a0dc7b179777f7e4642a8da9a11864c15b24f3ef575448de3d4c4e6",
+      "measured_wall_thickness_mm_normal_range": [
+        5.73,
+        8.31
+      ],
+      "measured_capacity_to_rim_litres": 2.778
+    },
+    {
+      "file": "models/bowl_funnel_rim_broken.glb",
+      "state": "broken",
+      "role": "broken state of bowl_funnel_rim: standing base and two funnel-rim sherds",
+      "triangles": 248,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 381,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.41965,
+        "height": 0.05775,
+        "depth": 0.36656,
+        "min": [
+          -0.15121,
+          0.0,
+          -0.10671
+        ],
+        "max": [
+          0.26844,
+          0.05775,
+          0.25984
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "bowl_funnel_rim_broken",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "break_top": {
+          "parent": "bowl_funnel_rim_broken",
+          "translation": [
+            0.0,
+            0.0577,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "break_top": "added (broken states): top of the standing base fragment, for spill/debris effects"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "aa0fc26636e25ed88d0aa318c5dd80d10849689f98cdb00fc141066e466b52c6"
+    },
+    {
+      "file": "models/bowl_inturned_rim.glb",
+      "state": "intact",
+      "role": "bowl diameter 0.20 m, inturned rim, tongue lug (+X), dark ware",
+      "triangles": 504,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 397,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.219,
+        "height": 0.082,
+        "depth": 0.2,
+        "min": [
+          -0.1,
+          0.0,
+          -0.1
+        ],
+        "max": [
+          0.119,
+          0.082,
+          0.1
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "bowl_inturned_rim",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "bowl_inturned_rim",
+          "translation": [
+            -0.1,
+            0.068,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "bowl_inturned_rim",
+          "translation": [
+            0.1,
+            0.068,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "bowl_inturned_rim",
+          "translation": [
+            0.0,
+            0.082,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "8f1d25ec35edf0037d61cf5983d5d4b031f18c80eb6187fbf85fc30d5863d925",
+      "measured_wall_thickness_mm_normal_range": [
+        5.77,
+        8.71
+      ],
+      "measured_capacity_to_rim_litres": 1.368
+    },
+    {
+      "file": "models/cup_bernburg.glb",
+      "state": "intact",
+      "role": "Bernburg-type cup with a band of 4 horizontal ribs on the lower body, height 0.09 m, small strap handle (R)",
+      "triangles": 556,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 562,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.123,
+        "height": 0.096,
+        "depth": 0.10334,
+        "min": [
+          -0.07,
+          0.0,
+          -0.05167
+        ],
+        "max": [
+          0.053,
+          0.096,
+          0.05167
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "cup_bernburg",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "cup_bernburg",
+          "translation": [
+            -0.066,
+            0.072,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "cup_bernburg",
+          "translation": [
+            0.0,
+            0.09109,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "eb9fd9cd48ae1d119911fa1e1faf7c4a5eafd224e07c03775e6789a401d3d733",
+      "measured_wall_thickness_mm_normal_range": [
+        4.25,
+        8.4
+      ],
+      "measured_capacity_to_rim_litres": 0.41
+    },
+    {
+      "file": "models/cup_raised_handle.glb",
+      "state": "intact",
+      "role": "small cup, height 0.08 m, handle rising above the rim",
+      "triangles": 456,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 401,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.12,
+        "height": 0.117,
+        "depth": 0.094,
+        "min": [
+          -0.073,
+          0.0,
+          -0.047
+        ],
+        "max": [
+          0.047,
+          0.117,
+          0.047
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "cup_raised_handle",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "cup_raised_handle",
+          "translation": [
+            -0.0685,
+            0.066,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "cup_raised_handle",
+          "translation": [
+            0.0,
+            0.08,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "a1a81c2f9753ea6a2099013e9401bef05d2806ca3798b6e292d20c0a7820249a",
+      "measured_wall_thickness_mm_normal_range": [
+        4.46,
+        6.93
+      ],
+      "measured_capacity_to_rim_litres": 0.294
+    },
+    {
+      "file": "models/jug_lunata_large.glb",
+      "state": "intact",
+      "role": "same form, height 0.22 m; water and drinking",
+      "triangles": 592,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 535,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.24747,
+        "height": 0.30608,
+        "depth": 0.19947,
+        "min": [
+          -0.14773,
+          0.0,
+          -0.09973
+        ],
+        "max": [
+          0.09973,
+          0.30608,
+          0.09973
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "jug_lunata_large",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "carry_grip": {
+          "parent": "jug_lunata_large",
+          "translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "jug_lunata_large",
+          "translation": [
+            -0.11953,
+            0.16867,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pour_spot": {
+          "parent": "jug_lunata_large",
+          "translation": [
+            0.08507,
+            0.22215,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "jug_lunata_large",
+          "translation": [
+            0.0,
+            0.22215,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "carry_grip": "added (jug_lunata_large, amphora_2h, amphora_plain): point 0.23 m above the base on the axis for the CARRYLOAD/POT-001 head-carry adapter (prop root = carry_anchor * T(0, 0.25, 0) * inverse(carry_grip)); sized as POT-001 r001's carry_grip so the same adapter puts the base 7.6-7.8 mm above the head top",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "pour_spot": "required (jugs): rim point on +X opposite the handle",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "44d5e382ecc6bf55ebf36fa8d871cd4c4adc8f52bb3c2b306dba58cb943320f0",
+      "measured_wall_thickness_mm_normal_range": [
+        6.65,
+        9.79
+      ],
+      "measured_capacity_to_rim_litres": 2.854
+    },
+    {
+      "file": "models/jug_lunata_large_broken.glb",
+      "state": "broken",
+      "role": "broken state of jug_lunata_large: standing base, two shoulder sherds, horned handle lying on its side",
+      "triangles": 424,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 631,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.57162,
+        "height": 0.11755,
+        "depth": 0.38529,
+        "min": [
+          -0.28844,
+          0.0,
+          -0.09387
+        ],
+        "max": [
+          0.28319,
+          0.11755,
+          0.29142
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "jug_lunata_large_broken",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "break_top": {
+          "parent": "jug_lunata_large_broken",
+          "translation": [
+            0.0,
+            0.1175,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "break_top": "added (broken states): top of the standing base fragment, for spill/debris effects"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "ba4e8df901673e911563a8b74412fa036bfb92a7de741b42cae553015c3529a6"
+    },
+    {
+      "file": "models/jug_lunata_small.glb",
+      "state": "intact",
+      "role": "jug with a horned (ansa lunata) strap handle from rim to belly, crescent crest rising above the rim; height 0.15 m, handle top 0.21 m",
+      "triangles": 592,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 535,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.16873,
+        "height": 0.20869,
+        "depth": 0.136,
+        "min": [
+          -0.10073,
+          0.0,
+          -0.068
+        ],
+        "max": [
+          0.068,
+          0.20869,
+          0.068
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "jug_lunata_small",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "jug_lunata_small",
+          "translation": [
+            -0.0815,
+            0.115,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pour_spot": {
+          "parent": "jug_lunata_small",
+          "translation": [
+            0.058,
+            0.15158,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "jug_lunata_small",
+          "translation": [
+            0.0,
+            0.15158,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "pour_spot": "required (jugs): rim point on +X opposite the handle",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "20305da79efe58e5d87b7d5917b4d3874c56103d9042ef606da5ece4b049abc9",
+      "measured_wall_thickness_mm_normal_range": [
+        4.89,
+        7.51
+      ],
+      "measured_capacity_to_rim_litres": 0.888
+    },
+    {
+      "file": "models/jug_strap.glb",
+      "state": "intact",
+      "role": "jug with a broad strap handle, height 0.16 m, dark ware",
+      "triangles": 548,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 463,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.164,
+        "height": 0.175,
+        "depth": 0.136,
+        "min": [
+          -0.096,
+          0.0,
+          -0.068
+        ],
+        "max": [
+          0.068,
+          0.175,
+          0.068
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "jug_strap",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "jug_strap",
+          "translation": [
+            -0.0915,
+            0.118,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "pour_spot": {
+          "parent": "jug_strap",
+          "translation": [
+            0.055,
+            0.16117,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "jug_strap",
+          "translation": [
+            0.0,
+            0.16117,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "pour_spot": "required (jugs): rim point on +X opposite the handle",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "2d7fef11bfa5d85be9b71929eccfa18bf80cccb95b25465b8876b04e22ae8945",
+      "measured_wall_thickness_mm_normal_range": [
+        4.9,
+        7.62
+      ],
+      "measured_capacity_to_rim_litres": 0.906
+    },
+    {
+      "file": "models/ladle_clay.glb",
+      "state": "intact",
+      "role": "clay ladle with a short handle, length 0.16 m",
+      "triangles": 188,
+      "triangle_budget": 200,
+      "budget_ok": true,
+      "vertices": 203,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.16,
+        "height": 0.068,
+        "depth": 0.06657,
+        "min": [
+          -0.125,
+          0.0,
+          -0.03329
+        ],
+        "max": [
+          0.035,
+          0.068,
+          0.03329
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "ladle_clay",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "ladle_clay",
+          "translation": [
+            -0.1,
+            0.058,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "ladle_clay",
+          "translation": [
+            0.0,
+            0.045,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "c579b9957a65f3cab33575ecf1f77bbff64a5a24e122445b7c977b4d1b962aac",
+      "measured_wall_thickness_mm_normal_range": [
+        5.24,
+        10.03
+      ],
+      "measured_capacity_to_rim_litres": 0.064
+    },
+    {
+      "file": "models/mortar_cylindrical.glb",
+      "state": "intact",
+      "role": "cylindrical mortar, diameter 0.18 m, height 0.15 m, thick walls",
+      "triangles": 432,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 373,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.18,
+        "height": 0.15,
+        "depth": 0.18,
+        "min": [
+          -0.09,
+          0.0,
+          -0.09
+        ],
+        "max": [
+          0.09,
+          0.15,
+          0.09
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "mortar_cylindrical",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "mortar_cylindrical",
+          "translation": [
+            -0.09,
+            0.01,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "mortar_cylindrical",
+          "translation": [
+            0.09,
+            0.01,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "mortar_cylindrical",
+          "translation": [
+            0.0,
+            0.15,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "b83465cd7295b79056db61efcae785878e5f8e507bd0f6c6c9dafa8da8b15023",
+      "measured_wall_thickness_mm_normal_range": [
+        27.36,
+        55.72
+      ],
+      "measured_capacity_to_rim_litres": 0.635
+    },
+    {
+      "file": "models/pan_cylindrical.glb",
+      "state": "intact",
+      "role": "wide low cylindrical pan (rendlík), diameter 0.30 m, height 0.08 m",
+      "triangles": 448,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 462,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.3,
+        "height": 0.08,
+        "depth": 0.3,
+        "min": [
+          -0.15,
+          0.0,
+          -0.15
+        ],
+        "max": [
+          0.15,
+          0.08,
+          0.15
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "pan_cylindrical",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "pan_cylindrical",
+          "translation": [
+            -0.15,
+            0.04,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "pan_cylindrical",
+          "translation": [
+            0.15,
+            0.04,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "pan_cylindrical",
+          "translation": [
+            0.0,
+            0.08,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "b25d568a66197fc5876af02d63be2bbfdaf21e0fa43e0c568635e65df1a2695b",
+      "measured_wall_thickness_mm_normal_range": [
+        8.29,
+        12.69
+      ],
+      "measured_capacity_to_rim_litres": 4.221
+    },
+    {
+      "file": "models/sherds_pile.glb",
+      "state": "debris",
+      "role": "12 sherds heaped (oven spill / refuse)",
+      "triangles": 384,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "vertices": 806,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.32731,
+        "height": 0.14191,
+        "depth": 0.32589,
+        "min": [
+          -0.12776,
+          0.0,
+          -0.14735
+        ],
+        "max": [
+          0.19955,
+          0.14191,
+          0.17854
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "sherds_pile",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "2db3cd46caa74350c53d68fbe29955af71afe482bc3994573de1904e86a9511d"
+    },
+    {
+      "file": "models/sherds_scatter.glb",
+      "state": "debris",
+      "role": "12 sherds scattered over about 0.9 x 0.7 m (middens, refuse pits)",
+      "triangles": 384,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "vertices": 798,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.88232,
+        "height": 0.06314,
+        "depth": 0.70996,
+        "min": [
+          -0.40268,
+          0.0,
+          -0.36982
+        ],
+        "max": [
+          0.47964,
+          0.06314,
+          0.34014
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "sherds_scatter",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "76c7d88870e8bc74a24c12b71e13330e7725cbe1b28103d4bfd7c2a0ebb5b461"
+    },
+    {
+      "file": "models/spoon_clay.glb",
+      "state": "intact",
+      "role": "clay spoon, length 0.12 m",
+      "triangles": 168,
+      "triangle_budget": 200,
+      "budget_ok": true,
+      "vertices": 178,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.121,
+        "height": 0.0185,
+        "depth": 0.04565,
+        "min": [
+          -0.097,
+          0.0,
+          -0.02283
+        ],
+        "max": [
+          0.024,
+          0.0185,
+          0.02283
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "spoon_clay",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "spoon_clay",
+          "translation": [
+            -0.07,
+            0.0085,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "spoon_clay",
+          "translation": [
+            0.0,
+            0.018,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "01939086a6c6d329544d3cd2e7876bb4f382dee136a3897f3803ac5a7836ae0a",
+      "measured_wall_thickness_mm_normal_range": [
+        5.72,
+        5.87
+      ],
+      "measured_capacity_to_rim_litres": 0.007
+    },
+    {
+      "file": "models/storage_roughened_large.glb",
+      "state": "intact",
+      "role": "storage pot 0.60 m, smooth neck, straw-wiped rough body, four small lugs",
+      "triangles": 856,
+      "triangle_budget": 900,
+      "budget_ok": true,
+      "vertices": 749,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.49,
+        "height": 0.60361,
+        "depth": 0.49,
+        "min": [
+          -0.24437,
+          0.0,
+          -0.24482
+        ],
+        "max": [
+          0.24563,
+          0.60361,
+          0.24518
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "storage_roughened_large",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "storage_roughened_large",
+          "translation": [
+            -0.245,
+            0.36,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "storage_roughened_large",
+          "translation": [
+            0.245,
+            0.36,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "lid_spot": {
+          "parent": "storage_roughened_large",
+          "translation": [
+            0.0,
+            0.60361,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "storage_roughened_large",
+          "translation": [
+            0.0,
+            0.60361,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "lid_spot": "required (storage): rim-plane centre where a lid/cover would sit",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "38f18b2d08bedf91baa764ff2f7e132647baa5599817c7e38518085643066914",
+      "measured_wall_thickness_mm_normal_range": [
+        12.76,
+        19.69
+      ],
+      "measured_capacity_to_rim_litres": 66.984
+    },
+    {
+      "file": "models/storage_roughened_medium.glb",
+      "state": "intact",
+      "role": "storage pot 0.40 m, smooth neck, straw-wiped rough body, four small lugs",
+      "triangles": 856,
+      "triangle_budget": 900,
+      "budget_ok": true,
+      "vertices": 749,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.33,
+        "height": 0.40316,
+        "depth": 0.33,
+        "min": [
+          -0.16389,
+          0.0,
+          -0.16646
+        ],
+        "max": [
+          0.16611,
+          0.40316,
+          0.16354
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "storage_roughened_medium",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip": {
+          "parent": "storage_roughened_medium",
+          "translation": [
+            -0.165,
+            0.245,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "storage_roughened_medium",
+          "translation": [
+            0.165,
+            0.245,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "lid_spot": {
+          "parent": "storage_roughened_medium",
+          "translation": [
+            0.0,
+            0.40316,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "rim_center": {
+          "parent": "storage_roughened_medium",
+          "translation": [
+            0.0,
+            0.40316,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "grip": "required; jugs/cups: centre of the handle band at its outermost point on -X (one-hand hold; hand rule: prop basis = person basis * rotY(180), grip at fingers.R + 0.03 m along the bone); bowls/amphorae/storage/mortar/pan: outer wall or handle on -X (right hand, two-hand hold with grip_secondary); spoon/ladle: handle end",
+        "grip_secondary": "added: left-hand point, mirror of grip on +X (two-hand vessels)",
+        "lid_spot": "required (storage): rim-plane centre where a lid/cover would sit",
+        "rim_center": "required; centre of the rim plane"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "8866f9882701051ee42ecd28fe4074c836182d8e641281e6eb55a1beca28f2c1",
+      "measured_wall_thickness_mm_normal_range": [
+        9.95,
+        15.08
+      ],
+      "measured_capacity_to_rim_litres": 21.932
+    },
+    {
+      "file": "models/storage_roughened_medium_broken.glb",
+      "state": "broken",
+      "role": "broken state of storage_roughened_medium: standing base and three large rough sherds",
+      "triangles": 468,
+      "triangle_budget": 900,
+      "budget_ok": true,
+      "vertices": 669,
+      "materials": 1,
+      "material_names": [
+        "ENEPOT_clay"
+      ],
+      "textures": [
+        {
+          "name": "enepot_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas"
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.83155,
+        "height": 0.20308,
+        "depth": 0.58722,
+        "min": [
+          -0.38101,
+          0.0,
+          -0.15946
+        ],
+        "max": [
+          0.45054,
+          0.20308,
+          0.42776
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "storage_roughened_medium_broken",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "break_top": {
+          "parent": "storage_roughened_medium_broken",
+          "translation": [
+            0.0,
+            0.2031,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "base_center": "required; resting point on floor/shelf (0,0,0)",
+        "break_top": "added (broken states): top of the standing base fragment, for spill/debris effects"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "89febfbe32885ec069df47b8a632cebabc630cd63df8781722b0c44dedeac5c1"
+    }
+  ],
+  "budgets": {
+    "per_vessel": 600,
+    "storage": 900,
+    "spoon_ladle": 200,
+    "sherds": 400,
+    "intact_vessels_total_triangles": 8464,
+    "all_21_states_total_triangles": 10372,
+    "all_within_budget": true
+  },
+  "instance_demo": {
+    "glbs": 21,
+    "copies_per_glb": 5,
+    "instances": 105
+  },
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "ENEPOT_clay"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "enepot_atlas",
+      "width": 512,
+      "height": 512,
+      "file": "embedded in every GLB; editable copy source/textures/enepot_atlas.png"
+    }
+  ],
+  "kit_double_sided_exceptions": [],
+  "kit_alpha_modes": [
+    "OPAQUE"
+  ],
+  "kit_gltf_extensions": [],
+  "godot_import": "Godot 4.5.1-stable (official) default scene import settings for all 21 GLBs (static props, no animations); 0 errors/warnings in checks/godot_import.log + checks/godot_check.json.",
+  "contact_mm_summary": {
+    "ene_person_a/carry_walk/head/jug_lunata_large": {
+      "clip": "carry_walk",
+      "samples": 61,
+      "head_vs_prop_signed_range_m": [
+        0.008,
+        0.008
+      ],
+      "hand_R_vs_prop_signed_range_m": [
+        0.0892,
+        0.0892
+      ],
+      "body_excl_head_hands_signed_range_m": [
+        0.1141,
+        0.1145
+      ],
+      "prop_min_y_range_m": [
+        1.6643,
+        1.6813
+      ],
+      "base_center_above_head_top_range_m": [
+        0.0076,
+        0.0078
+      ]
+    },
+    "ene_person_a/carry_walk/head/amphora_2h": {
+      "clip": "carry_walk",
+      "samples": 61,
+      "head_vs_prop_signed_range_m": [
+        0.008,
+        0.008
+      ],
+      "hand_R_vs_prop_signed_range_m": [
+        0.0836,
+        0.0836
+      ],
+      "body_excl_head_hands_signed_range_m": [
+        0.1058,
+        0.1063
+      ],
+      "prop_min_y_range_m": [
+        1.6642,
+        1.681
+      ],
+      "base_center_above_head_top_range_m": [
+        0.0076,
+        0.0078
+      ]
+    },
+    "ene_person_a/carry_walk/head/amphora_plain": {
+      "clip": "carry_walk",
+      "samples": 61,
+      "head_vs_prop_signed_range_m": [
+        0.008,
+        0.008
+      ],
+      "hand_R_vs_prop_signed_range_m": [
+        0.1103,
+        0.1103
+      ],
+      "body_excl_head_hands_signed_range_m": [
+        0.112,
+        0.1123
+      ],
+      "prop_min_y_range_m": [
+        1.6642,
+        1.681
+      ],
+      "base_center_above_head_top_range_m": [
+        0.0076,
+        0.0078
+      ]
+    },
+    "ene_person_a/idle/hand/jug_lunata_large": {
+      "clip": "idle",
+      "samples": 121,
+      "head_vs_prop_signed_range_m": null,
+      "hand_R_vs_prop_signed_range_m": [
+        -0.0036,
+        -0.0007
+      ],
+      "body_excl_head_hands_signed_range_m": [
+        0.0017,
+        0.0099
+      ],
+      "prop_min_y_range_m": [
+        0.5286,
+        0.5545
+      ],
+      "grip_to_nearest_hand_R_vertex_range_m": [
+        0.0149,
+        0.0149
+      ]
+    },
+    "ene_person_a/walk/hand/jug_lunata_large": {
+      "clip": "walk",
+      "samples": 61,
+      "head_vs_prop_signed_range_m": null,
+      "hand_R_vs_prop_signed_range_m": [
+        -0.0062,
+        0.0006
+      ],
+      "body_excl_head_hands_signed_range_m": [
+        -0.001,
+        0.0148
+      ],
+      "prop_min_y_range_m": [
+        0.5213,
+        0.5582
+      ],
+      "grip_to_nearest_hand_R_vertex_range_m": [
+        0.0149,
+        0.0149
+      ]
+    },
+    "person_r002/idle/hand/cup_raised_handle": {
+      "clip": "idle",
+      "samples": 121,
+      "head_vs_prop_signed_range_m": null,
+      "hand_R_vs_prop_signed_range_m": [
+        -0.0046,
+        -0.0022
+      ],
+      "body_excl_head_hands_signed_range_m": [
+        0.0426,
+        0.0711
+      ],
+      "prop_min_y_range_m": [
+        0.6313,
+        0.6572
+      ],
+      "grip_to_nearest_hand_R_vertex_range_m": [
+        0.0149,
+        0.0149
+      ]
+    }
+  },
+  "contact_rules": {
+    "head": "prop root = carry_anchor(world) * T(0, 0.25, 0) * inverse(carry_grip local)",
+    "hand": "prop basis = person basis * rotY(180 deg); prop grip anchor at fingers.R head + 0.03 m along the bone +Y"
+  },
+  "reference_ids": [
+    "ENE-S1",
+    "EN07",
+    "EN08",
+    "EN09",
+    "EN10",
+    "EN11"
+  ],
+  "fixture_hashes": {
+    "pot_r001.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "house_r001.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "person_r002.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "ene_person_a.glb": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e"
+  },
+  "input_hashes_file": "checks/input_hashes.json",
+  "parts_and_uncertainties": [
+    {
+      "part": "vessel classes (raised-handle and Bernburg cups, strap and ansa lunata jugs, cylindrical mortar, cylindrical pan, funnel/inturned-rim bowls, two-handled and handleless amphorae, storage pots with smooth neck and straw-wiped body)",
+      "status": "E",
+      "note": "ENE-S1 p. 105"
+    },
+    {
+      "part": "decoration: cordon bundles (bowl shoulder, amphora between handles), tongue lug, Bernburg rib band (4 ribs)",
+      "status": "E (types) / R (placement, counts)",
+      "note": "ENE-S1 p. 105"
+    },
+    {
+      "part": "clay spoon, short-handled ladle",
+      "status": "E (type) / R (size)",
+      "note": "ENE-S1 p. 106"
+    },
+    {
+      "part": "amphora_gac_import",
+      "status": "E (presence) / R (form, incision)",
+      "note": "ENE-S1 pp. 95-96; optional learning prop labelled 'import, learning prop'"
+    },
+    {
+      "part": "horned handle: strap rim-to-belly plus crescent crest with spreading horns",
+      "status": "R",
+      "note": "after EN08/EN09 comparators (viewed only, no tracing); proportions R"
+    },
+    {
+      "part": "all dimensions, wall thickness, colours, use assignment",
+      "status": "R",
+      "note": "brief; cooking use unclear (ENE-S1 p. 22)"
+    },
+    {
+      "part": "straw-wiped roughness",
+      "status": "E (feature) / R (rendering)",
+      "note": "geometry jitter + atlas streaks, no normal map; after EN10 comparator"
+    },
+    {
+      "part": "broken states and sherds",
+      "status": "R",
+      "note": "2-4 large pieces per broken state; 12 random sherds per debris model"
+    },
+    {
+      "part": "carry poses in previews",
+      "status": "F/R",
+      "note": "fixture clips sampled unchanged (ENE person A carry_walk/idle/walk; PERSON r002 idle); not evidence of carrying practice"
+    }
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "third_party_media_note": "EN07-EN11 museum comparators were viewed only; no pixels were copied, traced or used in the atlas (procedural).",
+  "deviations": [
+    "ENE-HOUSE-001, WATERCARRY-001 and ENE-PERSON-001 are not merged: village shots use HOUSE-001 interior for scale; carry demos use the unmerged ENE-PERSON-001 r001 branch fixture (person_ene_a.glb) with the POT-001 head-carry rule and a hand-hold rule defined here (see checks/contact_check.json).",
+    "Head carry: the fixture carry_walk right-hand key is sized to POT-001 (r 0.23 m), so the raised hand floats 84-110 mm from these narrower vessels; a WATERCARRY/ENE carry key per vessel is needed.",
+    "Hand hold walk: 1 of 61 half-frame samples has jug_lunata_large 1.0 mm into thigh.R (fixture walk clip, no IK).",
+    "amphora_2h lower belly wall reaches 21 mm (simplified inner profile to stay in the 600-tri budget); outer form unaffected.",
+    "jug/cup heights in the brief are body heights; exported bounds include the handle crest (jug_lunata_large 0.306 m, cup_raised_handle 0.117 m).",
+    "Horned-handle silhouette at ortho 16 (50 px/m): the crest is a 3-5 px spike above the rim, not a readable crescent; the crescent reads from about ortho 4 (godot_village_ortho4_clean.png) and in close-ups. Marked failed in CHECKS.md.",
+    "Added anchors grip_secondary, carry_grip, break_top.",
+    "tools/inspect_asset.py does not know eneolithic IDs and was not run or edited; independent measurements are in checks/.",
+    "Godot project, XDG roots and render caches were kept in the job scratch folder outside the repository."
+  ]
+}

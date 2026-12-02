@@ -1,0 +1,1064 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ENE-HERD-001",
+  "revision": "r001",
+  "status": "draft_for_manager_review",
+  "brief": "art/briefs/eneolithic-batch2/ENE-HERD-001.md",
+  "author": "GitHub Copilot CLI (autonomous modeller run)",
+  "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5)",
+  "tools": [
+    "Blender 5.2.3 (bpy, background)",
+    "Godot 4.5.1.stable.official.f62fdbde1 (Compatibility/OpenGL, Apple M1 Pro)",
+    "Python 3 + NumPy + Pillow",
+    "ffmpeg"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "frames": {
+    "gate_extras": "shares the gate_corridor_12m frame (instance at the same transform as the gate; corridor along +Z, settlement interior at z > 12.3)",
+    "pigpen_hurdle": "origin = pen centre on the ground; host places it at ENE-SETTLE-001 pigpen_spot",
+    "acropolis_daynight": "origin = fold patch centre; default placement gate-frame (0, 0, 16.35) (FOLD_IN_GATE)",
+    "herd_props": "showcase row; each prop has its own grip empties",
+    "person_herd": "character root at floor origin, in-place clips; host puts the root on the clip's root_anchor"
+  },
+  "models": [
+    {
+      "file": "models/pigpen_hurdle.glb",
+      "sha256": "b83420972586a8cb96196dd3dbb7c42b2077b300d8eab8248e6d9007e3759a6f",
+      "bytes": 901948,
+      "triangles": 2103,
+      "materials": 2,
+      "material_inventory": [
+        {
+          "name": "herd_atlas",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE",
+          "alphaCutoff_effective": null
+        },
+        {
+          "name": "herd_wattle",
+          "doubleSided": false,
+          "alphaMode": "MASK",
+          "alphaCutoff_effective": 0.5
+        }
+      ],
+      "textures": [
+        {
+          "name": "herd_atlas",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions_used": [],
+      "export_bounds_m": {
+        "depth": 2.9241,
+        "height": 1.1852,
+        "width": 3.8071
+      },
+      "bounds_min_m": [
+        -1.9121,
+        -0.1252,
+        -1.4692
+      ],
+      "bounds_max_m": [
+        1.8951,
+        1.06,
+        1.4549
+      ],
+      "root_transform": "identity",
+      "anchors": {
+        "label_anchor": [
+          0.0,
+          2.2,
+          0.0
+        ],
+        "pen_door_grip": [
+          -0.3,
+          0.905,
+          1.35
+        ],
+        "pen_door_pivot": [
+          -0.9,
+          0.0,
+          1.35
+        ],
+        "pen_door_spot": [
+          -0.3,
+          0.0,
+          1.83
+        ],
+        "trough_fill_point": [
+          1.059,
+          0.135,
+          0.481
+        ],
+        "trough_spot": [
+          1.893,
+          0.0,
+          1.036
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "budget": "<=1400 tris per state",
+      "budget_pass": true,
+      "states_mutually_exclusive": [
+        "State_PenShut",
+        "State_PenOpen",
+        "State_PenMuddy"
+      ],
+      "triangles_per_state": {
+        "State_PenShut": 789,
+        "State_PenOpen": 789,
+        "State_PenMuddy": 879
+      },
+      "triangles_shared_outside_states": 177,
+      "triangles_test_state_max": 879,
+      "mask_exception": "herd_wattle: hurdle wattle open-weave cutout cards, alphaMode=MASK (cutoff 0.5), doubleSided=false (two back-to-back single-sided cards 22 mm apart) - listed exception per brief"
+    },
+    {
+      "file": "models/gate_extras.glb",
+      "sha256": "0b4517d8c34d9597c3f96ccde56bf8de1d518b1ba6d27e0fc6bd670dd86466db",
+      "bytes": 808164,
+      "triangles": 316,
+      "materials": 1,
+      "material_inventory": [
+        {
+          "name": "herd_atlas",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE",
+          "alphaCutoff_effective": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "herd_atlas",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions_used": [],
+      "export_bounds_m": {
+        "depth": 12.5204,
+        "height": 3.8662,
+        "width": 3.7412
+      },
+      "bounds_min_m": [
+        -1.8304,
+        -0.25,
+        0.15
+      ],
+      "bounds_max_m": [
+        1.9109,
+        3.6162,
+        12.6704
+      ],
+      "root_transform": "identity",
+      "anchors": {
+        "bar_grip_L": [
+          0.52,
+          0.965,
+          12.43
+        ],
+        "bar_grip_R": [
+          1.12,
+          1.035,
+          12.43
+        ],
+        "bar_lift_spot": [
+          0.82,
+          0.02,
+          12.8
+        ],
+        "bar_socket_L": [
+          -1.78,
+          1.0,
+          12.43
+        ],
+        "bar_socket_R": [
+          1.72,
+          1.0,
+          12.43
+        ],
+        "count_spot": [
+          1.97,
+          0.02,
+          -1.55
+        ],
+        "gate_push_spot": [
+          -2.028,
+          0.02,
+          12.58
+        ],
+        "label_anchor": [
+          0.0,
+          3.4,
+          13.4
+        ],
+        "lean_grip_L": [
+          1.72,
+          1.2855,
+          12.4465
+        ],
+        "lean_grip_R": [
+          1.8402,
+          0.6994,
+          12.5298
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "budget": "<=600 tris",
+      "budget_pass": true,
+      "states_mutually_exclusive": [
+        "State_BarOff",
+        "State_BarOn"
+      ],
+      "triangles_per_state": {
+        "State_BarOff": 224,
+        "State_BarOn": 224
+      },
+      "triangles_shared_outside_states": 132,
+      "triangles_test_state_max": 316,
+      "toggles": {
+        "CorridorDung": "on after the first drive (host toggles visibility)",
+        "GateBar_lean": "bar leaning on the right gate post (shown with State_BarOff)"
+      }
+    },
+    {
+      "file": "models/acropolis_daynight.glb",
+      "sha256": "870d2b038ea8d0969e9bec9a7447b17f784c856bf7272b69e8a912f9ed447132",
+      "bytes": 876264,
+      "triangles": 1312,
+      "materials": 2,
+      "material_inventory": [
+        {
+          "name": "herd_atlas",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE",
+          "alphaCutoff_effective": null
+        },
+        {
+          "name": "herd_wattle",
+          "doubleSided": false,
+          "alphaMode": "MASK",
+          "alphaCutoff_effective": 0.5
+        }
+      ],
+      "textures": [
+        {
+          "name": "herd_atlas",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions_used": [],
+      "export_bounds_m": {
+        "depth": 8.6028,
+        "height": 0.9294,
+        "width": 12.6647
+      },
+      "bounds_min_m": [
+        -6.3327,
+        -0.12,
+        -4.3097
+      ],
+      "bounds_max_m": [
+        6.3321,
+        0.8094,
+        4.2931
+      ],
+      "root_transform": "identity",
+      "anchors": {
+        "fodder_heap_spot": [
+          3.6,
+          0.0,
+          -1.2
+        ],
+        "fold_drop_1": [
+          -1.6,
+          0.0,
+          4.35
+        ],
+        "fold_drop_2": [
+          2.2,
+          0.0,
+          4.35
+        ],
+        "fold_land_1": [
+          -1.55,
+          0.0,
+          2.55
+        ],
+        "fold_land_2": [
+          2.25,
+          0.0,
+          2.55
+        ],
+        "label_anchor": [
+          0.0,
+          2.6,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "budget": "<=900 tris per state",
+      "budget_pass": true,
+      "states_mutually_exclusive": [
+        "State_NightFold",
+        "State_DayEmpty"
+      ],
+      "triangles_per_state": {
+        "State_NightFold": 728,
+        "State_DayEmpty": 584
+      },
+      "triangles_shared_outside_states": 0,
+      "triangles_test_state_max": 728,
+      "mask_exception": "herd_wattle: hurdle wattle open-weave cutout cards, alphaMode=MASK (cutoff 0.5), doubleSided=false (two back-to-back single-sided cards 22 mm apart) - listed exception per brief"
+    },
+    {
+      "file": "models/herd_props.glb",
+      "sha256": "1b50b5a33dfd9f107ef192843033989eb644a8853f6318de9eaed00a2250fc97",
+      "bytes": 828744,
+      "triangles": 450,
+      "materials": 1,
+      "material_inventory": [
+        {
+          "name": "herd_atlas",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE",
+          "alphaCutoff_effective": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "herd_atlas",
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions_used": [],
+      "export_bounds_m": {
+        "depth": 1.1203,
+        "height": 0.35,
+        "width": 2.0526
+      },
+      "bounds_min_m": [
+        -0.0009,
+        0.0,
+        -0.9253
+      ],
+      "bounds_max_m": [
+        2.0517,
+        0.35,
+        0.195
+      ],
+      "root_transform": "identity",
+      "anchors": {
+        "fodder_armful_grip_L": [
+          1.82,
+          0.075,
+          0.0
+        ],
+        "fodder_armful_grip_R": [
+          1.38,
+          0.075,
+          0.0
+        ],
+        "herd_staff_grip": [
+          0.55,
+          0.0396,
+          -0.9
+        ],
+        "herd_staff_tip": [
+          1.6,
+          0.022,
+          -0.9088
+        ],
+        "refuse_basket_grip_L": [
+          1.105,
+          0.22,
+          0.0
+        ],
+        "refuse_basket_grip_R": [
+          0.695,
+          0.22,
+          0.0
+        ],
+        "refuse_basket_mouth": [
+          0.9,
+          0.34,
+          0.0
+        ],
+        "switch_leaf_grip": [
+          0.12,
+          0.012,
+          -0.5
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "budget": "<=600 tris",
+      "budget_pass": true
+    },
+    {
+      "file": "models/person_herd.glb",
+      "sha256": "5c61c1f8cb2ef603ba3b6cd325f9e4a51e4b713a047359d096ed8fcc1cf24d22",
+      "bytes": 1322288,
+      "triangles": 2370,
+      "materials": 2,
+      "material_inventory": [
+        {
+          "name": "body",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE",
+          "alphaCutoff_effective": null
+        },
+        {
+          "name": "garment",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE",
+          "alphaCutoff_effective": null
+        }
+      ],
+      "textures": [
+        {
+          "name": "palette_a",
+          "mime": "image/png",
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "extensions_used": [],
+      "export_bounds_m": {
+        "depth": 0.412,
+        "height": 1.7,
+        "width": 0.6045
+      },
+      "bounds_min_m": [
+        -0.3023,
+        0.0,
+        -0.206
+      ],
+      "bounds_max_m": [
+        0.3023,
+        1.7,
+        0.206
+      ],
+      "root_transform": "identity",
+      "anchors": {
+        "back_carry": [
+          -0.0,
+          1.25,
+          -0.1273
+        ],
+        "belt_front": [
+          0.0,
+          1.027,
+          0.138
+        ],
+        "belt_side.L": [
+          0.1792,
+          1.027,
+          -0.0197
+        ],
+        "belt_side.R": [
+          -0.1792,
+          1.027,
+          -0.0197
+        ],
+        "carry_anchor": [
+          -0.0089,
+          0.9484,
+          0.0279
+        ],
+        "chest_fastener": [
+          0.0,
+          1.33,
+          0.1206
+        ],
+        "hand.L_prop": [
+          0.2472,
+          0.7591,
+          0.0
+        ],
+        "hand.R_prop": [
+          -0.2472,
+          0.7591,
+          0.0
+        ],
+        "neck_ornament": [
+          0.0,
+          1.47,
+          0.003
+        ],
+        "wrist_ornament.L": [
+          0.2563,
+          0.8806,
+          0.0
+        ],
+        "wrist_ornament.R": [
+          -0.2563,
+          0.8806,
+          0.0
+        ]
+      },
+      "animations": [
+        {
+          "name": "bar_drop",
+          "duration_s": 3,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/bar_lift_spot",
+          "events": [
+            [
+              0.0,
+              "state",
+              "gate_extras",
+              "State_BarOff",
+              null
+            ],
+            [
+              0.95,
+              "attach",
+              "GateBar",
+              "hand.R_prop",
+              "bar_grip_R"
+            ],
+            [
+              0.95,
+              "hide",
+              "GateBar_lean",
+              null,
+              null
+            ],
+            [
+              2.45,
+              "detach",
+              "GateBar",
+              null,
+              null
+            ],
+            [
+              2.45,
+              "state",
+              "gate_extras",
+              "State_BarOn",
+              null
+            ]
+          ],
+          "contact_times": {
+            "bar_grab": 0.95,
+            "bar_release": 2.45
+          },
+          "curves": null
+        },
+        {
+          "name": "bar_lift",
+          "duration_s": 3,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/bar_lift_spot",
+          "events": [
+            [
+              0.0,
+              "state",
+              "gate_extras",
+              "State_BarOn",
+              null
+            ],
+            [
+              0.55,
+              "attach",
+              "GateBar",
+              "hand.R_prop",
+              "bar_grip_R"
+            ],
+            [
+              2.05,
+              "detach",
+              "GateBar",
+              null,
+              null
+            ],
+            [
+              2.05,
+              "state",
+              "gate_extras",
+              "State_BarOff",
+              null
+            ]
+          ],
+          "contact_times": {
+            "bar_grab": 0.55,
+            "bar_release": 2.05
+          },
+          "curves": null
+        },
+        {
+          "name": "carry_walk",
+          "duration_s": 1,
+          "loop": "loop",
+          "new_in_this_job": false,
+          "root_anchor": null,
+          "events": null,
+          "contact_times": null,
+          "curves": null
+        },
+        {
+          "name": "count_through_enter",
+          "duration_s": 0.8,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/count_spot",
+          "events": [
+            [
+              0.0,
+              "attach",
+              "herd_staff",
+              "hand.R_prop",
+              "herd_staff_grip"
+            ]
+          ],
+          "contact_times": {},
+          "curves": null
+        },
+        {
+          "name": "count_through_exit",
+          "duration_s": 0.8,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/count_spot",
+          "events": [],
+          "contact_times": {},
+          "curves": null
+        },
+        {
+          "name": "count_through_loop",
+          "duration_s": 2,
+          "loop": "loop",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/count_spot",
+          "events": [],
+          "contact_times": {
+            "staff_tap": 0.85,
+            "staff_tip_target_gate": [
+              0.52,
+              1.0,
+              -1.55
+            ]
+          },
+          "curves": null
+        },
+        {
+          "name": "fodder_throw",
+          "duration_s": 2,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "acropolis_daynight/fold_drop_1 (or fold_drop_2)",
+          "events": [
+            [
+              0.0,
+              "place",
+              "fodder_armful",
+              "fold_drop_1",
+              [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.17
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.44
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              0.5,
+              "attach",
+              "fodder_armful",
+              "hand.R_prop",
+              "fodder_armful_grip_R"
+            ],
+            [
+              1.43333,
+              "detach",
+              "fodder_armful",
+              "fodder_flight",
+              null
+            ]
+          ],
+          "contact_times": {
+            "armful_grab": 0.5,
+            "armful_release": 1.43333,
+            "armful_land": 1.9833
+          },
+          "curves": [
+            "fodder_flight"
+          ]
+        },
+        {
+          "name": "gate_pull_shut",
+          "duration_s": 3.5,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/gate_push_spot",
+          "events": [],
+          "contact_times": {
+            "hands_on_leaf": [
+              0.5,
+              2.35
+            ],
+            "leaf_contacts": {
+              "L": {
+                "a": 0.3,
+                "y": 1.05,
+                "n_face": 0.028,
+                "socket_off": 0.012
+              },
+              "R": {
+                "a": 0.55,
+                "y": 1.22,
+                "n_face": 0.028,
+                "socket_off": 0.012
+              }
+            }
+          },
+          "curves": [
+            "gate_leaf_angle"
+          ]
+        },
+        {
+          "name": "gate_push_open",
+          "duration_s": 3.5,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "gate_extras/gate_push_spot",
+          "events": [],
+          "contact_times": {
+            "hands_on_leaf": [
+              1.05,
+              2.85
+            ],
+            "leaf_contacts": {
+              "L": {
+                "a": 0.22,
+                "y": 1.68,
+                "n_face": 0.088,
+                "socket_off": 0.012
+              },
+              "R": {
+                "a": 0.5,
+                "y": 1.68,
+                "n_face": 0.088,
+                "socket_off": 0.012
+              }
+            }
+          },
+          "curves": [
+            "gate_leaf_angle"
+          ]
+        },
+        {
+          "name": "idle",
+          "duration_s": 2,
+          "loop": "loop",
+          "new_in_this_job": false,
+          "root_anchor": null,
+          "events": null,
+          "contact_times": null,
+          "curves": null
+        },
+        {
+          "name": "pen_door_open",
+          "duration_s": 2.5,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "pigpen_hurdle/pen_door_spot",
+          "events": [],
+          "contact_times": {
+            "hand_on_door": [
+              0.4,
+              1.7
+            ]
+          },
+          "curves": [
+            "pen_door_angle",
+            "pen_door_lift"
+          ]
+        },
+        {
+          "name": "pen_door_shut",
+          "duration_s": 2.5,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "pigpen_hurdle/pen_door_spot",
+          "events": [],
+          "contact_times": {
+            "hand_on_door": [
+              0.8,
+              2.1
+            ]
+          },
+          "curves": [
+            "pen_door_angle",
+            "pen_door_lift"
+          ]
+        },
+        {
+          "name": "rest",
+          "duration_s": 2,
+          "loop": "loop",
+          "new_in_this_job": false,
+          "root_anchor": null,
+          "events": null,
+          "contact_times": null,
+          "curves": null
+        },
+        {
+          "name": "trough_tip",
+          "duration_s": 2.5,
+          "loop": "once",
+          "new_in_this_job": true,
+          "root_anchor": "pigpen_hurdle/trough_spot",
+          "events": [
+            [
+              0.0,
+              "place",
+              "refuse_basket",
+              "trough_spot",
+              [
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.39
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              0.0,
+              "show",
+              "Fill",
+              null,
+              null
+            ],
+            [
+              0.45,
+              "attach",
+              "refuse_basket",
+              "hand.R_prop",
+              "refuse_basket_grip_R"
+            ],
+            [
+              1.1,
+              "hide",
+              "Fill",
+              null,
+              null
+            ],
+            [
+              1.1,
+              "show",
+              "TroughFill",
+              null,
+              null
+            ],
+            [
+              2.2,
+              "detach",
+              "refuse_basket",
+              null,
+              null
+            ]
+          ],
+          "contact_times": {
+            "basket_grab": 0.45,
+            "basket_tipped": 1.1,
+            "knock": [
+              1.2333,
+              1.4333
+            ],
+            "basket_release": 2.2
+          },
+          "curves": null
+        },
+        {
+          "name": "walk",
+          "duration_s": 1,
+          "loop": "loop",
+          "new_in_this_job": false,
+          "root_anchor": null,
+          "events": null,
+          "contact_times": null,
+          "curves": null
+        },
+        {
+          "name": "work",
+          "duration_s": 2,
+          "loop": "loop",
+          "new_in_this_job": false,
+          "root_anchor": null,
+          "events": null,
+          "contact_times": null,
+          "curves": null
+        }
+      ],
+      "double_sided_exceptions": [],
+      "budget": "ENE-PERSON-001 body (2370) + props via sockets (props live in herd_props.glb)",
+      "budget_pass": true,
+      "skins": 1,
+      "skeleton_bones": 23,
+      "new_bones": 0,
+      "body_source": "ENE-PERSON-001 r001 person_ene_a (origin art/ene-person-001-r001 @802aeed)",
+      "clip_metadata_file": "source/gen_report_person.json (events, contact_times, per-frame curves gate_leaf_angle / pen_door_angle / pen_door_lift / fodder_flight at 30 fps)",
+      "godot_import": "loop_mode=LINEAR for count_through (glTF count_through_loop) and the 5 base loops; animation optimizer disabled (source/godot/patch_import.py; checks/godot_person_herd.glb.import.txt)"
+    }
+  ],
+  "kit_unique_materials": 4,
+  "kit_unique_material_names": [
+    "herd_atlas",
+    "herd_wattle",
+    "body",
+    "garment"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "herd_atlas",
+      "size": [
+        1024,
+        1024
+      ],
+      "file": "source/textures/herd_atlas.png",
+      "used_by": [
+        "pigpen_hurdle",
+        "gate_extras",
+        "acropolis_daynight",
+        "herd_props"
+      ]
+    },
+    {
+      "name": "palette_a",
+      "size": [
+        256,
+        256
+      ],
+      "used_by": [
+        "person_herd"
+      ],
+      "origin": "ENE-PERSON-001 r001 (unchanged)"
+    }
+  ],
+  "kit_triangles_all_files": 6551,
+  "repeated_instance_demo": {
+    "scene": "8 cattle, 2 sheep + 2 goats, 4 pigs, 1 dog, 2 herders + props, 1 pen, gate_corridor_12m + gate_extras + fold",
+    "godot_triangles_visible": 29867,
+    "godot_mesh_instances_visible": 34,
+    "godot_surfaces_visible": 39,
+    "godot_draw_calls_frame_instances_shot": 102,
+    "evidence": [
+      "checks/godot_check.json",
+      "checks/godot_shot_log.json",
+      "previews/instances.png"
+    ]
+  },
+  "reference_ids": [
+    "ENE-S1 p. 16",
+    "ENE-S1 p. 18",
+    "ENE-S1 p. 19",
+    "ENE-S1 p. 65",
+    "ENE-S1 pp. 99, 101-102",
+    "ENE-S1 p. 110",
+    "content/research/eneolithic/README.md §3.5, §3.7, §3.8, §5 rules 2, 7, 8"
+  ],
+  "fixture_hashes": {
+    "ENE-PERSON-001 r001 models/person_ene_a.glb (origin art/ene-person-001-r001 @802aeedcbc60)": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+    "source/inputs/person_ene_a.glb (copy of the above)": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+    "source/inputs/person_ene_a.blend (ENE-PERSON-001 r001 editable body, copied)": "4aa14eb64f271bcb4f455e505a25ee3d446919a65f40987be1ad43b96a197171",
+    "source/inputs/palette_a.png": "1da96de250490722fee1c4f68ea50257f958c1f5d750e12eaa6b6734259a8199",
+    "source/inputs/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+    "PERSON-001 r002 model.glb (1.70 m scale fixture, art/returns/bronze-bohemia-opus-v2/PERSON-001/r002)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "ENE-PALISADE-001 r001 models/gate_corridor_12m.glb (origin art/ene-palisade-001-r001 @0be594fede2e)": "f8635d2203d0b45eaaecfc7b1602bef6782d6a04740efb3bb1fe9506738ab034",
+    "ENE-SETTLE-001 r001 models/layout_acropolis.glb (origin art/ene-settle-001-r001 @609d0d7c8427)": "2063bc1e40512f11361c071300d224ea10c51bb1e05ebee367c24994549707a4",
+    "ANIMAL-001 r001 models/cattle.glb (bronze-bohemia-v3, origin/main)": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+    "ANIMAL-001 r001 models/sheep.glb (bronze-bohemia-v3, origin/main)": "beefdac8b2a2f427f62e6254ff4a56ffa0f07893a460fc240b136d52a96611b0",
+    "ANIMAL-002 r001 models/pig.glb (origin art/animal-002-r001 @96a8b9e)": "25b7f8e442dd43683b555765a7de86fb794d7361ac347ade94d942708a80dcb7",
+    "ANIMAL-003 r001 models/goat.glb (origin art/animal-003-r001 @7673a59)": "856724f3d4e599406ab529389d71dfa3e09362930f4288ac72a0889f99a9503f",
+    "DOG-001 r001 models/dog.glb (origin art/dog-001-r001 @224bae7)": "e3a969ad8039d0c2f3c5c8d39859d24bc1fd68437a655d876f5c46933aa8eaaf"
+  },
+  "parts_and_uncertainties": [
+    "E: dog, cattle, sheep/goat, pig attested; no evidence for stalling (ENE-S1 p. 19); pigs possibly kept inside the settlement at Homolka (ENE-S1 p. 110, comparator, author's reason); corridor gates (ENE-S1 pp. 99, 101; p. 65 older comparator); woodland grazing as the author's reading of pollen (ENE-S1 p. 16).",
+    "R: daily rhythm, night fold inside the gate, hurdle pen and its size, gate bar and forked sockets, feeding with refuse and greens, leaf-fodder heap, herd size, every gesture and timing.",
+    "F: the herders, the day, the animals' names.",
+    "Excluded: byres/stalls/stables, riding, wagons, milking, slaughter on screen."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [
+    "ENE-PERSON-001 r001 person_ene_a body, rig, palette and five base clips (private project material, unchanged; parity in checks/parity_person.json)",
+    "glb_eval_core.py from HAL-PERSON-001 r001 and glb_util.py from HAL-BROOK-001 r001 (project check code, copied unchanged)"
+  ],
+  "deviations": [
+    "GateBar is 3.6 m long, not the brief's 3.2 m: the forked sockets must stand outside the GateLeaf sweep of gate_corridor_12m (socket centres x = -1.78 / +1.72, 3.50 m apart), so a 3.2 m bar cannot span them.",
+    "Retarget sources LMED-HERD-001, LNE-FLOCK-001, SLAV-PIG-001, GRAZE-001, FODDER-001, NEO-CATTLE-001 are not merged (open PR branches only): not retargeted; the demo drives the herd with ANIMAL-001/002/003 and DOG-001 clips and the herder on the ENE-PERSON-001 base walk carrying herd_staff.",
+    "FENCE-001 is not merged: the hurdles use this kit's own herd_atlas/herd_wattle material instead of the FENCE-001 material.",
+    "ANIMAL-002, ANIMAL-003, DOG-001, ENE-PALISADE-001, ENE-SETTLE-001, ENE-PERSON-001 are read from open PR branches at the pinned commits (not merged).",
+    "Both herders use person_ene_a (the clip host body); the youth/older woman appearance is a host variant choice (person_ene_b/_c share the rig) and is not shown.",
+    "count_through_*: count_spot sits at the corridor floor height y=0.02 beside the floor strip; on bare terrain at y=0 the soles are 20 mm above ground.",
+    "Interpolated samples between the 30 fps keys dip below the -1 mm sole rule (worst -5.35 mm, pen_door_open); keyed frames all meet >= -1 mm.",
+    "Demo camera: the brief's ortho-25 (18,18,18) establishing view opens and closes the demo; intermediate beats use closer framings so the gestures read."
+  ]
+}

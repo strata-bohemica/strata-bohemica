@@ -1,0 +1,5889 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "LAND-003",
+ "revision": "r001",
+ "brief": "art/briefs/eba-batch1/LAND-003.md (Memory-layer earthworks kit, all chapters; = framework SITE-MEMORY-001) + art/briefs/eba-batch1/README.md; proposal batch, not a frozen pack. Contract: art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md.",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent dispatched as the Opus 5.5 modeller for LAND-003; procedural generator, atlas and scripts written for this job",
+ "actual_agent_model": "Requested Opus 5.5; the runtime exposes no verifiable model identifier to the agent (recorded as requested, unverified)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, .blend, clean-scene re-import, BVH contact ray-casts)",
+  "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+  "Godot Engine 4.5.1-stable (official) — headless import + import check; GPU viewport captures with gl_compatibility / opengl3 (OpenGL 4.1 Metal - 90.5, Apple M1 Pro)",
+  "Python 3.9.6 + NumPy 1.26.4 + Pillow 11.3.0 (atlas painting, independent GLB parser, budgets, sheets, GIFs)",
+  "macOS 26.7.1"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "model_front_note": "Linear pieces run along +X from snap_start (-X) to snap_end (+X); +Z = outer/front side (outside of an enclosure, outer face of a rampart, steeper face of the balk); the inner bank lies on -Z. Long barrow: wide high end +X (east), narrow end -X (west) per the chapter orientation convention.",
+ "origin": "Root node identity on every GLB. Barrows/ruin: base centre on the floor at (0,0,0). Linear pieces: centreline midpoint at (0,0,0) (asymmetric patch across Z, as allowed for terrain patches); corner: arc midpoint.",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "All sizes are the brief's R design targets. The Klucov ditch (up to 7 m wide, almost 3 m deep; EBA-S1 p. 23) is used only as an upper bound for the open ditch (5 x 2.5 m), not as a template.",
+ "kit_conventions": {
+  "snap": "Next piece's snap_start transform := previous piece's snap_end transform (position and yaw). Anchors at y=0 on the centreline; within one family+state the cross-section, colours and normals are identical at every end (all noise is 0 within 1.6 m of every end and tapers in over the next 2.4 m).",
+  "chain_ends": "Ditch chains are meant to close (loop) or end in ditch_terminal_start_* / ditch_terminal_end_* (extras) or an entrance gap; an uncapped end shows the open cut. Ramparts, hollow ways and balks have no terminal pieces in r001 (open ends show an earth curtain).",
+  "host_mask": "Pieces with any surface below y=0 carry host_mask_xz (local XZ polygon) in glTF root-node extras (Godot: node meta 'extras'). The host must remove or lower its terrain inside it. Rims inside a mask sit at y=+0.03; every patch edge dips to -0.06 and carries a 0.35 m earth skirt so it emerges from flat ground. All three ditch states share the same mask band (d -4.6..+4.4 m) so a chapter can swap states without re-masking.",
+  "ground_fit": "Rigid patches for a locally flat bed (the test ridge crest is flat); the 0.35 m skirts tolerate small host deviations only. Conforming to slopes is a host/LAND-001 task.",
+  "states": "States of one family are mutually exclusive alternatives (one per chapter); they share footprint, anchors and mask."
+ },
+ "models": [
+  {
+   "file": "models/barrow_long_eroded.glb",
+   "family": "barrow_long",
+   "state": "eroded",
+   "content": "Eroded long barrow, 0.3 m, spread 1.4 m; ditch hollows 0.12 m. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1672,
+   "vertices": 999,
+   "budget_triangles": 1800,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 36.0,
+    "height": 0.7311,
+    "depth": 20.8,
+    "min": [
+     -18.0,
+     -0.41,
+     -10.4
+    ],
+    "max": [
+     18.0,
+     0.3211,
+     10.4
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      12.0,
+      0.3211,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      12.0,
+      2.8211,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 14,
+    "polygon": [
+     [
+      -16.6,
+      7.6
+     ],
+     [
+      -14.0,
+      7.6533
+     ],
+     [
+      -8.0,
+      7.9733
+     ],
+     [
+      0.0,
+      8.4
+     ],
+     [
+      8.0,
+      8.8267
+     ],
+     [
+      14.0,
+      9.1467
+     ],
+     [
+      16.6,
+      9.2
+     ],
+     [
+      16.6,
+      -9.2
+     ],
+     [
+      14.0,
+      -9.1467
+     ],
+     [
+      8.0,
+      -8.8267
+     ],
+     [
+      0.0,
+      -8.4
+     ],
+     [
+      -8.0,
+      -7.9733
+     ],
+     [
+      -14.0,
+      -7.6533
+     ],
+     [
+      -16.6,
+      -7.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1672,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "design_height_m",
+     "orientation",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 0.1,
+     "sole_gap_max_mm": 15.8
+    }
+   ],
+   "sha256": "4ccc48c37145ba6da096121dd45a15f2d249b521a6bdee24c0de9aa7fef9ba13"
+  },
+  {
+   "file": "models/barrow_long_fresh.glb",
+   "family": "barrow_long",
+   "state": "fresh",
+   "content": "Trapezoidal long barrow 30 x 8 m (narrow 4.8 m west end at -X, 8 m east end at +X), 1.2 m at the east end, pale fresh mound; open flanking quarry ditches 0.8 m deep. Host mask (ditches).",
+   "in_brief_table": true,
+   "triangles": 1672,
+   "vertices": 999,
+   "budget_triangles": 1800,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 36.0,
+    "height": 1.9643,
+    "depth": 20.8,
+    "min": [
+     -18.0,
+     -0.77,
+     -10.4
+    ],
+    "max": [
+     18.0,
+     1.1943,
+     10.4
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      12.0,
+      1.1943,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      12.0,
+      3.6943,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 14,
+    "polygon": [
+     [
+      -16.6,
+      7.6
+     ],
+     [
+      -14.0,
+      7.6533
+     ],
+     [
+      -8.0,
+      7.9733
+     ],
+     [
+      0.0,
+      8.4
+     ],
+     [
+      8.0,
+      8.8267
+     ],
+     [
+      14.0,
+      9.1467
+     ],
+     [
+      16.6,
+      9.2
+     ],
+     [
+      16.6,
+      -9.2
+     ],
+     [
+      14.0,
+      -9.1467
+     ],
+     [
+      8.0,
+      -8.8267
+     ],
+     [
+      0.0,
+      -8.4
+     ],
+     [
+      -8.0,
+      -7.9733
+     ],
+     [
+      -14.0,
+      -7.6533
+     ],
+     [
+      -16.6,
+      -7.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1672,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "design_height_m",
+     "orientation",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 0.4,
+     "sole_gap_max_mm": 24.7
+    }
+   ],
+   "sha256": "c6d8c63f4c363b0a12941c22715000baa3a9874452d6d3737234117fc377fa00"
+  },
+  {
+   "file": "models/barrow_long_grassed.glb",
+   "family": "barrow_long",
+   "state": "grassed",
+   "content": "Grassed long barrow, 0.8 m, slightly spread; flanking ditches as 0.4 m lush hollows. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1672,
+   "vertices": 999,
+   "budget_triangles": 1800,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 36.0,
+    "height": 1.2162,
+    "depth": 20.8,
+    "min": [
+     -18.0,
+     -0.41,
+     -10.4
+    ],
+    "max": [
+     18.0,
+     0.8062,
+     10.4
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      12.0,
+      0.8062,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      12.0,
+      3.3062,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 14,
+    "polygon": [
+     [
+      -16.6,
+      7.6
+     ],
+     [
+      -14.0,
+      7.6533
+     ],
+     [
+      -8.0,
+      7.9733
+     ],
+     [
+      0.0,
+      8.4
+     ],
+     [
+      8.0,
+      8.8267
+     ],
+     [
+      14.0,
+      9.1467
+     ],
+     [
+      16.6,
+      9.2
+     ],
+     [
+      16.6,
+      -9.2
+     ],
+     [
+      14.0,
+      -9.1467
+     ],
+     [
+      8.0,
+      -8.8267
+     ],
+     [
+      0.0,
+      -8.4
+     ],
+     [
+      -8.0,
+      -7.9733
+     ],
+     [
+      -14.0,
+      -7.6533
+     ],
+     [
+      -16.6,
+      -7.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1672,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "design_height_m",
+     "orientation",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 0.3,
+     "sole_gap_max_mm": 23.0
+    }
+   ],
+   "sha256": "73fd238fc65e8232ebe8afef35a02d0e40325f2dae045aa050c95d158a357317"
+  },
+  {
+   "file": "models/barrow_round_fresh.glb",
+   "family": "barrow_round",
+   "state": "fresh",
+   "content": "Round barrow just built: ~12 m diameter, 1.5 m high dome of pale loess/subsoil with darker turf-and-topsoil dumps; trampled spoil at the foot. Additive (no host mask).",
+   "in_brief_table": true,
+   "triangles": 1044,
+   "vertices": 577,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.0,
+    "height": 1.9306,
+    "depth": 14.0,
+    "min": [
+     -7.0,
+     -0.41,
+     -7.0
+    ],
+    "max": [
+     7.0,
+     1.5206,
+     7.0
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      0.0,
+      1.5206,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      4.0206,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": null,
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1044,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "design_height_m",
+     "design_diameter_m",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 2.2,
+     "sole_gap_max_mm": 14.6
+    }
+   ],
+   "sha256": "d99ee1f86f55a89851e9f42361ed8bfdae06d0a42f78a8cb93402724eb5cdb05"
+  },
+  {
+   "file": "models/barrow_round_grassed.glb",
+   "family": "barrow_round",
+   "state": "grassed",
+   "content": "Same barrow centuries later: 1.2 m, ~13 m, smooth turf; thinner drier sward on the crest, damper toe. Additive.",
+   "in_brief_table": true,
+   "triangles": 1044,
+   "vertices": 577,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 15.2,
+    "height": 1.6129,
+    "depth": 15.2,
+    "min": [
+     -7.6,
+     -0.41,
+     -7.6
+    ],
+    "max": [
+     7.6,
+     1.2029,
+     7.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      0.0,
+      1.2029,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.7029,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": null,
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1044,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "design_height_m",
+     "design_diameter_m",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 3.3,
+     "sole_gap_max_mm": 16.0
+    }
+   ],
+   "sha256": "a4ab48761c160d0d8ba5746d989f92252f15bd7461c9c90ff5ba3994f4d6df26"
+  },
+  {
+   "file": "models/barrow_round_ploughed.glb",
+   "family": "barrow_round",
+   "state": "ploughed",
+   "content": "Ploughed-down barrow: 0.4 m, spread to 16 m; ploughsoil with a pale soil-mark of mound material on the crest, weedy margin. Additive.",
+   "in_brief_table": true,
+   "triangles": 1044,
+   "vertices": 577,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 17.8,
+    "height": 0.81,
+    "depth": 17.8,
+    "min": [
+     -8.9,
+     -0.41,
+     -8.9
+    ],
+    "max": [
+     8.9,
+     0.4,
+     8.9
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      0.0,
+      0.4,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.9,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": null,
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1044,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "design_height_m",
+     "design_diameter_m",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 1.2,
+     "sole_gap_max_mm": 11.7
+    }
+   ],
+   "sha256": "71e20430e4fe95b189ac5eef668442436abe4158d35dd2efc44957de607e43d1"
+  },
+  {
+   "file": "models/ditch_corner_open.glb",
+   "family": "ditch_corner",
+   "state": "open",
+   "content": "30 deg bend (centreline radius 22 m, 11.52 m long) turning towards the inside (-Z); profile identical to the segment. Host mask.",
+   "in_brief_table": true,
+   "triangles": 640,
+   "vertices": 426,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.2868,
+    "height": 3.8617,
+    "depth": 17.4578,
+    "min": [
+     -7.1434,
+     -2.82,
+     -11.8578
+    ],
+    "max": [
+     7.1434,
+     1.0417,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      0.0,
+      -2.441,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.5417,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      5.694,
+      0.0,
+      -0.7496
+     ],
+     "yaw_deg": 15.0
+    },
+    "snap_start": {
+     "position": [
+      -5.694,
+      0.0,
+      -0.7496
+     ],
+     "yaw_deg": -15.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 22,
+    "polygon": [
+     [
+      -6.8328,
+      3.5004
+     ],
+     [
+      -5.4889,
+      3.8231
+     ],
+     [
+      -4.1299,
+      4.075
+     ],
+     [
+      -2.7596,
+      4.2554
+     ],
+     [
+      -1.3817,
+      4.3638
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      1.3817,
+      4.3638
+     ],
+     [
+      2.7596,
+      4.2554
+     ],
+     [
+      4.1299,
+      4.075
+     ],
+     [
+      5.4889,
+      3.8231
+     ],
+     [
+      6.8328,
+      3.5004
+     ],
+     [
+      4.5035,
+      -5.1929
+     ],
+     [
+      3.6177,
+      -4.9802
+     ],
+     [
+      2.722,
+      -4.8142
+     ],
+     [
+      1.8188,
+      -4.6953
+     ],
+     [
+      0.9106,
+      -4.6238
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -0.9106,
+      -4.6238
+     ],
+     [
+      -1.8188,
+      -4.6953
+     ],
+     [
+      -2.722,
+      -4.8142
+     ],
+     [
+      -3.6177,
+      -4.9802
+     ],
+     [
+      -4.5035,
+      -5.1929
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 640,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": 1.6,
+     "sole_gap_max_mm": 13.7
+    }
+   ],
+   "sha256": "dbe999fd4ae1531d938e0d7ada02780a5200eef69995dd47c5c58af999cbab48"
+  },
+  {
+   "file": "models/ditch_corner_silted.glb",
+   "family": "ditch_corner",
+   "state": "silted",
+   "content": "30 deg bend, silted profile. Host mask.",
+   "in_brief_table": true,
+   "triangles": 640,
+   "vertices": 426,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.2868,
+    "height": 0.798,
+    "depth": 17.4578,
+    "min": [
+     -7.1434,
+     -0.62,
+     -11.8578
+    ],
+    "max": [
+     7.1434,
+     0.178,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      0.0,
+      -0.2544,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.678,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      5.694,
+      0.0,
+      -0.7496
+     ],
+     "yaw_deg": 15.0
+    },
+    "snap_start": {
+     "position": [
+      -5.694,
+      0.0,
+      -0.7496
+     ],
+     "yaw_deg": -15.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 22,
+    "polygon": [
+     [
+      -6.8328,
+      3.5004
+     ],
+     [
+      -5.4889,
+      3.8231
+     ],
+     [
+      -4.1299,
+      4.075
+     ],
+     [
+      -2.7596,
+      4.2554
+     ],
+     [
+      -1.3817,
+      4.3638
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      1.3817,
+      4.3638
+     ],
+     [
+      2.7596,
+      4.2554
+     ],
+     [
+      4.1299,
+      4.075
+     ],
+     [
+      5.4889,
+      3.8231
+     ],
+     [
+      6.8328,
+      3.5004
+     ],
+     [
+      4.5035,
+      -5.1929
+     ],
+     [
+      3.6177,
+      -4.9802
+     ],
+     [
+      2.722,
+      -4.8142
+     ],
+     [
+      1.8188,
+      -4.6953
+     ],
+     [
+      0.9106,
+      -4.6238
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -0.9106,
+      -4.6238
+     ],
+     [
+      -1.8188,
+      -4.6953
+     ],
+     [
+      -2.722,
+      -4.8142
+     ],
+     [
+      -3.6177,
+      -4.9802
+     ],
+     [
+      -4.5035,
+      -5.1929
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 640,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -1.8,
+     "sole_gap_max_mm": 9.8
+    }
+   ],
+   "sha256": "eb05e74d71da998a91541b9602693a7ee9e9ca6d69574f6c2186c9343734ccca"
+  },
+  {
+   "file": "models/ditch_corner_silting.glb",
+   "family": "ditch_corner",
+   "state": "silting",
+   "content": "30 deg bend, silting profile. Host mask.",
+   "in_brief_table": true,
+   "triangles": 640,
+   "vertices": 426,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.2868,
+    "height": 2.0787,
+    "depth": 17.4578,
+    "min": [
+     -7.1434,
+     -1.52,
+     -11.8578
+    ],
+    "max": [
+     7.1434,
+     0.5587,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      0.0,
+      -1.1489,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.0587,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      5.694,
+      0.0,
+      -0.7496
+     ],
+     "yaw_deg": 15.0
+    },
+    "snap_start": {
+     "position": [
+      -5.694,
+      0.0,
+      -0.7496
+     ],
+     "yaw_deg": -15.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 22,
+    "polygon": [
+     [
+      -6.8328,
+      3.5004
+     ],
+     [
+      -5.4889,
+      3.8231
+     ],
+     [
+      -4.1299,
+      4.075
+     ],
+     [
+      -2.7596,
+      4.2554
+     ],
+     [
+      -1.3817,
+      4.3638
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      1.3817,
+      4.3638
+     ],
+     [
+      2.7596,
+      4.2554
+     ],
+     [
+      4.1299,
+      4.075
+     ],
+     [
+      5.4889,
+      3.8231
+     ],
+     [
+      6.8328,
+      3.5004
+     ],
+     [
+      4.5035,
+      -5.1929
+     ],
+     [
+      3.6177,
+      -4.9802
+     ],
+     [
+      2.722,
+      -4.8142
+     ],
+     [
+      1.8188,
+      -4.6953
+     ],
+     [
+      0.9106,
+      -4.6238
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -0.9106,
+      -4.6238
+     ],
+     [
+      -1.8188,
+      -4.6953
+     ],
+     [
+      -2.722,
+      -4.8142
+     ],
+     [
+      -3.6177,
+      -4.9802
+     ],
+     [
+      -4.5035,
+      -5.1929
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 640,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": 1.1,
+     "sole_gap_max_mm": 12.9
+    }
+   ],
+   "sha256": "60a833b646419d84ad09c76cb9181e4244347058a8b810c23be642fc0ed6eb11"
+  },
+  {
+   "file": "models/ditch_entrance_gap_open.glb",
+   "family": "ditch_entrance_gap",
+   "state": "open",
+   "content": "16 m causeway piece: rounded ditch terminals leave a 4.8 m undug causeway, bank gap ~5.6 m, trodden path over the causeway. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1396,
+   "vertices": 846,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 16.0,
+    "height": 3.8043,
+    "depth": 17.1,
+    "min": [
+     -8.0,
+     -2.82,
+     -11.5
+    ],
+    "max": [
+     8.0,
+     0.9843,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "causeway_mid": {
+     "position": [
+      0.0,
+      0.0438,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      -6.5,
+      -2.47,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.4843,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      8,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -8,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 50,
+    "polygon": [
+     [
+      -8.0,
+      4.4
+     ],
+     [
+      -7.0,
+      4.4
+     ],
+     [
+      -6.0,
+      4.4
+     ],
+     [
+      -4.9,
+      4.4
+     ],
+     [
+      -4.5,
+      4.4
+     ],
+     [
+      -4.1,
+      4.4
+     ],
+     [
+      -3.7,
+      4.4
+     ],
+     [
+      -3.3,
+      4.4
+     ],
+     [
+      -2.9,
+      4.4
+     ],
+     [
+      -2.55,
+      4.4
+     ],
+     [
+      -1.8,
+      4.4
+     ],
+     [
+      -0.9,
+      4.4
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      0.9,
+      4.4
+     ],
+     [
+      1.8,
+      4.4
+     ],
+     [
+      2.55,
+      4.4
+     ],
+     [
+      2.9,
+      4.4
+     ],
+     [
+      3.3,
+      4.4
+     ],
+     [
+      3.7,
+      4.4
+     ],
+     [
+      4.1,
+      4.4
+     ],
+     [
+      4.5,
+      4.4
+     ],
+     [
+      4.9,
+      4.4
+     ],
+     [
+      6.0,
+      4.4
+     ],
+     [
+      7.0,
+      4.4
+     ],
+     [
+      8.0,
+      4.4
+     ],
+     [
+      8.0,
+      -4.6
+     ],
+     [
+      7.0,
+      -4.6
+     ],
+     [
+      6.0,
+      -4.6
+     ],
+     [
+      4.9,
+      -4.6
+     ],
+     [
+      4.5,
+      -4.6
+     ],
+     [
+      4.1,
+      -4.6
+     ],
+     [
+      3.7,
+      -4.6
+     ],
+     [
+      3.3,
+      -4.6
+     ],
+     [
+      2.9,
+      -4.6
+     ],
+     [
+      2.55,
+      -4.6
+     ],
+     [
+      1.8,
+      -4.6
+     ],
+     [
+      0.9,
+      -4.6
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -0.9,
+      -4.6
+     ],
+     [
+      -1.8,
+      -4.6
+     ],
+     [
+      -2.55,
+      -4.6
+     ],
+     [
+      -2.9,
+      -4.6
+     ],
+     [
+      -3.3,
+      -4.6
+     ],
+     [
+      -3.7,
+      -4.6
+     ],
+     [
+      -4.1,
+      -4.6
+     ],
+     [
+      -4.5,
+      -4.6
+     ],
+     [
+      -4.9,
+      -4.6
+     ],
+     [
+      -6.0,
+      -4.6
+     ],
+     [
+      -7.0,
+      -4.6
+     ],
+     [
+      -8.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1396,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "causeway_mid",
+     "sole_gap_min_mm": 0.5,
+     "sole_gap_max_mm": 12.0
+    },
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": 0.5,
+     "sole_gap_max_mm": 10.4
+    }
+   ],
+   "sha256": "e4510aea176099e933566e4760e195e868909dbd5def8c5be56de46e56d23523"
+  },
+  {
+   "file": "models/ditch_entrance_gap_silted.glb",
+   "family": "ditch_entrance_gap",
+   "state": "silted",
+   "content": "Causeway piece, silted profile. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1396,
+   "vertices": 846,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 16.0,
+    "height": 0.7874,
+    "depth": 17.1,
+    "min": [
+     -8.0,
+     -0.62,
+     -11.5
+    ],
+    "max": [
+     8.0,
+     0.1674,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "causeway_mid": {
+     "position": [
+      0.0,
+      0.0438,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      -6.5,
+      -0.27,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.6674,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      8,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -8,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 50,
+    "polygon": [
+     [
+      -8.0,
+      4.4
+     ],
+     [
+      -7.0,
+      4.4
+     ],
+     [
+      -6.0,
+      4.4
+     ],
+     [
+      -4.9,
+      4.4
+     ],
+     [
+      -4.5,
+      4.4
+     ],
+     [
+      -4.1,
+      4.4
+     ],
+     [
+      -3.7,
+      4.4
+     ],
+     [
+      -3.3,
+      4.4
+     ],
+     [
+      -2.9,
+      4.4
+     ],
+     [
+      -2.55,
+      4.4
+     ],
+     [
+      -1.8,
+      4.4
+     ],
+     [
+      -0.9,
+      4.4
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      0.9,
+      4.4
+     ],
+     [
+      1.8,
+      4.4
+     ],
+     [
+      2.55,
+      4.4
+     ],
+     [
+      2.9,
+      4.4
+     ],
+     [
+      3.3,
+      4.4
+     ],
+     [
+      3.7,
+      4.4
+     ],
+     [
+      4.1,
+      4.4
+     ],
+     [
+      4.5,
+      4.4
+     ],
+     [
+      4.9,
+      4.4
+     ],
+     [
+      6.0,
+      4.4
+     ],
+     [
+      7.0,
+      4.4
+     ],
+     [
+      8.0,
+      4.4
+     ],
+     [
+      8.0,
+      -4.6
+     ],
+     [
+      7.0,
+      -4.6
+     ],
+     [
+      6.0,
+      -4.6
+     ],
+     [
+      4.9,
+      -4.6
+     ],
+     [
+      4.5,
+      -4.6
+     ],
+     [
+      4.1,
+      -4.6
+     ],
+     [
+      3.7,
+      -4.6
+     ],
+     [
+      3.3,
+      -4.6
+     ],
+     [
+      2.9,
+      -4.6
+     ],
+     [
+      2.55,
+      -4.6
+     ],
+     [
+      1.8,
+      -4.6
+     ],
+     [
+      0.9,
+      -4.6
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -0.9,
+      -4.6
+     ],
+     [
+      -1.8,
+      -4.6
+     ],
+     [
+      -2.55,
+      -4.6
+     ],
+     [
+      -2.9,
+      -4.6
+     ],
+     [
+      -3.3,
+      -4.6
+     ],
+     [
+      -3.7,
+      -4.6
+     ],
+     [
+      -4.1,
+      -4.6
+     ],
+     [
+      -4.5,
+      -4.6
+     ],
+     [
+      -4.9,
+      -4.6
+     ],
+     [
+      -6.0,
+      -4.6
+     ],
+     [
+      -7.0,
+      -4.6
+     ],
+     [
+      -8.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1396,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "causeway_mid",
+     "sole_gap_min_mm": 0.5,
+     "sole_gap_max_mm": 12.0
+    },
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -2.8,
+     "sole_gap_max_mm": 8.1
+    }
+   ],
+   "sha256": "606421fa5140615177b968bdbb815fa4814d06863e6aa5bd252fc702d5bda9d0"
+  },
+  {
+   "file": "models/ditch_entrance_gap_silting.glb",
+   "family": "ditch_entrance_gap",
+   "state": "silting",
+   "content": "Causeway piece, silting profile. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1396,
+   "vertices": 846,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 16.0,
+    "height": 2.0473,
+    "depth": 17.1,
+    "min": [
+     -8.0,
+     -1.52,
+     -11.5
+    ],
+    "max": [
+     8.0,
+     0.5273,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "causeway_mid": {
+     "position": [
+      0.0,
+      0.0438,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      -6.5,
+      -1.17,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.0273,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      8,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -8,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 50,
+    "polygon": [
+     [
+      -8.0,
+      4.4
+     ],
+     [
+      -7.0,
+      4.4
+     ],
+     [
+      -6.0,
+      4.4
+     ],
+     [
+      -4.9,
+      4.4
+     ],
+     [
+      -4.5,
+      4.4
+     ],
+     [
+      -4.1,
+      4.4
+     ],
+     [
+      -3.7,
+      4.4
+     ],
+     [
+      -3.3,
+      4.4
+     ],
+     [
+      -2.9,
+      4.4
+     ],
+     [
+      -2.55,
+      4.4
+     ],
+     [
+      -1.8,
+      4.4
+     ],
+     [
+      -0.9,
+      4.4
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      0.9,
+      4.4
+     ],
+     [
+      1.8,
+      4.4
+     ],
+     [
+      2.55,
+      4.4
+     ],
+     [
+      2.9,
+      4.4
+     ],
+     [
+      3.3,
+      4.4
+     ],
+     [
+      3.7,
+      4.4
+     ],
+     [
+      4.1,
+      4.4
+     ],
+     [
+      4.5,
+      4.4
+     ],
+     [
+      4.9,
+      4.4
+     ],
+     [
+      6.0,
+      4.4
+     ],
+     [
+      7.0,
+      4.4
+     ],
+     [
+      8.0,
+      4.4
+     ],
+     [
+      8.0,
+      -4.6
+     ],
+     [
+      7.0,
+      -4.6
+     ],
+     [
+      6.0,
+      -4.6
+     ],
+     [
+      4.9,
+      -4.6
+     ],
+     [
+      4.5,
+      -4.6
+     ],
+     [
+      4.1,
+      -4.6
+     ],
+     [
+      3.7,
+      -4.6
+     ],
+     [
+      3.3,
+      -4.6
+     ],
+     [
+      2.9,
+      -4.6
+     ],
+     [
+      2.55,
+      -4.6
+     ],
+     [
+      1.8,
+      -4.6
+     ],
+     [
+      0.9,
+      -4.6
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -0.9,
+      -4.6
+     ],
+     [
+      -1.8,
+      -4.6
+     ],
+     [
+      -2.55,
+      -4.6
+     ],
+     [
+      -2.9,
+      -4.6
+     ],
+     [
+      -3.3,
+      -4.6
+     ],
+     [
+      -3.7,
+      -4.6
+     ],
+     [
+      -4.1,
+      -4.6
+     ],
+     [
+      -4.5,
+      -4.6
+     ],
+     [
+      -4.9,
+      -4.6
+     ],
+     [
+      -6.0,
+      -4.6
+     ],
+     [
+      -7.0,
+      -4.6
+     ],
+     [
+      -8.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1396,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "causeway_mid",
+     "sole_gap_min_mm": 0.5,
+     "sole_gap_max_mm": 12.0
+    },
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": 0.4,
+     "sole_gap_max_mm": 10.3
+    }
+   ],
+   "sha256": "b3e7adb48e8221adfdd900525f45586ad69bf66061b56302ddace250547fb591"
+  },
+  {
+   "file": "models/ditch_segment_open.glb",
+   "family": "ditch_segment",
+   "state": "open",
+   "content": "20 m enclosure ditch, open V profile 5 m wide x 2.5 m deep (flat 0.7 m floor) cut in loess; fresh 0.95 m upcast inner bank (-Z). Host mask.",
+   "in_brief_table": true,
+   "triangles": 964,
+   "vertices": 606,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 3.8617,
+    "depth": 17.1,
+    "min": [
+     -10.0,
+     -2.82,
+     -11.5
+    ],
+    "max": [
+     10.0,
+     1.0417,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      0.0,
+      -2.441,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.5417,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 34,
+    "polygon": [
+     [
+      -10.0,
+      4.4
+     ],
+     [
+      -8.75,
+      4.4
+     ],
+     [
+      -7.5,
+      4.4
+     ],
+     [
+      -6.25,
+      4.4
+     ],
+     [
+      -5.0,
+      4.4
+     ],
+     [
+      -3.75,
+      4.4
+     ],
+     [
+      -2.5,
+      4.4
+     ],
+     [
+      -1.25,
+      4.4
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      1.25,
+      4.4
+     ],
+     [
+      2.5,
+      4.4
+     ],
+     [
+      3.75,
+      4.4
+     ],
+     [
+      5.0,
+      4.4
+     ],
+     [
+      6.25,
+      4.4
+     ],
+     [
+      7.5,
+      4.4
+     ],
+     [
+      8.75,
+      4.4
+     ],
+     [
+      10.0,
+      4.4
+     ],
+     [
+      10.0,
+      -4.6
+     ],
+     [
+      8.75,
+      -4.6
+     ],
+     [
+      7.5,
+      -4.6
+     ],
+     [
+      6.25,
+      -4.6
+     ],
+     [
+      5.0,
+      -4.6
+     ],
+     [
+      3.75,
+      -4.6
+     ],
+     [
+      2.5,
+      -4.6
+     ],
+     [
+      1.25,
+      -4.6
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -1.25,
+      -4.6
+     ],
+     [
+      -2.5,
+      -4.6
+     ],
+     [
+      -3.75,
+      -4.6
+     ],
+     [
+      -5.0,
+      -4.6
+     ],
+     [
+      -6.25,
+      -4.6
+     ],
+     [
+      -7.5,
+      -4.6
+     ],
+     [
+      -8.75,
+      -4.6
+     ],
+     [
+      -10.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 964,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": 1.6,
+     "sole_gap_max_mm": 13.7
+    }
+   ],
+   "sha256": "cc6bdaa309890084905da7df11cc1d0c9441bc67e2fdb2e53c719edc747424ee"
+  },
+  {
+   "file": "models/ditch_segment_silted.glb",
+   "family": "ditch_segment",
+   "state": "silted",
+   "content": "Silted ditch: shallow lush green hollow ~6.8 m wide, 0.3 m deep; bank a 0.14 m swell. Host mask.",
+   "in_brief_table": true,
+   "triangles": 964,
+   "vertices": 606,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 0.7988,
+    "depth": 17.1,
+    "min": [
+     -10.0,
+     -0.62,
+     -11.5
+    ],
+    "max": [
+     10.0,
+     0.1788,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      0.0,
+      -0.2544,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.6788,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 34,
+    "polygon": [
+     [
+      -10.0,
+      4.4
+     ],
+     [
+      -8.75,
+      4.4
+     ],
+     [
+      -7.5,
+      4.4
+     ],
+     [
+      -6.25,
+      4.4
+     ],
+     [
+      -5.0,
+      4.4
+     ],
+     [
+      -3.75,
+      4.4
+     ],
+     [
+      -2.5,
+      4.4
+     ],
+     [
+      -1.25,
+      4.4
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      1.25,
+      4.4
+     ],
+     [
+      2.5,
+      4.4
+     ],
+     [
+      3.75,
+      4.4
+     ],
+     [
+      5.0,
+      4.4
+     ],
+     [
+      6.25,
+      4.4
+     ],
+     [
+      7.5,
+      4.4
+     ],
+     [
+      8.75,
+      4.4
+     ],
+     [
+      10.0,
+      4.4
+     ],
+     [
+      10.0,
+      -4.6
+     ],
+     [
+      8.75,
+      -4.6
+     ],
+     [
+      7.5,
+      -4.6
+     ],
+     [
+      6.25,
+      -4.6
+     ],
+     [
+      5.0,
+      -4.6
+     ],
+     [
+      3.75,
+      -4.6
+     ],
+     [
+      2.5,
+      -4.6
+     ],
+     [
+      1.25,
+      -4.6
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -1.25,
+      -4.6
+     ],
+     [
+      -2.5,
+      -4.6
+     ],
+     [
+      -3.75,
+      -4.6
+     ],
+     [
+      -5.0,
+      -4.6
+     ],
+     [
+      -6.25,
+      -4.6
+     ],
+     [
+      -7.5,
+      -4.6
+     ],
+     [
+      -8.75,
+      -4.6
+     ],
+     [
+      -10.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 964,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -1.7,
+     "sole_gap_max_mm": 9.8
+    }
+   ],
+   "sha256": "28d46ef0ea98b4f9ab8f34ceb8cd5d00df43bfcb9a45944489cc008449731c2a"
+  },
+  {
+   "file": "models/ditch_segment_silting.glb",
+   "family": "ditch_segment",
+   "state": "silting",
+   "content": "Same ditch half silted: rounded U 6 m wide, 1.2 m deep, damp silty floor greening over, slumped 0.5 m bank. Host mask.",
+   "in_brief_table": true,
+   "triangles": 964,
+   "vertices": 606,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 2.0787,
+    "depth": 17.1,
+    "min": [
+     -10.0,
+     -1.52,
+     -11.5
+    ],
+    "max": [
+     10.0,
+     0.5587,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      0.0,
+      -1.1489,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.0587,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 34,
+    "polygon": [
+     [
+      -10.0,
+      4.4
+     ],
+     [
+      -8.75,
+      4.4
+     ],
+     [
+      -7.5,
+      4.4
+     ],
+     [
+      -6.25,
+      4.4
+     ],
+     [
+      -5.0,
+      4.4
+     ],
+     [
+      -3.75,
+      4.4
+     ],
+     [
+      -2.5,
+      4.4
+     ],
+     [
+      -1.25,
+      4.4
+     ],
+     [
+      0.0,
+      4.4
+     ],
+     [
+      1.25,
+      4.4
+     ],
+     [
+      2.5,
+      4.4
+     ],
+     [
+      3.75,
+      4.4
+     ],
+     [
+      5.0,
+      4.4
+     ],
+     [
+      6.25,
+      4.4
+     ],
+     [
+      7.5,
+      4.4
+     ],
+     [
+      8.75,
+      4.4
+     ],
+     [
+      10.0,
+      4.4
+     ],
+     [
+      10.0,
+      -4.6
+     ],
+     [
+      8.75,
+      -4.6
+     ],
+     [
+      7.5,
+      -4.6
+     ],
+     [
+      6.25,
+      -4.6
+     ],
+     [
+      5.0,
+      -4.6
+     ],
+     [
+      3.75,
+      -4.6
+     ],
+     [
+      2.5,
+      -4.6
+     ],
+     [
+      1.25,
+      -4.6
+     ],
+     [
+      0.0,
+      -4.6
+     ],
+     [
+      -1.25,
+      -4.6
+     ],
+     [
+      -2.5,
+      -4.6
+     ],
+     [
+      -3.75,
+      -4.6
+     ],
+     [
+      -5.0,
+      -4.6
+     ],
+     [
+      -6.25,
+      -4.6
+     ],
+     [
+      -7.5,
+      -4.6
+     ],
+     [
+      -8.75,
+      -4.6
+     ],
+     [
+      -10.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 964,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": 1.1,
+     "sole_gap_max_mm": 12.9
+    }
+   ],
+   "sha256": "b8e1124e970b35b18d3c7401c3f40f5595a8b5e58a1987fefa2fc222bc45d1d3"
+  },
+  {
+   "file": "models/ditch_terminal_end_open.glb",
+   "family": "ditch_terminal",
+   "state": "open",
+   "content": "EXTRA (not in the brief table): 8 m chain-end cap; ditch from snap_start (x=-4) runs out in a rounded terminal at x=+1. Host mask.",
+   "in_brief_table": false,
+   "triangles": 856,
+   "vertices": 546,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 3.8383,
+    "depth": 17.1,
+    "min": [
+     -4.0,
+     -2.82,
+     -11.5
+    ],
+    "max": [
+     4.0,
+     1.0183,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      -3.0,
+      -2.47,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.5183,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -4,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "terminal_tip": {
+     "position": [
+      1.0,
+      0.0293,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 26,
+    "polygon": [
+     [
+      -4.0,
+      4.4
+     ],
+     [
+      -3.2,
+      4.4
+     ],
+     [
+      -2.5,
+      4.4
+     ],
+     [
+      -1.9,
+      4.4
+     ],
+     [
+      -1.4,
+      4.4
+     ],
+     [
+      -1.0,
+      4.4
+     ],
+     [
+      -0.6,
+      4.4
+     ],
+     [
+      -0.2,
+      4.4
+     ],
+     [
+      0.2,
+      4.4
+     ],
+     [
+      0.6,
+      4.4
+     ],
+     [
+      1.0,
+      4.4
+     ],
+     [
+      1.6,
+      4.4
+     ],
+     [
+      2.4,
+      4.4
+     ],
+     [
+      2.4,
+      -4.6
+     ],
+     [
+      1.6,
+      -4.6
+     ],
+     [
+      1.0,
+      -4.6
+     ],
+     [
+      0.6,
+      -4.6
+     ],
+     [
+      0.2,
+      -4.6
+     ],
+     [
+      -0.2,
+      -4.6
+     ],
+     [
+      -0.6,
+      -4.6
+     ],
+     [
+      -1.0,
+      -4.6
+     ],
+     [
+      -1.4,
+      -4.6
+     ],
+     [
+      -1.9,
+      -4.6
+     ],
+     [
+      -2.5,
+      -4.6
+     ],
+     [
+      -3.2,
+      -4.6
+     ],
+     [
+      -4.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 856,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -0.0,
+     "sole_gap_max_mm": 9.7
+    }
+   ],
+   "sha256": "01cc5abe0282ce43d2eb29aa81376a79b6c9501b72a761e4d77dc2412484bfde"
+  },
+  {
+   "file": "models/ditch_terminal_end_silted.glb",
+   "family": "ditch_terminal",
+   "state": "silted",
+   "content": "EXTRA chain-end cap, silted profile.",
+   "in_brief_table": false,
+   "triangles": 856,
+   "vertices": 546,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 0.7938,
+    "depth": 17.1,
+    "min": [
+     -4.0,
+     -0.62,
+     -11.5
+    ],
+    "max": [
+     4.0,
+     0.1738,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      -3.0,
+      -0.27,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.6738,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -4,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "terminal_tip": {
+     "position": [
+      1.0,
+      0.0293,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 26,
+    "polygon": [
+     [
+      -4.0,
+      4.4
+     ],
+     [
+      -3.2,
+      4.4
+     ],
+     [
+      -2.5,
+      4.4
+     ],
+     [
+      -1.9,
+      4.4
+     ],
+     [
+      -1.4,
+      4.4
+     ],
+     [
+      -1.0,
+      4.4
+     ],
+     [
+      -0.6,
+      4.4
+     ],
+     [
+      -0.2,
+      4.4
+     ],
+     [
+      0.2,
+      4.4
+     ],
+     [
+      0.6,
+      4.4
+     ],
+     [
+      1.0,
+      4.4
+     ],
+     [
+      1.6,
+      4.4
+     ],
+     [
+      2.4,
+      4.4
+     ],
+     [
+      2.4,
+      -4.6
+     ],
+     [
+      1.6,
+      -4.6
+     ],
+     [
+      1.0,
+      -4.6
+     ],
+     [
+      0.6,
+      -4.6
+     ],
+     [
+      0.2,
+      -4.6
+     ],
+     [
+      -0.2,
+      -4.6
+     ],
+     [
+      -0.6,
+      -4.6
+     ],
+     [
+      -1.0,
+      -4.6
+     ],
+     [
+      -1.4,
+      -4.6
+     ],
+     [
+      -1.9,
+      -4.6
+     ],
+     [
+      -2.5,
+      -4.6
+     ],
+     [
+      -3.2,
+      -4.6
+     ],
+     [
+      -4.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 856,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -3.2,
+     "sole_gap_max_mm": 7.5
+    }
+   ],
+   "sha256": "2c4cc5e148496eb44249e8f63da086443b488e07fcb64438eac6e6fe2547907d"
+  },
+  {
+   "file": "models/ditch_terminal_end_silting.glb",
+   "family": "ditch_terminal",
+   "state": "silting",
+   "content": "EXTRA chain-end cap, silting profile.",
+   "in_brief_table": false,
+   "triangles": 856,
+   "vertices": 546,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 2.0661,
+    "depth": 17.1,
+    "min": [
+     -4.0,
+     -1.52,
+     -11.5
+    ],
+    "max": [
+     4.0,
+     0.5461,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      -3.0,
+      -1.17,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.0461,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -4,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "terminal_tip": {
+     "position": [
+      1.0,
+      0.0293,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 26,
+    "polygon": [
+     [
+      -4.0,
+      4.4
+     ],
+     [
+      -3.2,
+      4.4
+     ],
+     [
+      -2.5,
+      4.4
+     ],
+     [
+      -1.9,
+      4.4
+     ],
+     [
+      -1.4,
+      4.4
+     ],
+     [
+      -1.0,
+      4.4
+     ],
+     [
+      -0.6,
+      4.4
+     ],
+     [
+      -0.2,
+      4.4
+     ],
+     [
+      0.2,
+      4.4
+     ],
+     [
+      0.6,
+      4.4
+     ],
+     [
+      1.0,
+      4.4
+     ],
+     [
+      1.6,
+      4.4
+     ],
+     [
+      2.4,
+      4.4
+     ],
+     [
+      2.4,
+      -4.6
+     ],
+     [
+      1.6,
+      -4.6
+     ],
+     [
+      1.0,
+      -4.6
+     ],
+     [
+      0.6,
+      -4.6
+     ],
+     [
+      0.2,
+      -4.6
+     ],
+     [
+      -0.2,
+      -4.6
+     ],
+     [
+      -0.6,
+      -4.6
+     ],
+     [
+      -1.0,
+      -4.6
+     ],
+     [
+      -1.4,
+      -4.6
+     ],
+     [
+      -1.9,
+      -4.6
+     ],
+     [
+      -2.5,
+      -4.6
+     ],
+     [
+      -3.2,
+      -4.6
+     ],
+     [
+      -4.0,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 856,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -0.0,
+     "sole_gap_max_mm": 9.7
+    }
+   ],
+   "sha256": "ed2d4dd84e7772ec300384929f020f3239abdb20ad558b91c939018d3b5fc35a"
+  },
+  {
+   "file": "models/ditch_terminal_start_open.glb",
+   "family": "ditch_terminal",
+   "state": "open",
+   "content": "EXTRA chain-start cap (mirror along X of terminal_end; bank stays on -Z); ditch starts at x=-1 and leaves at snap_end (x=+4). Host mask.",
+   "in_brief_table": false,
+   "triangles": 856,
+   "vertices": 546,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 3.831,
+    "depth": 17.1,
+    "min": [
+     -4.0,
+     -2.82,
+     -11.5
+    ],
+    "max": [
+     4.0,
+     1.011,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      3.0,
+      -2.47,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.511,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      4,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "terminal_tip": {
+     "position": [
+      -1.0,
+      0.0352,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 26,
+    "polygon": [
+     [
+      -2.4,
+      4.4
+     ],
+     [
+      -1.6,
+      4.4
+     ],
+     [
+      -1.0,
+      4.4
+     ],
+     [
+      -0.6,
+      4.4
+     ],
+     [
+      -0.2,
+      4.4
+     ],
+     [
+      0.2,
+      4.4
+     ],
+     [
+      0.6,
+      4.4
+     ],
+     [
+      1.0,
+      4.4
+     ],
+     [
+      1.4,
+      4.4
+     ],
+     [
+      1.9,
+      4.4
+     ],
+     [
+      2.5,
+      4.4
+     ],
+     [
+      3.2,
+      4.4
+     ],
+     [
+      4.0,
+      4.4
+     ],
+     [
+      4.0,
+      -4.6
+     ],
+     [
+      3.2,
+      -4.6
+     ],
+     [
+      2.5,
+      -4.6
+     ],
+     [
+      1.9,
+      -4.6
+     ],
+     [
+      1.4,
+      -4.6
+     ],
+     [
+      1.0,
+      -4.6
+     ],
+     [
+      0.6,
+      -4.6
+     ],
+     [
+      0.2,
+      -4.6
+     ],
+     [
+      -0.2,
+      -4.6
+     ],
+     [
+      -0.6,
+      -4.6
+     ],
+     [
+      -1.0,
+      -4.6
+     ],
+     [
+      -1.6,
+      -4.6
+     ],
+     [
+      -2.4,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 856,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -0.0,
+     "sole_gap_max_mm": 9.7
+    }
+   ],
+   "sha256": "54bd323eb2dea4293f7b2ab657d097eeb4765b70bb5bc1ac2ec1eb76860deb65"
+  },
+  {
+   "file": "models/ditch_terminal_start_silted.glb",
+   "family": "ditch_terminal",
+   "state": "silted",
+   "content": "EXTRA chain-start cap, silted profile.",
+   "in_brief_table": false,
+   "triangles": 856,
+   "vertices": 546,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 0.7927,
+    "depth": 17.1,
+    "min": [
+     -4.0,
+     -0.62,
+     -11.5
+    ],
+    "max": [
+     4.0,
+     0.1727,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      3.0,
+      -0.27,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.6727,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      4,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "terminal_tip": {
+     "position": [
+      -1.0,
+      0.0352,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 26,
+    "polygon": [
+     [
+      -2.4,
+      4.4
+     ],
+     [
+      -1.6,
+      4.4
+     ],
+     [
+      -1.0,
+      4.4
+     ],
+     [
+      -0.6,
+      4.4
+     ],
+     [
+      -0.2,
+      4.4
+     ],
+     [
+      0.2,
+      4.4
+     ],
+     [
+      0.6,
+      4.4
+     ],
+     [
+      1.0,
+      4.4
+     ],
+     [
+      1.4,
+      4.4
+     ],
+     [
+      1.9,
+      4.4
+     ],
+     [
+      2.5,
+      4.4
+     ],
+     [
+      3.2,
+      4.4
+     ],
+     [
+      4.0,
+      4.4
+     ],
+     [
+      4.0,
+      -4.6
+     ],
+     [
+      3.2,
+      -4.6
+     ],
+     [
+      2.5,
+      -4.6
+     ],
+     [
+      1.9,
+      -4.6
+     ],
+     [
+      1.4,
+      -4.6
+     ],
+     [
+      1.0,
+      -4.6
+     ],
+     [
+      0.6,
+      -4.6
+     ],
+     [
+      0.2,
+      -4.6
+     ],
+     [
+      -0.2,
+      -4.6
+     ],
+     [
+      -0.6,
+      -4.6
+     ],
+     [
+      -1.0,
+      -4.6
+     ],
+     [
+      -1.6,
+      -4.6
+     ],
+     [
+      -2.4,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 856,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -3.2,
+     "sole_gap_max_mm": 7.5
+    }
+   ],
+   "sha256": "b7f2ac9db0892097b0add7ae54aeb29e4abc18693bd9d9452309cb24ece56492"
+  },
+  {
+   "file": "models/ditch_terminal_start_silting.glb",
+   "family": "ditch_terminal",
+   "state": "silting",
+   "content": "EXTRA chain-start cap, silting profile.",
+   "in_brief_table": false,
+   "triangles": 856,
+   "vertices": 546,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 8.0,
+    "height": 2.0623,
+    "depth": 17.1,
+    "min": [
+     -4.0,
+     -1.52,
+     -11.5
+    ],
+    "max": [
+     4.0,
+     0.5423,
+     5.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ditch_floor_mid": {
+     "position": [
+      3.0,
+      -1.17,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.0423,
+      -6.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      4,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "terminal_tip": {
+     "position": [
+      -1.0,
+      0.0352,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 26,
+    "polygon": [
+     [
+      -2.4,
+      4.4
+     ],
+     [
+      -1.6,
+      4.4
+     ],
+     [
+      -1.0,
+      4.4
+     ],
+     [
+      -0.6,
+      4.4
+     ],
+     [
+      -0.2,
+      4.4
+     ],
+     [
+      0.2,
+      4.4
+     ],
+     [
+      0.6,
+      4.4
+     ],
+     [
+      1.0,
+      4.4
+     ],
+     [
+      1.4,
+      4.4
+     ],
+     [
+      1.9,
+      4.4
+     ],
+     [
+      2.5,
+      4.4
+     ],
+     [
+      3.2,
+      4.4
+     ],
+     [
+      4.0,
+      4.4
+     ],
+     [
+      4.0,
+      -4.6
+     ],
+     [
+      3.2,
+      -4.6
+     ],
+     [
+      2.5,
+      -4.6
+     ],
+     [
+      1.9,
+      -4.6
+     ],
+     [
+      1.4,
+      -4.6
+     ],
+     [
+      1.0,
+      -4.6
+     ],
+     [
+      0.6,
+      -4.6
+     ],
+     [
+      0.2,
+      -4.6
+     ],
+     [
+      -0.2,
+      -4.6
+     ],
+     [
+      -0.6,
+      -4.6
+     ],
+     [
+      -1.0,
+      -4.6
+     ],
+     [
+      -1.6,
+      -4.6
+     ],
+     [
+      -2.4,
+      -4.6
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 856,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "piece",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "ditch_floor_mid",
+     "sole_gap_min_mm": -0.0,
+     "sole_gap_max_mm": 9.7
+    }
+   ],
+   "sha256": "b3508758efdad8519226f70f55545072aed16b118fe33a9f1f3db99ba28a83d8"
+  },
+  {
+   "file": "models/field_balk.glb",
+   "family": "field_balk",
+   "state": "single",
+   "content": "40 m earth balk / lynchet 0.4 m high, long back slope (-Z), steeper front face (+Z), flat ~1.4 m grassy top. Additive.",
+   "in_brief_table": true,
+   "triangles": 388,
+   "vertices": 270,
+   "budget_triangles": 600,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 40.0,
+    "height": 0.8429,
+    "depth": 5.2,
+    "min": [
+     -20.0,
+     -0.41,
+     -2.6
+    ],
+    "max": [
+     20.0,
+     0.4329,
+     2.6
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      0.0,
+      0.4317,
+      0.3
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.4,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      20,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -20,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": null,
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 388,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "length_m",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": 0.7,
+     "sole_gap_max_mm": 12.1
+    }
+   ],
+   "sha256": "8a962ec9f3da9518744c3c70b652c5a530d6893e1ec50242a1ad9f4ec5fa7a65"
+  },
+  {
+   "file": "models/hollow_way_fresh.glb",
+   "family": "hollow_way",
+   "state": "fresh",
+   "content": "30 m path cutting 0.3 m deep, ~4.4 m wide at the top with a 1.8 m floor, gentle S meander (zero at both ends), bare trodden floor with two faint worn tracks. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1136,
+   "vertices": 701,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 30.0,
+    "height": 0.7095,
+    "depth": 9.4289,
+    "min": [
+     -15.0,
+     -0.67,
+     -4.7145
+    ],
+    "max": [
+     15.0,
+     0.0395,
+     4.7145
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.5395,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "path_floor_mid": {
+     "position": [
+      0.0,
+      -0.2804,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      15,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -15,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 50,
+    "polygon": [
+     [
+      -15.0,
+      2.8
+     ],
+     [
+      -13.7822,
+      2.8047
+     ],
+     [
+      -12.618,
+      2.8344
+     ],
+     [
+      -11.4773,
+      2.9047
+     ],
+     [
+      -10.3204,
+      3.0198
+     ],
+     [
+      -9.1098,
+      3.1705
+     ],
+     [
+      -7.8204,
+      3.3316
+     ],
+     [
+      -6.4454,
+      3.4619
+     ],
+     [
+      -5.0,
+      3.5145
+     ],
+     [
+      -3.5227,
+      3.4547
+     ],
+     [
+      -2.0648,
+      3.2791
+     ],
+     [
+      -0.6719,
+      3.0195
+     ],
+     [
+      0.6286,
+      2.7285
+     ],
+     [
+      1.8281,
+      2.4598
+     ],
+     [
+      2.9352,
+      2.2528
+     ],
+     [
+      3.9773,
+      2.1268
+     ],
+     [
+      5.0,
+      2.0855
+     ],
+     [
+      6.0546,
+      2.1244
+     ],
+     [
+      7.1796,
+      2.2316
+     ],
+     [
+      8.3902,
+      2.383
+     ],
+     [
+      9.6796,
+      2.5434
+     ],
+     [
+      11.0227,
+      2.6768
+     ],
+     [
+      12.382,
+      2.7607
+     ],
+     [
+      13.7178,
+      2.795
+     ],
+     [
+      15.0,
+      2.8
+     ],
+     [
+      15.0,
+      -2.8
+     ],
+     [
+      13.7822,
+      -2.8047
+     ],
+     [
+      12.618,
+      -2.8344
+     ],
+     [
+      11.4773,
+      -2.9047
+     ],
+     [
+      10.3204,
+      -3.0198
+     ],
+     [
+      9.1098,
+      -3.1705
+     ],
+     [
+      7.8204,
+      -3.3316
+     ],
+     [
+      6.4454,
+      -3.4619
+     ],
+     [
+      5.0,
+      -3.5145
+     ],
+     [
+      3.5227,
+      -3.4547
+     ],
+     [
+      2.0648,
+      -3.2791
+     ],
+     [
+      0.6719,
+      -3.0195
+     ],
+     [
+      -0.6286,
+      -2.7285
+     ],
+     [
+      -1.8281,
+      -2.4598
+     ],
+     [
+      -2.9352,
+      -2.2528
+     ],
+     [
+      -3.9773,
+      -2.1268
+     ],
+     [
+      -5.0,
+      -2.0855
+     ],
+     [
+      -6.0546,
+      -2.1244
+     ],
+     [
+      -7.1796,
+      -2.2316
+     ],
+     [
+      -8.3902,
+      -2.383
+     ],
+     [
+      -9.6796,
+      -2.5434
+     ],
+     [
+      -11.0227,
+      -2.6768
+     ],
+     [
+      -12.382,
+      -2.7607
+     ],
+     [
+      -13.7178,
+      -2.795
+     ],
+     [
+      -15.0,
+      -2.8
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1136,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "path_floor_mid",
+     "sole_gap_min_mm": -0.3,
+     "sole_gap_max_mm": 9.6
+    }
+   ],
+   "sha256": "c0cb9f7d6c60fa91115632c53624e04ee85f08f83dbb986d0f286385bccf9223"
+  },
+  {
+   "file": "models/hollow_way_old.glb",
+   "family": "hollow_way",
+   "state": "old",
+   "content": "30 m sunken way 1.0 m deep, ~7 m wide at the top, 2.2 m floor; grassed sides with bare slump scars. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1136,
+   "vertices": 701,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 30.0,
+    "height": 1.3794,
+    "depth": 11.8289,
+    "min": [
+     -15.0,
+     -1.34,
+     -5.9145
+    ],
+    "max": [
+     15.0,
+     0.0394,
+     5.9145
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.5394,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "path_floor_mid": {
+     "position": [
+      0.0,
+      -1.0253,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      15,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -15,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 50,
+    "polygon": [
+     [
+      -15.0,
+      4.0
+     ],
+     [
+      -13.796,
+      4.0046
+     ],
+     [
+      -12.6685,
+      4.0333
+     ],
+     [
+      -11.5747,
+      4.1007
+     ],
+     [
+      -10.4577,
+      4.2119
+     ],
+     [
+      -9.264,
+      4.3606
+     ],
+     [
+      -7.9577,
+      4.5237
+     ],
+     [
+      -6.5291,
+      4.659
+     ],
+     [
+      -5.0,
+      4.7145
+     ],
+     [
+      -3.4253,
+      4.6507
+     ],
+     [
+      -1.8782,
+      4.4645
+     ],
+     [
+      -0.4241,
+      4.1937
+     ],
+     [
+      0.898,
+      3.8979
+     ],
+     [
+      2.0759,
+      3.634
+     ],
+     [
+      3.1218,
+      3.4382
+     ],
+     [
+      4.0747,
+      3.3229
+     ],
+     [
+      5.0,
+      3.2855
+     ],
+     [
+      5.9709,
+      3.3215
+     ],
+     [
+      7.0423,
+      3.4237
+     ],
+     [
+      8.236,
+      3.5731
+     ],
+     [
+      9.5423,
+      3.7356
+     ],
+     [
+      10.9253,
+      3.8729
+     ],
+     [
+      12.3315,
+      3.9596
+     ],
+     [
+      13.704,
+      3.9949
+     ],
+     [
+      15.0,
+      4.0
+     ],
+     [
+      15.0,
+      -4.0
+     ],
+     [
+      13.796,
+      -4.0046
+     ],
+     [
+      12.6685,
+      -4.0333
+     ],
+     [
+      11.5747,
+      -4.1007
+     ],
+     [
+      10.4577,
+      -4.2119
+     ],
+     [
+      9.264,
+      -4.3606
+     ],
+     [
+      7.9577,
+      -4.5237
+     ],
+     [
+      6.5291,
+      -4.659
+     ],
+     [
+      5.0,
+      -4.7145
+     ],
+     [
+      3.4253,
+      -4.6507
+     ],
+     [
+      1.8782,
+      -4.4645
+     ],
+     [
+      0.4241,
+      -4.1937
+     ],
+     [
+      -0.898,
+      -3.8979
+     ],
+     [
+      -2.0759,
+      -3.634
+     ],
+     [
+      -3.1218,
+      -3.4382
+     ],
+     [
+      -4.0747,
+      -3.3229
+     ],
+     [
+      -5.0,
+      -3.2855
+     ],
+     [
+      -5.9709,
+      -3.3215
+     ],
+     [
+      -7.0423,
+      -3.4237
+     ],
+     [
+      -8.236,
+      -3.5731
+     ],
+     [
+      -9.5423,
+      -3.7356
+     ],
+     [
+      -10.9253,
+      -3.8729
+     ],
+     [
+      -12.3315,
+      -3.9596
+     ],
+     [
+      -13.704,
+      -3.9949
+     ],
+     [
+      -15.0,
+      -4.0
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1136,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "path_floor_mid",
+     "sole_gap_min_mm": -5.9,
+     "sole_gap_max_mm": 7.2
+    }
+   ],
+   "sha256": "c22e3f403abc52a1d4780a5a043b157418f4c3c71c7f5cb1076d948b2d1463af"
+  },
+  {
+   "file": "models/rampart_remnant_low.glb",
+   "family": "rampart_remnant",
+   "state": "low",
+   "content": "20 m rampart remnant, 0.8 m, asymmetric (steeper outer face +Z), worn flat crest with stony fill showing; 0.22 m outer ditch hollow. Host mask (hollow).",
+   "in_brief_table": true,
+   "triangles": 964,
+   "vertices": 606,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 1.4068,
+    "depth": 16.5,
+    "min": [
+     -10.0,
+     -0.54,
+     -8.0
+    ],
+    "max": [
+     10.0,
+     0.8668,
+     8.5
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      0.0,
+      0.8106,
+      -0.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      2.8668,
+      -0.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 34,
+    "polygon": [
+     [
+      -10.0,
+      7.3
+     ],
+     [
+      -8.75,
+      7.3
+     ],
+     [
+      -7.5,
+      7.3
+     ],
+     [
+      -6.25,
+      7.3
+     ],
+     [
+      -5.0,
+      7.3
+     ],
+     [
+      -3.75,
+      7.3
+     ],
+     [
+      -2.5,
+      7.3
+     ],
+     [
+      -1.25,
+      7.3
+     ],
+     [
+      0.0,
+      7.3
+     ],
+     [
+      1.25,
+      7.3
+     ],
+     [
+      2.5,
+      7.3
+     ],
+     [
+      3.75,
+      7.3
+     ],
+     [
+      5.0,
+      7.3
+     ],
+     [
+      6.25,
+      7.3
+     ],
+     [
+      7.5,
+      7.3
+     ],
+     [
+      8.75,
+      7.3
+     ],
+     [
+      10.0,
+      7.3
+     ],
+     [
+      10.0,
+      1.4
+     ],
+     [
+      8.75,
+      1.4
+     ],
+     [
+      7.5,
+      1.4
+     ],
+     [
+      6.25,
+      1.4
+     ],
+     [
+      5.0,
+      1.4
+     ],
+     [
+      3.75,
+      1.4
+     ],
+     [
+      2.5,
+      1.4
+     ],
+     [
+      1.25,
+      1.4
+     ],
+     [
+      0.0,
+      1.4
+     ],
+     [
+      -1.25,
+      1.4
+     ],
+     [
+      -2.5,
+      1.4
+     ],
+     [
+      -3.75,
+      1.4
+     ],
+     [
+      -5.0,
+      1.4
+     ],
+     [
+      -6.25,
+      1.4
+     ],
+     [
+      -7.5,
+      1.4
+     ],
+     [
+      -8.75,
+      1.4
+     ],
+     [
+      -10.0,
+      1.4
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 964,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": -2.1,
+     "sole_gap_max_mm": 10.6
+    }
+   ],
+   "sha256": "1363a5e1330965e03db7485ac701eae5f247a973611d3cbe9ab54fa1cd5115a3"
+  },
+  {
+   "file": "models/rampart_remnant_overgrown.glb",
+   "family": "rampart_remnant",
+   "state": "overgrown",
+   "content": "20 m rampart remnant, 1.5 m, turf and scrub patches with 6 opaque closed low-poly bush clumps (single-sided); 0.32 m outer ditch hollow. Host mask.",
+   "in_brief_table": true,
+   "triangles": 1216,
+   "vertices": 744,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 3.499,
+    "depth": 16.5,
+    "min": [
+     -10.0,
+     -0.6329,
+     -8.0
+    ],
+    "max": [
+     10.0,
+     2.8661,
+     8.5
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      0.0,
+      1.4899,
+      -0.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      4.8661,
+      -0.4
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_end": {
+     "position": [
+      10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "snap_start": {
+     "position": [
+      -10,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": {
+    "points": 34,
+    "polygon": [
+     [
+      -10.0,
+      7.3
+     ],
+     [
+      -8.75,
+      7.3
+     ],
+     [
+      -7.5,
+      7.3
+     ],
+     [
+      -6.25,
+      7.3
+     ],
+     [
+      -5.0,
+      7.3
+     ],
+     [
+      -3.75,
+      7.3
+     ],
+     [
+      -2.5,
+      7.3
+     ],
+     [
+      -1.25,
+      7.3
+     ],
+     [
+      0.0,
+      7.3
+     ],
+     [
+      1.25,
+      7.3
+     ],
+     [
+      2.5,
+      7.3
+     ],
+     [
+      3.75,
+      7.3
+     ],
+     [
+      5.0,
+      7.3
+     ],
+     [
+      6.25,
+      7.3
+     ],
+     [
+      7.5,
+      7.3
+     ],
+     [
+      8.75,
+      7.3
+     ],
+     [
+      10.0,
+      7.3
+     ],
+     [
+      10.0,
+      1.4
+     ],
+     [
+      8.75,
+      1.4
+     ],
+     [
+      7.5,
+      1.4
+     ],
+     [
+      6.25,
+      1.4
+     ],
+     [
+      5.0,
+      1.4
+     ],
+     [
+      3.75,
+      1.4
+     ],
+     [
+      2.5,
+      1.4
+     ],
+     [
+      1.25,
+      1.4
+     ],
+     [
+      0.0,
+      1.4
+     ],
+     [
+      -1.25,
+      1.4
+     ],
+     [
+      -2.5,
+      1.4
+     ],
+     [
+      -3.75,
+      1.4
+     ],
+     [
+      -5.0,
+      1.4
+     ],
+     [
+      -6.25,
+      1.4
+     ],
+     [
+      -7.5,
+      1.4
+     ],
+     [
+      -8.75,
+      1.4
+     ],
+     [
+      -10.0,
+      1.4
+     ]
+    ]
+   },
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1216,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "host_mask_xz",
+     "length_m",
+     "state",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": -5.2,
+     "sole_gap_max_mm": 9.7
+    }
+   ],
+   "sha256": "c8362cd0aac59351c44ef7cf71c2ec81b14c6808a764660b7b843d8c1eb466e4"
+  },
+  {
+   "file": "models/ruin_mound.glb",
+   "family": "ruin_mound",
+   "state": "single",
+   "content": "Settlement ruin mound for medieval chapters: ~12 x 9.6 m low mound (0.75 m) with the rubble wall-lines of a 9 x 5.2 m building (rotated 8 deg, door gap on +Z) and a collapsed interior hollow; nettle patches. Additive. Independent geometry (LAND-002 ruin_mound_grassed not available).",
+   "in_brief_table": true,
+   "triangles": 1432,
+   "vertices": 867,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_slots": [
+    "earthwork"
+   ],
+   "textures": [
+    {
+     "name": "earthwork_atlas",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 15.0,
+    "height": 1.2215,
+    "depth": 12.0,
+    "min": [
+     -7.5,
+     -0.41,
+     -6.0
+    ],
+    "max": [
+     7.5,
+     0.8115,
+     6.0
+    ],
+    "note": "includes the 0.35 m earth skirt/curtain below every patch edge"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "crest_point": {
+     "position": [
+      -0.5357,
+      0.5852,
+      1.6364
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      3.0852,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "host_mask_xz": null,
+   "godot_import": {
+    "meshes": 1,
+    "triangles": 1432,
+    "cull_mode": "CULL_BACK",
+    "transparency": 0,
+    "extras_keys": [
+     "note",
+     "kit"
+    ]
+   },
+   "person_contact": [
+    {
+     "anchor": "crest_point",
+     "sole_gap_min_mm": -0.1,
+     "sole_gap_max_mm": 17.1
+    }
+   ],
+   "sha256": "8e7edee55f27165c8e56aea14776896196ebfda9df9d1b776cbf88be6461a052"
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_detail": "earthwork: pbrMetallicRoughness baseColorTexture=earthwork_atlas, metallic 0, roughness 0.95, doubleSided absent(false), alphaMode OPAQUE; no vertex colours",
+ "kit_unique_textures": [
+  {
+   "name": "earthwork_atlas",
+   "file": "source/textures/earthwork_atlas.png (embedded in every GLB, byte-identical)",
+   "size": [
+    256,
+    256
+   ],
+   "format": "PNG RGB sRGB",
+   "sha256_source_png": "ad55bcce73284a0d3189f07e2140fc1859e57645f08fed4ee45e4a9334dfe500",
+   "embedded_copies_identical": true,
+   "sampler": "LINEAR / LINEAR_MIPMAP_LINEAR, CLAMP_TO_EDGE",
+   "use": "two smooth colour fields addressed by per-vertex UVs (field A: cover x soil; field B: rubble x sward/scrub)"
+  }
+ ],
+ "gltf_extensions": [],
+ "budgets": {
+  "per_model": "all 27 within the brief budget (checks/budget_report.json)",
+  "per_family_one_state_max": {
+   "barrow_long": 1672,
+   "barrow_round": 1044,
+   "ditch_corner": 640,
+   "ditch_entrance_gap": 1396,
+   "ditch_segment": 964,
+   "ditch_terminal": 856,
+   "field_balk": 388,
+   "hollow_way": 1136,
+   "rampart_remnant": 1216,
+   "ruin_mound": 1432
+  },
+  "all_states_all_glbs_triangles": 28556,
+  "repeated_instance_demo": [
+   {
+    "shot": "repeat_enclosure_loop_open",
+    "instances": 24,
+    "per_model": {
+     "ditch_corner_open": 12,
+     "ditch_entrance_gap_open": 2,
+     "ditch_segment_open": 10
+    },
+    "kit_triangles_instanced": 20112,
+    "godot_primitives_in_frame": 145678,
+    "godot_draw_calls_in_frame": 56
+   },
+   {
+    "shot": "repeat_enclosure_loop_silted",
+    "instances": 24,
+    "per_model": {
+     "ditch_corner_silted": 12,
+     "ditch_entrance_gap_silted": 2,
+     "ditch_segment_silted": 10
+    },
+    "kit_triangles_instanced": 20112,
+    "godot_primitives_in_frame": 138782,
+    "godot_draw_calls_in_frame": 56
+   }
+  ]
+ },
+ "reference_ids": [
+  "EBA-S1 p. 23 (Klucov ditch)",
+  "EBA-S2 pp. 379-380 (EBA mounds Upper Vltava/Berounka; lowland flat graves)",
+  "EBA-S5 p. 63 (Chleby grave between ditch and palisade trench)",
+  "EP-S4 (round barrows 3rd mill. BC; long barrows 4th mill. BC; abstract)",
+  "content/research/eba/README.md §2.5, §2.6, §3.5",
+  "content/research/epochs/README.md §1.1, §1.5"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+ },
+ "input_hashes": {
+  "art/briefs/eba-batch1/LAND-003.md": "b59a2ddc26ad964e20010d5fa1756476ee25befd58f02526ec22cda54db46f09",
+  "art/briefs/eba-batch1/README.md": "dc5ae3e3f1fd047d113277e6ea1116f0073757a017ab94e64520f0627404afce",
+  "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+  "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+  "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+  "content/research/eba/README.md": "95d4eb80cdf03519924507dcdf3b69abed36ed9fef5f8f128aed51e60a48a1c5",
+  "content/research/epochs/README.md": "4a0b0da2defbf0c9eda87979ef50b024db97ee07d0322bf8360a1fd8778be83b"
+ },
+ "parts_and_uncertainties": [
+  "All profiles, heights, erosion stages, colours and vegetation are R (brief); which features exist on the ridge/spur and when is F, set by each chapter's research.",
+  "EBA use (brief boundary): only a pre-existing round barrow (FEN, planned) and a silted older enclosure ditch (ENE, planned); no EBA barrow (lowland Unetice cemeteries are flat-grave cemeteries, EBA-S2 pp. 379-380).",
+  "The inner bank of the ditch family is an R choice ('inner bank or palisade trench'); a palisade line is shown only as an abstract learning-layer graphic in the Chleby still.",
+  "Corner angle (30 deg, R=22 m) is a kit design choice; three corners make a rounded 90 deg turn; corners only turn towards the inside.",
+  "Ruin mound geometry is independent of LAND-002 (not available to this job).",
+  "Test ground in previews is a flat-crest test ridge built in the preview script, not LAND-001 (LAND-001 r001 had no GLBs in the shared clone when this job ran)."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "Brief names ditch_corner.glb / ditch_entrance_gap.glb 'per state': delivered as ditch_corner_{open,silting,silted}.glb and ditch_entrance_gap_{open,silting,silted}.glb.",
+  "Extra (not requested) chain caps ditch_terminal_start_{state}.glb / ditch_terminal_end_{state}.glb so ditch chains can end cleanly.",
+  "Colour is carried by UVs into one shared smooth-field atlas instead of COLOR_0 vertex colours: Godot 4.5.1 Compatibility rendered spec-linear COLOR_0 as if sRGB (darker, oversaturated) in this job's tests.",
+  "Anchors beyond the brief list: causeway_mid (gap), terminal_tip (terminals), path_floor_mid (hollow ways), crest_point also on rampart, balk and ruin mound.",
+  "Six standard stills: front/side/back/wireframe use a hero pair (barrow_round_fresh + ditch_segment_open + 3 PERSON) without test ground so profiles read; top/isometric show all 27 GLBs."
+ ],
+ "checks": "CHECKS.md; source/export parity: regen identical=True, .blend re-export metrics equal=True"
+}

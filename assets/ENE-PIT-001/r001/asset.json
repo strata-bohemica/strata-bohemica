@@ -1,0 +1,1727 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ENE-PIT-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/eneolithic-batch1/ENE-PIT-001.md (+ README.md shared rules), Eneolithic batch 1 proposal",
+ "author": "GitHub Copilot CLI (AI 3D modelling agent) for the Bronze Bohemia project",
+ "actual_agent_model": "Claude Opus 5.5 (as assigned; self-reported)",
+ "tools": [
+  "Blender 5.2.3 LTS",
+  "4.5.1.stable.official.f62fdbde1",
+  "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "Python 3 + numpy + Pillow (atlas, checks, preview composition)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Řivnáč pits and ovens — feature types after ENE-S1; sizes reconstructed",
+ "terrain_contract": {
+  "type": "ground-cut models: feature centre at the origin, ground surface y = 0, pit/chamber extends to negative y",
+  "cuts": {
+   "silo_open": [
+    "circle",
+    1.0
+   ],
+   "silo_sealed": [
+    "circle",
+    1.0
+   ],
+   "silo_emptied": [
+    "circle",
+    1.0
+   ],
+   "silo_refuse": [
+    "circle",
+    1.0
+   ],
+   "silo_rock_sealed": [
+    "circle",
+    0.85
+   ],
+   "silo_rock_open": [
+    "circle",
+    0.85
+   ],
+   "claypit_fresh": [
+    "ellipse",
+    1.75,
+    1.25
+   ],
+   "claypit_old": [
+    "ellipse",
+    1.75,
+    1.25
+   ],
+   "oven_dome_use": [
+    "circle",
+    1.0
+   ],
+   "oven_dome_cold": [
+    "circle",
+    1.0
+   ],
+   "oven_dome_collapsed": [
+    "circle",
+    1.0
+   ],
+   "oven_firing_spill": null
+  },
+  "note": "The host cuts (or masks) one hole per spot: circle R 1.0 m (silos, ovens), circle R 0.85 m (rock-cut silos), ellipse 1.75 x 1.25 m semi-axes along X/Z (clay pits). Every ground-cut model covers its hole with surfaces at y >= 0 on the cut outline and tucks its apron edge to y = -0.03 m under the terrain, so states of one family swap at the same spot without re-cutting. oven_firing_spill is a decal mesh lying on the terrain (no cut), authored relative to the oven origin."
+ },
+ "models": [
+  {
+   "file": "models/silo_open.glb",
+   "role": "silo state 1 — open/new: fresh loess walls, mouth 1.0 m widening to 1.6 m at a flat base, 1.4 m deep, spoil ring (R sizes)",
+   "triangles": 685,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 1.6613,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -1.4,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.2613,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -1.4,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ladder_top": {
+     "position_m": [
+      1.08,
+      0.02,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.0265,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_mouth_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot": {
+     "position_m": [
+      0.0,
+      0.02,
+      0.92
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 685,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "depth_m": 1.4,
+    "mouth_width_x_m": 0.9904,
+    "mouth_width_z_m": 0.9861,
+    "base_width_x_m_at_3cm": 1.5735,
+    "base_width_z_m_at_3cm": 1.5779
+   },
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.02,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/silo_sealed.glb",
+   "role": "silo state 2 — sealed/full: wicker lid on the rim with two cross-sticks, clay seal ring, marker stone (R)",
+   "triangles": 456,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 0.2201,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -0.045,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.1751,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ladder_top": {
+     "position_m": [
+      1.08,
+      0.024,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.0273,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "marker_spot": {
+     "position_m": [
+      0.1,
+      0.0806,
+      -0.12
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_mouth_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot": {
+     "position_m": [
+      0.0,
+      0.024,
+      0.92
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 456,
+    "surfaces": 3,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": null,
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0196,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/silo_emptied.glb",
+   "role": "silo state 3 — emptied/airing: lid off and leaning on a forked stake, ladder pole standing on the base, sooted walls (R)",
+   "triangles": 885,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 2.5533,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -1.4,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     1.1533,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -1.4,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ladder_top": {
+     "position_m": [
+      1.08,
+      0.03,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "lid_rest": {
+     "position_m": [
+      -1.104,
+      0.589,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "roll_about_z_deg": -66.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.0302,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_mouth_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot": {
+     "position_m": [
+      0.0,
+      0.03,
+      0.92
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 885,
+    "surfaces": 3,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": null,
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0281,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/silo_refuse.glb",
+   "role": "silo state 4 — refuse: slumped dark fill at ~0.45 m with ash lenses, sherds, animal-bone fragments, fired daub; weeds (R; no human remains)",
+   "triangles": 675,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 0.7268,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -0.4879,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.239,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "dump_spot": {
+     "position_m": [
+      0.0,
+      -0.478,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ladder_top": {
+     "position_m": [
+      1.08,
+      0.0193,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.0218,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_mouth_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot": {
+     "position_m": [
+      0.0,
+      0.0193,
+      0.92
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 675,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": null,
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0163,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/silo_rock_sealed.glb",
+   "role": "rock-cut silo, sealed: three planks with two cleats bedded in clay-seal sausages on the rock rim, marker stone (R)",
+   "triangles": 476,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 2.5,
+    "height": 0.2258,
+    "depth": 2.5,
+    "min": [
+     -1.25,
+     -0.05,
+     -1.25
+    ],
+    "max": [
+     1.25,
+     0.1758,
+     1.25
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ladder_top": {
+     "position_m": [
+      0.85,
+      0.0093,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.0235,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "marker_spot": {
+     "position_m": [
+      -0.08,
+      0.0685,
+      0.1
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_mouth_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot": {
+     "position_m": [
+      0.0,
+      0.0093,
+      0.88
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 476,
+    "surfaces": 3,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": null,
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     0.85
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0067,
+    "apron_outer_extent_m": 1.25,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/silo_rock_open.glb",
+   "role": "rock-cut silo, open: 0.9 m mouth, 1.0 m deep, ragged rock walls (spur crown; R sizes)",
+   "triangles": 565,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.5,
+    "height": 1.0434,
+    "depth": 2.5,
+    "min": [
+     -1.25,
+     -1.0,
+     -1.25
+    ],
+    "max": [
+     1.25,
+     0.0434,
+     1.25
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0,
+      -1,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "ladder_top": {
+     "position_m": [
+      0.85,
+      0.0093,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.0262,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_mouth_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_spot": {
+     "position_m": [
+      0.0,
+      0.0093,
+      0.88
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 565,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "depth_m": 1.0,
+    "mouth_width_x_m": 0.8658,
+    "mouth_width_z_m": 0.8768,
+    "base_width_x_m_at_3cm": 0.9883,
+    "base_width_z_m_at_3cm": 0.9892
+   },
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     0.85
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0069,
+    "apron_outer_extent_m": 1.25,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/claypit_fresh.glb",
+   "role": "clay pit, freshly dug: irregular c. 3.0 x 2.0 m, 0.8 m deep, clean clay floor, lumps, digging stick (R)",
+   "triangles": 611,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 4.24,
+    "height": 1.0062,
+    "depth": 3.24,
+    "min": [
+     -2.12,
+     -0.821,
+     -1.62
+    ],
+    "max": [
+     2.12,
+     0.1851,
+     1.62
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "basket_spot": {
+     "position_m": [
+      1.8,
+      0.018,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "dig_spot": {
+     "position_m": [
+      -0.45,
+      -0.7975,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 611,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "depth_m": 0.821,
+    "rim_extent_x_m_at_y-0.03": 3.0036,
+    "rim_extent_z_m_at_y-0.03": 1.8899
+   },
+   "terrain_cut": {
+    "shape": "ellipse",
+    "params_m": [
+     1.75,
+     1.25
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.015,
+    "apron_outer_extent_m": 2.12,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/claypit_old.glb",
+   "role": "clay pit, old: half-filled (~0.4 m) with wet dark refuse fill and debris (R)",
+   "triangles": 724,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 4.24,
+    "height": 0.5017,
+    "depth": 3.24,
+    "min": [
+     -2.12,
+     -0.4234,
+     -1.62
+    ],
+    "max": [
+     2.12,
+     0.0784,
+     1.62
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "basket_spot": {
+     "position_m": [
+      1.8,
+      0.018,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "dig_spot": {
+     "position_m": [
+      -0.45,
+      -0.409,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    },
+    "dump_spot": {
+     "position_m": [
+      0.1,
+      -0.4105,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pit_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 724,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "depth_m": 0.4234,
+    "rim_extent_x_m_at_y-0.03": 3.0785,
+    "rim_extent_z_m_at_y-0.03": 1.9419
+   },
+   "terrain_cut": {
+    "shape": "ellipse",
+    "params_m": [
+     1.75,
+     1.25
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0145,
+    "apron_outer_extent_m": 2.12,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/oven_dome_use.glb",
+   "role": "outdoor dome oven, in use: Ø 1.2 m, dome 0.75 m on a chamber sunk 0.25 m, mouth +Z; ember bed (only emissive faces), fuel sticks, ash apron (E type, R sizes)",
+   "triangles": 888,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "ENEPIT_kit",
+    "ENEPIT_glow"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 1.0,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -0.25,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.75,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "fuel_spot": {
+     "position_m": [
+      0.98,
+      0.0145,
+      -0.3
+     ],
+     "yaw_deg": -90.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_mouth": {
+     "position_m": [
+      0.0,
+      0.15,
+      0.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_1": {
+     "position_m": [
+      -0.64,
+      0.0113,
+      0.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_2": {
+     "position_m": [
+      0.64,
+      0.0114,
+      0.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_3": {
+     "position_m": [
+      -0.94,
+      0.0139,
+      0.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "stoker_spot": {
+     "position_m": [
+      0.0,
+      0.0073,
+      1.14
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": "ENEPIT_glow on the ember bed only (no light baked)",
+   "godot_import": {
+    "triangles": 888,
+    "surfaces": 2,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "crown_y_m": 0.75,
+    "chamber_floor_y_m": -0.25,
+    "outer_diameter_x_m_at_y0.02": 1.1968,
+    "mouth_open_from_+Z_at_heights_m": [
+     0.02,
+     0.3
+    ],
+    "mouth_height_m": 0.3,
+    "mouth_width_m_at_y0.12": 0.315,
+    "other_sides_at_y0.12": {
+     "-Z": "closed",
+     "+X": "closed",
+     "-X": "closed"
+    }
+   },
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0116,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/oven_dome_cold.glb",
+   "role": "dome oven, cold: same shell, grey ash in the chamber and over the sill (R)",
+   "triangles": 742,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 1.0,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -0.25,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.75,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "fuel_spot": {
+     "position_m": [
+      0.98,
+      0.0117,
+      -0.3
+     ],
+     "yaw_deg": -90.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_mouth": {
+     "position_m": [
+      0.0,
+      0.15,
+      0.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_1": {
+     "position_m": [
+      -0.64,
+      0.0113,
+      0.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_2": {
+     "position_m": [
+      0.64,
+      0.0114,
+      0.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_3": {
+     "position_m": [
+      -0.94,
+      0.0132,
+      0.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "stoker_spot": {
+     "position_m": [
+      0.0,
+      0.0073,
+      1.14
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 742,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "crown_y_m": 0.75,
+    "chamber_floor_y_m": -0.25,
+    "outer_diameter_x_m_at_y0.02": 1.1968,
+    "mouth_open_from_+Z_at_heights_m": [
+     0.02,
+     0.3
+    ],
+    "mouth_height_m": 0.3,
+    "mouth_width_m_at_y0.12": 0.315,
+    "other_sides_at_y0.12": {
+     "-Z": "closed",
+     "+X": "closed",
+     "-X": "closed"
+    }
+   },
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0116,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/oven_dome_collapsed.glb",
+   "role": "dome oven, collapsed: broken dome with wattle stubs, fragments, burnt base ring (R)",
+   "triangles": 717,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 0.6692,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -0.2796,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.3896,
+     1.45
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "fuel_spot": {
+     "position_m": [
+      0.98,
+      0.0119,
+      -0.3
+     ],
+     "yaw_deg": -90.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_mouth": {
+     "position_m": [
+      0.0,
+      0.08,
+      0.6
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_1": {
+     "position_m": [
+      -0.64,
+      0.0114,
+      0.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_2": {
+     "position_m": [
+      0.64,
+      0.0112,
+      0.8
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_spot_3": {
+     "position_m": [
+      -0.94,
+      0.0129,
+      0.25
+     ],
+     "yaw_deg": 0.0
+    },
+    "stoker_spot": {
+     "position_m": [
+      0.0,
+      0.0073,
+      1.14
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 717,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "crown_y_m": 0.3896,
+    "chamber_floor_y_m": -0.2796,
+    "outer_diameter_x_m_at_y0.02": 1.1947
+   },
+   "terrain_cut": {
+    "shape": "circle",
+    "params_m": [
+     1.0
+    ],
+    "cut_fully_covered": true,
+    "min_surface_y_on_cut_outline_m": 0.0116,
+    "apron_outer_extent_m": 1.45,
+    "apron_tuck_y_m": -0.03
+   },
+   "backface_first_hits": 0
+  },
+  {
+   "file": "models/oven_firing_spill.glb",
+   "role": "ground decal-mesh: band of burnt sherds c. 6 m from an oven mouth along +Z (scaled down from the c. 20 m Čertovka band, E comparator / R)",
+   "triangles": 500,
+   "budget_triangles": 600,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "ENEPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 2.176,
+    "height": 0.037,
+    "depth": 6.0,
+    "min": [
+     -1.1448,
+     -0.0106,
+     0.95
+    ],
+    "max": [
+     1.0312,
+     0.0264,
+     6.95
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      3.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_origin": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "spill_end": {
+     "position_m": [
+      0.0044,
+      0.006,
+      6.95
+     ],
+     "yaw_deg": 0.0
+    },
+    "spill_start": {
+     "position_m": [
+      0.1683,
+      0.006,
+      0.95
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive": null,
+   "godot_import": {
+    "triangles": 500,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "measured_dimensions": {
+    "z_start": 0.95,
+    "z_end": 6.95,
+    "length_m": 6.0
+   },
+   "terrain_cut": null,
+   "backface_first_hits": 0
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "ENEPIT_glow",
+  "ENEPIT_kit"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "enepit_atlas",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "format": "PNG, embedded in every GLB",
+   "source": "source/textures/enepit_atlas.png (procedural, source/gen_atlas.py)"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_exceptions": [],
+ "alpha_modes": [
+  "OPAQUE"
+ ],
+ "budgets": {
+  "per_model": {
+   "models/silo_open.glb": [
+    685,
+    900
+   ],
+   "models/silo_sealed.glb": [
+    456,
+    900
+   ],
+   "models/silo_emptied.glb": [
+    885,
+    900
+   ],
+   "models/silo_refuse.glb": [
+    675,
+    900
+   ],
+   "models/silo_rock_sealed.glb": [
+    476,
+    900
+   ],
+   "models/silo_rock_open.glb": [
+    565,
+    900
+   ],
+   "models/claypit_fresh.glb": [
+    611,
+    900
+   ],
+   "models/claypit_old.glb": [
+    724,
+    900
+   ],
+   "models/oven_dome_use.glb": [
+    888,
+    900
+   ],
+   "models/oven_dome_cold.glb": [
+    742,
+    900
+   ],
+   "models/oven_dome_collapsed.glb": [
+    717,
+    900
+   ],
+   "models/oven_firing_spill.glb": [
+    500,
+    600
+   ]
+  },
+  "all_within_budget": true,
+  "worst_single_model_triangles": 888,
+  "all_12_models_together_triangles": 7924,
+  "demo_cluster_triangles": 2529,
+  "demo_cluster_models": [
+   "silo_sealed",
+   "silo_open",
+   "oven_dome_use",
+   "oven_firing_spill"
+  ],
+  "repeated_demo_10_silos_3_ovens_triangles": 8132,
+  "repeated_demo_instances": {
+   "oven_dome_cold": 1,
+   "oven_dome_collapsed": 1,
+   "oven_dome_use": 1,
+   "silo_emptied": 1,
+   "silo_open": 1,
+   "silo_refuse": 2,
+   "silo_rock_open": 1,
+   "silo_rock_sealed": 1,
+   "silo_sealed": 4
+  },
+  "draw_surfaces_per_instance": "1 (oven_dome_use: 2, the ember bed has its own emissive material)"
+ },
+ "measured_silo_profile_silo_open": {
+  "depth_m": 1.4,
+  "mouth_width_at_y_-0.045_m": 0.9904,
+  "narrowest_upper_m": 0.9774,
+  "widest_m": 1.5886,
+  "widest_at_y": -1.325,
+  "width_near_base_m": 1.5577,
+  "widens_downwards": true
+ },
+ "person_contact": {
+  "fixture": "ENE-PERSON-001 r001 person_ene_a.glb (origin/art/ene-person-001-r001, read-only); kneeling = WORK-001 r001 'grind' clip retargeted (identical 23-bone rig)",
+  "max_penetration_mm_by_config": {
+   "silo_open@work_spot/grind": 0.5,
+   "silo_emptied@work_spot/grind": 0.6,
+   "silo_refuse@work_spot/grind": 0.4,
+   "silo_rock_open@work_spot/grind": 0.3,
+   "oven_dome_use@stoker_spot/grind": 2.0,
+   "oven_dome_cold@stoker_spot/grind": 2.0,
+   "oven_dome_collapsed@stoker_spot/grind": 2.0,
+   "silo_sealed@work_spot/idle": 1.9,
+   "silo_rock_sealed@work_spot/idle": 0.4,
+   "silo_open@ladder_top/idle": 4.4,
+   "silo_emptied@ladder_top/idle": 0.3,
+   "silo_rock_open@ladder_top/idle": 0.5,
+   "claypit_fresh@basket_spot/idle": 0.8,
+   "claypit_old@basket_spot/idle": 0.4,
+   "claypit_fresh@dig_spot/idle": 1.3,
+   "claypit_old@dig_spot/idle": 2.5
+  }
+ },
+ "godot": {
+  "version": "4.5.1-stable (official)",
+  "renderer": "gl_compatibility (OpenGL 3), real GPU captures",
+  "grind_retarget": {
+   "length": 2.0,
+   "loop_mode": 1,
+   "missing": [],
+   "source": "WORK-001 r001 person_grinding.glb",
+   "tracks": 24,
+   "tracks_resolved_on_ene_person": 24
+  },
+  "culling_compare": {
+   "godot_culling_iso_into_open_ortho3": {
+    "pixels": 1024000,
+    "pixels_diff_gt_8": 0,
+    "pixels_diff_gt_0": 3,
+    "max_diff": 1
+   },
+   "godot_culling_topdown_into_open": {
+    "pixels": 1024000,
+    "pixels_diff_gt_8": 0,
+    "pixels_diff_gt_0": 0,
+    "max_diff": 0
+   }
+  }
+ },
+ "anchor_semantics": {
+  "pit_mouth_center": "silo axis at ground level (0,0,0)",
+  "pit_center": "clay-pit centre at ground level",
+  "oven_center": "oven axis at ground level",
+  "oven_origin": "spill: the oven_dome_use origin this band belongs to (0,0,0); place the spill GLB at the oven origin with the same yaw",
+  "base_center": "centre of the silo floor",
+  "lid_spot": "lid seat height on the rim (y = rim top); on sealed states the lid already sits here",
+  "lid_rest": "frame of the lid leaning on its stake (silo_emptied; local +Y tilted by roll_about_z)",
+  "marker_spot": "top of the lid where the marker stone sits (sealed states)",
+  "ladder_top": "PERSON root standing on the rim beside the ladder head (east, +X), facing the silo (-X)",
+  "work_spot": "PERSON root for a worker kneeling at the south (+Z) rim facing the silo axis (yaw 180)",
+  "dump_spot": "surface centre of the refuse fill where loads are tipped",
+  "dig_spot": "PERSON root on the clay-pit floor at the digging face",
+  "basket_spot": "PERSON root / basket on the east rim of the clay pit",
+  "oven_mouth": "centre of the mouth opening on the sill (+Z)",
+  "stoker_spot": "PERSON root kneeling in front of the mouth, facing it (yaw 180)",
+  "fuel_spot": "fuel stack beside the oven (east-north-east)",
+  "pot_spot_1": "pot stand beside the mouth (front left)",
+  "pot_spot_2": "pot stand beside the mouth (front right)",
+  "pot_spot_3": "pot stand on the west side",
+  "spill_start": "spill centreline at the oven end",
+  "spill_end": "spill centreline at the far end",
+  "label_anchor": "label / UI pin above the feature (y = 1.6 m)"
+ },
+ "godot_import_settings": "Kit GLBs: Godot 4.5.1 default scene import (no animations, no adapter). Preview fixtures only: ENE-PERSON-001 person_ene_a (5 clips) and WORK-001 person_grinding ('grind') get loop_mode=1 and the AnimationPlayer optimizer disabled (source/godot/set_import.py).",
+ "reference_ids": [
+  "ENE-S1 p. 105 (silos prevail; ovens sunk into the subsoil outside dwellings; clay pits)",
+  "ENE-S1 p. 101 (Denemark storage pits, round ovens shallowly sunk into the rock; Čertovka c. 20 m band of burnt sherds)",
+  "ENE-S1 p. 110 (Denemark storage-pit grain: emmer, one lentil sample)",
+  "ENE-S1 p. 65 (Funnel Beaker silos 1-2.5 m, dome ovens, clay pits; older comparator)",
+  "content/research/eneolithic/README.md §3.3 (design R values)"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-v1/HOUSE-001/r001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/models/person_grinding.glb": "40d836be0c13ebca147a26d7d661c9a9ef2416e1e4befa337f5ff84782f0731c",
+  "origin/art/ene-person-001-r001:art/returns/eneolithic-batch1/ENE-PERSON-001/r001/models/person_ene_a.glb": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e"
+ },
+ "input_hashes_file": "checks/input_hashes.json",
+ "parts_and_uncertainties": [
+  "E: storage silos as the dominant sunken feature, ovens sunk into subsoil/rock outside houses, clay pits (ENE-S1 pp. 101, 105); a band of burnt sherds running from an oven at Čertovka (ENE-S1 p. 101, comparator); Funnel Beaker silo diameter range 1-2.5 m (ENE-S1 p. 65, older comparator).",
+  "R: every size (silo 1.0/1.6/1.4 m, rock silo 0.9/1.0 m, clay pit 3 x 2 x 0.8 m, oven Ø 1.2 m, dome 0.75 m, chamber 0.25 m, mouth ~0.32-0.37 x 0.30 m), lids, clay seals, marker stones, ladder pole, spoil rings, states and their timing, the 6 m spill length, wattle frame of the dome.",
+  "F: which pit holds what; cluster and repeat-demo placements.",
+  "Sherds in the spill and in pits are generic burnt sherds; ansa lunata jug forms are not modelled at this scale.",
+  "No human remains in any state; silo_refuse contains only refuse-scale animal-bone fragments.",
+  "No kilns with perforated floors or grates, no stone-built bread ovens, no granary buildings."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "ENE-HOUSE-001 has no model yet: demos use HOUSE-001 r001 (handoff fixture) as the labelled scale stand-in.",
+  "The brief names PERSON r002; per the Eneolithic notes the ENE-PERSON-001 r001 fixture (unmerged branch, PR open) is used instead. It has no kneeling clip, so WORK-001 r001's 'grind' clip is retargeted onto it (same rig); the pose has no handstone/quern prop and is reused for the oven stoker.",
+  "Clay pit: nominal outline 3.0 x 2.0 m (semi-axes 1.5 / 1.0 m, irregular); the opening measured 3 cm below ground is 3.00 x 1.89 m (fresh) and 3.08 x 1.94 m (old).",
+  "Oven mouth: clear width 0.315 m between the inner jambs at y 0.12 m (0.37 m at the outer face), height 0.30 m (brief 0.35 x 0.30 m).",
+  "Extra anchors beyond the brief list: pit_center, oven_center, oven_origin, base_center, lid_rest, marker_spot, dump_spot, spill_start, spill_end (documented in anchor_semantics).",
+  "silo_refuse has no base_center (floor buried under the fill); dump_spot marks the fill surface.",
+  "Standing contact on sloping ground exceeds the 2 mm tolerance in two cases: silo_open ladder_top (spoil slope, 4.4 mm) and claypit_old dig_spot (2.5 mm); all other configurations are <= 2.0 mm."
+ ]
+}

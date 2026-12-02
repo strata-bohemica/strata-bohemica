@@ -1,0 +1,771 @@
+{
+  "example_only": false,
+  "spec_version": "1.0",
+  "asset_id": "ENE-PERSON-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "ENE-PERSON-001 r001 — Řivnáč-period appearance on the exact PERSON r002 rig (art/briefs/eneolithic-batch1/ENE-PERSON-001.md; research content/research/eneolithic/README.md §3.12; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, person metadata spec 1.0)",
+  "author": "GitHub Copilot (autonomous AI modelling agent, Claude Opus 5.5 as stated by the dispatching harness) for the Bronze Bohemia project",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, re-import check) with Khronos glTF Blender I/O (GLB export)",
+    "4.5.1-stable (official) (headless import/state checks; windowed GPU captures, gl_compatibility / opengl3, adapter Apple M1 Pro)",
+    "Python 3 + NumPy (independent GLB parser, skinning evaluator, crossing test), Pillow",
+    "FFmpeg (MP4)"
+  ],
+  "model": "model.glb",
+  "model_sha256": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+  "model_note": "model.glb is byte-identical to models/person_ene_a.glb (palette a)",
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "floor point between the feet (0,0,0); root node PERSON_rig stores no transform (identity), as in PERSON r002",
+  "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.412
+  },
+  "export_bounds_note": "bind pose, GLB POSITION accessors of model.glb (= person_ene_a); every model's bounds are in `models`",
+  "physical_dimensions_m": {
+    "width": null,
+    "height": null,
+    "depth": null
+  },
+  "scale_basis": "project_fit",
+  "scale_note": "fixed PERSON r002 body (1.70 m); no Eneolithic stature applied (PERSON-VAR-001 / NEO-PERSON-002 govern other bodies)",
+  "historical_status": "provisional_reconstruction",
+  "label": "Eneolithic (Řivnáč) villager — garment is a reconstruction",
+  "triangles": 2370,
+  "triangles_per_material": {
+    "body": 1244,
+    "garment": 1126
+  },
+  "vertices_exported": 1827,
+  "materials": 2,
+  "material_details": [
+    {
+      "name": "body",
+      "doubleSided": "absent",
+      "alphaMode": "absent",
+      "godot_import": "CULL_BACK",
+      "use": "skin, hair (incl. nape tail and its tie), lower legs (skin in a/c, hide leggings in b)"
+    },
+    {
+      "name": "garment",
+      "doubleSided": "absent",
+      "alphaMode": "absent",
+      "godot_import": "CULL_BACK",
+      "use": "tunic (with inner lining at the hem and edge trim cell), leather belt, antler belt hook (bone-white cell), hide pouch, hide wrap shoes, ankle ties"
+    }
+  ],
+  "gltf_extensions": [],
+  "textures": [
+    {
+      "model": "person_ene_a",
+      "name": "palette_a",
+      "file": "source/palette_a.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_ene_b",
+      "name": "palette_b",
+      "file": "source/palette_b.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    },
+    {
+      "model": "person_ene_c",
+      "name": "palette_c",
+      "file": "source/palette_c.png (embedded)",
+      "width": 256,
+      "height": 256,
+      "role": "base colour, sRGB, 4x4 flat cells",
+      "sampler": "NEAREST / NEAREST_MIPMAP_NEAREST"
+    }
+  ],
+  "skeleton": {
+    "bones": [
+      "pelvis",
+      "spine",
+      "chest",
+      "clavicle.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "fingers.L",
+      "clavicle.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "fingers.R",
+      "neck",
+      "head",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "deforming_bones": 23,
+    "max_weights_per_vertex": 4,
+    "parity_with_r002": "23 joints (order, names, bind TRS, hierarchy), inverse bind matrices, root and carry_anchor identical; only hierarchy additions are the 8 attachment empties (checks/parity_r002_*.json)"
+  },
+  "anchors": {
+    "carry_anchor": {
+      "parent_bone": "hand.R",
+      "local_translation_m_gltf": [
+        0.2235044538974762,
+        -0.1527375727891922,
+        -0.06773355603218079
+      ],
+      "local_rotation_xyzw_gltf": [
+        0.04663475975394249,
+        0.08431489765644073,
+        -0.05528111010789871,
+        0.9938109517097473
+      ],
+      "unchanged_from_r002": true,
+      "pot_adapter_rule": "unchanged r002 rule: POT-001 under carry_anchor at translation(0, 0.25, 0) x inverse(pot carry_grip local transform); 0.25 m lift is GAME-FIT",
+      "measured_contact_all_models": {
+        "person_ene_a": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        },
+        "person_ene_b": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        },
+        "person_ene_c": {
+          "pot_base_gap_above_hair_m": [
+            0.008,
+            0.008
+          ],
+          "right_hand_clearance_m": [
+            -0.00132,
+            -0.00132
+          ],
+          "max_body_vertices_inside_pot": 3,
+          "max_pot_tilt_deg": 1.324
+        }
+      },
+      "valid_in_clips": [
+        "carry_walk"
+      ]
+    },
+    "neck_ornament": {
+      "use": "ENE-ADORN-001 necklace (node on the neck axis, above the lowered neckline)",
+      "all_models": {
+        "parent_bone": "neck",
+        "local_translation_m_gltf": [
+          0,
+          0.07006,
+          -0.0005
+        ],
+        "local_rotation_xyzw_gltf": [
+          -0.02498,
+          0,
+          0,
+          0.99969
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.47, 0.003)",
+        "bind_pose_rotation_deg_godot": "(0.000006, 0.0, 0.0)"
+      },
+      "godot_node_name": "neck_ornament",
+      "godot_parent": "BoneAttachment3D (bone neck)"
+    },
+    "chest_fastener": {
+      "use": "bone disc (cape fastener, R); prepared for a later WINTER hide cape, none is modelled here",
+      "all_models": {
+        "parent_bone": "chest",
+        "local_translation_m_gltf": [
+          0.0,
+          0.16,
+          0.12057
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.33, 0.120571)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "chest_fastener",
+      "godot_parent": "BoneAttachment3D (bone chest)"
+    },
+    "belt_front": {
+      "use": "belt hook (antler hook already in the mesh; node on its outer face) / alternative hook from ENE-ADORN-001",
+      "all_models": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0.0,
+          0.127,
+          0.138
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.0, 1.027, 0.138)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_front",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "belt_side.R": {
+      "use": "knife, pouch, harvest knife",
+      "all_models": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          -0.17916,
+          0.127,
+          -0.01966
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(-0.179164, 1.027, -0.019659)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_side_R",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "belt_side.L": {
+      "use": "knife, pouch, harvest knife (the modelled hide pouch hangs just in front of it)",
+      "all_models": {
+        "parent_bone": "pelvis",
+        "local_translation_m_gltf": [
+          0.17916,
+          0.127,
+          -0.01966
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(0.179164, 1.027, -0.019659)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "belt_side_L",
+      "godot_parent": "BoneAttachment3D (bone pelvis)"
+    },
+    "wrist_ornament.L": {
+      "use": "children's clay bracelets (child bodies only)",
+      "all_models": {
+        "parent_bone": "forearm.L",
+        "local_translation_m_gltf": [
+          -0.0,
+          0.207,
+          -0.0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0.99619,
+          0.0,
+          0.08716
+        ],
+        "bind_pose_position_m_godot": "(0.256303, 0.88055, 0.0)",
+        "bind_pose_rotation_deg_godot": "(-0.000002, -0.000009, -170.0)"
+      },
+      "godot_node_name": "wrist_ornament_L",
+      "godot_parent": "BoneAttachment3D (bone forearm.L)"
+    },
+    "wrist_ornament.R": {
+      "use": "children's clay bracelets (child bodies only)",
+      "all_models": {
+        "parent_bone": "forearm.R",
+        "local_translation_m_gltf": [
+          0.0,
+          0.207,
+          -0.0
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          -0.99619,
+          -0.0,
+          0.08716
+        ],
+        "bind_pose_position_m_godot": "(-0.256303, 0.88055, 0.0)",
+        "bind_pose_rotation_deg_godot": "(-0.000002, 0.000009, 170.0)"
+      },
+      "godot_node_name": "wrist_ornament_R",
+      "godot_parent": "BoneAttachment3D (bone forearm.R)"
+    },
+    "back_carry": {
+      "use": "bundled hide, antler, firewood (CARRYLOAD-001 compatible; node a few mm behind the upper back)",
+      "all_models": {
+        "parent_bone": "chest",
+        "local_translation_m_gltf": [
+          -0.0,
+          0.08,
+          -0.12733
+        ],
+        "local_rotation_xyzw_gltf": [
+          0.0,
+          0,
+          0,
+          1
+        ],
+        "bind_pose_position_m_godot": "(-0.0, 1.25, -0.127333)",
+        "bind_pose_rotation_deg_godot": "(0.000004, 0.0, 0.0)"
+      },
+      "godot_node_name": "back_carry",
+      "godot_parent": "BoneAttachment3D (bone chest)"
+    }
+  },
+  "anchor_conventions": "Attachment empties are the only hierarchy additions. In bind pose every node except the wrist nodes is world-aligned (+Y up, +Z front), so an ornament modelled +Z-front attaches without rotation; wrist_ornament.* have local +Y along the forearm towards the hand (bracelet lies in the node's XZ plane). neck_ornament and wrist nodes sit on the neck/limb axis (ring centre); chest_fastener, belt and back_carry nodes sit a few mm outside the garment surface (belt_front on the outer face of the modelled antler hook). Godot replaces '.' in node names with '_' (e.g. belt_side_R).",
+  "animations": [
+    {
+      "name": "carry_walk",
+      "duration_s": 1,
+      "fps": 30,
+      "keys": 31,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.078 deg",
+      "sole_min_y_mm": {
+        "person_ene_a": -0.359,
+        "person_ene_b": -0.359,
+        "person_ene_c": -0.359
+      }
+    },
+    {
+      "name": "idle",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.055 deg",
+      "sole_min_y_mm": {
+        "person_ene_a": -0.002,
+        "person_ene_b": -0.002,
+        "person_ene_c": -0.002
+      }
+    },
+    {
+      "name": "rest",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.034 deg",
+      "sole_min_y_mm": {
+        "person_ene_a": -0.0,
+        "person_ene_b": -0.0,
+        "person_ene_c": -0.0
+      }
+    },
+    {
+      "name": "walk",
+      "duration_s": 1,
+      "fps": 30,
+      "keys": 31,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.040 deg",
+      "sole_min_y_mm": {
+        "person_ene_a": -0.383,
+        "person_ene_b": -0.383,
+        "person_ene_c": -0.383
+      }
+    },
+    {
+      "name": "work",
+      "duration_s": 2,
+      "fps": 30,
+      "keys": 61,
+      "channels": 69,
+      "interpolation": [
+        "LINEAR"
+      ],
+      "intended_loop": "LOOP_LINEAR (last key = first key)",
+      "identical_to_r002": true,
+      "first_last_pose": "unchanged r002 keys: first vs last <= 0.047 deg",
+      "sole_min_y_mm": {
+        "person_ene_a": -0.002,
+        "person_ene_b": -0.002,
+        "person_ene_c": -0.002
+      }
+    }
+  ],
+  "animation_notes": [
+    "The five r002 clips are byte-identical (key times, values, interpolation) in all three models; root is never animated; no clip animates the hair_short morph weight.",
+    "glTF has no loop flag. Godot import (checks/person_ene_a.glb.import.recommended.txt): settings/loop_mode = 1 for all five clips and nodes/PATH:AnimationPlayer/optimizer/enabled = false (same as r002). Verified LOOP_LINEAR x5 and wrap after 1.25 x length in every model."
+  ],
+  "models": [
+    {
+      "path": "models/person_ene_a.glb",
+      "sha256": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+      "bytes": 429168,
+      "silhouette": "belted knee-length short-sleeved tunic, antler belt hook, hide pouch at the left hip, hide wrap shoes tied at the ankle, long hair tied at the nape",
+      "palette_summary": "grey-brown tunic, dark-brown belt, bare lower legs, dark-brown hair",
+      "palette": "source/palette_a.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.206
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.206
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.412
+      },
+      "triangles": 2370,
+      "triangles_per_material": {
+        "body": 1244,
+        "garment": 1126
+      },
+      "vertices": 1827,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_a",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "neck_ornament",
+        "chest_fastener",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "back_carry"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": null,
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_ene_b.glb",
+      "sha256": "a82142cd4a8155d044273e931bed6d85117e8bf34a48b241e587bd82c29cab03",
+      "bytes": 429168,
+      "silhouette": "belted knee-length short-sleeved tunic, antler belt hook, hide pouch at the left hip, hide wrap shoes tied at the ankle, long hair tied at the nape",
+      "palette_summary": "oatmeal tunic, hide leggings knee to ankle, near-black hair",
+      "palette": "source/palette_b.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.206
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.206
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.412
+      },
+      "triangles": 2370,
+      "triangles_per_material": {
+        "body": 1244,
+        "garment": 1126
+      },
+      "vertices": 1827,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_b",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "neck_ornament",
+        "chest_fastener",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "back_carry"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": "person_ene_a",
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    },
+    {
+      "path": "models/person_ene_c.glb",
+      "sha256": "0dcd35b8127b6eef9ad245ae3d6c33448db5464a504d9360029e5484b793490f",
+      "bytes": 429176,
+      "silhouette": "belted knee-length short-sleeved tunic, antler belt hook, hide pouch at the left hip, hide wrap shoes tied at the ankle, long hair tied at the nape",
+      "palette_summary": "dark-brown tunic with muted red-brown edge trim (the one accent), tan belt, mid-brown hair",
+      "palette": "source/palette_c.png",
+      "bounds_m": {
+        "min": [
+          -0.3023,
+          0,
+          -0.206
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.206
+        ],
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.412
+      },
+      "triangles": 2370,
+      "triangles_per_material": {
+        "body": 1244,
+        "garment": 1126
+      },
+      "vertices": 1827,
+      "materials": 2,
+      "textures": [
+        {
+          "name": "palette_c",
+          "width": 256,
+          "height": 256
+        }
+      ],
+      "anchors": [
+        "carry_anchor",
+        "neck_ornament",
+        "chest_fastener",
+        "belt_front",
+        "belt_side.R",
+        "belt_side.L",
+        "wrist_ornament.L",
+        "wrist_ornament.R",
+        "back_carry"
+      ],
+      "animations": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ],
+      "budget_ok": true,
+      "same_mesh_as": "person_ene_a",
+      "blend_shapes": [
+        {
+          "default_value": 0.0,
+          "name": "hair_short"
+        }
+      ],
+      "parity_with_r002": "no unintended differences"
+    }
+  ],
+  "hair_styles": "default = long hair tied at the nape with a cord, hanging as a tail down the upper back to 1.36 m; shorter loose hair = mesh morph target `hair_short` (glTF mesh.weights default 0; Godot blend shape 'hair_short', set_blend_shape_value(0, 1.0)) which collapses tail and tie into the head, leaving the r002 hair cap. Both styles leave the neck bare for neck_ornament.",
+  "variant_delivery": "person_ene_b/_c reuse the person_ene_a mesh, skin, rig, clips, morph target and nodes byte-for-byte with palettes b/c (checks/variant_check.json).",
+  "winter_variant": "not built (optional in the brief); chest_fastener is prepared for a later hide cape fastened with a bone disc",
+  "budget": {
+    "per_model_limit": "<= 2500 tris, <= 2 materials, one 256x256 palette",
+    "per_model": {
+      "models/person_ene_a.glb": 2370,
+      "models/person_ene_b.glb": 2370,
+      "models/person_ene_c.glb": 2370
+    },
+    "unique_meshes": 1,
+    "unique_materials_per_model": 2,
+    "unique_textures_all_models": 3,
+    "village_demo_instances": "3 ENE villagers (a, b, c) + PERSON r002 fixture = 9162 instantiated character triangles"
+  },
+  "contacts": {
+    "sole_min_y_mm_all_clips_all_models": -0.383,
+    "garment_crossing_worst_mm": {
+      "person_ene_a": {
+        "legs_vs_skirt (walk, carry_walk; 16 samples per clip, brief)": 0.0,
+        "legs_vs_skirt (all clips, every key + midpoints)": 0.0,
+        "hem_vs_shins (all clips, every key + midpoints)": 0.0,
+        "pouch_vs_legs (all clips)": 0.0,
+        "pouch_vs_arms (all clips)": 0.0,
+        "pouch_vs_skirt (all clips)": 0.0,
+        "hook_vs_torso (all clips)": 0.0,
+        "hook_vs_arms (idle, walk, carry_walk, work)": 0.0,
+        "hook_vs_arms (rest)": 18.56,
+        "tail_vs_torso (all clips)": 0.0,
+        "skirt_lowest_point_y_mm (all clips)": 418.76
+      }
+    },
+    "garment_crossing_note": "person_ene_b/_c share the person_ene_a mesh and skin byte-for-byte, so their results equal person_ene_a. 'skirt' = tunic below the belt incl. hem lining and trim. hook_vs_arms in rest is inherited from the r002 rest pose (forearms resting across the lap pass through the r002 tunic too: checks/rest_pose_forearms.json).",
+    "method": "edge/triangle crossings of the skinned GLB parts at 16 samples per clip and at every key plus midpoints (source/garment_check.py)"
+  },
+  "reference_ids": [
+    "ENE-S1",
+    "EN13"
+  ],
+  "reference_locators": {
+    "ENE-S1": "Neustupný, E. (ed.) – Dobeš, M. – Turek, J. – Zápotocký, M. 2008, Archeologie pravěkých Čech 4. Eneolit (printed pages): p. 19 (wool 'apparently much used' on the evidence of many whorls — the author's inference), p. 24 (neck ornaments dominate: perforated teeth, shells, bone discs; no adult bracelets in this culture), p. 106 (frequent spindle whorls, spools, weights), p. 109 (antler belt hooks type Ig with a back hook, Řivnáč and Bylany–Okrouhlík; bone discs; workshops for bone tools or for sewing garments from textiles or hides), pp. 109–110 (small clay ring bracelets, probably children's — author's reading), p. 110 (metal practically absent)",
+    "EN13": "Cham culture museum case (research register EN13): museum reconstructions of fur and hafting, NOT dress evidence; viewed only, no pixels used"
+  },
+  "parts_and_uncertainties": [
+    {
+      "part": "rig, body proportions, 1.70 m, clips, carry_anchor",
+      "status": "R (unchanged PERSON r002)"
+    },
+    {
+      "part": "fibre of the tunic",
+      "status": "not claimed (neither wool nor linen); textile/hide work is E (ENE-S1 pp. 106, 109), wool use is the author's inference (p. 19); shown only as flat palette colours"
+    },
+    {
+      "part": "tunic cut, knee length, short sleeves, belting",
+      "status": "R — no Řivnáč garment survives"
+    },
+    {
+      "part": "colours (oatmeal, grey-brown, dark brown; one muted red-brown trim on palette c)",
+      "status": "R"
+    },
+    {
+      "part": "leather belt",
+      "status": "R; implied by the belt hooks (E, ENE-S1 p. 109)"
+    },
+    {
+      "part": "antler belt hook, flat bar with a back hook on its outer face",
+      "status": "category E (type Ig, Řivnáč and Bylany–Okrouhlík, ENE-S1 p. 109); size, exact form and placement R"
+    },
+    {
+      "part": "hide pouch at the left hip",
+      "status": "R"
+    },
+    {
+      "part": "hide wrap shoes with ankle ties, hide leggings (palette b)",
+      "status": "R"
+    },
+    {
+      "part": "hair styles, skin",
+      "status": "R; no pigmentation study inspected"
+    },
+    {
+      "part": "attachment-node positions",
+      "status": "R game-fit; ornament categories E (ENE-S1 pp. 24, 109–110); the ornaments come from ENE-ADORN-001"
+    },
+    {
+      "part": "no metal anywhere",
+      "status": "boundary: metal practically absent (ENE-S1 p. 110)"
+    },
+    {
+      "part": "no specific Řivnáč costume, sex-specific cut or social rank is claimed",
+      "status": "boundary"
+    }
+  ],
+  "own_work_license": "Not selected. Original project work; no licence granted. The project owner decides.",
+  "incorporated_resources": [],
+  "fixtures_used_not_incorporated": [
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (f2be7a0f…4706)",
+      "use": "parity baseline, 1.70 m fixture in previews"
+    },
+    {
+      "file": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py (61b95fd8…2928)",
+      "use": "copied unchanged as source/gen_person_r002.py; executed for rig/clips/anchor"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb (9ea20160…20a0)",
+      "use": "carry contact and previews"
+    },
+    {
+      "file": "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb (14be154b…c88a)",
+      "use": "village-angle scale only (ENE-HOUSE-001 not merged)"
+    },
+    {
+      "file": "origin/art/neo-person-001-r001 (fb789d6) NEO-PERSON-001 r001 model.glb (211f4c20…)",
+      "use": "lineup and ortho-16 comparison previews only (unmerged sibling return, read-only)"
+    },
+    {
+      "file": "origin/art/eba-person-001-r001 (fded89f) EBA-PERSON-001 r001 model.glb (3de91e95…)",
+      "use": "lineup and ortho-16 comparison previews only (unmerged sibling return, read-only)"
+    },
+    {
+      "file": "origin/art/hal-person-001-r001 (c3effde8) HAL-PERSON-001 r001 source/",
+      "use": "generator, check and preview tooling adapted (itself adapted from LT-PERSON-001 r001 and PERSON r002); unmerged sibling, read-only"
+    }
+  ],
+  "deviations": [
+    "The r002 clips move pelvis/thighs, so the tunic hem (0.495 m at rest) drops to about 0.42 m in motion (inherited; HAL/r002 hems do the same).",
+    "In the r002 rest clip the forearms rest across the lap and pass through the tunic (as they pass through r002's own tunic); the antler hook is crossed there too. Not fixable without changing the clips, which must stay byte-identical.",
+    "Godot node names use '_' for '.' (Godot import behaviour), e.g. belt_side_R.",
+    "ENE-HOUSE-001 is not merged: HOUSE-001 stages the village views for scale only. NEO-PERSON-001 and EBA-PERSON-001 are unmerged sibling returns, used read-only in the lineup and ortho-16 comparison.",
+    "No WINTER variant (optional); chest_fastener is prepared for its bone-disc fastener.",
+    "Scratch/Godot projects outside the repository; the repository intake tool (tools/inspect_asset.py) was neither used nor edited; independent checks are in checks/ instead."
+  ]
+}

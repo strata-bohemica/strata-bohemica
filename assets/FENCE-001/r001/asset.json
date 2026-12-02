@@ -1,0 +1,682 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "FENCE-001",
+ "revision": "r001",
+ "brief": "art/briefs/economy-batch4/FENCE-001.md (economy batch 4 proposal, not a frozen pack) + README.md shared rules; base draft content/research/next-batch/settlement-features.md section 6 'FENCE-001 r001'; executed under art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generators written for this job)",
+ "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session; resumed after a runtime restart); the underlying model identity cannot be independently verified from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, Workbench stills, re-import, reopen/re-export)",
+  "Khronos glTF Blender I/O v5.2.41 (GLB export/import)",
+  "Godot Engine 4.5.1-stable (official) (headless import + check; GPU viewport captures, Compatibility renderer gl_compatibility, OpenGL on Apple M1 Pro)",
+  "Python 3.9.6 + numpy 1.26.4 (independent GLB parser, snapping/z-fight/contact/skinning checks) + Pillow 11.3.0",
+  "ffmpeg 9.0.2 (MP4/GIF)",
+  "macOS 26.7.1, Apple M1 Pro"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "hurdles: base centre on the ground line (y=0), end_a at -L/2, end_b at +L/2 along X; stake_corner: stake axis at ground; gates: hinge axis at ground; pen_demo: pen centre; person_gate: floor origin (r002)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "No fence line is published for Breznice (small stake holes only); every dimension is an R design value (brief: hurdle ~2.0 m x 1.1 m, cattle-proof weave >= 1.0 m).",
+ "models": [
+  {
+   "file": "models/gate_hurdle_closed.glb",
+   "role": "1.0 m gate bay: hinge + latch posts, withy hinge rings and latch loop, woven leaf node gate_leaf (yaw 0); root = hinge axis; production part",
+   "triangles": 346,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "vertices_exported": 477,
+   "materials": 1,
+   "material_names": [
+    "FENCE_wood"
+   ],
+   "textures": [
+    {
+     "name": "fence_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761"
+    }
+   ],
+   "visible_meshes": 2,
+   "glb_bytes": 331564,
+   "glb_sha256": "e7ae4ccb3c555e88531dafed2f3c9f5846234a3e04bfaf849b6513e22b0d7660",
+   "export_bounds_m": {
+    "width": 1.161,
+    "height": 1.7892,
+    "depth": 0.157,
+    "min": [
+     -0.1555,
+     -0.46,
+     -0.0785
+    ],
+    "max": [
+     1.0055,
+     1.3292,
+     0.0785
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "end_a": {
+     "parent": "gate_hurdle_closed",
+     "position_m": [
+      -0.075,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "end_b": {
+     "parent": "gate_hurdle_closed",
+     "position_m": [
+      0.925,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "hinge": {
+     "parent": "gate_hurdle_closed",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "latch": {
+     "parent": "gate_leaf",
+     "position_m": [
+      0.835,
+      1.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "open_stand": {
+     "parent": "gate_hurdle_closed",
+     "position_m": [
+      0.62,
+      0.0,
+      0.42
+     ],
+     "yaw_deg": 180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "closed_manifold_outward": true
+  },
+  {
+   "file": "models/gate_hurdle_open.glb",
+   "role": "same root, posts and leaf mesh as the closed gate; gate_leaf node yaw +90 deg about +Y (swings to -Z = into the pen); production part",
+   "triangles": 346,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "vertices_exported": 477,
+   "materials": 1,
+   "material_names": [
+    "FENCE_wood"
+   ],
+   "textures": [
+    {
+     "name": "fence_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761"
+    }
+   ],
+   "visible_meshes": 2,
+   "glb_bytes": 331616,
+   "glb_sha256": "c19c5ea14c345251eaf5bf12f3ae870cd996c77588ca60c89d50cef45c48cf5e",
+   "export_bounds_m": {
+    "width": 1.161,
+    "height": 1.7892,
+    "depth": 0.9335,
+    "min": [
+     -0.1555,
+     -0.46,
+     -0.855
+    ],
+    "max": [
+     1.0055,
+     1.3292,
+     0.0785
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "end_a": {
+     "parent": "gate_hurdle_open",
+     "position_m": [
+      -0.075,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "end_b": {
+     "parent": "gate_hurdle_open",
+     "position_m": [
+      0.925,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "hinge": {
+     "parent": "gate_hurdle_open",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "latch": {
+     "parent": "gate_leaf",
+     "position_m": [
+      0.0,
+      1.0,
+      -0.835
+     ],
+     "yaw_deg": 90.0
+    },
+    "open_stand": {
+     "parent": "gate_hurdle_open",
+     "position_m": [
+      0.62,
+      0.0,
+      0.42
+     ],
+     "yaw_deg": 180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "closed_manifold_outward": true
+  },
+  {
+   "file": "models/hurdle_short.glb",
+   "role": "woven wattle hurdle 1.0 m, 2 stakes, same weave rhythm; production part",
+   "triangles": 144,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "vertices_exported": 180,
+   "materials": 1,
+   "material_names": [
+    "FENCE_wood"
+   ],
+   "textures": [
+    {
+     "name": "fence_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761"
+    }
+   ],
+   "visible_meshes": 1,
+   "glb_bytes": 319776,
+   "glb_sha256": "414595994e2d2035f4e30451e12316f71bd2f1bca90290ac9286a715ce48f441",
+   "export_bounds_m": {
+    "width": 1.0,
+    "height": 1.5912,
+    "depth": 0.112,
+    "min": [
+     -0.5,
+     -0.4,
+     -0.056
+    ],
+    "max": [
+     0.5,
+     1.1912,
+     0.056
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "hurdle_short",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "end_a": {
+     "parent": "hurdle_short",
+     "position_m": [
+      -0.5,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "end_b": {
+     "parent": "hurdle_short",
+     "position_m": [
+      0.5,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "closed_manifold_outward": true
+  },
+  {
+   "file": "models/hurdle_straight.glb",
+   "role": "woven wattle hurdle 2.0 m (end_a->end_b), 4 stakes on a 0.5 m rhythm, weave band 0.045-1.06 m; +Z = outside face; production part",
+   "triangles": 236,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "vertices_exported": 296,
+   "materials": 1,
+   "material_names": [
+    "FENCE_wood"
+   ],
+   "textures": [
+    {
+     "name": "fence_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761"
+    }
+   ],
+   "visible_meshes": 1,
+   "glb_bytes": 324040,
+   "glb_sha256": "98a4a9a50515c892035354cb49496fbe4f8f9ea44bfcbd5e8b2616d84e316a72",
+   "export_bounds_m": {
+    "width": 2.0,
+    "height": 1.6084,
+    "depth": 0.112,
+    "min": [
+     -1.0,
+     -0.4,
+     -0.056
+    ],
+    "max": [
+     1.0,
+     1.2084,
+     0.056
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "hurdle_straight",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "end_a": {
+     "parent": "hurdle_straight",
+     "position_m": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "end_b": {
+     "parent": "hurdle_straight",
+     "position_m": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "closed_manifold_outward": true
+  },
+  {
+   "file": "models/pen_demo.glb",
+   "role": "PREVIEW ONLY: 5 x 4 m pen merged into one mesh (8 straight + 1 short + closed gate + 4 corner stakes) using the same snapping rule; host assembles production pens from parts",
+   "triangles": 2482,
+   "triangle_budget": 2500,
+   "budget_ok": true,
+   "vertices_exported": 3213,
+   "materials": 1,
+   "material_names": [
+    "FENCE_wood"
+   ],
+   "textures": [
+    {
+     "name": "fence_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761"
+    }
+   ],
+   "visible_meshes": 1,
+   "glb_bytes": 430920,
+   "glb_sha256": "a065c0261993003e91cb7142951977547de201b7c19078bbc2854544c88da521",
+   "export_bounds_m": {
+    "width": 5.112,
+    "height": 1.7892,
+    "depth": 4.1345,
+    "min": [
+     -2.556,
+     -0.46,
+     -2.056
+    ],
+    "max": [
+     2.556,
+     1.3292,
+     2.0785
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "gate_center": {
+     "parent": "pen_demo",
+     "position_m": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "gate_hinge": {
+     "parent": "pen_demo",
+     "position_m": [
+      -0.425,
+      0.0,
+      2.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "inside_center": {
+     "parent": "pen_demo",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "closed_manifold_outward": false,
+   "topology_note": "merged preview mesh: open_edges=0, negative-volume components=0; 100 non-manifold edges are the welded rims of back-to-back coincident end caps where two panels meet inside a joint (hidden, opposite-facing, not same-facing z-fight); every part on its own is closed"
+  },
+  {
+   "file": "models/person_gate.glb",
+   "role": "PERSON-001 r002 mesh/skin/bind pose/palette byte-identical + ONE new in-place one-shot clip gate_open (3.0 s) for opening the gate from open_stand",
+   "triangles": 2052,
+   "triangle_budget": "unchanged PERSON-001 r002 mesh (no separate budget)",
+   "budget_ok": null,
+   "vertices_exported": 1443,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "person_palette",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "9f2b4fc161398577c6912e2f282bac259df02745cba90f0fd156350c6c4c22fe"
+    }
+   ],
+   "visible_meshes": 1,
+   "glb_bytes": 197388,
+   "glb_sha256": "14d21893ad1fcbb99b1a161e26b90e04aa8b0fcc29b07950982600694930af82",
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.4,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.2
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.2
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "carry_anchor": {
+     "parent": "hand.R",
+     "position_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ],
+     "yaw_deg": 179.573
+    }
+   },
+   "animations": [
+    {
+     "name": "gate_open",
+     "duration_s": 3,
+     "keys": 91,
+     "loop_mode": "none (one-shot)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "export_bounds_note": "bind pose",
+   "identity_vs_PERSON_r002": {
+    "alphaModes": {
+     "body": "OPAQUE",
+     "garment": "OPAQUE"
+    },
+    "carry_anchor_parent": "hand.R",
+    "doubleSided_flags": {
+     "body": false,
+     "garment": false
+    },
+    "embedded_images_identical": true,
+    "extensionsUsed": [],
+    "inverse_bind_matrices_identical": true,
+    "materials_json_identical": true,
+    "mesh_count_equal": true,
+    "mesh_primitive_accessors_identical": true,
+    "node_names_and_rest_trs_identical": true,
+    "skin_joint_names_identical": true
+   },
+   "placement": "root on the gate GLB's open_stand anchor; host drives gate_leaf yaw with source/person_gate_report.json gate_leaf_yaw_deg_per_frame (30 fps)"
+  },
+  {
+   "file": "models/stake_corner.glb",
+   "role": "thicker corner/joint stake (base_center = joint point) covering the notch at turned joints; production part",
+   "triangles": 26,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "vertices_exported": 47,
+   "materials": 1,
+   "material_names": [
+    "FENCE_wood"
+   ],
+   "textures": [
+    {
+     "name": "fence_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761"
+    }
+   ],
+   "visible_meshes": 1,
+   "glb_bytes": 314752,
+   "glb_sha256": "cabf9c50ae06a32c7f254d8b8408662c6ecf36f196c61f52ad0661813653147b",
+   "export_bounds_m": {
+    "width": 0.0989,
+    "height": 1.7142,
+    "depth": 0.0942,
+    "min": [
+     -0.0514,
+     -0.46,
+     -0.0491
+    ],
+    "max": [
+     0.0474,
+     1.2542,
+     0.0451
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "stake_corner",
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": [],
+   "closed_manifold_outward": true
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "FENCE_wood"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "fence_atlas",
+   "width": 512,
+   "height": 512,
+   "sha256": "3e762661e4ad87cc141ac38f5e3880abceaf7793deb2677b4258ecc7705a4761",
+   "role": "base colour only (sRGB), procedural (numpy) atlas shared by every fence part"
+  }
+ ],
+ "kit_material_budget": "<= 2 materials, <= 1 atlas 1024^2 -> 1 material, 1 atlas 512^2 (fence parts); person_gate keeps the r002 body/garment materials + 256^2 palette unchanged",
+ "kit_parts_all_together_triangles_fence_only": 1098,
+ "pen_from_parts_instantiated_triangles": 2482,
+ "pen_from_parts_parts": 15,
+ "double_sided_inventory": [],
+ "alpha_mode_inventory": [
+  "OPAQUE"
+ ],
+ "gltf_extensions_inventory": [],
+ "snapping_rule": "next.global = prev(end_b).global * RotY(turn) * inverse(next.end_a.local); corners: stake_corner base_center on the joint point",
+ "snapping_measured": {
+  "straight_joint_gap_or_overlap_mm": 0.0,
+  "ring6_closure_error_mm": 0.0,
+  "ring6_same_facing_coplanar_overlaps": 0,
+  "chain12_end_drift_mm": [
+   0.0,
+   0.0
+  ],
+  "godot_ring6_closure_error_m": 1e-06,
+  "godot_pen_closure_error_m": 1e-06
+ },
+ "weave_top_min_m": 1.05,
+ "cattle_withers_m_ANIMAL001": 1.15,
+ "godot_import_settings": {
+  "static_fence_glbs": "Godot 4.5.1 defaults (no animation)",
+  "person_gate.glb": "animations/gate_open settings/loop_mode=0 (none); nodes/PATH:AnimationPlayer/optimizer/enabled=false (source/godot/set_import.py); imported: 91 keys per track, length 3.0 s, loop_mode 0"
+ },
+ "reference_ids": [
+  "S22 (Salkova et al. 2022) p. 9 'grazing in the enclosures' (author inference)",
+  "Z22 (Breznice feature database): 30 small stake/post holes, no published fence alignment",
+  "K22 section 5.2: wattle-and-daub walls (regional comparators)",
+  "SF05 Wikimedia Commons 'Wattle fence, West Serbia' (modern, construction logic only; not copied)"
+ ],
+ "fixture_hashes": {
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/PERSON-001/model.glb": "a72da131e98c532bf0db6934bd70568fc5d1083d9c3fcd8d11f4083f52cccc12",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/PERSON-001/asset.json": "aff4c3322facfa24140687296723183e0b5b7ea106010e5b2cffb462a83a6388",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/asset.json": "f439769f9cc9f2565480f7ca9ead711c4adcf1602941a168e9812bc688637a4f",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_001.blend": "b2138f9094984ac041984d50f4694a1bc296a3f81847eb5d06f8d5cb492e7963",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_palette.png": "9f2b4fc161398577c6912e2f282bac259df02745cba90f0fd156350c6c4c22fe",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/sheep.glb": "beefdac8b2a2f427f62e6254ff4a56ffa0f07893a460fc240b136d52a96611b0",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/asset.json": "2d741734ca4e3a58c04a5f562cff309e9ce2b29f84e49e4c728b7004a6583d9d",
+  "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/asset.json": "9d658992217e1878b14331c6d3dc7575a61fedc990976a762a5df90f067d1ad4",
+  "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+  "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+  "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+  "art/briefs/economy-batch4/README.md": "fe88072c86fc805aa2cdc925cfc6453544d2addea0f8c3003cba8163829f40ec",
+  "art/briefs/economy-batch4/FENCE-001.md": "ebac5c62d2a4f42e439ac878453040e994eeefce3c347201c8d572362665e4b4",
+  "content/research/next-batch/settlement-features.md": "eb3e8743029aadf977cb7a40445b336e22a43fc8cd958362edbb34cb2c091c99",
+  "content/research/next-batch/references/SFregistry.json": "dfd62e365b8ba5adb304629e331b562f900d0d1adf073fab9916a5df011a5116",
+  "content/research/next-batch/references/SF05-wattle-fence.jpg": "42acabd9ca93afdbc98a8583613bf6a0ee05e05cecbc916d2a43648f84aaf561"
+ },
+ "parts_and_uncertainties": [
+  "All fencing is R: no Breznice fence line is published; hurdle form, height, stake rhythm, weave courses, withy hinge/latch and the gate are game-fit reconstruction.",
+  "Weave top 1.05-1.06 m is a design choice so cattle (withers 1.15 m in ANIMAL-001) cannot visually step over; no source height.",
+  "Wood species/colour (hazel/willow rods, stakes) is R; the atlas is procedural.",
+  "Gate-opening posture/timing (person_gate gate_open) is R; the withy latch loop is static geometry (the hand lifts it only gesturally).",
+  "pen_demo.glb is preview-only; production pens are assembled from parts by the host."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  "PERSON-001 r002 (private project fixture) - mesh/skin/bind pose/palette reused byte-identically in person_gate.glb; no third-party media"
+ ],
+ "deviations": [
+  "Extra GLB person_gate.glb (not in the required list) per the batch README character-motion rule, to show the PERSON opening the gate.",
+  "Extra anchors beyond the brief: base_center on hurdles/stake_corner, open_stand on gates, gate_hinge on pen_demo.",
+  "hurdle_straight has 4 stakes and hurdle_short 2 (even counts keep the 0.5 m stake rhythm across joints); the gate bay carries its own two posts.",
+  "Atlas 512^2 (below the 1024^2 ceiling)."
+ ]
+}

@@ -1,0 +1,3551 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ENE-HOUSE-001",
+  "revision": "r001",
+  "brief": "art/briefs/eneolithic-batch1/ENE-HOUSE-001.md (Sunken house kit) + art/briefs/eneolithic-batch1/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (procedural generator written for this job)",
+  "actual_agent_model": "Dispatched as a GitHub Copilot CLI session reporting Claude Opus 5.5; the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Python 3 (pure-Python geometry source/ene_house_geom.py; numpy + Pillow for the atlas, GLB parser, previews)",
+    "Blender 5.2.3 LTS (bpy GLB export via the bundled Khronos glTF I/O v5.2.41; re-import, BVH contact checks, Workbench stills)",
+    "Godot 4.5.1-stable (official): headless import + probe; GPU captures with the Compatibility renderer over OpenGL on Apple M1 Pro",
+    "macOS, Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "centre of the pit at ground level (y = 0 = surrounding surface) for every model; pair: centre of the common pit",
+  "ridge_axis": "X for 4x4, 2room, rockcut and the states; Z for each room of sunken_pair (deviation D1)",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "Plan sizes follow the brief (ENE-S1 p.105: ~4 m wall length, 20-25 m2 average floor) but no single measured house is reproduced; depth, rim wall, roof and entrance are R.",
+  "models": [
+    {
+      "file": "models/sunken_4x4.glb",
+      "role": "Variant 2 (ENE-S1 p.105): 4.0 x 4.0 m pit, floor y -0.5, two stake rows + wattle lining, four 0.2 m corner posts, 0.4 m wattle-and-daub rim wall, gabled thatch (ridge 2.8 m above floor), central stone-ring hearth, ramp with two earth steps on +Z under a gable porch, door opening 0.8 x 1.4 m.",
+      "sha256": "831ae26872c13f900251bff5a576096d1a30db07355d4df944f514f1d7c4400b",
+      "bytes": 887172,
+      "triangles": 2300,
+      "triangle_budget": 2800,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2300,
+      "godot_imported_triangles": 2300,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall",
+        "Roof",
+        "RoofFrame"
+      ],
+      "root_node": "sunken_4x4",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.0,
+        "height": 3.2186,
+        "depth": 7.0,
+        "min": [
+          -3.0,
+          -0.75,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          2.4686,
+          4.0
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.0,
+            0.0346,
+            3.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.0,
+            -0.5,
+            1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.0,
+            -0.485,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_4x4",
+          "translation": [
+            1.22,
+            -0.5,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.819152,
+            0.0,
+            0.573576
+          ],
+          "yaw_deg_about_plusY": -110.0
+        },
+        "interior_center": {
+          "parent": "sunken_4x4",
+          "translation": [
+            -1.0,
+            -0.5,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.0,
+            2.9,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_4x4",
+          "translation": [
+            -4.63,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_4x4",
+          "translation": [
+            4.63,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.0,
+            -0.1667,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "roof_repair_point": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.852,
+            1.5475,
+            1.065
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_4x4",
+          "translation": [
+            -0.8,
+            -0.41,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_4x4",
+          "translation": [
+            0.8,
+            -0.41,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_4x4",
+          "translation": [
+            -1.55,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_4x4",
+          "translation": [
+            -1.58,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_4x4",
+          "translation": [
+            1.58,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_4x4",
+          "translation": [
+            -1.58,
+            -0.5,
+            0.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_4x4",
+          "translation": [
+            1.58,
+            -0.5,
+            -0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_4x4",
+          "translation": [
+            1.0,
+            -0.5,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_2room.glb",
+      "role": "Two-room (ENE-S1 p.105): 6.0 x 4.5 m pit; 1.8 m deep front room on +Z with a 1.0 m / 0.7 m dome oven in the -X front corner; back room with central hearth; low wattle partition with 0.8 m opening; corner posts + two partition posts.",
+      "sha256": "96f56628b803f413f995cff4c4d11b5a8cf431f25d0fc657c6356c4b58e07cb4",
+      "bytes": 939156,
+      "triangles": 3190,
+      "triangle_budget": 3400,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 3190,
+      "godot_imported_triangles": 3190,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Oven",
+        "Partition",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall",
+        "Roof",
+        "RoofFrame"
+      ],
+      "root_node": "sunken_2room",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 8.0,
+        "height": 3.404,
+        "depth": 7.5,
+        "min": [
+          -4.0,
+          -0.75,
+          -3.25
+        ],
+        "max": [
+          4.0,
+          2.654,
+          4.25
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            0.0345,
+            3.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            -0.5,
+            1.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            -0.485,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_2room",
+          "translation": [
+            1.22,
+            -0.5,
+            -0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.819152,
+            0.0,
+            0.573576
+          ],
+          "yaw_deg_about_plusY": -110.0
+        },
+        "interior_center": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            -0.5,
+            -0.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            3.0854,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "sunken_2room",
+          "translation": [
+            -1.33,
+            -0.5,
+            1.32
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_2room",
+          "translation": [
+            -5.63,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_2room",
+          "translation": [
+            5.63,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            -0.1667,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_2room",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "roof_repair_point": {
+          "parent": "sunken_2room",
+          "translation": [
+            1.252,
+            1.6402,
+            1.19
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_2room",
+          "translation": [
+            -1.1,
+            -0.41,
+            -1.63
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_2room",
+          "translation": [
+            1.1,
+            -0.41,
+            -1.63
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_2room",
+          "translation": [
+            -2.2,
+            -0.5,
+            -1.63
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_2room",
+          "translation": [
+            2.58,
+            -0.5,
+            1.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_2room",
+          "translation": [
+            2.58,
+            -0.5,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_2room",
+          "translation": [
+            -2.58,
+            -0.5,
+            -0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_2room",
+          "translation": [
+            2.58,
+            -0.5,
+            -1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_2room",
+          "translation": [
+            1.3,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_rockcut.glb",
+      "role": "Variant 1 / spur (ENE-S1 p.105, Denemark p.101): irregular 5.0 x 4.5 m pit cut 0.3 m into grey rock, uneven floor with rock outcrops, no corner posts, ridge pole on two forked gable posts, eaves on a rubble-and-earth rim, off-centre hearth, optional `Oven` node (present).",
+      "sha256": "a10003f550a243aec132ee8be99fd1f6147b33f19878117a47326ec4089e754e",
+      "bytes": 883280,
+      "triangles": 2342,
+      "triangle_budget": 2800,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2342,
+      "godot_imported_triangles": 2342,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Oven",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall",
+        "Roof",
+        "RoofFrame"
+      ],
+      "root_node": "sunken_rockcut",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.2,
+        "height": 3.2984,
+        "depth": 7.2,
+        "min": [
+          -3.6,
+          -0.601,
+          -3.35
+        ],
+        "max": [
+          3.6,
+          2.6974,
+          3.85
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.0,
+            0.026,
+            3.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.0,
+            -0.314,
+            1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -0.75,
+            -0.285,
+            -0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.42,
+            -0.2937,
+            0.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.824126,
+            0.0,
+            0.566406
+          ],
+          "yaw_deg_about_plusY": -111.0
+        },
+        "interior_center": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            1.05,
+            -0.2885,
+            0.15
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.0,
+            3.1288,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.6899,
+            -0.2871,
+            -0.6477
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.461749,
+            0.0,
+            0.887011
+          ],
+          "yaw_deg_about_plusY": -55.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -5.6,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            5.6,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.0,
+            -0.15,
+            2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "roof_repair_point": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            1.0,
+            1.6339,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -1.2,
+            -0.21,
+            -1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -0.6,
+            -0.21,
+            -1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -1.9,
+            -0.309,
+            -0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -1.9,
+            -0.3364,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            1.75,
+            -0.2859,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            2.0,
+            -0.2744,
+            -0.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            -0.2,
+            -0.2855,
+            -1.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_rockcut",
+          "translation": [
+            0.9,
+            -0.3027,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_pair.glb",
+      "role": "Paired (ENE-S1 p.105): two 4 x 4 m rooms in one common 8.5 x 4.2 m pit, separate roofs (ridges along Z, see deviation D1) meeting at the eaves over the centre, one shared ramp and porch on +Z.",
+      "sha256": "15fe0b390b1f96e5b7d4e204d07094fbe14d61c20fee899d2d864bf633c503cc",
+      "bytes": 957240,
+      "triangles": 3502,
+      "triangle_budget": 5000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 3502,
+      "godot_imported_triangles": 3502,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Partition",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall",
+        "Roof",
+        "RoofFrame"
+      ],
+      "root_node": "sunken_pair",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 10.5,
+        "height": 3.2636,
+        "depth": 7.2,
+        "min": [
+          -5.25,
+          -0.75,
+          -3.1
+        ],
+        "max": [
+          5.25,
+          2.5136,
+          4.1
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_pair",
+          "translation": [
+            0.0,
+            0.0381,
+            3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_pair",
+          "translation": [
+            0.0,
+            -0.5,
+            1.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_pair",
+          "translation": [
+            2.1462,
+            -0.485,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center_e": {
+          "parent": "sunken_pair",
+          "translation": [
+            2.1462,
+            -0.485,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center_w": {
+          "parent": "sunken_pair",
+          "translation": [
+            -2.1462,
+            -0.485,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_pair",
+          "translation": [
+            0.9762,
+            -0.5,
+            0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.833886,
+            0.0,
+            0.551937
+          ],
+          "yaw_deg_about_plusY": 113.0
+        },
+        "interior_center": {
+          "parent": "sunken_pair",
+          "translation": [
+            2.19,
+            -0.5,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_pair",
+          "translation": [
+            0.0,
+            2.945,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_pair",
+          "translation": [
+            -6.88,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_pair",
+          "translation": [
+            6.88,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_pair",
+          "translation": [
+            0.0,
+            -0.1667,
+            2.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_pair",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "roof_repair_point": {
+          "parent": "sunken_pair",
+          "translation": [
+            3.19,
+            1.643,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_pair",
+          "translation": [
+            -3.05,
+            -0.41,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_pair",
+          "translation": [
+            3.05,
+            -0.41,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_pair",
+          "translation": [
+            1.6,
+            -0.5,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_pair",
+          "translation": [
+            -3.83,
+            -0.5,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_pair",
+          "translation": [
+            3.83,
+            -0.5,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_pair",
+          "translation": [
+            -3.83,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_pair",
+          "translation": [
+            3.83,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_pair",
+          "translation": [
+            1.0,
+            -0.5,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_4x4_roofoff.glb",
+      "role": "Same as sunken_4x4 without the `Roof` and `RoofFrame` nodes (rim walls, posts, porch posts kept); no roof_repair_point.",
+      "sha256": "1087f7f4af9e844f411b529ba8454622e8236c99854f6fcfebeefdb9f08f6341",
+      "bytes": 830056,
+      "triangles": 1344,
+      "triangle_budget": 1725,
+      "budget_basis": "75 % of base model (brief)",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1344,
+      "godot_imported_triangles": 1344,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall"
+      ],
+      "root_node": "sunken_4x4_roofoff",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.0,
+        "height": 2.42,
+        "depth": 7.0,
+        "min": [
+          -3.0,
+          -0.75,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          1.67,
+          4.0
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.0,
+            0.0346,
+            3.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.0,
+            -0.5,
+            1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.0,
+            -0.485,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            1.22,
+            -0.5,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.819152,
+            0.0,
+            0.573576
+          ],
+          "yaw_deg_about_plusY": -110.0
+        },
+        "interior_center": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            -1.0,
+            -0.5,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.0,
+            2.9,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            -4.63,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            4.63,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.0,
+            -0.1667,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            -0.8,
+            -0.41,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            0.8,
+            -0.41,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            -1.55,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            -1.58,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            1.58,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            -1.58,
+            -0.5,
+            0.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            1.58,
+            -0.5,
+            -0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_4x4_roofoff",
+          "translation": [
+            1.0,
+            -0.5,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_2room_roofoff.glb",
+      "role": "Same as sunken_2room without the `Roof` and `RoofFrame` nodes (rim walls, posts, porch posts kept); no roof_repair_point.",
+      "sha256": "f1dfe313ee9c96fa7274f2546b6b90c54f3ea6f992d11c2320c0a781c0479f3a",
+      "bytes": 866608,
+      "triangles": 1922,
+      "triangle_budget": 2392,
+      "budget_basis": "75 % of base model (brief)",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1922,
+      "godot_imported_triangles": 1922,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Oven",
+        "Partition",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall"
+      ],
+      "root_node": "sunken_2room_roofoff",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 8.0,
+        "height": 2.5916,
+        "depth": 7.5,
+        "min": [
+          -4.0,
+          -0.75,
+          -3.25
+        ],
+        "max": [
+          4.0,
+          1.8416,
+          4.25
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            0.0345,
+            3.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            -0.5,
+            1.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            -0.485,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            1.22,
+            -0.5,
+            -0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.819152,
+            0.0,
+            0.573576
+          ],
+          "yaw_deg_about_plusY": -110.0
+        },
+        "interior_center": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            -0.5,
+            -0.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            3.0854,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            -1.33,
+            -0.5,
+            1.32
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            -5.63,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            5.63,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            -0.1667,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            -1.1,
+            -0.41,
+            -1.63
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            1.1,
+            -0.41,
+            -1.63
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            -2.2,
+            -0.5,
+            -1.63
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            2.58,
+            -0.5,
+            1.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            2.58,
+            -0.5,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            -2.58,
+            -0.5,
+            -0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            2.58,
+            -0.5,
+            -1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_2room_roofoff",
+          "translation": [
+            1.3,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_rockcut_roofoff.glb",
+      "role": "Same as sunken_rockcut without the `Roof` and `RoofFrame` nodes (rim walls, posts, porch posts kept); no roof_repair_point.",
+      "sha256": "fa6e9324a05c115e69ed2a8d509a429369bc27f6a843766e0272a348fae675a2",
+      "bytes": 826620,
+      "triangles": 1358,
+      "triangle_budget": 1756,
+      "budget_basis": "75 % of base model (brief)",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1358,
+      "godot_imported_triangles": 1358,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Oven",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall"
+      ],
+      "root_node": "sunken_rockcut_roofoff",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.2,
+        "height": 2.8634,
+        "depth": 7.2,
+        "min": [
+          -3.6,
+          -0.601,
+          -3.35
+        ],
+        "max": [
+          3.6,
+          2.2624,
+          3.85
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.0,
+            0.026,
+            3.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.0,
+            -0.314,
+            1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -0.75,
+            -0.285,
+            -0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.42,
+            -0.2937,
+            0.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.824126,
+            0.0,
+            0.566406
+          ],
+          "yaw_deg_about_plusY": -111.0
+        },
+        "interior_center": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            1.05,
+            -0.2885,
+            0.15
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.0,
+            3.1288,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.6899,
+            -0.2871,
+            -0.6477
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.461749,
+            0.0,
+            0.887011
+          ],
+          "yaw_deg_about_plusY": -55.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -5.6,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            5.6,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.0,
+            -0.15,
+            2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -1.2,
+            -0.21,
+            -1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -0.6,
+            -0.21,
+            -1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -1.9,
+            -0.309,
+            -0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -1.9,
+            -0.3364,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            1.75,
+            -0.2859,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            2.0,
+            -0.2744,
+            -0.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            -0.2,
+            -0.2855,
+            -1.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_rockcut_roofoff",
+          "translation": [
+            0.9,
+            -0.3027,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_pair_roofoff.glb",
+      "role": "Same as sunken_pair without the `Roof` and `RoofFrame` nodes (rim walls, posts, porch posts kept); no roof_repair_point.",
+      "sha256": "7e1ac4d7de00cae404e59d8df9246d626ea8315752b5385f8bd97d5cc43c03a4",
+      "bytes": 862504,
+      "triangles": 1822,
+      "triangle_budget": 2626,
+      "budget_basis": "75 % of base model (brief)",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1822,
+      "godot_imported_triangles": 1822,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Partition",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall"
+      ],
+      "root_node": "sunken_pair_roofoff",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 10.5,
+        "height": 2.42,
+        "depth": 7.2,
+        "min": [
+          -5.25,
+          -0.75,
+          -3.1
+        ],
+        "max": [
+          5.25,
+          1.67,
+          4.1
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            0.0,
+            0.0381,
+            3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            0.0,
+            -0.5,
+            1.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            2.1462,
+            -0.485,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center_e": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            2.1462,
+            -0.485,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center_w": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            -2.1462,
+            -0.485,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            0.9762,
+            -0.5,
+            0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.833886,
+            0.0,
+            0.551937
+          ],
+          "yaw_deg_about_plusY": 113.0
+        },
+        "interior_center": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            2.19,
+            -0.5,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            0.0,
+            2.945,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            -6.88,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            6.88,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            0.0,
+            -0.1667,
+            2.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            -3.05,
+            -0.41,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            3.05,
+            -0.41,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            1.6,
+            -0.5,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            -3.83,
+            -0.5,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            3.83,
+            -0.5,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            -3.83,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            3.83,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_pair_roofoff",
+          "translation": [
+            1.0,
+            -0.5,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_4x4_abandoned.glb",
+      "role": "State: roof sagging (ridge -0.38 m), door leaf gone, weeds in the pit, weathered thatch.",
+      "sha256": "bd6d3985747cf9c0fb55bd8ad847b9c4b3147a0762f62045e904dfa48c4ae569",
+      "bytes": 869396,
+      "triangles": 1988,
+      "triangle_budget": 2000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1988,
+      "godot_imported_triangles": 1988,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "Floor",
+        "Hearth",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall",
+        "Roof",
+        "RoofFrame",
+        "Weeds"
+      ],
+      "root_node": "sunken_4x4_abandoned",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.0,
+        "height": 3.23,
+        "depth": 7.0,
+        "min": [
+          -3.0,
+          -0.75,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          2.48,
+          4.0
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.0,
+            0.0346,
+            3.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry_inside": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.0,
+            -0.5,
+            1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.0,
+            -0.485,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            1.22,
+            -0.5,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.819152,
+            0.0,
+            0.573576
+          ],
+          "yaw_deg_about_plusY": -110.0
+        },
+        "interior_center": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            -1.0,
+            -0.5,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.0,
+            2.9,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            -4.63,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            4.63,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ramp_step_1": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.0,
+            -0.1667,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "ramp_step_2": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.0,
+            -0.3333,
+            2.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "roof_repair_point": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.852,
+            1.3059,
+            1.065
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            -0.8,
+            -0.5,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            0.8,
+            -0.5,
+            -1.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            -1.55,
+            -0.5,
+            -0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            -1.58,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            1.58,
+            -0.5,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            -1.58,
+            -0.5,
+            0.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            1.58,
+            -0.5,
+            -0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot": {
+          "parent": "sunken_4x4_abandoned",
+          "translation": [
+            1.0,
+            -0.5,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_4x4_collapsed.glb",
+      "role": "State: roof fallen into the pit (`FallenRoof`), posts leaning 12-24 deg, rim wall slumped, gable daub as rubble.",
+      "sha256": "d2e9c451517d2ea34541aa4e57998f4eb4d4c1d9923c88aad2a20fa88782f597",
+      "bytes": 849920,
+      "triangles": 1692,
+      "triangle_budget": 2000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1692,
+      "godot_imported_triangles": 1692,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Entrance",
+        "FallenRoof",
+        "Floor",
+        "Hearth",
+        "Pit",
+        "PitLining",
+        "Posts",
+        "RimWall",
+        "Rubble"
+      ],
+      "root_node": "sunken_4x4_collapsed",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.0,
+        "height": 2.4499,
+        "depth": 7.0,
+        "min": [
+          -3.0,
+          -0.7799,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          1.67,
+          4.0
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_4x4_collapsed",
+          "translation": [
+            0.0,
+            0.0346,
+            3.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center": {
+          "parent": "sunken_4x4_collapsed",
+          "translation": [
+            0.0,
+            -0.485,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "sunken_4x4_collapsed",
+          "translation": [
+            0.0,
+            2.9,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_4x4_collapsed",
+          "translation": [
+            -4.63,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_4x4_collapsed",
+          "translation": [
+            4.63,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/sunken_4x4_infilled.glb",
+      "role": "State: shallow hollow (floor y -0.14) with darker fill, sherds, burnt stones and ash patches; no structure.",
+      "sha256": "e6760ee1664aa9661e77ccedfa43c314cb9430790749579995d2a500ca09e362",
+      "bytes": 771524,
+      "triangles": 498,
+      "triangle_budget": 2000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 498,
+      "godot_imported_triangles": 498,
+      "materials": 1,
+      "material_names": [
+        "ene_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "ene_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121"
+        }
+      ],
+      "mesh_nodes": [
+        "Pit",
+        "Refuse",
+        "Weeds"
+      ],
+      "root_node": "sunken_4x4_infilled",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.7746,
+        "height": 0.3765,
+        "depth": 6.4095,
+        "min": [
+          -3.2718,
+          -0.25,
+          -3.1942
+        ],
+        "max": [
+          3.5028,
+          0.1265,
+          3.2153
+        ]
+      },
+      "anchors": {
+        "interior_center": {
+          "parent": "sunken_4x4_infilled",
+          "translation": [
+            0.0,
+            -0.14,
+            0.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "sunken_4x4_infilled",
+          "translation": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_1": {
+          "parent": "sunken_4x4_infilled",
+          "translation": [
+            -4.6,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_spot_2": {
+          "parent": "sunken_4x4_infilled",
+          "translation": [
+            4.6,
+            0.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "ene_house_atlas"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "ene_house_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "f19de81fff8188d4d40d53d4936d6ae3e334228047f03c494958ccc99d5eb121",
+      "source": "source/make_atlas.py (procedural, original)"
+    }
+  ],
+  "kit_extensions_used": [],
+  "repeated_instance_demo": {
+    "layout": "4 x sunken_4x4, 1 x sunken_2room, 1 x sunken_rockcut on an arc r = 20 m, 30 deg apart, entrances to the centre",
+    "godot_instantiated_triangles": 14732,
+    "godot_mesh_instances": 57,
+    "materials": [
+      "ene_house_atlas"
+    ]
+  },
+  "contact_verdicts": {
+    "sunken_2room": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": true,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": true,
+      "pot_contact_within_15mm": true,
+      "seated_contact_within_15mm": true
+    },
+    "sunken_4x4": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": true,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": true,
+      "pot_contact_within_15mm": true,
+      "seated_contact_within_15mm": true
+    },
+    "sunken_4x4_abandoned": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": true,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": true,
+      "pot_contact_within_15mm": true,
+      "seated_contact_within_15mm": true
+    },
+    "sunken_4x4_collapsed": {
+      "anchor_gaps_within_15mm": null,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": null,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": null,
+      "pot_contact_within_15mm": null,
+      "seated_contact_within_15mm": null
+    },
+    "sunken_4x4_infilled": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": null,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": null,
+      "pot_contact_within_15mm": null,
+      "seated_contact_within_15mm": null
+    },
+    "sunken_pair": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": true,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": true,
+      "pot_contact_within_15mm": true,
+      "seated_contact_within_15mm": true
+    },
+    "sunken_rockcut": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "headroom_ge_1_85": true,
+      "no_floating_pieces": true,
+      "passage_clear_ge_1_25": true,
+      "pot_contact_within_15mm": true,
+      "seated_contact_within_15mm": true
+    }
+  },
+  "reference_ids": [
+    "ENE-S1 p.105",
+    "ENE-S1 p.101",
+    "ENE-S1 p.65",
+    "content/research/eneolithic/README.md §3.2"
+  ],
+  "fixture_hashes": {
+    "person_ene_a.glb": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+    "person_r002.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "pot_r001.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "house_r001.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "person_ene_seated_preview.glb": "0405b1188751e56eab9051da21ad8780c91fc0bd639ae12fb256d2ee321a0396"
+  },
+  "fixture_sources": {
+    "person_ene_a.glb": "origin/art/ene-person-001-r001:art/returns/eneolithic-batch1/ENE-PERSON-001/r001/models/person_ene_a.glb (unmerged PR branch, read-only)",
+    "person_r002.glb": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb",
+    "pot_r001.glb": "art/returns/bronze-bohemia-v1/POT-001/r001/model.glb",
+    "house_r001.glb": "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb",
+    "person_ene_seated_preview.glb": "generated by source/make_seated_preview.py from person_ene_a.glb (preview only, not returned)"
+  },
+  "parts_and_uncertainties": [
+    {
+      "part": "pit plan, corner posts, stake rows, hearth/oven positions, two-room and paired arrangement",
+      "class": "E",
+      "source": "ENE-S1 p.105; Denemark rock-cut houses with ovens and hearths ENE-S1 p.101"
+    },
+    {
+      "part": "pit depth 0.5 m (rock-cut 0.3 m), rim wall 0.4 m, gabled thatch roof and pitch, ramp, porch and door, wattle lining",
+      "class": "R",
+      "source": "brief; gabled roof / daubed wattle after the Funnel Beaker supposition ENE-S1 p.65 (older comparator)"
+    },
+    {
+      "part": "beds, store spots, work spot, refuse and finds in the states, weeds",
+      "class": "F",
+      "source": "brief (household and furnishings)"
+    },
+    {
+      "part": "anchors ramp_step_1/2, hearth_center (+_e/_w on pair)",
+      "class": "R",
+      "source": "added for contact checks (CHANGELOG)"
+    }
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "D1 sunken_pair ridges run along Z (each room) instead of X so both roofs meet at the eaves and share the +Z porch.",
+    "D2 extra anchors ramp_step_1, ramp_step_2, hearth_center (pair: hearth_center_e/_w, hearth_spot on the east room).",
+    "D3 roof_repair_point omitted in *_roofoff (no roof); collapsed keeps only entry, hearth_center, label_anchor, pit_spot_1/2 and infilled only interior_center, label_anchor, pit_spot_1/2 (no usable floor/structure).",
+    "D4 anchors snapped to the walk surface: entry +34.6 mm onto the apron, sleep_spot_1/2 +90 mm onto the bed pads, hearth_center +15 mm.",
+    "D5 front wall plate split at the door with two jamb posts; front rafters/laths trimmed at the porch notch; pair front gable foot opened -> passage clear >= 1.30 m.",
+    "D6 pit_spot_1/2 lie on open ground outside the mesh; their surface gap is not measurable against the house (null)."
+  ]
+}
