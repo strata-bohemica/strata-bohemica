@@ -1,0 +1,69 @@
+extends SceneTree
+## SB-205: the ENE village data on its own (not in the registry yet): 9 structures, 5 occupied,
+## outer arc 20-25 m from the palisade, the farmstead 50-100 m from the nearest cluster, level pads.
+const T = preload("res://checks/museum_village/t.gd")
+const Schema = preload("res://museum/core/schema.gd")
+const Terrain = preload("res://museum/core/terrain.gd")
+const VILLAGE := "res://museum/data/villages/eneolithic.json"
+const TERRAIN := "res://museum/data/villages/eneolithic-terrain.json"
+
+func _init() -> void:
+	var t := T.new()
+	var v: Dictionary = Schema.load_json(VILLAGE)
+	var td: Dictionary = Schema.load_json(TERRAIN)
+	t.ok(not v.is_empty() and not td.is_empty(), "ENE village and terrain load")
+	if v.is_empty() or td.is_empty():
+		quit(t.finish("ene_village"))
+		return
+	var terrain = Terrain.from_dict(td)
+	t.eq(Schema.validate_village(v).size(), 0, "the ENE village validates %s" % [Schema.validate_village(v)])
+	t.eq(Schema.validate_terrain(td).size(), 0, "the ENE terrain validates %s" % [Schema.validate_terrain(td)])
+	t.eq(v.houses.size() + v.abandoned_platforms.size(), 9, "nine structures (8 houses + 1 abandoned platform)")
+	t.eq(v.abandoned_platforms.size(), 1, "one abandoned outer platform")
+	var occupied := 0
+	for h in v.houses:
+		if bool(h.get("occupied", false)):
+			occupied += 1
+	t.ok(occupied <= 5, "at most five occupied houses (%d)" % occupied)
+	# outer arc: every outer structure stays 20-25 m (+-5) off the palisade
+	var segs := []
+	for p in v.palisade:
+		var a := deg_to_rad(float(p.yaw_deg))
+		var dir := Vector2(cos(a), sin(a)) * float(p.length_m) * 0.5
+		var c := Vector2(float(p.x), float(p.z))
+		segs.append([c - dir, c + dir])
+	var outer := []
+	for h in v.houses:
+		if str(h.cluster) == "outer":
+			outer.append(Vector2(float(h.pos[0]), float(h.pos[1])))
+	for p in v.abandoned_platforms:
+		outer.append(Vector2(float(p.pos[0]), float(p.pos[1])))
+	t.eq(outer.size(), 3, "three outer structures")
+	for q in outer:
+		var best := INF
+		for s in segs:
+			best = minf(best, q.distance_to(Geometry2D.get_closest_point_to_segment(q, s[0], s[1])))
+		t.ok(best >= 15.0 and best <= 30.0, "outer structure %.1f m from the palisade (20-25 +-5)" % best)
+	# farmstead: 50-100 m from the nearest other structure (cluster)
+	var farm := Vector2.ZERO
+	var others := []
+	for h in v.houses:
+		var q := Vector2(float(h.pos[0]), float(h.pos[1]))
+		if str(h.cluster) == "farmstead":
+			farm = q
+		elif str(h.cluster) != "farmstead":
+			others.append(q)
+	var near := INF
+	for q in others:
+		near = minf(near, farm.distance_to(q))
+	t.ok(near >= 50.0 and near <= 100.0, "the farmstead is %.1f m from the nearest cluster (50-100)" % near)
+	# level pads and the house floor sits on the terrain
+	for h in v.houses:
+		var p := Vector2(float(h.pos[0]), float(h.pos[1]))
+		t.ok(terrain.spread_in_circle(p.x, p.y, 3.0) < 0.35, "house %d stands on a level pad (%.2f m)" % [int(h.id), terrain.spread_in_circle(p.x, p.y, 3.0)])
+		t.ok(absf(terrain.height_at(p.x, p.y) - float(h.y)) < 0.05, "house %d: y matches the terrain" % int(h.id))
+	for p in v.abandoned_platforms:
+		t.ok(terrain.spread_in_circle(float(p.pos[0]), float(p.pos[1]), 3.0) < 0.35, "the abandoned platform is level")
+	# the plateau itself: flat top, readable bank
+	t.ok(terrain.spread_in_circle(8.0, 16.0, 12.0) < 0.1, "the spur top is flat")
+	quit(t.finish("ene_village"))
