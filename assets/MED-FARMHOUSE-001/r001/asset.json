@@ -458,6 +458,51 @@
      ],
      "yaw_deg_about_plusY": 90.0,
      "note": "stool seat surface, facing the table"
+    },
+    "door_inside": {
+     "translation": [
+      2.45,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_inside (model space, no parent): hall floor just inside the yard door, facing into the hall"
+    },
+    "entry": {
+     "translation": [
+      3.6,
+      0.04,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_yard (model space, no parent): on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "bed": {
+     "translation": [
+      -2.425,
+      0.48,
+      6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
     }
    },
    "animations": [],
@@ -920,6 +965,51 @@
      ],
      "yaw_deg_about_plusY": 90.0,
      "note": "stool seat surface, facing the table"
+    },
+    "door_inside": {
+     "translation": [
+      2.45,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_inside (model space, no parent): hall floor just inside the yard door, facing into the hall"
+    },
+    "entry": {
+     "translation": [
+      3.6,
+      0.04,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_yard (model space, no parent): on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "bed": {
+     "translation": [
+      -2.425,
+      0.48,
+      6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
     }
    },
    "animations": [],
@@ -1330,6 +1420,51 @@
      ],
      "yaw_deg_about_plusY": 90.0,
      "note": "stool seat surface, facing the table"
+    },
+    "door_inside": {
+     "translation": [
+      2.45,
+      0.0,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_inside (model space, no parent): hall floor just inside the yard door, facing into the hall"
+    },
+    "entry": {
+     "translation": [
+      3.6,
+      0.04,
+      -0.15
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_yard (model space, no parent): on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "bed": {
+     "translation": [
+      -2.425,
+      0.48,
+      6.3
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
     }
    },
    "animations": [],
@@ -1830,6 +1965,51 @@
      ],
      "yaw_deg_about_plusY": 90.0,
      "note": "stool seat surface, facing the table"
+    },
+    "door_inside": {
+     "translation": [
+      2.05,
+      0.0,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_inside (model space, no parent): hall floor just inside the yard door, facing into the hall"
+    },
+    "entry": {
+     "translation": [
+      3.2,
+      0.04,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_yard (model space, no parent): on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "bed": {
+     "translation": [
+      -2.025,
+      0.48,
+      3.45
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
     }
    },
    "animations": [],
@@ -2160,6 +2340,51 @@
      ],
      "yaw_deg_about_plusY": 90.0,
      "note": "stool seat surface, facing the table"
+    },
+    "door_inside": {
+     "translation": [
+      2.05,
+      0.0,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_inside (model space, no parent): hall floor just inside the yard door, facing into the hall"
+    },
+    "entry": {
+     "translation": [
+      3.2,
+      0.04,
+      -2.5
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.707107,
+      0,
+      0.707107
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "note": "museum alias of entry_yard (model space, no parent): on the zaprazi outside the +X hall door, facing the door (-X)"
+    },
+    "bed": {
+     "translation": [
+      -2.025,
+      0.48,
+      3.45
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
     }
    },
    "animations": [],
@@ -2382,7 +2607,7 @@
   "bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
   "bronze-bohemia-v1/HOUSE-001/r001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
  },
- "person_fixture_note": "MED-PERSON-001 had no origin branch or PR at build/verification time (checked with git ls-remote and gh pr list); all previews use PERSON-001 r002 as a labelled stand-in ('appearance pending MED-PERSON-001'). The oven_mouth figure uses the idle clip (kneel pose pending COOK-002).",
+ "person_fixture_note": "MED-PERSON-001 had no origin branch or PR at build/verification time (checked with git ls-remote and gh pr list); all previews use PERSON-001 r002 as a labelled stand-in ('appearance pending MED-PERSON-001'). The oven_mouth figure in the previews still uses the idle clip; the COOK-002 cooking pose at oven_mouth was measured separately in SB-170 (checks/cook002_oven_pose.json: 0 overlaps at +0.10 m back, +0.006 m lift).",
  "parts_and_uncertainties": [
   "E (MED-S1 p. 9, authors' inference): three-part houses on the Horni Lhotka platforms; gable to the green, living room at the green end, entrance side wall with zaprazi facing east.",
   "E (MED-S3 rp. 9-10, regional comparator, phase uncertain): 6.3 x 15.2 m house, three rectangular spaces living room / hall / store room, store room partly sunk.",
@@ -2426,8 +2651,10 @@
   "D2 Extra mesh node Store_props_placeholder (grey barrels/chests/sacks, 176 tris) in the three-part models until batch2 props merge; hide or delete it when real props are placed at store_spot_1..4.",
   "D3 Village views: the single-house views use ortho 25 targeted at the origin and ortho 16 REFRAMED to target (0,2,-1.5) to fit the 7 m roof. The two-house demo (35 m apart) at ortho 25 from the (18,18,18) offset crops the outer ends of both houses, ortho 16 is reframed on the east house (target (17.5,0,0)); an extra ortho 40 overview shows both houses, HOUSE-001 and the green complete (previews/godot_demo_two_houses_ortho40_overview.png).",
   "D4 Repeat-demo preview uses compressed 14 m column spacing and rows 30 m apart so all 10 instances fit one frame; the triangle totals come from checks/godot_check.json and do not depend on spacing.",
-  "D5 PERSON-001 r002 stand-in instead of MED-PERSON-001 (not merged); oven_mouth figure in idle pose (kneel pending COOK-002); the walk-on-steps figure uses the flat walk clip and clips the next tread with its other foot.",
+  "D5 PERSON-001 r002 stand-in instead of MED-PERSON-001 (not merged); oven_mouth figure in idle pose; the COOK-002 cooking pose there was measured in SB-170 (checks/cook002_oven_pose.json); the walk-on-steps figure uses the flat walk clip and clips the next tread with its other foot.",
   "D6 Door_garden (optional -X door) is included in every house model, closed by default; the garden_door anchor stands outside on bare terrain.",
-  "D7 Preview terrain has holes under the footprints; in production the host must cut terrain for the sunk store room (y -0.70)."
+  "D7 Preview terrain has holes under the footprints; in production the host must cut terrain for the sunk store room (y -0.70).",
+  "D8 Museum adapter aliases (SB-170): every full and roof-off three-part/cottage model also lists door_inside, entry and bed in asset.json. They are model-space copies of entry_inside, entry_yard and bed_1 with no parent, added for the museum loader (Catalogue.anchor refuses an anchor that hangs on a node). They are metadata only: the GLB empty nodes keep the original names, so the exported-node counts are unchanged.",
+  "D9 COOK-002 oven pose (SB-170): COOK-002 person_cooking, posed at stir_crouch t=1.0 s and tend_fire t=1.0 s, was placed at the oven_mouth anchor of every full and roof-off house. As-is it overlaps the Oven mesh by 56 (stir_crouch) / 36 (tend_fire) triangle pairs and the living-room floor by 12 (the soles), see checks/cook002_oven_pose.json. Placed 0.10 m back from oven_mouth along +Z (away from the oven) and lifted 0.006 m, the overlap is 0 triangle pairs for both poses on all four houses. The museum should place the cook with that offset; the idle/walk PERSON r002 contact in the earlier check is unaffected."
  ]
 }

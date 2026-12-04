@@ -1,0 +1,363 @@
+{
+ "clear_at_offset_pass": true,
+ "cook_clips": {
+  "stir_crouch": "stir_crouch",
+  "tend_fire": "tend_fire"
+ },
+ "cook_clips_found": [
+  "cook_enter",
+  "cook_exit",
+  "serve_ladle",
+  "serve_receive",
+  "stir_crouch",
+  "tend_fire"
+ ],
+ "cook_fixture": "art/returns/economy-batch8/COOK-002/r001/models/person_cooking.glb",
+ "house_source": "art/returns/medieval-batch1/MED-FARMHOUSE-001/r001/models/",
+ "models": {
+  "farmhouse_small.glb": {
+   "oven_mouth": [
+    -1.93,
+    0.0,
+    2.12
+   ],
+   "placements": {
+    "stir_crouch": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 68
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 56
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 68,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 56
+     }
+    },
+    "tend_fire": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 48
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 36
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 48,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 36
+     }
+    }
+   },
+   "yaw_deg": 180.0
+  },
+  "farmhouse_small_roofoff.glb": {
+   "oven_mouth": [
+    -1.93,
+    0.0,
+    2.12
+   ],
+   "placements": {
+    "stir_crouch": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 68
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 56
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 68,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 56
+     }
+    },
+    "tend_fire": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 48
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 36
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 48,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 36
+     }
+    }
+   },
+   "yaw_deg": 180.0
+  },
+  "farmhouse_three_part.glb": {
+   "oven_mouth": [
+    -2.33,
+    0.0,
+    4.57
+   ],
+   "placements": {
+    "stir_crouch": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 68
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 56
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 68,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 56
+     }
+    },
+    "tend_fire": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 48
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 36
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 48,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 36
+     }
+    }
+   },
+   "yaw_deg": 180.0
+  },
+  "farmhouse_three_part_roofoff.glb": {
+   "oven_mouth": [
+    -2.33,
+    0.0,
+    4.57
+   ],
+   "placements": {
+    "stir_crouch": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 68
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 56
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 68,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 56
+     }
+    },
+    "tend_fire": {
+     "clear": false,
+     "clearance_scan": [
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.0,
+       "overlap_total": 48
+      },
+      {
+       "dz_m": 0.0,
+       "lift_m": 0.006,
+       "overlap_total": 36
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.0,
+       "overlap_total": 12
+      },
+      {
+       "dz_m": 0.1,
+       "lift_m": 0.006,
+       "overlap_total": 0
+      }
+     ],
+     "feet_gap_m": -0.0,
+     "first_clear_offset": {
+      "dz_m": 0.1,
+      "lift_m": 0.006
+     },
+     "floor_y_below_origin": 0.0,
+     "lowest_vertex_y": -0.0,
+     "overlap_total": 48,
+     "overlapping_tri_pairs_by_node": {
+      "Floor_living": 12,
+      "Oven": 36
+     }
+    }
+   },
+   "yaw_deg": 180.0
+  }
+ },
+ "note": "COOK-002 person_cooking placed at the oven_mouth anchor of each full/roof-off house; BVH triangle-pair overlap against every house mesh node. Raw placement overlaps the Oven and the floor soles; +0.10 m back along +Z and +0.006 m lift clear it on all four houses.",
+ "pass": false,
+ "poses": [
+  "stir_crouch",
+  "tend_fire"
+ ],
+ "scene_fps": 24.0,
+ "tool": "Blender 4.5.9 LTS glTF importer; mathutils BVHTree on evaluated meshes"
+}

@@ -13562,6 +13562,270 @@
       "frame": "local",
       "source_key": "translation",
       "parent": "MED_FARMHOUSE_THREE_PART"
+     },
+     "door_inside": {
+      "translation": [
+       2.45,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "entry": {
+      "translation": [
+       3.6,
+       0.04,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "bed": {
+      "translation": [
+       -2.425,
+       0.48,
+       6.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     }
+    }
+   },
+   "farmhouse_three_part_roofoff": {
+    "file": "MED-FARMHOUSE-001/r001/models/farmhouse_three_part_roofoff.glb",
+    "animations": {},
+    "anchors": {
+     "bed_1": {
+      "translation": [
+       -2.425,
+       0.48,
+       6.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "entry_inside": {
+      "translation": [
+       2.45,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "entry_yard": {
+      "translation": [
+       3.6,
+       0.04,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "garden_door": {
+      "translation": [
+       -3.6,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       7.4185,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "living_center": {
+      "translation": [
+       0.0,
+       0.0,
+       4.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "oven_bench": {
+      "translation": [
+       -1.53,
+       0.42,
+       3.02
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "oven_mouth": {
+      "translation": [
+       -2.33,
+       0.0,
+       4.57
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "store_spot_1": {
+      "translation": [
+       1.42,
+       -0.6,
+       -4.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "store_spot_2": {
+      "translation": [
+       -1.4,
+       -0.6,
+       -4.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "store_spot_3": {
+      "translation": [
+       1.2,
+       -0.6,
+       -6.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "store_spot_4": {
+      "translation": [
+       -0.8,
+       -0.6,
+       -6.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "table_seat_1": {
+      "translation": [
+       2.69,
+       0.47,
+       5.6
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "table_seat_2": {
+      "translation": [
+       2.69,
+       0.47,
+       6.4
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "table_seat_3": {
+      "translation": [
+       1.75,
+       0.47,
+       7.14
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "table_seat_4": {
+      "translation": [
+       0.93,
+       0.46,
+       5.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "MED_FARMHOUSE_THREE_PART_ROOFOFF"
+     },
+     "door_inside": {
+      "translation": [
+       2.45,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "entry": {
+      "translation": [
+       3.6,
+       0.04,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "bed": {
+      "translation": [
+       -2.425,
+       0.48,
+       6.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
      }
     }
    }
