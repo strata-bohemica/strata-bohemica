@@ -80,18 +80,32 @@ static func states_duration(text: String, needle: int, units: Array, comma_group
 ## The claims the card requires, as the canonical sentences both panels use. Keyword proximity cannot decide
 ## what a sentence means ("settlement continued, but the fences are not documented"), so the copy carries the
 ## claims in these words and the test asserts them; any rewording is a deliberate change of both.
-## The two required claims as the sentences both panels start with, and the word each claim is about: exactly one
-## sentence may talk about continuity and exactly one about the hypothetical museum, and it has to start with the
-## approved wording. A card cannot therefore wrap the claim in "it is false that ..." — that is a second sentence
-## about continuity — and the truth beyond this structure is what the independent review reads for.
+## The two required claims, as the complete sentences the panels carry and as the word each is about: exactly one
+## sentence may talk about continuity and exactly one about the hypothetical museum, and it has to be that sentence.
+## A qualifier ("... except on this very site") makes it a different sentence and fails; the meaning beyond this
+## contract is what the independent review reads for.
 const REQUIRED_CLAIMS := {
-	"cs": [{"subject": "kontinuit", "starts": ["kontinuita osídlení zde není doložena"]},
-		{"subject": "hypotetick", "starts": ["jde o hypotetický skanzen", "hypotetický skanzen"]}],
-	"en": [{"subject": "continuity", "starts": ["no continuity of settlement is attested here"]},
-		{"subject": "hypothetical", "starts": ["this is a hypothetical open-air museum", "hypothetical open-air museum"]}],
+	"cs": [{"subject": "kontinuit",
+			"sentence": "Kontinuita osídlení zde není doložena"},
+		{"subject": "hypotetick",
+			"sentence": "Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice"}],
+	"en": [{"subject": "continuity",
+			"sentence": "No continuity of settlement is attested here"},
+		{"subject": "hypothetical",
+			"sentence": "This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice"}],
 }
 
-## Sentences that talk about `subject`: exactly one, and it starts with one of the approved openings.
+## Case, spacing and the closing punctuation of a sentence do not matter; nothing else is normalised.
+static func _letter(c: String) -> bool:
+	return c.to_lower() != c.to_upper()
+
+static func _norm(sentence: String) -> String:
+	var out := ""
+	for part in sentence.to_lower().strip_edges().split(" ", false):
+		out += (" " if out != "" else "") + str(part)
+	return out.trim_suffix(".").trim_suffix("!").trim_suffix("?").strip_edges()
+
+## Exactly one sentence about `claim.subject`, and it has to be `claim.sentence`.
 static func claim_problem(text: String, claim: Dictionary) -> String:
 	var re := RegEx.create_from_string("[^.!?]+")
 	var about: Array = []
@@ -101,23 +115,18 @@ static func claim_problem(text: String, claim: Dictionary) -> String:
 			about.append(sentence)
 	if about.size() != 1:
 		return "%d sentences talk about %s" % [about.size(), claim["subject"]]
-	var opened := false
-	for opening in claim["starts"]:
-		if str(about[0]).begins_with(str(opening)):
-			opened = true
-	if not opened:
-		return "the sentence about %s does not start with the approved wording: %s" % [claim["subject"], about[0]]
+	if _norm(str(about[0])) != _norm(str(claim["sentence"])):
+		return "the sentence about %s is not the approved one: %s" % [claim["subject"], about[0]]
 	return ""
 
-static func _letter(c: String) -> bool:
-	return c.to_lower() != c.to_upper()
-
-static func digits(s: String) -> String:
-	return s.replace(",", "").replace(" ", "").replace("\u00a0", "")
+## A copy of the approved panels with the same 2000-year gap, used by the negative controls: each mutant starts
+## from a valid text, so only the mutated part can explain a reported problem.
+const FIXTURE_CS := "Zhruba 2000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."
+const FIXTURE_EN := "About 2000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
 
 ## What must hold of the text the destination epoch tells a visitor arriving from `from_id`: [] when it does,
 ## else the names of what failed. `gap` is the year gap the text has to state.
-static func text_problems(text: Dictionary, gap: float) -> Array:
+static func text_problems(text: Dictionary, gap_cs: float, gap_en: float) -> Array:
 	var bad: Array = []
 	var cs := str(text.get("cs", ""))
 	var en := str(text.get("en", ""))
@@ -125,9 +134,10 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 		bad.append("cs")
 	if en.strip_edges() == "":
 		bad.append("en")
-	# a comma groups thousands in English but is a decimal separator in Czech ("2,400 let" is 2.4 years)
-	for pair in [["cs", cs, ["letech", "lety", "roků", "let"], false], ["en", en, ["years", "year"], true]]:
-		if not is_nan(gap) and not states_duration(pair[1], int(gap), pair[2], pair[3]):
+	# each language names the gap its own labels give; a comma groups thousands in English but is a decimal
+	# separator in Czech ("2,400 let" is 2.4 years)
+	for pair in [["cs", cs, ["letech", "lety", "roků", "let"], false, gap_cs], ["en", en, ["years", "year"], true, gap_en]]:
+		if not is_nan(float(pair[4])) and not states_duration(pair[1], int(pair[4]), pair[2], pair[3]):
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
 	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
@@ -248,11 +258,14 @@ func _data(t) -> void:
 		if not prev is Dictionary:
 			t.ok(false, "the predecessor '%s' has a manifest" % epoch_id)
 			continue
-		var gap := gap_years(str(prev.get("label", {}).get("en", "")), str(period.get("label", {}).get("en", "")))
-		t.ok(not is_nan(gap) and gap > 0.0, "the gap from '%s' to MED is readable from the labels (%s years, '%s')" % [epoch_id, gap, med_label])
+		# each language has to agree with its own labels: a drifted Czech label must not be hidden by the English one
+		var gap_cs := gap_years(str(prev.get("label", {}).get("cs", "")), str(period.get("label", {}).get("cs", "")))
+		var gap_en := gap_years(str(prev.get("label", {}).get("en", "")), str(period.get("label", {}).get("en", "")))
+		t.ok(not is_nan(gap_cs) and not is_nan(gap_en) and gap_cs > 0.0 and gap_en > 0.0,
+			"the gap from '%s' to MED is readable from both labels (%s / %s years, '%s')" % [epoch_id, gap_cs, gap_en, med_label])
 		var entry: Variant = from[epoch_id]
-		var problems := text_problems(entry.get("text", {}) if entry is Dictionary else {}, gap)
-		t.eq(problems, [], "the text from '%s' is cs and en, states the %d-year gap, the missing continuity and the hypothetical museum" % [epoch_id, gap])
+		var problems := text_problems(entry.get("text", {}) if entry is Dictionary else {}, gap_cs, gap_en)
+		t.eq(problems, [], "the text from '%s' is cs and en, states the gap its labels give, the missing continuity and the hypothetical museum" % epoch_id)
 
 ## The epochs a visitor can arrive from: the registry, without MED itself.
 static func predecessors() -> Array:
@@ -316,6 +329,7 @@ func _real(t, tr: Dictionary) -> void:
 		t.eq(Epoch.visible_houses(s1).size(), 8, "%s -> MED: p = 1 shows exactly the 8 new houses" % epoch_id)
 
 ## The data and the text judge must fail on broken copies, and the MED pair must catch a broken module too.
+## The data and the text judge must fail on broken copies.
 func _mutants(t, tr: Dictionary) -> void:
 	var period: Dictionary = Schema.load_json(DATA + "periods/%s.json" % MED)
 	var found_keys: Array = tr.from.keys()
@@ -332,42 +346,50 @@ func _mutants(t, tr: Dictionary) -> void:
 		var d := period.duplicate(true)
 		c[1].call(d)
 		t.ok(Schema.validate_period(d).size() >= 1, "the manifest refuses %s" % c[0])
+
 	var sample_entry: Variant = tr.from[keys[0]]
 	var sample: Dictionary = sample_entry.get("text", {}) if sample_entry is Dictionary else {}
 	var prev_period = Schema.load_json(DATA + "periods/%s.json" % keys[0])
-	var sample_gap := gap_years(str(prev_period.get("label", {}).get("en", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("en", "")))
-	t.eq(text_problems(sample, sample_gap).size(), 0, "control: the shipped text passes the content judge")
-	# the negative controls use their own fixture, so re-wording the published copy cannot break this test
-	var fixture := {"cs": "Zhruba 2000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen.",
-		"en": "About 2000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum."}
-	t.eq(text_problems(fixture, 2000.0), [], "control: the fixture passes the content judge")
-	t.eq(text_problems(fixture.merged({"en": "About 2,000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), 2000.0), [],
-		"control: English thousands commas are accepted")
+	var sample_cs := gap_years(str(prev_period.get("label", {}).get("cs", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("cs", "")))
+	var sample_en := gap_years(str(prev_period.get("label", {}).get("en", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("en", "")))
+	t.eq(text_problems(sample, sample_cs, sample_en).size(), 0, "control: the shipped text passes the content judge")
+
+	var fixture := {"cs": FIXTURE_CS, "en": FIXTURE_EN}
+	t.eq(text_problems(fixture, 2000.0, 2000.0), [], "control: the fixture passes the content judge")
+	var med_label := str(period.get("label", {}).get("en", ""))
+	t.eq(gap_years("around 650 BCE", med_label), 2000.0, "control: the fixture's gap is the one the Hallstatt label gives")
+
+	# a mutant that keeps a language's claim sentences and only rewrites its first (gap) sentence
+	var with_gap := func(lang: String, first: String) -> Dictionary:
+		var text := str(fixture[lang])
+		return fixture.merged({lang: first + ". " + text.substr(text.find(". ") + 2)}, true)
+	var with_text := func(lang: String, body: String) -> Dictionary:
+		return fixture.merged({lang: body}, true)
 	var cases := [
-		["the gap is wrong", fixture.merged({"cs": "Zhruba 1999 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
-		["the continuity claim is missing", fixture.merged({"cs": "Zhruba 2000 let. Jde o hypotetický skanzen."}, true), "claim cs kontinuit"],
-		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let. Kontinuita osídlení zde není doložena."}, true), "claim cs hypotetick"],
+		["the gap is wrong", with_gap.call("cs", "Zhruba 1999 let"), "gap cs"],
+		["the continuity claim is missing", with_text.call("cs", "Zhruba 2000 let. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "claim cs kontinuit"],
+		["the hypothetical claim is missing", with_text.call("cs", "Zhruba 2000 let. Kontinuita osídlení zde není doložena. Konkrétní skanzen."), "claim cs hypotetick"],
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
-		["a larger grouped number that ends in the gap", fixture.merged({"cs": "Zhruba 1 002 000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
-		["a decimal point before the number", fixture.merged({"en": "About 0.2000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "gap en"],
-		["a word that merely starts with the unit", fixture.merged({"en": "About 2000 yearbooks. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "gap en"],
-		["a Czech decimal comma read as grouping", fixture.merged({"cs": "Zhruba 2,400 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
-		["a decimal comma that is not a thousands separator", fixture.merged({"cs": "Zhruba 20,00 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
-		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000. Před 1900 lety. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
-		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "gap en"],
-		["settlement continued, with an unrelated disclaimer", fixture.merged({"en": "About 2000 years. Settlement continued, but the fences are not documented. This is a hypothetical open-air museum."}, true), "claim en continuity"],
-		["the claim reversed inside its own sentence", fixture.merged({"en": "About 2000 years. It is not the case that no continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "claim en continuity"],
-		["the adjective applies to something else", fixture.merged({"en": "About 2000 years. No continuity of settlement is attested here. This is a hypothetical fence line."}, true), "claim en hypothetical"],
-		["a second sentence about continuity", fixture.merged({"en": "About 2000 years. No continuity of settlement is attested here. Continuity was claimed by others. This is a hypothetical open-air museum."}, true), "claim en continuity"],
+		["a larger grouped number that ends in the gap", with_gap.call("cs", "Zhruba 1 002 000 let"), "gap cs"],
+		["a Czech decimal comma read as grouping", with_gap.call("cs", "Zhruba 2,400 let"), "gap cs"],
+		["a decimal comma that is not a thousands separator", with_gap.call("cs", "Zhruba 20,00 let"), "gap cs"],
+		["the gap number used as a calendar year", with_text.call("cs", "Kolem roku 2000. Před 1900 lety. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "gap cs"],
+		["a decimal point before the number", with_gap.call("en", "About 0.2000 years"), "gap en"],
+		["a word that merely starts with the unit", with_gap.call("en", "About 2000 yearbooks"), "gap en"],
+		["a year unit that belongs to another number", with_text.call("en", "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
+		["settlement continued, with an unrelated disclaimer", with_text.call("en", "About 2000 years. Settlement continued, but the fences are not documented. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["the claim reversed inside its own sentence", with_text.call("en", "About 2000 years. It is not the case that no continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["a qualifier added to the claim", with_text.call("en", "About 2000 years. No continuity of settlement is attested here, except on this very site. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["a second sentence about continuity", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. Continuity was claimed by others. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["the adjective applies to something else", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. This is a hypothetical fence line."), "claim en hypothetical"],
 	]
 	for c in cases:
-		var problems := text_problems(c[1], 2000.0)   # the fixture's own gap, not the shipped one
-		# a mutant may break more than one claim; the named one has to be among what the judge reports
+		var problems := text_problems(c[1], 2000.0, 2000.0)
 		var caught := false
 		for problem in problems:
 			if str(problem).begins_with(str(c[2])):
 				caught = true
 		t.ok(caught, "the content judge catches: %s (said %s)" % [c[0], problems])
-		if c[0].begins_with("the gap"):
+		if str(c[0]).begins_with("the gap"):
 			t.eq(problems.size(), 1, "and names only the gap: %s" % [problems])
