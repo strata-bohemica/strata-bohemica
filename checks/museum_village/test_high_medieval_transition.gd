@@ -204,7 +204,7 @@ static func sentences(text: String) -> Array:
 			while j < text.length() and text[j] == " ":
 				j += 1
 			var at_text_end := j >= text.length()
-			var starts_upper: bool = j > i + 1 and text[j] != text[j].to_lower() and text[j].to_upper() == text[j]
+			var starts_upper: bool = not at_text_end and j > i + 1 and text[j] != text[j].to_lower() and text[j].to_upper() == text[j]
 			if at_text_end or starts_upper:
 				out.append(text.substr(start, i + 1 - start).strip_edges())
 				start = j
@@ -440,32 +440,34 @@ func _mutants(t, tr: Dictionary) -> void:
 	var med_label := str(period.get("label", {}).get("en", ""))
 	t.eq(gap_years("around 650 BCE", med_label), 2000.0, "control: the fixture's gap is the one the Hallstatt label gives")
 
-	# a mutant that keeps a language's claim sentences and only rewrites its first (gap) sentence
-	var with_gap := func(lang: String, first: String) -> Dictionary:
+	# a mutant that changes only the duration inside the otherwise valid interval sentence
+	var with_duration := func(lang: String, old_fragment: String, new_fragment: String) -> Dictionary:
 		var text := str(fixture[lang])
-		return fixture.merged({lang: first + ". " + text.substr(text.find(". ") + 2)}, true)
+		if not text.contains(old_fragment):
+			return {"cs": "the mutant fragment is missing", "en": "the mutant fragment is missing"}
+		return fixture.merged({lang: text.replace(old_fragment, new_fragment)}, true)
 	var with_text := func(lang: String, body: String) -> Dictionary:
 		return fixture.merged({lang: body}, true)
 	var cases := [
-		["the gap is wrong", with_gap.call("cs", "Zhruba 1999 let"), "gap cs"],
-		["the continuity claim is missing", with_text.call("cs", "Zhruba 2000 let. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "claim cs kontinuit"],
-		["the hypothetical claim is missing", with_text.call("cs", "Zhruba 2000 let. Kontinuita osídlení zde není doložena. Konkrétní skanzen."), "claim cs hypotetick"],
+		["the duration is wrong", with_duration.call("cs", "2000 let", "1999 let"), "gap cs: the one duration is not the gap"],
+		["the continuity claim is missing", with_text.call("cs", "Mezi vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "claim cs kontinuit"],
+		["the hypothetical claim is missing", with_text.call("cs", "Mezi vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let. Kontinuita osídlení zde není doložena. Konkrétní skanzen."), "claim cs hypotetick"],
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
-		["a larger grouped number that ends in the gap", with_gap.call("cs", "Zhruba 1 002 000 let"), "gap cs"],
-		["a Czech decimal comma read as grouping", with_gap.call("cs", "Zhruba 2,400 let"), "gap cs"],
-		["a decimal comma that is not a thousands separator", with_gap.call("cs", "Zhruba 20,00 let"), "gap cs"],
-		["the gap number used as a calendar year", with_text.call("cs", "Kolem roku 2000. Před 1900 lety. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "gap cs"],
-		["a decimal point before the number", with_gap.call("en", "About 0.2000 years"), "gap en"],
-		["a word that merely starts with the unit", with_gap.call("en", "About 2000 yearbooks"), "gap en"],
-		["a year unit that belongs to another number", with_text.call("en", "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
-		["settlement continued, with an unrelated disclaimer", with_text.call("en", "About 2000 years. Settlement continued, but the fences are not documented. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
-		["the claim reversed inside its own sentence", with_text.call("en", "About 2000 years. It is not the case that no continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
-		["a qualifier added to the claim", with_text.call("en", "About 2000 years. No continuity of settlement is attested here, except on this very site. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
-		["a second sentence about continuity", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. Continuity was claimed by others. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
-		["the correct number describing something else", with_text.call("en", "The villages were 1900 years apart. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
-		["the years and the duration in different sentences", with_text.call("en", "The villages date to 650 BCE and 1320. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
-		["the adjective applies to something else", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. This is a hypothetical fence line."), "claim en hypothetical"],
+		["a larger grouped number that ends in the gap", with_duration.call("cs", "2000 let", "1 002 000 let"), "gap cs: the one duration is not the gap"],
+		["a Czech decimal comma read as grouping", with_duration.call("cs", "2000 let", "2,400 let"), "gap cs: 0 durations in years are given"],
+		["a decimal comma that is not a thousands separator", with_duration.call("cs", "2000 let", "20,00 let"), "gap cs: 0 durations in years are given"],
+		["the gap number used as a calendar year", with_text.call("cs", "Kolem roku 2000. Před 1900 lety. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "gap cs: the one duration is not the gap"],
+		["a decimal point before the number", with_duration.call("en", "2000 years", "0.2000 years"), "gap en: 0 durations in years are given"],
+		["a word that merely starts with the unit", with_duration.call("en", "2000 years", "2000 yearbooks"), "gap en: 0 durations in years are given"],
+		["a year unit that belongs to another number", with_text.call("en", "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 0 durations in years are given"],
+		["two durations in the text", with_text.call("en", "The villages were 1900 years apart. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 2 durations in years are given"],
+		["the years and the duration in different sentences", with_text.call("en", "The villages date to 650 BCE and 1320. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: the duration does not state the gap between the epochs"],
+		["settlement continued, with an unrelated disclaimer", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. Settlement continued, but the fences are not documented. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["the claim reversed inside its own sentence", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. It is not the case that no continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["a qualifier added to the claim", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. No continuity of settlement is attested here, except on this very site. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["a second sentence about continuity", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. No continuity of settlement is attested here. Continuity was claimed by others. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["the adjective applies to something else", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. No continuity of settlement is attested here. This is a hypothetical fence line."), "claim en hypothetical"],
 	]
 	for c in cases:
 		var problems := text_problems(c[1], 2000.0, 2000.0)
@@ -473,6 +475,6 @@ func _mutants(t, tr: Dictionary) -> void:
 		for problem in problems:
 			if str(problem).begins_with(str(c[2])):
 				caught = true
-		t.ok(caught, "the content judge catches: %s (said %s)" % [c[0], problems])
-		if str(c[0]).begins_with("the gap"):
-			t.ok(problems.size() >= 1, "and the gap is what it reports first: %s" % [problems])
+		t.ok(caught, "the content judge catches: %s with '%s' (said %s)" % [c[0], c[2], problems])
+		if c[0] != "no english" and c[0] != "no czech":   # an empty language fails everything
+			t.eq(problems.size(), 1, "and reports exactly that one problem: %s" % [problems])
