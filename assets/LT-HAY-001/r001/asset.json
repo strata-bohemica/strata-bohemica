@@ -1,0 +1,861 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "LT-HAY-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/latene-batch1/LT-HAY-001.md (La Tène batch 1 proposal, priority 12)",
+  "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller; model identity as stated by the dispatching harness)",
+  "actual_agent_model": "RECORD_OR_UNKNOWN: dispatched as Opus 5.5 modeller; not independently verifiable by the agent",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generators, glTF export, re-import, reopen check)",
+    "4.5.1-stable (official) (headless import/check; windowed GPU captures gl_compatibility / opengl3, Apple M1 Pro, OpenGL 4.1 Metal)",
+    "Python 3.9.6 + NumPy 1.26.4 (independent GLB parser and skinning evaluator), Pillow 11.3.0",
+    "FFmpeg (MP4/GIF)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "static models: base centre on the floor at the origin (meadow tile centred, 20 x 20 m); person_hay: floor point between the feet, root PERSON_rig identity",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "zone": "A — brook and floodplain (framework §1.1)",
+  "models": [
+    {
+      "file": "models/meadow_tile.glb",
+      "triangles": 12226,
+      "materials": 2,
+      "material_names": [
+        "HAY_kit",
+        "HAY_cards"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 20.3706,
+        "height": 0.9383,
+        "depth": 20.4217,
+        "min": [
+          -10.1659,
+          0.0,
+          -10.216
+        ],
+        "max": [
+          10.2047,
+          0.9383,
+          10.2057
+        ]
+      },
+      "anchors": {
+        "cock_spot_1": [
+          -6.0,
+          0.0,
+          -6.0
+        ],
+        "cock_spot_2": [
+          -2.0,
+          0.0,
+          -6.0
+        ],
+        "cock_spot_3": [
+          2.0,
+          0.0,
+          -6.0
+        ],
+        "cock_spot_4": [
+          6.0,
+          0.0,
+          -6.0
+        ],
+        "cock_spot_5": [
+          -4.0,
+          0.0,
+          -2.5
+        ],
+        "cock_spot_6": [
+          4.0,
+          0.0,
+          -2.5
+        ],
+        "label_anchor": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "mow_line_end": [
+          9.0,
+          0.0,
+          4.0
+        ],
+        "mow_line_start": [
+          -9.0,
+          0.0,
+          4.0
+        ],
+        "stack_spot": [
+          6.5,
+          0.0,
+          6.5
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)",
+        "HAY_cards": "MASK"
+      },
+      "budget": {
+        "basis": "per state",
+        "limit": 3500,
+        "within": true
+      },
+      "triangles_per_state_node": {
+        "Mown": 3158,
+        "Stubble": 3302,
+        "Tall": 3302,
+        "Turned": 2464
+      },
+      "state_nodes": [
+        "Tall",
+        "Mown",
+        "Turned",
+        "Stubble"
+      ],
+      "state_rule": "mutually exclusive: show exactly one state node",
+      "alpha_mask_note": "HAY_cards: alphaMode MASK (cutoff 0.5), single-sided; both card sides are separate outward-facing quads in 3-card prisms"
+    },
+    {
+      "file": "models/haycock.glb",
+      "triangles": 168,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 1.2473,
+        "height": 1.2,
+        "depth": 1.2366,
+        "min": [
+          -0.6189,
+          0.0,
+          -0.6068
+        ],
+        "max": [
+          0.6284,
+          1.2,
+          0.6298
+        ]
+      },
+      "anchors": {
+        "label_anchor": [
+          0.0,
+          1.6,
+          0.0
+        ],
+        "pitch_point": [
+          0.0,
+          0.9,
+          0.75
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file",
+        "limit": 200,
+        "within": true
+      }
+    },
+    {
+      "file": "models/haystack_pole.glb",
+      "triangles": 340,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 4.004,
+        "height": 3.622,
+        "depth": 3.8945,
+        "min": [
+          -2.0305,
+          -0.0711,
+          -1.7391
+        ],
+        "max": [
+          1.9735,
+          3.5509,
+          2.1554
+        ]
+      },
+      "anchors": {
+        "label_anchor": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "pitch_point": [
+          0.0,
+          1.6,
+          1.7
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file",
+        "limit": 500,
+        "within": true
+      }
+    },
+    {
+      "file": "models/haybarn_oboroh.glb",
+      "triangles": 1476,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 4.1,
+        "height": 5.5,
+        "depth": 4.1,
+        "min": [
+          -2.05,
+          0.0,
+          -2.05
+        ],
+        "max": [
+          2.05,
+          5.5,
+          2.05
+        ]
+      },
+      "anchors": {
+        "barn_fill_point": [
+          0.0,
+          1.6,
+          1.75
+        ],
+        "barn_roof_rest_high": [
+          1.6,
+          3.92,
+          1.6
+        ],
+        "barn_roof_rest_low": [
+          1.6,
+          1.92,
+          1.6
+        ],
+        "barn_roof_rest_mid": [
+          1.6,
+          2.92,
+          1.6
+        ],
+        "label_anchor": [
+          0.0,
+          6.0,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file (all states)",
+        "limit": 1500,
+        "within": true
+      },
+      "triangles_per_state_node": {
+        "Fill_empty": 20,
+        "Fill_full": 160,
+        "Fill_half": 160,
+        "Roof_high": 240,
+        "Roof_low": 240,
+        "Roof_mid": 240,
+        "barn_frame": 416
+      },
+      "triangles_per_configuration": {
+        "Roof_high+Fill_empty": 676,
+        "Roof_high+Fill_full": 816,
+        "Roof_high+Fill_half": 816,
+        "Roof_low+Fill_empty": 676,
+        "Roof_low+Fill_full": 816,
+        "Roof_low+Fill_half": 816,
+        "Roof_mid+Fill_empty": 676,
+        "Roof_mid+Fill_full": 816,
+        "Roof_mid+Fill_half": 816
+      },
+      "state_nodes": [
+        "Roof_high",
+        "Roof_mid",
+        "Roof_low",
+        "Fill_full",
+        "Fill_half",
+        "Fill_empty"
+      ],
+      "state_rule": "show one Roof_* and one Fill_*; barn_frame always; intended pairs full/high, half/mid, empty/low (any pair is collision-free)"
+    },
+    {
+      "file": "models/rake_wood.glb",
+      "triangles": 110,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 1.884,
+        "height": 0.133,
+        "depth": 0.62,
+        "min": [
+          -0.942,
+          0.0,
+          -0.31
+        ],
+        "max": [
+          0.942,
+          0.133,
+          0.31
+        ]
+      },
+      "anchors": {
+        "hand_grip_L": [
+          -0.292,
+          0.115,
+          0.0
+        ],
+        "hand_grip_R": [
+          -0.642,
+          0.115,
+          0.0
+        ],
+        "head_center": [
+          0.908,
+          0.115,
+          0.0
+        ],
+        "label_anchor": [
+          0.058,
+          0.415,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file",
+        "limit": 150,
+        "within": true
+      }
+    },
+    {
+      "file": "models/fork_wood.glb",
+      "triangles": 124,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 1.9712,
+        "height": 0.0982,
+        "depth": 0.2276,
+        "min": [
+          -0.9856,
+          0.0,
+          -0.1138
+        ],
+        "max": [
+          0.9856,
+          0.0982,
+          0.1138
+        ]
+      },
+      "anchors": {
+        "hand_grip_L": [
+          -0.05551,
+          0.07816,
+          0.0
+        ],
+        "hand_grip_R": [
+          -0.43551,
+          0.07816,
+          0.0
+        ],
+        "label_anchor": [
+          0.01449,
+          0.37816,
+          0.0
+        ],
+        "tines_mid": [
+          0.82449,
+          0.04816,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file",
+        "limit": 150,
+        "within": true
+      }
+    },
+    {
+      "file": "models/scythe_short.glb",
+      "triangles": 144,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 1.4613,
+        "height": 0.1166,
+        "depth": 0.5343,
+        "min": [
+          -0.7306,
+          0.0,
+          -0.2672
+        ],
+        "max": [
+          0.7306,
+          0.1166,
+          0.2672
+        ]
+      },
+      "anchors": {
+        "blade_tip": [
+          -0.66963,
+          0.09363,
+          -0.26716
+        ],
+        "hand_grip_L": [
+          0.66537,
+          0.09363,
+          0.20284
+        ],
+        "hand_grip_R": [
+          0.48131,
+          0.04269,
+          0.23526
+        ],
+        "label_anchor": [
+          0.03037,
+          0.39363,
+          0.20284
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file (stand-in, LT-IRONTOOL-001 r001 budget 260)",
+        "limit": 260,
+        "within": true
+      },
+      "stand_in": "stand-in until LT-IRONTOOL-001 merges (sized after its r001 bounds); same mesh as the held copy in person_hay.glb"
+    },
+    {
+      "file": "models/whetstone.glb",
+      "triangles": 56,
+      "materials": 1,
+      "material_names": [
+        "HAY_kit"
+      ],
+      "textures": [
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 0.1,
+        "height": 0.0156,
+        "depth": 0.018,
+        "min": [
+          -0.05,
+          0.0,
+          -0.009
+        ],
+        "max": [
+          0.05,
+          0.0156,
+          0.009
+        ]
+      },
+      "anchors": {
+        "hand_grip_R": [
+          -0.02,
+          0.00779,
+          0.0
+        ],
+        "label_anchor": [
+          0.0,
+          0.10779,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "file (stand-in, LT-IRONTOOL-001 r001 budget 60)",
+        "limit": 60,
+        "within": true
+      },
+      "stand_in": "stand-in until LT-IRONTOOL-001 merges (sized after its r001 bounds); same mesh as the held copy in person_hay.glb"
+    },
+    {
+      "file": "models/person_hay.glb",
+      "triangles": 3494,
+      "materials": 3,
+      "material_names": [
+        "body",
+        "garment",
+        "HAY_kit"
+      ],
+      "textures": [
+        "palette_a 256x256 PNG (embedded)",
+        "hay_atlas 512x512 PNG (embedded)"
+      ],
+      "export_bounds_m": {
+        "width": 1.1603,
+        "height": 1.8057,
+        "depth": 2.1341,
+        "min": [
+          -0.7138,
+          -0.1057,
+          -1.584
+        ],
+        "max": [
+          0.4465,
+          1.7,
+          0.5501
+        ]
+      },
+      "anchors": {
+        "belt_front": [
+          0.0,
+          1.027,
+          0.131
+        ],
+        "belt_side.L": [
+          0.174,
+          1.027,
+          -0.012
+        ],
+        "belt_side.R": [
+          -0.174,
+          1.027,
+          -0.012
+        ],
+        "brooch_chest": [
+          0.0,
+          1.315,
+          0.122
+        ],
+        "brooch_shoulder.L": [
+          0.12102,
+          1.418,
+          0.10366
+        ],
+        "brooch_shoulder.R": [
+          -0.12102,
+          1.418,
+          0.10366
+        ],
+        "carry_anchor": [
+          -0.0089,
+          0.94836,
+          0.02789
+        ],
+        "finger_ring.R": [
+          -0.28322,
+          0.72791,
+          0.0
+        ],
+        "fork_grip_L": [
+          -0.24082,
+          0.76105,
+          -0.38
+        ],
+        "fork_grip_R": [
+          -0.24082,
+          0.76105,
+          -0.0
+        ],
+        "fork_hold": [
+          -0.24082,
+          0.76105,
+          0.55
+        ],
+        "hay_back_hold": [
+          -0.0,
+          1.24,
+          -0.265
+        ],
+        "hay_rope_grip_L": [
+          0.11,
+          1.24,
+          0.16
+        ],
+        "hay_rope_grip_R": [
+          -0.11,
+          1.24,
+          0.16
+        ],
+        "neck_ornament": [
+          0.0,
+          1.445,
+          0.003
+        ],
+        "rake_grip_L": [
+          -0.24082,
+          0.76105,
+          -0.35
+        ],
+        "rake_grip_R": [
+          -0.24082,
+          0.76105,
+          0.0
+        ],
+        "rake_hold": [
+          -0.24082,
+          0.76105,
+          0.3
+        ],
+        "scythe_L_grip_whet": [
+          0.24082,
+          0.76105,
+          0.0
+        ],
+        "scythe_R_grip_peg": [
+          -0.24082,
+          0.76105,
+          0.0
+        ],
+        "scythe_R_grip_top": [
+          -0.14481,
+          0.91285,
+          0.07253
+        ],
+        "scythe_hold": [
+          -0.69023,
+          0.05047,
+          -0.78831
+        ],
+        "scythe_hold_L": [
+          0.24082,
+          0.76105,
+          0.4
+        ],
+        "whetstone_grip": [
+          -0.24082,
+          0.76105,
+          0.0
+        ],
+        "whetstone_hold": [
+          -0.24082,
+          0.76105,
+          0.0
+        ],
+        "wrist_ornament.L": [
+          0.2563,
+          0.88055,
+          0.0
+        ],
+        "wrist_ornament.R": [
+          -0.2563,
+          0.88055,
+          0.0
+        ]
+      },
+      "animations": [
+        {
+          "name": "carry_hay",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "1.0 s loop, in-place walk 0.80 m/s, rope-tied bundle on the back"
+        },
+        {
+          "name": "carry_hay_enter",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, LT idle t=0 -> carry_hay t=0"
+        },
+        {
+          "name": "carry_hay_exit",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, carry_hay t=0 -> LT idle t=0"
+        },
+        {
+          "name": "fork_enter",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, LT idle t=0 -> fork_pitch t=0"
+        },
+        {
+          "name": "fork_exit",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, fork_pitch t=0 -> LT idle t=0"
+        },
+        {
+          "name": "fork_pitch",
+          "duration_s": 2.4,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "2.4 s loop, stab at about 0.25 m, pitch up to about 2.3 m; forkful shown 0.60-1.92 s"
+        },
+        {
+          "name": "mow",
+          "duration_s": 1.6,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "1.6 s loop, swing right to left on the ground, lifted return; in-place treadmill 0.16 m per stroke (0.10 m/s)"
+        },
+        {
+          "name": "mow_enter",
+          "duration_s": 1.2,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.2 s, LT idle t=0 -> mow t=0; scythe shown from 0.867 s"
+        },
+        {
+          "name": "mow_exit",
+          "duration_s": 1.2,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.2 s, mow t=0 -> LT idle t=0; scythe hidden from 0.333 s"
+        },
+        {
+          "name": "rake",
+          "duration_s": 2.0,
+          "godot_loop_mode": "LOOP_LINEAR",
+          "note": "2.0 s loop, pull 1.65 -> 1.25 m, lifted return"
+        },
+        {
+          "name": "rake_enter",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, LT idle t=0 -> rake t=0; rake shown from 0.933 s"
+        },
+        {
+          "name": "rake_exit",
+          "duration_s": 1.0,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "1.0 s, rake t=0 -> LT idle t=0; rake hidden from 0.067 s"
+        },
+        {
+          "name": "whet",
+          "duration_s": 3.2,
+          "godot_loop_mode": "LOOP_NONE",
+          "note": "3.2 s one-shot, starts and ends on mow t=0; scythe passes to the left hand 0.40-2.75 s, whetstone 0.70-2.55 s"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "alpha_modes": {
+        "body": "absent (OPAQUE)",
+        "garment": "absent (OPAQUE)",
+        "HAY_kit": "absent (OPAQUE)"
+      },
+      "budget": {
+        "basis": "character rules: LT-PERSON-001 mesh + held tools"
+      },
+      "base": "LT-PERSON-001 r001 person_lt_a (unmerged PR branch origin/art/lt-person-001-r001 @ 6ba3a73): mesh, skin, bind pose, palette, carry_anchor and attachment nodes byte-identical (checks/parity_lt_person.json)",
+      "new_nodes": [
+        "scythe_hold (hand.R)",
+        "scythe_hold_L (hand.L)",
+        "whetstone_hold (hand.R)",
+        "rake_hold (hand.R)",
+        "fork_hold (hand.R)",
+        "hay_back_hold (chest)",
+        "tool meshes scythe_R, scythe_L, whetstone, rake, fork, fork_load, hay_bundle(+hay_rope)",
+        "grip anchors scythe_R_grip_peg/top, scythe_L_grip_whet, rake_grip_R/L, fork_grip_R/L, whetstone_grip, hay_rope_grip_R/L (local +Y = rod axis)"
+      ],
+      "tool_visibility": "STEP scale tracks (0/1) on the seven tool nodes in every clip",
+      "godot_import": "loop_mode 1 on mow, rake, fork_pitch, carry_hay; AnimationPlayer optimizer disabled (recommended)"
+    }
+  ],
+  "kit_unique_materials": 4,
+  "kit_unique_material_names": [
+    "HAY_cards",
+    "HAY_kit",
+    "body",
+    "garment"
+  ],
+  "kit_unique_textures": [
+    "hay_atlas 512x512",
+    "palette_a 256x256"
+  ],
+  "gltf_extensions": [],
+  "double_sided_exceptions": [],
+  "alpha_mode_exceptions": [
+    "meadow_tile:HAY_cards=MASK"
+  ],
+  "repeated_instance_demo": {
+    "composition": "6 meadow_tile (Tall, worst state) + 4 haycock + 1 haybarn_oboroh (Roof_mid+Fill_half)",
+    "instantiated_triangles": 21300,
+    "visible_mesh_instances": 13
+  },
+  "all_state_budget_note": "meadow_tile all four states in one file = 12226 tris (only one state shown); haybarn_oboroh all nodes = 1476 tris (one roof + one fill shown: max 816)",
+  "reference_ids": [
+    "LT-S12 pp. 50-51 Fig. 27, 54 Fig. 28: 8, 55",
+    "LT-S4 p. 530",
+    "LT-S8 pp. 188, 195, 201 (comparator, cite only)",
+    "LA11, LA22 (comparators, look only)"
+  ],
+  "fixture_hashes": {
+    "HOUSE-001 fixture model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "LT-PERSON-001 r001 models/person_lt_a.glb (origin/art/lt-person-001-r001 @ 6ba3a73)": "800e750fcbae2e3269026d44f3fee6f8a80898f82a8371b7c749030a08270281",
+    "PERSON-001 r002 model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "POT-001 fixture model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "WATER-001 r001 models/bank.glb": "1511aad7d2659094744a971665c8a1dafe32b34a75d0c3c9a116901417c110ca",
+    "WATER-001 r001 models/water.glb": "2779163477eee591c0649ac70ed74be8f57e090ada89195a47e9fb91f1747578"
+  },
+  "parts_and_uncertainties": [
+    "All shapes, sizes, postures and timings are R; the scythe concept, hafting ring and four-post barn type are E (LT-S12, LT-S4); blade length/width inside the LT-S8 comparator range.",
+    "person_hay uses the unmerged LT-PERSON-001 r001; re-check parity if LT-PERSON-001 changes before merge.",
+    "scythe_short and whetstone are stand-ins until LT-IRONTOOL-001 merges; carry_hay uses an own convention (CARRYLOAD-001 not merged).",
+    "Tools appear/disappear by STEP scale tracks: enter clips show the scythe/rake only once it is clear of the ground (scythe 0.867 s, rake 0.933 s); fork and bundle are shown from the first frame.",
+    "Mown/turned states are static tiles; the mowing demo does not cut grass dynamically."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "Extra GLBs scythe_short.glb and whetstone.glb (stand-ins for unmerged LT-IRONTOOL-001).",
+    "Clips added beyond the brief list: mow/rake/fork/carry_hay enter and exit transitions (start/end on the LT idle pose); whet starts and ends on mow t=0 (inserted between mow loops).",
+    "Meadow cards are single-sided MASK in outward-facing 3-card prisms (no doubleSided exception needed).",
+    "The brook in the village view is a row of WATER-001 bank/water fixture patches (the shared fixture is a 4 x 4 m pool patch)."
+  ]
+}
