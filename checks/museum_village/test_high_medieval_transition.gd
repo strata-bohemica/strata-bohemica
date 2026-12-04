@@ -63,8 +63,10 @@ static func states_duration(haystack: String, needle: int, units: Array) -> bool
 		var after_ok := after >= haystack.length() or not haystack[after].is_valid_int()
 		if before_ok and after_ok:
 			var tail := haystack.substr(after, 24).to_lower()
+			if tail.begins_with("-"):        # "2000-year"
+				tail = tail.substr(1)
 			for unit in units:
-				if tail.contains(str(unit)):
+				if tail.begins_with(str(unit)):
 					return true
 		from = at + 1
 	return false
@@ -179,7 +181,10 @@ func _data(t) -> void:
 	t.ok(period.has("transition"), "the MED epoch carries a transition (the schema alone treats it as optional)")
 	t.eq(str(period.get("transition", {}).get("class", "")), "F", "the MED transition is class F (a choice, not a find)")
 	var registry := Loader.registry()
-	var from: Dictionary = period.get("transition", {}).get("from", {})
+	var tr := shipped_transition()
+	if tr.is_empty():
+		return                     # the shape is wrong; the checks below would only dereference it
+	var from: Dictionary = tr.from
 	# exactly the epochs a visitor can arrive from: the registered ones, MED itself removed (it is the destination)
 	var expected: Array = []
 	for epoch_id in registry.get("epochs", []):
@@ -198,7 +203,8 @@ func _data(t) -> void:
 			continue
 		var gap := gap_years(str(prev.get("label", {}).get("en", "")), str(period.get("label", {}).get("en", "")))
 		t.ok(not is_nan(gap) and gap > 0.0, "the gap from '%s' to MED is readable from the labels (%s years, '%s')" % [epoch_id, gap, med_label])
-		var problems := text_problems(from[epoch_id].get("text", {}), gap)
+		var entry: Variant = from[epoch_id]
+		var problems := text_problems(entry.get("text", {}) if entry is Dictionary else {}, gap)
 		t.eq(problems, [], "the text from '%s' is cs and en, states the %d-year gap, the missing continuity and the hypothetical museum" % [epoch_id, gap])
 
 ## The descriptor helper is what Epoch.describe does: controlled on an epoch the loader can load.
@@ -211,7 +217,7 @@ func _helpers(t, tr: Dictionary) -> void:
 	t.eq(med.id, MED, "the MED descriptor carries the epoch id")
 	t.eq(med.houses.size(), 8, "and the 8 homesteads of the layout (SB-167)")
 	t.eq(med.houses.map(func(h): return h.id), [1, 2, 3, 4, 5, 6, 7, 8], "ordered by house id, as Epoch.describe orders them")
-	t.ok(not med.houses[0].pos.is_empty() and tr.from.has("hallstatt_c"), "with positions and the transition text")
+	t.ok(not med.houses[0].pos.is_empty() and not tr.from.is_empty(), "with positions and the transition text")
 	t.eq(str(med.houses[0].pos[0]), "-25.75", "the first house stands at the layout's position")
 	t.eq(Catalogue.anchor("MED-FARMHOUSE-001/farmhouse_three_part", "entry").is_empty(), false, "control: the catalogue is available to the suite")
 
@@ -245,19 +251,25 @@ func _real(t, tr: Dictionary) -> void:
 ## The data and the text judge must fail on broken copies, and the MED pair must catch a broken module too.
 func _mutants(t, tr: Dictionary) -> void:
 	var period: Dictionary = Schema.load_json(DATA + "periods/%s.json" % MED)
+	var found_keys: Array = tr.from.keys()
+	found_keys.sort()
+	var keys := found_keys if not found_keys.is_empty() else [MED]
 	var broken := [
 		["class R", func(d): d.transition.class = "R"],
 		["no predecessors", func(d): d.transition.from = {}],
-		["only cs", func(d): d.transition.from.hallstatt_c.text.erase("en")],
-		["blank en", func(d): d.transition.from.hallstatt_c.text.en = " "],
-		["no text key", func(d): d.transition.from.hallstatt_c = {}],
+		["only cs", func(d): d.transition.from[keys[0]].text.erase("en")],
+		["blank en", func(d): d.transition.from[keys[0]].text.en = " "],
+		["no text key", func(d): d.transition.from[keys[0]] = {}],
 	]
 	for c in broken:
 		var d := period.duplicate(true)
 		c[1].call(d)
 		t.ok(Schema.validate_period(d).size() >= 1, "the manifest refuses %s" % c[0])
-	var gap := gap_years("around 650 BCE", str(period.label.en))
-	t.eq(text_problems(tr.from.hallstatt_c.text, gap), [], "control: the shipped text passes the content judge")
+	var sample_entry: Variant = tr.from[keys[0]]
+	var sample: Dictionary = sample_entry.get("text", {}) if sample_entry is Dictionary else {}
+	var prev_period = Schema.load_json(DATA + "periods/%s.json" % keys[0])
+	var sample_gap := gap_years(str(prev_period.get("label", {}).get("en", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("en", "")))
+	t.eq(text_problems(sample, sample_gap).size(), 0, "control: the shipped text passes the content judge")
 	# the negative controls use their own fixture, so re-wording the published copy cannot break this test
 	var fixture := {"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; hypotetický skanzen.",
 		"en": "About 2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}
@@ -268,6 +280,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; konkrétní skanzen."}, true), "hypothetical cs"],
 		["a longer number that merely contains the gap", fixture.merged({"cs": "Zhruba 12000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
 		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000; kontinuita osídlení není doložena; před 1900 lety; hypotetický skanzen."}, true), "gap cs"],
+		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
 	]
