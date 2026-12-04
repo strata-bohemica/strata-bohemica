@@ -144,13 +144,28 @@ static func mutate(src: String, old: String, new: String) -> GDScript:
 	assert(src.count(old) == 1, "mutation site: " + old)
 	return _compile(src.replace(old, new))
 
+## The shipped MED transition, or {} when it is missing or malformed: the suites below then record one failure
+## and stop, instead of dereferencing a key the data no longer has (a crash would leave the runner to time out).
+static func shipped_transition() -> Dictionary:
+	var period = Schema.load_json(DATA + "periods/%s.json" % MED)
+	if not period is Dictionary:
+		return {}
+	var tr: Variant = period.get("transition", null)
+	if not (tr is Dictionary) or not (tr.get("from") is Dictionary):
+		return {}
+	return tr
+
 func _initialize() -> void:
 	await process_frame
 	var t := T.new()
 	_data(t)
-	_helpers(t)
-	_real(t)
-	_mutants(t)
+	var tr := shipped_transition()
+	if tr.is_empty():
+		t.ok(false, "the MED manifest carries transition {class, from {epoch: {text}}}")
+	else:
+		_helpers(t, tr)
+		_real(t, tr)
+		_mutants(t, tr)
 	quit(t.finish("high_medieval_transition"))
 
 ## The shipped destination data: valid manifest, a class-F text for every predecessor the epoch can be reached
@@ -187,7 +202,7 @@ func _data(t) -> void:
 		t.eq(problems, [], "the text from '%s' is cs and en, states the %d-year gap, the missing continuity and the hypothetical museum" % [epoch_id, gap])
 
 ## The descriptor helper is what Epoch.describe does: controlled on an epoch the loader can load.
-func _helpers(t) -> void:
+func _helpers(t, tr: Dictionary) -> void:
 	var w := Loader.load_all("hallstatt_c")
 	t.ok(w.loaded, "control: hallstatt_c loads: %s" % [w.errors])
 	if w.loaded:
@@ -196,12 +211,12 @@ func _helpers(t) -> void:
 	t.eq(med.id, MED, "the MED descriptor carries the epoch id")
 	t.eq(med.houses.size(), 8, "and the 8 homesteads of the layout (SB-167)")
 	t.eq(med.houses.map(func(h): return h.id), [1, 2, 3, 4, 5, 6, 7, 8], "ordered by house id, as Epoch.describe orders them")
-	t.ok(not med.houses[0].pos.is_empty() and med.transition.from.has("hallstatt_c"), "with positions and the transition text")
+	t.ok(not med.houses[0].pos.is_empty() and tr.from.has("hallstatt_c"), "with positions and the transition text")
 	t.eq(str(med.houses[0].pos[0]), "-25.75", "the first house stands at the layout's position")
 	t.eq(Catalogue.anchor("MED-FARMHOUSE-001/farmhouse_three_part", "entry").is_empty(), false, "control: the catalogue is available to the suite")
 
 ## The real thing: each predecessor world into MED.
-func _real(t) -> void:
+func _real(t, tr: Dictionary) -> void:
 	var to := describe_from_files(MED)
 	for epoch_id in ["bronze_late", "hallstatt_c"]:
 		var a := Loader.load_all(epoch_id)
@@ -212,7 +227,7 @@ func _real(t) -> void:
 		t.eq(judge(Epoch, from, to), [], "%s -> MED is pure, monotone and meets both epochs at its end points (%d steps)" % [epoch_id, STEPS])
 		var s := Epoch.transition_state(from, to, 0.5, 11)
 		t.eq(s.houses.size(), from.houses.size() + 8, "%s -> MED lists the %d old houses and the 8 new ones" % [epoch_id, from.houses.size()])
-		t.eq(s.text, to.transition.from[epoch_id].text, "the panel text is the MED epoch's data for '%s'" % epoch_id)
+		t.eq(s.text, tr.from.get(epoch_id, {}).get("text", {}), "the panel text is the MED epoch's data for '%s'" % epoch_id)
 		t.eq(s.active, "", "nobody works halfway through")
 		for seed in SEEDS:
 			t.ok(Epoch.transition_state(from, to, 0.25, seed).houses != Epoch.transition_state(from, to, 0.75, seed).houses, "%s -> MED: seed %d moves the houses" % [epoch_id, seed])
@@ -228,7 +243,7 @@ func _real(t) -> void:
 		t.eq(Epoch.visible_houses(s1).size(), 8, "%s -> MED: p = 1 shows exactly the 8 new houses" % epoch_id)
 
 ## The data and the text judge must fail on broken copies, and the MED pair must catch a broken module too.
-func _mutants(t) -> void:
+func _mutants(t, tr: Dictionary) -> void:
 	var period: Dictionary = Schema.load_json(DATA + "periods/%s.json" % MED)
 	var broken := [
 		["class R", func(d): d.transition.class = "R"],
@@ -242,7 +257,7 @@ func _mutants(t) -> void:
 		c[1].call(d)
 		t.ok(Schema.validate_period(d).size() >= 1, "the manifest refuses %s" % c[0])
 	var gap := gap_years("around 650 BCE", str(period.label.en))
-	t.eq(text_problems(period.transition.from.hallstatt_c.text, gap), [], "control: the shipped text passes the content judge")
+	t.eq(text_problems(tr.from.hallstatt_c.text, gap), [], "control: the shipped text passes the content judge")
 	# the negative controls use their own fixture, so re-wording the published copy cannot break this test
 	var fixture := {"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; hypotetický skanzen.",
 		"en": "About 2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}
@@ -257,7 +272,7 @@ func _mutants(t) -> void:
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
 	]
 	for c in cases:
-		var problems := text_problems(c[1], gap)
+		var problems := text_problems(c[1], 2000.0)   # the fixture's own gap, not the shipped one
 		t.ok(problems.has(c[2]), "the content judge catches: %s (said %s)" % [c[0], problems])
 	# the module itself, on the MED pair: a broken epoch.gd must not slip through for this transition
 	var src := FileAccess.get_file_as_string("res://museum/core/epoch.gd")
