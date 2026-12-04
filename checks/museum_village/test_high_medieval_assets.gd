@@ -3,14 +3,19 @@ extends SceneTree
 ## anchors the village loader and the schedule read (door_inside, entry, bed), the roof-off slice is
 ## imported, and the COOK-002 oven-pose measurement ships as evidence (Blender BVH, 0 overlaps at the
 ## documented placement offset).
+## SB-278: the same adapter carries the fire (hearth_spot, read by view/homestead_view.gd) and the cook's
+## stance (cook_stand, the measured COOK-002 offset), so neither falls back to the model origin.
 const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
+const HomesteadView = preload("res://museum/view/homestead_view.gd")
 const ASSET_JSON := "res://assets/MED-FARMHOUSE-001/r001/asset.json"
 const OVEN_EVIDENCE := "res://checks/museum_village/cook002_oven_pose.json"
 const FULL := "MED-FARMHOUSE-001/farmhouse_three_part"
 const ROOFOFF := "MED-FARMHOUSE-001/farmhouse_three_part_roofoff"
-const HOUSE_ANCHORS := ["door_inside", "entry", "bed"]
+const HOUSE_ANCHORS := ["door_inside", "entry", "bed", "hearth_spot", "cook_stand"]
+const COOK_DZ := 0.10     # m back from the oven mouth (+Z, away from the oven): the SB-170 D9 measurement
+const COOK_LIFT := 0.006  # m up: the soles clear the living-room floor at this lift
 
 func _init() -> void:
 	var t := T.new()
@@ -63,6 +68,21 @@ func _init() -> void:
 		t.eq(ev.get("clear_at_offset_pass", null), true, "the documented offset clears the cooking pose")
 		var seen := 0
 		for f in (ev.get("models", {}) as Dictionary):
+			# SB-278: the cook_stand anchor must be exactly the placement the measurement cleared. Only the two
+			# models the manifest exports to the museum can be read through the catalogue (see the block below).
+			var stem := str(f).replace(".glb", "")
+			var ref := "MED-FARMHOUSE-001/" + stem
+			var mouth: Array = (by_stem.get(stem, {}).get("anchors", {}) as Dictionary).get("oven_mouth", {}).get("translation", [])
+			t.ok(mouth.size() == 3, "%s: asset.json carries the measured oven mouth" % ref)
+			var spec: Dictionary = (by_stem.get(stem, {}).get("anchors", {}) as Dictionary).get("cook_stand", {})
+			t.ok(not spec.is_empty() and not spec.has("parent"), "%s: asset.json carries cook_stand as a model-space alias" % ref)
+			if Catalogue.has_model(ref) and mouth.size() == 3 and not spec.is_empty():
+				var cook: Dictionary = Catalogue.anchor(ref, "cook_stand")
+				t.ok(not cook.is_empty(), "%s: Catalogue.anchor reads the exported cook_stand" % ref)
+				if cook.is_empty():
+					continue
+				var want := Vector3(float(mouth[0]), float(mouth[1]) + COOK_LIFT, float(mouth[2]) + COOK_DZ)
+				t.ok((cook.pos as Vector3).is_equal_approx(want), "%s: cook_stand is the measured oven_mouth + the clearing offset (%s)" % [ref, cook.pos])
 			var placements: Dictionary = (ev.get("models", {}) as Dictionary)[f].get("placements", {})
 			for clip in placements:
 				seen += 1
@@ -74,5 +94,35 @@ func _init() -> void:
 					t.ok(float(off.get("dz_m", -1.0)) >= 0.1 - 1e-9, "%s/%s: at least 0.10 m back from oven_mouth" % [f, clip])
 					t.ok(absf(float(off.get("lift_m", -1.0)) - 0.006) < 1e-9, "%s/%s: 6 mm lift" % [f, clip])
 		t.ok(seen >= 4, "the evidence covers the four full/roof-off houses and both cooking clips (%d placements)" % seen)
+
+	# SB-278: the fire and the cook's stance are model-space aliases of oven_mouth, so the museum places both
+	# by anchor. hearth_spot is oven_mouth itself (the view adds its own light height above it); cook_stand is
+	# the measured offset, so no hand-tuned numbers live in the view or the schedule. oven_mouth itself hangs on
+	# the house node (frame local), which is why Catalogue.anchor refuses it: the aliases are the readable form.
+	for ref in [FULL, ROOFOFF]:
+		var stem := str(ref).get_file()
+		var mouth: Dictionary = (by_stem.get(stem, {}).get("anchors", {}) as Dictionary).get("oven_mouth", {})
+		var m: Array = mouth.get("translation", [])
+		var fire: Dictionary = Catalogue.anchor(ref, "hearth_spot")
+		var cook: Dictionary = Catalogue.anchor(ref, "cook_stand")
+		t.ok(m.size() == 3 and not fire.is_empty() and not cook.is_empty(),
+			"%s: asset.json carries oven_mouth and Catalogue.anchor reads hearth_spot and cook_stand" % ref)
+		if m.size() != 3 or fire.is_empty() or cook.is_empty():
+			continue
+		var mouth_pos := Vector3(float(m[0]), float(m[1]), float(m[2]))
+		var mouth_yaw := deg_to_rad(float(mouth.get("yaw_deg_about_plusY", 0.0)))
+		t.ok((fire.pos as Vector3).is_equal_approx(mouth_pos), "%s: hearth_spot is the oven mouth %s" % [ref, fire.pos])
+		t.ok((cook.pos as Vector3).is_equal_approx(mouth_pos + Vector3(0.0, COOK_LIFT, COOK_DZ)),
+			"%s: cook_stand is the oven mouth + 0.10 m back + 6 mm up (%s)" % [ref, cook.pos])
+		t.ok(is_equal_approx(float(cook.yaw), mouth_yaw),
+			"%s: the cook keeps the oven mouth's heading (%.0f deg)" % [ref, rad_to_deg(float(cook.yaw))])
+		# The fire light the view adds (HEARTH_HEIGHT above the spot) stands at the oven, not at the origin.
+		var light_pos: Vector3 = fire.pos + Vector3(0.0, HomesteadView.HEARTH_HEIGHT, 0.0)
+		t.ok(Vector2(light_pos.x, light_pos.z).length() > 1.0,
+			"%s: the fire light is not at the model origin (%s)" % [ref, light_pos])
+	# Negative control: the stand-alone oven prop carries neither anchor (a prop has no cook stance).
+	var oven: Dictionary = by_stem.get("oven_clay", {}).get("anchors", {})
+	for prop in ["hearth_spot", "cook_stand"]:
+		t.ok(not oven.has(prop), "control: oven_clay.glb carries no %s" % prop)
 
 	quit(t.finish("high_medieval_assets"))

@@ -503,6 +503,36 @@
      ],
      "yaw_deg_about_plusY": 0.0,
      "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "hearth_spot": {
+     "translation": [
+      -2.33,
+      0.0,
+      4.57
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth (model space, no parent): the fire in the oven mouth at floor level; view/homestead_view.gd puts the hearth light 0.5 m above it"
+    },
+    "cook_stand": {
+     "translation": [
+      -2.33,
+      0.006,
+      4.67
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth shifted 0.10 m back along +Z (away from the oven) and lifted 0.006 m: the COOK-002 cooking stance measured in SB-170 (checks/cook002_oven_pose.json, 0 overlapping triangle pairs)"
     }
    },
    "animations": [],
@@ -1010,6 +1040,36 @@
      ],
      "yaw_deg_about_plusY": 0.0,
      "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "hearth_spot": {
+     "translation": [
+      -2.33,
+      0.0,
+      4.57
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth (model space, no parent): the fire in the oven mouth at floor level; view/homestead_view.gd puts the hearth light 0.5 m above it"
+    },
+    "cook_stand": {
+     "translation": [
+      -2.33,
+      0.006,
+      4.67
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth shifted 0.10 m back along +Z (away from the oven) and lifted 0.006 m: the COOK-002 cooking stance measured in SB-170 (checks/cook002_oven_pose.json, 0 overlapping triangle pairs)"
     }
    },
    "animations": [],
@@ -1465,6 +1525,36 @@
      ],
      "yaw_deg_about_plusY": 0.0,
      "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "hearth_spot": {
+     "translation": [
+      -2.33,
+      0.0,
+      4.57
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth (model space, no parent): the fire in the oven mouth at floor level; view/homestead_view.gd puts the hearth light 0.5 m above it"
+    },
+    "cook_stand": {
+     "translation": [
+      -2.33,
+      0.006,
+      4.67
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth shifted 0.10 m back along +Z (away from the oven) and lifted 0.006 m: the COOK-002 cooking stance measured in SB-170 (checks/cook002_oven_pose.json, 0 overlapping triangle pairs)"
     }
    },
    "animations": [],
@@ -2010,6 +2100,36 @@
      ],
      "yaw_deg_about_plusY": 0.0,
      "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "hearth_spot": {
+     "translation": [
+      -1.93,
+      0.0,
+      2.12
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth (model space, no parent): the fire in the oven mouth at floor level; view/homestead_view.gd puts the hearth light 0.5 m above it"
+    },
+    "cook_stand": {
+     "translation": [
+      -1.93,
+      0.006,
+      2.22
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth shifted 0.10 m back along +Z (away from the oven) and lifted 0.006 m: the COOK-002 cooking stance measured in SB-170 (checks/cook002_oven_pose.json, 0 overlapping triangle pairs)"
     }
    },
    "animations": [],
@@ -2385,6 +2505,36 @@
      ],
      "yaw_deg_about_plusY": 0.0,
      "note": "museum alias of bed_1 (model space, no parent): straw-mattress surface centre; lying figure head towards +Z"
+    },
+    "hearth_spot": {
+     "translation": [
+      -1.93,
+      0.0,
+      2.12
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth (model space, no parent): the fire in the oven mouth at floor level; view/homestead_view.gd puts the hearth light 0.5 m above it"
+    },
+    "cook_stand": {
+     "translation": [
+      -1.93,
+      0.006,
+      2.22
+     ],
+     "rotation_xyzw": [
+      0,
+      1,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "note": "museum alias of oven_mouth shifted 0.10 m back along +Z (away from the oven) and lifted 0.006 m: the COOK-002 cooking stance measured in SB-170 (checks/cook002_oven_pose.json, 0 overlapping triangle pairs)"
     }
    },
    "animations": [],
@@ -2655,6 +2805,7 @@
   "D6 Door_garden (optional -X door) is included in every house model, closed by default; the garden_door anchor stands outside on bare terrain.",
   "D7 Preview terrain has holes under the footprints; in production the host must cut terrain for the sunk store room (y -0.70).",
   "D8 Museum adapter aliases (SB-170): every full and roof-off three-part/cottage model also lists door_inside, entry and bed in asset.json. They are model-space copies of entry_inside, entry_yard and bed_1 with no parent, added for the museum loader (Catalogue.anchor refuses an anchor that hangs on a node). They are metadata only: the GLB empty nodes keep the original names, so the exported-node counts are unchanged.",
-  "D9 COOK-002 oven pose (SB-170): COOK-002 person_cooking, posed at stir_crouch t=1.0 s and tend_fire t=1.0 s, was placed at the oven_mouth anchor of every full and roof-off house. As-is it overlaps the Oven mesh by 56 (stir_crouch) / 36 (tend_fire) triangle pairs and the living-room floor by 12 (the soles), see checks/cook002_oven_pose.json. Placed 0.10 m back from oven_mouth along +Z (away from the oven) and lifted 0.006 m, the overlap is 0 triangle pairs for both poses on all four houses. The museum should place the cook with that offset; the idle/walk PERSON r002 contact in the earlier check is unaffected."
+  "D9 COOK-002 oven pose (SB-170): COOK-002 person_cooking, posed at stir_crouch t=1.0 s and tend_fire t=1.0 s, was placed at the oven_mouth anchor of every full and roof-off house. As-is it overlaps the Oven mesh by 56 (stir_crouch) / 36 (tend_fire) triangle pairs and the living-room floor by 12 (the soles), see checks/cook002_oven_pose.json. Placed 0.10 m back from oven_mouth along +Z (away from the oven) and lifted 0.006 m, the overlap is 0 triangle pairs for both poses on all four houses. The museum should place the cook with that offset; the idle/walk PERSON r002 contact in the earlier check is unaffected.",
+  "D10 Hearth and cook anchors (SB-278): every full and roof-off house also lists the model-space aliases hearth_spot and cook_stand. hearth_spot is oven_mouth unchanged (the fire in the oven mouth at floor level; view/homestead_view.gd adds its own 0.5 m light height). cook_stand is oven_mouth shifted 0.10 m back along +Z and lifted 0.006 m, i.e. exactly the placement that cleared the COOK-002 cooking pose in D9, so the museum can place the cook by anchor instead of by hand. Metadata only, like D8: no new GLB empty nodes, no change to the exported meshes or tri counts."
  ]
 }
