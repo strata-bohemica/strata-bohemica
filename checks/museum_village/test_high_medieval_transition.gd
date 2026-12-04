@@ -74,16 +74,30 @@ static func states_duration(text: String, needle: int, units: Array) -> bool:
 				return true
 	return false
 
-## A sentence (split on . ; : ! ?) that contains `subject` and one of `claims`.
-static func _sentence_with(text: String, subject: String, claims: Array) -> bool:
-	var re := RegEx.create_from_string("[^.;:!?]+")
-	for m in re.search_all(text.to_lower()):
-		var sentence := m.get_string(0)
-		if not sentence.contains(subject):
-			continue
+## Whether the text says the continuity is not attested: the negation has to belong to the clause that holds the
+## word continuity and stand near it, so "settlement continued, but the fences are not documented" does not count.
+const CONTINUITY_CLAIMS := {
+	"cs": ["není doložen", "nejsou doložen", "nelze doložit", "není prokázán"],
+	"en": ["not attested", "no continuity", "not documented", "cannot be traced", "not proven"],
+}
+
+static func _negates_continuity(text: String, subject: String) -> bool:
+	var low := text.to_lower()
+	var claims: Array = CONTINUITY_CLAIMS["cs" if subject.contains("kontinuit") else "en"]
+	var at := low.find(subject)
+	while at >= 0:
+		var start := at
+		while start > 0 and not ".;:!?".contains(low[start - 1]):
+			start -= 1
+		var stop := at
+		while stop < low.length() and not ".;:!?".contains(low[stop]):
+			stop += 1
+		var clause := low.substr(start, stop - start)
 		for claim in claims:
-			if sentence.contains(str(claim)):
+			var claim_at := clause.find(str(claim))
+			if claim_at >= 0 and absi(claim_at - (at - start)) <= 60:
 				return true
+		at = low.find(subject, at + 1)
 	return false
 
 static func _letter(c: String) -> bool:
@@ -107,9 +121,10 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
 	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
-	if not _sentence_with(cs, "osídlen", ["není doložen", "nejsou doložen"]):
+	# the negation has to belong to the word continuity itself, not merely share a sentence with "settlement"
+	if not _negates_continuity(cs, "kontinuit"):
 		bad.append("continuity cs")
-	if not _sentence_with(en, "settlement", ["not attested", "no continuity", "not documented"]):
+	if not _negates_continuity(en, "continuity"):
 		bad.append("continuity en")
 	if not cs.contains("hypotetick"):
 		bad.append("hypothetical cs")
@@ -231,6 +246,15 @@ func _data(t) -> void:
 		var problems := text_problems(entry.get("text", {}) if entry is Dictionary else {}, gap)
 		t.eq(problems, [], "the text from '%s' is cs and en, states the %d-year gap, the missing continuity and the hypothetical museum" % [epoch_id, gap])
 
+## The epochs a visitor can arrive from: the registry, without MED itself.
+static func predecessors() -> Array:
+	var out: Array = []
+	for epoch_id in Loader.registry().get("epochs", []):
+		if str(epoch_id) != MED:
+			out.append(str(epoch_id))
+	out.sort()
+	return out
+
 ## The descriptor helper is what Epoch.describe does: controlled on an epoch the loader can load.
 func _helpers(t, tr: Dictionary) -> void:
 	var w := Loader.load_all("hallstatt_c")
@@ -251,7 +275,7 @@ func _helpers(t, tr: Dictionary) -> void:
 ## The real thing: each predecessor world into MED.
 func _real(t, tr: Dictionary) -> void:
 	var to := describe_from_files(MED)
-	for epoch_id in ["bronze_late", "hallstatt_c"]:
+	for epoch_id in predecessors():
 		var a := Loader.load_all(epoch_id)
 		if not a.loaded:
 			t.ok(false, "the predecessor '%s' loads: %s" % [epoch_id, a.errors])
@@ -319,6 +343,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
 		["a disclaimer about something else", fixture.merged({"cs": "Kontinuita osídlení trvala; ploty nejsou doloženy; zhruba 2000 let; hypotetický skanzen."}, true), "continuity cs"],
+		["a disclaimer in the same sentence as a positive claim", fixture.merged({"en": "About 2000 years; settlement continued, but the fences are not documented; a hypothetical open-air museum."}, true), "continuity en"],
 	]
 	for c in cases:
 		var problems := text_problems(c[1], 2000.0)   # the fixture's own gap, not the shipped one
