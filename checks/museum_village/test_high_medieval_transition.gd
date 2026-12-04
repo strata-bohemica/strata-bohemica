@@ -50,16 +50,20 @@ static func gap_years(from_label: String, to_label: String) -> float:
 	return roundf((b - a) / 100.0) * 100.0
 
 ## `needle` written with its thousands separators ("2000", "2 000", "2,000") and followed directly by one of
-## `units`: "12000 let" is not 2000, "20,00 let" is not 2000 either, and a card that names 2000 as a calendar
-## year does not state how long the gap was.
+## `units`: the whole grouped number has to be the gap, so "1 002 000 let" is not 2000, "0.2000 years" is not
+## either, and a card that names 2000 as a calendar year does not state how long the gap was.
 static func states_duration(text: String, needle: int, units: Array) -> bool:
-	# no digit and no decimal separator before it: "0.2000" is not 2000
-	var re := RegEx.create_from_string("(?<![0-9.,])" + thousands_pattern(needle) + "(?![0-9])")
+	# every grouped number in the text, taken whole; a decimal point or a digit right before it rules it out
+	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:[ \u00a0,][0-9]{3})+|[0-9]+)(?![0-9])")
 	var from := 0
 	while true:
 		var m := re.search(text, from)
 		if m == null:
 			return false
+		from = m.get_end()
+		var token := m.get_string(0).replace(" ", "").replace("\u00a0", "").replace(",", "")
+		if token != str(needle):
+			continue
 		var tail := text.substr(m.get_end(), 24).strip_edges().strip_edges(false, true).to_lower()
 		if tail.begins_with("-"):            # "2000-year"
 			tail = tail.substr(1)
@@ -68,25 +72,10 @@ static func states_duration(text: String, needle: int, units: Array) -> bool:
 			var u := str(unit)
 			if tail.begins_with(u) and (tail.length() == u.length() or not _letter(tail[u.length()])):
 				return true
-		from = m.get_end()
 	return false
 
 static func _letter(c: String) -> bool:
 	return c.to_lower() != c.to_upper()
-
-## The number as a regex whose digit groups may be separated by a space, a thin space or a comma: 2000 ->
-## 2[ ,]?000. A decimal comma ("20,00") does not match.
-static func thousands_pattern(needle: int) -> String:
-	var digits := str(needle)
-	var groups := []
-	while digits.length() > 3:
-		groups.push_front(digits.substr(digits.length() - 3, 3))
-		digits = digits.substr(0, digits.length() - 3)
-	groups.push_front(digits)
-	var parts := PackedStringArray()
-	for g in groups:
-		parts.append(str(g))
-	return "[ \u00a0,]?".join(parts)
 
 static func digits(s: String) -> String:
 	return s.replace(",", "").replace(" ", "").replace("\u00a0", "")
@@ -239,6 +228,9 @@ func _helpers(t, tr: Dictionary) -> void:
 	t.eq(med.id, MED, "the MED descriptor carries the epoch id")
 	t.eq(med.houses.size(), 8, "and the 8 homesteads of the layout (SB-167)")
 	t.eq(med.houses.map(func(h): return h.id), [1, 2, 3, 4, 5, 6, 7, 8], "ordered by house id, as Epoch.describe orders them")
+	if med.houses.is_empty():
+		t.ok(false, "the MED layout lists at least one house (the checks below read the first one)")
+		return
 	t.ok(not med.houses[0].pos.is_empty() and not tr.from.is_empty(), "with positions and the transition text")
 	t.eq(str(med.houses[0].pos[0]), "-25.75", "the first house stands at the layout's position")
 	t.eq(Catalogue.anchor("MED-FARMHOUSE-001/farmhouse_three_part", "entry").is_empty(), false, "control: the catalogue is available to the suite")
@@ -301,6 +293,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["the continuity claim is missing", fixture.merged({"en": "About 2000 years; settlement continued; a hypothetical open-air museum."}, true), "continuity en"],
 		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; konkrétní skanzen."}, true), "hypothetical cs"],
 		["a longer number that merely contains the gap", fixture.merged({"cs": "Zhruba 12000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["a larger grouped number that ends in the gap", fixture.merged({"cs": "Zhruba 1 002 000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
 		["a decimal point before the number", fixture.merged({"en": "About 0.2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
 		["a word that merely starts with the unit", fixture.merged({"en": "About 2000 yearbooks; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
 		["a decimal comma that is not a thousands separator", fixture.merged({"cs": "Zhruba 20,00 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
