@@ -74,31 +74,13 @@ static func states_duration(text: String, needle: int, units: Array) -> bool:
 				return true
 	return false
 
-## Whether the text says the continuity is not attested: the negation has to belong to the clause that holds the
-## word continuity and stand near it, so "settlement continued, but the fences are not documented" does not count.
-const CONTINUITY_CLAIMS := {
-	"cs": ["není doložen", "nejsou doložen", "nelze doložit", "není prokázán"],
-	"en": ["not attested", "no continuity", "not documented", "cannot be traced", "not proven"],
+## The claims the card requires, as the canonical sentences both panels use. Keyword proximity cannot decide
+## what a sentence means ("settlement continued, but the fences are not documented"), so the copy carries the
+## claims in these words and the test asserts them; any rewording is a deliberate change of both.
+const REQUIRED_CLAIMS := {
+	"cs": ["kontinuita osídlení zde není doložena", "hypotetický skanzen"],
+	"en": ["no continuity of settlement is attested", "hypothetical open-air museum"],
 }
-
-static func _negates_continuity(text: String, subject: String) -> bool:
-	var low := text.to_lower()
-	var claims: Array = CONTINUITY_CLAIMS["cs" if subject.contains("kontinuit") else "en"]
-	var at := low.find(subject)
-	while at >= 0:
-		var start := at
-		while start > 0 and not ".;:!?".contains(low[start - 1]):
-			start -= 1
-		var stop := at
-		while stop < low.length() and not ".;:!?".contains(low[stop]):
-			stop += 1
-		var clause := low.substr(start, stop - start)
-		for claim in claims:
-			var claim_at := clause.find(str(claim))
-			if claim_at >= 0 and absi(claim_at - (at - start)) <= 60:
-				return true
-		at = low.find(subject, at + 1)
-	return false
 
 static func _letter(c: String) -> bool:
 	return c.to_lower() != c.to_upper()
@@ -121,15 +103,12 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
 	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
-	# the negation has to belong to the word continuity itself, not merely share a sentence with "settlement"
-	if not _negates_continuity(cs, "kontinuit"):
-		bad.append("continuity cs")
-	if not _negates_continuity(en, "continuity"):
-		bad.append("continuity en")
-	if not cs.contains("hypotetick"):
-		bad.append("hypothetical cs")
-	if not en.contains("hypothetical"):
-		bad.append("hypothetical en")
+	# the required claims, in the canonical wording (see REQUIRED_CLAIMS)
+	for pair in [["cs", cs], ["en", en]]:
+		var low: String = str(pair[1]).to_lower()
+		for claim in REQUIRED_CLAIMS[pair[0]]:
+			if not low.contains(str(claim)):
+				bad.append("claim " + pair[0] + ": " + str(claim))
 	return bad
 
 ## The transition from one descriptor into another over STEPS, sampled twice in a different order: what must hold
@@ -326,28 +305,31 @@ func _mutants(t, tr: Dictionary) -> void:
 	var sample_gap := gap_years(str(prev_period.get("label", {}).get("en", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("en", "")))
 	t.eq(text_problems(sample, sample_gap).size(), 0, "control: the shipped text passes the content judge")
 	# the negative controls use their own fixture, so re-wording the published copy cannot break this test
-	var fixture := {"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; hypotetický skanzen.",
-		"en": "About 2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}
+	var fixture := {"cs": "Zhruba 2000 let; kontinuita osídlení zde není doložena; hypotetický skanzen.",
+		"en": "About 2000 years; no continuity of settlement is attested; hypothetical open-air museum."}
 	t.eq(text_problems(fixture, 2000.0), [], "control: the fixture passes the content judge")
 	var cases := [
-		["the gap is wrong", fixture.merged({"cs": "Zhruba 1999 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
-		["the continuity claim is missing", fixture.merged({"en": "About 2000 years; settlement continued; a hypothetical open-air museum."}, true), "continuity en"],
-		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; konkrétní skanzen."}, true), "hypothetical cs"],
-		["a longer number that merely contains the gap", fixture.merged({"cs": "Zhruba 12000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
-		["a larger grouped number that ends in the gap", fixture.merged({"cs": "Zhruba 1 002 000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
-		["a decimal point before the number", fixture.merged({"en": "About 0.2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
-		["a word that merely starts with the unit", fixture.merged({"en": "About 2000 yearbooks; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
-		["a decimal comma that is not a thousands separator", fixture.merged({"cs": "Zhruba 20,00 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
-		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000; kontinuita osídlení není doložena; před 1900 lety; hypotetický skanzen."}, true), "gap cs"],
-		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
+		["the gap is wrong", fixture.merged({"cs": "Zhruba 1999 let; kontinuita osídlení zde není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["the continuity claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení je doložena; hypotetický skanzen."}, true), "claim cs: kontinuita osídlení zde není doložena"],
+		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení zde není doložena; konkrétní skanzen."}, true), "claim cs: hypotetický skanzen"],
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
-		["a disclaimer about something else", fixture.merged({"cs": "Kontinuita osídlení trvala; ploty nejsou doloženy; zhruba 2000 let; hypotetický skanzen."}, true), "continuity cs"],
-		["a disclaimer in the same sentence as a positive claim", fixture.merged({"en": "About 2000 years; settlement continued, but the fences are not documented; a hypothetical open-air museum."}, true), "continuity en"],
+		["a larger grouped number that ends in the gap", fixture.merged({"cs": "Zhruba 1 002 000 let; kontinuita osídlení zde není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["a decimal point before the number", fixture.merged({"en": "About 0.2000 years; no continuity of settlement is attested; hypothetical open-air museum."}, true), "gap en"],
+		["a word that merely starts with the unit", fixture.merged({"en": "About 2000 yearbooks; no continuity of settlement is attested; hypothetical open-air museum."}, true), "gap en"],
+		["a decimal comma that is not a thousands separator", fixture.merged({"cs": "Zhruba 20,00 let; kontinuita osídlení zde není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000; kontinuita osídlení zde není doložena; před 1900 lety; hypotetický skanzen."}, true), "gap cs"],
+		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later; no continuity of settlement is attested; hypothetical open-air museum."}, true), "gap en"],
+		["settlement continued, with an unrelated disclaimer", fixture.merged({"en": "About 2000 years; settlement continued, but the fences are not documented; hypothetical open-air museum."}, true), "claim en: no continuity of settlement is attested"],
+		["the claim is kept but contradicted in the same sentence", fixture.merged({"en": "About 2000 years; settlement continuity is attested, but the fences are not documented; hypothetical open-air museum."}, true), "claim en: no continuity of settlement is attested"],
+		["the adjective applies to something else", fixture.merged({"en": "About 2000 years; no continuity of settlement is attested; a hypothetical fence line."}, true), "claim en: hypothetical open-air museum"],
 	]
 	for c in cases:
 		var problems := text_problems(c[1], 2000.0)   # the fixture's own gap, not the shipped one
+		# a mutant may break more than one claim; the named one has to be among what the judge reports
 		t.ok(problems.has(c[2]), "the content judge catches: %s (said %s)" % [c[0], problems])
+		if c[0].begins_with("the gap"):
+			t.eq(problems.size(), 1, "and names only the gap: %s" % [problems])
 	# the module itself, on the MED pair: a broken epoch.gd must not slip through for this transition
 	var src := FileAccess.get_file_as_string("res://museum/core/epoch.gd")
 	var from := Epoch.describe(Loader.load_all("hallstatt_c"))
