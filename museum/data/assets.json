@@ -15217,6 +15217,200 @@
       "source_key": "pos_m"
      }
     }
+   },
+   "hornbeam_pollard": {
+    "file": "MED-WOODLAND-001/r001/models/hornbeam_pollard.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "hornbeam_head": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       0.0572,
+       1.95,
+       0.1021
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "pannage_center": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       0.0,
+       0.0,
+       1.2
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     }
+    }
+   },
+   "oak_pollard": {
+    "file": "MED-WOODLAND-001/r001/models/oak_pollard.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "ladder_foot": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       3.9206,
+       0.0,
+       0.8344
+      ],
+      "yaw_deg": 180.0,
+      "yaw_deg_about_plusY": 180.0
+     },
+     "lop_target": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       3.9806,
+       2.36,
+       0.2796
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "oak_large_head": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       -3.872,
+       2.75,
+       -0.0503
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "oak_medium_head": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       4.0208,
+       2.25,
+       -0.0876
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "pannage_center": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       -4.0,
+       0.0,
+       1.5
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     }
+    }
+   },
+   "stumps_set": {
+    "file": "MED-WOODLAND-001/r001/models/stumps_set.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stump_1": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       -3.0,
+       0.0,
+       0.1
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stump_2": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       -1.9,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stump_3": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       -0.7,
+       0.0,
+       0.1
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stump_4": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       0.6,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stump_5": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       2.0,
+       0.0,
+       0.1
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stump_6": {
+      "frame": "model",
+      "source_key": "pos_m",
+      "translation": [
+       3.6,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     }
+    }
    }
   }
  },
@@ -15723,6 +15917,156 @@
       "frame": "local",
       "source_key": "pos",
       "parent": "loom_vertical_twobeam"
+     }
+    }
+   }
+  }
+ },
+ "LT-HAY-001": {
+  "source": "latene-batch1/LT-HAY-001",
+  "rev": "r001",
+  "models": {
+   "meadow_tile": {
+    "file": "LT-HAY-001/r001/models/meadow_tile.glb",
+    "animations": {},
+    "anchors": {
+     "cock_spot_1": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       -6.0,
+       0.0,
+       -6.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "cock_spot_2": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       -2.0,
+       0.0,
+       -6.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "cock_spot_3": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       2.0,
+       0.0,
+       -6.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "cock_spot_4": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       6.0,
+       0.0,
+       -6.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "cock_spot_5": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       -4.0,
+       0.0,
+       -2.5
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "cock_spot_6": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       4.0,
+       0.0,
+       -2.5
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "label_anchor": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       0.0,
+       2.0,
+       0.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "mow_line_end": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       9.0,
+       0.0,
+       4.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "mow_line_start": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       -9.0,
+       0.0,
+       4.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "stack_spot": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       6.5,
+       0.0,
+       6.5
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     }
+    }
+   },
+   "haycock": {
+    "file": "LT-HAY-001/r001/models/haycock.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
+     },
+     "pitch_point": {
+      "frame": "model",
+      "source_key": "[x,y,z]",
+      "translation": [
+       0.0,
+       0.9,
+       0.75
+      ],
+      "yaw_deg": 0.0,
+      "yaw_deg_about_plusY": 0.0
      }
     }
    }

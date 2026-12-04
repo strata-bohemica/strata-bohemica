@@ -2,7 +2,7 @@
   "id": "high_medieval",
   "schema": 1,
   "disc_radius_m": 70.0,
-  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared Březnice terrain, with no claim of settlement at a specific site. Two rows of four parcels around a 90 x 24 m common; the common length is R (Horní Lhotka 155 x 33 m is E; Berounsko 140 x 160 m with 35 x 50-60 m parcels is an E comparator). The parcels are reduced to 22.5 x 28 m (R) so the whole 90 x 80 m built area, farthest corner 66.4 m, fits the shared 70 m disc, which is left unchanged. Pond on the common (R); the two back field strips and the side tract are R, the hollow way is F in its course; the back 6 m of each parcel is its záhumenice strip. Terrain pads come in MED-14.",
+  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared Březnice terrain, with no claim of settlement at a specific site. Two rows of four parcels around a 90 x 24 m common; a pond, millrace and hollow way are cut into the MED terrain (SB-177). Memory layer: prehistoric barrows, a rampart remnant, an old hollow way and field balks (R), shown as surviving landscape marks. Vegetation uses selected MED-WOODLAND pollards, coppice and stumps, plus LT-HAY-001 meadow tiles (R).",
   "layout": {
     "extent_m": [
       90.0,
@@ -680,6 +680,245 @@
       ],
       "yaw_deg": 358.5,
       "scale": 1.21
+    }
+  ],
+  "memory_class": "F",
+  "mill": {
+    "pos": [
+      -45.0,
+      32.0
+    ],
+    "yaw_deg": 90.0,
+    "model": "MED-MILL-001/mill_house",
+    "class": "R",
+    "note": "R: water mill by the brook; the plan places MED-MILL-001 near the stream (R)."
+  },
+  "barrows": [
+    {
+      "pos": [
+        -28.0,
+        -52.0
+      ],
+      "yaw_deg": 15.0,
+      "diameter_m": 12.0,
+      "height_m": 1.1,
+      "seed": 31,
+      "stones": 14,
+      "note": "R: a long/prehistoric barrow surviving as a grassed mound in the landscape (R). (F)"
+    },
+    {
+      "pos": [
+        22.0,
+        -56.0
+      ],
+      "yaw_deg": 110.0,
+      "diameter_m": 10.0,
+      "height_m": 0.9,
+      "seed": 47,
+      "stones": 12,
+      "note": "R: a prehistoric barrow surviving as a grassed mound in the landscape (R). (F)"
+    }
+  ],
+  "memory_objects": [
+    {
+      "ref": "LAND-003/rampart_remnant_overgrown",
+      "pos": [
+        -12.0,
+        54.0
+      ],
+      "yaw_deg": -10.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: prehistoric rampart remnant overgrown as landscape memory (F)."
+    },
+    {
+      "ref": "LAND-003/hollow_way_old",
+      "pos": [
+        54.0,
+        18.0
+      ],
+      "yaw_deg": -70.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: old hollow way preserved as a landscape mark (F)."
+    },
+    {
+      "ref": "LAND-003/field_balk",
+      "pos": [
+        53.0,
+        -34.5
+      ],
+      "yaw_deg": 90.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: field balk between strips (F)."
+    },
+    {
+      "ref": "LAND-003/field_balk",
+      "pos": [
+        53.0,
+        34.5
+      ],
+      "yaw_deg": 90.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: field balk between strips (F)."
+    }
+  ],
+  "vegetation": [
+    {
+      "ref": "LT-HAY-001/meadow_tile",
+      "pos": [
+        -15.0,
+        -37.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: mown meadow / louka behind the north row (LT-HAY-001)."
+    },
+    {
+      "ref": "LT-HAY-001/meadow_tile",
+      "pos": [
+        20.0,
+        -37.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: mown meadow / louka behind the north row (LT-HAY-001)."
+    },
+    {
+      "ref": "LT-HAY-001/meadow_tile",
+      "pos": [
+        -15.0,
+        37.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: mown meadow / louka behind the south row (LT-HAY-001)."
+    },
+    {
+      "ref": "LT-HAY-001/meadow_tile",
+      "pos": [
+        20.0,
+        37.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: mown meadow / louka behind the south row (LT-HAY-001)."
+    },
+    {
+      "ref": "LT-HAY-001/haycock",
+      "pos": [
+        -5.0,
+        -38.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: haycock (LT-HAY-001)."
+    },
+    {
+      "ref": "LT-HAY-001/haycock",
+      "pos": [
+        10.0,
+        38.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: haycock (LT-HAY-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/oak_pollard",
+      "pos": [
+        -55.0,
+        -20.0
+      ],
+      "yaw_deg": 30.0,
+      "scale": 0.9,
+      "class": "R",
+      "note": "R: pollarded oak at the woodland edge (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/oak_pollard",
+      "pos": [
+        58.0,
+        -25.0
+      ],
+      "yaw_deg": 120.0,
+      "scale": 0.85,
+      "class": "R",
+      "note": "R: pollarded oak at the woodland edge (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/hornbeam_pollard",
+      "pos": [
+        -58.0,
+        25.0
+      ],
+      "yaw_deg": 200.0,
+      "scale": 0.95,
+      "class": "R",
+      "note": "R: pollarded hornbeam (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/hornbeam_pollard",
+      "pos": [
+        60.0,
+        15.0
+      ],
+      "yaw_deg": 45.0,
+      "scale": 0.9,
+      "class": "R",
+      "note": "R: pollarded hornbeam (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/coppice_stool",
+      "pos": [
+        -50.0,
+        -40.0
+      ],
+      "yaw_deg": 80.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: coppice stool (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/coppice_stool",
+      "pos": [
+        55.0,
+        40.0
+      ],
+      "yaw_deg": 160.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: coppice stool (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/stumps_set",
+      "pos": [
+        -45.0,
+        -48.0
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
+    },
+    {
+      "ref": "MED-WOODLAND-001/stumps_set",
+      "pos": [
+        48.0,
+        48.0
+      ],
+      "yaw_deg": 90.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
     }
   ]
 }

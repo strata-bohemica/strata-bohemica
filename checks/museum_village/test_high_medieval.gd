@@ -3,6 +3,7 @@ extends SceneTree
 ## around a common, a pond and three field strips, all of it inside the shared 70 m disc.
 const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
+const Catalogue = preload("res://museum/assets/catalogue.gd")
 const VILLAGE := "res://museum/data/villages/high_medieval.json"
 const TERRAIN := "res://museum/data/villages/breznice-terrain.json"
 
@@ -104,6 +105,61 @@ func _init() -> void:
 		t.ok(str(p.get("note", "")).contains("(R)") or str(p.get("note", "")).contains("(E)"), "parcel %s: the note carries a class" % p.get("id", "?"))
 	for key in ["layout", "common", "pond"]:
 		t.ok(str(v.get(key, {}).get("note", "")).contains("(R)") or str(v.get(key, {}).get("note", "")).contains("(E)"), "the %s note carries a class" % key)
+
+	# SB-177: the MED epoch uses its own terrain with landscape cuts, not a bare shared patch.
+	var period = Schema.load_json("res://museum/data/periods/high_medieval.json")
+	t.eq(str(period.village.terrain), "villages/high_medieval-terrain.json", "MED uses its own terrain file")
+	var med_terrain = Schema.load_json("res://museum/data/villages/high_medieval-terrain.json")
+	t.eq(Schema.validate_terrain(med_terrain).size(), 0, "the MED terrain validates")
+	t.ok(med_terrain.has("cuts") and med_terrain.cuts.size() >= 3, "the MED terrain has landscape cuts")
+	var cut_kinds := {}
+	for c in med_terrain.cuts:
+		var cp := Vector2(float(c.x), float(c.z))
+		t.ok(cp.length() + float(c.radius_m) <= radius + 1e-6, "a terrain cut stays inside the disc")
+		if cp.length() < 10.0:
+			cut_kinds["pond"] = true
+		elif float(c.x) < 0.0:
+			cut_kinds["millrace"] = true
+		else:
+			cut_kinds["hollow_way"] = true
+	t.ok(cut_kinds.has("pond") and cut_kinds.has("millrace") and cut_kinds.has("hollow_way"), "terrain cuts cover pond, millrace and hollow way")
+
+	# Vegetation and memory objects are recorded and stay inside the disc; their refs are known.
+	for item in v.get("vegetation", []):
+		var vp := Vector2(float(item.pos[0]), float(item.pos[1]))
+		t.ok(vp.length() <= radius + 1e-6, "vegetation %s stays inside the disc" % item.ref)
+		t.ok(Catalogue.has_model(str(item.ref)), "vegetation ref %s is known" % item.ref)
+	for item in v.get("memory_objects", []):
+		var mp := Vector2(float(item.pos[0]), float(item.pos[1]))
+		t.ok(mp.length() <= radius + 1e-6, "memory object %s stays inside the disc" % item.ref)
+		t.ok(str(item.get("class", "")) in ["E", "R", "F"], "memory object %s carries a class" % item.ref)
+	for b in v.get("barrows", []):
+		t.ok(str(b.note).contains("(R)") and str(b.note).contains("(F)"), "barrow note carries R and F classes")
+
+	# Triangle budget for the new vegetation models (read from the shipped asset.json).
+	var wood_asset = Schema.load_json("res://assets/MED-WOODLAND-001/r001/asset.json")
+	t.ok(wood_asset is Dictionary, "MED-WOODLAND asset.json loads for tri budget")
+	if wood_asset is Dictionary:
+		var wood_limits = {"coppice_stool": 2600, "hornbeam_pollard": 2000, "oak_pollard": 5000, "stumps_set": 1200}
+		var wood_total = 0
+		for m in wood_asset.get("models", []):
+			var stem = str(m.get("file", "")).get_file().get_basename()
+			if not wood_limits.has(stem):
+				continue
+			var tri = int(m.get("triangles", 0))
+			t.ok(tri > 0 and tri <= wood_limits[stem], "%s is within %d tri (%d)" % [stem, wood_limits[stem], tri])
+			wood_total += tri
+		t.ok(wood_total > 0 and wood_total <= 11500, "selected MED-WOODLAND models are within 11.5k tri (%d)" % wood_total)
+	var hay_asset = Schema.load_json("res://assets/LT-HAY-001/r001/asset.json")
+	t.ok(hay_asset is Dictionary, "LT-HAY asset.json loads for tri budget")
+	if hay_asset is Dictionary:
+		var hay_total = 0
+		for m in hay_asset.get("models", []):
+			var stem = str(m.get("file", "")).get_file().get_basename()
+			if stem not in ["meadow_tile", "haycock"]:
+				continue
+			hay_total += int(m.get("triangles", 0))
+		t.ok(hay_total > 0 and hay_total <= 13000, "selected LT-HAY models are within 13k tri (%d)" % hay_total)
 
 	# Control: a parcel corner beyond the radius is caught by the same calculation.
 	var broken := [{"corners": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [radius + 1.0, 0.0]]}]
