@@ -145,11 +145,16 @@ func _data(t) -> void:
 	t.eq(str(period.get("transition", {}).get("class", "")), "F", "the MED transition is class F (a choice, not a find)")
 	var registry := Loader.registry()
 	var from: Dictionary = period.get("transition", {}).get("from", {})
+	# exactly the epochs a visitor can arrive from: the registered ones, MED itself removed (it is the destination)
+	var expected: Array = []
 	for epoch_id in registry.get("epochs", []):
-		if str(epoch_id) == MED:
-			continue
-		t.ok(from.has(str(epoch_id)), "the MED epoch says what happens when you arrive from '%s'" % epoch_id)
-	t.eq(from.keys().size(), registry.get("epochs", []).size(), "and it says nothing about epochs that cannot be visited")
+		if str(epoch_id) != MED:
+			expected.append(str(epoch_id))
+	expected.sort()
+	var keys: Array = from.keys()
+	keys.sort()
+	t.ok(not expected.is_empty(), "control: the registry lists at least one predecessor")
+	t.eq(keys, expected, "the MED epoch has a text for exactly the epochs you can arrive from")
 	var med_label := str(period.get("label", {}).get("cs", ""))
 	for epoch_id in from:
 		var prev = Schema.load_json(DATA + "periods/%s.json" % epoch_id)
@@ -216,14 +221,18 @@ func _mutants(t) -> void:
 		var d := period.duplicate(true)
 		c[1].call(d)
 		t.ok(Schema.validate_period(d).size() >= 1, "the manifest refuses %s" % c[0])
-	var text: Dictionary = period.transition.from.hallstatt_c.text
 	var gap := gap_years("around 650 BCE", str(period.label.en))
-	t.eq(text_problems(text, gap), [], "control: the real text passes the content judge")
+	t.eq(text_problems(period.transition.from.hallstatt_c.text, gap), [], "control: the shipped text passes the content judge")
+	# the negative controls use their own fixture, so re-wording the published copy cannot break this test
+	var fixture := {"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; hypotetický skanzen.",
+		"en": "About 2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}
+	t.eq(text_problems(fixture, 2000.0), [], "control: the fixture passes the content judge")
 	var cases := [
-		["the gap is wrong", text.merged({"cs": text.cs.replace("2000", "1999")}, true), "gap cs"],
-		["the continuity claim is missing", text.merged({"cs": text.cs.replace("není doložena", "je doložena"), "en": text.en.replace("no continuity of settlement is attested", "settlement continued")}, true), "continuity cs"],
-		["the hypothetical claim is missing", text.merged({"cs": text.cs.replace("hypotetický", "konkrétní")}, true), "hypothetical cs"],
-		["no english", text.merged({"en": ""}, true), "en"],
+		["the gap is wrong", fixture.merged({"cs": "Zhruba 1999 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["the continuity claim is missing", fixture.merged({"en": "About 2000 years; settlement continued; a hypothetical open-air museum."}, true), "continuity en"],
+		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; konkrétní skanzen."}, true), "hypothetical cs"],
+		["no english", fixture.merged({"en": ""}, true), "en"],
+		["no czech", fixture.merged({"cs": " "}, true), "cs"],
 	]
 	for c in cases:
 		var problems := text_problems(c[1], gap)
