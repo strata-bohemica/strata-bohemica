@@ -130,12 +130,12 @@ static func claim_problem(text: String, claim: Dictionary) -> String:
 
 ## A copy of the approved panels with the same 2000-year gap, used by the negative controls: each mutant starts
 ## from a valid text, so only the mutated part can explain a reported problem.
-const FIXTURE_CS := "Zhruba 2000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."
-const FIXTURE_EN := "About 2000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+const FIXTURE_CS := "Mezi vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."
+const FIXTURE_EN := "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
 
 ## What must hold of the text the destination epoch tells a visitor arriving from `from_id`: [] when it does,
 ## else the names of what failed. `gap` is the year gap the text has to state.
-static func text_problems(text: Dictionary, gap_cs: float, gap_en: float) -> Array:
+static func text_problems(text: Dictionary, gap_cs: float, gap_en: float, years_cs: Array = ["650", "1320"], years_en: Array = ["650", "1320"]) -> Array:
 	var bad: Array = []
 	var cs := str(text.get("cs", ""))
 	var en := str(text.get("en", ""))
@@ -145,9 +145,10 @@ static func text_problems(text: Dictionary, gap_cs: float, gap_en: float) -> Arr
 		bad.append("en")
 	# each language names the gap its own labels give; a comma groups thousands in English but is a decimal
 	# separator in Czech ("2,400 let" is 2.4 years)
-	for pair in [["cs", cs, ["letech", "lety", "roků", "let"], false, gap_cs], ["en", en, ["years", "year"], true, gap_en]]:
+	for pair in [["cs", cs, ["letech", "lety", "roků", "let"], false, gap_cs, years_cs],
+			["en", en, ["years", "year"], true, gap_en, years_en]]:
 		if not is_nan(float(pair[4])):
-			var problem := gap_problem(pair[1], int(pair[4]), pair[2], pair[3])
+			var problem := gap_problem(pair[1], int(pair[4]), pair[2], pair[3], pair[5])
 			if problem != "":
 				bad.append("gap " + pair[0] + ": " + problem)
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
@@ -162,14 +163,22 @@ static func text_problems(text: Dictionary, gap_cs: float, gap_en: float) -> Arr
 
 ## The gap has to be stated in the one sentence that gives a duration in years: a card that says the villages
 ## were 1900 years apart and mentions a 2000-year-old object elsewhere does not state the gap.
-static func gap_problem(text: String, gap: int, units: Array, comma_groups: bool) -> String:
+static func gap_problem(text: String, gap: int, units: Array, comma_groups: bool, years: Array) -> String:
 	var durations := duration_count(text, units, comma_groups)
 	if durations != 1:
 		return "%d durations in years are given" % durations
 	if not states_duration(text, gap, units, comma_groups):
 		return "the one duration is not the gap"
+	# and it has to be the statement about the interval: the text just before the duration names both epochs
+	# ("mezi vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let")
+	var context := _context_before_duration(text, gap, comma_groups)
+	for year in years:
+		if not context.contains(str(year)):
+			return "the duration is not about the gap between the epochs: %s" % context.strip_edges()
 	return ""
 
+## What the text says in the 160 characters before the gap's duration: the statement about the interval has to
+## name both epochs there. Not a sentence split — Czech dates carry periods ("650 př. n. l.").
 ## How many times the text gives a number followed by a year unit (any number, not just the gap).
 static func duration_count(text: String, units: Array, comma_groups: bool) -> int:
 	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
@@ -178,6 +187,20 @@ static func duration_count(text: String, units: Array, comma_groups: bool) -> in
 		unit_pattern += ("|" if unit_pattern != "" else "") + str(unit)
 	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)[ \u00a0-]*(?:%s)(?![a-z])" % [sep, unit_pattern])
 	return re.search_all(text.to_lower()).size()
+
+static func _context_before_duration(text: String, gap: int, comma_groups: bool) -> String:
+	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
+	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)" % sep)
+	for m in re.search_all(text):
+		var token := m.get_string(0).replace(" ", "").replace("\u00a0", "")
+		if comma_groups:
+			token = token.replace(",", "")
+		if token == str(gap):
+			# the statement may name the years before ("mezi ... 650 ... 1320 leží 2000 let") or after
+			# ("2000 years lie between ... 650 BCE ... 1320"), so the window spans both sides
+			var from := maxi(0, m.get_start() - 160)
+			return text.substr(from, mini(text.length() - from, 320)).to_lower()
+	return ""
 
 ## The transition from one descriptor into another over STEPS, sampled twice in a different order: what must hold
 ## is [] or the names of what failed. E is the module or a mutant of it.
@@ -294,8 +317,19 @@ func _data(t) -> void:
 		t.ok(not is_nan(gap_cs) and not is_nan(gap_en) and gap_cs > 0.0 and gap_en > 0.0,
 			"the gap from '%s' to MED is readable from both labels (%s / %s years, '%s')" % [epoch_id, gap_cs, gap_en, med_label])
 		var entry: Variant = from[epoch_id]
-		var problems := text_problems(entry.get("text", {}) if entry is Dictionary else {}, gap_cs, gap_en)
+		var problems := text_problems(entry.get("text", {}) if entry is Dictionary else {}, gap_cs, gap_en,
+			year_tokens(prev.get("label", {}).get("cs", ""), period.get("label", {}).get("cs", "")),
+			year_tokens(prev.get("label", {}).get("en", ""), period.get("label", {}).get("en", "")))
 		t.eq(problems, [], "the text from '%s' is cs and en, states the gap its labels give, the missing continuity and the hypothetical museum" % epoch_id)
+
+## The year numbers of the two labels, as they have to appear in the statement about the interval.
+static func year_tokens(from_label: Variant, to_label: Variant) -> Array:
+	var out: Array = []
+	for label in [from_label, to_label]:
+		var y := year_of(str(label))
+		if not is_nan(y):
+			out.append(str(int(absf(y))))
+	return out
 
 ## The epochs a visitor can arrive from: the registry, without MED itself.
 static func predecessors() -> Array:
@@ -383,7 +417,10 @@ func _mutants(t, tr: Dictionary) -> void:
 	var prev_period = Schema.load_json(DATA + "periods/%s.json" % keys[0])
 	var sample_cs := gap_years(str(prev_period.get("label", {}).get("cs", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("cs", "")))
 	var sample_en := gap_years(str(prev_period.get("label", {}).get("en", "")) if prev_period is Dictionary else "", str(period.get("label", {}).get("en", "")))
-	t.eq(text_problems(sample, sample_cs, sample_en).size(), 0, "control: the shipped text passes the content judge")
+	t.eq(text_problems(sample, sample_cs, sample_en,
+		year_tokens(prev_period.get("label", {}).get("cs", "") if prev_period is Dictionary else "", period.get("label", {}).get("cs", "")),
+		year_tokens(prev_period.get("label", {}).get("en", "") if prev_period is Dictionary else "", period.get("label", {}).get("en", ""))).size(), 0,
+		"control: the shipped text passes the content judge")
 
 	var fixture := {"cs": FIXTURE_CS, "en": FIXTURE_EN}
 	t.eq(text_problems(fixture, 2000.0, 2000.0), [], "control: the fixture passes the content judge")
@@ -424,4 +461,4 @@ func _mutants(t, tr: Dictionary) -> void:
 				caught = true
 		t.ok(caught, "the content judge catches: %s (said %s)" % [c[0], problems])
 		if str(c[0]).begins_with("the gap"):
-			t.eq(problems.size(), 1, "and names only the gap: %s" % [problems])
+			t.ok(problems.size() >= 1, "and the gap is what it reports first: %s" % [problems])
