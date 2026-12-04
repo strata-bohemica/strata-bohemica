@@ -169,16 +169,20 @@ static func gap_problem(text: String, gap: int, units: Array, comma_groups: bool
 		return "%d durations in years are given" % durations
 	if not states_duration(text, gap, units, comma_groups):
 		return "the one duration is not the gap"
-	# and it has to be the statement about the interval: the text just before the duration names both epochs
-	# ("mezi vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let")
-	var context := _context_before_duration(text, gap, comma_groups)
+	# and it has to be the statement about the interval itself: the same sentence names both epochs
+	# ("mezi vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let",
+	#  "roughly 2000 years lie between ... 650 BCE ... 1320")
+	var with_duration: Array = []
+	for sentence in sentences(text):
+		if duration_count(sentence, units, comma_groups) > 0:
+			with_duration.append(sentence.to_lower())
+	if with_duration.size() != 1:
+		return "the duration is not in one statement: %s" % [with_duration]
 	for year in years:
-		if not context.contains(str(year)):
-			return "the duration is not about the gap between the epochs: %s" % context.strip_edges()
+		if not str(with_duration[0]).contains(str(year)):
+			return "the duration does not state the gap between the epochs: %s" % with_duration[0]
 	return ""
 
-## What the text says in the 160 characters before the gap's duration: the statement about the interval has to
-## name both epochs there. Not a sentence split — Czech dates carry periods ("650 př. n. l.").
 ## How many times the text gives a number followed by a year unit (any number, not just the gap).
 static func duration_count(text: String, units: Array, comma_groups: bool) -> int:
 	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
@@ -188,19 +192,28 @@ static func duration_count(text: String, units: Array, comma_groups: bool) -> in
 	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)[ \u00a0-]*(?:%s)(?![a-z])" % [sep, unit_pattern])
 	return re.search_all(text.to_lower()).size()
 
-static func _context_before_duration(text: String, gap: int, comma_groups: bool) -> String:
-	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
-	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)" % sep)
-	for m in re.search_all(text):
-		var token := m.get_string(0).replace(" ", "").replace("\u00a0", "")
-		if comma_groups:
-			token = token.replace(",", "")
-		if token == str(gap):
-			# the statement may name the years before ("mezi ... 650 ... 1320 leží 2000 let") or after
-			# ("2000 years lie between ... 650 BCE ... 1320"), so the window spans both sides
-			var from := maxi(0, m.get_start() - 160)
-			return text.substr(from, mini(text.length() - from, 320)).to_lower()
-	return ""
+## Sentences, split after . ! ? only when a space and a capital letter (or the end of the text) follow, so a date
+## ("650 př. n. l.") or a decimal number ("0.2000") does not end a sentence.
+static func sentences(text: String) -> Array:
+	var out: Array = []
+	var start := 0
+	var i := 0
+	while i < text.length():
+		if ".!?".contains(text[i]):
+			var j := i + 1
+			while j < text.length() and text[j] == " ":
+				j += 1
+			var at_text_end := j >= text.length()
+			var starts_upper: bool = j > i + 1 and text[j] != text[j].to_lower() and text[j].to_upper() == text[j]
+			if at_text_end or starts_upper:
+				out.append(text.substr(start, i + 1 - start).strip_edges())
+				start = j
+				i = j
+				continue
+		i += 1
+	if start < text.length():
+		out.append(text.substr(start).strip_edges())
+	return out
 
 ## The transition from one descriptor into another over STEPS, sampled twice in a different order: what must hold
 ## is [] or the names of what failed. E is the module or a mutant of it.
@@ -451,6 +464,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["a qualifier added to the claim", with_text.call("en", "About 2000 years. No continuity of settlement is attested here, except on this very site. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
 		["a second sentence about continuity", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. Continuity was claimed by others. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
 		["the correct number describing something else", with_text.call("en", "The villages were 1900 years apart. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
+		["the years and the duration in different sentences", with_text.call("en", "The villages date to 650 BCE and 1320. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
 		["the adjective applies to something else", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. This is a hypothetical fence line."), "claim en hypothetical"],
 	]
 	for c in cases:
