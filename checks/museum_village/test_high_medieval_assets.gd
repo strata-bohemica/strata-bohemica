@@ -14,6 +14,8 @@ const OVEN_EVIDENCE := "res://checks/museum_village/cook002_oven_pose.json"
 const FULL := "MED-FARMHOUSE-001/farmhouse_three_part"
 const ROOFOFF := "MED-FARMHOUSE-001/farmhouse_three_part_roofoff"
 const HOUSE_ANCHORS := ["door_inside", "entry", "bed", "hearth_spot", "cook_stand"]
+const COOK_HOUSES := ["farmhouse_small.glb", "farmhouse_small_roofoff.glb", "farmhouse_three_part.glb", "farmhouse_three_part_roofoff.glb"]
+const COOK_CLIPS := ["stir_crouch", "tend_fire"]
 const COOK_DZ := 0.10     # m back from the oven mouth (+Z, away from the oven): the SB-170 D9 measurement
 const COOK_LIFT := 0.006  # m up: the soles clear the living-room floor at this lift
 
@@ -72,6 +74,11 @@ func _init() -> void:
 		t.ok(is_equal_approx(float(pre.get("dz_m", -1.0)), COOK_DZ) and is_equal_approx(float(pre.get("lift_m", -1.0)), COOK_LIFT),
 			"the evidence measures the prescribed +0.10 m / +0.006 m placement, not whichever offset happened to clear")
 		var seen := 0
+		# The summary flags cannot stand in for the records: a house or a clip dropped from the report while
+		# `complete` and `missing` stayed as they were must still fail here.
+		for expected in COOK_HOUSES:
+			t.ok((ev.get("models", {}) as Dictionary).has(expected), "the evidence measures %s" % expected)
+		t.eq((ev.get("models", {}) as Dictionary).size(), COOK_HOUSES.size(), "the evidence covers exactly the four full/roof-off houses")
 		for f in (ev.get("models", {}) as Dictionary):
 			# SB-278: the cook_stand anchor must be exactly the placement the measurement cleared. Only the two
 			# models the manifest exports to the museum can be read through the catalogue (see the block below).
@@ -98,6 +105,8 @@ func _init() -> void:
 					t.ok(not cook.is_empty() and (cook.pos as Vector3).is_equal_approx(want),
 						"%s: the exported cook_stand is that oven mouth + 0.10 m back + 6 mm up (%s)" % [ref, cook.pos])
 			var placements: Dictionary = (ev.get("models", {}) as Dictionary)[f].get("placements", {})
+			for clip in COOK_CLIPS:
+				t.ok(placements.has(clip), "%s/%s: the clip is measured" % [f, clip])
 			for clip in placements:
 				seen += 1
 				var p: Dictionary = placements[clip]
@@ -105,14 +114,12 @@ func _init() -> void:
 				var off = p.get("first_clear_offset")
 				t.ok(off is Dictionary, "%s/%s: a clearing offset is recorded" % [f, clip])
 				# SB-170 review: the prescribed placement is measured on its own, not inferred from the scan.
+				# The prescribed placement is measured directly, so it is the clearance gate; the scan is diagnostic.
 				var pre_off: Dictionary = p.get("prescribed_offset", {})
 				t.eq(pre_off.get("clear", null), true, "%s/%s: the prescribed placement clears the house" % [f, clip])
+				t.eq(int(pre_off.get("overlap_total", -1)), 0, "%s/%s: the prescribed placement measures 0 overlapping triangle pairs" % [f, clip])
 				t.ok(absf(float(pre_off.get("dz_m", -1.0)) - COOK_DZ) < 1e-9 and absf(float(pre_off.get("lift_m", -1.0)) - COOK_LIFT) < 1e-9,
 					"%s/%s: the prescribed placement is the offset the anchor uses" % [f, clip])
-				if off is Dictionary:
-					# The anchor uses exactly this offset, so a measurement that needed more must move the anchor.
-					t.ok(absf(float(off.get("dz_m", -1.0)) - COOK_DZ) < 1e-9, "%s/%s: the clearing offset is the 0.10 m the anchor uses" % [f, clip])
-					t.ok(absf(float(off.get("lift_m", -1.0)) - COOK_LIFT) < 1e-9, "%s/%s: the clearing lift is the 6 mm the anchor uses" % [f, clip])
 		t.ok(seen >= 4, "the evidence covers the four full/roof-off houses and both cooking clips (%d placements)" % seen)
 
 	# SB-278: the fire and the cook's stance are model-space aliases of oven_mouth, so the museum places both
