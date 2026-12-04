@@ -53,7 +53,8 @@ static func gap_years(from_label: String, to_label: String) -> float:
 ## `units`: "12000 let" is not 2000, "20,00 let" is not 2000 either, and a card that names 2000 as a calendar
 ## year does not state how long the gap was.
 static func states_duration(text: String, needle: int, units: Array) -> bool:
-	var re := RegEx.create_from_string("(?<![0-9])" + thousands_pattern(needle) + "(?![0-9])")
+	# no digit and no decimal separator before it: "0.2000" is not 2000
+	var re := RegEx.create_from_string("(?<![0-9.,])" + thousands_pattern(needle) + "(?![0-9])")
 	var from := 0
 	while true:
 		var m := re.search(text, from)
@@ -63,10 +64,15 @@ static func states_duration(text: String, needle: int, units: Array) -> bool:
 		if tail.begins_with("-"):            # "2000-year"
 			tail = tail.substr(1)
 		for unit in units:
-			if tail.begins_with(str(unit)):
+			# a complete word form: "yearbooks" is not "years", "lety" is its own form
+			var u := str(unit)
+			if tail.begins_with(u) and (tail.length() == u.length() or not _letter(tail[u.length()])):
 				return true
 		from = m.get_end()
 	return false
+
+static func _letter(c: String) -> bool:
+	return c.to_lower() != c.to_upper()
 
 ## The number as a regex whose digit groups may be separated by a space, a thin space or a comma: 2000 ->
 ## 2[ ,]?000. A decimal comma ("20,00") does not match.
@@ -95,7 +101,7 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 		bad.append("cs")
 	if en.strip_edges() == "":
 		bad.append("en")
-	for pair in [["cs", cs, ["let"]], ["en", en, ["year"]]]:
+	for pair in [["cs", cs, ["letech", "lety", "roků", "let"]], ["en", en, ["years", "year"]]]:
 		if not is_nan(gap) and not states_duration(pair[1], int(gap), pair[2]):
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity, and a hypothetical open-air museum
@@ -295,6 +301,8 @@ func _mutants(t, tr: Dictionary) -> void:
 		["the continuity claim is missing", fixture.merged({"en": "About 2000 years; settlement continued; a hypothetical open-air museum."}, true), "continuity en"],
 		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; konkrétní skanzen."}, true), "hypothetical cs"],
 		["a longer number that merely contains the gap", fixture.merged({"cs": "Zhruba 12000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["a decimal point before the number", fixture.merged({"en": "About 0.2000 years; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
+		["a word that merely starts with the unit", fixture.merged({"en": "About 2000 yearbooks; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
 		["a decimal comma that is not a thousands separator", fixture.merged({"cs": "Zhruba 20,00 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
 		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000; kontinuita osídlení není doložena; před 1900 lety; hypotetický skanzen."}, true), "gap cs"],
 		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
