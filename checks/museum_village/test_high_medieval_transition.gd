@@ -49,8 +49,9 @@ static func gap_years(from_label: String, to_label: String) -> float:
 		return NAN
 	return roundf((b - a) / 100.0) * 100.0
 
-## `needle` standing on its own in `haystack`: "12000" does not contain 2000, "2000" and "a 2000-year" do.
-static func has_number(haystack: String, needle: int) -> bool:
+## `needle` standing on its own in `haystack` and read as a duration: "12000 let" is not 2000, and a card that
+## names 2000 as a calendar year does not state how long the gap was.
+static func states_duration(haystack: String, needle: int, units: Array) -> bool:
 	var token := str(needle)
 	var from := 0
 	while true:
@@ -61,7 +62,10 @@ static func has_number(haystack: String, needle: int) -> bool:
 		var after := at + token.length()
 		var after_ok := after >= haystack.length() or not haystack[after].is_valid_int()
 		if before_ok and after_ok:
-			return true
+			var tail := haystack.substr(after, 24).to_lower()
+			for unit in units:
+				if tail.contains(str(unit)):
+					return true
 		from = at + 1
 	return false
 
@@ -78,9 +82,9 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 		bad.append("cs")
 	if en.strip_edges() == "":
 		bad.append("en")
-	for pair in [["cs", cs], ["en", en]]:
+	for pair in [["cs", cs, ["let"]], ["en", en, ["year"]]]:
 		var s: String = digits(pair[1])
-		if not is_nan(gap) and not has_number(s, int(gap)):
+		if not is_nan(gap) and not states_duration(s, int(gap), pair[2]):
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity, and a hypothetical open-air museum
 	if not (cs.contains("není doložen") or cs.contains("nejsou doložen")):
@@ -248,6 +252,7 @@ func _mutants(t) -> void:
 		["the continuity claim is missing", fixture.merged({"en": "About 2000 years; settlement continued; a hypothetical open-air museum."}, true), "continuity en"],
 		["the hypothetical claim is missing", fixture.merged({"cs": "Zhruba 2000 let; kontinuita osídlení není doložena; konkrétní skanzen."}, true), "hypothetical cs"],
 		["a longer number that merely contains the gap", fixture.merged({"cs": "Zhruba 12000 let; kontinuita osídlení není doložena; hypotetický skanzen."}, true), "gap cs"],
+		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000; kontinuita osídlení není doložena; před 1900 lety; hypotetický skanzen."}, true), "gap cs"],
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
 	]
