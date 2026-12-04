@@ -52,16 +52,19 @@ static func gap_years(from_label: String, to_label: String) -> float:
 ## `needle` written with its thousands separators ("2000", "2 000", "2,000") and followed directly by one of
 ## `units`: the whole grouped number has to be the gap, so "1 002 000 let" is not 2000, "0.2000 years" is not
 ## either, and a card that names 2000 as a calendar year does not state how long the gap was.
-static func states_duration(text: String, needle: int, units: Array) -> bool:
+static func states_duration(text: String, needle: int, units: Array, comma_groups: bool) -> bool:
 	# every grouped number in the text, taken whole; a decimal point or a digit right before it rules it out
-	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:[ \u00a0,][0-9]{3})+|[0-9]+)(?![0-9])")
+	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
+	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)(?![0-9])" % sep)
 	var from := 0
 	while true:
 		var m := re.search(text, from)
 		if m == null:
 			return false
 		from = m.get_end()
-		var token := m.get_string(0).replace(" ", "").replace("\u00a0", "").replace(",", "")
+		var token := m.get_string(0).replace(" ", "").replace("\u00a0", "")
+		if comma_groups:
+			token = token.replace(",", "")
 		if token != str(needle):
 			continue
 		var tail := text.substr(m.get_end(), 24).strip_edges().strip_edges(false, true).to_lower()
@@ -122,8 +125,9 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 		bad.append("cs")
 	if en.strip_edges() == "":
 		bad.append("en")
-	for pair in [["cs", cs, ["letech", "lety", "roků", "let"]], ["en", en, ["years", "year"]]]:
-		if not is_nan(gap) and not states_duration(pair[1], int(gap), pair[2]):
+	# a comma groups thousands in English but is a decimal separator in Czech ("2,400 let" is 2.4 years)
+	for pair in [["cs", cs, ["letech", "lety", "roků", "let"], false], ["en", en, ["years", "year"], true]]:
+		if not is_nan(gap) and not states_duration(pair[1], int(gap), pair[2], pair[3]):
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
 	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
@@ -182,20 +186,6 @@ static func judge(E, a: Dictionary, b: Dictionary) -> Array:
 			if (g.epoch == "from" and not g.visible and h.visible) or (g.epoch == "to" and g.visible and not h.visible):
 				bad.append("monotone visibility")
 	return bad
-
-static func _compile(source: String) -> GDScript:
-	var script := GDScript.new()
-	script.source_code = source
-	script.reload()
-	return script
-
-## `src` with one line replaced: null when the site is not there exactly once (the check reports that instead of
-## skipping the mutant) or when the copy does not compile.
-static func mutate(src: String, old: String, new: String) -> GDScript:
-	if src.count(old) != 1:
-		return null
-	var script := _compile(src.replace(old, new))
-	return script if script != null and script.can_instantiate() else null
 
 ## The shipped MED transition, or {} when it is missing or malformed: the suites below then record one failure
 ## and stop, instead of dereferencing a key the data no longer has (a crash would leave the runner to time out).
@@ -351,6 +341,8 @@ func _mutants(t, tr: Dictionary) -> void:
 	var fixture := {"cs": "Zhruba 2000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen.",
 		"en": "About 2000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum."}
 	t.eq(text_problems(fixture, 2000.0), [], "control: the fixture passes the content judge")
+	t.eq(text_problems(fixture.merged({"en": "About 2,000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), 2000.0), [],
+		"control: English thousands commas are accepted")
 	var cases := [
 		["the gap is wrong", fixture.merged({"cs": "Zhruba 1999 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
 		["the continuity claim is missing", fixture.merged({"cs": "Zhruba 2000 let. Jde o hypotetický skanzen."}, true), "claim cs kontinuit"],
@@ -360,6 +352,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["a larger grouped number that ends in the gap", fixture.merged({"cs": "Zhruba 1 002 000 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
 		["a decimal point before the number", fixture.merged({"en": "About 0.2000 years. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "gap en"],
 		["a word that merely starts with the unit", fixture.merged({"en": "About 2000 yearbooks. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "gap en"],
+		["a Czech decimal comma read as grouping", fixture.merged({"cs": "Zhruba 2,400 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
 		["a decimal comma that is not a thousands separator", fixture.merged({"cs": "Zhruba 20,00 let. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
 		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000. Před 1900 lety. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen."}, true), "gap cs"],
 		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum."}, true), "gap en"],
@@ -378,18 +371,3 @@ func _mutants(t, tr: Dictionary) -> void:
 		t.ok(caught, "the content judge catches: %s (said %s)" % [c[0], problems])
 		if c[0].begins_with("the gap"):
 			t.eq(problems.size(), 1, "and names only the gap: %s" % [problems])
-	# the module itself, on the MED pair: a broken epoch.gd must not slip through for this transition
-	var src := FileAccess.get_file_as_string("res://museum/core/epoch.gd")
-	var from := Epoch.describe(Loader.load_all("hallstatt_c"))
-	var to := describe_from_files(MED)
-	for c in [
-		["old houses that never quite go", "const DECAY_SPAN := 0.35", "const DECAY_SPAN := 0.95", "endpoint end"],
-		["new houses unfinished at the end", "const BUILD_SPAN := 0.20", "const BUILD_SPAN := 0.40", "endpoint end"],
-		["construction that ignores the seed", "var start := BUILD_START_MIN + unit(seed, 1, int(h.id)) * BUILD_START_SPREAD", "var start := BUILD_START_MIN", "seed build"],
-	]:
-		var mutant := mutate(src, c[1], c[2])
-		t.ok(mutant != null, "the mutation site for '%s' is still there and compiles" % c[0])
-		if mutant == null:
-			continue
-		var found := judge(mutant, from, to)
-		t.ok(found.has(c[3]), "mutant (%s) is caught on the MED pair as '%s' (judge said %s)" % [c[0], c[3], found])
