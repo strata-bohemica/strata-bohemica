@@ -77,6 +77,23 @@ static func states_duration(text: String, needle: int, units: Array) -> bool:
 ## The claims the card requires, as the canonical sentences both panels use. Keyword proximity cannot decide
 ## what a sentence means ("settlement continued, but the fences are not documented"), so the copy carries the
 ## claims in these words and the test asserts them; any rewording is a deliberate change of both.
+const FLIP_MARKERS := ["není pravda", "neplatí, že", "false", "not true", "untrue", "nelze říci"]
+
+## A sentence that contains `claim` without a marker that reverses it.
+static func _claim_sentence(text: String, claim: String) -> bool:
+	var re := RegEx.create_from_string("[^.!?]+")
+	for m in re.search_all(text.to_lower()):
+		var sentence := m.get_string(0)
+		if not sentence.contains(claim.to_lower()):
+			continue
+		var flipped := false
+		for marker in FLIP_MARKERS:
+			if sentence.contains(str(marker)):
+				flipped = true
+		if not flipped:
+			return true
+	return false
+
 const REQUIRED_CLAIMS := {
 	"cs": ["kontinuita osídlení zde není doložena", "hypotetický skanzen"],
 	"en": ["no continuity of settlement is attested", "hypothetical open-air museum"],
@@ -103,16 +120,24 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 			bad.append("gap " + pair[0])
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
 	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
-	# the required claims, in the canonical wording (see REQUIRED_CLAIMS)
+	# the required claims, in the canonical wording (see REQUIRED_CLAIMS), standing as their own sentence: a
+	# sentence that turns the claim upside down ("it is false that no continuity ...") does not count
 	for pair in [["cs", cs], ["en", en]]:
-		var low: String = str(pair[1]).to_lower()
 		for claim in REQUIRED_CLAIMS[pair[0]]:
-			if not low.contains(str(claim)):
+			if not _claim_sentence(str(pair[1]), str(claim)):
 				bad.append("claim " + pair[0] + ": " + str(claim))
 	return bad
 
 ## The transition from one descriptor into another over STEPS, sampled twice in a different order: what must hold
 ## is [] or the names of what failed. E is the module or a mutant of it.
+## The incoming houses' progress, which is what a seed that only varies the decay would leave identical.
+static func incoming(state: Dictionary) -> Array:
+	var out: Array = []
+	for h in state.houses:
+		if h.epoch == "to":
+			out.append([h.id, h.build])
+	return out
+
 static func judge(E, a: Dictionary, b: Dictionary) -> Array:
 	var bad: Array = []
 	var seed := 11
@@ -134,6 +159,9 @@ static func judge(E, a: Dictionary, b: Dictionary) -> Array:
 		bad.append("endpoint end")
 	if E.cover(ref[0]) != 0.0 or E.cover(ref[STEPS]) != 0.0:
 		bad.append("endpoint ground")
+	# a construction that ignores the seed would pass every other check
+	if incoming(E.transition_state(a, b, 0.8, 11)) == incoming(E.transition_state(a, b, 0.8, 12)):
+		bad.append("seed build")
 	for k in range(1, STEPS + 1):
 		var prev: Dictionary = ref[k - 1]
 		var cur: Dictionary = ref[k]
@@ -265,11 +293,15 @@ func _real(t, tr: Dictionary) -> void:
 		t.eq(s.houses.size(), from.houses.size() + 8, "%s -> MED lists the %d old houses and the 8 new ones" % [epoch_id, from.houses.size()])
 		t.eq(s.text, tr.from.get(epoch_id, {}).get("text", {}), "the panel text is the MED epoch's data for '%s'" % epoch_id)
 		t.eq(s.active, "", "nobody works halfway through")
-		# the seed matters at a fixed progress, and the same seed gives the same scene (as test_transition.gd checks)
+		# the seed matters for the incoming houses while they are being built (not just for the decay at p = 0.5),
+		# and the same seed gives the same scene (as test_transition.gd checks)
+		var late := incoming(Epoch.transition_state(from, to, 0.8, SEEDS[0]))
+		for seed in SEEDS.slice(1):
+			t.ok(incoming(Epoch.transition_state(from, to, 0.8, seed)) != late, "%s -> MED: seed %d moves the incoming houses while they are built" % [epoch_id, seed])
+		t.eq(incoming(Epoch.transition_state(from, to, 0.8, SEEDS[0])), late, "%s -> MED: the same seed gives the same scene" % epoch_id)
 		var half := Epoch.transition_state(from, to, 0.5, SEEDS[0])
 		for seed in SEEDS.slice(1):
-			t.ok(Epoch.transition_state(from, to, 0.5, seed).houses != half.houses, "%s -> MED: seed %d moves the houses at the same progress" % [epoch_id, seed])
-		t.eq(Epoch.transition_state(from, to, 0.5, SEEDS[0]).houses, half.houses, "%s -> MED: the same seed gives the same scene" % epoch_id)
+			t.ok(Epoch.transition_state(from, to, 0.5, seed).houses != half.houses, "%s -> MED: seed %d also spreads the decay" % [epoch_id, seed])
 		t.ok(Epoch.transition_state(from, to, 0.25, SEEDS[0]).houses != Epoch.transition_state(from, to, 0.75, SEEDS[0]).houses, "%s -> MED: progress moves the houses" % epoch_id)
 		# the old village is on show at p = 0 and gone by p = 1, the new one the other way round
 		var s0 := Epoch.transition_state(from, to, 0.0, 11)
@@ -321,6 +353,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["the gap number used as a calendar year", fixture.merged({"cs": "Kolem roku 2000; kontinuita osídlení zde není doložena; před 1900 lety; hypotetický skanzen."}, true), "gap cs"],
 		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later; no continuity of settlement is attested; hypothetical open-air museum."}, true), "gap en"],
 		["settlement continued, with an unrelated disclaimer", fixture.merged({"en": "About 2000 years; settlement continued, but the fences are not documented; hypothetical open-air museum."}, true), "claim en: no continuity of settlement is attested"],
+		["the claim is reversed inside its own sentence", fixture.merged({"en": "About 2000 years; it is false that no continuity of settlement is attested; hypothetical open-air museum."}, true), "claim en: no continuity of settlement is attested"],
 		["the claim is kept but contradicted in the same sentence", fixture.merged({"en": "About 2000 years; settlement continuity is attested, but the fences are not documented; hypothetical open-air museum."}, true), "claim en: no continuity of settlement is attested"],
 		["the adjective applies to something else", fixture.merged({"en": "About 2000 years; no continuity of settlement is attested; a hypothetical fence line."}, true), "claim en: hypothetical open-air museum"],
 	]
@@ -337,6 +370,7 @@ func _mutants(t, tr: Dictionary) -> void:
 	for c in [
 		["old houses that never quite go", "const DECAY_SPAN := 0.35", "const DECAY_SPAN := 0.95", "endpoint end"],
 		["new houses unfinished at the end", "const BUILD_SPAN := 0.20", "const BUILD_SPAN := 0.40", "endpoint end"],
+		["construction that ignores the seed", "var start := BUILD_START_MIN + unit(seed, 1, int(h.id)) * BUILD_START_SPREAD", "var start := BUILD_START_MIN", "seed build"],
 	]:
 		var found := judge(mutate(src, c[1], c[2]), from, to)
 		t.ok(found.has(c[3]), "mutant (%s) is caught on the MED pair as '%s' (judge said %s)" % [c[0], c[3], found])
