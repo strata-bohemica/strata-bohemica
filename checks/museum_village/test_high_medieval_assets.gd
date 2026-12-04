@@ -72,17 +72,26 @@ func _init() -> void:
 			# models the manifest exports to the museum can be read through the catalogue (see the block below).
 			var stem := str(f).replace(".glb", "")
 			var ref := "MED-FARMHOUSE-001/" + stem
+			var entry: Dictionary = (ev.get("models", {}) as Dictionary)[f]
+			var measured: Array = entry.get("oven_mouth", [])
 			var mouth: Array = (by_stem.get(stem, {}).get("anchors", {}) as Dictionary).get("oven_mouth", {}).get("translation", [])
-			t.ok(mouth.size() == 3, "%s: asset.json carries the measured oven mouth" % ref)
 			var spec: Dictionary = (by_stem.get(stem, {}).get("anchors", {}) as Dictionary).get("cook_stand", {})
-			t.ok(not spec.is_empty() and not spec.has("parent"), "%s: asset.json carries cook_stand as a model-space alias" % ref)
-			if Catalogue.has_model(ref) and mouth.size() == 3 and not spec.is_empty():
-				var cook: Dictionary = Catalogue.anchor(ref, "cook_stand")
-				t.ok(not cook.is_empty(), "%s: Catalogue.anchor reads the exported cook_stand" % ref)
-				if cook.is_empty():
-					continue
-				var want := Vector3(float(mouth[0]), float(mouth[1]) + COOK_LIFT, float(mouth[2]) + COOK_DZ)
-				t.ok((cook.pos as Vector3).is_equal_approx(want), "%s: cook_stand is the measured oven_mouth + the clearing offset (%s)" % [ref, cook.pos])
+			t.ok(measured.size() == 3 and mouth.size() == 3 and not spec.is_empty() and not spec.has("parent"),
+				"%s: the measured oven mouth and the cook_stand alias are both there" % ref)
+			if measured.size() == 3 and mouth.size() == 3 and not spec.is_empty():
+				# The expectation comes from the oven mouth Blender measured, not from asset.json: if the two drift
+				# apart the clearance evidence is stale, and the aliases must not be allowed to move with it.
+				var mpos := Vector3(float(measured[0]), float(measured[1]), float(measured[2]))
+				t.ok(Vector3(float(mouth[0]), float(mouth[1]), float(mouth[2])).is_equal_approx(mpos),
+					"%s: asset.json oven_mouth is the oven mouth the pose was measured at (%s)" % [ref, mpos])
+				var want := mpos + Vector3(0.0, COOK_LIFT, COOK_DZ)
+				var src: Array = spec.get("translation", [])
+				t.ok(src.size() == 3 and Vector3(float(src[0]), float(src[1]), float(src[2])).is_equal_approx(want),
+					"%s: asset.json cook_stand is that oven mouth + 0.10 m back + 6 mm up" % ref)
+				if Catalogue.has_model(ref):
+					var cook: Dictionary = Catalogue.anchor(ref, "cook_stand")
+					t.ok(not cook.is_empty() and (cook.pos as Vector3).is_equal_approx(want),
+						"%s: the exported cook_stand is that oven mouth + 0.10 m back + 6 mm up (%s)" % [ref, cook.pos])
 			var placements: Dictionary = (ev.get("models", {}) as Dictionary)[f].get("placements", {})
 			for clip in placements:
 				seen += 1
@@ -91,8 +100,9 @@ func _init() -> void:
 				var off = p.get("first_clear_offset")
 				t.ok(off is Dictionary, "%s/%s: a clearing offset is recorded" % [f, clip])
 				if off is Dictionary:
-					t.ok(float(off.get("dz_m", -1.0)) >= 0.1 - 1e-9, "%s/%s: at least 0.10 m back from oven_mouth" % [f, clip])
-					t.ok(absf(float(off.get("lift_m", -1.0)) - 0.006) < 1e-9, "%s/%s: 6 mm lift" % [f, clip])
+					# The anchor uses exactly this offset, so a measurement that needed more must move the anchor.
+					t.ok(absf(float(off.get("dz_m", -1.0)) - COOK_DZ) < 1e-9, "%s/%s: the clearing offset is the 0.10 m the anchor uses" % [f, clip])
+					t.ok(absf(float(off.get("lift_m", -1.0)) - COOK_LIFT) < 1e-9, "%s/%s: the clearing lift is the 6 mm the anchor uses" % [f, clip])
 		t.ok(seen >= 4, "the evidence covers the four full/roof-off houses and both cooking clips (%d placements)" % seen)
 
 	# SB-278: the fire and the cook's stance are model-space aliases of oven_mouth, so the museum places both
