@@ -24,13 +24,22 @@ static func describe_from_files(epoch_id: String) -> Dictionary:
 	if not period is Dictionary:
 		return {"id": epoch_id, "houses": [], "transition": {}}
 	var layout = Schema.load_json(DATA + str(period.get("village", {}).get("layout", "")))
-	var houses: Array = []
-	if layout is Dictionary:
-		for h in layout.get("houses", []):
-			houses.append({"id": int(h.id), "pos": [float(h.pos[0]), float(h.pos[1])], "yaw_deg": float(h.yaw_deg)})
-	houses.sort_custom(func(a, b): return a.id < b.id)
 	var tr: Variant = period.get("transition", {})
-	return {"id": str(period.id), "houses": houses, "transition": (tr as Dictionary).duplicate(true) if tr is Dictionary else {}}
+	var out := {"id": str(period.id), "houses": [], "transition": (tr as Dictionary).duplicate(true) if tr is Dictionary else {}}
+	if not layout is Dictionary:
+		out["error"] = "cannot read the village layout"
+		return out
+	var houses: Array = []
+	for h in layout.get("houses", []):
+		# a house without a position would crash every check that reads it: report it instead
+		if not (h is Dictionary) or not (h.get("pos") is Array) or (h.pos as Array).size() < 2:
+			out["error"] = "a house of the layout has no position"
+			out["houses"] = []
+			return out
+		houses.append({"id": int(h.id), "pos": [float(h.pos[0]), float(h.pos[1])], "yaw_deg": float(h.get("yaw_deg", 0.0))})
+	houses.sort_custom(func(a, b): return a.id < b.id)
+	out["houses"] = houses
+	return out
 
 ## The year a label names: "kolem 650 př. n. l." / "around 650 BCE" -> -650, "kolem 1320" -> 1320.
 static func year_of(label: String) -> float:
@@ -137,8 +146,10 @@ static func text_problems(text: Dictionary, gap_cs: float, gap_en: float) -> Arr
 	# each language names the gap its own labels give; a comma groups thousands in English but is a decimal
 	# separator in Czech ("2,400 let" is 2.4 years)
 	for pair in [["cs", cs, ["letech", "lety", "roků", "let"], false, gap_cs], ["en", en, ["years", "year"], true, gap_en]]:
-		if not is_nan(float(pair[4])) and not states_duration(pair[1], int(pair[4]), pair[2], pair[3]):
-			bad.append("gap " + pair[0])
+		if not is_nan(float(pair[4])):
+			var problem := gap_problem(pair[1], int(pair[4]), pair[2], pair[3])
+			if problem != "":
+				bad.append("gap " + pair[0] + ": " + problem)
 	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
 	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
 	# the required claims, as their own approved sentence (see REQUIRED_CLAIMS)
@@ -148,6 +159,25 @@ static func text_problems(text: Dictionary, gap_cs: float, gap_en: float) -> Arr
 			if problem != "":
 				bad.append("claim " + pair[0] + " " + str(claim["subject"]) + ": " + problem)
 	return bad
+
+## The gap has to be stated in the one sentence that gives a duration in years: a card that says the villages
+## were 1900 years apart and mentions a 2000-year-old object elsewhere does not state the gap.
+static func gap_problem(text: String, gap: int, units: Array, comma_groups: bool) -> String:
+	var durations := duration_count(text, units, comma_groups)
+	if durations != 1:
+		return "%d durations in years are given" % durations
+	if not states_duration(text, gap, units, comma_groups):
+		return "the one duration is not the gap"
+	return ""
+
+## How many times the text gives a number followed by a year unit (any number, not just the gap).
+static func duration_count(text: String, units: Array, comma_groups: bool) -> int:
+	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
+	var unit_pattern := ""
+	for unit in units:
+		unit_pattern += ("|" if unit_pattern != "" else "") + str(unit)
+	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)[ \u00a0-]*(?:%s)(?![a-z])" % [sep, unit_pattern])
+	return re.search_all(text.to_lower()).size()
 
 ## The transition from one descriptor into another over STEPS, sampled twice in a different order: what must hold
 ## is [] or the names of what failed. E is the module or a mutant of it.
@@ -283,6 +313,7 @@ func _helpers(t, tr: Dictionary) -> void:
 	if w.loaded:
 		t.eq(describe_from_files("hallstatt_c"), Epoch.describe(w), "describing by hand matches Epoch.describe on a loadable epoch")
 	var med := describe_from_files(MED)
+	t.eq(str(med.get("error", "")), "", "the MED layout is readable (a house without a position is reported here)")
 	t.eq(med.id, MED, "the MED descriptor carries the epoch id")
 	t.eq(med.houses.size(), 8, "and the 8 homesteads of the layout (SB-167)")
 	t.eq(med.houses.map(func(h): return h.id), [1, 2, 3, 4, 5, 6, 7, 8], "ordered by house id, as Epoch.describe orders them")
@@ -382,6 +413,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["the claim reversed inside its own sentence", with_text.call("en", "About 2000 years. It is not the case that no continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
 		["a qualifier added to the claim", with_text.call("en", "About 2000 years. No continuity of settlement is attested here, except on this very site. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
 		["a second sentence about continuity", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. Continuity was claimed by others. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
+		["the correct number describing something else", with_text.call("en", "The villages were 1900 years apart. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en"],
 		["the adjective applies to something else", with_text.call("en", "About 2000 years. No continuity of settlement is attested here. This is a hypothetical fence line."), "claim en hypothetical"],
 	]
 	for c in cases:
