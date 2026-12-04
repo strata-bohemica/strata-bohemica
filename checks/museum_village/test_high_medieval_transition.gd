@@ -74,6 +74,18 @@ static func states_duration(text: String, needle: int, units: Array) -> bool:
 				return true
 	return false
 
+## A sentence (split on . ; : ! ?) that contains `subject` and one of `claims`.
+static func _sentence_with(text: String, subject: String, claims: Array) -> bool:
+	var re := RegEx.create_from_string("[^.;:!?]+")
+	for m in re.search_all(text.to_lower()):
+		var sentence := m.get_string(0)
+		if not sentence.contains(subject):
+			continue
+		for claim in claims:
+			if sentence.contains(str(claim)):
+				return true
+	return false
+
 static func _letter(c: String) -> bool:
 	return c.to_lower() != c.to_upper()
 
@@ -93,10 +105,11 @@ static func text_problems(text: Dictionary, gap: float) -> Array:
 	for pair in [["cs", cs, ["letech", "lety", "roků", "let"]], ["en", en, ["years", "year"]]]:
 		if not is_nan(gap) and not states_duration(pair[1], int(gap), pair[2]):
 			bad.append("gap " + pair[0])
-	# the two claims the card requires: no attested continuity, and a hypothetical open-air museum
-	if not (cs.contains("není doložen") or cs.contains("nejsou doložen")):
+	# the two claims the card requires: no attested continuity of settlement, and a hypothetical open-air museum.
+	# The disclaimer has to sit in the sentence that talks about settlement, not anywhere in the card.
+	if not _sentence_with(cs, "osídlen", ["není doložen", "nejsou doložen"]):
 		bad.append("continuity cs")
-	if not (en.contains("not attested") or en.contains("no continuity") or en.contains("not documented")):
+	if not _sentence_with(en, "settlement", ["not attested", "no continuity", "not documented"]):
 		bad.append("continuity en")
 	if not cs.contains("hypotetick"):
 		bad.append("hypothetical cs")
@@ -249,8 +262,12 @@ func _real(t, tr: Dictionary) -> void:
 		t.eq(s.houses.size(), from.houses.size() + 8, "%s -> MED lists the %d old houses and the 8 new ones" % [epoch_id, from.houses.size()])
 		t.eq(s.text, tr.from.get(epoch_id, {}).get("text", {}), "the panel text is the MED epoch's data for '%s'" % epoch_id)
 		t.eq(s.active, "", "nobody works halfway through")
-		for seed in SEEDS:
-			t.ok(Epoch.transition_state(from, to, 0.25, seed).houses != Epoch.transition_state(from, to, 0.75, seed).houses, "%s -> MED: seed %d moves the houses" % [epoch_id, seed])
+		# the seed matters at a fixed progress, and the same seed gives the same scene (as test_transition.gd checks)
+		var half := Epoch.transition_state(from, to, 0.5, SEEDS[0])
+		for seed in SEEDS.slice(1):
+			t.ok(Epoch.transition_state(from, to, 0.5, seed).houses != half.houses, "%s -> MED: seed %d moves the houses at the same progress" % [epoch_id, seed])
+		t.eq(Epoch.transition_state(from, to, 0.5, SEEDS[0]).houses, half.houses, "%s -> MED: the same seed gives the same scene" % epoch_id)
+		t.ok(Epoch.transition_state(from, to, 0.25, SEEDS[0]).houses != Epoch.transition_state(from, to, 0.75, SEEDS[0]).houses, "%s -> MED: progress moves the houses" % epoch_id)
 		# the old village is on show at p = 0 and gone by p = 1, the new one the other way round
 		var s0 := Epoch.transition_state(from, to, 0.0, 11)
 		var s1 := Epoch.transition_state(from, to, 1.0, 11)
@@ -301,6 +318,7 @@ func _mutants(t, tr: Dictionary) -> void:
 		["a year unit that belongs to another number", fixture.merged({"en": "In the year 2000, two years later; no continuity of settlement is attested; a hypothetical open-air museum."}, true), "gap en"],
 		["no english", fixture.merged({"en": ""}, true), "en"],
 		["no czech", fixture.merged({"cs": " "}, true), "cs"],
+		["a disclaimer about something else", fixture.merged({"cs": "Kontinuita osídlení trvala; ploty nejsou doloženy; zhruba 2000 let; hypotetický skanzen."}, true), "continuity cs"],
 	]
 	for c in cases:
 		var problems := text_problems(c[1], 2000.0)   # the fixture's own gap, not the shipped one
