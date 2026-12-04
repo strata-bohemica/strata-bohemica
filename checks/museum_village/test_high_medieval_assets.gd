@@ -117,7 +117,10 @@ func _init() -> void:
 				# The prescribed placement is measured directly, so it is the clearance gate; the scan is diagnostic.
 				var pre_off: Dictionary = p.get("prescribed_offset", {})
 				t.eq(pre_off.get("clear", null), true, "%s/%s: the prescribed placement clears the house" % [f, clip])
-				t.eq(int(pre_off.get("overlap_total", -1)), 0, "%s/%s: the prescribed placement measures 0 overlapping triangle pairs" % [f, clip])
+				# no coercion: 0.5 or false must not read as zero
+				var ov = pre_off.get("overlap_total", null)
+				t.ok((ov is int or ov is float) and float(ov) == 0.0,
+					"%s/%s: the prescribed placement measures 0 overlapping triangle pairs (got %s)" % [f, clip, ov])
 				t.ok(absf(float(pre_off.get("dz_m", -1.0)) - COOK_DZ) < 1e-9 and absf(float(pre_off.get("lift_m", -1.0)) - COOK_LIFT) < 1e-9,
 					"%s/%s: the prescribed placement is the offset the anchor uses" % [f, clip])
 		t.ok(seen >= 4, "the evidence covers the four full/roof-off houses and both cooking clips (%d placements)" % seen)
