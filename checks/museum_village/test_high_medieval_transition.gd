@@ -62,6 +62,9 @@ static func gap_years(from_label: String, to_label: String) -> float:
 ## optional era word. `value` is the number without separators; `negative` says whether a sign was there.
 const NUMBER_PATTERN := "([-\u2212]?)((?:[0-9]{1,3}(?:[ \u00a0,][0-9]{3})+)|[0-9]+)(?:\\s*(př\\.\\s*n\\.\\s*l\\.|bce|ce|n\\.\\s*l\\.))?"
 
+## A number without an era: a duration is "2000 years", never "2000 BCE years".
+const NUMBER_ONLY_PATTERN := "([-\u2212]?)((?:[0-9]{1,3}(?:[ \u00a0,][0-9]{3})+)|[0-9]+)"
+
 static func numbers_in(text: String, comma_groups: bool) -> Array:
 	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
 	var pattern := NUMBER_PATTERN.replace("[ \u00a0,]", sep)
@@ -82,7 +85,7 @@ static func states_duration(text: String, needle: int, units: Array, comma_group
 	for unit in units:
 		unit_pattern += ("|" if unit_pattern != "" else "") + str(unit)
 	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
-	var re := RegEx.create_from_string("(?<![0-9.,])" + NUMBER_PATTERN.replace("[ \u00a0,]", sep) + "[ \u00a0-]*(?:%s)(?![a-z])" % unit_pattern)
+	var re := RegEx.create_from_string("(?<![0-9.,])" + NUMBER_ONLY_PATTERN.replace("[ \u00a0,]", sep) + "[ \u00a0-]*(?:%s)(?![\\p{L}])" % unit_pattern)
 	for m in re.search_all(text.to_lower()):
 		var digits := m.get_string(2).replace(" ", "").replace("\u00a0", "")
 		if comma_groups:
@@ -97,7 +100,7 @@ static func duration_count(text: String, units: Array, comma_groups: bool) -> in
 	for unit in units:
 		unit_pattern += ("|" if unit_pattern != "" else "") + str(unit)
 	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
-	var re := RegEx.create_from_string("(?<![0-9.,])" + NUMBER_PATTERN.replace("[ \u00a0,]", sep) + "[ \u00a0-]*(?:%s)(?![a-z])" % unit_pattern)
+	var re := RegEx.create_from_string("(?<![0-9.,])" + NUMBER_ONLY_PATTERN.replace("[ \u00a0,]", sep) + "[ \u00a0-]*(?:%s)(?![\\p{L}])" % unit_pattern)
 	return re.search_all(text.to_lower()).size()
 
 ## The claims the card requires, as the canonical sentences both panels use. Keyword proximity cannot decide
@@ -496,6 +499,8 @@ func _mutants(t, tr: Dictionary) -> void:
 		["a negative duration with a Unicode minus", with_duration.call("en", "2000 years", "\u22122000 years"), "gap en: the one duration is not the gap"],
 		["a negative grouped number that ends in the gap", with_duration.call("en", "2000 years", "-1 002 000 years"), "gap en: the one duration is not the gap"],
 		["an extra negative duration", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320; -1900 years earlier. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 2 durations in years are given"],
+		["an era-marked number used as a duration", with_duration.call("en", "2000 years", "2000 BCE years"), "gap en: 0 durations in years are given"],
+		["a Czech word that only starts with the unit", with_duration.call("cs", "2000 let", "2000 letům"), "gap cs: 0 durations in years are given"],
 		["a word that merely starts with the unit", with_duration.call("en", "2000 years", "2000 yearbooks"), "gap en: 0 durations in years are given"],
 		["a year unit that belongs to another number", with_text.call("en", "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 0 durations in years are given"],
 		["two durations in the text", with_text.call("en", "The villages were 1900 years apart. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 2 durations in years are given"],
