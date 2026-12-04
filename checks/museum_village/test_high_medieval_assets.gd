@@ -66,6 +66,11 @@ func _init() -> void:
 		ev = ev as Dictionary
 		t.eq(ev.get("pass", null), false, "the raw oven_mouth placement is recorded as overlapping (it needs the offset)")
 		t.eq(ev.get("clear_at_offset_pass", null), true, "the documented offset clears the cooking pose")
+		t.eq(ev.get("complete", null), true, "the evidence covers every house and clip it was asked to measure")
+		t.eq((ev.get("missing", ["?"]) as Array).size(), 0, "nothing is missing from the evidence")
+		var pre: Dictionary = ev.get("prescribed_offset", {})
+		t.ok(is_equal_approx(float(pre.get("dz_m", -1.0)), COOK_DZ) and is_equal_approx(float(pre.get("lift_m", -1.0)), COOK_LIFT),
+			"the evidence measures the prescribed +0.10 m / +0.006 m placement, not whichever offset happened to clear")
 		var seen := 0
 		for f in (ev.get("models", {}) as Dictionary):
 			# SB-278: the cook_stand anchor must be exactly the placement the measurement cleared. Only the two
@@ -99,6 +104,11 @@ func _init() -> void:
 				t.ok(int(p.get("overlap_total", -1)) > 0, "%s/%s: the raw overlap is measured" % [f, clip])
 				var off = p.get("first_clear_offset")
 				t.ok(off is Dictionary, "%s/%s: a clearing offset is recorded" % [f, clip])
+				# SB-170 review: the prescribed placement is measured on its own, not inferred from the scan.
+				var pre_off: Dictionary = p.get("prescribed_offset", {})
+				t.eq(pre_off.get("clear", null), true, "%s/%s: the prescribed placement clears the house" % [f, clip])
+				t.ok(absf(float(pre_off.get("dz_m", -1.0)) - COOK_DZ) < 1e-9 and absf(float(pre_off.get("lift_m", -1.0)) - COOK_LIFT) < 1e-9,
+					"%s/%s: the prescribed placement is the offset the anchor uses" % [f, clip])
 				if off is Dictionary:
 					# The anchor uses exactly this offset, so a measurement that needed more must move the anchor.
 					t.ok(absf(float(off.get("dz_m", -1.0)) - COOK_DZ) < 1e-9, "%s/%s: the clearing offset is the 0.10 m the anchor uses" % [f, clip])
