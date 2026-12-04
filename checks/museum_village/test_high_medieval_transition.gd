@@ -64,7 +64,7 @@ static func gap_years(from_label: String, to_label: String) -> float:
 static func states_duration(text: String, needle: int, units: Array, comma_groups: bool) -> bool:
 	# every grouped number in the text, taken whole; a decimal point or a digit right before it rules it out
 	var sep := "[ \u00a0,]" if comma_groups else "[ \u00a0]"
-	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)(?![0-9])" % sep)
+	var re := RegEx.create_from_string("(?<![0-9.,-])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)(?![0-9])" % sep)
 	var from := 0
 	while true:
 		var m := re.search(text, from)
@@ -135,7 +135,9 @@ const FIXTURE_EN := "Roughly 2000 years lie between the village of around 650 BC
 
 ## What must hold of the text the destination epoch tells a visitor arriving from `from_id`: [] when it does,
 ## else the names of what failed. `gap` is the year gap the text has to state.
-static func text_problems(text: Dictionary, gap_cs: float, gap_en: float, years_cs: Array = ["650", "1320"], years_en: Array = ["650", "1320"]) -> Array:
+static func text_problems(text: Dictionary, gap_cs: float, gap_en: float,
+		years_cs: Array = [["650", "př\\.\\s*n\\.\\s*l\\."], ["1320", ""]],
+		years_en: Array = [["650", "BCE"], ["1320", ""]]) -> Array:
 	var bad: Array = []
 	var cs := str(text.get("cs", ""))
 	var en := str(text.get("en", ""))
@@ -179,8 +181,10 @@ static func gap_problem(text: String, gap: int, units: Array, comma_groups: bool
 	if with_duration.size() != 1:
 		return "the duration is not in one statement: %s" % [with_duration]
 	for year in years:
-		if not str(with_duration[0]).contains(str(year)):
-			return "the duration does not state the gap between the epochs: %s" % with_duration[0]
+		var digits := str(year[0]) if year is Array else str(year)
+		var era := str(year[1]) if year is Array and (year as Array).size() > 1 else ""
+		if not _names_date(str(with_duration[0]), digits, era):
+			return "the duration does not state the gap between the epochs (it does not name %s): %s" % [digits, with_duration[0]]
 	return ""
 
 ## How many times the text gives a number followed by a year unit (any number, not just the gap).
@@ -189,8 +193,15 @@ static func duration_count(text: String, units: Array, comma_groups: bool) -> in
 	var unit_pattern := ""
 	for unit in units:
 		unit_pattern += ("|" if unit_pattern != "" else "") + str(unit)
-	var re := RegEx.create_from_string("(?<![0-9.,])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)[ \u00a0-]*(?:%s)(?![a-z])" % [sep, unit_pattern])
+	var re := RegEx.create_from_string("(?<![0-9.,-])(?:[0-9]{1,3}(?:%s[0-9]{3})+|[0-9]+)[ \u00a0-]*(?:%s)(?![a-z])" % [sep, unit_pattern])
 	return re.search_all(text.to_lower()).size()
+
+## The year as a whole number, with its era when the label had one.
+static func _names_date(sentence: String, year: String, era: String) -> bool:
+	var pattern := "(?<![0-9])" + year + "(?![0-9])"
+	if era != "":
+		pattern += "\\s*" + era.to_lower()   # the sentence is lower-cased
+	return RegEx.create_from_string(pattern).search(sentence) != null
 
 ## Sentences, split after . ! ? only when a space and a capital letter (or the end of the text) follow, so a date
 ## ("650 př. n. l.") or a decimal number ("0.2000") does not end a sentence.
@@ -335,13 +346,21 @@ func _data(t) -> void:
 			year_tokens(prev.get("label", {}).get("en", ""), period.get("label", {}).get("en", "")))
 		t.eq(problems, [], "the text from '%s' is cs and en, states the gap its labels give, the missing continuity and the hypothetical museum" % epoch_id)
 
-## The year numbers of the two labels, as they have to appear in the statement about the interval.
+## The dates of the two labels, as [digits, era pattern] pairs: the statement about the interval has to name each
+## of them whole, so "1650 BCE" is not "650 BCE" and "650 CE" is not "650 BCE".
 static func year_tokens(from_label: Variant, to_label: Variant) -> Array:
 	var out: Array = []
 	for label in [from_label, to_label]:
-		var y := year_of(str(label))
-		if not is_nan(y):
-			out.append(str(int(absf(y))))
+		var text := str(label)
+		var y := year_of(text)
+		if is_nan(y):
+			continue
+		var era := ""
+		if text.contains("př. n. l."):
+			era = "př\\.\\s*n\\.\\s*l\\."
+		elif text.contains("BCE"):
+			era = "BCE"
+		out.append([str(int(absf(y))), era])
 	return out
 
 ## The epochs a visitor can arrive from: the registry, without MED itself.
@@ -459,9 +478,12 @@ func _mutants(t, tr: Dictionary) -> void:
 		["a decimal comma that is not a thousands separator", with_duration.call("cs", "2000 let", "20,00 let"), "gap cs: 0 durations in years are given"],
 		["the gap number used as a calendar year", with_text.call("cs", "Kolem roku 2000. Před 1900 lety. Kontinuita osídlení zde není doložena. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice."), "gap cs: the one duration is not the gap"],
 		["a decimal point before the number", with_duration.call("en", "2000 years", "0.2000 years"), "gap en: 0 durations in years are given"],
+		["a negative duration", with_duration.call("en", "2000 years", "-2000 years"), "gap en: 0 durations in years are given"],
 		["a word that merely starts with the unit", with_duration.call("en", "2000 years", "2000 yearbooks"), "gap en: 0 durations in years are given"],
 		["a year unit that belongs to another number", with_text.call("en", "In the year 2000, two years later. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 0 durations in years are given"],
 		["two durations in the text", with_text.call("en", "The villages were 1900 years apart. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: 2 durations in years are given"],
+		["a year that merely ends in the label's year", with_text.call("en", "Roughly 2000 years lie between the village of around 1650 BCE and this village of around 1320. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: the duration does not state the gap between the epochs"],
+		["a year in the wrong era", with_text.call("en", "Roughly 2000 years lie between the village of around 650 CE and this village of around 1320. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: the duration does not state the gap between the epochs"],
 		["the years and the duration in different sentences", with_text.call("en", "The villages date to 650 BCE and 1320. A 2000-year-old object is on display. No continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "gap en: the duration does not state the gap between the epochs"],
 		["settlement continued, with an unrelated disclaimer", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. Settlement continued, but the fences are not documented. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
 		["the claim reversed inside its own sentence", with_text.call("en", "Roughly 2000 years lie between the village of around 650 BCE and this village of around 1320. It is not the case that no continuity of settlement is attested here. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."), "claim en continuity"],
