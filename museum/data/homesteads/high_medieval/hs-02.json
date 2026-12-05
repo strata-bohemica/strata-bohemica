@@ -1,0 +1,170 @@
+{
+  "id": "hs-02",
+  "schema": 2,
+  "craft": "threshing",
+  "name": {
+    "cs": "Mlátič",
+    "en": "The thresher"
+  },
+  "house": {
+    "model": "MED-FARMHOUSE-001/farmhouse_three_part"
+  },
+  "workplace": {
+    "pos": [
+      6.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -2.425,
+      0.0,
+      6.3
+    ],
+    "yaw_deg": 90.0,
+    "note": "F: no sleeping place is known for this house (M13). The bed stands in the living room at the model's `bed` anchor; its access side faces the +X door, so the walk from the bed to `door_inside` does not cross the bed. Class F."
+  },
+  "walker": "MED-PERSON-001/person_med_b",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.005,
+  "animals": [
+    {
+      "asset": "ANIMAL-001/cattle",
+      "pos": [
+        7.6,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 90.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "graze",
+          4.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "MED-POULTRY-001/hen",
+      "pos": [
+        8.2,
+        0.0,
+        2.0
+      ],
+      "yaw_deg": 30.0,
+      "cycle": [
+        [
+          "idle",
+          1.5,
+          "loop"
+        ],
+        [
+          "peck_loop",
+          2.5,
+          "loop"
+        ],
+        [
+          "idle",
+          1.0,
+          "loop"
+        ],
+        [
+          "scratch",
+          1.5,
+          "loop"
+        ],
+        [
+          "idle",
+          1.5,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "MED-POULTRY-001/hen",
+      "pos": [
+        8.2,
+        0.0,
+        2.8
+      ],
+      "yaw_deg": -20.0,
+      "cycle": [
+        [
+          "idle",
+          1.5,
+          "loop"
+        ],
+        [
+          "peck_loop",
+          2.5,
+          "loop"
+        ],
+        [
+          "idle",
+          1.0,
+          "loop"
+        ],
+        [
+          "scratch",
+          1.5,
+          "loop"
+        ],
+        [
+          "idle",
+          1.5,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "MED-POULTRY-001/hen",
+      "pos": [
+        8.2,
+        0.0,
+        -2.4
+      ],
+      "yaw_deg": 120.0,
+      "cycle": [
+        [
+          "idle",
+          1.5,
+          "loop"
+        ],
+        [
+          "peck_loop",
+          2.5,
+          "loop"
+        ],
+        [
+          "idle",
+          1.0,
+          "loop"
+        ],
+        [
+          "scratch",
+          1.5,
+          "loop"
+        ],
+        [
+          "idle",
+          1.5,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "MED epoch. Homestead hs-02 (the thresher), craft `threshing` (the MED craft card comes in SB-169). The house is MED-FARMHOUSE-001 (R); the layout, the bed and the animals are our choice (F). No claim of actual settlement at Březnice."
+}

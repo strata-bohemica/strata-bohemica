@@ -1,0 +1,62 @@
+{
+  "id": "hs-06",
+  "schema": 2,
+  "craft": "woodworking",
+  "name": {
+    "cs": "Tesař",
+    "en": "The carpenter"
+  },
+  "house": {
+    "model": "MED-FARMHOUSE-001/farmhouse_three_part"
+  },
+  "workplace": {
+    "pos": [
+      6.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -2.425,
+      0.0,
+      6.3
+    ],
+    "yaw_deg": 90.0,
+    "note": "F: no sleeping place is known for this house (M13). The bed stands in the living room at the model's `bed` anchor; its access side faces the +X door, so the walk from the bed to `door_inside` does not cross the bed. Class F."
+  },
+  "walker": "MED-PERSON-001/person_med_b",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.025,
+  "animals": [
+    {
+      "asset": "ANIMAL-002/pig",
+      "pos": [
+        7.8,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 180.0,
+      "cycle": [
+        [
+          "idle",
+          4.0,
+          "loop"
+        ],
+        [
+          "root_forage",
+          6.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "MED epoch. Homestead hs-06 (the carpenter), craft `woodworking` (the MED craft card comes in SB-169). The house is MED-FARMHOUSE-001 (R); the layout, the bed and the animals are our choice (F). No claim of actual settlement at Březnice."
+}
