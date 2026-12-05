@@ -1,0 +1,78 @@
+{
+  "id": "hs-04",
+  "schema": 2,
+  "craft": "spinning",
+  "name": {
+    "cs": "Přadlena",
+    "en": "The spinner"
+  },
+  "house": {
+    "model": "MED-FARMHOUSE-001/farmhouse_three_part"
+  },
+  "workplace": {
+    "pos": [
+      6.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -2.425,
+      0.0,
+      6.3
+    ],
+    "yaw_deg": 90.0,
+    "note": "F: no sleeping place is known for this house (M13). The bed stands in the living room at the model's `bed` anchor; its access side faces the +X door, so the walk from the bed to `door_inside` does not cross the bed. Class F."
+  },
+  "walker": "MED-PERSON-001/person_med_b",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.015,
+  "animals": [
+    {
+      "asset": "ANIMAL-001/sheep",
+      "pos": [
+        7.2,
+        0.0,
+        1.8
+      ],
+      "yaw_deg": 40.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "graze",
+          6.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "ANIMAL-001/sheep",
+      "pos": [
+        7.2,
+        0.0,
+        -1.8
+      ],
+      "yaw_deg": -140.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "graze",
+          6.0,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "MED epoch. Homestead hs-04 (the spinner), craft `spinning` (the MED craft card comes in SB-169). The house is MED-FARMHOUSE-001 (R); the layout, the bed and the animals are our choice (F). No claim of actual settlement at Březnice."
+}
