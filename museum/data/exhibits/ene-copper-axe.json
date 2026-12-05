@@ -1,0 +1,121 @@
+{
+  "id": "ene-copper-axe",
+  "name": {
+    "cs": "Měděná sekera a drátěná spirálka",
+    "en": "Copper axe and wire spiral"
+  },
+  "kind": {
+    "cs": "Kov",
+    "en": "Metal"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Denemarku se nalezla jedna drobná drátěná spirálka a krátká sekera se slabě vějířovitě rozšířeným ostřím. Přímé doklady o provozování kovolitectví v našem prostředí dosud chybějí (Neustupný 2008, s. 110).",
+          "en": "At Denemark one small wire spiral and a short axe with a weakly fan-shaped edge were found. Direct evidence for metal casting in this region is still missing (Neustupný 2008, p. 110)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Jediným zlatým předmětem z kontextu řivnáčské kultury je drátěná spirálka z Hradištka v Toušeni (Neustupný 2008, s. 110).",
+          "en": "The only gold object from a Řivnáč context is the wire spiral from Hradištěk at Toušeň (Neustupný 2008, p. 110)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Tvar měděné sekery a její nasazení na topůrko jsou rekonstrukce podle popisu; spirálka je typový model. Kovolitectví se ve vesnici neukazuje, protože pro ně není doklad.",
+      "en": "The copper axe's shape and hafting are reconstructed from the description; the spiral is a typical model. Metal casting is not shown in the village because there is no evidence for it."
+    },
+    "unknown": [
+      {
+        "cs": "původ mědi a místo výroby",
+        "en": "the origin of the copper and the place of manufacture"
+      },
+      {
+        "cs": "přesná funkce sekery a spirálky",
+        "en": "the exact function of the axe and spiral"
+      }
+    ],
+    "detail": {
+      "model": "ENE-TOOLKIT-001/copper_flat_axe",
+      "button": {
+        "cs": "Prohlédnout měděnou sekeru",
+        "en": "Look at the copper axe"
+      },
+      "title": {
+        "cs": "Měděná sekera: tělo a ostří",
+        "en": "The copper axe: body and edge"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celek",
+            "en": "Whole"
+          },
+          "caption": {
+            "cs": "Typová krátká měděná sekera s topůrkem. Tvar i nasazení jsou rekonstrukce.",
+            "en": "The typical short copper axe with a haft. Both shape and hafting are reconstructed."
+          },
+          "target": {
+            "anchor": "head_center",
+            "offset": [0.0, -0.04, 0.0]
+          },
+          "eye": [0.28, 0.14, 0.42],
+          "fov_deg": 30.0,
+          "light": {
+            "dir": [-0.5, -0.7, -0.5],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "edge",
+          "label": {
+            "cs": "Ostří",
+            "en": "Edge"
+          },
+          "caption": {
+            "cs": "Detail slabě vějířovitě rozšířeného ostří v šikmém světle.",
+            "en": "A close view of the weakly fan-shaped edge in raking light."
+          },
+          "target": {
+            "anchor": "edge_center",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [0.06, 0.06, 0.18],
+          "fov_deg": 18.0,
+          "light": {
+            "dir": [0.65, -0.55, -0.4],
+            "energy": 1.25
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Krátká sekera se slabě vějířovitým ostřím a drobná drátěná spirálka jsou z Denemarku; přímé doklady kovolitectví chybějí (Neustupný 2008, s. 110).",
+            "en": "The short axe with a weakly fan-shaped edge and the small wire spiral come from Denemark; direct evidence of casting is missing (Neustupný 2008, p. 110)."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Tvar těla, ostří a topůrka je naše rekonstrukce podle popisu, ne měření nálezu.",
+            "en": "The body, edge and haft shape are our reconstruction from the description, not measurements of the find."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, p. 110",
+      "ENE-TOOLKIT-001/PROVENANCE.md"
+    ]
+  }
+}

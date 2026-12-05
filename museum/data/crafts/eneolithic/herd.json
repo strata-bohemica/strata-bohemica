@@ -1,0 +1,73 @@
+{
+  "id": "herd",
+  "schema": 2,
+  "name": {
+    "cs": "Prasata v palisádě",
+    "en": "Pigs inside the palisade"
+  },
+  "skin": "ENE-HERD-001/person_herd",
+  "block": {
+    "enter": "gate_push_open",
+    "cycle": [
+      [
+        "count_through_loop",
+        null
+      ]
+    ],
+    "exit": "gate_pull_shut"
+  },
+  "props": [
+    {
+      "id": "pen",
+      "asset": "ENE-HERD-001/pigpen_hurdle",
+      "place": {
+        "at": [2.0, 0.0, -4.0, 0.0]
+      }
+    },
+    {
+      "id": "gear",
+      "asset": "ENE-HERD-001/herd_props",
+      "place": {
+        "at": [0.0, 0.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Homolce roste v mladší fázi podíl menších druhů, zvláště prasat, která bylo možné chovat přímo v areálu osady; poměr domácích a divokých zvířat je podle kostí zhruba deset ku jedné (Neustupný 2008, s. 110).",
+          "en": "At Homolka the share of smaller species grows in the younger phase, especially pigs, which could be kept directly in the settlement area; domestic to wild animals is about ten to one by bone count (Neustupný 2008, p. 110)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Doklady ustájení chybějí. Ohrazení tvořila palisáda, patrně s příkopem, s ulicovými branami a zadní brankou k vodě (Neustupný 2008, s. 19, 101–102).",
+          "en": "No stabling is attested. The settlement was enclosed by a palisade, probably with a ditch, corridor gates and a back gate to water (Neustupný 2008, pp. 19, 101–102)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Závora a prasečí výběh uvnitř palisády jsou rekonstrukce; pramen uvádí chov přímo v areálu, ne podobu výběhu. Počet prasat, jejich místo a krmení jsou naše volba. Stáj ani kůň se neukazují.",
+      "en": "The hurdle pen and pig yard inside the palisade are reconstructed; the source gives keeping pigs in the settlement, not the pen's form. The number, place and feed are our choice. No stable or horse is shown."
+    },
+    "unknown": [
+      {
+        "cs": "podoba a umístění výběhu",
+        "en": "the form and position of the pen"
+      },
+      {
+        "cs": "počet prasat a jejich krmení",
+        "en": "the number of pigs and their feed"
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 19, 101–102, 110",
+      "ENE-HERD-001/PROVENANCE.md",
+      "ANIMAL-002/PROVENANCE.md"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ene-silo-emmer",
+  "name": {
+    "cs": "Zásobní jáma a dvouzrnka",
+    "en": "Storage pit and emmer"
+  },
+  "kind": {
+    "cs": "Zásobní jáma",
+    "en": "Storage pit"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Mezi zahloubenými objekty převažují zásobní jámy – sila; méně časté jsou pece zapuštěné do podloží vně obydlí, hliníky a jámy neurčitého účelu (Neustupný 2008, s. 105).",
+          "en": "Storage pits, silos, predominate among the sunken features; ovens set into the subsoil outside the dwellings, clay pits and pits of unclear purpose are less common (Neustupný 2008, p. 105)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Denemarku se v zásobních jamách našly početné kolekce obilek, výhradně pšenice dvouzrnky s nepatrnou příměsí plevelů; jen v jednom vzorku byla též čočka jedlá drobnozrnná (Neustupný 2008, s. 110).",
+          "en": "At Denemark the storage pits held large collections of grains, exclusively emmer wheat with a slight admixture of weeds; only one sample also contained small-seeded lentil (Neustupný 2008, p. 110)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Karta ukazuje nález; 3D jáma se ve vesnici nekopá (precedens SB-066). Tvar a rozměry jámy, způsob krytí a skladování jsou rekonstrukce podle analogií, ne místní nález. Model STORE-001 není v této verzi muzea importován.",
+      "en": "The card shows the find; no 3D pit is cut into the village (precedent SB-066). The pit's shape and size, its cover and the storage method are reconstructed from analogies, not local finds. The STORE-001 model is not imported in this version of the museum."
+    },
+    "unknown": [
+      {
+        "cs": "tvar, rozměry a krytí jámy",
+        "en": "the pit's shape, size and cover"
+      },
+      {
+        "cs": "kolik obilí se v ní skutečně skladovalo",
+        "en": "how much grain was actually stored in it"
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 101, 105, 110"
+    ]
+  }
+}

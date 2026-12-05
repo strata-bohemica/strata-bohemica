@@ -1,0 +1,121 @@
+{
+  "id": "ene-spilite-axe",
+  "name": {
+    "cs": "Spilit od polotovaru k sekeře",
+    "en": "Spilite from roughout to axe"
+  },
+  "kind": {
+    "cs": "Broušená industrie",
+    "en": "Polished stone industry"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "V kolekci broušené industrie z Denemarku je 149 kusů, převážně zlomků; všech 18 určitelných seker patří ke třídě se silným týlem (C). Fáze štípání, piketáže, broušení a leštění probíhaly na akropoli i v předhradí (Neustupný 2008, s. 107–108).",
+          "en": "The polished-stone collection from Denemark has 149 pieces, mostly fragments; all 18 identifiable axes belong to the thick-butted class C. Flaking, pecking, grinding and polishing took place on the acropolis and in the bailey (Neustupný 2008, pp. 107–108)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Spilit, těžený zřejmě v okolí Prahy, tvoří na Denemarku 96 % broušených nástrojů. Oštípané polotovary dokládají distribuci této suroviny i do sféry chamské kultury (Neustupný 2008, s. 109).",
+          "en": "Spilite, probably quarried near Prague, makes up 96% of the polished tools at Denemark. Flaked roughouts show its distribution into the Cham culture sphere as well (Neustupný 2008, p. 109)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Sekvence hrubý otluček → piketovaný kus → broušený kus → nasedlá sekera je zjednodušená rekonstrukce. Model sekery a jejího nasazení na topůrko je typový, ne kopie konkrétního nálezu.",
+      "en": "The sequence roughout → pecked piece → ground piece → hafted axe is a simplified reconstruction. The axe model and its hafting are typical, not a copy of a particular find."
+    },
+    "unknown": [
+      {
+        "cs": "přesný tvar a rozměry denemarských seker",
+        "en": "the exact shape and dimensions of the Denemark axes"
+      },
+      {
+        "cs": "jak se polotovary přepravovaly",
+        "en": "how the roughouts were transported"
+      }
+    ],
+    "detail": {
+      "model": "ENE-TOOLKIT-001/axe_spilite_hafted",
+      "button": {
+        "cs": "Prohlédnout sekeru",
+        "en": "Look at the axe"
+      },
+      "title": {
+        "cs": "Spilitová sekera: tělísko a ostří",
+        "en": "The spilite axe: body and edge"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celek",
+            "en": "Whole"
+          },
+          "caption": {
+            "cs": "Typová spilitová sekera s topůrkem. Tvar těla i nasazení jsou rekonstrukce.",
+            "en": "The typical spilite axe with a haft. Both the body shape and the hafting are reconstructed."
+          },
+          "target": {
+            "anchor": "head_center",
+            "offset": [0.0, -0.05, 0.0]
+          },
+          "eye": [0.32, 0.16, 0.48],
+          "fov_deg": 32.0,
+          "light": {
+            "dir": [-0.5, -0.7, -0.5],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "edge",
+          "label": {
+            "cs": "Ostří",
+            "en": "Edge"
+          },
+          "caption": {
+            "cs": "Detail ostří a tlustého týlu v šikmém světle. Třída se silným týlem je doložená, konkrétní profil ne.",
+            "en": "A close view of the edge and thick butt in raking light. The thick-butted class is attested; the particular profile is not."
+          },
+          "target": {
+            "anchor": "edge_center",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [0.08, 0.08, 0.22],
+          "fov_deg": 18.0,
+          "light": {
+            "dir": [0.65, -0.55, -0.4],
+            "energy": 1.25
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Spilite tvoří 96 % broušených nástrojů na Denemarku; všechny určitelné sekery patří ke třídě se silným týlem (Neustupný 2008, s. 107, 109).",
+            "en": "Spilite makes up 96% of the polished tools at Denemark; all identifiable axes belong to the thick-butted class (Neustupný 2008, pp. 107, 109)."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Tvar těla, ostří a nasazení na topůrko jsou naše rekonstrukce, ne měření konkrétního kusu.",
+            "en": "The body shape, edge and hafting are our reconstruction, not measurements of a particular piece."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 107–109",
+      "ENE-TOOLKIT-001/PROVENANCE.md"
+    ]
+  }
+}

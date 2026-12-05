@@ -1,0 +1,142 @@
+{
+  "id": "ene-house-4x4",
+  "name": {
+    "cs": "Polozemnice 4 × 4 m",
+    "en": "Sunken house 4 × 4 m"
+  },
+  "kind": {
+    "cs": "Řez domem",
+    "en": "House section"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Standardním obydlím řivnáčské kultury jsou malé jednorodinné domy. Polozemnice mají obvykle čtvercový půdorys o průměrné ploše 20–25 m²; varianta se čtyřmi rohovými kůly má téměř standardní délku stěn kolem 4 m a jedno či dvě topeniště (Neustupný 2008, s. 105).",
+          "en": "The standard Řivnáč dwelling is a small single-family house. Sunken houses usually have a square plan of 20–25 m² on average; the four-corner-post variant has walls almost standardly about 4 m long and one or two hearths (Neustupný 2008, p. 105)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Denemarku jsou zmiňovány čtyři polozemnice, dvě před palisádou a dvě na vnitřní ploše akropole; v největší z nich, 5 × 6 m, se našly dva idoly a v ohništi poblíž hliněný buben (Neustupný 2008, s. 101).",
+          "en": "At Denemark four sunken houses are mentioned, two in front of the palisade and two inside the acropolis; the largest, 5 × 6 m, held two idols and a clay drum in a nearby hearth (Neustupný 2008, p. 101)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Řez je naše kresba, ne plán výzkumu. Půdorys 4 × 4 m a rohové kůly vycházejí z pramene; hloubka podlahy −0,5 m, výška stěny, štítová střecha, rampa a vchod jsou rekonstrukce. Model v prohlížeči je typová polozemnice ENE-HOUSE-001, ne kopie konkrétního domu.",
+      "en": "The section is our drawing, not an excavation plan. The 4 × 4 m plan and the corner posts follow the source; the floor at −0.5 m, the wall height, the gable roof, the ramp and the entrance are reconstructed. The model in the viewer is the typical sunken house ENE-HOUSE-001, not a copy of a particular house."
+    },
+    "unknown": [
+      {
+        "cs": "hloubka zahloubení a výška stěny nad terénem",
+        "en": "the depth of the sunken floor and the wall height above ground"
+      },
+      {
+        "cs": "tvar střechy a podoba vchodu",
+        "en": "the roof shape and the form of the entrance"
+      }
+    ],
+    "figures": [
+      {
+        "image": {
+          "cs": "res://research/figures/ENE-013/house_4x4_cs.png",
+          "en": "res://research/figures/ENE-013/house_4x4_en.png"
+        },
+        "caption": {
+          "cs": "Řez polozemnicí 4 × 4 m: půdorys a rohové kůly podle pramene, hloubka, stěny, střecha a vchod jsou rekonstrukce (R).",
+          "en": "Section through a 4 × 4 m sunken house: the plan and corner posts follow the source; depth, walls, roof and entrance are reconstructed (R)."
+        },
+        "alt": {
+          "cs": "Svislý řez domem zapuštěným 0,5 m do země, se čtyřmi rohovými kůly a štítovou střechou; popisky rozlišují doložené rozměry od rekonstrukce.",
+          "en": "Vertical section through a house sunk 0.5 m into the ground, with four corner posts and a gable roof; labels separate the documented dimensions from the reconstruction."
+        },
+        "class": "R",
+        "source": {
+          "cs": "Strata Bohemica, vlastní kresba řezu (CC BY 4.0); půdorys a rohové kůly podle Neustupný 2008, s. 105",
+          "en": "Strata Bohemica, our own section drawing (CC BY 4.0); plan and corner posts after Neustupný 2008, p. 105"
+        }
+      }
+    ],
+    "detail": {
+      "model": "ENE-HOUSE-001/sunken_4x4",
+      "button": {
+        "cs": "Prohlédnout model domu",
+        "en": "Look at the house model"
+      },
+      "title": {
+        "cs": "Polozemnice: půdorys a vstup",
+        "en": "The sunken house: plan and entrance"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celek",
+            "en": "Whole"
+          },
+          "caption": {
+            "cs": "Typová polozemnice se čtvercovým půdorysem a vstupem po rampě. Podlaha je 0,5 m pod terénem, střecha štítová; obojí je rekonstrukce.",
+            "en": "The typical sunken house with a square plan and an entrance by a ramp. The floor is 0.5 m below ground and the roof is gabled; both are reconstructed."
+          },
+          "target": {
+            "anchor": "entry",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [2.6, 1.8, 6.0],
+          "fov_deg": 38.0,
+          "light": {
+            "dir": [-0.45, -0.75, -0.48],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "inside",
+          "label": {
+            "cs": "Vnitřek",
+            "en": "Inside"
+          },
+          "caption": {
+            "cs": "Pohled na vstup z vnitřku, k rohovému kůlu a topeništi. Umístění ohniště a pecí je rekonstrukce.",
+            "en": "A view from inside towards the entrance, a corner post and the hearth. The position of the hearth and ovens is reconstructed."
+          },
+          "target": {
+            "anchor": "entry_inside",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [1.4, 1.0, -2.8],
+          "fov_deg": 55.0,
+          "light": {
+            "dir": [0.4, -0.6, 0.7],
+            "energy": 0.65
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Půdorys 20–25 m² a stěny kolem 4 m jsou doloženy; varianta se čtyřmi rohovými kůly má jedno či dvě topeniště (Neustupný 2008, s. 105).",
+            "en": "The 20–25 m² plan and walls about 4 m long are attested; the four-corner-post variant has one or two hearths (Neustupný 2008, p. 105)."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Hloubka 0,5 m, výška stěny, štítová střecha, rampa a vnitřní uspořádání jsou naše rekonstrukce; model není kopií konkrétního domu.",
+            "en": "The 0.5 m depth, wall height, gable roof, ramp and interior layout are our reconstruction; the model is not a copy of a particular house."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 101, 105",
+      "ENE-HOUSE-001/PROVENANCE.md"
+    ]
+  }
+}

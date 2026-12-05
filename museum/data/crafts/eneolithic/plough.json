@@ -1,0 +1,95 @@
+{
+  "id": "plough",
+  "schema": 2,
+  "name": {
+    "cs": "Orba a úhor",
+    "en": "Ploughing and fallow"
+  },
+  "skin": "ARD-001/person_ploughing",
+  "block": {},
+  "travel": {
+    "length": 14.0,
+    "speed": 0.6,
+    "walk": "plough_walk",
+    "enter": "plough_enter",
+    "exit": "plough_exit",
+    "turn_hold_s": 1.2
+  },
+  "props": [
+    {
+      "id": "ard",
+      "asset": "ARD-001/ard",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "stilt_hold",
+          "clip": "plough_enter"
+        },
+        {
+          "node": "stilt_hold",
+          "clip": "plough_walk"
+        },
+        {
+          "node": "stilt_hold",
+          "clip": "plough_exit"
+        }
+      ]
+    },
+    {
+      "id": "yoke",
+      "asset": "ARD-001/yoke_pair",
+      "place": {
+        "hitch": {
+          "on": "prop:ard",
+          "node": "yoke_hitch",
+          "own": "beam_hitch"
+        }
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pole se čtvercovým půdorysem o velikosti čtvrtiny až pětiny hektaru se rekonstruují podle dánské analogie křížové orby. Jediný český doklad eneolitické orby je pod dlouhou mohylou v Březně u Loun (Neustupný 2008, s. 19).",
+          "en": "Square fields of a quarter to a fifth of a hectare follow a Danish cross-ploughing analogy. The only Bohemian evidence of Eneolithic ploughing is under the long barrow at Březno near Louny (Neustupný 2008, p. 19)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Přílohy (úhory) si v eneolitu vynutily delší setrvání na jednom místě; pole se podle odhadu zaplevelilo asi po šesti letech (Neustupný 2008, s. 18).",
+          "en": "Fallow forced settlements to stay longer; a field became weedy after six years, by the authors' estimate (Neustupný 2008, p. 18)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Doklady ustájení chybějí; že dobytek táhl, nasvědčuje deformace lebek. Vůz ani jízda se pro tento výklad neuvádějí (Neustupný 2008, s. 19).",
+          "en": "No stabling is attested; deformed skulls suggest cattle pulled. No wagon or riding is given for this interpretation (Neustupný 2008, p. 19)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Rádlo, jho a pár skotu jsou rekonstrukce; rádlo z eneolitu v Čechách doloženo není. Rovná brázda, otáčka, šestiletý úhor a návaznost pole na usedlost jsou naše volba.",
+      "en": "The ard, yoke and cattle pair are reconstructed; no Eneolithic ard is attested in Bohemia. The straight furrow, turn, fallow and layout are our choice."
+    },
+    "unknown": [
+      {
+        "cs": "tvar rádla a jha",
+        "en": "the form of the ard and yoke"
+      },
+      {
+        "cs": "uspořádání polí a směr orby",
+        "en": "the field layout and the direction of ploughing"
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 18–19",
+      "ARD-001/PROVENANCE.md",
+      "ENE-FIELD-001/PROVENANCE.md"
+    ]
+  }
+}

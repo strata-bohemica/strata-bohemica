@@ -1,0 +1,78 @@
+{
+  "id": "water",
+  "schema": 2,
+  "name": {
+    "cs": "Voda z potoka",
+    "en": "Water from the stream"
+  },
+  "skin": "WATERCARRY-001/person_water",
+  "block": {
+    "enter": "fill_enter",
+    "cycle": [
+      [
+        "fill_kneel",
+        null
+      ]
+    ],
+    "exit": "fill_exit"
+  },
+  "props": [
+    {
+      "id": "vessel",
+      "asset": "ENE-POTTERY-001/amphora_plain",
+      "grip": "carry_grip",
+      "held": [
+        {
+          "node": "carry_anchor",
+          "clip": "fill_enter"
+        },
+        {
+          "node": "carry_anchor",
+          "clip": "fill_kneel"
+        },
+        {
+          "node": "carry_anchor",
+          "clip": "fill_exit"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Standardní ohrazení osady tvořila palisáda, patrně doplněná příkopem, s jednou nebo dvěma ulicovými branami a navíc zadní brankou umožňující přístup k vodě (Neustupný 2008, s. 101–102).",
+          "en": "The standard settlement enclosure was a palisade, probably with a ditch, one or two corridor gates and in addition a back gate giving access to water (Neustupný 2008, pp. 101–102)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Denemarku se postranní brankou sestupovalo na úzkou plošinu západního předhradí, odkud byl snadný přístup k Vrchlici jako nejbližšímu vodnímu zdroji (Neustupný 2008, s. 101).",
+          "en": "At Denemark a side gate led down to a narrow terrace of the western bailey, from where the Vrchlice stream, the nearest water source, was easily reached (Neustupný 2008, p. 101)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Nošení vody v keramické nádobě, cesta k potoku, kleknutí a nabrání jsou rekonstrukce; pramen dokládá branku a přístup k vodě, ne nádobu ani gesto. Druh nádoby a trasa jsou naše volba.",
+      "en": "Carrying water in a pottery vessel, the path to the stream, kneeling and dipping are reconstructed; the source documents the gate and access to water, not the vessel or the gesture. The vessel type and the route are our choice."
+    },
+    "unknown": [
+      {
+        "cs": "jaká nádoba se na vodu používala",
+        "en": "which vessel was used for water"
+      },
+      {
+        "cs": "kdo a jak často vodu nosil",
+        "en": "who carried the water and how often"
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 101–102",
+      "WATERCARRY-001/PROVENANCE.md",
+      "ENE-POTTERY-001/PROVENANCE.md"
+    ]
+  }
+}

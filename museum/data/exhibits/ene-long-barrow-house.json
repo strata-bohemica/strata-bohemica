@@ -1,0 +1,122 @@
+{
+  "id": "ene-long-barrow-house",
+  "name": {
+    "cs": "Dlouhá mohyla a polozemnice u ní",
+    "en": "Long barrow and the sunken house beside it"
+  },
+  "kind": {
+    "cs": "Paměť krajiny",
+    "en": "Landscape memory"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "V Kolíně-obchvatu byla řivnáčská polozemnice (objekt 3970) zahloubena přibližně 1,5 m severně od apsidálního konce ohrazení č. 1 typu dlouhé mohyly; autoři označují datování za nepřímé a nejisté (Šumberová – Zápotocký 2022, s. 124).",
+          "en": "On the Kolín bypass a Řivnáč sunken house (feature 3970) was sunk about 1.5 m north of the apsidal end of long-barrow-type enclosure no. 1; the authors call the dating indirect and uncertain (Šumberová – Zápotocký 2022, p. 124)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Dlouhé mohyly ze 4. tisíciletí př. Kr. sloužily i jako předkové svatyně; v Čechách je asi tisíciletá přestávka v jejich užívání a pohřby do nich byly přidány více než 1000 let po stavbě (Krištuf – Turek 2025, s. 205, 209).",
+          "en": "Long barrows of the 4th millennium BC also served as ancestral shrines; in Bohemia there is a roughly thousand-year hiatus in their use, and burials were added more than 1000 years after construction (Krištuf – Turek 2025, pp. 205, 209)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Model dlouhé mohyly je typový, ne kopie kolínského ohrazení. Souvislost polozemnice s mohylou je nejistá; karta netvrdí kontinuitu osídlení ani rodin. Poloha 1,5 m je vzdálenost podle popisu, ne naše měření.",
+      "en": "The long-barrow model is typical, not a copy of the Kolín enclosure. The house's link to the barrow is uncertain; the card claims neither continuity of settlement nor of families. The 1.5 m is the distance given by the authors, not our measurement."
+    },
+    "unknown": [
+      {
+        "cs": "zda polozemnice s mohylou skutečně souvisela",
+        "en": "whether the sunken house was actually connected with the barrow"
+      },
+      {
+        "cs": "přesné datum obou objektů",
+        "en": "the exact date of both features"
+      }
+    ],
+    "detail": {
+      "model": "LAND-003/barrow_long_grassed",
+      "button": {
+        "cs": "Prohlédnout mohylu",
+        "en": "Look at the barrow"
+      },
+      "title": {
+        "cs": "Dlouhá mohyla: celek a hřeben",
+        "en": "The long barrow: whole and crest"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celek",
+            "en": "Whole"
+          },
+          "caption": {
+            "cs": "Typová dlouhá mohyla zatravněná. Model je reference k paměti krajiny, ne plán kolínského ohrazení.",
+            "en": "A typical grassed long barrow. The model is a reference to landscape memory, not a plan of the Kolín enclosure."
+          },
+          "target": {
+            "anchor": "center",
+            "offset": [0.0, 0.7, 0.0]
+          },
+          "eye": [7.0, 3.0, 10.0],
+          "fov_deg": 40.0,
+          "light": {
+            "dir": [-0.5, -0.7, -0.5],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "crest",
+          "label": {
+            "cs": "Hřeben",
+            "en": "Crest"
+          },
+          "caption": {
+            "cs": "Pohled na hřeben mohyly. Tvar a rozměry jsou typové, ne změřené na kolínském objektu.",
+            "en": "A view along the barrow crest. The shape and dimensions are typical, not measured on the Kolín feature."
+          },
+          "target": {
+            "anchor": "crest_point",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [4.0, 1.5, 6.0],
+          "fov_deg": 36.0,
+          "light": {
+            "dir": [0.5, -0.6, -0.6],
+            "energy": 1.0
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Polozemnice 3970 ležela asi 1,5 m severně od apsidálního konce ohrazení č. 1; datování je podle autorů nepřímé a nejisté (Šumberová – Zápotocký 2022, s. 124).",
+            "en": "Sunken house 3970 lay about 1.5 m north of the apsidal end of enclosure no. 1; the authors call the dating indirect and uncertain (Šumberová – Zápotocký 2022, p. 124)."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Model mohyly je typový a její spojení s domem je nejisté; karta netvrdí kontinuitu osídlení.",
+            "en": "The barrow model is typical and its link to the house is uncertain; the card claims no continuity of settlement."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Šumberová – Zápotocký 2022, Památky archeologické 113, p. 124",
+      "Krištuf – Turek 2025, Archaeologia Polona 63, pp. 205, 209",
+      "LAND-003/PROVENANCE.md"
+    ]
+  }
+}

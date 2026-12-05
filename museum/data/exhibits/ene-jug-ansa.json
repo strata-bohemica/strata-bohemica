@@ -1,0 +1,114 @@
+{
+  "id": "ene-jug-ansa",
+  "name": {
+    "cs": "Džbán s uchem ansa lunata",
+    "en": "Jug with an ansa lunata handle"
+  },
+  "kind": {
+    "cs": "Keramika",
+    "en": "Pottery"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Mezi hlavní třídy řivnáčské keramiky patří džbány se široce páskovými uchy nebo s rohatými uchy typu ansa lunata či cornuta; výzdoba stolního nádobí je velmi střídmá (Neustupný 2008, s. 105).",
+          "en": "Among the main classes of Řivnáč pottery are jugs with broad strap handles or with horned ansa lunata or cornuta handles; the decoration of table ware is very restrained (Neustupný 2008, p. 105)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Model je typový džbán z projektu ENE-POTTERY-001, ne kopie konkrétního kusu. Tvar těla, výška a profil ucha jsou rekonstrukce; barvu a povrch konkrétních nádob neznáme.",
+      "en": "The model is a typical jug from project ENE-POTTERY-001, not a copy of a particular piece. The body shape, height and handle profile are reconstructed; the colour and surface of particular vessels are unknown."
+    },
+    "unknown": [
+      {
+        "cs": "přesné rozměry a profil konkrétních džbánů",
+        "en": "the exact dimensions and profile of particular jugs"
+      },
+      {
+        "cs": "jak se nádoby používaly a co obsahovaly",
+        "en": "how the vessels were used and what they held"
+      }
+    ],
+    "detail": {
+      "model": "ENE-POTTERY-001/jug_lunata_large",
+      "button": {
+        "cs": "Prohlédnout džbán",
+        "en": "Look at the jug"
+      },
+      "title": {
+        "cs": "Džbán: tělo a ucho",
+        "en": "The jug: body and handle"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celek",
+            "en": "Whole"
+          },
+          "caption": {
+            "cs": "Typový džbán s rohatým uchem ansa lunata. Model je rekonstrukce, ne kopie konkrétního nálezu.",
+            "en": "The typical jug with a horned ansa lunata handle. The model is a reconstruction, not a copy of a particular find."
+          },
+          "target": {
+            "anchor": "base_center",
+            "offset": [0.0, 0.15, 0.0]
+          },
+          "eye": [0.48, 0.38, 0.62],
+          "fov_deg": 34.0,
+          "light": {
+            "dir": [-0.5, -0.7, -0.5],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "handle",
+          "label": {
+            "cs": "Ucho",
+            "en": "Handle"
+          },
+          "caption": {
+            "cs": "Detail ucha ansa lunata v šikmém světle. Tvar a velikost ucha jsou rekonstrukce podle typologie, ne měření místního kusu.",
+            "en": "A close view of the ansa lunata handle in raking light. The handle's shape and size are reconstructed from typology, not measured on a local piece."
+          },
+          "target": {
+            "anchor": "rim_center",
+            "offset": [-0.08, -0.03, 0.0]
+          },
+          "eye": [0.12, 0.06, 0.24],
+          "fov_deg": 22.0,
+          "light": {
+            "dir": [0.65, -0.55, -0.35],
+            "energy": 1.25
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Džbány s uchy ansa lunata či cornuta jsou jednou z hlavních tříd řivnáčské keramiky (Neustupný 2008, s. 105).",
+            "en": "Jugs with ansa lunata or cornuta handles are one of the main classes of Řivnáč pottery (Neustupný 2008, p. 105)."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Tělo, výška a profil ucha jsou naše rekonstrukce; model není kopií konkrétního nálezu.",
+            "en": "The body, height and handle profile are our reconstruction; the model is not a copy of a particular find."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, p. 105",
+      "ENE-POTTERY-001/PROVENANCE.md"
+    ]
+  }
+}
