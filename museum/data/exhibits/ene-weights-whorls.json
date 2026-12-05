@@ -1,0 +1,121 @@
+{
+  "id": "ene-weights-whorls",
+  "name": {
+    "cs": "Závaží a přesleny",
+    "en": "Weights and spindle whorls"
+  },
+  "kind": {
+    "cs": "Textilní výroba",
+    "en": "Textile production"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Časté jsou přesleny, související stejně jako cívky a různá závaží a zátěže kulovitého, válcovitého či kónického tvaru s textilní výrobou (Neustupný 2008, s. 106).",
+          "en": "Spindle whorls are common; together with spools and weights or loads of spherical, cylindrical or conical form they are connected with textile production (Neustupný 2008, p. 106)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Vlna byla zřejmě v eneolitu hojně využívána, jak svědčí velké množství hliněných přeslenů (Neustupný 2008, s. 19).",
+          "en": "Wool was apparently widely used in the Eneolithic, as the large number of clay spindle whorls shows (Neustupný 2008, p. 19)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Tvar a hmotnost závaží a přeslenu jsou typové. Že se závaží používala na svislém stavu, je rekonstrukce; tkaní ani předení se v této verzi vesnice nehrají.",
+      "en": "The shape and mass of the weight and whorl are typical. That weights were used on an upright loom is reconstructed; neither weaving nor spinning is played in this version of the village."
+    },
+    "unknown": [
+      {
+        "cs": "k čemu sloužila velká část závaží",
+        "en": "what a large part of the weights was used for"
+      },
+      {
+        "cs": "jaký byl poměr přeslenů a závaží v jednotlivých domech",
+        "en": "the ratio of whorls to weights in individual houses"
+      }
+    ],
+    "detail": {
+      "model": "ENE-TEXTILE-001/weight_conical",
+      "button": {
+        "cs": "Prohlédnout závaží",
+        "en": "Look at the weight"
+      },
+      "title": {
+        "cs": "Závaží: tělo a otvor",
+        "en": "The weight: body and hole"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celek",
+            "en": "Whole"
+          },
+          "caption": {
+            "cs": "Typové kónické hliněné závaží s příčným otvorem u vrcholu. Model je rekonstrukce.",
+            "en": "The typical conical clay weight with a transverse hole near the top. The model is a reconstruction."
+          },
+          "target": {
+            "anchor": "base_center",
+            "offset": [0.0, 0.05, 0.0]
+          },
+          "eye": [0.18, 0.13, 0.26],
+          "fov_deg": 30.0,
+          "light": {
+            "dir": [-0.5, -0.7, -0.5],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "hole",
+          "label": {
+            "cs": "Otvor",
+            "en": "Hole"
+          },
+          "caption": {
+            "cs": "Detail otvoru v šikmém světle. Přesný tvar a opotřebení otvoru u zdejších kusů neznáme.",
+            "en": "A close view of the hole in raking light. The exact shape and wear of the hole on local pieces are unknown."
+          },
+          "target": {
+            "anchor": "hang_point",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [0.06, 0.02, 0.16],
+          "fov_deg": 20.0,
+          "light": {
+            "dir": [0.65, -0.55, -0.4],
+            "energy": 1.25
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Přesleny, cívky a závaží kulovitého, válcovitého či kónického tvaru souvisejí s textilní výrobou (Neustupný 2008, s. 106).",
+            "en": "Whorls, spools and weights of spherical, cylindrical or conical form are connected with textile production (Neustupný 2008, p. 106)."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Tvar, hmotnost a otvor jsou typové; použití na svislém stavu je rekonstrukce.",
+            "en": "The shape, mass and hole are typical; use on an upright loom is reconstructed."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 19, 106",
+      "ENE-TEXTILE-001/PROVENANCE.md"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "pottery",
+  "schema": 2,
+  "name": {
+    "cs": "Výpal keramiky",
+    "en": "Firing pottery"
+  },
+  "skin": "ENE-FIRING-001/person_firing",
+  "block": {
+    "enter": "twig_feed_enter",
+    "cycle": [
+      [
+        "twig_feed_loop",
+        null
+      ]
+    ],
+    "exit": "twig_feed_exit"
+  },
+  "props": [
+    {
+      "id": "oven",
+      "asset": "ENE-FIRING-001/oven_loaded",
+      "place": {
+        "at": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "id": "jug_small",
+      "asset": "ENE-POTTERY-001/jug_lunata_small",
+      "place": {
+        "at": [0.85, 0.0, 0.8, 0.0]
+      }
+    },
+    {
+      "id": "jug_strap",
+      "asset": "ENE-POTTERY-001/jug_strap",
+      "place": {
+        "at": [0.55, 0.0, 1.05, 0.0]
+      }
+    },
+    {
+      "id": "storage",
+      "asset": "ENE-POTTERY-001/storage_roughened_large",
+      "place": {
+        "at": [-0.9, 0.0, 0.95, 0.0]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Denemarku se asi 20 m dlouhý pás přepálených střepů, většinou z džbánů s uchy typu ansa lunata, táhne od jedné z pecí; autoři z toho usuzují, že některé pece sloužily k výpalu keramiky (Neustupný 2008, s. 101).",
+          "en": "At Denemark a band of burnt sherds about 20 m long, mostly from jugs with ansa lunata handles, runs from one of the ovens; the authors infer that some ovens served for firing pottery (Neustupný 2008, p. 101)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Mezi zahloubenými objekty převažují zásobní jámy; pece zapuštěné do podloží jsou méně časté a stály vně obydlí (Neustupný 2008, s. 105).",
+          "en": "Storage pits predominate among the sunken features; ovens set into the subsoil are less common and stood outside the dwellings (Neustupný 2008, p. 105)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Kopulovitá pec, přikládání větviček, vsazené nádoby a celý průběh výpalu jsou rekonstrukce. Pramen dokládá jen přepálené střepy a výklad autorů, že šlo o výpal; podobu pece, teplotu ani úspěšnost výpalu neuvádí.",
+      "en": "The domed oven, twig feeding, vessels and firing sequence are reconstructed. The source documents only burnt sherds and the authors' view; it gives neither oven form, temperature nor success rate."
+    },
+    "unknown": [
+      {
+        "cs": "tvar a velikost vypalovací pece",
+        "en": "the form and size of the firing oven"
+      },
+      {
+        "cs": "teplota, délka a úspěšnost výpalu",
+        "en": "the temperature, duration and success rate of firing"
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 101, 105",
+      "ENE-FIRING-001/PROVENANCE.md",
+      "ENE-POTTERY-001/PROVENANCE.md"
+    ]
+  }
+}

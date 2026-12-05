@@ -1,0 +1,78 @@
+{
+  "id": "stone",
+  "schema": 2,
+  "name": {
+    "cs": "Broušení spilitu",
+    "en": "Grinding spilite"
+  },
+  "skin": "ENE-PERSON-001/person_ene_c",
+  "block": {
+    "cycle": [
+      [
+        "work",
+        null
+      ]
+    ]
+  },
+  "props": [
+    {
+      "id": "bench",
+      "asset": "ENE-WORKSHOP-001/stone_spot_working",
+      "place": {
+        "at": [0.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "id": "blank",
+      "asset": "ENE-TOOLKIT-001/blank_spilite_roughout",
+      "place": {
+        "at": [0.35, 0.19, 0.0, 0.0]
+      }
+    },
+    {
+      "id": "debris",
+      "asset": "ENE-WORKSHOP-001/debris_spilite",
+      "place": {
+        "at": [-0.45, 0.0, 0.55, 0.0]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Denemarku je v souboru broušené industrie 149 kusů; všech 18 určitelných seker patří ke třídě se silným týlem (C). Jednotlivé fáze zpracování — štípání, piketáž, broušení a leštění — probíhaly na akropoli i v předhradí (Neustupný 2008, s. 107–108).",
+          "en": "At Denemark the polished-stone assemblage has 149 pieces; all 18 identifiable axes belong to class C. Flaking, pecking, grinding and polishing took place on the acropolis and in the bailey (Neustupný 2008, pp. 107–108)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Spilit, těžený zřejmě v okolí Prahy, tvoří na Denemarku 96 % broušených nástrojů. Oštípané polotovary dokládají jeho distribuci i do sféry chamské kultury (Neustupný 2008, s. 109).",
+          "en": "Spilite, probably quarried near Prague, makes up 96% of the polished tools at Denemark. Flaked roughouts show its distribution into the Cham culture sphere (Neustupný 2008, p. 109)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Pracoviště se špalkem, vsedě, s polotovarem a odpadkem je naše rekonstrukce; zdroj popisuje jen fáze výroby a jejich místa, ne uspořádání dílny ani přesné pohyby. Posloupnost hrubý otluček → piketovaný → broušený kus → nasedlá sekera je zjednodušená.",
+      "en": "The block, seated posture, roughout and debris are our reconstruction; the source gives the stages, not the workshop layout or gestures. The sequence roughout → pecked → ground piece → hafted axe is simplified."
+    },
+    "unknown": [
+      {
+        "cs": "přesné pracovní postupy a nástroje na broušení",
+        "en": "the exact methods and grinding tools"
+      },
+      {
+        "cs": "kde přesně dílny stály a kdo v nich pracoval",
+        "en": "where the workshops stood and who worked there"
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 107–109",
+      "ENE-TOOLKIT-001/PROVENANCE.md",
+      "ENE-WORKSHOP-001/PROVENANCE.md"
+    ]
+  }
+}
