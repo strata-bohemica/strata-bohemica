@@ -1,0 +1,93 @@
+{
+  "id": "hs-02",
+  "schema": 2,
+  "craft": "pottery",
+  "name": {
+    "cs": "Hrnčířka",
+    "en": "The potter"
+  },
+  "house": {
+    "model": "SLAV-HOUSE-001/house_312x298",
+    "door_inside_anchor": "entry_inside",
+    "entry_anchor": "entry",
+    "hearth_anchor": "oven_corner",
+    "note": "F: the sunken 3.12 x 2.98 m house (SLAV-S2 pp. 339, 341, class E for the plan) stands on our chosen terrace; its orientation and the use of the oven corner are F."
+  },
+  "workplace": {
+    "pos": [
+      0.5776,
+      -0.6,
+      0.174
+    ],
+    "yaw_deg": -90.0,
+    "note": "F: potting stands at the model's work_spot_2 on the pit floor; the firing hollow will stand in the yard (SB-146)."
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -0.55,
+      0.1,
+      -1.94
+    ],
+    "yaw_deg": 90.0,
+    "note": "F: no sleeping place is known for this house. The straw bed lies on the built bench at the model's bench_1 anchor, its head to the east; the way to the door leaves the bed on its long side."
+  },
+  "walker": "SLAV-PERSON-001/person_slav_b",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.012,
+  "animals": [
+    {
+      "asset": "ANIMAL-001/sheep",
+      "pos": [
+        3.8,
+        0.0,
+        4.2
+      ],
+      "yaw_deg": 12.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "graze",
+          4.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "ANIMAL-001/sheep",
+      "pos": [
+        4.4,
+        0.0,
+        4.8
+      ],
+      "yaw_deg": -168.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "graze",
+          4.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "SLAV epoch. Homestead hs-02 (pottery and firing), craft `pottery` (the card comes in SB-146). The house is SLAV-HOUSE-001 (R); the layout, the bed, the sheep and the animals' places are our choice (F). No claim of actual settlement at Březnice."
+}

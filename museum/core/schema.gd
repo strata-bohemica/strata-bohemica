@@ -117,7 +117,7 @@ static func validate_craft(d: Dictionary) -> PackedStringArray:
 
 static func validate_homestead(d: Dictionary) -> PackedStringArray:
 	var errors := PackedStringArray()
-	if d.get("craft", "x") == null:         # a house that is not staffed yet
+	if d.has("pending") or d.get("craft", "x") == null:         # a house that is not staffed yet
 		_need(d, ["id", "schema", "name", "house", "pending"], "pending homestead", errors)
 		if d.has("pending") and not (d.pending.has("cs") and d.pending.has("en")):
 			errors.append("pending homestead '%s': the reason needs cs and en" % d.get("id", "?"))
@@ -193,7 +193,7 @@ static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> Pack
 		_need(h, ["id", "pos", "yaw_deg", "door"], "village house", errors)
 	for p in d.get("abandoned_platforms", []):
 		_need(p, ["pos", "orig_house_id", "note"], "abandoned platform", errors)
-		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed"]:
+		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed", "dig", "frame", "abandoned", "refuse", "levelled"]:
 			errors.append("abandoned platform: unknown state '%s'" % p.state)
 	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
 		errors.append("village: a memory layer needs memory_class \"F\"")
@@ -212,6 +212,8 @@ static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> Pack
 			errors.append("village: people must be a list")
 		else:
 			errors.append_array(validate_people(d.people, day_length_s, "village"))
+	for p in d.get("crop_patches", []):
+		_need(p, ["asset", "pos"], "crop patch", errors)
 	return errors
 
 ## The furrows of the fields (SB-008): one record per field, every dimension inside the range of the cited experiment.

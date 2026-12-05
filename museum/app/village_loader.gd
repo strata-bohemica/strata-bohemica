@@ -80,7 +80,7 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		errors.append_array(homestead_errors)
 		if not homestead_errors.is_empty():
 			continue
-		if homestead.get("craft", "x") == null:
+		if homestead.has("pending") or homestead.get("craft", "x") == null:
 			pending[int(str(homestead.id).substr(3))] = homestead
 			continue
 		var craft = Schema.load_json(craft_path(epoch_id, str(homestead.craft)))
@@ -94,9 +94,11 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		if craft.get("card", {}).has("detail"):
 			errors.append_array(ObjectView.validate(craft.card.detail, "craft '%s'" % craft.get("id", "?")))
 		errors.append_array(Schema.validate_animals(homestead.get("animals", []), float(period.day_length_s), str(homestead.id)))
+		var door_anchor := str(homestead.house.get("door_inside_anchor", "door_inside"))
+		var entry_anchor := str(homestead.house.get("entry_anchor", "entry"))
 		var anchors := {
-			"door_inside": Catalogue.anchor(homestead.house.model, "door_inside").pos,
-			"entry": Catalogue.anchor(homestead.house.model, "entry").pos}
+			"door_inside": Catalogue.anchor(homestead.house.model, door_anchor).get("pos", Vector3.ZERO),
+			"entry": Catalogue.anchor(homestead.house.model, entry_anchor).get("pos", Vector3.ZERO)}
 		var durations := {
 			"walker": Catalogue.clip_lengths(homestead.walker),
 			"worker": Catalogue.clip_lengths(craft.skin),
@@ -118,7 +120,7 @@ static func _ground_fn(village: Dictionary, terrain, house_id: int) -> Callable:
 	var rec := _house_record(village, house_id)
 	var basis := Basis(Vector3.UP, deg_to_rad(float(rec.yaw_deg)))
 	var origin := Vector3(rec.pos[0], 0, rec.pos[1])
-	var floor_y: float = terrain.height_at(rec.pos[0], rec.pos[1])
+	var floor_y: float = float(rec.get("root_y", terrain.height_at(rec.pos[0], rec.pos[1])))
 	return func(x: float, z: float) -> float:
 		var w: Vector3 = basis * Vector3(x, 0, z) + origin
 		return terrain.height_at(w.x, w.z) - floor_y

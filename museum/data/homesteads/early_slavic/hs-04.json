@@ -1,0 +1,22 @@
+{
+  "id": "hs-04",
+  "schema": 2,
+  "craft": "building",
+  "name": {
+    "cs": "Stavitel",
+    "en": "The builder"
+  },
+  "house": {
+    "model": "SLAV-HOUSE-002/house_state_frame",
+    "door_inside_anchor": "entry",
+    "entry_anchor": "entry",
+    "hearth_anchor": "oven_corner",
+    "note": "F: the fourth house is still under construction (the frame state of the 3.12 x 2.98 m house); its pit and place are our choice."
+  },
+  "day_offset": 0.041,
+  "pending": {
+    "cs": "Dům je ve stavbě. Usedlost hs-04 je zapsaná jako stavitelova, ale lidé, lůžko a zvířata přijdou až s dokončením domu (po SB-146); do té doby ji scéna staví jako rozestavěný dům.",
+    "en": "The house is under construction. Homestead hs-04 is recorded as the builder's, but the people, the bed and the animals come only when the house is finished (after SB-146); until then the scene builds it as the frame."
+  },
+  "note": "SLAV epoch. Homestead hs-04 (house building and wood), craft `building` (the card comes in SB-146). The frame is SLAV-HOUSE-002 (R); its place, turning and our decision to show the house unfinished are F. No claim of actual settlement at Březnice."
+}

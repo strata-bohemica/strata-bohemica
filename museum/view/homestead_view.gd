@@ -83,26 +83,29 @@ func build(homestead: Dictionary, craft: Dictionary, p_ground: Callable = Callab
 			"pos": light.position, "color": light.light_color, "phase": Lighting.phase_of(home_id, lights.size())})
 	for a in homestead.get("animals", []):
 		_build_animal(a)
+	var door_anchor := str(homestead.house.get("door_inside_anchor", "door_inside"))
+	var entry_anchor := str(homestead.house.get("entry_anchor", "entry"))
+	var hearth_anchor := str(homestead.house.get("hearth_anchor", "hearth_spot"))
 	glow = OmniLight3D.new()
 	glow.light_color = Color("#FFB070")
 	glow.omni_range = DOOR_RANGE
-	glow.position = Catalogue.anchor(homestead.house.model, "door_inside").get("pos", Vector3(0, 1.2, 2.2)) + Vector3(0, 1.4, 0)
+	glow.position = Catalogue.anchor(homestead.house.model, door_anchor).get("pos", Vector3(0, 1.2, 2.2)) + Vector3(0, 1.4, 0)
 	add_child(glow)
 	hearth = OmniLight3D.new()
 	hearth.light_color = HEARTH_COLOR
 	hearth.omni_range = HEARTH_RANGE
-	_hearth_pos = Catalogue.anchor(homestead.house.model, "hearth_spot").get("pos", Vector3.ZERO) + Vector3(0, HEARTH_HEIGHT, 0)
+	_hearth_pos = Catalogue.anchor(homestead.house.model, hearth_anchor).get("pos", Vector3.ZERO) + Vector3(0, HEARTH_HEIGHT, 0)
 	hearth.position = _hearth_pos
 	add_child(hearth)
-	doorway = _doorway(homestead.house.model)
+	doorway = _doorway(homestead.house.model, door_anchor, entry_anchor)
 	add_child(doorway)
 	if travels:
 		_calibrate_team(craft, homestead)      # last: it applies a pose, which needs the whole view built
 
 ## A quad in the door opening, just inside the wall, facing out: it glows with the hearth (emission, no light).
-func _doorway(model: String) -> MeshInstance3D:
-	var inside: Vector3 = Catalogue.anchor(model, "door_inside").get("pos", Vector3(0, 0, 2.2))
-	var entry: Vector3 = Catalogue.anchor(model, "entry").get("pos", inside + Vector3(0, 0, 0.85))
+func _doorway(model: String, door_anchor: String = "door_inside", entry_anchor: String = "entry") -> MeshInstance3D:
+	var inside: Vector3 = Catalogue.anchor(model, door_anchor).get("pos", Vector3(0, 0, 2.2))
+	var entry: Vector3 = Catalogue.anchor(model, entry_anchor).get("pos", inside + Vector3(0, 0, 0.85))
 	var quad := QuadMesh.new()
 	quad.size = DOORWAY_SIZE
 	var mat := StandardMaterial3D.new()

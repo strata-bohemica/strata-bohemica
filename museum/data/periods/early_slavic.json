@@ -12,7 +12,7 @@
   "village": {
     "layout": "villages/early_slavic.json",
     "furrows": "villages/breznice-furrows.json",
-    "terrain": "villages/breznice-terrain.json"
+    "terrain": "villages/early_slavic-terrain.json"
   },
   "homesteads": [
     "hs-01",
@@ -26,7 +26,7 @@
     "en": "The label \"around 600 CE\" is our choice (R); the scene is a composed, hypothetical open-air museum (F): buildings after the Kolín region, museum terrain. The name is an archaeological label, not a claim about ethnicity; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha SLAV. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr (SB-143): vesnice a usedlosti přijdou v SB-144/SB-145, řemesla v SB-146, přechod (transition) v SB-148; do periods/index.json se zapíše, až budou existovat. Číslování usedlostí hs-01..hs-04 je tvar, který loader očekává (plán píše hs-s1..s4).",
+  "note": "Epocha SLAV. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr: vesnice (SB-144) a usedlosti (SB-145) existují, řemesla přijdou v SB-146 a přechod (transition) v SB-148; do periods/index.json se zapíše, až budou existovat. Číslování usedlostí hs-01..hs-04 je tvar, který loader očekává (plán píše hs-s1..s4).",
   "segments": [
     {"id": "sleep",     "from": 0.000, "to": 0.185},
     {"id": "wake",      "from": 0.185, "to": 0.215},

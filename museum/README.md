@@ -165,6 +165,7 @@ Measured on 2026-12-05 (data files as shipped; triangles from the GLB index buff
 | `hallstatt_c` | 10.55 MB | 62 322 | 18 MB / 90 000 |
 | `eneolithic` (village only; homesteads planned) | 1.64 MB | 6 028 | 35 MB / 140 000 |
 | `high_medieval` | 17.19 MB | 51 301 | 28 MB / 90 000 |
+| `early_slavic` (village, homesteads and people; crafts planned) | 30.71 MB | 57 033 | 35 MB / 120 000 |
 | global cap | 45 MB | 180 000 | — |
 
 The table sums the source GLBs an epoch references, which a headless test can measure; it is not the compressed
