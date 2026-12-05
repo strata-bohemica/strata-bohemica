@@ -25,7 +25,7 @@ Run before every PR and read the output (a missing engine fails silently). New b
 - Every reconstruction has an evidence class and cites sources. Do not change E/R/F labels unless the cited source was read. Every `research/*.md` path cited in data must exist (tested).
 - Content is JSON data; UI text in `museum/data/i18n/{en,cs}.json` (both languages).
 - One writer per worktree; small PRs with `Summary / Evidence / Merge Danger` body.
-- **Merge:** the agent merges its own PR once an independent review passed at the PR's head SHA and CI is green (`gh pr merge N --squash --match-head-commit <sha>`).
+- **Merge:** the agent merges its own PR once an independent review passed at the PR's head SHA, CI is green and no blocker is open (`gh pr merge N --squash --match-head-commit <sha>`).
 - Licences: code MIT; models, textures, animations, renders, research CC BY 4.0; name and logo reserved. New third-party material goes in `THIRD_PARTY.md`.
 - Web export is single-threaded; keep transfer small (WebP textures, mipmaps off). Read the Pages workflow before merging.
 
