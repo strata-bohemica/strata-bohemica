@@ -1,0 +1,113 @@
+{
+  "id": "hide",
+  "schema": 2,
+  "name": {
+    "cs": "Zpracování kůže",
+    "en": "Hide working"
+  },
+  "skin": "HIDE-001/person_hide",
+  "block": {
+    "enter": "scrape_enter",
+    "cycle": [
+      [
+        "scrape_hide",
+        null
+      ]
+    ],
+    "exit": "scrape_exit"
+  },
+  "props": [
+    {
+      "id": "frame",
+      "asset": "HIDE-001/hide_frame",
+      "place": {
+        "station": "worker_place"
+      }
+    },
+    {
+      "id": "rack",
+      "asset": "HIDE-001/hide_drying_rack",
+      "place": {
+        "on": "skin",
+        "node": "rack_place"
+      }
+    },
+    {
+      "id": "bundle",
+      "asset": "HIDE-001/leather_bundle",
+      "place": {
+        "on": "skin",
+        "node": "bundle_place"
+      }
+    },
+    {
+      "id": "scraper",
+      "asset": "HIDE-001/scraper_bone",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "scraper_hold",
+          "clip": "scrape_enter"
+        },
+        {
+          "node": "scraper_hold",
+          "clip": "scrape_hide"
+        },
+        {
+          "node": "scraper_hold",
+          "clip": "scrape_exit"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Železný nůž je součástí železné sady z 13.–14. století (Semonice, Mutějovice); kůže se zpracovávala nožem a škrabkou.",
+          "en": "An iron knife is part of the 13th–14th-century iron kit (Semonice, Mutějovice); hide was worked with a knife and a scraper."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Kůže a kožešina se v archeologických souborech dochovávají vzácně; přímý doklad dílny z Březnice není.",
+          "en": "Leather and fur survive rarely in archaeological assemblages; there is no direct evidence of a workshop at Březnice."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Rám, škrabka a postup čištění a činění jsou rekonstrukce (R); konkrétní technologii pro vesnici kolem 1320 neznáme.",
+          "en": "The frame, scraper and the cleaning and tanning process are reconstructions (R); the specific technology for a village around 1320 is unknown."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Scéna ukazuje škrabku na dřevěném rámci a kůži na sušení; jde o naši rekonstrukci (R) podle obecných středověkých postupů, ne o doloženou dílnu. Rám a kostěná škrabka jsou z doby bronzové jako dočasná náhrada; železný nůž z MED-IRONKIT-001 se v této scéně neukazuje.",
+      "en": "The scene shows a scraper on a wooden frame and a hide drying; this is our reconstruction (R) after general medieval practices, not an attested workshop. The frame and bone scraper are Bronze Age stand-ins; the iron knife from MED-IRONKIT-001 is not shown in this scene."
+    },
+    "unknown": [
+      {
+        "cs": "Jak se kůže činila (tříslem, tukem, močůvkou).",
+        "en": "How the hide was tanned (bark, fat, urine)."
+      },
+      {
+        "cs": "Kdo kůži zpracovával.",
+        "en": "Who worked the hide."
+      },
+      {
+        "cs": "Kde dílna stála.",
+        "en": "Where the workshop stood."
+      }
+    ],
+    "sources": [
+      "Hošek 2006, Památky archeologické 97, pp. 266, 293, 300–302",
+      "Štefan et al. 2020, Archeologické rozhledy 72, p. 131",
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), p. 10",
+      "HIDE-001 PROVENANCE.md"
+    ]
+  }
+}

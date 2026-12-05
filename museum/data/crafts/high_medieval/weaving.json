@@ -1,0 +1,131 @@
+{
+  "id": "weaving",
+  "schema": 2,
+  "name": {
+    "cs": "Tkaní",
+    "en": "Weaving"
+  },
+  "skin": "WEAVE-001/person_weaving",
+  "block": {
+    "enter": "weave_enter",
+    "cycle": [
+      [
+        "weave_pass",
+        null
+      ],
+      [
+        "weave_beat",
+        null
+      ],
+      [
+        "weave_shed_change",
+        null
+      ],
+      [
+        "weave_pass",
+        null
+      ],
+      [
+        "weave_beat",
+        null
+      ],
+      [
+        "weave_shed_change",
+        null
+      ]
+    ],
+    "exit": "weave_exit"
+  },
+  "props": [
+    {
+      "id": "loom",
+      "asset": "LOOM-001/loom_weaving_base_up",
+      "place": {
+        "station": "weaver_origin"
+      }
+    },
+    {
+      "id": "bobbin",
+      "asset": "WEAVE-001/weft_bobbin",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "bobbin_hold_L",
+          "clip": "weave_pass",
+          "to": 1.5
+        },
+        {
+          "node": "bobbin_hold_R",
+          "clip": "weave_pass",
+          "from": 1.5,
+          "to": 2.7
+        },
+        {
+          "node": "bobbin_hold_L",
+          "clip": "weave_pass",
+          "from": 2.7
+        }
+      ]
+    },
+    {
+      "id": "beater",
+      "asset": "WEAVE-001/sword_beater",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "beater_hold",
+          "clip": "weave_beat"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Vodorovný stav je doložen v Semonicích na počátku 14. století; našly se železné rozpínky. Je to nejstarší doklad v Čechách.",
+          "en": "A horizontal loom is attested at Semonice in the early 14th century; iron tensioners were found. It is the earliest evidence in Bohemia."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Žádný středověký obraz tkalcovského stavu z Čech není; podobu stavu známe jen z nálezů a nepřímých dokladů.",
+          "en": "No medieval image of a Bohemian loom survives; the form is known only from finds and indirect evidence."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Svislý stav v domácnosti předpokládá Březinová 2007; její práci jsme četli jen přes recenzi, proto je tvrzení označeno jako neověřené.",
+          "en": "A vertical loom in the household is assumed by Březinová 2007; her work was read only through a review, so the claim is marked unverified."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Scéna ukazuje svislý stav jako výchozí (R); vodorovný stav je volitelná varianta. Tkaní útku a přirážení mečem jsou převzaty z rekonstrukce doby bronzové v tomto muzeu.",
+      "en": "The scene shows the vertical loom as the default (R); the horizontal loom is an optional variant. Passing the weft and beating it with a sword beater are taken from this museum's Bronze Age reconstruction."
+    },
+    "unknown": [
+      {
+        "cs": "Jaký stav stál v tomto domě.",
+        "en": "Which loom stood in this house."
+      },
+      {
+        "cs": "Šířka a délka tkaniny.",
+        "en": "The width and length of the cloth."
+      },
+      {
+        "cs": "Kdo tkal a zda se tkalo na prodej.",
+        "en": "Who wove and whether cloth was made for sale."
+      }
+    ],
+    "sources": [
+      "Brych 2009, Archeologické rozhledy 61, pp. 673–675, 677, 681",
+      "Blažková-Dubská 2008, Archeologické rozhledy 60, pp. 164–165 (review; unverified)",
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), p. 10"
+    ]
+  }
+}

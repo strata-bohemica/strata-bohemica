@@ -1,0 +1,99 @@
+{
+  "id": "ploughing",
+  "schema": 2,
+  "name": {
+    "cs": "Orba",
+    "en": "Ploughing"
+  },
+  "skin": "ARD-001/person_ploughing",
+  "block": {
+    "cycle": [
+      [
+        "plough_walk",
+        null
+      ]
+    ]
+  },
+  "props": [
+    {
+      "id": "ard",
+      "asset": "ARD-001/ard",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "stilt_hold",
+          "clip": "plough_enter"
+        },
+        {
+          "node": "stilt_hold",
+          "clip": "plough_walk"
+        },
+        {
+          "node": "stilt_hold",
+          "clip": "plough_exit"
+        }
+      ]
+    },
+    {
+      "id": "yoke",
+      "asset": "ARD-001/yoke_pair",
+      "place": {
+        "hitch": {
+          "on": "prop:ard",
+          "node": "yoke_hitch",
+          "own": "beam_hitch"
+        }
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pravidelná náves a pásy polí jsou doloženy povrchovým průzkumem Horní Lhotky; pole měla pásy 25–40 × 200–400 m a stupně až 1,2 m.",
+          "en": "The regular common and field strips are attested by surface survey at Horní Lhotka; the strips were 25–40 × 200–400 m with steps up to 1.2 m."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Železné nástroje (kosa, sekery, srpy) jsou doloženy v Semonicích na počátku 14. století; pluh se v písemných pramenech objevuje později (Březová Lhota, inventář 1606).",
+          "en": "Iron tools (scythe, axes, sickles) are attested at Semonice in the early 14th century; the plough appears in written sources later (Březová Lhota, 1606 inventory)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Typ pluhu (kolový s radlicí a odkrojkem, nebo rádlo) a spřežení (kůň, nebo vůl) pro vesnici kolem 1320 v přečtených pramenech doloženy nejsou. Scéna proto ukazuje rádlo z doby bronzové jako chudší náhradu; kolový pluh je naše rekonstrukce (R).",
+          "en": "The type of plough (wheeled with share and coulter, or ard) and the team (horse or ox) are not attested for a village around 1320 in the sources read. The scene therefore shows the Bronze Age ard as a poorer substitute; the wheeled plough is our reconstruction (R)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Kolový pluh s železnou radlicí a odkrojkem a spřežení koně nebo vola jsou naše volba (R) podle obrazových komparátorů (Velislavova bible, fol. 185r; datace L) a podle pozdějšího inventáře. Pohyb po pásu a obracení na souvrati jsou rekonstrukce. V této scéně oráč stojí na dvoře a animace šlape na místě; pás pole a spřežení se do dat MED vsi ještě nepřipojily (SB-174).",
+      "en": "The wheeled plough with an iron share and coulter, and a horse or ox team, are our choice (R) after image comparators (Velislavova Bible, fol. 185r; dating L) and a later inventory. The movement along the strip and the turn at the headland are reconstructions. In this scene the plougher stands in the yard and the animation walks in place; the field strip and the team are not yet wired into the MED village data (SB-174)."
+    },
+    "unknown": [
+      {
+        "cs": "Kdo oral a zda měl každý dvůr vlastní pluh.",
+        "en": "Who ploughed and whether each farm had its own plough."
+      },
+      {
+        "cs": "Zda se v této vsi oralo každý rok, nebo v trojpolním střídání; to pro rok 1320 v přečtených pramenech doloženo není.",
+        "en": "Whether the village ploughed every year or in a three-field rotation; this is not attested for 1320 in the sources read."
+      },
+      {
+        "cs": "Podoba dřevěné konstrukce pluhu a jha.",
+        "en": "The form of the wooden plough and yoke."
+      }
+    ],
+    "sources": [
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), pp. 9–10",
+      "Šulista–Preusz 2022, Březová Lhota 1320/1338, rp. 2–3",
+      "Hošek 2006, Památky archeologické 97, pp. 266, 293, 300–302",
+      "Velislavova bible, fol. 185r (image comparator; dating L)"
+    ]
+  }
+}
