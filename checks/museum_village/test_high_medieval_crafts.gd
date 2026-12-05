@@ -4,6 +4,7 @@ extends SceneTree
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Schema = preload("res://museum/core/schema.gd")
+const Card = preload("res://museum/core/card.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const VillageView = preload("res://museum/view/village_view.gd")
 const DIR := "res://museum/data/crafts/high_medieval/"
@@ -19,6 +20,21 @@ func _initialize() -> void:
 	for id in all.occupied:
 		used[str(all.occupied[id].craft.id)] = true
 	t.eq(used.keys().size(), CRAFTS.size(), "the eight cards are the eight crafts")
+	# the MED epoch exhibits the iron axe (SB-169): a registered, bilingual find card on an existing model
+	var exhibits: Array = all.period.get("exhibits", [])
+	t.eq(exhibits, ["med-iron-axe"], "the MED epoch registers its iron-axe exhibit")
+	var ex = Schema.load_json("res://museum/data/exhibits/med-iron-axe.json")
+	t.ok(ex is Dictionary, "the iron-axe exhibit reads")
+	t.eq(str(ex.get("id", "")), "med-iron-axe", "the exhibit file names itself")
+	t.ok(ex.get("card", {}).has("evidence") and ex.card.sources.size() >= 2 and ex.card.unknown.size() >= 1, "the exhibit cites sources and says what is unknown")
+	for lang in ["cs", "en"]:
+		var built := Card.build_exhibit(ex, lang)
+		t.ok(built.title != "" and built.craft != "", "%s: the exhibit builds its bilingual card" % lang)
+		var ev: Array = built.sections[0].items
+		t.eq(ev.size(), ex.card.evidence.size(), "%s: the exhibit keeps its evidence" % lang)
+	# the exhibited model exists in the catalogue (an existing model, not a new one)
+	t.ok(Catalogue.has_model("MED-IRONKIT-001/axe_felling"), "the exhibited axe model is in the catalogue")
+	t.ok(ResourceLoader.exists(Catalogue.path("MED-IRONKIT-001/axe_felling")), "the exhibited axe model imports")
 	for name in CRAFTS:
 		var path: String = DIR + str(name) + ".json"
 		var d = Schema.load_json(path)
