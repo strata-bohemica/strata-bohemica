@@ -1,6 +1,6 @@
 extends SceneTree
-## SB-168: the eight MED homesteads on their own (the epoch is not registered yet; the craft cards come in
-## SB-169). Every homestead is checked structurally against the house adapter: the models exist, the bed stands
+## SB-168: the eight MED homesteads on their own (the epoch is registered; the craft cards come in SB-169).
+## Every homestead is checked structurally against the house adapter: the models exist, the bed stands
 ## inside the living room and the sleeper walks to the door without crossing it, and every animal cycle divides
 ## the day. The full VillageLoader path is deliberately not used here, because it would need the SB-169 crafts.
 const T = preload("res://checks/museum_village/t.gd")
