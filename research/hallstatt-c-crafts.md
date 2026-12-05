@@ -24,7 +24,7 @@ vesnice epochy 2 je hypotetická jihočeská vesnice stupně Ha C. Strany jsou t
 
 - (E) Domácké tkaní bylo v době halštatské zcela běžné a provozované všude. Venclová (ed.) 2008, s. 37–38.
 - (E) Tkalcovský stav byl svislý a od doby bronzové se používala tvarově totožná hliněná závaží. Venclová (ed.) 2008, s. 37–38.
-- (E) Závaží bývají jehlancovitá s vodorovným otvorem. Venclová (ed.) 2008, s. 37–38.
+- (E) Závaží bývají jehlancovitá s vodorovným otvorem. Venclová (ed.) 2008, s. 37–38, 73.
 
 ## 4. Zpracování dřeva
 
