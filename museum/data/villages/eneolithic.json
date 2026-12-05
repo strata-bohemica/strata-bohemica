@@ -442,7 +442,46 @@
     -52.8,
     25.0
   ],
-  "sites": {},
+  "sites": {
+    "1": {
+      "start": [
+        31.0,
+        -23.0
+      ],
+      "dir": [
+        0.0,
+        1.0
+      ],
+      "length": 14.0,
+      "commute": [
+        [
+          8.0,
+          12.0
+        ],
+        [
+          8.0,
+          -4.0
+        ],
+        [
+          10.0,
+          -12.0
+        ],
+        [
+          18.0,
+          -18.0
+        ],
+        [
+          26.0,
+          -22.0
+        ],
+        [
+          31.0,
+          -23.0
+        ]
+      ],
+      "note": "F: the plough line in the eastern field (A1-A4); the commute leaves the acropolis through the gate and follows a direct footpath, not a surveyed road."
+    }
+  },
   "trees": [
     {
       "kind": "oak_summer",

@@ -27,6 +27,7 @@ EXPECTED_PARTIAL = {
     'ENE-HUNT-001': ['person_butcher', 'person_pole_carry', 'deer_carcass_pole', 'boar_carcass', 'meat_rack'],
     'ENE-WORKSHOP-001': ['stone_spot_idle', 'stone_spot_working', 'debris_spilite'],
     'ENE-HERD-001': ['pigpen_hurdle', 'person_herd', 'herd_props'],
+    'ENE-FIRING-001': ['firing_props', 'oven_loaded', 'sherd_band_states', 'person_firing'],
     'FENCE-001': ['pen_demo', 'gate_hurdle_closed', 'gate_hurdle_open'],
     'LAND-003': ['barrow_long_fresh', 'barrow_long_grassed', 'barrow_long_eroded', 'ditch_corner_open', 'ditch_corner_silting', 'ditch_corner_silted',
                  'ditch_entrance_gap_open', 'ditch_entrance_gap_silting', 'ditch_entrance_gap_silted', 'ditch_segment_open', 'ditch_segment_silting',
@@ -69,7 +70,7 @@ class EneImport(unittest.TestCase):
                     self.assertEqual(len(got), EXPECTED_WHOLE[aid], got)
         ene = [a for a in manifest_ids() if a.startswith('ENE-')]
         self.assertEqual(sorted(ene), sorted(a for a in IMPORTED if a.startswith('ENE-')), 'an ENE asset outside the selection')
-        self.assertEqual(sum(len(CATALOGUE[a]['models']) for a in ene), 100)
+        self.assertEqual(sum(len(CATALOGUE[a]['models']) for a in ene), 104)
 
     def test_every_model_file_is_present(self):
         for aid in IMPORTED:

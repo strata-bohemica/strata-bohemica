@@ -1,0 +1,35 @@
+{
+  "id": "hs-02",
+  "schema": 2,
+  "craft": "pottery",
+  "name": {
+    "cs": "Hrnčířka",
+    "en": "The potter"
+  },
+  "house": {
+    "model": "ENE-HOUSE-001/sunken_2room"
+  },
+  "workplace": {
+    "pos": [
+      4.2,
+      0.0,
+      0.8
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -1.1,
+      -0.5,
+      -1.63
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for an Eneolithic house (H7). The bed stands on the floor at the model's sleep_spot_1 anchor, its access side towards +Z and the entry, so the walk to entry_inside does not cross it."
+  },
+  "walker": "ENE-PERSON-001/person_ene_b",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.01,
+  "animals": [],
+  "note": "ENE epoch, homestead hs-02 (house 2, acropolis): pottery and firing (K1-K3, P3). The two-room sunken house carries the oven mouth anchor; the outdoor firing place, the vessels and the bed are our choice (F). The firing pose comes from ENE-FIRING-001's twig_feed_loop (SB-209 keeps its measured contacts); no claim of actual settlement at a specific site."
+}

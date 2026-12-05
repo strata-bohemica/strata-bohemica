@@ -1,0 +1,1588 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ENE-FIRING-001",
+ "revision": "r001",
+ "status": "draft",
+ "title": "Firing pots at an outdoor dome oven: loaded oven state, three sherd-band growth states, firing tools, potter clips",
+ "brief": "art/briefs/eneolithic-batch2/ENE-FIRING-001.md",
+ "author": "GitHub Copilot CLI (autonomous run)",
+ "actual_agent_model": "claude-opus-5.5 (GitHub Copilot CLI 1.0.108-1)",
+ "tools": [
+  "Blender 5.2.3 LTS -b --factory-startup (generators source/gen_kit_firing.py, source/gen_person_firing.py; glTF exporter Khronos glTF Blender I/O v5.2.41; checks verify_reimport.py, contact_check.py, footprint_check.py, ground_check.py)",
+  "Python 3 (source/inspect_glb.py, source/parity_person.py: raw GLB parsing)",
+  "Godot 4.5.1-stable (headless import + firing_check.gd; GPU captures firing_shots.gd: gl_compatibility / OpenGL 4.1 Metal on Apple M1 Pro, wireframe stills forward_plus / Metal)",
+  "ffmpeg (MP4/GIF from Godot frames)",
+  "Pillow (preview contact sheets only)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z (oven mouth faces +Z as in ENE-PIT-001; character front +Z)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "historical_acceptance": "not implied; technical completion and historical acceptance are separate manager decisions",
+ "physical_dimensions_m": null,
+ "preview_label": "Firing at an outdoor oven — after the Čertovka sherd band; the method is a reconstruction",
+ "models": [
+  {
+   "file": "models/firing_props.glb",
+   "sha256": "f2791a346cb44448d492bf412cb8a0ec30ae17147b58ccab462325826615b141",
+   "bytes": 660188,
+   "content": "fire_paddle, hook_stick, fuel_twigs, ember_rake, MouthStone, each with grip (+ secondary grips / tips)",
+   "triangles": 288,
+   "triangles_godot": 288,
+   "triangles_per_mesh": {
+    "ember_rake_mesh": 84,
+    "fire_paddle_mesh": 48,
+    "fuel_twigs_mesh": 72,
+    "hook_stick_mesh": 44,
+    "MouthStone_mesh": 40
+   },
+   "budget_tris": 600,
+   "within_budget": true,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "ENEPIT_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.86,
+    "height": 0.1874,
+    "depth": 1.5791,
+    "min": [
+     -0.06,
+     -0.0744,
+     -0.175
+    ],
+    "max": [
+     1.8,
+     0.113,
+     1.4041
+    ]
+   },
+   "root_nodes": [
+    "ember_rake",
+    "fire_paddle",
+    "fuel_twigs",
+    "hook_stick",
+    "MouthStone"
+   ],
+   "root_transform": "identity",
+   "model_front": "+Z",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "ember_rake/grip": {
+     "pos_world": [
+      0.69158,
+      0.0048,
+      0.08
+     ],
+     "rot_world_xyzw": [
+      -0.07807,
+      -0.23626,
+      0.937179,
+      0.244505
+     ]
+    },
+    "ember_rake/grip_secondary": {
+     "pos_world": [
+      0.7,
+      0.00861,
+      0.36
+     ],
+     "rot_world_xyzw": [
+      -0.185769,
+      0.185769,
+      -0.682268,
+      0.682268
+     ]
+    },
+    "ember_rake/rake_tip": {
+     "pos_world": [
+      0.7,
+      -0.035,
+      1.39
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "ember_rake": {
+     "pos_world": [
+      0.7,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "fire_paddle/blade_seat": {
+     "pos_world": [
+      0.0,
+      0.06098,
+      1.05948
+     ],
+     "rot_world_xyzw": [
+      -0.21644,
+      0.0,
+      0.0,
+      0.976296
+     ]
+    },
+    "fire_paddle/blade_tip": {
+     "pos_world": [
+      0.0,
+      0.10565,
+      1.17658
+     ],
+     "rot_world_xyzw": [
+      -0.21644,
+      0.0,
+      0.0,
+      0.976296
+     ]
+    },
+    "fire_paddle/grip": {
+     "pos_world": [
+      -0.00767,
+      0.00228,
+      0.12
+     ],
+     "rot_world_xyzw": [
+      -0.041005,
+      -0.054191,
+      0.98754,
+      0.141939
+     ]
+    },
+    "fire_paddle/grip_secondary": {
+     "pos_world": [
+      0.0,
+      0.008,
+      0.42
+     ],
+     "rot_world_xyzw": [
+      -0.185769,
+      0.185769,
+      -0.682268,
+      0.682268
+     ]
+    },
+    "fire_paddle": {
+     "pos_world": [
+      0,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "fuel_twigs/bundle_tip": {
+     "pos_world": [
+      1.05,
+      0.0,
+      0.8
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "fuel_twigs/grip": {
+     "pos_world": [
+      1.08951,
+      0.01425,
+      0.4
+     ],
+     "rot_world_xyzw": [
+      -0.15022,
+      0.933215,
+      -0.313034,
+      0.092481
+     ]
+    },
+    "fuel_twigs": {
+     "pos_world": [
+      1.05,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hook_stick/grip": {
+     "pos_world": [
+      0.3444,
+      0.00167,
+      0.4
+     ],
+     "rot_world_xyzw": [
+      -0.041005,
+      -0.054191,
+      0.98754,
+      0.141939
+     ]
+    },
+    "hook_stick/grip_secondary": {
+     "pos_world": [
+      0.35,
+      0.00504,
+      0.68
+     ],
+     "rot_world_xyzw": [
+      -0.185769,
+      0.185769,
+      -0.682268,
+      0.682268
+     ]
+    },
+    "hook_stick/hook_tip": {
+     "pos_world": [
+      0.35,
+      -0.024,
+      1.218
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hook_stick/stick_tip": {
+     "pos_world": [
+      0.35,
+      0.0,
+      1.3
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hook_stick": {
+     "pos_world": [
+      0.35,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "MouthStone/grip": {
+     "pos_world": [
+      1.817,
+      0.025,
+      -0.03
+     ],
+     "rot_world_xyzw": [
+      -0.262717,
+      0.0,
+      0.0,
+      0.964873
+     ]
+    },
+    "MouthStone/grip_secondary": {
+     "pos_world": [
+      1.383,
+      0.025,
+      -0.03
+     ],
+     "rot_world_xyzw": [
+      -0.262717,
+      0.0,
+      0.0,
+      0.964873
+     ]
+    },
+    "MouthStone/stone_foot": {
+     "pos_world": [
+      1.6,
+      0.0,
+      0.275
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "MouthStone": {
+     "pos_world": [
+      1.6,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "physical_dimensions_m": null
+  },
+  {
+   "file": "models/oven_loaded.glb",
+   "sha256": "671feb13634c988b2dd93850e62ce87c0c40454213edfdfabb472cc3231dafba",
+   "bytes": 674604,
+   "content": "State_Loaded: oven_dome_cold geometry (ENE-PIT-001 r001 generator, unchanged outside) with the mouth band cut away 0.05 m on the inside, three ENE-POTTERY-001 vessels inside (LoadedPot_1..3 = low-poly lathe proxies of ENE-POTTERY-001 jug_strap, cup_raised_handle, jug_lunata_small, profiles sampled from those GLBs, at pot_slot_1..3), embers raked to the back, MouthStone leaning on the mouth with a bottom gap",
+   "triangles": 962,
+   "triangles_godot": 962,
+   "triangles_per_mesh": {
+    "AshBed": 10,
+    "Embers": 8,
+    "LoadedPot_1": 56,
+    "LoadedPot_2": 44,
+    "LoadedPot_3": 68,
+    "MouthStone": 40,
+    "oven_loaded_mesh": 736
+   },
+   "budget_tris": 1000,
+   "within_budget": true,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "ENEPIT_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "ENEPIT_glow",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 1.0,
+    "depth": 2.9,
+    "min": [
+     -1.45,
+     -0.25,
+     -1.45
+    ],
+    "max": [
+     1.45,
+     0.75,
+     1.45
+    ]
+   },
+   "root_nodes": [
+    "State_Loaded"
+   ],
+   "root_transform": "identity",
+   "model_front": "+Z",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "State_Loaded/band_impact": {
+     "pos_world": [
+      0.1795,
+      0.006,
+      1.2557
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Loaded/band_throw_spot": {
+     "pos_world": [
+      1.0544,
+      0.009,
+      0.2942
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Loaded/cool_spot_1": {
+     "pos_world": [
+      0.6658,
+      0.0066,
+      0.9541
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.017452,
+      0.0,
+      0.999848
+     ]
+    },
+    "State_Loaded/cool_spot_2": {
+     "pos_world": [
+      0.7635,
+      0.0121,
+      0.6543
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.190809,
+      0.0,
+      0.981627
+     ]
+    },
+    "State_Loaded/cool_spot_3": {
+     "pos_world": [
+      0.7612,
+      0.0161,
+      0.3228
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.390731,
+      0.0,
+      0.920505
+     ]
+    },
+    "State_Loaded/fuel_spot": {
+     "pos_world": [
+      0.98,
+      0.0117,
+      -0.3
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.707107,
+      0.0,
+      0.707107
+     ]
+    },
+    "State_Loaded/kneel_mouth": {
+     "pos_world": [
+      0.0,
+      0.0047,
+      1.2
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "State_Loaded/label_anchor": {
+     "pos_world": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Loaded/load_spot_1": {
+     "pos_world": [
+      -0.2766,
+      0.0054,
+      1.1412
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.978148,
+      0.0,
+      0.207912
+     ]
+    },
+    "State_Loaded/load_spot_2": {
+     "pos_world": [
+      0.0,
+      0.0047,
+      1.2
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "State_Loaded/load_spot_3": {
+     "pos_world": [
+      0.2766,
+      0.0054,
+      1.1412
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.978148,
+      0.0,
+      0.207912
+     ]
+    },
+    "State_Loaded/mouth_stone_seat": {
+     "pos_world": [
+      0.0,
+      0.28043,
+      0.54454
+     ],
+     "rot_world_xyzw": [
+      0.615661,
+      0.0,
+      0.0,
+      0.788011
+     ]
+    },
+    "State_Loaded/oven_center": {
+     "pos_world": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Loaded/oven_mouth": {
+     "pos_world": [
+      0.0,
+      0.15,
+      0.6
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Loaded/pot_slot_1": {
+     "pos_world": [
+      0.16737,
+      -0.06,
+      0.14408
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.544639,
+      0.0,
+      0.838671
+     ]
+    },
+    "State_Loaded/pot_slot_2": {
+     "pos_world": [
+      0.0,
+      -0.06,
+      0.1315
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.707107,
+      0.0,
+      0.707107
+     ]
+    },
+    "State_Loaded/pot_slot_3": {
+     "pos_world": [
+      -0.1633,
+      -0.06,
+      0.15321
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.838671,
+      0.0,
+      0.544639
+     ]
+    },
+    "State_Loaded/pot_spot_1": {
+     "pos_world": [
+      -0.64,
+      0.0113,
+      0.8
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Loaded/pot_spot_2": {
+     "pos_world": [
+      0.64,
+      0.0114,
+      0.8
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Loaded/pot_spot_3": {
+     "pos_world": [
+      -0.94,
+      0.0132,
+      0.25
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Loaded/pot_wait_1": {
+     "pos_world": [
+      0.733,
+      0.0076,
+      0.8586
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.224951,
+      0.0,
+      0.97437
+     ]
+    },
+    "State_Loaded/pot_wait_2": {
+     "pos_world": [
+      0.7926,
+      0.0135,
+      0.5488
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.422618,
+      0.0,
+      0.906308
+     ]
+    },
+    "State_Loaded/pot_wait_3": {
+     "pos_world": [
+      0.7394,
+      0.0145,
+      0.2114
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.601815,
+      0.0,
+      0.798635
+     ]
+    },
+    "State_Loaded/stoker_spot": {
+     "pos_world": [
+      0.0,
+      0.0073,
+      1.14
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "State_Loaded/stone_rest_spot": {
+     "pos_world": [
+      -0.36,
+      0.01695,
+      0.81
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.300706,
+      0.0,
+      0.953717
+     ]
+    },
+    "State_Loaded/stone_stand_spot": {
+     "pos_world": [
+      0.0,
+      0.0137,
+      0.94
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "State_Loaded": {
+     "pos_world": [
+      0,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "physical_dimensions_m": null
+  },
+  {
+   "file": "models/person_firing.glb",
+   "sha256": "36296027a7636a6aa85d4ac57a58a666ee8a0d6a70f324592d4746e8a7c1e5d1",
+   "bytes": 1866836,
+   "content": "ENE-PERSON-001 r001 person_ene_a body (byte-identical vertex/skin data, checks/parity_person_ene_a.json) + firing clips, props under hand.R_prop / hand.L_prop",
+   "triangles": 2578,
+   "triangles_godot": 2578,
+   "triangles_per_mesh": {
+    "PERSON_body": 2370,
+    "prop_fuel_twigs": 44,
+    "prop_ember_rake": 76,
+    "prop_fire_paddle": 44,
+    "prop_hook_stick": 36,
+    "prop_twig": 8
+   },
+   "budget_tris": null,
+   "within_budget": null,
+   "materials": 3,
+   "material_inventory": [
+    {
+     "name": "body",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "garment",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    },
+    {
+     "name": "ENEPIT_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "mime": "image/png",
+     "size": [
+      256,
+      256
+     ],
+     "embedded": true
+    },
+    {
+     "name": "enepit_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.6833,
+    "height": 1.8784,
+    "depth": 1.1225,
+    "min": [
+     -0.3225,
+     0.0,
+     -0.3258
+    ],
+    "max": [
+     0.3608,
+     1.8784,
+     0.7968
+    ]
+   },
+   "root_nodes": [
+    "PERSON_rig"
+   ],
+   "root_transform": "identity",
+   "model_front": "+Z",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "hand.L/hand.L_prop": {
+     "pos_world": [
+      0.24685,
+      0.78445,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0.084094,
+      -0.961201,
+      -0.261717,
+      0.022897
+     ]
+    },
+    "forearm.L/wrist_ornament.L": {
+     "pos_world": [
+      0.2563,
+      0.88055,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.0,
+      -0.996195,
+      0.087156
+     ]
+    },
+    "hand.R/carry_anchor": {
+     "pos_world": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ],
+     "rot_world_xyzw": [
+      -0.998028,
+      0.036115,
+      -0.001857,
+      0.051309
+     ]
+    },
+    "hand.R/hand.R_prop": {
+     "pos_world": [
+      -0.24685,
+      0.78445,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0.022897,
+      0.261717,
+      0.961201,
+      0.084094
+     ]
+    },
+    "forearm.R/wrist_ornament.R": {
+     "pos_world": [
+      -0.2563,
+      0.88055,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.996195,
+      0.087156
+     ]
+    },
+    "neck/neck_ornament": {
+     "pos_world": [
+      0.0,
+      1.47,
+      0.003
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "chest/back_carry": {
+     "pos_world": [
+      -0.0,
+      1.25,
+      -0.12733
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "chest/chest_fastener": {
+     "pos_world": [
+      0.0,
+      1.33,
+      0.12057
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "pelvis/belt_front": {
+     "pos_world": [
+      0.0,
+      1.027,
+      0.138
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "pelvis/belt_side.L": {
+     "pos_world": [
+      0.17916,
+      1.027,
+      -0.01966
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "pelvis/belt_side.R": {
+     "pos_world": [
+      -0.17916,
+      1.027,
+      -0.01966
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "PERSON_rig": {
+     "pos_world": [
+      0,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "carry_walk",
+     "duration_s": 1,
+     "keys": 31,
+     "loop": "LOOP_LINEAR"
+    },
+    {
+     "name": "ember_push_back",
+     "duration_s": 3,
+     "keys": 91,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "failure_throw",
+     "duration_s": 2.5,
+     "keys": 76,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2,
+     "keys": 61,
+     "loop": "LOOP_LINEAR"
+    },
+    {
+     "name": "mouth_stone_lift",
+     "duration_s": 2,
+     "keys": 61,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "mouth_stone_set",
+     "duration_s": 2,
+     "keys": 61,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "pot_hook_out",
+     "duration_s": 4,
+     "keys": 121,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "pot_paddle_in",
+     "duration_s": 3.5,
+     "keys": 106,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "rest",
+     "duration_s": 2,
+     "keys": 61,
+     "loop": "LOOP_LINEAR"
+    },
+    {
+     "name": "twig_feed_enter",
+     "duration_s": 1.5,
+     "keys": 46,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "twig_feed_exit",
+     "duration_s": 1.5,
+     "keys": 46,
+     "loop": "LOOP_NONE"
+    },
+    {
+     "name": "twig_feed_loop",
+     "duration_s": 3,
+     "keys": 91,
+     "loop": "LOOP_LINEAR"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1,
+     "keys": 31,
+     "loop": "LOOP_LINEAR"
+    },
+    {
+     "name": "work",
+     "duration_s": 2,
+     "keys": 61,
+     "loop": "LOOP_LINEAR"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "physical_dimensions_m": null,
+   "body_triangles": 2370,
+   "prop_triangles": 208,
+   "prop_budget": 250,
+   "props_within_budget": true,
+   "skeleton": {
+    "joints": 23,
+    "new_bones": 0,
+    "carry_anchor": "unchanged (ENE-PERSON-001)"
+   },
+   "clip_metadata": "source/clip_events.json (contact windows, transfer/swap frames, per-frame vessel/MouthStone TRS)"
+  },
+  {
+   "file": "models/sherd_band_states.glb",
+   "sha256": "1c1c6411aec330828a9e4b6120e6ef3d76501a24cc05c8acec6100908c922d23",
+   "bytes": 702000,
+   "content": "State_Band_s1 (1.5 m) / State_Band_s2 (3.5 m) / State_Band_s3 (6 m, footprint of ENE-PIT-001 oven_firing_spill) - mutually exclusive",
+   "triangles": 921,
+   "triangles_godot": 921,
+   "triangles_per_mesh": {
+    "band_s1_mesh": 144,
+    "band_s2_mesh": 277,
+    "band_s3_mesh": 500
+   },
+   "budget_tris": null,
+   "within_budget": null,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "ENEPIT_kit",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE"
+    }
+   ],
+   "textures": [
+    {
+     "name": "enepit_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 2.176,
+    "height": 0.037,
+    "depth": 6.0,
+    "min": [
+     -1.1448,
+     -0.0106,
+     0.95
+    ],
+    "max": [
+     1.0312,
+     0.0264,
+     6.95
+    ]
+   },
+   "root_nodes": [
+    "State_Band_s1",
+    "State_Band_s2",
+    "State_Band_s3"
+   ],
+   "root_transform": "identity",
+   "model_front": "+Z",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "State_Band_s1/band_impact": {
+     "pos_world": [
+      0.1795,
+      0.006,
+      1.2557
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Band_s1/band_throw_spot": {
+     "pos_world": [
+      1.0544,
+      0.009,
+      0.2942
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Band_s1/label_anchor": {
+     "pos_world": [
+      0.0,
+      1.6,
+      1.7
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s1/oven_origin": {
+     "pos_world": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s1/spill_end": {
+     "pos_world": [
+      0.1102,
+      0.006,
+      2.45
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s1/spill_start": {
+     "pos_world": [
+      0.1683,
+      0.006,
+      0.95
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s1": {
+     "pos_world": [
+      0,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s2/band_impact": {
+     "pos_world": [
+      0.1795,
+      0.006,
+      1.2557
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Band_s2/band_throw_spot": {
+     "pos_world": [
+      1.0544,
+      0.009,
+      0.2942
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Band_s2/label_anchor": {
+     "pos_world": [
+      0.0,
+      1.6,
+      2.7
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s2/oven_origin": {
+     "pos_world": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s2/spill_end": {
+     "pos_world": [
+      -0.1553,
+      0.006,
+      4.45
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s2/spill_start": {
+     "pos_world": [
+      0.1683,
+      0.006,
+      0.95
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s2": {
+     "pos_world": [
+      0,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s3/band_impact": {
+     "pos_world": [
+      0.1795,
+      0.006,
+      1.2557
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Band_s3/band_throw_spot": {
+     "pos_world": [
+      1.0544,
+      0.009,
+      0.2942
+     ],
+     "rot_world_xyzw": [
+      0.0,
+      -0.360811,
+      0.0,
+      0.932639
+     ]
+    },
+    "State_Band_s3/label_anchor": {
+     "pos_world": [
+      0.0,
+      1.6,
+      3.95
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s3/oven_origin": {
+     "pos_world": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s3/spill_end": {
+     "pos_world": [
+      0.0044,
+      0.006,
+      6.95
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s3/spill_start": {
+     "pos_world": [
+      0.1683,
+      0.006,
+      0.95
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "State_Band_s3": {
+     "pos_world": [
+      0,
+      0,
+      0
+     ],
+     "rot_world_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "physical_dimensions_m": null,
+   "states": {
+    "State_Band_s1": {
+     "triangles": 144,
+     "budget_tris": 300,
+     "within_budget": true,
+     "length_m": 1.5
+    },
+    "State_Band_s2": {
+     "triangles": 277,
+     "budget_tris": 450,
+     "within_budget": true,
+     "length_m": 3.5
+    },
+    "State_Band_s3": {
+     "triangles": 500,
+     "budget_tris": 600,
+     "within_budget": true,
+     "length_m": 6.0,
+     "footprint_vs_oven_firing_spill": "max top-view offset state->spill 0.0 m (checks/band_s3_vs_spill.json)"
+    }
+   }
+  }
+ ],
+ "kit_unique_materials": [
+  "ENEPIT_glow",
+  "ENEPIT_kit",
+  "body",
+  "garment"
+ ],
+ "kit_unique_textures": [
+  "enepit_atlas (1024x1024 PNG, ENE-PIT-001 r001 atlas, unchanged)",
+  "palette_a (256x256 PNG, ENE-PERSON-001 r001 palette, unchanged)"
+ ],
+ "kit_totals": {
+  "glb_files": 4,
+  "triangles_all_files": 4749,
+  "extensionsUsed_any": [],
+  "doubleSided_true_any": false,
+  "alphaMode_values": [
+   "OPAQUE"
+  ]
+ },
+ "dependencies": {
+  "note": "none of these returns is merged on main at the time of this run; read-only from origin branches (commit) and instanced, never re-exported",
+  "ENE-PIT-001": "origin/art/ene-pit-001-r001 @ f6b9bb6",
+  "ENE-POTTERY-001": "origin/art/ene-pottery-001-r001 @ 2e9c45c",
+  "ENE-PERSON-001": "origin/art/ene-person-001-r001 @ 802aeed",
+  "ENE-SETTLE-001": "origin/art/ene-settle-001-r001 @ 609d0d7",
+  "ENE-HOUSE-001": "origin/art/ene-house-001-r001 @ c9d20ef"
+ },
+ "reference_ids": [
+  "ENE-S1 p. 101 (Čertovka sherd band, comparator; Denemark rock-sunk round ovens)",
+  "ENE-S1 p. 105 (ovens outside dwellings)",
+  "content/research/eneolithic/README.md §3.3, §3.11, §4, §7.1"
+ ],
+ "fixture_hashes": {
+  "art/returns/eneolithic-batch1/ENE-PIT-001/r001/models/oven_dome_cold.glb": "a85ac3db063f19f811cdeb7384526f66aee764e29c3fe03bae8c8abe01c05291",
+  "art/returns/eneolithic-batch1/ENE-PIT-001/r001/models/oven_dome_use.glb": "d371a63ae706dd15128d92e757781b816db8782a982a82002170f1b5be1d5fce",
+  "art/returns/eneolithic-batch1/ENE-PIT-001/r001/models/oven_firing_spill.glb": "9477297b6279848124be00f52d75def6b06568d2f98ad40b9a49a04f5f2b8a2d",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/jug_strap.glb": "2d7fef11bfa5d85be9b71929eccfa18bf80cccb95b25465b8876b04e22ae8945",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/cup_raised_handle.glb": "a1a81c2f9753ea6a2099013e9401bef05d2806ca3798b6e292d20c0a7820249a",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/jug_lunata_small.glb": "20305da79efe58e5d87b7d5917b4d3874c56103d9042ef606da5ece4b049abc9",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/cup_bernburg.glb": "eb9fd9cd48ae1d119911fa1e1faf7c4a5eafd224e07c03775e6789a401d3d733",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/sherds_scatter.glb": "76c7d88870e8bc74a24c12b71e13330e7725cbe1b28103d4bfd7c2a0ebb5b461",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/amphora_plain.glb": "8a562d1cb5daefba394094815d91f2c22a51013f8c3e52e39c88e87c2f7a63d1",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/amphora_2h.glb": "9c16da12d81c705f8f89786491b8988724476571f406fdcd885148cb7b5bf8a5",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/storage_roughened_medium.glb": "8866f9882701051ee42ecd28fe4074c836182d8e641281e6eb55a1beca28f2c1",
+  "art/returns/eneolithic-batch1/ENE-POTTERY-001/r001/models/storage_roughened_large.glb": "38f18b2d08bedf91baa764ff2f7e132647baa5599817c7e38518085643066914",
+  "art/returns/eneolithic-batch1/ENE-PERSON-001/r001/models/person_ene_a.glb": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+  "art/returns/eneolithic-batch1/ENE-SETTLE-001/r001/models/layout_acropolis.glb": "2063bc1e40512f11361c071300d224ea10c51bb1e05ebee367c24994549707a4",
+  "art/returns/eneolithic-batch1/ENE-HOUSE-001/r001/models/sunken_4x4.glb": "831ae26872c13f900251bff5a576096d1a30db07355d4df944f514f1d7c4400b",
+  "source/fixture_ENE-PERSON-001/person_ene_a.blend (copy shipped in this return)": "4aa14eb64f271bcb4f455e505a25ee3d446919a65f40987be1ad43b96a197171",
+  "source/fixture_ENE-PERSON-001/palette_a.png (copy shipped in this return)": "1da96de250490722fee1c4f68ea50257f958c1f5d750e12eaa6b6734259a8199",
+  "source/vendor/textures/enepit_atlas.png (copy shipped in this return)": "39ffc62361d2e72830f16bc4e12d5abb70443769e5e55aa6196c5d4d08ff604d",
+  "source/vendor/gen_kit.py (copy shipped in this return)": "cea3ac6d07431e44030a62a7c0be569dd79559276058554fd791217af1870d45",
+  "source/vendor/pit_params.py (copy shipped in this return)": "c8420089839688c3e8dff13ec32619b36cfd5fcdc6262a90a20707489364e39e",
+  "source/vendor/gen_ene_person.py (copy shipped in this return)": "8896b0dd89da9275069398b2a48b615d4ef5cb208f5db0b09b25e849a40bc4c2",
+  "source/vendor/gen_person_r002.py (copy shipped in this return)": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "that this oven type fired pottery",
+   "status": "R",
+   "note": "source: the band 'suggests' some ovens fired pottery (ENE-S1 p. 101)"
+  },
+  {
+   "part": "Čertovka band of burnt sherds, mostly ansa lunata jugs",
+   "status": "E (comparator)",
+   "note": "scaled 20 m -> 6 m as in ENE-PIT-001 oven_firing_spill; growth stages s1/s2 are R"
+  },
+  {
+   "part": "loading through the mouth, three pots per firing, paddle, hook stick, ember rake, fuel twigs, MouthStone",
+   "status": "R"
+  },
+  {
+   "part": "potter, day, which oven",
+   "status": "F"
+  },
+  {
+   "part": "excluded",
+   "status": "-",
+   "note": "no grate / perforated floor, no wheel, no storage pots in the dome, no temperature on screen"
+  }
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "resource": "ENE-PIT-001 r001 oven generator + enepit_atlas.png",
+   "use": "oven_dome_cold geometry for State_Loaded, shared atlas/material",
+   "license": "project-internal (unselected)"
+  },
+  {
+   "resource": "ENE-PERSON-001 r001 person_ene_a.blend + palette_a.png (+ PERSON-001 r002 gen_person.py solver it vendors)",
+   "use": "body, rig, fixture clips; new clips only",
+   "license": "project-internal (unselected)"
+  },
+  {
+   "resource": "ENE-POTTERY-001 r001 vessel GLBs",
+   "use": "instanced in previews and as LoadedPot proxies / item scenes",
+   "license": "project-internal (unselected)"
+  }
+ ],
+ "deviations": [
+  "oven_loaded.glb bakes three low-poly vessel proxies (LoadedPot_1..3, 168 tris) because a GLB cannot reference another GLB; the host may hide them and instance the real ENE-POTTERY-001 scenes at pot_slot_1..3 (the previews do this during the clips)",
+  "mouth_stone_set / mouth_stone_lift: fingers.L up to 7.8 cm below the apron surface for 9-10 frames while gripping the 5 cm slab at ground level (hidden by the opaque apron; checks/ground_check.json)",
+  "sole minima vs the ENE-PIT-001 apron relief -6.6 mm at idle stance on the anchors (apron relief ~1 cm above y = 0); vs the y = 0 plane all sole/knee minima >= 0",
+  "IK reach error pot_paddle_in 14.0 mm, pot_hook_out 8.7 mm (source/person_report.json)",
+  "hook_stick mesh overlaps the jug handle triangles while hooked (grip gap <= 5.5 mm)",
+  "village S1/S2 are surface houses in ENE-SETTLE-001 layout_acropolis, not ENE-HOUSE-001 types: markers left; sunken_4x4 placed at house_A1..A6",
+  "NEO-POTTERY-002 / MBA-FIRING-001 retargets not merged on main: demo uses this job's clips only"
+ ]
+}

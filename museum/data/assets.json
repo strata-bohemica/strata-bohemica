@@ -11272,6 +11272,942 @@
    }
   }
  },
+ "ENE-FIRING-001": {
+  "source": "eneolithic-batch2/ENE-FIRING-001",
+  "rev": "r001",
+  "models": {
+   "firing_props": {
+    "file": "ENE-FIRING-001/r001/models/firing_props.glb",
+    "animations": {},
+    "anchors": {
+     "ember_rake/grip": {
+      "translation": [
+       0.69158,
+       0.0048,
+       0.08
+      ],
+      "yaw_deg_about_plusY": -16.64,
+      "yaw_deg": -16.64,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "ember_rake/grip_secondary": {
+      "translation": [
+       0.7,
+       0.00861,
+       0.36
+      ],
+      "yaw_deg_about_plusY": 30.4627,
+      "yaw_deg": 30.4627,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "ember_rake/rake_tip": {
+      "translation": [
+       0.7,
+       -0.035,
+       1.39
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "ember_rake": {
+      "translation": [
+       0.7,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fire_paddle/blade_seat": {
+      "translation": [
+       0.0,
+       0.06098,
+       1.05948
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fire_paddle/blade_tip": {
+      "translation": [
+       0.0,
+       0.10565,
+       1.17658
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fire_paddle/grip": {
+      "translation": [
+       -0.00767,
+       0.00228,
+       0.12
+      ],
+      "yaw_deg_about_plusY": -5.5557,
+      "yaw_deg": -5.5557,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fire_paddle/grip_secondary": {
+      "translation": [
+       0.0,
+       0.008,
+       0.42
+      ],
+      "yaw_deg_about_plusY": 30.4627,
+      "yaw_deg": 30.4627,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fire_paddle": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fuel_twigs/bundle_tip": {
+      "translation": [
+       1.05,
+       0.0,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fuel_twigs/grip": {
+      "translation": [
+       1.08951,
+       0.01425,
+       0.4
+      ],
+      "yaw_deg_about_plusY": 161.2803,
+      "yaw_deg": 161.2803,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "fuel_twigs": {
+      "translation": [
+       1.05,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hook_stick/grip": {
+      "translation": [
+       0.3444,
+       0.00167,
+       0.4
+      ],
+      "yaw_deg_about_plusY": -5.5557,
+      "yaw_deg": -5.5557,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hook_stick/grip_secondary": {
+      "translation": [
+       0.35,
+       0.00504,
+       0.68
+      ],
+      "yaw_deg_about_plusY": 30.4627,
+      "yaw_deg": 30.4627,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hook_stick/hook_tip": {
+      "translation": [
+       0.35,
+       -0.024,
+       1.218
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hook_stick/stick_tip": {
+      "translation": [
+       0.35,
+       0.0,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hook_stick": {
+      "translation": [
+       0.35,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "MouthStone/grip": {
+      "translation": [
+       1.817,
+       0.025,
+       -0.03
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "MouthStone/grip_secondary": {
+      "translation": [
+       1.383,
+       0.025,
+       -0.03
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "MouthStone/stone_foot": {
+      "translation": [
+       1.6,
+       0.0,
+       0.275
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "MouthStone": {
+      "translation": [
+       1.6,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     }
+    }
+   },
+   "oven_loaded": {
+    "file": "ENE-FIRING-001/r001/models/oven_loaded.glb",
+    "animations": {},
+    "anchors": {
+     "State_Loaded/band_impact": {
+      "translation": [
+       0.1795,
+       0.006,
+       1.2557
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/band_throw_spot": {
+      "translation": [
+       1.0544,
+       0.009,
+       0.2942
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/cool_spot_1": {
+      "translation": [
+       0.6658,
+       0.0066,
+       0.9541
+      ],
+      "yaw_deg_about_plusY": -2.0,
+      "yaw_deg": -2.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/cool_spot_2": {
+      "translation": [
+       0.7635,
+       0.0121,
+       0.6543
+      ],
+      "yaw_deg_about_plusY": 22.0,
+      "yaw_deg": 22.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/cool_spot_3": {
+      "translation": [
+       0.7612,
+       0.0161,
+       0.3228
+      ],
+      "yaw_deg_about_plusY": 46.0,
+      "yaw_deg": 46.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/fuel_spot": {
+      "translation": [
+       0.98,
+       0.0117,
+       -0.3
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/kneel_mouth": {
+      "translation": [
+       0.0,
+       0.0047,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/load_spot_1": {
+      "translation": [
+       -0.2766,
+       0.0054,
+       1.1412
+      ],
+      "yaw_deg_about_plusY": 156.0,
+      "yaw_deg": 156.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/load_spot_2": {
+      "translation": [
+       0.0,
+       0.0047,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/load_spot_3": {
+      "translation": [
+       0.2766,
+       0.0054,
+       1.1412
+      ],
+      "yaw_deg_about_plusY": -156.0,
+      "yaw_deg": -156.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/mouth_stone_seat": {
+      "translation": [
+       0.0,
+       0.28043,
+       0.54454
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/oven_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/oven_mouth": {
+      "translation": [
+       0.0,
+       0.15,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_slot_1": {
+      "translation": [
+       0.16737,
+       -0.06,
+       0.14408
+      ],
+      "yaw_deg_about_plusY": 66.0,
+      "yaw_deg": 66.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_slot_2": {
+      "translation": [
+       0.0,
+       -0.06,
+       0.1315
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_slot_3": {
+      "translation": [
+       -0.1633,
+       -0.06,
+       0.15321
+      ],
+      "yaw_deg_about_plusY": 114.0001,
+      "yaw_deg": 114.0001,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_spot_1": {
+      "translation": [
+       -0.64,
+       0.0113,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_spot_2": {
+      "translation": [
+       0.64,
+       0.0114,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_spot_3": {
+      "translation": [
+       -0.94,
+       0.0132,
+       0.25
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_wait_1": {
+      "translation": [
+       0.733,
+       0.0076,
+       0.8586
+      ],
+      "yaw_deg_about_plusY": 26.0,
+      "yaw_deg": 26.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_wait_2": {
+      "translation": [
+       0.7926,
+       0.0135,
+       0.5488
+      ],
+      "yaw_deg_about_plusY": 50.0,
+      "yaw_deg": 50.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/pot_wait_3": {
+      "translation": [
+       0.7394,
+       0.0145,
+       0.2114
+      ],
+      "yaw_deg_about_plusY": 74.0,
+      "yaw_deg": 74.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/stoker_spot": {
+      "translation": [
+       0.0,
+       0.0073,
+       1.14
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/stone_rest_spot": {
+      "translation": [
+       -0.36,
+       0.01695,
+       0.81
+      ],
+      "yaw_deg_about_plusY": 35.0,
+      "yaw_deg": 35.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded/stone_stand_spot": {
+      "translation": [
+       0.0,
+       0.0137,
+       0.94
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Loaded": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     }
+    }
+   },
+   "person_firing": {
+    "file": "ENE-FIRING-001/r001/models/person_firing.glb",
+    "animations": {
+     "carry_walk": 1,
+     "ember_push_back": 3,
+     "failure_throw": 2.5,
+     "idle": 2,
+     "mouth_stone_lift": 2,
+     "mouth_stone_set": 2,
+     "pot_hook_out": 4,
+     "pot_paddle_in": 3.5,
+     "rest": 2,
+     "twig_feed_enter": 1.5,
+     "twig_feed_exit": 1.5,
+     "twig_feed_loop": 3,
+     "walk": 1,
+     "work": 2
+    },
+    "anchors": {
+     "hand.L/hand.L_prop": {
+      "translation": [
+       0.24685,
+       0.78445,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -174.1684,
+      "yaw_deg": -174.1684,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "forearm.L/wrist_ornament.L": {
+      "translation": [
+       0.2563,
+       0.88055,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -0.0,
+      "yaw_deg": -0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hand.R/carry_anchor": {
+      "translation": [
+       -0.0089,
+       0.94836,
+       0.02789
+      ],
+      "yaw_deg_about_plusY": 179.573,
+      "yaw_deg": 179.573,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "hand.R/hand.R_prop": {
+      "translation": [
+       -0.24685,
+       0.78445,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 5.8316,
+      "yaw_deg": 5.8316,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "forearm.R/wrist_ornament.R": {
+      "translation": [
+       -0.2563,
+       0.88055,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "neck/neck_ornament": {
+      "translation": [
+       0.0,
+       1.47,
+       0.003
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "chest/back_carry": {
+      "translation": [
+       -0.0,
+       1.25,
+       -0.12733
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "chest/chest_fastener": {
+      "translation": [
+       0.0,
+       1.33,
+       0.12057
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "pelvis/belt_front": {
+      "translation": [
+       0.0,
+       1.027,
+       0.138
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "pelvis/belt_side.L": {
+      "translation": [
+       0.17916,
+       1.027,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "pelvis/belt_side.R": {
+      "translation": [
+       -0.17916,
+       1.027,
+       -0.01966
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "PERSON_rig": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     }
+    }
+   },
+   "sherd_band_states": {
+    "file": "ENE-FIRING-001/r001/models/sherd_band_states.glb",
+    "animations": {},
+    "anchors": {
+     "State_Band_s1/band_impact": {
+      "translation": [
+       0.1795,
+       0.006,
+       1.2557
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s1/band_throw_spot": {
+      "translation": [
+       1.0544,
+       0.009,
+       0.2942
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s1/label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       1.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s1/oven_origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s1/spill_end": {
+      "translation": [
+       0.1102,
+       0.006,
+       2.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s1/spill_start": {
+      "translation": [
+       0.1683,
+       0.006,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s1": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2/band_impact": {
+      "translation": [
+       0.1795,
+       0.006,
+       1.2557
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2/band_throw_spot": {
+      "translation": [
+       1.0544,
+       0.009,
+       0.2942
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2/label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       2.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2/oven_origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2/spill_end": {
+      "translation": [
+       -0.1553,
+       0.006,
+       4.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2/spill_start": {
+      "translation": [
+       0.1683,
+       0.006,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s2": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3/band_impact": {
+      "translation": [
+       0.1795,
+       0.006,
+       1.2557
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3/band_throw_spot": {
+      "translation": [
+       1.0544,
+       0.009,
+       0.2942
+      ],
+      "yaw_deg_about_plusY": -42.3,
+      "yaw_deg": -42.3,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3/label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       3.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3/oven_origin": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3/spill_end": {
+      "translation": [
+       0.0044,
+       0.006,
+       6.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3/spill_start": {
+      "translation": [
+       0.1683,
+       0.006,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     },
+     "State_Band_s3": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "world",
+      "source_key": "pos_world"
+     }
+    }
+   }
+  }
+ },
  "ANIMAL-003": {
   "source": "economy-batch11/ANIMAL-003",
   "rev": "r001",
