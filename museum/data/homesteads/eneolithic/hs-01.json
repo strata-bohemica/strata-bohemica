@@ -1,0 +1,51 @@
+{
+  "id": "hs-01",
+  "schema": 2,
+  "craft": "plough",
+  "name": {
+    "cs": "Oráč",
+    "en": "The ploughman"
+  },
+  "house": {
+    "model": "ENE-HOUSE-001/sunken_4x4"
+  },
+  "site": true,
+  "workplace": {
+    "pos": [
+      5.5,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -0.8,
+      -0.5,
+      -1.4
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for an Eneolithic house (H7). The bed stands on the floor at the model's sleep_spot_1 anchor, its access side towards +Z and the entry, so the walk to entry_inside does not cross it."
+  },
+  "walker": "ENE-PERSON-001/person_ene_c",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.0,
+  "animals": [
+    {
+      "asset": "ANIMAL-001/cattle",
+      "on": "prop:yoke",
+      "node": "cattle_l",
+      "yaw_deg": 0.0,
+      "follow": "travel"
+    },
+    {
+      "asset": "ANIMAL-001/cattle",
+      "on": "prop:yoke",
+      "node": "cattle_r",
+      "yaw_deg": 0.0,
+      "follow": "travel"
+    }
+  ],
+  "note": "ENE epoch, homestead hs-01 (house 1, acropolis): field and ploughing with the ard (A1-A4, Z4). The cattle and the ard stay outside the palisade; the field line and commute come from villages/eneolithic.json's site for house 1. The bed is our choice (F); the house is the sunken 4x4 model (R). No claim of actual settlement at a specific site."
+}

@@ -1,0 +1,130 @@
+{
+  "id": "hs-04",
+  "schema": 2,
+  "craft": "herd",
+  "name": {
+    "cs": "Pastýř",
+    "en": "The herdsman"
+  },
+  "house": {
+    "model": "ENE-HOUSE-001/sunken_4x4"
+  },
+  "workplace": {
+    "pos": [
+      2.0,
+      0.0,
+      -4.0
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -0.8,
+      -0.5,
+      -1.4
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for an Eneolithic house (H7). The bed stands on the floor at the model's sleep_spot_1 anchor, its access side towards +Z and the entry, so the walk to entry_inside does not cross it."
+  },
+  "walker": "ENE-PERSON-001/person_ene_a",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.03,
+  "animals": [
+    {
+      "asset": "ANIMAL-002/pig",
+      "pos": [
+        2.5,
+        0.0,
+        -4.5
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "root_forage",
+          4.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "ANIMAL-002/pig",
+      "pos": [
+        -2.5,
+        0.0,
+        -4.5
+      ],
+      "yaw_deg": 180.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "root_forage",
+          4.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "ANIMAL-002/piglet",
+      "pos": [
+        0.0,
+        0.0,
+        -5.5
+      ],
+      "yaw_deg": 90.0,
+      "cycle": [
+        [
+          "idle",
+          3.0,
+          "loop"
+        ],
+        [
+          "trot",
+          3.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "ANIMAL-002/piglet",
+      "pos": [
+        -3.5,
+        0.0,
+        -5.3
+      ],
+      "yaw_deg": -90.0,
+      "cycle": [
+        [
+          "idle",
+          3.0,
+          "loop"
+        ],
+        [
+          "trot",
+          3.0,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "ENE epoch, homestead hs-04 (house 4, acropolis): herding and pigs kept inside the palisade (Z2, P3). The pigs and piglets stand in the fenced yard behind the house, inside the palisade, in the night as in the day; there is no stable. The bed and the animal places are our choice (F); the house is the sunken 4x4 model (R). No claim of actual settlement at a specific site."
+}

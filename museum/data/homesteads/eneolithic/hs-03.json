@@ -1,0 +1,35 @@
+{
+  "id": "hs-03",
+  "schema": 2,
+  "craft": "stone",
+  "name": {
+    "cs": "Kameník",
+    "en": "The stoneworker"
+  },
+  "house": {
+    "model": "ENE-HOUSE-001/sunken_4x4"
+  },
+  "workplace": {
+    "pos": [
+      4.5,
+      0.0,
+      1.0
+    ],
+    "yaw_deg": 0.0
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -0.8,
+      -0.5,
+      -1.4
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for an Eneolithic house (H7). The bed stands on the floor at the model's sleep_spot_1 anchor, its access side towards +Z and the entry, so the walk to entry_inside does not cross it."
+  },
+  "walker": "ENE-PERSON-001/person_ene_a",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.02,
+  "animals": [],
+  "note": "ENE epoch, homestead hs-03 (house 3, acropolis): stone working on spilite (T1, R1-R3). The house is the sunken 4x4 model (H1-H2, R for depth and roof); the work place in the yard and the bed are our choice (F). No claim of actual settlement at a specific site."
+}
