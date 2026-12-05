@@ -11272,6 +11272,150 @@
    }
   }
  },
+ "ENE-INTERVAL-001": {
+  "source": "eneolithic-batch2/ENE-INTERVAL-001",
+  "rev": "r001",
+  "models": {
+   "ene_interval_ditch_states": {
+    "file": "ENE-INTERVAL-001/r001/models/ene_interval_ditch_states.glb",
+    "animations": {},
+    "anchors": {
+     "State_DitchOpen/ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -1.8455,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "State_DitchOpen"
+     },
+     "State_DitchSilting/ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -0.85,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "State_DitchSilting"
+     },
+     "State_DitchSilted/ditch_floor_mid": {
+      "translation": [
+       0.0,
+       -0.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "State_DitchSilted"
+     },
+     "snap_start": {
+      "translation": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "ene_interval_ditch_states"
+     },
+     "snap_end": {
+      "translation": [
+       10.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "ene_interval_ditch_states"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0,
+       -4.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "ene_interval_ditch_states"
+     }
+    }
+   },
+   "ene_interval_longhouse_states": {
+    "file": "ENE-INTERVAL-001/r001/models/ene_interval_longhouse_states.glb",
+    "animations": {},
+    "anchors": {
+     "adze_find_spot": {
+      "translation": [
+       4.3,
+       0.001,
+       1.6
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "State_Gone"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "ene_interval_longhouse_states"
+     }
+    }
+   },
+   "ene_interval_terrace_hollows": {
+    "file": "ENE-INTERVAL-001/r001/models/ene_interval_terrace_hollows.glb",
+    "animations": {},
+    "anchors": {
+     "molehill_spot": {
+      "translation": [
+       -0.9,
+       -0.006,
+       2.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "State_BadenHollows"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos",
+      "parent": "ene_interval_terrace_hollows"
+     }
+    }
+   }
+  }
+ },
  "ANIMAL-003": {
   "source": "economy-batch11/ANIMAL-003",
   "rev": "r001",

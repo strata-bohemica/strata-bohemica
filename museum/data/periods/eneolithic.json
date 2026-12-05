@@ -25,8 +25,31 @@
     "cs": "Hypotetický skanzen (F): složená rekonstrukce řivnáčské ostrožní osady. Stavby podle Denemarku a Kolínska, terén muzea; žádné tvrzení o skutečném osídlení konkrétní lokality.",
     "en": "Hypothetical open-air museum (F): a composed reconstruction of a Řivnáč fortified spur settlement. Buildings after Denmark and the Kolín region, museum terrain; no claim of actual settlement at a specific site."
   },
+  "transition": {
+    "class": "F",
+    "from": {
+      "bronze_late": {
+        "text": {
+          "cs": "Mezi vsí z doby bronzové kolem 1100 př. n. l. a touto osadou kolem 2900 př. n. l. leží zhruba 1800 let. Na ostrožně ukazujeme vrstvu paměti třídy F: zaniklý dlouhý dům v mohylách, zanesený příkop a terasové žlaby. Kontinuita osídlení zde není doložena. O rodech či rodinách se tu nic netvrdí. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení konkrétní lokality.",
+          "en": "Roughly 1800 years lie between the Bronze Age village of around 1100 BCE and this settlement of around 2900 BCE. On the spur we show a class-F memory layer: the decayed long house in its mounds, a silted ditch and terrace hollows. No continuity of settlement is attested here. Nothing is claimed about lineages or families. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at a specific site."
+        }
+      },
+      "hallstatt_c": {
+        "text": {
+          "cs": "Mezi halštatskou vsí kolem 650 př. n. l. a touto osadou kolem 2900 př. n. l. leží zhruba 2300 let. Na ostrožně ukazujeme vrstvu paměti třídy F: zaniklý dlouhý dům v mohylách, zanesený příkop a terasové žlaby. Kontinuita osídlení zde není doložena. O rodech či rodinách se tu nic netvrdí. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení konkrétní lokality.",
+          "en": "Roughly 2300 years lie between the Hallstatt village of around 650 BCE and this settlement of around 2900 BCE. On the spur we show a class-F memory layer: the decayed long house in its mounds, a silted ditch and terrace hollows. No continuity of settlement is attested here. Nothing is claimed about lineages or families. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at a specific site."
+        }
+      },
+      "high_medieval": {
+        "text": {
+          "cs": "Mezi vsí kolem 1320 a touto osadou kolem 2900 př. n. l. leží zhruba 4200 let. Na ostrožně ukazujeme vrstvu paměti třídy F: zaniklý dlouhý dům v mohylách, zanesený příkop a terasové žlaby. Kontinuita osídlení zde není doložena. O rodech či rodinách se tu nic netvrdí. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení konkrétní lokality.",
+          "en": "Roughly 4200 years lie between the village of around 1320 and this settlement of around 2900 BCE. On the spur we show a class-F memory layer: the decayed long house in its mounds, a silted ditch and terrace hollows. No continuity of settlement is attested here. Nothing is claimed about lineages or families. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at a specific site."
+        }
+      }
+    }
+  },
   "day_length_s": 360,
-  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr (SB-204); vesnice a usedlosti přijdou v ENE-06/ENE-07.",
+  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr (SB-204) a epocha není loadable (usedlosti SB-206); přechod (SB-211) nese texty pro předchozí epochy a vrstvu paměti ENE-INTERVAL-001, kterou vesnice vykreslí, až bude epocha v registru. LAND-002 (zarůstání) engine zatím nevykresluje a LAND-003 nahrazují procedurální mohyly (SB-079).",
   "segments": [
     {
       "id": "sleep",

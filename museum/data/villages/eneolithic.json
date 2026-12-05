@@ -4,7 +4,7 @@
   "disc_radius_m": 70.0,
   "note": "F: hypothetical Eneolithic (Řivnáč) spur village on the museum terrain; 9 structures, 5 occupied, 4 outer/abandoned. Variant B plateau (SB-202), 52.7 m from the stream.",
   "memory_class": "F",
-  "memory_note": "F: long and round barrows at the edge are a memory layer, not a settlement claim.",
+  "memory_note": "F: long and round barrows at the edge and the interval layer of ENE-INTERVAL-001 (long-house mounds, silted ditch, terrace hollows) are a memory layer, not a settlement claim.",
   "houses": [
     {
       "id": 1,
@@ -717,6 +717,47 @@
       "diameter_m": 9.0,
       "height_m": 0.9,
       "note": "F: round barrow memory, grassed (F)."
+    }
+  ],
+  "memory_objects": [
+    {
+      "ref": "ENE-INTERVAL-001/ene_interval_longhouse_states",
+      "state": "mounds",
+      "pos": [
+        -24.0,
+        -36.0
+      ],
+      "y": 10.17,
+      "yaw_deg": 176.0,
+      "scale": 1.0,
+      "class": "F",
+      "note": "F: a long house of the older occupation decayed into mounds (model R, memory layer F). (F)"
+    },
+    {
+      "ref": "ENE-INTERVAL-001/ene_interval_ditch_states",
+      "state": "ditch_silted",
+      "pos": [
+        28.0,
+        -28.0
+      ],
+      "y": 15.22,
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "F",
+      "note": "F: a ditch of an older enclosure, silted up (model R, memory layer F). (F)"
+    },
+    {
+      "ref": "ENE-INTERVAL-001/ene_interval_terrace_hollows",
+      "state": "baden_hollows",
+      "pos": [
+        48.0,
+        -8.0
+      ],
+      "y": 14.29,
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "F",
+      "note": "F: terrace hollows of the older fields, overgrown (model R, memory layer F). (F)"
     }
   ]
 }
