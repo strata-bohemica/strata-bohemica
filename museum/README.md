@@ -165,7 +165,7 @@ Measured on 2026-12-05 (data files as shipped; triangles from the GLB index buff
 | `hallstatt_c` | 10.55 MB | 62 322 | 18 MB / 90 000 |
 | `eneolithic` (village only; homesteads planned) | 1.64 MB | 6 028 | 35 MB / 140 000 |
 | `high_medieval` | 17.19 MB | 51 301 | 28 MB / 90 000 |
-| `early_slavic` (village, homesteads and people; crafts planned) | 30.71 MB | 57 033 | 35 MB / 120 000 |
+| `early_slavic` (village, homesteads, crafts and find cards) | 39.73 MB | 75 838 | 42 MB / 120 000 |
 | global cap | 45 MB | 180 000 | — |
 
 The table sums the source GLBs an epoch references, which a headless test can measure; it is not the compressed
@@ -368,7 +368,7 @@ when the source names one:
 
 Log levels, one line per anchor and finding: `error`, `bone_attached`, `borrowed`, `heuristic`, `degenerate_yaw`, and
 `world_with_parent`: the position is a world/rest-pose value although the anchor hangs on a parent (881 anchors in the returns, e.g.
-SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor that hangs on a parent with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
+SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor on the model root is accepted even when the export calls its frame `local`, while an anchor that hangs on a bone with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
 
 Not converted (state of the returns, `--check-anchors`): HAL-FIRING-001 `firing_props`/`firing_states_extra` lists of child node names
 (ash_rake, daub_basket, daub_lump, pole_stoke, pot_green_tray, sherd_basket, State_CoverHalf, State_Unloading: positions only in the GLB

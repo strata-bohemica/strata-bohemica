@@ -31,12 +31,15 @@ static func clip_lengths(ref: String) -> Dictionary:
 	return model(ref).get("animations", {})
 
 ## Anchor from the asset's own asset.json: {"pos": Vector3, "yaw": float (radians)}, a point in the model's space.
-## An anchor that hangs on a parent node (a bone) with a frame other than "model" is not such a point: refused with an error and {}.
+## An anchor on the model root (its parent is the model itself) is such a point even when the export calls its frame "local".
+## An anchor that hangs on a bone with a frame other than "model" is not: refused with an error and {}.
 static func anchor(ref: String, anchor_name: String) -> Dictionary:
 	var a: Dictionary = model(ref).get("anchors", {}).get(anchor_name, {})
 	if a.is_empty():
 		return {}
-	if str(a.get("frame", "model")) != "model" and str(a.get("parent", "")) != "":
+	var parent := str(a.get("parent", ""))
+	var root := ref.split("/")[1] if ref.split("/").size() == 2 else ""
+	if str(a.get("frame", "model")) != "model" and parent != "" and parent != root:
 		push_error("Catalogue.anchor(%s, %s): the anchor hangs on node '%s' (frame %s), not a point in the model's space" % [ref, anchor_name, a.parent, a.frame])
 		return {}
 	var t: Array = a.translation

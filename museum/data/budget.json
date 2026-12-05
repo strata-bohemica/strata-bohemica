@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "class": "F",
-  "note": "Provisional data and triangle budget for every epoch (SB-098). The owner has not confirmed these numbers yet; they are our choice (F), with headroom over the measured 2026-12 values. The test checks every period manifest, registered or planned, and fails if a new epoch has no row here. Frame time on the Intel UHD 620 and in the web build is measured separately with the same data: see museum/README.md, 'Data and performance budget'.",
+  "note": "Provisional data and triangle budget for every epoch (SB-098). The owner has not confirmed these numbers yet; they are our choice (F), with headroom over the measured 2026-12 values. The early_slavic row is 42 MB after its crafts (SB-146) and find cards (SB-153) were added; the measured value is 39.73 MB. The test checks every period manifest, registered or planned, and fails if a new epoch has no row here. Frame time on the Intel UHD 620 and in the web build is measured separately with the same data: see museum/README.md, 'Data and performance budget'.",
   "thresholds": {
     "max_data_mb": 45.0,
     "max_triangles": 180000
@@ -11,6 +11,6 @@
     "hallstatt_c": {"max_data_mb": 18.0, "max_triangles": 90000},
     "eneolithic": {"max_data_mb": 35.0, "max_triangles": 140000},
     "high_medieval": {"max_data_mb": 28.0, "max_triangles": 90000},
-    "early_slavic": {"max_data_mb": 35.0, "max_triangles": 120000}
+    "early_slavic": {"max_data_mb": 42.0, "max_triangles": 120000}
   }
 }

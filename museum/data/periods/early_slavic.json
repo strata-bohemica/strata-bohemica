@@ -20,13 +20,19 @@
     "hs-03",
     "hs-04"
   ],
-  "exhibits": [],
+  "exhibits": [
+    "slav-skramniky-house-6",
+    "slav-skramniky-oven-6",
+    "slav-stitary-house-520",
+    "slav-stitary-oven-520",
+    "slav-house-fill-section"
+  ],
   "class_note": {
     "cs": "Štítek „kolem 600 n. l.“ je naše volba (R); scéna je složený hypotetický skanzen (F): stavby podle Kolínska, terén muzea. Název je archeologické označení, ne tvrzení o etnicitě; žádné tvrzení o skutečném osídlení konkrétní lokality.",
     "en": "The label \"around 600 CE\" is our choice (R); the scene is a composed, hypothetical open-air museum (F): buildings after the Kolín region, museum terrain. The name is an archaeological label, not a claim about ethnicity; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha SLAV. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr: vesnice (SB-144) a usedlosti (SB-145) existují, řemesla přijdou v SB-146 a přechod (transition) v SB-148; do periods/index.json se zapíše, až budou existovat. Číslování usedlostí hs-01..hs-04 je tvar, který loader očekává (plán píše hs-s1..s4).",
+  "note": "Epocha SLAV. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr: vesnice (SB-144), usedlosti (SB-145), řemesla (SB-146) a exponáty (SB-153) existují; přechod (transition) přijde v SB-148 a do periods/index.json se manifest zapíše, až bude existovat. Číslování usedlostí hs-01..hs-04 je tvar, který loader očekává (plán píše hs-s1..s4). Karta `oven` je pátá karta řemesel a není zatím připojená k usedlosti.",
   "segments": [
     {"id": "sleep",     "from": 0.000, "to": 0.185},
     {"id": "wake",      "from": 0.185, "to": 0.215},
