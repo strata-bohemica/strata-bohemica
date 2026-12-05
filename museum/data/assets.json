@@ -4070,128 +4070,6 @@
   "source": "slavic-batch1/SLAV-HOUSE-002",
   "rev": "r001",
   "models": {
-   "house_fill_section": {
-    "file": "SLAV-HOUSE-002/r001/models/house_fill_section.glb",
-    "animations": {},
-    "anchors": {
-     "label_B": {
-      "translation": [
-       0.0,
-       -0.12,
-       0.3
-      ],
-      "yaw_deg_about_plusY": 90.0,
-      "yaw_deg": 90.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "label_C": {
-      "translation": [
-       0.0,
-       -0.4,
-       -0.35
-      ],
-      "yaw_deg_about_plusY": 90.0,
-      "yaw_deg": 90.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "label_G": {
-      "translation": [
-       0.0,
-       -0.56,
-       -0.9
-      ],
-      "yaw_deg_about_plusY": 90.0,
-      "yaw_deg": 90.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "label_P": {
-      "translation": [
-       0.0,
-       -0.59,
-       -1.3
-      ],
-      "yaw_deg_about_plusY": 90.0,
-      "yaw_deg": 90.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "label_anchor": {
-      "translation": [
-       0.0,
-       1.0,
-       0.0
-      ],
-      "yaw_deg_about_plusY": 0.0,
-      "yaw_deg": 0.0,
-      "frame": "model",
-      "source_key": "position_m"
-     }
-    }
-   },
-   "house_state_abandoned": {
-    "file": "SLAV-HOUSE-002/r001/models/house_state_abandoned.glb",
-    "animations": {},
-    "anchors": {
-     "entry": {
-      "translation": [
-       0.75,
-       0.0,
-       2.2
-      ],
-      "yaw_deg_about_plusY": -180.0,
-      "yaw_deg": -180.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "label_anchor": {
-      "translation": [
-       0.0,
-       2.95,
-       0.0
-      ],
-      "yaw_deg_about_plusY": 0.0,
-      "yaw_deg": 0.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "oven_corner": {
-      "translation": [
-       -0.92,
-       -0.594,
-       -0.85
-      ],
-      "yaw_deg_about_plusY": 0.0,
-      "yaw_deg": 0.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "spoil_drop": {
-      "translation": [
-       -0.8,
-       0.0,
-       2.05
-      ],
-      "yaw_deg_about_plusY": -180.0,
-      "yaw_deg": -180.0,
-      "frame": "model",
-      "source_key": "position_m"
-     },
-     "stone_pick": {
-      "translation": [
-       -0.47,
-       -0.6,
-       0.0
-      ],
-      "yaw_deg_about_plusY": -150.0,
-      "yaw_deg": -150.0,
-      "frame": "model",
-      "source_key": "position_m"
-     }
-    }
-   },
    "house_state_dig": {
     "file": "SLAV-HOUSE-002/r001/models/house_state_dig.glb",
     "animations": {},
@@ -4309,6 +4187,128 @@
       ],
       "yaw_deg_about_plusY": -180.0,
       "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "house_fill_section": {
+    "file": "SLAV-HOUSE-002/r001/models/house_fill_section.glb",
+    "animations": {},
+    "anchors": {
+     "label_B": {
+      "translation": [
+       0.0,
+       -0.12,
+       0.3
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_C": {
+      "translation": [
+       0.0,
+       -0.4,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_G": {
+      "translation": [
+       0.0,
+       -0.56,
+       -0.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_P": {
+      "translation": [
+       0.0,
+       -0.59,
+       -1.3
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "house_state_abandoned": {
+    "file": "SLAV-HOUSE-002/r001/models/house_state_abandoned.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.75,
+       0.0,
+       2.2
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.95,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "oven_corner": {
+      "translation": [
+       -0.92,
+       -0.594,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "spoil_drop": {
+      "translation": [
+       -0.8,
+       0.0,
+       2.05
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "stone_pick": {
+      "translation": [
+       -0.47,
+       -0.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -150.0,
+      "yaw_deg": -150.0,
       "frame": "model",
       "source_key": "position_m"
      }
@@ -6518,6 +6518,233 @@
        0.0,
        0.0073,
        1.14
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "silo_emptied": {
+    "file": "ENE-PIT-001/r001/models/silo_emptied.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       -1.4,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "ladder_top": {
+      "translation": [
+       1.08,
+       0.03,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_rest": {
+      "translation": [
+       -1.104,
+       0.589,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.0302,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pit_mouth_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "work_spot": {
+      "translation": [
+       0.0,
+       0.03,
+       0.92
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "silo_open": {
+    "file": "ENE-PIT-001/r001/models/silo_open.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       -1.4,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "ladder_top": {
+      "translation": [
+       1.08,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.0265,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pit_mouth_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "work_spot": {
+      "translation": [
+       0.0,
+       0.02,
+       0.92
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "silo_sealed": {
+    "file": "ENE-PIT-001/r001/models/silo_sealed.glb",
+    "animations": {},
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "ladder_top": {
+      "translation": [
+       1.08,
+       0.024,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.0273,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "marker_spot": {
+      "translation": [
+       0.1,
+       0.0806,
+       -0.12
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "pit_mouth_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "work_spot": {
+      "translation": [
+       0.0,
+       0.024,
+       0.92
       ],
       "yaw_deg_about_plusY": -180.0,
       "yaw_deg": -180.0,
@@ -14062,6 +14289,114 @@
   "source": "medieval-batch1/MED-FARMSTEAD-001",
   "rev": "r001",
   "models": {
+   "cellar_small": {
+    "file": "MED-FARMSTEAD-001/r001/models/cellar_small.glb",
+    "animations": {},
+    "anchors": {
+     "cellar_floor_1": {
+      "translation": [
+       -0.6,
+       -1.2,
+       0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small"
+     },
+     "cellar_floor_2": {
+      "translation": [
+       0.6,
+       -1.2,
+       0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small"
+     },
+     "cellar_hatch": {
+      "translation": [
+       0.0,
+       0.0,
+       3.15
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small"
+     }
+    }
+   },
+   "cellar_small_roofoff": {
+    "file": "MED-FARMSTEAD-001/r001/models/cellar_small_roofoff.glb",
+    "animations": {},
+    "anchors": {
+     "cellar_floor_1": {
+      "translation": [
+       -0.6,
+       -1.2,
+       0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small_roofoff"
+     },
+     "cellar_floor_2": {
+      "translation": [
+       0.6,
+       -1.2,
+       0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small_roofoff"
+     },
+     "cellar_hatch": {
+      "translation": [
+       0.0,
+       0.0,
+       3.15
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small_roofoff"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "cellar_small_roofoff"
+     }
+    }
+   },
    "fence_wattle_5m": {
     "file": "MED-FARMSTEAD-001/r001/models/fence_wattle_5m.glb",
     "animations": {},
@@ -23732,6 +24067,509 @@
       "parent": "whetstone"
      }
     }
+   }
+  }
+ },
+ "ROM-PIT-001": {
+  "source": "roman-period-batch1/ROM-PIT-001",
+  "rev": "r001",
+  "models": {
+   "loampit_small": {
+    "file": "ROM-PIT-001/r001/models/loampit_small.glb",
+    "animations": {},
+    "anchors": {
+     "dig_spot": {
+      "translation": [
+       0.0,
+       -0.5,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "rim_front": {
+      "translation": [
+       0.0,
+       0.004,
+       0.75
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "spoil_spot": {
+      "translation": [
+       0.0,
+       0.004,
+       0.65
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "pit_storage_l": {
+    "file": "ROM-PIT-001/r001/models/pit_storage_l.glb",
+    "animations": {},
+    "anchors": {
+     "basket_drop_spot": {
+      "translation": [
+       0.52,
+       0.004,
+       1.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "floor_center": {
+      "translation": [
+       0.0,
+       -1.1,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "jar_spot": {
+      "translation": [
+       0.32,
+       0.004,
+       1.08
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_aside_spot": {
+      "translation": [
+       -1.9734,
+       0.005,
+       -0.7182
+      ],
+      "yaw_deg_about_plusY": 15.0,
+      "yaw_deg": 15.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.005,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "rim_front": {
+      "translation": [
+       0.0,
+       0.004,
+       1.5
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "scoop_spot": {
+      "translation": [
+       0.06,
+       -0.06,
+       0.85
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "spoil_spot": {
+      "translation": [
+       -1.0403,
+       0.004,
+       -0.7284
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "pit_storage_s": {
+    "file": "ROM-PIT-001/r001/models/pit_storage_s.glb",
+    "animations": {},
+    "anchors": {
+     "basket_drop_spot": {
+      "translation": [
+       0.52,
+       0.004,
+       0.75
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "floor_center": {
+      "translation": [
+       0.0,
+       -0.8,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "jar_spot": {
+      "translation": [
+       0.32,
+       0.004,
+       0.73
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_aside_spot": {
+      "translation": [
+       -0.9798,
+       0.005,
+       1.0118
+      ],
+      "yaw_deg_about_plusY": 87.61,
+      "yaw_deg": 87.61,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "lid_spot": {
+      "translation": [
+       0.0,
+       0.005,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -42.11,
+      "yaw_deg": -42.11,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "rim_front": {
+      "translation": [
+       0.0,
+       0.004,
+       1.15
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "scoop_spot": {
+      "translation": [
+       0.06,
+       -0.06,
+       0.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "spoil_spot": {
+      "translation": [
+       -0.7536,
+       0.004,
+       -0.5277
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "MBA-SETTLE-001": {
+  "source": "middle-bronze-batch1/MBA-SETTLE-001",
+  "rev": "r001",
+  "models": {
+   "pit_conical_emptied": {
+    "file": "MBA-SETTLE-001/r001/models/pit_conical_emptied.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       -1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "cover_rest": {
+      "translation": [
+       -1.2269,
+       0.6723,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "cover_spot": {
+      "translation": [
+       0.0,
+       0.0327,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "rim_access": {
+      "translation": [
+       0.0,
+       0.0224,
+       0.95
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "pit_conical_open": {
+    "file": "MBA-SETTLE-001/r001/models/pit_conical_open.glb",
+    "animations": {},
+    "anchors": {
+     "base_center": {
+      "translation": [
+       0.0,
+       -1.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "cover_rest": {
+      "translation": [
+       1.48,
+       0.0674,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "cover_spot": {
+      "translation": [
+       0.0,
+       0.0611,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "rim_access": {
+      "translation": [
+       0.0,
+       0.0154,
+       0.95
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   },
+   "pit_conical_sealed": {
+    "file": "MBA-SETTLE-001/r001/models/pit_conical_sealed.glb",
+    "animations": {},
+    "anchors": {
+     "center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "cover_spot": {
+      "translation": [
+       0.0,
+       0.0506,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 15.0,
+      "yaw_deg": 15.0,
+      "frame": "model",
+      "source_key": "position_m"
+     },
+     "rim_access": {
+      "translation": [
+       0.0,
+       0.0322,
+       0.95
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "position_m"
+     }
+    }
+   }
+  }
+ },
+ "CHILDPLAY-001": {
+  "source": "economy-batch8/CHILDPLAY-001",
+  "rev": "r001",
+  "models": {
+   "pebbles": {
+    "file": "CHILDPLAY-001/r001/models/pebbles.glb",
+    "animations": {},
+    "anchors": {}
+   },
+   "person_childplay": {
+    "file": "CHILDPLAY-001/r001/models/person_childplay.glb",
+    "animations": {
+     "chase_run": 0.6,
+     "crouch_enter": 1,
+     "crouch_exit": 1,
+     "crouch_play": 4,
+     "follow_walk": 0.8,
+     "help_carry_small": 0.8
+    },
+    "anchors": {
+     "toy_hold": {
+      "translation": [
+       0.03757502883672714,
+       0.10032343119382858,
+       -0.008507641032338142
+      ],
+      "yaw_deg_about_plusY": 78.4275,
+      "yaw_deg": 78.4275,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hand.L"
+     },
+     "bundle_hold": {
+      "translation": [
+       0.03697947412729263,
+       0.07425741851329803,
+       0.10809427499771118
+      ],
+      "yaw_deg_about_plusY": -150.4263,
+      "yaw_deg": -150.4263,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hand.R"
+     },
+     "play_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       0.26499998569488525
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "PERSON_rig"
+     }
+    }
+   },
+   "small_bundle": {
+    "file": "CHILDPLAY-001/r001/models/small_bundle.glb",
+    "animations": {},
+    "anchors": {}
+   },
+   "toy_clay_animal": {
+    "file": "CHILDPLAY-001/r001/models/toy_clay_animal.glb",
+    "animations": {},
+    "anchors": {}
    }
   }
  }

@@ -5,6 +5,8 @@ const Catalogue = preload("res://museum/assets/catalogue.gd")
 const HomesteadView = preload("res://museum/view/homestead_view.gd")
 const BarrowView = preload("res://museum/view/barrow_view.gd")
 const TerrainView = preload("res://museum/view/terrain_view.gd")
+const PoseDriver = preload("res://museum/view/pose_driver.gd")
+const Animals = preload("res://museum/core/animals.gd")
 const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
 
@@ -16,6 +18,7 @@ var empty_houses: Array[Node3D] = []
 var trees: Array[Node3D] = []
 var barrows: Array[Node3D] = []      # burial landscape, a memory layer (SB-079)
 var traces: Array[Node3D] = []       # decayed/overgrown LBA house states on abandoned platforms (SB-079)
+var people: Array = []              # optional villagers who are not a homestead worker (SB-099): child, elder, child at play
 var house_roots: Dictionary = {}      # house id -> Node3D (every house, staffed or not)
 var house_boxes: Dictionary = {}      # house id -> AABB of the house model in the house frame
 
@@ -34,6 +37,13 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		tree.scale = Vector3.ONE * float(tr.scale)
 		add_child(tree)
 		trees.append(tree)
+	for p in village.get("people", []):
+		var person := Catalogue.instantiate(str(p.asset))
+		person.position = Vector3(float(p.pos[0]), terrain.height_at(float(p.pos[0]), float(p.pos[1])), float(p.pos[1]))
+		person.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
+		person.scale = Vector3.ONE * float(p.get("scale", 1.0))
+		add_child(person)
+		people.append({"root": person, "driver": PoseDriver.new(person), "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))})
 	for b in village.get("barrows", []):
 		var barrow := BarrowView.new()
 		barrow.build(terrain, b)
@@ -96,6 +106,9 @@ func apply(t: float, night: float, cutaway: bool) -> void:
 	for id in homesteads:
 		var info: Dictionary = homesteads[id]
 		info.view.apply(info.schedule.state_at(t), night, cutaway, t)
+	for p in people:
+		var pose: Dictionary = Animals.pose_at(p.def, t, p.lengths)
+		p.driver.apply(pose.clip, float(pose.clip_time))
 	for house in empty_houses:
 		house.visible = not cutaway
 

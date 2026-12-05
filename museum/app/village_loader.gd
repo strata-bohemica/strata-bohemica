@@ -59,7 +59,7 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 	if not furrows is Dictionary:      # a missing or broken file is one clear error here, not a crash further down
 		errors.append("furrows: cannot read %s" % (DATA + str(period.village.furrows)))
 		furrows = {}
-	errors.append_array(Schema.validate_village(village))
+	errors.append_array(Schema.validate_village(village, float(period.day_length_s)))
 	errors.append_array(Schema.validate_terrain(terrain_data))
 	if not errors.is_empty():
 		return _refused(errors)

@@ -154,7 +154,35 @@ static func validate_animals(animals: Array, day_length_s: float, where: String)
 			errors.append("%s: an animal needs pos or on" % where)
 	return errors
 
-static func validate_village(d: Dictionary) -> PackedStringArray:
+## Optional village people (SB-099): children, elders and helpers who are not a homestead's worker. Each loops one
+## cycle, and the cycle must divide the day so the whole scene still repeats exactly every day.
+static func validate_people(people: Array, day_length_s: float, where: String) -> PackedStringArray:
+	var errors := PackedStringArray()
+	for p in people:
+		if not (p is Dictionary):
+			errors.append("%s: a person must be an object" % where)
+			continue
+		_need(p, ["asset", "pos", "cycle"], where + " person", errors)
+		if not p.has("cycle"):
+			continue
+		if not (p.cycle is Array) or p.cycle.is_empty():
+			errors.append("%s: a person needs a non-empty cycle" % where)
+			continue
+		var total := 0.0
+		for e in p.cycle:
+			if not (e is Array) or e.size() != 3 or not (str(e[2]) in ["loop", "once"]):
+				errors.append("%s: person cycle entries are [clip, seconds, \"loop\"|\"once\"]" % where)
+				continue
+			total += float(e[1])
+		if total <= 0.0:
+			errors.append("%s: a person cycle must last longer than 0 s" % where)
+			continue
+		var n := day_length_s / total
+		if absf(n - roundf(n)) > 1e-6:
+			errors.append("%s: person cycle of %s s does not divide the %s s day" % [where, total, day_length_s])
+	return errors
+
+static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> PackedStringArray:
 	var errors := PackedStringArray()
 	_need(d, ["id", "schema", "disc_radius_m", "houses", "paths", "fields", "stream", "trees"], "village", errors)
 	if not errors.is_empty():
@@ -179,6 +207,11 @@ static func validate_village(d: Dictionary) -> PackedStringArray:
 				errors.append("barrow: height %s is outside 0.5-2 m" % b.height_m)
 		if b is Dictionary and b.has("note") and not str(b.note).contains("(F)"):
 			errors.append("barrow: the note must carry class (F)")
+	if d.has("people"):
+		if not (d.people is Array):
+			errors.append("village: people must be a list")
+		else:
+			errors.append_array(validate_people(d.people, day_length_s, "village"))
 	return errors
 
 ## The furrows of the fields (SB-008): one record per field, every dimension inside the range of the cited experiment.
@@ -233,13 +266,25 @@ static func validate_terrain(d: Dictionary) -> PackedStringArray:
 				if not (c is Dictionary):
 					errors.append("terrain: a cut must be an object")
 					continue
-				for key in ["x", "z", "radius_m", "depth_m"]:
+				for key in ["x", "z", "depth_m"]:
 					if not c.has(key):
 						errors.append("terrain: a cut needs %s" % key)
-				if float(c.get("radius_m", 0.0)) <= 0.0:
-					errors.append("terrain: a cut needs a positive radius_m")
 				if float(c.get("depth_m", 0.0)) <= 0.0:
 					errors.append("terrain: a cut needs a positive depth_m")
 				if float(c.get("edge_m", 0.0)) < 0.0:
 					errors.append("terrain: a cut edge_m must not be negative")
+				var shape := str(c.get("shape", "circle"))
+				if not (shape in ["circle", "rect"]):
+					errors.append("terrain: unknown cut shape '%s'" % shape)
+				if shape == "circle":
+					if not c.has("radius_m"):
+						errors.append("terrain: a circle cut needs radius_m")
+					elif float(c.get("radius_m", 0.0)) <= 0.0:
+						errors.append("terrain: a cut needs a positive radius_m")
+				else:
+					var h: Variant = c.get("half_extents_m")
+					if not (h is Array) or (h as Array).size() != 2:
+						errors.append("terrain: a rect cut needs half_extents_m [x, z]")
+					elif float(h[0]) <= 0.0 or float(h[1]) <= 0.0:
+						errors.append("terrain: a rect cut needs positive half extents")
 	return errors

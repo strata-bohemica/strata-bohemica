@@ -595,6 +595,31 @@
         "toolrack_slav",
         "whetstone"
       ]
+    },
+    {
+      "id": "roman-period-batch1/ROM-PIT-001",
+      "models": [
+        "pit_storage_s",
+        "pit_storage_l",
+        "loampit_small"
+      ]
+    },
+    {
+      "id": "middle-bronze-batch1/MBA-SETTLE-001",
+      "models": [
+        "pit_conical_open",
+        "pit_conical_sealed",
+        "pit_conical_emptied"
+      ]
+    },
+    {
+      "id": "economy-batch8/CHILDPLAY-001",
+      "models": [
+        "person_childplay",
+        "pebbles",
+        "toy_clay_animal",
+        "small_bundle"
+      ]
     }
   ]
 }
