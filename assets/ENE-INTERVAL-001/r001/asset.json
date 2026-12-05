@@ -1,0 +1,1724 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ENE-INTERVAL-001",
+ "revision": "r001",
+ "status": "draft",
+ "title": "Interval in (Neolithic -> Eneolithic): longhouse decay, long barrow timber rotting, ditch silting, Baden hollows, spur clearance + interval motions",
+ "brief": "art/briefs/eneolithic-batch2/ENE-INTERVAL-001.md",
+ "author": "GitHub Copilot CLI (autonomous run)",
+ "actual_agent_model": "claude-opus-5.5 (GitHub Copilot CLI 1.0.108-1)",
+ "tools": [
+  "Python 3 + numpy (own generator source/gen_interval.py, meshkit.py; GLB written directly, no exporter extensions)",
+  "Pillow (atlas painter source/gen_textures.py, preview composition)",
+  "Godot 4.5.1-stable (import, godot_check.gd, GPU renders godot_shots.gd; gl_compatibility / OpenGL 4.1 Metal, Apple M1 Pro)",
+  "Blender 5.2.3 LTS -b (re-import check only, source/blender_reimport.py)",
+  "ffmpeg (MP4/GIF from Godot frames)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "historical_acceptance": "not implied; technical completion and historical acceptance are separate manager decisions",
+ "physical_dimensions_m": null,
+ "preview_label": "Interval: a new village on old land — Neolithic to Řivnáč (c. 2900 BC)",
+ "models": [
+  {
+   "file": "models/ene_interval_longhouse_states.glb",
+   "sha256": "1cc0c35115be17cedcf3765e25c8eb4440978d2d5bb2b40ec04cff0662a4ca2c",
+   "bytes": 879696,
+   "triangles": 2528,
+   "triangles_godot": 2528,
+   "triangles_blender": 2528,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_card",
+     "doubleSided": true,
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5
+    }
+   ],
+   "textures": [
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 12.0,
+    "height": 3.1692,
+    "depth": 25.0,
+    "min": [
+     -6.0,
+     -0.35,
+     -12.5
+    ],
+    "max": [
+     6.0,
+     2.8192,
+     12.5
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z (house long axis along Z, doorway end per LNE-HOUSE-001)",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "adze_find_spot": {
+     "pos": [
+      4.3,
+      0.001,
+      1.6
+     ],
+     "yaw_deg": -90.0,
+     "parent": "State_Gone"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_longhouse_states"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "ene_interval_card (alphaMode MASK, cutoff 0.5: grass / foliage / brush cards, brief-listed exception)"
+   ],
+   "physical_dimensions_m": null,
+   "states": {
+    "State_Decay": {
+     "triangles": 140,
+     "bounds_min": [
+      -3.905,
+      -0.1357,
+      -10.21
+     ],
+     "bounds_max": [
+      3.905,
+      2.8192,
+      10.27
+     ],
+     "budget_tris": null,
+     "within_budget": null,
+     "note": "instanced LNE-HOUSE-001 lnehouse_decay; labelled proxy 140 tris",
+     "date_band": "after c. 5000 BC (LBK/STK)",
+     "evidence": "R",
+     "host_terrain_cut_xz": null
+    },
+    "State_Mounds": {
+     "triangles": 1376,
+     "bounds_min": [
+      -6.0,
+      -0.35,
+      -12.5
+     ],
+     "bounds_max": [
+      6.0,
+      0.7067,
+      12.5
+     ],
+     "budget_tris": 1500,
+     "within_budget": true,
+     "note": null,
+     "date_band": "c. 4900-4000 BC (house gone, daub heaps grassed)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -6.0,
+      "x1": 6.0,
+      "z0": -12.5,
+      "z1": 12.5
+     }
+    },
+    "State_Gone": {
+     "triangles": 1012,
+     "bounds_min": [
+      -6.0,
+      -0.35,
+      -12.5
+     ],
+     "bounds_max": [
+      6.0,
+      0.39,
+      12.5
+     ],
+     "budget_tris": 1500,
+     "within_budget": true,
+     "note": null,
+     "date_band": "by c. 3900 BC: nothing above ground (research 2.6)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -6.0,
+      "x1": 6.0,
+      "z0": -12.5,
+      "z1": 12.5
+     }
+    }
+   },
+   "states_mutually_exclusive": true,
+   "instance_slots": {
+    "Instance_lnehouse_decay": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "instance_of": {
+      "asset_id": "LNE-HOUSE-001",
+      "file": "art/returns/late-neolithic-batch1/LNE-HOUSE-001/r001/models/lnehouse_decay.glb",
+      "branch": "art/lne-house-001-r001",
+      "commit": "ef4f26a73adbb20d18b0e5d864b05f6b90a8685d",
+      "sha256": "7de2285ac73079a3e89035e78ca20159cd91bee8adb066066b2edcef36752ea8",
+      "on_main_at_job_start": false
+     }
+    }
+   }
+  },
+  {
+   "file": "models/ene_interval_barrow_states.glb",
+   "sha256": "29d26f720ee58f014372743dd0b2717048da0c69c1933747ac3eedc6c1c1075f",
+   "bytes": 817168,
+   "triangles": 2392,
+   "triangles_godot": 2392,
+   "triangles_blender": 2392,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_card",
+     "doubleSided": true,
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5
+    }
+   ],
+   "textures": [
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 46.0,
+    "height": 2.0661,
+    "depth": 12.8,
+    "min": [
+     -23.0,
+     -0.4192,
+     -6.4
+    ],
+    "max": [
+     23.0,
+     1.6469,
+     6.4
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z (barrow long axis along X, apse at -X, as ENE-LONGBARROW-001)",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "crest_point": {
+     "pos": [
+      -6.0,
+      0.656,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_TimberRotting"
+    },
+    "trench_mid_n": {
+     "pos": [
+      0.0,
+      0.2249,
+      -3.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_TimberRotting"
+    },
+    "trench_mid_s": {
+     "pos": [
+      0.0,
+      0.2249,
+      3.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_TimberRotting"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_barrow_states"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "ene_interval_card (alphaMode MASK, cutoff 0.5: grass / foliage / brush cards, brief-listed exception)"
+   ],
+   "physical_dimensions_m": null,
+   "states": {
+    "State_BarrowUse": {
+     "triangles": 664,
+     "bounds_min": [
+      -20.5,
+      -0.15,
+      -3.11
+     ],
+     "bounds_max": [
+      20.5,
+      1.6,
+      3.11
+     ],
+     "budget_tris": null,
+     "within_budget": null,
+     "note": "instanced longbarrow_kolin_use; labelled proxy 664 tris",
+     "date_band": "3900/3800-3500/3400 BC (ENE-S3 p. 45)",
+     "evidence": "R (learning panel only)",
+     "host_terrain_cut_xz": null
+    },
+    "State_TimberRotting": {
+     "triangles": 1432,
+     "bounds_min": [
+      -23.0,
+      -0.4192,
+      -6.4
+     ],
+     "bounds_max": [
+      23.0,
+      1.6469,
+      6.4
+     ],
+     "budget_tris": 2200,
+     "within_budget": true,
+     "note": null,
+     "date_band": "after c. 3400 BC (no further burials, ENE-S4 pp. 205, 209)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -23.0,
+      "x1": 23.0,
+      "z0": -6.4,
+      "z1": 6.4
+     }
+    },
+    "State_Eroded": {
+     "triangles": 296,
+     "bounds_min": [
+      -23.0,
+      -0.03,
+      -6.2
+     ],
+     "bounds_max": [
+      23.0,
+      0.48,
+      6.2
+     ],
+     "budget_tris": null,
+     "within_budget": null,
+     "note": "instanced longbarrow_kolin_eroded; labelled proxy 296 tris",
+     "date_band": "c. 2900 BC: unused for c. 1000 years (ENE-S4 pp. 205, 209)",
+     "evidence": "R",
+     "host_terrain_cut_xz": null
+    }
+   },
+   "states_mutually_exclusive": true,
+   "instance_slots": {
+    "Instance_longbarrow_kolin_use": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "instance_of": {
+      "asset_id": "ENE-LONGBARROW-001",
+      "file": "art/returns/eneolithic-batch1/ENE-LONGBARROW-001/r001/models/longbarrow_kolin_use.glb",
+      "branch": "art/ene-longbarrow-001-r001",
+      "commit": "a9a5071f90028af578f8a7857d1138847b647ae6",
+      "sha256": "0b2ac01240cbfe212a2bdbdf48e88210cd4e9e5e678f8c91f9bdfd8d6c5b2fdb",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_longbarrow_kolin_eroded": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "instance_of": {
+      "asset_id": "ENE-LONGBARROW-001",
+      "file": "art/returns/eneolithic-batch1/ENE-LONGBARROW-001/r001/models/longbarrow_kolin_eroded.glb",
+      "branch": "art/ene-longbarrow-001-r001",
+      "commit": "a9a5071f90028af578f8a7857d1138847b647ae6",
+      "sha256": "e0fc0f6882621536ca3f3868b44a8dce1d8b314cb3edb7fe38f4d0e9bbcb300c",
+      "on_main_at_job_start": false
+     }
+    }
+   }
+  },
+  {
+   "file": "models/ene_interval_ditch_states.glb",
+   "sha256": "3571eb3a1fc6a6bef6b1b1a1c6373e3314c2e513a76b1d4fab4d0e83b0681b4e",
+   "bytes": 1026496,
+   "triangles": 3534,
+   "triangles_godot": 3534,
+   "triangles_blender": 3534,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_card",
+     "doubleSided": true,
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5
+    }
+   ],
+   "textures": [
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 20.0,
+    "height": 3.5712,
+    "depth": 18.0,
+    "min": [
+     -10.0,
+     -2.3,
+     -7.0
+    ],
+    "max": [
+     10.0,
+     1.2712,
+     11.0
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z (ditch runs along X between snap_start/snap_end, as LAND-003)",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "State_DitchOpen/ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -1.8455,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_DitchOpen"
+    },
+    "State_DitchSilting/ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -0.85,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_DitchSilting"
+    },
+    "State_DitchSilted/ditch_floor_mid": {
+     "pos": [
+      0.0,
+      -0.3,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_DitchSilted"
+    },
+    "snap_start": {
+     "pos": [
+      -10.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_ditch_states"
+    },
+    "snap_end": {
+     "pos": [
+      10.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_ditch_states"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.0,
+      -4.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_ditch_states"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "ene_interval_card (alphaMode MASK, cutoff 0.5: grass / foliage / brush cards, brief-listed exception)"
+   ],
+   "physical_dimensions_m": null,
+   "states": {
+    "State_DitchOpen": {
+     "triangles": 1164,
+     "bounds_min": [
+      -10.0,
+      -2.3,
+      -7.0
+     ],
+     "bounds_max": [
+      10.0,
+      1.2712,
+      11.0
+     ],
+     "budget_tris": 1600,
+     "within_budget": true,
+     "note": null,
+     "date_band": "3900/3800-3500/3400 BC (ENE-S3 p. 45)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -10.0,
+      "x1": 10.0,
+      "z0": -7.0,
+      "z1": 11.0
+     }
+    },
+    "State_DitchSilting": {
+     "triangles": 1206,
+     "bounds_min": [
+      -10.0,
+      -2.3,
+      -7.0
+     ],
+     "bounds_max": [
+      10.0,
+      1.0938,
+      11.0
+     ],
+     "budget_tris": 1600,
+     "within_budget": true,
+     "note": null,
+     "date_band": "c. 3500-3100 BC",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -10.0,
+      "x1": 10.0,
+      "z0": -7.0,
+      "z1": 11.0
+     }
+    },
+    "State_DitchSilted": {
+     "triangles": 1164,
+     "bounds_min": [
+      -10.0,
+      -2.3,
+      -7.0
+     ],
+     "bounds_max": [
+      10.0,
+      0.2551,
+      11.0
+     ],
+     "budget_tris": 1600,
+     "within_budget": true,
+     "note": "own state; LAND-003 not merged",
+     "date_band": "by c. 2900 BC",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -10.0,
+      "x1": 10.0,
+      "z0": -7.0,
+      "z1": 11.0
+     }
+    }
+   },
+   "states_mutually_exclusive": true
+  },
+  {
+   "file": "models/ene_interval_terrace_hollows.glb",
+   "sha256": "48d4f56d39cacc4cf6d941bd2216b7218151522db3a796ba66f578ab8b6211b4",
+   "bytes": 597456,
+   "triangles": 458,
+   "triangles_godot": 458,
+   "triangles_blender": 458,
+   "materials": 1,
+   "material_inventory": [
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    }
+   ],
+   "textures": [
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.0,
+    "height": 0.484,
+    "depth": 10.0,
+    "min": [
+     -7.0,
+     -0.35,
+     -5.0
+    ],
+    "max": [
+     7.0,
+     0.134,
+     5.0
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "molehill_spot": {
+     "pos": [
+      -0.9,
+      -0.006,
+      2.9
+     ],
+     "yaw_deg": 0.0,
+     "parent": "State_BadenHollows"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_terrace_hollows"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "physical_dimensions_m": null,
+   "states": {
+    "State_BadenHollows": {
+     "triangles": 458,
+     "bounds_min": [
+      -7.0,
+      -0.35,
+      -5.0
+     ],
+     "bounds_max": [
+      7.0,
+      0.134,
+      5.0
+     ],
+     "budget_tris": 600,
+     "within_budget": true,
+     "note": null,
+     "date_band": "c. 3400-3100 BC (ENE-S2 p. 368)",
+     "evidence": "R (memory only; no Baden asset)",
+     "host_terrain_cut_xz": {
+      "x0": -7.0,
+      "x1": 7.0,
+      "z0": -5.0,
+      "z1": 5.0
+     }
+    }
+   },
+   "states_mutually_exclusive": true
+  },
+  {
+   "file": "models/ene_interval_spur_states.glb",
+   "sha256": "b184fe09d0968fa68077b56c55b89fefa98925641a8765ee263c92824896e159",
+   "bytes": 1856924,
+   "triangles": 10131,
+   "triangles_godot": 10131,
+   "triangles_blender": 10131,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_card",
+     "doubleSided": true,
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5
+    }
+   ],
+   "textures": [
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 50.4704,
+    "height": 7.543,
+    "depth": 35.07,
+    "min": [
+     -25.0,
+     -2.1863,
+     -17.5
+    ],
+    "max": [
+     25.4704,
+     5.3567,
+     17.57
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z (ENE-SETTLE-001 layout_acropolis frame; gate at -Z)",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "brush_heap_1": {
+     "pos": [
+      -21.2,
+      0.0707,
+      -10.5
+     ],
+     "yaw_deg": 70.0,
+     "parent": "State_SpurCleared"
+    },
+    "brush_heap_2": {
+     "pos": [
+      19.8,
+      -0.127,
+      9.0
+     ],
+     "yaw_deg": -60.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_0": {
+     "pos": [
+      0.0,
+      0.0276,
+      -15.5
+     ],
+     "yaw_deg": -4.8,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_1": {
+     "pos": [
+      5.7728,
+      0.0562,
+      -15.015
+     ],
+     "yaw_deg": -14.41,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_2": {
+     "pos": [
+      11.3838,
+      -0.0049,
+      -13.5737
+     ],
+     "yaw_deg": -24.01,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_3": {
+     "pos": [
+      16.6756,
+      -0.0583,
+      -11.2164
+     ],
+     "yaw_deg": -33.62,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_4": {
+     "pos": [
+      21.5,
+      0.0101,
+      -8.0092
+     ],
+     "yaw_deg": -90.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_5": {
+     "pos": [
+      21.5,
+      0.0696,
+      -2.8395
+     ],
+     "yaw_deg": -90.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_6": {
+     "pos": [
+      21.5,
+      0.0815,
+      2.3303
+     ],
+     "yaw_deg": -90.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_7": {
+     "pos": [
+      21.5,
+      -0.0985,
+      7.5
+     ],
+     "yaw_deg": -125.48,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_8": {
+     "pos": [
+      19.8634,
+      -0.1229,
+      9.7961
+     ],
+     "yaw_deg": -157.33,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_9": {
+     "pos": [
+      15.2028,
+      -0.0582,
+      11.7426
+     ],
+     "yaw_deg": -169.44,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_10": {
+     "pos": [
+      8.2277,
+      -0.2204,
+      13.0433
+     ],
+     "yaw_deg": -176.82,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_11": {
+     "pos": [
+      0.0,
+      -0.1397,
+      13.5
+     ],
+     "yaw_deg": 176.82,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_12": {
+     "pos": [
+      -8.2277,
+      0.0904,
+      13.0433
+     ],
+     "yaw_deg": 169.44,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_13": {
+     "pos": [
+      -15.2028,
+      -0.0428,
+      11.7426
+     ],
+     "yaw_deg": 157.33,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_14": {
+     "pos": [
+      -19.8634,
+      0.0463,
+      9.7961
+     ],
+     "yaw_deg": 125.48,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_15": {
+     "pos": [
+      -21.5,
+      0.103,
+      7.5
+     ],
+     "yaw_deg": 90.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_16": {
+     "pos": [
+      -21.5,
+      0.2442,
+      2.3303
+     ],
+     "yaw_deg": 90.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_17": {
+     "pos": [
+      -21.5,
+      0.1947,
+      -2.8395
+     ],
+     "yaw_deg": 90.0,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_18": {
+     "pos": [
+      -21.5,
+      0.1687,
+      -8.0092
+     ],
+     "yaw_deg": 33.62,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_19": {
+     "pos": [
+      -16.6756,
+      0.2328,
+      -11.2164
+     ],
+     "yaw_deg": 24.01,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_20": {
+     "pos": [
+      -11.3838,
+      0.2382,
+      -13.5737
+     ],
+     "yaw_deg": 14.41,
+     "parent": "State_SpurCleared"
+    },
+    "peg_line_21": {
+     "pos": [
+      -5.7728,
+      0.1932,
+      -15.015
+     ],
+     "yaw_deg": 4.8,
+     "parent": "State_SpurCleared"
+    },
+    "view_barrow": {
+     "pos": [
+      -20.5,
+      -0.0059,
+      -12.5
+     ],
+     "yaw_deg": -135.0,
+     "parent": "ene_interval_spur_states"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      3.5,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "ene_interval_spur_states"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "ene_interval_card (alphaMode MASK, cutoff 0.5: grass / foliage / brush cards, brief-listed exception)"
+   ],
+   "physical_dimensions_m": null,
+   "states": {
+    "State_SpurScrub": {
+     "triangles": 2152,
+     "bounds_min": [
+      -25.0,
+      -2.1863,
+      -17.5
+     ],
+     "bounds_max": [
+      25.4704,
+      5.3567,
+      17.57
+     ],
+     "budget_tris": 3000,
+     "within_budget": true,
+     "note": null,
+     "date_band": "before c. 2900 BC",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -25.0,
+      "x1": 25.0,
+      "z0": -17.5,
+      "z1": 17.5
+     }
+    },
+    "State_SpurCleared": {
+     "triangles": 2836,
+     "bounds_min": [
+      -25.0,
+      -2.1863,
+      -17.5
+     ],
+     "bounds_max": [
+      25.0,
+      1.2475,
+      17.5
+     ],
+     "budget_tris": 3000,
+     "within_budget": true,
+     "note": null,
+     "date_band": "c. 2900 BC (arrival)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -25.0,
+      "x1": 25.0,
+      "z0": -17.5,
+      "z1": 17.5
+     }
+    },
+    "State_PalisadeTrench": {
+     "triangles": 2670,
+     "bounds_min": [
+      -25.0,
+      -2.1863,
+      -17.5
+     ],
+     "bounds_max": [
+      25.0,
+      1.2475,
+      17.5
+     ],
+     "budget_tris": 3000,
+     "within_budget": true,
+     "note": "own ground+pegs 2590 + 4 labelled proxies 80; with the real ENE-PALISADE-001 instances 2590 + 4 x 1074 = 6886 drawn",
+     "date_band": "c. 2900 BC (ENE-S1 p. 97)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -25.0,
+      "x1": 25.0,
+      "z0": -17.5,
+      "z1": 17.5
+     }
+    },
+    "State_PalisadeHalfbuilt": {
+     "triangles": 2473,
+     "bounds_min": [
+      -25.0,
+      -2.1863,
+      -17.5
+     ],
+     "bounds_max": [
+      25.0,
+      2.8596,
+      17.5
+     ],
+     "budget_tris": 3000,
+     "within_budget": true,
+     "note": "own ground+pegs 2353 + 4 labelled proxies 120; with the real instances 2353 + 4 x 928 = 6065 drawn",
+     "date_band": "c. 2900 BC (ENE-S1 p. 97)",
+     "evidence": "R",
+     "host_terrain_cut_xz": {
+      "x0": -25.0,
+      "x1": 25.0,
+      "z0": -17.5,
+      "z1": 17.5
+     }
+    }
+   },
+   "states_mutually_exclusive": true,
+   "instance_slots": {
+    "Instance_palisade_10m_trench_E1": {
+     "pos": [
+      6.4115,
+      0.0682,
+      -14.5311
+     ],
+     "yaw_deg": -10.79,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_trench.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "b9449cb25cce81a489fb7e5805965be31e7bc609a5ed351e7f1a04756552fe87",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_trench_E2": {
+     "pos": [
+      15.7617,
+      -0.0821,
+      -11.2929
+     ],
+     "yaw_deg": -27.41,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_trench.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "b9449cb25cce81a489fb7e5805965be31e7bc609a5ed351e7f1a04756552fe87",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_trench_W1": {
+     "pos": [
+      -6.4115,
+      0.2122,
+      -14.5311
+     ],
+     "yaw_deg": 10.79,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_trench.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "b9449cb25cce81a489fb7e5805965be31e7bc609a5ed351e7f1a04756552fe87",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_trench_W2": {
+     "pos": [
+      -15.7617,
+      0.2596,
+      -11.2929
+     ],
+     "yaw_deg": 27.41,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_trench.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "b9449cb25cce81a489fb7e5805965be31e7bc609a5ed351e7f1a04756552fe87",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_halfbuilt_E1": {
+     "pos": [
+      6.4115,
+      0.0682,
+      -14.5311
+     ],
+     "yaw_deg": -10.79,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_halfbuilt.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "50016c1b200a7b1f2c06b8425e2832c45131e38c44c33cb9e412da0006de0d36",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_halfbuilt_E2": {
+     "pos": [
+      15.7617,
+      -0.0821,
+      -11.2929
+     ],
+     "yaw_deg": -27.41,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_halfbuilt.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "50016c1b200a7b1f2c06b8425e2832c45131e38c44c33cb9e412da0006de0d36",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_halfbuilt_W1": {
+     "pos": [
+      -6.4115,
+      0.2122,
+      -14.5311
+     ],
+     "yaw_deg": 10.79,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_halfbuilt.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "50016c1b200a7b1f2c06b8425e2832c45131e38c44c33cb9e412da0006de0d36",
+      "on_main_at_job_start": false
+     }
+    },
+    "Instance_palisade_10m_halfbuilt_W2": {
+     "pos": [
+      -15.7617,
+      0.2596,
+      -11.2929
+     ],
+     "yaw_deg": 27.41,
+     "instance_of": {
+      "asset_id": "ENE-PALISADE-001",
+      "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_halfbuilt.glb",
+      "branch": "art/ene-palisade-001-r001",
+      "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+      "sha256": "50016c1b200a7b1f2c06b8425e2832c45131e38c44c33cb9e412da0006de0d36",
+      "on_main_at_job_start": false
+     }
+    }
+   }
+  },
+  {
+   "file": "models/interval_props.glb",
+   "sha256": "2debd3aab16aa4d87b7eeb0b1012c4d1c501e3dba31467b6dc95380f57c40f68",
+   "bytes": 550324,
+   "triangles": 121,
+   "triangles_godot": 121,
+   "triangles_blender": 121,
+   "materials": 2,
+   "material_inventory": [
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_card",
+     "doubleSided": true,
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5
+    }
+   ],
+   "textures": [
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.7997,
+    "height": 0.57,
+    "depth": 1.66,
+    "min": [
+     -0.375,
+     -0.15,
+     -0.8
+    ],
+    "max": [
+     1.4247,
+     0.42,
+     0.86
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "brush_bundle/grip": {
+     "pos": [
+      0.0,
+      0.05,
+      0.8
+     ],
+     "yaw_deg": 0.0,
+     "parent": "brush_bundle"
+    },
+    "old_adze/grip": {
+     "pos": [
+      0.8,
+      0.015,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "old_adze"
+    },
+    "peg/grip": {
+     "pos": [
+      1.4,
+      0.3,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "peg"
+    },
+    "label_anchor": {
+     "pos": [
+      0.6,
+      1.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "interval_props"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "ene_interval_card (alphaMode MASK, cutoff 0.5: grass / foliage / brush cards, brief-listed exception)"
+   ],
+   "physical_dimensions_m": null,
+   "budget": {
+    "triangles": 400,
+    "within_budget": true,
+    "parts": {
+     "brush_bundle": 73,
+     "old_adze": 28,
+     "peg": 20
+    }
+   }
+  },
+  {
+   "file": "models/person_interval.glb",
+   "sha256": "bb25bcf32803e197899dfe4ca2f9b579093d3466ae4632c7e1e68b4ed022a9e5",
+   "bytes": 1406680,
+   "triangles": 2555,
+   "triangles_godot": 2555,
+   "triangles_blender": 2555,
+   "materials": 4,
+   "material_inventory": [
+    {
+     "name": "body",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "garment",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_opaque",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null
+    },
+    {
+     "name": "ene_interval_card",
+     "doubleSided": true,
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "mime": "image/png",
+     "size": [
+      256,
+      256
+     ],
+     "sha256": "1da96de250490722fee1c4f68ea50257f958c1f5d750e12eaa6b6734259a8199",
+     "embedded": true
+    },
+    {
+     "name": "ene_interval_atlas",
+     "mime": "image/png",
+     "size": [
+      1024,
+      1024
+     ],
+     "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.566,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.206
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.36
+    ]
+   },
+   "root_transform": "identity",
+   "model_front": "+Z (ENE-PERSON-001 body)",
+   "extensionsUsed": [],
+   "extensionsRequired": [],
+   "anchors": {
+    "wrist_ornament.L": {
+     "pos": [
+      0.2563,
+      0.8806,
+      0.0
+     ],
+     "yaw_deg": -0.0,
+     "parent": "forearm.L"
+    },
+    "carry_anchor": {
+     "pos": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "yaw_deg": 179.57,
+     "parent": "hand.R"
+    },
+    "wrist_ornament.R": {
+     "pos": [
+      -0.2563,
+      0.8806,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "forearm.R"
+    },
+    "neck_ornament": {
+     "pos": [
+      0.0,
+      1.47,
+      0.003
+     ],
+     "yaw_deg": 0.0,
+     "parent": "neck"
+    },
+    "back_carry": {
+     "pos": [
+      -0.0,
+      1.25,
+      -0.1273
+     ],
+     "yaw_deg": 0.0,
+     "parent": "chest"
+    },
+    "chest_fastener": {
+     "pos": [
+      0.0,
+      1.33,
+      0.1206
+     ],
+     "yaw_deg": 0.0,
+     "parent": "chest"
+    },
+    "belt_front": {
+     "pos": [
+      0.0,
+      1.027,
+      0.138
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    },
+    "belt_side.R": {
+     "pos": [
+      -0.1792,
+      1.027,
+      -0.0197
+     ],
+     "yaw_deg": 0.0,
+     "parent": "pelvis"
+    }
+   },
+   "animations": [
+    {
+     "name": "carry_walk",
+     "duration_s": 1,
+     "channels": 69,
+     "godot_loop_mode": "LOOP_LINEAR"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2,
+     "channels": 69,
+     "godot_loop_mode": "LOOP_LINEAR"
+    },
+    {
+     "name": "rest",
+     "duration_s": 2,
+     "channels": 69,
+     "godot_loop_mode": "LOOP_LINEAR"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1,
+     "channels": 69,
+     "godot_loop_mode": "LOOP_LINEAR"
+    },
+    {
+     "name": "work",
+     "duration_s": 2,
+     "channels": 69,
+     "godot_loop_mode": "LOOP_LINEAR"
+    },
+    {
+     "name": "brush_drag_enter",
+     "duration_s": 0.8,
+     "channels": 72,
+     "godot_loop_mode": "LOOP_NONE"
+    },
+    {
+     "name": "brush_drag_loop",
+     "duration_s": 2.4,
+     "channels": 72,
+     "godot_loop_mode": "LOOP_LINEAR"
+    },
+    {
+     "name": "brush_drag_exit",
+     "duration_s": 0.8,
+     "channels": 72,
+     "godot_loop_mode": "LOOP_NONE"
+    },
+    {
+     "name": "find_pick_up",
+     "duration_s": 4.0,
+     "channels": 73,
+     "godot_loop_mode": "LOOP_NONE"
+    },
+    {
+     "name": "look_over_land",
+     "duration_s": 4.0,
+     "channels": 69,
+     "godot_loop_mode": "LOOP_NONE"
+    }
+   ],
+   "double_sided_exceptions": [
+    "ene_interval_card (alphaMode MASK, cutoff 0.5: grass / foliage / brush cards, brief-listed exception)"
+   ],
+   "physical_dimensions_m": null,
+   "budget": {
+    "body_triangles": 2370,
+    "prop_triangles": 185,
+    "prop_budget": 200,
+    "within_budget": true,
+    "note": "props = brush_bundle 73 + four visibility-switched copies of old_adze (28 each: ground, hand.R_prop, hand.L_prop, belt_side.L)"
+   },
+   "body": "ENE-PERSON-001 person_ene_a (unmerged PR branch art/ene-person-001-r001 @ 802aeed); 23 joints, no new bones",
+   "skins": 1
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_materials_list": [
+  "ene_interval_opaque (OPAQUE, single-sided)",
+  "ene_interval_card (MASK 0.5, doubleSided: listed card exception)"
+ ],
+ "inherited_materials": [
+  "body, garment (ENE-PERSON-001 person_ene_a, unchanged, palette_a 256x256)"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "ene_interval_atlas",
+   "size": [
+    1024,
+    1024
+   ],
+   "file": "source/textures/ene_interval_atlas.png",
+   "sha256": "bcbf4652b88499de4c5d7f2ebb97603f2f52159a035cdfdf0bbb89f2dbcfd722",
+   "note": "embedded in each GLB (self-contained files)"
+  }
+ ],
+ "dependencies": {
+  "lnehouse_decay": {
+   "asset_id": "LNE-HOUSE-001",
+   "branch": "art/lne-house-001-r001",
+   "commit": "ef4f26a73adbb20d18b0e5d864b05f6b90a8685d",
+   "file": "art/returns/late-neolithic-batch1/LNE-HOUSE-001/r001/models/lnehouse_decay.glb",
+   "sha256": "7de2285ac73079a3e89035e78ca20159cd91bee8adb066066b2edcef36752ea8",
+   "merged_on_main_at_job_start": false
+  },
+  "longbarrow_kolin_use": {
+   "asset_id": "ENE-LONGBARROW-001",
+   "branch": "art/ene-longbarrow-001-r001",
+   "commit": "a9a5071f90028af578f8a7857d1138847b647ae6",
+   "file": "art/returns/eneolithic-batch1/ENE-LONGBARROW-001/r001/models/longbarrow_kolin_use.glb",
+   "sha256": "0b2ac01240cbfe212a2bdbdf48e88210cd4e9e5e678f8c91f9bdfd8d6c5b2fdb",
+   "merged_on_main_at_job_start": false
+  },
+  "longbarrow_kolin_eroded": {
+   "asset_id": "ENE-LONGBARROW-001",
+   "branch": "art/ene-longbarrow-001-r001",
+   "commit": "a9a5071f90028af578f8a7857d1138847b647ae6",
+   "file": "art/returns/eneolithic-batch1/ENE-LONGBARROW-001/r001/models/longbarrow_kolin_eroded.glb",
+   "sha256": "e0fc0f6882621536ca3f3868b44a8dce1d8b314cb3edb7fe38f4d0e9bbcb300c",
+   "merged_on_main_at_job_start": false
+  },
+  "palisade_10m_trench": {
+   "asset_id": "ENE-PALISADE-001",
+   "branch": "art/ene-palisade-001-r001",
+   "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+   "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_trench.glb",
+   "sha256": "b9449cb25cce81a489fb7e5805965be31e7bc609a5ed351e7f1a04756552fe87",
+   "merged_on_main_at_job_start": false
+  },
+  "palisade_10m_halfbuilt": {
+   "asset_id": "ENE-PALISADE-001",
+   "branch": "art/ene-palisade-001-r001",
+   "commit": "0be594fede2e9c395fcb0dfffcdb665e33a3db1a",
+   "file": "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/palisade_10m_halfbuilt.glb",
+   "sha256": "50016c1b200a7b1f2c06b8425e2832c45131e38c44c33cb9e412da0006de0d36",
+   "merged_on_main_at_job_start": false
+  },
+  "layout_acropolis": {
+   "asset_id": "ENE-SETTLE-001",
+   "branch": "art/ene-settle-001-r001",
+   "commit": "609d0d7c8427ab0d1f97d3458d44f6c132c742be",
+   "file": "art/returns/eneolithic-batch1/ENE-SETTLE-001/r001/models/layout_acropolis.glb",
+   "sha256": "2063bc1e40512f11361c071300d224ea10c51bb1e05ebee367c24994549707a4",
+   "merged_on_main_at_job_start": false
+  },
+  "ditch_segment_silted": {
+   "asset_id": "LAND-003",
+   "branch": "art/land-003-r001",
+   "commit": "9c0fe996738af2eeb2ce76faf18034f6fa20d3b2",
+   "file": "art/returns/eba-batch1/LAND-003/r001/models/ditch_segment_silted.glb",
+   "sha256": "28d46ef0ea98b4f9ab8f34ceb8cd5d00df43bfcb9a45944489cc008449731c2a",
+   "merged_on_main_at_job_start": false
+  },
+  "person_ene_a": {
+   "asset_id": "ENE-PERSON-001",
+   "branch": "art/ene-person-001-r001",
+   "commit": "802aeedcbc60e306c6a75b08ae270e42463b0660",
+   "file": "art/returns/eneolithic-batch1/ENE-PERSON-001/r001/models/person_ene_a.glb",
+   "sha256": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+   "merged_on_main_at_job_start": false
+  },
+  "axe_spilite_hafted": {
+   "asset_id": "ENE-TOOLKIT-001",
+   "branch": "art/ene-toolkit-001-r001",
+   "commit": "7f17d155043524046b88eab21389c51e7caaabc7",
+   "file": "art/returns/eneolithic-batch1/ENE-TOOLKIT-001/r001/models/axe_spilite_hafted.glb",
+   "sha256": "603a9723995f16fe9d61de34d5d0f1543d116a70b56f05f1cc21ca3f2330307a",
+   "merged_on_main_at_job_start": false
+  }
+ },
+ "dependency_status": "None of LNE-HOUSE-001, ENE-LONGBARROW-001, ENE-PALISADE-001, ENE-SETTLE-001, LAND-003, ENE-PERSON-001 was on main (516805b) at job start. Instanced states carry Instance_<dep> empties (extras.instance_of: asset/branch/commit/sha256) plus labelled Proxy_<dep> meshes with hide_when_instanced=true. Previews attach the real PR-branch GLBs under the Instance_* nodes.",
+ "reference_ids": [
+  "ENE-S1 p. 97",
+  "ENE-S1 p. 102",
+  "ENE-S1 p. 107",
+  "ENE-S2 p. 368",
+  "ENE-S3 p. 45",
+  "ENE-S3 p. 124",
+  "ENE-S4 pp. 205, 209",
+  "content/research/eneolithic/README.md §2.5, §2.6, §3.5"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (1.70 m preview fixture, main)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "lnehouse_decay": "7de2285ac73079a3e89035e78ca20159cd91bee8adb066066b2edcef36752ea8",
+  "longbarrow_kolin_use": "0b2ac01240cbfe212a2bdbdf48e88210cd4e9e5e678f8c91f9bdfd8d6c5b2fdb",
+  "longbarrow_kolin_eroded": "e0fc0f6882621536ca3f3868b44a8dce1d8b314cb3edb7fe38f4d0e9bbcb300c",
+  "palisade_10m_trench": "b9449cb25cce81a489fb7e5805965be31e7bc609a5ed351e7f1a04756552fe87",
+  "palisade_10m_halfbuilt": "50016c1b200a7b1f2c06b8425e2832c45131e38c44c33cb9e412da0006de0d36",
+  "layout_acropolis": "2063bc1e40512f11361c071300d224ea10c51bb1e05ebee367c24994549707a4",
+  "ditch_segment_silted": "28d46ef0ea98b4f9ab8f34ceb8cd5d00df43bfcb9a45944489cc008449731c2a",
+  "person_ene_a": "7137c3bf241c49600d42a28aaf49ba57137bd1decb2d0ff001cf0063103f199e",
+  "axe_spilite_hafted": "603a9723995f16fe9d61de34d5d0f1543d116a70b56f05f1cc21ca3f2330307a"
+ },
+ "continuity": {
+  "barrow_foot_to_use_palisade_p95_m": 0.2094,
+  "barrow_anchor_xz_offset_m": 0.0,
+  "peg_line_vs_palisade_line_max_xz_m": 0.0,
+  "ditch_silted_vs_land003_max_dy_in_ditch_m": 0.0509,
+  "ditch_silted_vs_land003_max_rim_edge_offset_m": 0.2,
+  "barrow_eroded_bank_beyond_timber_rotting_patch_max_m": 0.2,
+  "evidence": "checks/continuity.json"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "all decay/silting/clearance stages, their look and timing",
+   "evidence": "R"
+  },
+  {
+   "part": "dates in state extras and overlay text",
+   "evidence": "E (ENE-S3 p. 45; ENE-S2 p. 368; ENE-S1 p. 97; ENE-S4 pp. 205, 209)"
+  },
+  {
+   "part": "State_BadenHollows (three faint hollows, sherds in a molehill)",
+   "evidence": "R (memory only; no Baden asset, no Baden people)"
+  },
+  {
+   "part": "spur cleared before the trench was cut; brush heaps; peg line",
+   "evidence": "R"
+  },
+  {
+   "part": "old adze found in the grass",
+   "evidence": "R built on E (Denemark shoe-last adze, ENE-S1 p. 107)"
+  },
+  {
+   "part": "all motions (brush_drag_*, find_pick_up, look_over_land)",
+   "evidence": "R"
+  },
+  {
+   "part": "that it happens on this spur; the people; the season",
+   "evidence": "F"
+  },
+  {
+   "part": "ditch width/depth",
+   "evidence": "R within research §3.5 ranges; DitchSilted 0.30 m deep"
+  }
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "resource": "ENE-PERSON-001 person_ene_a body, rig, materials and its five clips",
+   "use": "body of person_interval.glb (unchanged mesh/skin; clips added)",
+   "source": "art/ene-person-001-r001 @ 802aeed"
+  },
+  {
+   "resource": "ENE-LONGBARROW-001 lb_params.py",
+   "use": "read-only parameter copy source/vendor/ene_longbarrow_params.py (footprint match)",
+   "source": "art/ene-longbarrow-001-r001"
+  },
+  {
+   "resource": "ENE-SETTLE-001 generator/layout.py",
+   "use": "read-only copy source/vendor/ene_settle_layout.py (palisade_line, outcrops)",
+   "source": "art/ene-settle-001-r001"
+  },
+  {
+   "resource": "ENE-PERSON-001 glb_eval.py",
+   "use": "read-only copy source/vendor/glb_eval.py",
+   "source": "art/ene-person-001-r001"
+  }
+ ],
+ "deviations": [
+  "Dependencies unmerged: instanced states ship Instance_* slots + labelled proxies (brief rule) instead of instances of merged GLBs.",
+  "State_DitchSilted is an own mesh (LAND-003 not merged); profile measured against the LAND-003 PR GLB in checks/continuity.json.",
+  "Retarget clips (adze_fell, dig_pick_loop, CARRYLOAD) not available on main: the demo runs the state strip and this job's clips only (brief fallback).",
+  "Prop visibility in person_interval.glb is switched by STEP scale keys (hidden = scale 0.001), so hidden adze copies are still drawn (28 tris each).",
+  "Godot makes node names unique on import: the per-state ditch_floor_mid anchors become ditch_floor_mid / ditch_floor_mid2 / ditch_floor_mid3 and props grip / grip2 / grip3; address them by their State_* / prop parent path."
+ ]
+}

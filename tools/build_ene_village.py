@@ -125,13 +125,29 @@ barrows = [
     {'pos': [round(CX - 36.0, 1), round(CZ + 36.0, 1)], 'yaw_deg': 75.0, 'diameter_m': 9.0,
      'height_m': 0.9, 'note': 'F: round barrow memory, grassed (F).'},
 ]
+# SB-211: the interval layer, what stands on the ground from the earlier occupation of the spur while the village stands.
+# One state of each ENE-INTERVAL-001 model, chosen after its decay (the GLB keeps the states as mutually exclusive
+# nodes; drawing one state keeps the layer small). The long-barrow, ditch-of-the-enclosure and spur states of
+# ENE-INTERVAL-001 are replaced: the barrows are procedural (SB-079), the palisade ditch is ENE-PALISADE-001.
+memory_objects = [
+    {'ref': 'ENE-INTERVAL-001/ene_interval_longhouse_states', 'state': 'mounds',
+     'pos': [-24.0, -36.0], 'y': round(at(-24.0, -36.0), 2), 'yaw_deg': 176.0, 'scale': 1.0, 'class': 'F',
+     'note': 'F: a long house of the older occupation decayed into mounds (model R, memory layer F). (F)'},
+    {'ref': 'ENE-INTERVAL-001/ene_interval_ditch_states', 'state': 'ditch_silted',
+     'pos': [28.0, -28.0], 'y': round(at(28.0, -28.0), 2), 'yaw_deg': 0.0, 'scale': 1.0, 'class': 'F',
+     'note': 'F: a ditch of an older enclosure, silted up (model R, memory layer F). (F)'},
+    {'ref': 'ENE-INTERVAL-001/ene_interval_terrace_hollows', 'state': 'baden_hollows',
+     'pos': [48.0, -8.0], 'y': round(at(48.0, -8.0), 2), 'yaw_deg': 0.0, 'scale': 1.0, 'class': 'F',
+     'note': 'F: terrace hollows of the older fields, overgrown (model R, memory layer F). (F)'},
+]
 village = {
     'id': 'eneolithic', 'schema': old['schema'], 'disc_radius_m': old['disc_radius_m'],
     'note': 'F: hypothetical Eneolithic (Řivnáč) spur village on the museum terrain; 9 structures, 5 occupied, 4 outer/abandoned. Variant B plateau (SB-202), 52.7 m from the stream.',
-    'memory_class': 'F', 'memory_note': 'F: long and round barrows at the edge are a memory layer, not a settlement claim.',
+    'memory_class': 'F', 'memory_note': 'F: long and round barrows at the edge and the interval layer of ENE-INTERVAL-001 (long-house mounds, silted ditch, terrace hollows) are a memory layer, not a settlement claim.',
     'houses': village_houses, 'abandoned_platforms': abandoned, 'palisade': palisade,
     'paths': paths, 'fields': fields, 'stream': old['stream'], 'clay_pit': old.get('clay_pit', []),
     'water_access': old.get('water_access', []), 'sites': {}, 'trees': trees, 'barrows': barrows,
+    'memory_objects': memory_objects,
 }
 terrain = {'id': 'eneolithic', 'schema': base['schema'], 'size': n, 'step_m': step, 'x0': x0, 'z0': z0,
            'heights_cm': [int(round(h * 100.0)) for h in H],
