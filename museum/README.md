@@ -354,6 +354,21 @@ models needed), prints one `anchor <level> ...` line per finding and a count, an
 anchors out, and exits 0; `--dry-run` writes nothing and exits 0 even when anchors are in error (read the log). Test:
 `checks/museum_village/run.sh sync_assets` (Python, `checks/sync_assets/`; real anchors from the returns as fixtures).
 
+### Clip names and `Helpers` (SB-142)
+
+Godot 4.5.1 trims a trailing `_loop` (or `-loop`) from a GLB animation name and turns the clip's loop on. `sync_assets.py`
+stores the trimmed name in `data/assets.json` (`dig_spade_loop` -> `dig_spade`), or `PoseDriver.apply` would silently skip the
+clip. The four older clips stored with the raw suffix were renamed together with their data references.
+
+`Catalogue.instantiate` hides a node named `Helpers` (a preview outline; Godot ignores `KHR_node_visibility`), so the
+reference-only `hamlet_markers.glb` cannot draw its 40 m square if another epoch imports it. No model of the SLAV v1
+selection has such a node.
+
+### Licence on the imported copies (SB-097, SB-142)
+
+`LICENSE-ASSETS.md` covers every model in `assets/`. The studio returns still say "unselected"; each imported asset's
+`asset.json` (`own_work_license`) and `PROVENANCE.md` (`## Museum use`) carry the museum licence instead.
+
 ## Evidence
 
 Epochs (SB-072): `data/periods/index.json` is the registry (order, default); `data/periods/<epoch>.json` is the epoch manifest (schema 2:

@@ -141,7 +141,10 @@
       "id": "slavic-batch1/SLAV-HOUSE-002",
       "models": [
         "house_state_dig",
-        "house_state_frame"
+        "house_state_frame",
+        "house_state_abandoned",
+        "house_state_refuse",
+        "house_fill_section"
       ]
     },
     {
@@ -429,6 +432,168 @@
       "id": "medieval-batch2/MED-LOOM-001",
       "models": [
         "loom_vertical_twobeam"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-HOUSE-001",
+      "models": [
+        "house_297x288",
+        "house_312x298",
+        "house_394x366"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-OVEN-001",
+      "models": [
+        "oven_stone_nw",
+        "oven_stone_ne_step",
+        "oven_fire_states",
+        "drying_rack",
+        "oven_clay_bread",
+        "person_oven"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-INTERIOR-001",
+      "models": [
+        "interior_bench_dressing",
+        "interior_floor",
+        "interior_props",
+        "interior_sunk_pot",
+        "interior_textile_corner"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-QUERN-001",
+      "models": [
+        "quern_rotary_slav",
+        "quern_floor_set",
+        "quern_worn",
+        "quern_broken",
+        "person_grind_floor"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-PIG-001",
+      "models": [
+        "pig_sow",
+        "pig_piglet",
+        "pig_young",
+        "pig_boar",
+        "acorn_ground",
+        "person_herd_pigs"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-HEN-001",
+      "models": [
+        "hen",
+        "cock",
+        "chick",
+        "hen_roost"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-FIELD-001",
+      "models": [
+        "rye_mature",
+        "spelt_mature",
+        "oats_mature",
+        "mixed_plot_mature",
+        "fallow_long_young"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-WOODLAND-001",
+      "models": [
+        "tree_pine_mature",
+        "tree_birch_mature",
+        "scrub_birch_hazel",
+        "tree_aspen_young",
+        "woodland_open_patch"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-HAMLET-001",
+      "models": [
+        "path_segments",
+        "refuse_hollow",
+        "spoil_heap_fresh",
+        "spoil_heap_weathered",
+        "stone_stack",
+        "woodpile_oven"
+      ]
+    },
+    {
+      "id": "slavic-batch1/SLAV-BUILD-001",
+      "models": [
+        "build_props",
+        "person_build_carry",
+        "person_build_dig",
+        "person_build_plank",
+        "person_build_post"
+      ]
+    },
+    {
+      "id": "slavic-batch2/SLAV-HOUSEWARE-001",
+      "models": [
+        "basket_wicker_set",
+        "bedding_hides",
+        "birchbark_box",
+        "bowl_wooden_set",
+        "bucket_stave",
+        "sack_grain",
+        "shelf_plank",
+        "trough_wooden_l"
+      ]
+    },
+    {
+      "id": "slavic-batch2/SLAV-PERSON-001",
+      "models": [
+        "person_slav_a",
+        "person_slav_b",
+        "person_slav_c",
+        "person_slav_d"
+      ]
+    },
+    {
+      "id": "slavic-batch2/SLAV-POTTERY-001",
+      "models": [
+        "pot_vase_l",
+        "pot_vase_m",
+        "pot_squat_s",
+        "pot_wide_s",
+        "pot_sunk_floor",
+        "cup_small",
+        "bowl_inturned",
+        "plate_flat",
+        "tray_roasting"
+      ]
+    },
+    {
+      "id": "slavic-batch2/SLAV-POTTERY-002",
+      "models": [
+        "person_potting",
+        "person_firing",
+        "potting_board",
+        "firing_hollow",
+        "drying_row",
+        "fired_pot",
+        "clay_lump_set"
+      ]
+    },
+    {
+      "id": "slavic-batch2/SLAV-IRONKIT-001",
+      "models": [
+        "adze_iron",
+        "awl_bone_handle",
+        "axe_shafthole",
+        "knife_convex",
+        "knife_small",
+        "pounder_stone",
+        "ring_wire_set",
+        "toolrack_slav",
+        "whetstone"
       ]
     }
   ]

@@ -1,0 +1,606 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-INTERIOR-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-INTERIOR-001.md (Early Slavic batch 1, proposal)",
+ "author": "Opus modelling agent (GitHub Copilot), original project work",
+ "actual_agent_model": "Claude Opus 5.5 (as assigned; self-reported)",
+ "tools": [
+  "Blender 5.2.3 (generator, re-import, contact checks)",
+  "Godot 4.5.1 stable (Compatibility / OpenGL import, headless check, GPU captures)",
+  "Python 3 + NumPy + Pillow (atlas, GLB parser, layout check, GIFs)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "orientation": "house_312x298 space of SLAV-HOUSE-001 r001: +Z = south (front, entrance), +X = east, oven in the NW corner; all five GLBs share the house origin and are placed with the house transform",
+ "origin": "SLAV-HOUSE-001 house origin: pit centre at ground level (pit floor y -0.60, bench top y +0.10)",
+ "fits": "SLAV-HOUSE-001 r001 house_312x298 / house_312x298_roofoff (Skramniky 6 plan, 3.12 x 2.98 m)",
+ "integration": [
+  "Place all five GLBs at the house transform. Default states: Floor_swept, Pot_rim + Lid.",
+  "interior_floor sits 2 mm above the house `Floor` quad. Hide the house `Floor` node when the open pot (Lid hidden) or Hole_only is shown, or when SLAV-OVEN-001 oven_front Pit_open is used: the house quad otherwise caps every opening. The decal has holes at sunk_pot (r 0.105), the oven front pit (r 0.172) and the firebox floor (assumes SLAV-OVEN-001 oven_stone_nw at oven_corner).",
+  "Use either this kit's interior_sunk_pot or SLAV-OVEN-001 oven_front `Sunk_pot`, not both (same point). This kit's charcoal smear is painted into the floor; oven_front `Charcoal_patch` may be hidden.",
+  "Containers, bedding hides, sacks and the birch-bark box come from SLAV-HOUSEWARE-001 at store_spot_1..3, water_pot and the SLAV-HOUSE-001 bench anchors."
+ ],
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Inside a sunken house — bench and sunk pot after Roztoky; furnishings are reconstruction",
+ "models": [
+  {
+   "file": "models/interior_bench_dressing.glb",
+   "role": "bench-top base layer on the SLAV-HOUSE-001 bench: straw bed with a low plank kerb and two pegs (west, sleeping place behind the oven, notched round the second ridge post), straw pad with a low board (east), straw tufts draped over the boards",
+   "triangles": 252,
+   "triangles_per_mesh_node": {
+    "Kerb": 30,
+    "Kerb_east": 10,
+    "Straw_bed": 136,
+    "Straw_pad_east": 48,
+    "Straw_tufts": 28
+   },
+   "triangles_per_state": null,
+   "triangle_budget": 500,
+   "budget_ok_all_nodes": true,
+   "materials": 1,
+   "material_names": [
+    "SLAV_INTERIOR_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_interior",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "182f47c615b6e8966b288d340a5b40d7069c38dacb6904467a815acf3f7454f0",
+     "role": "base colour (sRGB) kit atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "depth": 0.882,
+    "height": 0.135,
+    "max": [
+     1.53,
+     0.205,
+     -1.488
+    ],
+    "min": [
+     -1.53,
+     0.07,
+     -2.37
+    ],
+    "width": 3.06,
+    "note": "all mesh nodes together in house_312x298 coordinates (decoded POSITION x node world matrices)"
+   },
+   "root_node": "SLAV_INTERIOR_bench_dressing",
+   "root_transform": "identity (parser: no TRS on the root; Godot root_transform_identity=True; Blender True)",
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.0,
+      -0.2
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "room label, 1.0 m above ground over the pit centre"
+    },
+    "sit_1": {
+     "position_m": [
+      0.62,
+      0.1,
+      -1.47
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench edge seat point (front board top edge, y +0.10..+0.12); +Z faces south into the pit; feet on the pit floor y -0.60 about 0.30 m forward"
+    },
+    "sit_2": {
+     "position_m": [
+      1.18,
+      0.1,
+      -1.47
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "second bench edge seat, 0.56 m east of sit_1 (seated figure width 0.53 m)"
+    },
+    "sleep_1": {
+     "position_m": [
+      -0.62,
+      0.145,
+      -1.75
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "straw bed top, front place (1.87 x 0.42 m); anchor +Z (yaw 90) points along the body to the head end (east); SLEEP-001"
+    },
+    "sleep_2": {
+     "position_m": [
+      -0.62,
+      0.145,
+      -2.14
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "straw bed top, back place, head to the west (head-to-foot with sleep_1); feet end passes the second ridge post"
+    },
+    "sleep_3": {
+     "position_m": [
+      0.97,
+      0.145,
+      -2.12
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "east straw pad (1.11 x 0.50 m): child place or a curled sleeper; head east"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.32,
+      0.1,
+      -1.67
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top behind the sitters (they perch in front of the board), for a pot or the birch-bark box (SLAV-HOUSEWARE-001)"
+    }
+   },
+   "animations": [],
+   "states": null,
+   "visible_mesh_nodes_all": 5,
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "godot_triangles": 252,
+   "blender_reimport_triangles": 252,
+   "glb_bytes": 537204,
+   "glb_sha256": "1ad7036259e2b5a309765cbe3e5d595d72b026d109d00a6fd733879710178712"
+  },
+  {
+   "file": "models/interior_floor.glb",
+   "role": "floor decal for the inner pit (3.04 x 2.90 m, 2 mm above the house Floor quad) with holes for the sunk pot, the oven front pit and the firebox floor: swept beaten loess, darker trodden phosphate area before the oven, charcoal smear at the oven front; Floor_littered adds chaff and straw (painted and 22 straw wisps, 3 chaff heaps) and a dropped spindle whorl",
+   "triangles": 273,
+   "triangles_per_mesh_node": {
+    "Floor_littered": 231,
+    "Floor_swept": 42
+   },
+   "triangles_per_state": {
+    "Floor_swept": 42,
+    "Floor_littered": 231
+   },
+   "triangle_budget": 300,
+   "budget_ok_all_nodes": true,
+   "materials": 1,
+   "material_names": [
+    "SLAV_INTERIOR_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_interior",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "182f47c615b6e8966b288d340a5b40d7069c38dacb6904467a815acf3f7454f0",
+     "role": "base colour (sRGB) kit atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "depth": 2.9,
+    "height": 0.031,
+    "max": [
+     1.52,
+     -0.568,
+     1.45
+    ],
+    "min": [
+     -1.52,
+     -0.599,
+     -1.45
+    ],
+    "width": 3.04,
+    "note": "all mesh nodes together in house_312x298 coordinates (decoded POSITION x node world matrices)"
+   },
+   "root_node": "SLAV_INTERIOR_floor",
+   "root_transform": "identity (parser: no TRS on the root; Godot root_transform_identity=True; Blender True)",
+   "anchors": {
+    "store_spot_2": {
+     "position_m": [
+      -1.28,
+      -0.6,
+      1.27
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, SW corner behind the drying rack (sacks, troughs)"
+    },
+    "store_spot_3": {
+     "position_m": [
+      -0.85,
+      -0.6,
+      1.27
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor along the south wall behind the drying rack"
+    },
+    "water_pot": {
+     "position_m": [
+      -0.22,
+      -0.6,
+      1.12
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor west of the main post, for a standing water pot (SLAV-POTTERY-001 / WATERCARRY-001); clear of the ramp and the rack posts"
+    }
+   },
+   "animations": [],
+   "states": {
+    "exclusive_groups": [
+     [
+      "Floor_swept",
+      "Floor_littered"
+     ]
+    ],
+    "default_visible": [
+     "Floor_swept"
+    ]
+   },
+   "visible_mesh_nodes_all": 2,
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "godot_triangles": 273,
+   "blender_reimport_triangles": 273,
+   "glb_bytes": 534200,
+   "glb_sha256": "f5c1f079205bfe66e65ffea17e81dcf5eb6e96fbf4b52490df71889e2f4b7ee3"
+  },
+  {
+   "file": "models/interior_props.glb",
+   "role": "wooden mortar with millet and a double-ended pestle (SE corner), two herb bunches hanging from the ridge pole, log seat; separate nodes for host scattering",
+   "triangles": 403,
+   "triangles_per_mesh_node": {
+    "Herbs": 108,
+    "Log_seat": 25,
+    "Mortar": 170,
+    "Mortar_millet": 8,
+    "Pestle": 92
+   },
+   "triangles_per_state": null,
+   "triangle_budget": 600,
+   "budget_ok_all_nodes": true,
+   "materials": 1,
+   "material_names": [
+    "SLAV_INTERIOR_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_interior",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "182f47c615b6e8966b288d340a5b40d7069c38dacb6904467a815acf3f7454f0",
+     "role": "base colour (sRGB) kit atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "depth": 1.9952,
+    "height": 2.4441,
+    "max": [
+     1.3211,
+     1.8401,
+     1.3819
+    ],
+    "min": [
+     -0.0584,
+     -0.604,
+     -0.6133
+    ],
+    "width": 1.3796,
+    "note": "all mesh nodes together in house_312x298 coordinates (decoded POSITION x node world matrices)"
+   },
+   "root_node": "SLAV_INTERIOR_props",
+   "root_transform": "identity (parser: no TRS on the root; Godot root_transform_identity=True; Blender True)",
+   "anchors": {
+    "herbs_hook": {
+     "position_m": [
+      0.0,
+      1.8401,
+      -0.4
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "tie point of the herb cords on the ridge pole underside (roofed and roof-off house)"
+    },
+    "mortar_spot": {
+     "position_m": [
+      1.17,
+      -0.6,
+      1.22
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor at the mortar centre (SE corner); anchor +Z faces north: the pounding worker stands 0.45 m along +Z"
+    },
+    "spin_spot": {
+     "position_m": [
+      0.4,
+      -0.24,
+      -0.45
+     ],
+     "yaw_deg": -30.0,
+     "purpose": "top of the log seat (y -0.24); the seated spinner faces south-west (oven glow, door light); SLAV-TEXTILE-001 spin_sit. Shares the textile corner with loom_spot: one worker at a time"
+    }
+   },
+   "animations": [],
+   "states": null,
+   "visible_mesh_nodes_all": 5,
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "godot_triangles": 403,
+   "blender_reimport_triangles": 403,
+   "glb_bytes": 547728,
+   "glb_sha256": "1591958496567d0b424e9c84049371e44f046e07a1c679b33a9cb64fafdebb6a"
+  },
+  {
+   "file": "models/interior_sunk_pot.glb",
+   "role": "lower part of a large hand-made pot sunk into the floor right (east) of the oven mouth (SLAV-POTTERY-001 pot_vase_l form), packed-clay collar, wooden lid with a grip bar (top 4 mm above the pit floor); empty-hole variant Hole_only",
+   "triangles": 364,
+   "triangles_per_mesh_node": {
+    "Hole_only": 58,
+    "Lid": 54,
+    "Pot_rim": 252
+   },
+   "triangles_per_state": {
+    "Pot_rim + Lid": 306,
+    "Hole_only": 58
+   },
+   "triangle_budget": 400,
+   "budget_ok_all_nodes": true,
+   "materials": 1,
+   "material_names": [
+    "SLAV_INTERIOR_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_interior",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "182f47c615b6e8966b288d340a5b40d7069c38dacb6904467a815acf3f7454f0",
+     "role": "base colour (sRGB) kit atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "depth": 0.2221,
+    "height": 0.28,
+    "max": [
+     -0.3589,
+     -0.58,
+     0.0511
+    ],
+    "min": [
+     -0.5811,
+     -0.86,
+     -0.1711
+    ],
+    "width": 0.2221,
+    "note": "all mesh nodes together in house_312x298 coordinates (decoded POSITION x node world matrices)"
+   },
+   "root_node": "SLAV_INTERIOR_sunk_pot",
+   "root_transform": "identity (parser: no TRS on the root; Godot root_transform_identity=True; Blender True)",
+   "anchors": {
+    "lid_seat": {
+     "position_m": [
+      -0.47,
+      -0.612,
+      -0.06
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "underside of the lid = top of the pot lip (y -0.612)"
+    },
+    "sunk_pot": {
+     "position_m": [
+      -0.47,
+      -0.6,
+      -0.06
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor at the centre of the sunk pot mouth, right (east) of the oven mouth; same point as SLAV-OVEN-001 r001 sunk_pot"
+    }
+   },
+   "animations": [],
+   "states": {
+    "exclusive_groups": [
+     [
+      "Pot_rim",
+      "Hole_only"
+     ]
+    ],
+    "default_visible": [
+     "Pot_rim",
+     "Lid"
+    ],
+    "note": "Lid only with Pot_rim (lid on) or hidden (pot open); Hole_only = pot lifted out"
+   },
+   "visible_mesh_nodes_all": 3,
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "godot_triangles": 364,
+   "blender_reimport_triangles": 364,
+   "glb_bytes": 536412,
+   "glb_sha256": "da8d62000f96eb5cb98f7bd0c0fc0a1bbddeec1c8c7270b8eb126e85a3084927"
+  },
+  {
+   "file": "models/interior_textile_corner.glb",
+   "role": "east half: two rows of four small stake sockets (Roztoky 926 pattern), two short stakes in place, a low light frame leaning on the east plank wall (R; not a loom)",
+   "triangles": 360,
+   "triangles_per_mesh_node": {
+    "Frame": 152,
+    "Sockets": 176,
+    "Stakes": 32
+   },
+   "triangles_per_state": null,
+   "triangle_budget": 600,
+   "budget_ok_all_nodes": true,
+   "materials": 1,
+   "material_names": [
+    "SLAV_INTERIOR_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_interior",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "182f47c615b6e8966b288d340a5b40d7069c38dacb6904467a815acf3f7454f0",
+     "role": "base colour (sRGB) kit atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "depth": 1.2682,
+    "height": 0.5895,
+    "max": [
+     1.5116,
+     -0.0149,
+     0.515
+    ],
+    "min": [
+     0.932,
+     -0.6044,
+     -0.7532
+    ],
+    "width": 0.5796,
+    "note": "all mesh nodes together in house_312x298 coordinates (decoded POSITION x node world matrices)"
+   },
+   "root_node": "SLAV_INTERIOR_textile_corner",
+   "root_transform": "identity (parser: no TRS on the root; Godot root_transform_identity=True; Blender True)",
+   "anchors": {
+    "frame_lean": {
+     "position_m": [
+      1.495,
+      -0.02,
+      0.32
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "top contact of the leaning frame on the east plank wall"
+    },
+    "loom_spot": {
+     "position_m": [
+      1.13,
+      -0.6,
+      -0.325
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "centre of the 2 x 4 socket field (Roztoky 926 pattern); batch2 textile equipment attaches here; anchor +Z faces west toward the worker. SLAV-TEXTILE-001 shows no loom (open question)"
+    }
+   },
+   "animations": [],
+   "states": null,
+   "visible_mesh_nodes_all": 3,
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "godot_triangles": 360,
+   "blender_reimport_triangles": 360,
+   "glb_bytes": 542220,
+   "glb_sha256": "76820566507df1d4ee70e3956e873c118fa1500b85f39db47982919695052054"
+  }
+ ],
+ "budgets": {
+  "kit_all_nodes_triangles": 1652,
+  "kit_default_visible_triangles": 1363,
+  "per_model_ok": true,
+  "godot_kit_all_nodes_triangles": 1652,
+  "repeated_instance_demo": {
+   "glb_instances": 15,
+   "houses": 3,
+   "mesh_instances": 54,
+   "triangles_all_nodes": 4956,
+   "note": "3 furnished houses x 5 kit GLBs, all nodes instantiated (Godot count)"
+  },
+  "furnished_demo_scene_visible_triangles": "see checks/godot_gpu_shots.json (house + oven + pots + people + kit = 12 930 in roofoff_iso_close)"
+ },
+ "kit_unique_materials": 1,
+ "kit_unique_textures": [
+  {
+   "name": "atlas_slav_interior",
+   "width": 1024,
+   "height": 1024,
+   "sha256": "182f47c615b6e8966b288d340a5b40d7069c38dacb6904467a815acf3f7454f0",
+   "embedded_in": "every kit GLB (same bytes)"
+  }
+ ],
+ "double_sided_exceptions": [],
+ "gltf_extensions": {
+  "used": [],
+  "required": []
+ },
+ "metal": "none",
+ "contact": {
+  "seated_sit_1": {
+   "pose": "preview-only static pose on SLAV-PERSON-001 r001 (PERSON r002 rig): perched on the front-board edge, thighs 48 deg from vertical, feet flat",
+   "lowest_sole_y_m": -0.597,
+   "sole_gap_to_floor_decal_m": 0.001,
+   "seat_contact_gap_m": 0.0,
+   "hip_joint_position_m": [
+    0.62,
+    0.1632,
+    -1.292
+   ],
+   "triangle_intersections": {
+    "house:Bench": 4
+   }
+  },
+  "lying_sleep_1": {
+   "min_gap_to_straw_m": 0.0,
+   "verts_within_15mm_of_straw": 5,
+   "intersections_with_second_post": 0
+  },
+  "evidence": "checks/contact_check.json, previews/section_seated.png, previews/closeup_lying.png"
+ },
+ "reference_ids": [
+  "SLAV-S1 pp. 419, 421-424 (Kuna - Profantova, Roztoky)",
+  "SLAV-S2 p. 341 (Skramniky)",
+  "SLAV-S3 p. 373 (Kolin-Stitary house 520)",
+  "SA04 (museum display, silhouette comparator only)",
+  "SLAV-B2 p. 172 via SLAV-POTTERY-001 r001 pot_vase_l (sunk pot form)",
+  "SLAV-B7 p. 394 via SLAV-TEXTILE-001 brief (Senica whorl dimensions)"
+ ],
+ "fixture_hashes": {
+  "drying_rack.glb": "7e71b6448aa3be0959f37c174d6f17657d7e5575d405db3dc84463b4bfb34903",
+  "house_312x298.glb": "82dd9b4464756ce61ca479f56f0aeca0dbd8bf8e057504b8c1e97a50a398136a",
+  "house_312x298_roofoff.glb": "21a225c3637a83fae0d2490a2357900ed72d2c2f42ee26d9c7c68f8e4726a8d7",
+  "oven_fire_states.glb": "0b438ad10a7e06af3936e57dbc463379fa1dacf75ce51ee02de043951121d94c",
+  "oven_front.glb": "aa13c815b95736bad63926a0a06372a68b0b1e682920390c5e557eeda63f9e7d",
+  "oven_stone_nw.glb": "708edac00599d3554f6daaa1547155775c546042134ff32a18d67d0f799b8d0a",
+  "pot_vase_l.glb": "1f89bf1d33999c77cc85d9bfce20f5f0c05c75eb93a8e00f916904d63c3bbcf8",
+  "pot_vase_m.glb": "47499d632b2d360ed7b5e4a911e7d2f819ee17cb872a7be260d39fa997046aa4",
+  "slav_person_model.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "git_refs": {
+   "SLAV-HOUSE-001 r001": "origin/art/slav-house-001-r001 @a669c49",
+   "SLAV-PERSON-001 r001": "origin/art/slav-person-001-r001 @0ea85e5",
+   "SLAV-POTTERY-001 r001": "origin/art/slav-pottery-001-r001 @c287c0e",
+   "SLAV-OVEN-001 r001": "copied from the shared clone's working copy (files dated 2026-11-08 00:24); byte-identical to origin/art/slav-oven-001-r001 @284228c (sha256 above)"
+  }
+ },
+ "parts_and_uncertainties": [
+  "E: hearthside vessel sunk into the floor near the oven (SLAV-S1 p. 421); right of the oven mouth at Stitary 520 (SLAV-S3 p. 373). Pot form = SLAV-POTTERY-001 pot_vase_l (Libice measurements); lid, collar and depth are R.",
+  "E traces / R function: small postholes for movable equipment, 2-3 rows of 4-5 holes in the NE sector of Roztoky house 926 (SLAV-S1 p. 422). Here 2 x 4 sockets 0.30 m x 0.25 m apart (spacing R); stakes and the leaning frame are R; the frame is not a loom (SLAV-TEXTILE-001: no loom in this chapter).",
+  "E: floors swept, not covered with mats or planks; phosphates and swept-out charcoal in front of the oven (SLAV-S1 p. 424). Patch shapes and colours are R.",
+  "R: the bench itself (authors' inference, SLAV-S1 p. 419) belongs to SLAV-HOUSE-001; straw bedding, kerb, pegs, east pad and every prop (mortar, pestle, herbs, log seat) are R. Millet in the mortar: R.",
+  "F: who sleeps where; sleep_3 as a child place; one textile worker at a time.",
+  "The 0.70 m step from pit floor to bench top is bar-stool height for a 1.70 m figure: a seated figure with feet on the pit floor perches on the front-board edge (hip joints 0.13 m in front of the board face)."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "Anchors are distributed over the five GLBs (each listed once); sleep/sit anchors differ from SLAV-HOUSE-001 bench_1 (two side-lying adults head-to-foot need the whole bench depth).",
+  "SLAV-HOUSEWARE-001 is not available: demo uses labelled placeholder boxes plus SLAV-POTTERY-001 pots.",
+  "SLAV-OVEN-001 r001 is not merged (branch art/slav-oven-001-r001 @284228c); its GLBs are used read-only for the demo and the floor holes.",
+  "Seated and lying figures are preview-only static poses made on a copy of SLAV-PERSON-001 r001 (no sit/lie clip exists); they are not returned as models.",
+  "The textile frame is deliberately not a loom (SLAV-TEXTILE-001); loom_spot stays reserved."
+ ]
+}

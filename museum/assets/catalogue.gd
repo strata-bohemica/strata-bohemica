@@ -44,4 +44,16 @@ static func anchor(ref: String, anchor_name: String) -> Dictionary:
 
 static func instantiate(ref: String) -> Node3D:
 	var scene := load(path(ref)) as PackedScene
-	return null if scene == null else scene.instantiate() as Node3D
+	if scene == null:
+		return null
+	var root := scene.instantiate() as Node3D
+	if root != null:
+		hide_helpers(root)
+	return root
+
+## Godot 4.5.1 ignores KHR_node_visibility, so a GLB "Helpers" node (a preview outline, e.g. in the
+## reference-only hamlet_markers.glb) would be drawn. Hide it, and its subtree, on every instantiation.
+static func hide_helpers(root: Node) -> void:
+	for n in root.find_children("Helpers", "", true, false):
+		if n is Node3D:
+			(n as Node3D).visible = false

@@ -1,0 +1,1265 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-WOODLAND-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-WOODLAND-001.md (+ README.md), Early Slavic batch 1 proposal; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md (kit spec 2.0)",
+ "author": "GitHub Copilot AI modelling agent (sub-agent dispatched as the assigned Opus 5.5 modeller); original procedural work",
+ "actual_agent_model": "Assigned as Opus 5.5 by the coordinator; ran as a GitHub Copilot CLI sub-agent. Model identity as assigned, not independently verifiable from inside the session.",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, Khronos glTF exporter/importer, clean-scene re-import, .blend re-export)",
+  "Godot 4.5.1-stable official (headless import + check; real GPU viewport captures, gl_compatibility over opengl3, Apple M1 Pro, 4.1 Metal - 90.5)",
+  "Python 3.9 + Pillow + numpy (procedural atlas, independent GLB parser, contact/shell/canopy checks, pixel analysis)",
+  "ffmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/tree_pine_young.glb",
+   "state_group": "single state (evergreen): wood + crown",
+   "triangles": 1548,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "evergreen": 1548
+   },
+   "triangles_by_top_level_node": {
+    "crown": 1044,
+    "wood": 504
+   },
+   "triangles_by_material": {
+    "slw_opaque": 1296,
+    "slw_card": 252
+   },
+   "triangle_budget_per_state": 2000,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 5.4513,
+    "height": 8.0,
+    "depth": 5.7906,
+    "min": [
+     -2.8548,
+     0.0,
+     -2.8436
+    ],
+    "max": [
+     2.5964,
+     8.0,
+     2.947
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      8.4,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 2,
+   "unique_meshes": 2,
+   "godot_import": {
+    "triangles": 1548,
+    "mesh_instances": 2,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 1296
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 252
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 1548,
+   "glb_bytes": 1192292,
+   "sha256": "e3c4cdeb8599342ad79f5b5047591c77e2e59386a5b76ca86157e8bb370df365",
+   "notes": "R: 8 m young Scots pine (Pinus sylvestris), still conical with five branch whorls; grey-brown lower stem grading to orange upper bark."
+  },
+  {
+   "file": "models/tree_pine_mature.glb",
+   "state_group": "single state (evergreen): wood + crown",
+   "triangles": 1987,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "evergreen": 1987
+   },
+   "triangles_by_top_level_node": {
+    "crown": 1344,
+    "wood": 643
+   },
+   "triangles_by_material": {
+    "slw_opaque": 1651,
+    "slw_card": 336
+   },
+   "triangle_budget_per_state": 3500,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 9.8631,
+    "height": 18.0,
+    "depth": 9.8378,
+    "min": [
+     -4.7308,
+     0.0,
+     -4.7393
+    ],
+    "max": [
+     5.1323,
+     18.0,
+     5.0985
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.193,
+      18.4,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 2,
+   "unique_meshes": 2,
+   "godot_import": {
+    "triangles": 1987,
+    "mesh_instances": 2,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 1651
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 336
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 1987,
+   "glb_bytes": 1209640,
+   "sha256": "fe18b64030c4308b1057366321504459b7c6abb494666104a9a2069825011de5",
+   "notes": "R: 18 m open-grown Scots pine: clear bole with grey-brown plated bark below and thin orange bark in the upper trunk; open, flat-topped crown of separate needle pads in the upper third; dead branch stubs."
+  },
+  {
+   "file": "models/tree_birch_sapling.glb",
+   "state_group": "season (mutually exclusive: Summer|Autumn state nodes); node 'wood' always visible",
+   "triangles": 492,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "Summer": 308,
+    "Autumn": 308
+   },
+   "triangles_by_top_level_node": {
+    "Autumn": 184,
+    "Summer": 184,
+    "wood": 124
+   },
+   "triangles_by_material": {
+    "slw_opaque": 412,
+    "slw_card": 80
+   },
+   "triangle_budget_per_state": 800,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 0.8766,
+    "height": 2.0,
+    "depth": 0.8829,
+    "min": [
+     -0.4261,
+     0.0,
+     -0.4675
+    ],
+    "max": [
+     0.4505,
+     2.0,
+     0.4153
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.4,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 3,
+   "unique_meshes": 3,
+   "godot_import": {
+    "triangles": 492,
+    "mesh_instances": 3,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 412
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 80
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 492,
+   "glb_bytes": 1149124,
+   "sha256": "712fcf71a0de512feca9776cdd5ec00dfc0f48bc110ef0c0dfc6a2293d42e5dd",
+   "notes": "R: 2 m silver birch (Betula pendula) sapling, white stem, small weeping sprays."
+  },
+  {
+   "file": "models/tree_birch_young.glb",
+   "state_group": "season (mutually exclusive: Summer|Autumn state nodes); node 'wood' always visible",
+   "triangles": 1112,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "Summer": 696,
+    "Autumn": 696
+   },
+   "triangles_by_top_level_node": {
+    "Autumn": 416,
+    "Summer": 416,
+    "wood": 280
+   },
+   "triangles_by_material": {
+    "slw_opaque": 856,
+    "slw_card": 256
+   },
+   "triangle_budget_per_state": 1800,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 3.1378,
+    "height": 7.0,
+    "depth": 3.1535,
+    "min": [
+     -1.6479,
+     0.0,
+     -1.5909
+    ],
+    "max": [
+     1.4898,
+     7.0,
+     1.5626
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      7.4,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 3,
+   "unique_meshes": 3,
+   "godot_import": {
+    "triangles": 1112,
+    "mesh_instances": 3,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 856
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 256
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 1112,
+   "glb_bytes": 1174964,
+   "sha256": "097007a8dc856ae074d5d763e92d6649d86cc6c81d0c908b1db6cbf928805937",
+   "notes": "R: 7 m silver birch, slim white trunk with dark lenticels, narrow oval crown of small leaf masses and hanging sprays."
+  },
+  {
+   "file": "models/tree_birch_mature.glb",
+   "state_group": "season (mutually exclusive: Summer|Autumn state nodes); node 'wood' always visible",
+   "triangles": 1595,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "Summer": 1011,
+    "Autumn": 1011
+   },
+   "triangles_by_top_level_node": {
+    "Autumn": 584,
+    "Summer": 584,
+    "wood": 427
+   },
+   "triangles_by_material": {
+    "slw_opaque": 1147,
+    "slw_card": 448
+   },
+   "triangle_budget_per_state": 3000,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 6.3877,
+    "height": 15.0,
+    "depth": 6.6188,
+    "min": [
+     -3.0383,
+     0.0,
+     -3.4818
+    ],
+    "max": [
+     3.3493,
+     15.0,
+     3.137
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      15.4,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 3,
+   "unique_meshes": 3,
+   "godot_import": {
+    "triangles": 1595,
+    "mesh_instances": 3,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 1147
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 448
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 1595,
+   "glb_bytes": 1196920,
+   "sha256": "3014dffbbf6d37ceef7118d9bc00cb886757b628b64a28269ecef19527b3e348",
+   "notes": "R: 15 m silver birch, white trunk with dark fissured base, upswept limbs, narrow crown in the upper half with pendulous sprays. Autumn yellow."
+  },
+  {
+   "file": "models/tree_aspen_young.glb",
+   "state_group": "season (mutually exclusive: Summer|Autumn state nodes); node 'wood' always visible",
+   "triangles": 2220,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "Summer": 1368,
+    "Autumn": 1368
+   },
+   "triangles_by_top_level_node": {
+    "Autumn": 852,
+    "Summer": 852,
+    "wood": 516
+   },
+   "triangles_by_material": {
+    "slw_opaque": 1812,
+    "slw_card": 408
+   },
+   "triangle_budget_per_state": 2000,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 5.5471,
+    "height": 8.0,
+    "depth": 4.8617,
+    "min": [
+     -2.3489,
+     0.0,
+     -2.0975
+    ],
+    "max": [
+     3.1982,
+     8.0,
+     2.7643
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.1981,
+      8.4,
+      0.3963
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 3,
+   "unique_meshes": 3,
+   "godot_import": {
+    "triangles": 2220,
+    "mesh_instances": 3,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 1812
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 408
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 2220,
+   "glb_bytes": 1216924,
+   "sha256": "1cf6b39300791421414bef56db4b15a059a2c2487adcf365f4d917bbf5cb3bd8",
+   "notes": "R: clump of three root-sucker stems of graded height (clump top 8.0 m) of aspen (Populus tremula): straight grey-green stems with dark diamond lenticels, narrow rounded crowns of round leaves; Autumn golden-orange."
+  },
+  {
+   "file": "models/scrub_birch_hazel.glb",
+   "state_group": "season (mutually exclusive: Summer|Autumn foliage nodes); nodes 'ground', 'grass', 'wood' always visible",
+   "triangles": 4998,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "Summer": 3190,
+    "Autumn": 3190
+   },
+   "triangles_by_top_level_node": {
+    "Autumn": 1808,
+    "grass": 208,
+    "ground": 14,
+    "Summer": 1808,
+    "wood": 1160
+   },
+   "triangles_by_material": {
+    "slw_opaque": 4174,
+    "slw_card": 824
+   },
+   "triangle_budget_per_state": 3500,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 10.2992,
+    "height": 4.1958,
+    "depth": 10.2609,
+    "min": [
+     -5.1212,
+     0.0,
+     -5.1238
+    ],
+    "max": [
+     5.1781,
+     4.1958,
+     5.1371
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      5.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "boundary midpoint, front (+Z) edge; node +Z points outward. Use to butt patches / scrub against fields, paths or each other"
+    },
+    "edge_2": {
+     "position_m": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "meaning": "boundary midpoint, east (+X) edge; node +Z points outward"
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "yaw_deg": 180.0,
+     "meaning": "boundary midpoint, back (-Z) edge; node +Z points outward"
+    },
+    "edge_4": {
+     "position_m": [
+      -5.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 270.0,
+     "meaning": "boundary midpoint, west (-X) edge; node +Z points outward"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      4.4,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 5,
+   "unique_meshes": 5,
+   "godot_import": {
+    "triangles": 4998,
+    "mesh_instances": 5,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 4174
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 824
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 4998,
+   "glb_bytes": 1330448,
+   "sha256": "0c24f46c9d62d7c152f6f63d69011b752e71b373ecbaf5805acc5051d8d086fd",
+   "notes": "R / F placement: 10 x 10 m old-field succession: 3 hazel bushes (nominal 2.6-3.6 m), 5 birch saplings (1.5-2.6 m), 2 blackthorn (thorn) bushes, 26 grass tufts on a pale old-field ground decal (y = 0.01). Blackthorn stays dark green in the Autumn state."
+  },
+  {
+   "file": "models/woodland_open_patch.glb",
+   "state_group": "single composition (Summer)",
+   "triangles": 7713,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "Summer": 7713
+   },
+   "triangles_by_top_level_node": null,
+   "triangles_by_material": {
+    "slw_opaque": 6633,
+    "slw_card": 1080
+   },
+   "triangle_budget_per_state": 8000,
+   "triangle_budget_pass": true,
+   "materials": 2,
+   "material_names": [
+    "slw_opaque",
+    "slw_card"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE",
+    "slw_card": "MASK cutoff 0.5"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 2,
+   "export_bounds_m": {
+    "width": 22.3432,
+    "height": 16.5181,
+    "depth": 23.8507,
+    "min": [
+     -11.1627,
+     0.0,
+     -12.7213
+    ],
+    "max": [
+     11.1806,
+     16.5181,
+     11.1294
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "boundary midpoint, front (+Z) edge; node +Z points outward. Use to butt patches / scrub against fields, paths or each other"
+    },
+    "edge_2": {
+     "position_m": [
+      10.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "meaning": "boundary midpoint, east (+X) edge; node +Z points outward"
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -10.0
+     ],
+     "yaw_deg": 180.0,
+     "meaning": "boundary midpoint, back (-Z) edge; node +Z points outward"
+    },
+    "edge_4": {
+     "position_m": [
+      -10.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 270.0,
+     "meaning": "boundary midpoint, west (-X) edge; node +Z points outward"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      19.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    },
+    "pannage_spot_1": {
+     "position_m": [
+      -3.4,
+      0.0,
+      -3.0
+     ],
+     "yaw_deg": 222.5,
+     "meaning": "floor point on the acorn litter under an oak where pigs root (SLAV-PIG-001); +Z of the node points towards the oak trunk"
+    },
+    "pannage_spot_2": {
+     "position_m": [
+      3.2,
+      0.0,
+      -3.0
+     ],
+     "yaw_deg": 132.3,
+     "meaning": "as pannage_spot_1, under a second oak"
+    },
+    "pannage_spot_3": {
+     "position_m": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "yaw_deg": 317.7,
+     "meaning": "as pannage_spot_1, under a third oak"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 23,
+   "unique_meshes": 19,
+   "godot_import": {
+    "triangles": 7713,
+    "mesh_instances": 23,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 6633
+     },
+     "slw_card": {
+      "transparency": "ALPHA_SCISSOR",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 1080
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 7713,
+   "glb_bytes": 1383156,
+   "sha256": "125d9363fcf95a0127935dc60583f2664c705e97e4d7d5330f048ffd9952066a",
+   "notes": "R / F placement: 20 x 20 m open-canopy patch: 4 oaks (simple stand-ins, WOODLAND-001 not merged; 14.4-16.5 m), 1 hornbeam (13.3 m, standard - no coppice), 1 Scots pine (tree_pine_young scaled to 12 m), 1 young birch, 2 birch saplings, 3 hazel bushes, 12 grass tufts, floor decal (y = 0.01), acorn-litter decals under each oak (y = 0.02) and 15 modelled acorns at the pannage spots. Trees are instanced meshes."
+  },
+  {
+   "file": "models/fir_log_stack.glb",
+   "state_group": "single state",
+   "triangles": 586,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "default": 586
+   },
+   "triangles_by_top_level_node": {
+    "stack": 586
+   },
+   "triangles_by_material": {
+    "slw_opaque": 586
+   },
+   "triangle_budget_per_state": 1200,
+   "triangle_budget_pass": true,
+   "materials": 1,
+   "material_names": [
+    "slw_opaque"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 1,
+   "export_bounds_m": {
+    "width": 4.5644,
+    "height": 0.9926,
+    "depth": 3.4328,
+    "min": [
+     -2.0902,
+     0.0,
+     -0.85
+    ],
+    "max": [
+     2.4742,
+     0.9926,
+     2.5828
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.8947,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    },
+    "log_pick_1": {
+     "position_m": [
+      -1.0,
+      0.0,
+      1.1
+     ],
+     "yaw_deg": 180.0,
+     "meaning": "floor point in front (+Z) of the west half of the stack where a person stands to lift / drag a log; yaw 180 = facing -Z (the stack). Pair with log_pick_2 for a two-person carry"
+    },
+    "log_pick_2": {
+     "position_m": [
+      1.0,
+      0.0,
+      1.1
+     ],
+     "yaw_deg": 180.0,
+     "meaning": "as log_pick_1, east half of the stack"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 1,
+   "unique_meshes": 1,
+   "godot_import": {
+    "triangles": 586,
+    "mesh_instances": 1,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 586
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 586,
+   "glb_bytes": 1151672,
+   "sha256": "a89bbce6e4b7724f7e56bef9241c1604f188077bb7b2c8a8640defd356c595d3",
+   "notes": "E (preliminary): fir as building timber brought from a distance (SLAV-S1 pp. 420, 424). R: 8 straight bark-on fir logs 4.0 m long, 0.31-0.34 m diameter, stacked 4-3-1 on two round bearers with four retaining stakes; in front two halves of a split 3 m log (one bark-up, one split-face-up) and three wooden wedges. No metal."
+  },
+  {
+   "file": "models/oak_stump_cut.glb",
+   "state_group": "single state",
+   "triangles": 226,
+   "triangles_note": "all nodes visible (every state at once), instantiated through the node tree",
+   "triangles_per_state": {
+    "default": 226
+   },
+   "triangles_by_top_level_node": {
+    "stump": 226
+   },
+   "triangles_by_material": {
+    "slw_opaque": 226
+   },
+   "triangle_budget_per_state": 300,
+   "triangle_budget_pass": true,
+   "materials": 1,
+   "material_names": [
+    "slw_opaque"
+   ],
+   "alpha_modes": {
+    "slw_opaque": "OPAQUE"
+   },
+   "double_sided_exceptions": [],
+   "textures": [
+    {
+     "name": "slw_atlas",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": "RGBA",
+     "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b",
+     "embedded": true,
+     "mime": "image/png"
+    }
+   ],
+   "gltf_textures": 1,
+   "export_bounds_m": {
+    "width": 3.0329,
+    "height": 0.52,
+    "depth": 2.0089,
+    "min": [
+     -1.541,
+     0.0,
+     -1.1503
+    ],
+    "max": [
+     1.4919,
+     0.52,
+     0.8586
+    ],
+    "note": "GLB POSITION data through the node tree, all state nodes, incl. transparent card corners (X width, Y height, Z depth)"
+   },
+   "root_transform_identity": true,
+   "min_y": 0.0,
+   "anchors": {
+    "fuel_cut_spot": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.95
+     ],
+     "yaw_deg": 180.0,
+     "meaning": "floor point where a person stands to cut fuel at the stump / billets, yaw 180 = facing -Z (the stump)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "meaning": "label position above the model (+Y up); label text in PROVENANCE.md"
+    }
+   },
+   "animations": [],
+   "extensions_used": [],
+   "mesh_nodes": 1,
+   "unique_meshes": 1,
+   "godot_import": {
+    "triangles": 226,
+    "mesh_instances": 1,
+    "surfaces_by_material": {
+     "slw_opaque": {
+      "transparency": "DISABLED",
+      "cull_mode": "CULL_BACK",
+      "alpha_scissor_threshold": 0.5,
+      "triangles": 226
+     }
+    },
+    "recommended_import": "meshes/generate_lods=false"
+   },
+   "blender_reimport_triangles": 226,
+   "glb_bytes": 1144048,
+   "sha256": "3daa114e230d25b88e9a5be8f6910667c41e3bcb26ccd83634d28279f3d9d5bc",
+   "notes": "E: oven fuel mostly oak (SLAV-S1 p. 420, preliminary). R: freshly axe-cut oak stump (cut face ~0.66 m across, 0.40-0.52 m high, root flare ~1.1 m), two pale felling faces meeting in a ridge, root flare, 30 chips (closed tetrahedra) and two short oak billets."
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "slw_opaque (OPAQUE, doubleSided false)",
+  "slw_card (MASK cutoff 0.5, doubleSided false)"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "slw_atlas",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": "RGBA",
+   "sha256": "1edaec3dd1c03680f60ec31ebf7bfc5ae059d28501ff48d11a17dbb4952aaf2b"
+  }
+ ],
+ "kit_texture_note": "one 1024x1024 RGBA PNG atlas (source/textures/slw_atlas.png) embedded in every GLB; both materials sample it",
+ "card_exceptions": {
+  "doubleSided_true": [],
+  "alphaMode_MASK": [
+   "slw_card in the 8 vegetation GLBs (needle, leaf-spray, hanging birch-spray and grass cards); fir_log_stack and oak_stump_cut use slw_opaque only"
+  ],
+  "two_sided_cards": "built as two back-to-back single-sided faces (counted in the triangle budgets), so no doubleSided material is needed"
+ },
+ "budgets_summary": {
+  "models/tree_pine_young.glb": {
+   "worst_state": 1548,
+   "budget": 2000,
+   "pass": true
+  },
+  "models/tree_pine_mature.glb": {
+   "worst_state": 1987,
+   "budget": 3500,
+   "pass": true
+  },
+  "models/tree_birch_sapling.glb": {
+   "worst_state": 308,
+   "budget": 800,
+   "pass": true
+  },
+  "models/tree_birch_young.glb": {
+   "worst_state": 696,
+   "budget": 1800,
+   "pass": true
+  },
+  "models/tree_birch_mature.glb": {
+   "worst_state": 1011,
+   "budget": 3000,
+   "pass": true
+  },
+  "models/tree_aspen_young.glb": {
+   "worst_state": 1368,
+   "budget": 2000,
+   "pass": true
+  },
+  "models/scrub_birch_hazel.glb": {
+   "worst_state": 3190,
+   "budget": 3500,
+   "pass": true
+  },
+  "models/woodland_open_patch.glb": {
+   "worst_state": 7713,
+   "budget": 8000,
+   "pass": true
+  },
+  "models/fir_log_stack.glb": {
+   "worst_state": 586,
+   "budget": 1200,
+   "pass": true
+  },
+  "models/oak_stump_cut.glb": {
+   "worst_state": 226,
+   "budget": 300,
+   "pass": true
+  }
+ },
+ "all_states_total_triangles": 22477,
+ "repeated_instance_demo": {
+  "scene": "6 x woodland_open_patch + 4 x scrub_birch_hazel (Summer), Godot GPU capture previews/repeat_6patch_4scrub.png",
+  "triangles_instantiated_visible": 59038,
+  "mesh_instances_visible": 154,
+  "source": "checks/godot_render_report.json repeat_demo (counted in Godot from the visible MeshInstance3D surfaces)"
+ },
+ "patch_composition_measured": {
+  "oak_": 4,
+  "hornbeam_": 1,
+  "pine_": 1,
+  "birch_young_": 1,
+  "birch_sapling_": 2,
+  "hazel_": 3
+ },
+ "patch_canopy_cover_measured": {
+  "share_of_20x20m": 0.731,
+  "raster_m": 0.25,
+  "note": "projected crown/branch/card triangles above 3 m; R design target: open canopy with gaps"
+ },
+ "season_variants": "Autumn colours of birch, aspen and the scrub are delivered as alternative Summer/Autumn state nodes that share the 'wood' node and the one kit atlas (different atlas cells). No KHR_materials_variants extension is used; pines carry a single evergreen crown.",
+ "godot_import_settings": {
+  "recommended": "meshes/generate_lods=false for every kit GLB (keeps the authored MASK cards; stock-import comparison in previews/lod_patch_size25*.png and checks/lod_compare.json)",
+  "materials": "imported as-is: slw_opaque -> transparency DISABLED, slw_card -> ALPHA_SCISSOR 0.5, both CULL_BACK",
+  "animations": "none in this kit"
+ },
+ "label_text": "Early medieval woodland — after charcoal studies from Roztoky and Bohemia; forms are reconstruction",
+ "reference_ids": [
+  "SLAV-S7 pp. 318, 320",
+  "SLAV-S6 (abstract)",
+  "SLAV-S1 pp. 420, 424",
+  "SLAV-S3 p. 344",
+  "SLAV-S11 p. 558",
+  "SA20 (comparator, look only)",
+  "research §3.8 settlement-subsistence.md",
+  "epochs README §1.1 zone E"
+ ],
+ "fixture_hashes": {
+  "PERSON r002 art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "SLAV-PERSON-001 r001 models/person_slav_a.glb (branch art/slav-person-001-r001 @ 0ea85e59ba962fc4ca473bcb90948eac6b5e5b53, PR #198)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001 r001 models/person_slav_b.glb (same branch)": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+  "SLAV-HOUSE-001 r001 models/house_312x298.glb (branch art/slav-house-001-r001 @ a669c4926a4bd172c9988017102df66cb4a9d058)": "82dd9b4464756ce61ca479f56f0aeca0dbd8bf8e057504b8c1e97a50a398136a",
+  "LT-WOODLAND-001 r001 models/hornbeam_mature.glb (branch art/lt-woodland-001-r001 @ origin/art/lt-woodland-001-r001, PR #196)": "6faad9444bcbac9e44bf07f06f77cf312aa2ba2c43a9c41aa5b5640414cc121d"
+ },
+ "parts_and_uncertainties": [
+  "E: direction of change only (more pine, birch, hazel and aspen; open canopy; oak dominant) - SLAV-S7 p. 318/320, SLAV-S6. All tree counts, heights, crown forms, the scrub mix and densities are R.",
+  "E (preliminary): fir as building timber from a distance, oak as oven fuel (SLAV-S1 pp. 420, 424). The stack form, log sizes, split halves and wooden wedges are R; tools are not shown.",
+  "The open-patch oak is a simple stand-in (WOODLAND-001, PR #86, is not merged); hornbeam is a single-stemmed standard (no coppice, which is the La Tène kit).",
+  "Canopy cover of the patch (checks/contact_check.json) is a raster estimate including transparent card corners; it is a design value, not a reconstruction of Roztoky stand density.",
+  "Birch on old fields is the authors' interpretation for the Roman/Migration period (SLAV-S7 p. 318); placing it on Migration-period fields of this hamlet is F/R."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "WOODLAND-001 (PR #86) and LT-WOODLAND-001 (PR #196) are not merged in this clone: the kit follows LT-WOODLAND-001's conventions (opaque leaf masses + MASK cards, two shared materials, one atlas, state nodes) and reuses its geometry helper / inspector code; the patch oaks and hornbeam are new simple trees.",
+  "Season 'material variants' are state nodes (Summer/Autumn) inside each GLB instead of glTF material variants, to stay on core glTF.",
+  "woodland_open_patch is a single summer composition; season swaps use the standalone GLBs.",
+  "The brief's demo person is PERSON r002; previews show SLAV-PERSON-001 r001 a/b (PR #198 branch, same 1.70 m rig) next to PERSON r002. The demo house is SLAV-HOUSE-001 r001 house_312x298 from its PR branch. Nothing of the fixtures is re-exported.",
+  "edge_1..4 are provided on both tiling models (woodland_open_patch and scrub_birch_hazel); the brief lists the anchor names without assigning them to a model."
+ ]
+}

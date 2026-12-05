@@ -1,0 +1,1077 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-QUERN-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-QUERN-001.md (Early Slavic batch 1 proposal, priority 9) + art/briefs/slavic-batch1/README.md",
+ "label": "Rotary quern — after finds at Roztoky and Kolín-Štítary; size and setting are reconstruction",
+ "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller; model identity as stated by the dispatching harness)",
+ "actual_agent_model": "RECORD_OR_UNKNOWN: dispatched as Opus 5.5 modeller; not independently verifiable by the agent",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF export, re-import, reopen/re-export check)",
+  "4.5.1.stable.official.f62fdbde1 (headless import/check; windowed GPU captures gl_compatibility / opengl3)",
+  "Python 3.9.6 + NumPy 1.26.4 (independent GLB parser and skinning evaluator), Pillow 11.3.0",
+  "FFmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "quern_rotary_slav / quern_worn / quern_broken: centre of the lower stone's base on the floor; quern_floor_set: quern_spot (= where the quern origin goes), floor y = 0 (the lower stone presses 8 mm into the hide); quern_pit_pair: pit-bottom centre; person_grind_floor: floor point between the feet, root identity, placed at grind_root. Kit floor y = 0 is the house pit floor (y = -0.60 in SLAV-HOUSE-001).",
+ "placement": {
+  "house": "SLAV-HOUSE-001 roof-off demo: quern_floor_set at the east wall, yaw -90 deg (its +Z, the grinder side, faces west into the room); wall_contact anchor on the inner face of the east lining (x = 1.52 in house_312x298); quern_rotary_slav at quern_spot; person_grind_floor at grind_root",
+  "grind_root": {
+   "world_translation_m": [
+    -0.12,
+    0.0,
+    0.42
+   ],
+   "yaw_deg_about_plusY": 180.0,
+   "parent": "quern_floor_set"
+  },
+  "grind_spot": {
+   "world_translation_m": [
+    -0.12,
+    0.0,
+    0.305
+   ],
+   "yaw_deg_about_plusY": 180.0,
+   "parent": "quern_floor_set"
+  },
+  "wall_contact": {
+   "world_translation_m": [
+    0.0,
+    0.0,
+    -0.38881
+   ],
+   "yaw_deg_about_plusY": 0.0,
+   "parent": "quern_floor_set"
+  },
+  "sync": "start grind_rotary_kneel_floor and runner_turn together (same 2.0 s length); in the one-shot clips keep the runner at rest"
+ },
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "No measured Early Slavic quern was inspected; diameter about 0.40 m is the brief's R value. Modelled: lower stone diameter 0.414 m x 0.116 m, runner 0.40 m x 0.081 m (worn 0.045 m), handle 0.034 m x 0.17 m exposed.",
+ "zone": "B — lower terrace (inside SLAV-HOUSE-001 sunken houses); pit pair for SLAV-PIT-001",
+ "models": [
+  {
+   "file": "models/quern_rotary_slav.glb",
+   "purpose": "Rotary hand quern in use: Base (lower stone + wooden spindle), Runner (rotates about +Y, runner_turn 2.0 s = one revolution), Handle (vertical wooden handle in a socket near the rim, child of Runner)",
+   "sha256": "c0ccac22049fe0a684be3b74fb660ab2e74daf781afeedf6635a20805fa86b99",
+   "bytes": 419356,
+   "triangles": 576,
+   "triangles_per_mesh_node": {
+    "Base": 264,
+    "Handle": 32,
+    "Runner": 280
+   },
+   "budget": {
+    "limit": 700,
+    "basis": "file (one state per file)",
+    "within": true
+   },
+   "godot_imported_triangles": 576,
+   "blender_reimport_triangles": 576,
+   "materials": 1,
+   "material_names": [
+    "QUERN_kit"
+   ],
+   "textures": [
+    "quern_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 0.4154,
+    "height": 0.345,
+    "depth": 0.4126,
+    "min": [
+     -0.2067,
+     0.0,
+     -0.2062
+    ],
+    "max": [
+     0.2086,
+     0.345,
+     0.2064
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied (rest pose, runner at 0 deg)"
+   },
+   "anchors": {
+    "eye": {
+     "translation_m": [
+      0.0,
+      0.156,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_rotary_slav"
+    },
+    "flour_out": {
+     "translation_m": [
+      0.217,
+      0.098,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "quern_rotary_slav"
+    },
+    "grind_root": {
+     "translation_m": [
+      -0.12,
+      0.0,
+      0.42
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "parent": "quern_rotary_slav"
+    },
+    "grind_spot": {
+     "translation_m": [
+      -0.12,
+      0.0,
+      0.305
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "parent": "quern_rotary_slav"
+    },
+    "handle_grip": {
+     "translation_m": [
+      0.155,
+      0.29,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "Handle"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      1.3,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_rotary_slav"
+    }
+   },
+   "animations": [
+    {
+     "name": "runner_turn",
+     "duration_s": 2.0,
+     "keys": 61,
+     "godot_loop_mode_recommended": "LOOP_LINEAR",
+     "loop": "LOOP_LINEAR (import setting)",
+     "what": "Runner rotation about +Y, 360 deg counter-clockwise seen from above, uniform 30 rpm; handle_grip moves with it",
+     "first_pose": "runner 0 deg (rest)",
+     "last_pose": "runner 360 deg (= rest)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/quern_floor_set.glb",
+   "purpose": "Floor setting in the sunken house (no quern geometry: the quern is instanced at quern_spot): cattle hide mat, carved flour trough with flour, flour spill, grain pot (SLAV-POTTERY-001 pot_wide_s geometry, re-UV'd) with grain",
+   "sha256": "2b6b72894cb45d4a58698569e6ddac8508a77c23ae69a7cc0cd67c43c6ce0312",
+   "bytes": 432732,
+   "triangles": 620,
+   "triangles_per_mesh_node": {
+    "Flour": 68,
+    "Grain_pot": 420,
+    "Hide": 56,
+    "Trough": 76
+   },
+   "budget": {
+    "limit": 700,
+    "basis": "file (one state per file)",
+    "within": true
+   },
+   "godot_imported_triangles": 620,
+   "blender_reimport_triangles": 620,
+   "materials": 1,
+   "material_names": [
+    "QUERN_kit"
+   ],
+   "textures": [
+    "quern_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 4,
+   "export_bounds_m": {
+    "width": 0.9475,
+    "height": 0.1586,
+    "depth": 0.6063,
+    "min": [
+     -0.4364,
+     0.0,
+     -0.3888
+    ],
+    "max": [
+     0.5111,
+     0.1586,
+     0.2175
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied (rest pose, runner at 0 deg)"
+   },
+   "anchors": {
+    "eye": {
+     "translation_m": [
+      0.0,
+      0.156,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_floor_set"
+    },
+    "flour_out": {
+     "translation_m": [
+      0.4,
+      0.06,
+      -0.02
+     ],
+     "yaw_deg_about_plusY": 8.0,
+     "parent": "quern_floor_set"
+    },
+    "grain_pot_spot": {
+     "translation_m": [
+      -0.35,
+      0.006,
+      -0.03
+     ],
+     "yaw_deg_about_plusY": 25.0,
+     "parent": "quern_floor_set"
+    },
+    "grain_surface": {
+     "translation_m": [
+      -0.35,
+      0.1426,
+      -0.03
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_floor_set"
+    },
+    "grind_root": {
+     "translation_m": [
+      -0.12,
+      0.0,
+      0.42
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "parent": "quern_floor_set"
+    },
+    "grind_spot": {
+     "translation_m": [
+      -0.12,
+      0.0,
+      0.305
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "parent": "quern_floor_set"
+    },
+    "handle_grip": {
+     "translation_m": [
+      0.155,
+      0.29,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_floor_set"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      1.3,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_floor_set"
+    },
+    "quern_spot": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_floor_set"
+    },
+    "wall_contact": {
+     "translation_m": [
+      0.0,
+      0.0,
+      -0.38881
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_floor_set"
+    },
+    "whisk_rest": {
+     "translation_m": [
+      0.28,
+      0.0,
+      0.3
+     ],
+     "yaw_deg_about_plusY": 105.0,
+     "parent": "quern_floor_set"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/quern_worn.glb",
+   "purpose": "State: runner worn thin (45 mm), wider eye, cracked and notched rim; same node layout and handle_grip as the new quern",
+   "sha256": "a054f2e95d39e3037b60667bbb3fb830a63de1f9636e238536a836abf0dde31b",
+   "bytes": 414364,
+   "triangles": 492,
+   "triangles_per_mesh_node": {
+    "Base": 208,
+    "Handle": 32,
+    "Runner": 252
+   },
+   "budget": {
+    "limit": 500,
+    "basis": "file (one state per file)",
+    "within": true
+   },
+   "godot_imported_triangles": 492,
+   "blender_reimport_triangles": 492,
+   "materials": 1,
+   "material_names": [
+    "QUERN_kit"
+   ],
+   "textures": [
+    "quern_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 0.4154,
+    "height": 0.345,
+    "depth": 0.4126,
+    "min": [
+     -0.2067,
+     0.0,
+     -0.2062
+    ],
+    "max": [
+     0.2086,
+     0.345,
+     0.2064
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied (rest pose, runner at 0 deg)"
+   },
+   "anchors": {
+    "eye": {
+     "translation_m": [
+      0.0,
+      0.132,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_worn"
+    },
+    "flour_out": {
+     "translation_m": [
+      0.217,
+      0.098,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "quern_worn"
+    },
+    "grind_root": {
+     "translation_m": [
+      -0.12,
+      0.0,
+      0.42
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "parent": "quern_worn"
+    },
+    "grind_spot": {
+     "translation_m": [
+      -0.12,
+      0.0,
+      0.305
+     ],
+     "yaw_deg_about_plusY": 180.0,
+     "parent": "quern_worn"
+    },
+    "handle_grip": {
+     "translation_m": [
+      0.155,
+      0.29,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "Handle"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      1.3,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_worn"
+    }
+   },
+   "animations": [
+    {
+     "name": "runner_turn",
+     "duration_s": 2.0,
+     "keys": 61,
+     "godot_loop_mode_recommended": "LOOP_LINEAR",
+     "loop": "LOOP_LINEAR (import setting)",
+     "what": "Runner rotation about +Y, 360 deg counter-clockwise seen from above, uniform 30 rpm; handle_grip moves with it",
+     "first_pose": "runner 0 deg (rest)",
+     "last_pose": "runner 360 deg (= rest)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/quern_broken.glb",
+   "purpose": "State: runner split in two pieces (one on the lower stone, one on the floor), lower stone chipped, handle loose",
+   "sha256": "ba8728a3caa6762e9aa5d3205a4f03541424012ce82fe5236008ef79367ebaee",
+   "bytes": 411340,
+   "triangles": 476,
+   "triangles_per_mesh_node": {
+    "Base": 192,
+    "Handle_loose": 32,
+    "Runner_piece_A": 126,
+    "Runner_piece_B": 126
+   },
+   "budget": {
+    "limit": 500,
+    "basis": "file (one state per file)",
+    "within": true
+   },
+   "godot_imported_triangles": 476,
+   "blender_reimport_triangles": 476,
+   "materials": 1,
+   "material_names": [
+    "QUERN_kit"
+   ],
+   "textures": [
+    "quern_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 4,
+   "export_bounds_m": {
+    "width": 0.7932,
+    "height": 0.1967,
+    "depth": 0.7484,
+    "min": [
+     -0.2346,
+     0.0,
+     -0.2062
+    ],
+    "max": [
+     0.5586,
+     0.1967,
+     0.5422
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied (rest pose, runner at 0 deg)"
+   },
+   "anchors": {
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      1.3,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_broken"
+    },
+    "piece_B": {
+     "translation_m": [
+      0.36,
+      0.0,
+      0.25
+     ],
+     "yaw_deg_about_plusY": 150.0,
+     "parent": "quern_broken"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/quern_pit_pair.glb",
+   "purpose": "State / pit insert: lower stone and runner lying flat on a pit bottom, partly covered by a dark fill lens (for SLAV-PIT-001 pit_quern_deposit)",
+   "sha256": "d1d3d2bd7ada686ff536c35a7c0e270efd5e22f25c68e31b4cd56688dc1da010",
+   "bytes": 412512,
+   "triangles": 488,
+   "triangles_per_mesh_node": {
+    "Fill": 72,
+    "Lower_stone": 192,
+    "Runner_stone": 224
+   },
+   "budget": {
+    "limit": 500,
+    "basis": "file (one state per file)",
+    "within": true
+   },
+   "godot_imported_triangles": 488,
+   "blender_reimport_triangles": 488,
+   "materials": 1,
+   "material_names": [
+    "QUERN_kit"
+   ],
+   "textures": [
+    "quern_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 1.1077,
+    "height": 0.1255,
+    "depth": 0.7807,
+    "min": [
+     -0.4331,
+     0.0,
+     -0.2611
+    ],
+    "max": [
+     0.6745,
+     0.1255,
+     0.5196
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied (rest pose, runner at 0 deg)"
+   },
+   "anchors": {
+    "deposit_center": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_pit_pair"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "quern_pit_pair"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/person_grind_floor.glb",
+   "purpose": "SLAV-PERSON-001 r001 person_slav_a (mesh, skin, bind pose, palette, attachment nodes and idle unchanged) with kneeling rotary-quern clips and hand props (scoop, twig whisk, grain stream)",
+   "sha256": "a299e25cd1d317edb8d91f1f9923ddf129c45a4fcc461f73a16c2d5433bb66b1",
+   "bytes": 1071532,
+   "triangles": 2668,
+   "triangles_per_mesh_node": {
+    "grain_stream": 20,
+    "scoop_grain": 16,
+    "scoop": 144,
+    "whisk": 48,
+    "PERSON_body": 2232,
+    "scoop_rest": 160,
+    "whisk_rest": 48
+   },
+   "budget": {
+    "basis": "character rules: SLAV-PERSON-001 mesh unchanged + hand props"
+   },
+   "godot_imported_triangles": 2668,
+   "blender_reimport_triangles": 2668,
+   "materials": 3,
+   "material_names": [
+    "QUERN_kit",
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "quern_atlas 512x512 PNG (embedded)",
+    "palette_a 256x256 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 7,
+   "export_bounds_m": {
+    "width": 0.7115,
+    "height": 1.7,
+    "depth": 0.7048,
+    "min": [
+     -0.4092,
+     0.0,
+     -0.19
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.5148
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied (rest pose, runner at 0 deg)"
+   },
+   "anchors": {
+    "carry_anchor": {
+     "translation_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ],
+     "yaw_deg_about_plusY": 179.573,
+     "parent": "hand.R"
+    },
+    "scoop_bowl": {
+     "translation_m": [
+      0.24082,
+      0.76105,
+      0.1
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "parent": "scoop"
+    },
+    "scoop_grip_L": {
+     "translation_m": [
+      0.24082,
+      0.76105,
+      -0.0
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "parent": "scoop"
+    },
+    "scoop_hold": {
+     "translation_m": [
+      0.24082,
+      0.76105,
+      -0.0
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "parent": "hand.L"
+    },
+    "whisk_grip_R": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "whisk"
+    },
+    "whisk_hold": {
+     "translation_m": [
+      -0.21521,
+      0.75653,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "hand.R"
+    },
+    "whisk_tip": {
+     "translation_m": [
+      -0.21521,
+      0.75653,
+      0.16
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "whisk"
+    }
+   },
+   "animations": [
+    {
+     "name": "grind_kneel_enter",
+     "duration_s": 2.0,
+     "keys": 61,
+     "godot_loop_mode_recommended": "LOOP_NONE",
+     "first_pose": "idle t=0 (fixture)",
+     "last_pose": "G0",
+     "loop": "none",
+     "placement": "grind_root",
+     "measured": {
+      "knee_min_y_m": {
+       "L": [
+        -0.00378,
+        0.39368
+       ],
+       "R": [
+        0.00108,
+        0.39846
+       ]
+      },
+      "toe_min_y_m": [
+       -0.00021,
+       0.0048
+      ],
+      "min_body_y_m": -0.00378,
+      "right_hand_to_handle_grip_max_m": 0.0,
+      "godot_right_hand_to_handle_grip_max_m": null
+     }
+    },
+    {
+     "name": "grind_kneel_exit",
+     "duration_s": 2.0,
+     "keys": 61,
+     "godot_loop_mode_recommended": "LOOP_NONE",
+     "first_pose": "G0",
+     "last_pose": "idle t=0 (fixture)",
+     "loop": "none",
+     "placement": "grind_root",
+     "measured": {
+      "knee_min_y_m": {
+       "L": [
+        -0.00378,
+        0.39368
+       ],
+       "R": [
+        0.00108,
+        0.39846
+       ]
+      },
+      "toe_min_y_m": [
+       -0.00021,
+       0.0048
+      ],
+      "min_body_y_m": -0.00378,
+      "right_hand_to_handle_grip_max_m": 0.0,
+      "godot_right_hand_to_handle_grip_max_m": null
+     }
+    },
+    {
+     "name": "grind_rotary_kneel_floor",
+     "duration_s": 2.0,
+     "keys": 61,
+     "godot_loop_mode_recommended": "LOOP_LINEAR",
+     "first_pose": "G0",
+     "last_pose": "G0 (= first)",
+     "loop": "LOOP_LINEAR (import setting)",
+     "placement": "grind_root; play quern runner_turn in sync (same start time, same 2.0 s length)",
+     "measured": {
+      "knee_min_y_m": {
+       "L": [
+        -0.00378,
+        0.00194
+       ],
+       "R": [
+        -0.00049,
+        0.00581
+       ]
+      },
+      "toe_min_y_m": [
+       0.0009,
+       0.0009
+      ],
+      "min_body_y_m": -0.00378,
+      "right_hand_to_handle_grip_max_m": 0.00049,
+      "godot_right_hand_to_handle_grip_max_m": 0.00049
+     }
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "godot_loop_mode_recommended": "LOOP_LINEAR",
+     "first_pose": "fixture idle",
+     "last_pose": "fixture idle",
+     "loop": "LOOP_LINEAR (import setting)",
+     "placement": "anywhere (unchanged SLAV-PERSON-001 clip; all props hidden)",
+     "measured": {
+      "knee_min_y_m": {
+       "L": [
+        0.39055,
+        0.39552
+       ],
+       "R": [
+        0.39055,
+        0.39552
+       ]
+      },
+      "toe_min_y_m": [
+       -0.0,
+       0.0
+      ],
+      "min_body_y_m": -0.0
+     }
+    },
+    {
+     "name": "pour_grain",
+     "duration_s": 3.4,
+     "keys": 103,
+     "godot_loop_mode_recommended": "LOOP_NONE",
+     "first_pose": "G0",
+     "last_pose": "G0",
+     "loop": "none",
+     "placement": "grind_root; runner held at rest",
+     "measured": {
+      "knee_min_y_m": {
+       "L": [
+        -0.00378,
+        0.00389
+       ],
+       "R": [
+        -0.00258,
+        0.0057
+       ]
+      },
+      "toe_min_y_m": [
+       0.00077,
+       0.0009
+      ],
+      "min_body_y_m": -0.00378,
+      "right_hand_to_handle_grip_max_m": 0.00087,
+      "godot_right_hand_to_handle_grip_max_m": 0.00087
+     }
+    },
+    {
+     "name": "sweep_flour",
+     "duration_s": 4.4,
+     "keys": 133,
+     "godot_loop_mode_recommended": "LOOP_NONE",
+     "first_pose": "G0",
+     "last_pose": "G0",
+     "loop": "none",
+     "placement": "grind_root; runner held at rest",
+     "measured": {
+      "knee_min_y_m": {
+       "L": [
+        -0.00845,
+        -0.00378
+       ],
+       "R": [
+        0.0057,
+        0.01377
+       ]
+      },
+      "toe_min_y_m": [
+       0.0003,
+       0.0009
+      ],
+      "min_body_y_m": -0.00845,
+      "right_hand_to_handle_grip_max_m": 0.0,
+      "godot_right_hand_to_handle_grip_max_m": 0.00062
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  }
+ ],
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "QUERN_kit",
+  "body",
+  "garment"
+ ],
+ "kit_unique_textures": [
+  "palette_a 256x256",
+  "quern_atlas 512x512"
+ ],
+ "budgets_summary": {
+  "floor_set_plus_quern_triangles": 1196,
+  "all_quern_states_triangles": 2032,
+  "all_kit_files_excl_person": 2652,
+  "person_grind_floor": {
+   "total_in_file": 2668,
+   "PERSON_body": 2232,
+   "props_all": 436
+  },
+  "grinding_scene_instantiated": {
+   "description": "quern_floor_set + quern_rotary_slav + person_grind_floor (body + every prop mesh, of which at most the visible ones render)",
+   "triangles": 3864
+  },
+  "repeated_instance_demo": {
+   "description": "previews/godot_demo_instances_ortho8.png: 3 x (quern_rotary_slav, quern_worn, quern_broken, quern_pit_pair) + 3 x (quern_floor_set + quern_rotary_slav + person_grind_floor)",
+   "triangles": 17688,
+   "mesh_instances": 81
+  }
+ },
+ "inventories": {
+  "glTF_extensions_any_file": [],
+  "doubleSided_true": [],
+  "non_opaque_alphaMode": []
+ },
+ "motion_summary": {
+  "hand_on_handle_max_m_parser": 0.00087,
+  "hand_on_handle_max_m_godot": 0.00087,
+  "hand_on_handle_max_m_godot_default_import": 0.00217,
+  "limit_m": 0.015,
+  "seams": {
+   "grind loop wrap (t0 vs t_end)": {
+    "max_joint_rotation_deg": 0.0352,
+    "max_joint_position_m": 0.0
+   },
+   "idle t0 -> enter t0": {
+    "max_joint_rotation_deg": 0.056,
+    "max_joint_position_m": 0.0
+   },
+   "enter end -> G0 (loop t0)": {
+    "max_joint_rotation_deg": 0.0352,
+    "max_joint_position_m": 0.0
+   },
+   "G0 -> exit t0": {
+    "max_joint_rotation_deg": 0.0442,
+    "max_joint_position_m": 0.0
+   },
+   "exit end -> idle t0": {
+    "max_joint_rotation_deg": 0.0545,
+    "max_joint_position_m": 0.0
+   },
+   "G0 -> pour t0": {
+    "max_joint_rotation_deg": 0.0442,
+    "max_joint_position_m": 0.0
+   },
+   "pour end -> G0": {
+    "max_joint_rotation_deg": 0.0352,
+    "max_joint_position_m": 0.0
+   },
+   "G0 -> sweep t0": {
+    "max_joint_rotation_deg": 0.0442,
+    "max_joint_position_m": 0.0
+   },
+   "sweep end -> G0": {
+    "max_joint_rotation_deg": 0.0352,
+    "max_joint_position_m": 0.0
+   },
+   "idle loop wrap": {
+    "max_joint_rotation_deg": 0.0545,
+    "max_joint_position_m": 0.0
+   },
+   "runner_turn wrap (t0 vs t_end)": {
+    "handle_grip_position_m": 0.0
+   }
+  }
+ },
+ "parity_with_SLAV-PERSON-001": {
+  "body_primitives_same_count": true,
+  "body_attributes_byte_identical": {
+   "JOINTS_0": true,
+   "NORMAL": true,
+   "POSITION": true,
+   "TEXCOORD_0": true,
+   "WEIGHTS_0": true,
+   "indices": true,
+   "material_json": false,
+   "material_json_with_texture_resolved_to_image_bytes_and_sampler": true
+  },
+  "inverse_bind_matrices_byte_identical": true,
+  "joint_names_and_order_identical": true,
+  "joint_rest_trs_identical": true,
+  "fixture_palette_png_present_byte_identical": true,
+  "attachment_nodes_identical": {
+   "carry_anchor": true,
+   "belt_side.L": true,
+   "belt_side.R": true,
+   "chest_appliqué": true,
+   "ear_ornament.L": true,
+   "ear_ornament.R": true,
+   "hair_ornament.L": true,
+   "hair_ornament.R": true,
+   "neck_ornament": true,
+   "wrist_ornament.L": true,
+   "wrist_ornament.R": true
+  },
+  "idle_joint_channels_byte_identical": true,
+  "idle_extra_channels": [
+   "grain_stream/scale",
+   "scoop/scale",
+   "scoop_grain/scale",
+   "scoop_rest/scale",
+   "whisk/scale",
+   "whisk_rest/scale"
+  ],
+  "fixture_clips_removed": [
+   "carry_walk",
+   "rest",
+   "walk",
+   "work"
+  ],
+  "reference_file": "person_slav_a.glb",
+  "reference_sha256": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee"
+ },
+ "reproducibility": {
+  "generator_determinism": "RESULT: identical",
+  "reopen_reexport_identical": {
+   "person_grind_floor": true,
+   "quern_broken": true,
+   "quern_floor_set": true,
+   "quern_pit_pair": true,
+   "quern_rotary_slav": true,
+   "quern_worn": true
+  }
+ },
+ "reference_ids": [
+  "SLAV-S10 p. 9 (Roztoky caption: pit with a pair of millstones)",
+  "SLAV-S3 p. 375 (Kolin-Stitary: millstones in five pits)",
+  "SLAV-S5 p. 471 (crops)",
+  "SLAV-S2 pp. 341, 347 (metal rare)",
+  "SA19 (ethnographic Polish rotary hand quern, silhouette comparator only)",
+  "content/research/slavic/settlement-subsistence.md §3.11"
+ ],
+ "fixture_hashes": {
+  "frozen_copies_in_source": {
+   "fixture_SLAV-PERSON-001/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+   "fixture_SLAV-PERSON-001/palette_a.png": "3cc93390e968c6d1bbe85e77bd2509e3c8762f0444b4bfd3109300155e9684ce",
+   "fixture_SLAV-PERSON-001/person_slav_a.blend": "c2f746ba6749ed8b39ff96db19e426bf184caa0e3e512ff77ec16b702e1a1ab5",
+   "fixture_SLAV-POTTERY-001/pot_wide_s.glb": "912b4ae7c717c1eb3c7b8318839093d4ec22a29080063751f9f77e1a49efbeba"
+  },
+  "repo_files": {
+   "art/briefs/slavic-batch1/README.md": "4aad79b45318cc4d576da2b390b962500a53bb97f1193128631c3207d705e5b7",
+   "art/briefs/slavic-batch1/SLAV-QUERN-001.md": "fe35f253d26d55f466cf2ecec4a9dbeb4d7b54b11d8e0cd4d1668da6883bdef3",
+   "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+   "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+   "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+   "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+   "content/research/slavic/references/SA19-hand-quern-ethnographic.jpg": "57223647b1a25c413558a930052298d8cb73c17ef1df0a6023850e61fb3c7236"
+  },
+  "sibling_branch_fixtures": {
+   "house_312x298_roofoff.glb": "21a225c3637a83fae0d2490a2357900ed72d2c2f42ee26d9c7c68f8e4726a8d7",
+   "oven_fire_states.glb": "0b438ad10a7e06af3936e57dbc463379fa1dacf75ce51ee02de043951121d94c",
+   "oven_front.glb": "aa13c815b95736bad63926a0a06372a68b0b1e682920390c5e557eeda63f9e7d",
+   "oven_stone_nw.glb": "708edac00599d3554f6daaa1547155775c546042134ff32a18d67d0f799b8d0a",
+   "person_slav_a.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee"
+  },
+  "sibling_branches": {
+   "art/slav-house-001-r001": "a669c4926a4bd172c9988017102df66cb4a9d058",
+   "art/slav-oven-001-r001": "284228cb266f470ea7c3b9539e3398a5d21e7735",
+   "art/slav-person-001-r001": "0ea85e59ba962fc4ca473bcb90948eac6b5e5b53",
+   "art/slav-pottery-001-r001": "c287c0e9644615d9b17dfab99255640fedca77dc"
+  }
+ },
+ "parts_and_uncertainties": [
+  "E: rotary querns (millstones, zernovy) at Roztoky (pit with a pair, SLAV-S10 p. 9) and Kolin-Stitary (five pits, broken and intact, mostly later than the Prague-type phase, SLAV-S3 p. 375).",
+  "R: diameter (0.40 m), thicknesses, plain grey granular stone, central eye, wooden spindle, vertical handle in a rim socket, uniform 30 rpm.",
+  "R: floor setting (hide mat, carved trough, grain pot) and its east-wall position; kneeling posture, one-handed turning, left-hand feeding.",
+  "F: who grinds (person_slav_a used as the rig/appearance; c variant shares the mesh).",
+  "R: worn/broken states and the pit-pair arrangement; the deposit is shown as a pit state, not a ritual scene."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [
+  {
+   "what": "SLAV-PERSON-001 r001 person_slav_a (mesh, skin, palette, idle, rig solver gen_person_r002.py)",
+   "source": "origin/art/slav-person-001-r001 @ 0ea85e59ba962fc4ca473bcb90948eac6b5e5b53 (PR #198, unmerged)",
+   "licence": "private project material",
+   "modification": "none to the fixture; new clips and prop nodes added in a copy"
+  },
+  {
+   "what": "Grain pot geometry (vertex positions and triangles) of SLAV-POTTERY-001 r001 pot_wide_s",
+   "source": "origin/art/slav-pottery-001-r001 @ c287c0e9644615d9b17dfab99255640fedca77dc (unmerged)",
+   "licence": "private project material",
+   "modification": "re-UV'd to the quern atlas pottery cell, rotated 25 deg, placed on the hide"
+  },
+  {
+   "what": "Pipeline code patterns (kneeling stance, lean assist, GLB visibility post-process, inspector GLB/skinning core, shots.gd)",
+   "source": "SLAV-OVEN-001 r001 source/ (origin/art/slav-oven-001-r001 @ 284228cb266f470ea7c3b9539e3398a5d21e7735)",
+   "licence": "private project material",
+   "modification": "adapted; see source/README.md"
+  }
+ ],
+ "deviations": [
+  "LT-QUERN-001 is not merged (no branch or return found), so quern_rotary_slav.glb and person_grind_floor.glb were built new (brief's fallback).",
+  "Extra clips grind_kneel_enter / grind_kneel_exit connect the fixture idle to the kneeling hub pose G0 (character rule: clips start/end on idle).",
+  "The floor set does not contain the quern geometry (the brief asks to report floor set + quern triangles together); it carries quern_spot.",
+  "Extra anchors beyond the brief: grind_root (character root), quern_spot, grain_pot_spot, grain_surface, whisk_rest, wall_contact, deposit_center, piece_B, prop grips.",
+  "Demo house and oven are unmerged sibling returns (SLAV-HOUSE-001, SLAV-OVEN-001) used read-only as preview fixtures."
+ ]
+}

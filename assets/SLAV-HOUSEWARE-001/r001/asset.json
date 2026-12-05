@@ -1,0 +1,1201 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-HOUSEWARE-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch2/SLAV-HOUSEWARE-001.md (+ README.md), contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md, RETURN.md",
+ "author": "GitHub Copilot (AI 3D modeller sub-agent) for the project owner, 2026-11-08",
+ "actual_agent_model": "Claude Opus 5.5 as assigned by the manager (runtime self-report; not independently verifiable)",
+ "tools": [
+  "Blender 5.2.3 LTS",
+  "Python 3.9.6",
+  "numpy 1.26.4 Pillow 11.3.0",
+  "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "4.5.1.stable.official.f62fdbde1"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Perishable household goods — reconstruction; only the pots and the oven survive in the ground.",
+ "every_item_status": "R (reconstruction): no Early Slavic wooden, bark or basketry container from Bohemia was inspected",
+ "models": [
+  {
+   "file": "models/trough_wooden_l.glb",
+   "content": "Long wooden trough carved from a half log, c. 0.8 x 0.35 m, rim rising to the ends (R)",
+   "status": "R (reconstruction)",
+   "sha256": "63176d86c0192c68705172b46a2ce2687e613d71b4d013976280a1910e44f00a",
+   "bytes": 465992,
+   "triangles": 240,
+   "triangle_budget": 250,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 240,
+    "blender_reimport": 240,
+    "godot_import_get_faces": 240
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.79507,
+    "height": 0.15761,
+    "depth": 0.35216,
+    "min": [
+     -0.39848,
+     0.0,
+     -0.17609
+    ],
+    "max": [
+     0.39659,
+     0.15761,
+     0.17607
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_trough_wooden_l",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "trough": {
+     "triangles": 240,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 1,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_trough_wooden_l",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "carry_grip": {
+     "position_m": [
+      0.38,
+      0.148,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_trough_wooden_l",
+     "purpose": "+X end of the rim"
+    },
+    "carry_grip_b": {
+     "position_m": [
+      -0.38,
+      0.148,
+      0.0
+     ],
+     "yaw_deg": -180.0,
+     "parent": "SLAV_HOUSEWARE_trough_wooden_l",
+     "purpose": "second hand grip at the other end (two-handed carry)"
+    },
+    "fill_surface": {
+     "position_m": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_trough_wooden_l",
+     "purpose": "level of contents (grain/water) for host effects"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_trough_wooden_l",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": []
+  },
+  {
+   "file": "models/bowl_wooden_set.glb",
+   "content": "Three turned/carved wooden bowls (0.24, 0.18, 0.13 m) and a ladle resting in the large bowl (R)",
+   "status": "R (reconstruction)",
+   "sha256": "529b5ee488f032f81c6b0f0c91cbb0236619300d65f4d8b9018cd51a4888ba68",
+   "bytes": 476124,
+   "triangles": 380,
+   "triangle_budget": 400,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 380,
+    "blender_reimport": 380,
+    "godot_import_get_faces": 380
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.67053,
+    "height": 0.17023,
+    "depth": 0.24489,
+    "min": [
+     -0.37053,
+     0.0,
+     -0.12492
+    ],
+    "max": [
+     0.3,
+     0.17023,
+     0.11997
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_bowl_wooden_set",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "bowl_l": {
+     "triangles": 120,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "bowl_m": {
+     "triangles": 100,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "bowl_s": {
+     "triangles": 80,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "ladle": {
+     "triangles": 80,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 4,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bowl_wooden_set",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "bowl_l_base": {
+     "position_m": [
+      -0.16,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bowl_wooden_set",
+     "purpose": "base centre of the large bowl"
+    },
+    "bowl_m_base": {
+     "position_m": [
+      0.075,
+      0.0,
+      -0.035
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bowl_wooden_set",
+     "purpose": "base centre of the middle bowl"
+    },
+    "bowl_s_base": {
+     "position_m": [
+      0.235,
+      0.0,
+      0.05
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bowl_wooden_set",
+     "purpose": "base centre of the small bowl"
+    },
+    "carry_grip": {
+     "position_m": [
+      -0.36498,
+      0.16526,
+      -0.11835
+     ],
+     "yaw_deg": 150.0,
+     "parent": "SLAV_HOUSEWARE_bowl_wooden_set",
+     "purpose": "end of the ladle handle"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bowl_wooden_set",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": []
+  },
+  {
+   "file": "models/birchbark_box.glb",
+   "content": "Cylindrical birch-bark box, 0.18 m diameter x 0.2 m, wooden base, separate skirt lid (R)",
+   "status": "R (reconstruction)",
+   "sha256": "165123bee89c192f9b78aa2a1f267f7c88ef5e887261bd33742c04e09add199d",
+   "bytes": 466600,
+   "triangles": 216,
+   "triangle_budget": 250,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 216,
+    "blender_reimport": 216,
+    "godot_import_get_faces": 216
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.19387,
+    "height": 0.216,
+    "depth": 0.19416,
+    "min": [
+     -0.09704,
+     0.0,
+     -0.09728
+    ],
+    "max": [
+     0.09683,
+     0.216,
+     0.09687
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_birchbark_box",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "body": {
+     "triangles": 120,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "lid": {
+     "triangles": 96,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 2,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_birchbark_box",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "carry_grip": {
+     "position_m": [
+      0.0,
+      0.11,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_birchbark_box",
+     "purpose": "body mid-height (hand around the box)"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_birchbark_box",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    },
+    "lid_seat": {
+     "position_m": [
+      0.0,
+      0.2,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_birchbark_box",
+     "purpose": "top of the box rim: origin of the lid node (lid sits here)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": []
+  },
+  {
+   "file": "models/basket_wicker_set.glb",
+   "content": "Two willow baskets: wide round basket and a deeper carrying basket with a leather strap; carry_anchor compatible (R)",
+   "status": "R (reconstruction)",
+   "sha256": "1d8a8be2a14223508054cfa16392e74760b5cb196e408b9b40649f38daf43e09",
+   "bytes": 479952,
+   "triangles": 480,
+   "triangle_budget": 700,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 480,
+    "blender_reimport": 480,
+    "godot_import_get_faces": 480
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.02181,
+    "height": 0.30719,
+    "depth": 0.48488,
+    "min": [
+     -0.53415,
+     0.0,
+     -0.24321
+    ],
+    "max": [
+     0.48766,
+     0.30719,
+     0.24167
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_basket_wicker_set",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "basket_carry": {
+     "triangles": 264,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "basket_round": {
+     "triangles": 216,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 2,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_basket_wicker_set",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "basket_carry_base": {
+     "position_m": [
+      0.27,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_basket_wicker_set",
+     "purpose": "base centre of the carrying basket"
+    },
+    "basket_round_base": {
+     "position_m": [
+      -0.29,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_basket_wicker_set",
+     "purpose": "base centre of the round basket"
+    },
+    "carry_grip": {
+     "position_m": [
+      0.27,
+      0.23,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "basket_carry",
+     "purpose": "child of node basket_carry, 0.23 m above its base: PERSON carry_anchor adapter basket = carry_anchor x T(0, 0.25, 0) x inverse(carry_grip), node basket_round hidden (same rule as POT-001 on PERSON r002)"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_basket_wicker_set",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": [],
+   "carry_anchor_compatibility": {
+    "rule": "basket_wicker_set under carry_anchor = T(0, 0.25, 0) x inverse(carry_grip); basket_round hidden",
+    "persons_tested": [
+     "person_slav_a.glb",
+     "person_slav_b.glb",
+     "person_slav_c.glb",
+     "person_slav_d.glb",
+     "model.glb"
+    ],
+    "base_gap_above_head_top_m": 0.008,
+    "right_hand_radial_clearance_to_wall_min_m": 0.00092,
+    "evidence": "checks/carry_check.json, previews/contact_basket_on_head_*.png, previews/basket_carry_walk_loop.gif"
+   }
+  },
+  {
+   "file": "models/bucket_stave.glb",
+   "content": "Small stave bucket (12 staves, two withy hoops) with a withy handle - R, OPTIONAL",
+   "status": "R (reconstruction)",
+   "sha256": "c794ceabc55012ee12053112b8b3373c352e2af34c1c6b74ac05c8678d901783",
+   "bytes": 473684,
+   "triangles": 272,
+   "triangle_budget": 300,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 272,
+    "blender_reimport": 272,
+    "godot_import_get_faces": 272
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.27001,
+    "height": 0.4503,
+    "depth": 0.27189,
+    "min": [
+     -0.13497,
+     0.0,
+     -0.13596
+    ],
+    "max": [
+     0.13504,
+     0.4503,
+     0.13593
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_bucket_stave",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "bucket": {
+     "triangles": 216,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "handle": {
+     "triangles": 56,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 2,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bucket_stave",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "carry_grip": {
+     "position_m": [
+      0.0,
+      0.4525,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bucket_stave",
+     "purpose": "top of the withy handle"
+    },
+    "fill_surface": {
+     "position_m": [
+      0.0,
+      0.22,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bucket_stave",
+     "purpose": "level of contents (grain/water) for host effects"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bucket_stave",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": [],
+   "optional": true
+  },
+  {
+   "file": "models/sack_grain.glb",
+   "content": "Linen sack, mutually exclusive state nodes Full / Half / Empty (R)",
+   "status": "R (reconstruction)",
+   "sha256": "cc1cb130eb00278f64adc1f6ccba7c59f84ba747e7c4e81b59c015ea69784ea0",
+   "bytes": 467444,
+   "triangles": 268,
+   "triangle_budget": 300,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 268,
+    "blender_reimport": 268,
+    "godot_import_get_faces": 268
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.46863,
+    "height": 0.615,
+    "depth": 0.34168,
+    "min": [
+     -0.23886,
+     0.0,
+     -0.17249
+    ],
+    "max": [
+     0.22977,
+     0.615,
+     0.16919
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_sack_grain",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "Empty": {
+     "triangles": 48,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "Full": {
+     "triangles": 120,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "Half": {
+     "triangles": 100,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 3,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_sack_grain",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "carry_grip": {
+     "position_m": [
+      0.0,
+      0.53,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_sack_grain",
+     "purpose": "tied neck of state Full"
+    },
+    "carry_grip_empty": {
+     "position_m": [
+      0.0,
+      0.036,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_sack_grain",
+     "purpose": "pick-up point of state Empty"
+    },
+    "carry_grip_half": {
+     "position_m": [
+      0.0,
+      0.3,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_sack_grain",
+     "purpose": "carry point of state Half (rolled top)"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_sack_grain",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": [],
+   "states": {
+    "Full": {
+     "node": "Full",
+     "triangles": 120
+    },
+    "Half": {
+     "node": "Half",
+     "triangles": 100
+    },
+    "Empty": {
+     "node": "Empty",
+     "triangles": 48
+    }
+   },
+   "states_note": "mutually exclusive: show exactly one of Full / Half / Empty (all three sit at the origin); per-state budget not set by the brief, all states together <= 300"
+  },
+  {
+   "file": "models/bedding_hides.glb",
+   "content": "Straw layer 1.9 x 0.9 m with a brown cattle hide, a pale sheepskin and a folded wool cloth, laid along one wall (R)",
+   "status": "R (reconstruction)",
+   "sha256": "b80e8d01e7ebdda6720b62a3028ed564f1d55296bbc8390fa437d810e120e82d",
+   "bytes": 471648,
+   "triangles": 324,
+   "triangle_budget": 400,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 324,
+    "blender_reimport": 324,
+    "godot_import_get_faces": 324
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.96292,
+    "height": 0.13779,
+    "depth": 0.93401,
+    "min": [
+     -0.98607,
+     0.0,
+     -0.44951
+    ],
+    "max": [
+     0.97685,
+     0.13779,
+     0.4845
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_bedding_hides",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "cloth": {
+     "triangles": 48,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "hide_brown": {
+     "triangles": 84,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "hide_pale": {
+     "triangles": 72,
+     "closed_surface": true,
+     "outward_oriented": true
+    },
+    "straw": {
+     "triangles": 120,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 4,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bedding_hides",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "carry_grip": {
+     "position_m": [
+      -0.68,
+      0.125,
+      0.06
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bedding_hides",
+     "purpose": "folded cloth (pick-up)"
+    },
+    "floor_contact": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_bedding_hides",
+     "purpose": "same point as base_center for floor-standing items (brief anchor name)"
+    },
+    "lie_center": {
+     "position_m": [
+      0.0,
+      0.105,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "parent": "SLAV_HOUSEWARE_bedding_hides",
+     "purpose": "centre of the sleeping surface on the hides; anchor +Z (yaw 90) points along the bed to the head end (+X)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": []
+  },
+  {
+   "file": "models/shelf_plank.glb",
+   "content": "Plank shelf 0.9 x 0.24 m on two pegs driven 0.12 m into the wall (R)",
+   "status": "R (reconstruction)",
+   "sha256": "e6f114b8aab2bd28ba4104c2eaece4d1bdee4d4877a1e94d37cb3f4dfeecbbb7",
+   "bytes": 462048,
+   "triangles": 128,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 128,
+    "blender_reimport": 128,
+    "godot_import_get_faces": 128
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSEWARE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "houseware_atlas",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.9,
+    "height": 0.07523,
+    "depth": 0.365,
+    "min": [
+     -0.45,
+     -0.07235,
+     -0.12
+    ],
+    "max": [
+     0.45,
+     0.00288,
+     0.245
+    ],
+    "note": "all mesh nodes together (all states for sack_grain)"
+   },
+   "root": {
+    "name": "SLAV_HOUSEWARE_shelf_plank",
+    "transform_identity": true
+   },
+   "mesh_nodes": {
+    "shelf": {
+     "triangles": 128,
+     "closed_surface": true,
+     "outward_oriented": true
+    }
+   },
+   "visible_mesh_instances_in_godot": 1,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.125
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_shelf_plank",
+     "purpose": "support point of the item (floor contact, y = 0); for shelf_plank: centre of the plank top where items stand"
+    },
+    "shelf_spot_1": {
+     "position_m": [
+      -0.28,
+      0.0,
+      0.125
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_shelf_plank",
+     "purpose": "standing spot on the plank"
+    },
+    "shelf_spot_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.125
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_shelf_plank",
+     "purpose": "standing spot on the plank"
+    },
+    "shelf_spot_3": {
+     "position_m": [
+      0.28,
+      0.0,
+      0.125
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_shelf_plank",
+     "purpose": "standing spot on the plank"
+    },
+    "wall_mount": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAV_HOUSEWARE_shelf_plank",
+     "purpose": "origin: point on the wall face at shelf-top height; place on the wall, +Z out of the wall"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": "OPAQUE",
+   "extensions": []
+  }
+ ],
+ "scenes": [
+  {
+   "file": "models/interior_dressing_demo.tscn",
+   "type": "Godot 4.5 text scene",
+   "content": "kit arranged with SLAV-POTTERY-001 and SLAV-IRONKIT-001 (and SLAV-OVEN-001 for the oven corner) in a 3 x 3 m sunken-floor placeholder labelled R (SLAV-HOUSE-001 not merged)",
+   "resource_paths": {
+    "res://models/<kit>.glb": "this return's models/",
+    "res://fixtures/<FIXTURE-ID>/<file>.glb": "fixture returns (r001 PR branches), see source/godot_project.py"
+   },
+   "loaded_in_godot": true,
+   "instances": 19
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_textures": [
+  {
+   "name": "houseware_atlas",
+   "mime": "image/png",
+   "width": 1024,
+   "height": 1024,
+   "embedded": true,
+   "sha256": "7a0c713d46f3a579ec97ec4bfa4b1df29e1a579476706f83ced7b5b3fef2eee6"
+  }
+ ],
+ "budget_summary": {
+  "all_models_triangles": 2308,
+  "sack_states": {
+   "Full": 120,
+   "Half": 100,
+   "Empty": 48
+  },
+  "sack_all_states": 268,
+  "interior_demo_placeholder": {
+   "houseware_kit_props": 2260,
+   "pottery_ironkit_fixtures": 3268,
+   "oven_fixtures": 1299,
+   "godot_counted": {
+    "houseware_kit_props": 2260,
+    "houseware_kit_visible_meshes": 18,
+    "oven_fixtures": 1299,
+    "per_prop": {
+     "axe_on_floor": 136,
+     "basket_carry_on_bench": 264,
+     "basket_round_on_floor": 216,
+     "bedding": 324,
+     "birchbark_box": 216,
+     "bowls": 380,
+     "bucket": 272,
+     "cup_on_shelf": 238,
+     "knife_on_shelf": 158,
+     "pot_on_bench": 944,
+     "pot_on_shelf_1": 876,
+     "pot_on_shelf_2": 388,
+     "pot_sunk": 528,
+     "sack_full": 120,
+     "sack_half": 100,
+     "shelf": 128,
+     "trough": 240
+    },
+    "pottery_and_ironkit_fixtures": 3268,
+    "staging": 192,
+    "total_interior_without_people": 7019
+   }
+  },
+  "interior_demo_house312_unmerged": {
+   "godot_counted": {
+    "houseware_kit_props": 2260,
+    "houseware_kit_visible_meshes": 18,
+    "oven_fixtures": 1299,
+    "per_prop": {
+     "axe_on_floor": 136,
+     "basket_carry_on_bench": 264,
+     "basket_round_on_floor": 216,
+     "bedding": 324,
+     "birchbark_box": 216,
+     "bowls": 380,
+     "bucket": 272,
+     "cup_on_shelf": 238,
+     "knife_on_shelf": 158,
+     "pot_on_bench": 944,
+     "pot_on_shelf_1": 876,
+     "pot_on_shelf_2": 388,
+     "pot_sunk": 528,
+     "sack_full": 120,
+     "sack_half": 100,
+     "shelf": 128,
+     "trough": 240
+    },
+    "pottery_and_ironkit_fixtures": 3268,
+    "staging": 1126,
+    "total_interior_without_people": 7953
+   }
+  },
+  "repeated_instance_demo": "interior demo instances the kit 10 times (sack_grain x2, basket_wicker_set x2, each showing only its chosen state/basket): 2260 kit triangles drawn",
+  "materials_drawn_per_kit_instance": 1,
+  "texture_per_kit": "1 x 1024 x 1024 PNG (embedded in each GLB)"
+ },
+ "interior_layout": {
+  "evidence": "checks/layout_check.json, previews/interior_*.png, previews/village_*.png",
+  "props_on_pit_floor_share_placeholder": 0.0953,
+  "props_plus_oven_share_placeholder": 0.2626,
+  "props_on_pit_floor_share_house312": 0.0973,
+  "oven_front_clear_zone_m": 0.6,
+  "entrance_corridor_xz": [
+   [
+    0.1,
+    0.3
+   ],
+   [
+    0.9,
+    0.3
+   ],
+   [
+    0.9,
+    1.5
+   ],
+   [
+    0.1,
+    1.5
+   ]
+  ],
+  "footprint_overlaps": 0
+ },
+ "reference_ids": [
+  "SLAV-B4 p. 123",
+  "SLAV-B1 p. 150",
+  "SLAV-B3 p. 161",
+  "SLAV-B2 p. 181",
+  "SLAV-B6 p. 426",
+  "SLAV-B4 p. 67",
+  "SLAV-B7 p. 395 (comparator, wooden houses)",
+  "SLAV-S1 pp. 419, 421, 424",
+  "SA04 (museum reconstruction, R; silhouettes only)"
+ ],
+ "fixture_hashes": {
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_297x288.glb": "671ab76d9d63b825a8c0e8330e99e0c1809794fd955720d760b0052be7f20a1a",
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_297x288_roofoff.glb": "d010f1d9ab542f4aaee73e0bde2566e6cf29585d6a79e1f310eb98c9f828a012",
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_312x298.glb": "82dd9b4464756ce61ca479f56f0aeca0dbd8bf8e057504b8c1e97a50a398136a",
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_312x298_roofoff.glb": "21a225c3637a83fae0d2490a2357900ed72d2c2f42ee26d9c7c68f8e4726a8d7",
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_394x366.glb": "62da294ddbb68988132e2a9b4a2720e5325e861f43c95fbc4212320c9c1e233f",
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_394x366_roofoff.glb": "455d762d032194b301082ea21c39c0424e19a30ce8fe4bd0cfd082e334e7e35c",
+  "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_roof_variant_ground.glb": "87056bd06451f8e16627e12bae6aa6937ca85bcb2769aa5a54ff976d32d19e1f",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/drying_rack.glb": "7e71b6448aa3be0959f37c174d6f17657d7e5575d405db3dc84463b4bfb34903",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_clay_bread.glb": "a77adba85775783bdf02aa757308c53f63585242d73a4406f71e78472c67abc1",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_dismantled.glb": "ffc7c2d485ddf0469611c4ab3003b6c6666e7e2c044463bf3d6f698a21c2eb9f",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_fire_states.glb": "0b438ad10a7e06af3936e57dbc463379fa1dacf75ce51ee02de043951121d94c",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_front.glb": "aa13c815b95736bad63926a0a06372a68b0b1e682920390c5e557eeda63f9e7d",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_stone_ne_step.glb": "2a2e80341825bdf685f06d10699fe3a174e59b12aff12aa61cccbeea406b830c",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_stone_nw.glb": "708edac00599d3554f6daaa1547155775c546042134ff32a18d67d0f799b8d0a",
+  "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/person_oven.glb": "75ee22bf78f7253a1aaf5c564da421cf6c8c8e9b0e2c01bf685e47ef66352ced",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/adze_iron.glb": "32e4b99ab300bdc9f903f8e6a0be1ce60682a08c2bd4356475e920da72d61b09",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/awl_bone_handle.glb": "fb936fd4a955d25ee0430b5a50157c65ea42b3a99476a309f76c502078184d74",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/axe_shafthole.glb": "e99d869abaab77e3d71a1d287331d4b165c4cda6889e1935697c5fbeb6018bef",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/knife_convex.glb": "c410e03a74ecfee0020e6b626d63125e1b80de107236f9acec67e4efc7a4e15f",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/knife_small.glb": "d6fd8561f23fcf90dc3d668542a316d75e652201cebba552704425d0f8b41532",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/pounder_stone.glb": "f55f05531fd23b6aea74d0e54736b2de99599d8ef76eaf127c18a4be7eec607d",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/ring_wire_set.glb": "116063cdbd5c72518411a7c0fc551b143ea98295ca36be566c87ab631b051da8",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/toolrack_slav.glb": "f34dda93222c0832d34df5c15ccbd55c3db4ea9dbc1096bf6f2818859912789e",
+  "art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/models/whetstone.glb": "6b91095e24392de0ebf5d4999332d7ae06fc4ee17b79e899484552068899a94f",
+  "art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_a.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_b.glb": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+  "art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_c.glb": "405daa511c7129ac5154d53ab666273c219022417110b51967e1d7673c99a20f",
+  "art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_d.glb": "27f884d9f2f9d3b93de5b6604d7fe398d0e07b9db3ab69b56d4d9a0cb5dea2a2",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/bowl_inturned.glb": "fc0c28b2736eb5ef0446563d652f1eea0eb7cb32fa92f5b37b859c3a6c14ba03",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/cup_small.glb": "11ab83d02151e02b128d517f98122af5250463b28611908ff9d4f88c34f40a47",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/plate_flat.glb": "e059495e122c5de119f55d99b4716b157fe5408e4ecd94850086c0c0307c5cec",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_burnt_deformed.glb": "c38610be9049abd5477ee57e56d588691e8a542b3b1ff9fc59ed135351c8b4e9",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_squat_s.glb": "9ead361f832f7a2c059dbd749f751ace16da14af2413fb90759174f3aa8eb595",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_sunk_floor.glb": "2d9e7daf67d2f6f69da32d23841c78fd7f4a5987da07b4f352575abe2a255467",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_vase_l.glb": "1f89bf1d33999c77cc85d9bfce20f5f0c05c75eb93a8e00f916904d63c3bbcf8",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_vase_m.glb": "47499d632b2d360ed7b5e4a911e7d2f819ee17cb872a7be260d39fa997046aa4",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_vase_urn.glb": "c283a9a7d6993e223b4c7b6ca6db624cf6283a90ad504fd071354cf0828615fa",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/pot_wide_s.glb": "912b4ae7c717c1eb3c7b8318839093d4ec22a29080063751f9f77e1a49efbeba",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/sherd_scatter.glb": "861384788e042b5cc1ebe7fa12758084d875aa0352042a8e23e75a24d553b1f3",
+  "art/returns/slavic-batch2/SLAV-POTTERY-001/r001/models/tray_roasting.glb": "4d80cd52e00cc68e574996e01c3260c5ad4653d8332beb423cfc5b917af004f9",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+ },
+ "parts_and_uncertainties": [
+  "Every form, size, material and colour is R; arrangement is F. No Early Slavic perishable container from Bohemia was inspected.",
+  "Wood species (lime/alder for bowls and trough), birch bark, willow wicker, linen/hemp sack, cattle hide and sheepskin are generic R choices.",
+  "Bucket is optional R: stave buckets are not attested in the brief's sources; hoops are withy, no iron.",
+  "Basket strap: leather band; a bast or withy band is equally possible (R).",
+  "Shelf on two pegs in the pit wall: R (the brief allows only a shelf and bedding as furniture).",
+  "Bedding on the ground-level bench follows SLAV-INTERIOR-001 / SLAV-HOUSE-001 (bench existence itself is an authors' inference, R).",
+  "Sizes of the demo's pots, oven and house come from their own (unmerged) returns."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "generator_determinism_identical": true,
+ "culling_evidence": {
+  "cull_inside_sack": {
+   "pixels": 1024000,
+   "pixels_changed_gt8": 1023712,
+   "fraction_changed": 0.99972
+  },
+  "cull_inside_straw_layer": {
+   "pixels": 1024000,
+   "pixels_changed_gt8": 605091,
+   "fraction_changed": 0.59091
+  },
+  "cull_vessels_open_tops": {
+   "pixels": 1024000,
+   "pixels_changed_gt8": 1,
+   "fraction_changed": 0.0
+  }
+ },
+ "deviations": [
+  "SLAV-HOUSE-001 is not merged: the demo scene and acceptance stills use a 3 x 3 m sunken-floor placeholder labelled R; the same layout is additionally shown in the unmerged SLAV-HOUSE-001 r001 house_312x298_roofoff (preview only).",
+  "SLAV-POTTERY-001, SLAV-IRONKIT-001, SLAV-OVEN-001 and SLAV-PERSON-001 are used from their r001 PR branches (not merged), read-only.",
+  "Anchors: besides the brief's base_center / carry_grip / lid_seat / floor_contact, extra anchors are added (fill_surface, carry_grip_b, per-bowl and per-basket bases, state carry grips, lie_center, wall_mount, shelf_spot_1..3). lid_seat exists only on birchbark_box (the only lidded item).",
+  "shelf_plank origin is the wall-mount point at shelf-top height (not a floor base centre); base_center marks the plank top centre.",
+  "Bedding sits on the ground-level bench (y = +0.10) at SLAV-HOUSE-001 bench_1, not on the pit floor; its front +Z faces the room.",
+  "basket_wicker_set and sack_grain contain alternatives in one GLB: the host shows one basket node / one sack state per instance."
+ ]
+}

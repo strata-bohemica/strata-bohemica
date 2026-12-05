@@ -1,0 +1,2174 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-BUILD-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Claude Opus 5.5 (GitHub Copilot CLI agent)",
+ "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5)",
+ "tools": [
+  "Blender 5.2.3 (glTF I/O v5.2.41)",
+  "Godot 4.5.1-stable (GL Compatibility, OpenGL 4.1 Metal, Apple M1 Pro)",
+  "Python 3 + NumPy (independent GLB inspection)",
+  "ffmpeg (preview encoding)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "label": "Building a sunken house — sequence after the Roztoky evidence; tools and motions are reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/person_build_dig.glb",
+   "bytes": 586240,
+   "sha256": "05d984bfd9356aa73e7d299e42f51b8430a82748cd182658c290531079c5acbc",
+   "triangles": 2494,
+   "triangles_per_material": {
+    "BUILD_kit": 262,
+    "body": 832,
+    "garment": 1400
+   },
+   "materials": 3,
+   "material_names": [
+    "BUILD_kit",
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "build_atlas",
+    "palette_a"
+   ],
+   "export_bounds_m": {
+    "width": 0.60454,
+    "height": 1.7,
+    "depth": 1.165,
+    "min": [
+     -0.30227,
+     0.0,
+     -0.215
+    ],
+    "max": [
+     0.30227,
+     1.7,
+     0.95
+    ],
+    "note": "skinned body: bind pose; prop nodes at their exported rest transforms (all nodes, incl. hidden)"
+   },
+   "anchors": {
+    "belt_side.L": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      -0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "world_translation_m": [
+      0.0,
+      1.32,
+      0.12
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "world_translation_m": [
+      0.0,
+      1.452,
+      0.006
+     ]
+    },
+    "spade_grip_L": {
+     "parent": "spade",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      -0.175
+     ]
+    },
+    "spade_grip_R": {
+     "parent": "spade",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ]
+    },
+    "spade_hold": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.95
+     ]
+    },
+    "spade_tip": {
+     "parent": "spade",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.95
+     ]
+    },
+    "spade_tread": {
+     "parent": "spade",
+     "world_translation_m": [
+      -0.23127,
+      0.81521,
+      0.62
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "world_translation_m": [
+      0.25682,
+      0.8776,
+      0.0
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "world_translation_m": [
+      -0.25682,
+      0.8776,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "dig_in_pit",
+     "godot_import_name": "dig_in_pit",
+     "duration_s": 2.4,
+     "fps": 30,
+     "frames": 72,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "dig_spade_loop with soles 0.35 m lower; root unchanged, host offsets the character onto the pit floor",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:spade_grip_L": {
+        "max_m": 0.01431,
+        "p95_m": 0.00681
+       },
+       "R:spade_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.35011,
+      "prop_visibility_switches_s": {
+       "spade": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "spade_load": [
+        [
+         0.0,
+         0
+        ],
+        [
+         1.283,
+         1
+        ],
+        [
+         1.983,
+         0
+        ]
+       ]
+      },
+      "spade_tip_at_soil_surface_t_s": 0.433,
+      "blade_in_soil_window_s": [
+       0.633,
+       1.033
+      ],
+      "foot_on_tread_t_s": 0.8,
+      "feet_floor_m": -0.35
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "dig_spade_loop",
+     "godot_import_name": "dig_spade",
+     "duration_s": 2.4,
+     "fps": 30,
+     "frames": 72,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "foot-pressed wooden spade: push, lever, lift, swing spoil to the side",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:spade_grip_L": {
+        "max_m": 0.03383,
+        "p95_m": 0.00171
+       },
+       "R:spade_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.00011,
+      "prop_visibility_switches_s": {
+       "spade": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "spade_load": [
+        [
+         0.0,
+         0
+        ],
+        [
+         1.283,
+         1
+        ],
+        [
+         1.983,
+         0
+        ]
+       ]
+      },
+      "spade_tip_at_soil_surface_t_s": 0.433,
+      "blade_in_soil_window_s": [
+       0.633,
+       1.033
+      ],
+      "foot_on_tread_t_s": 0.8
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "fill_basket",
+     "godot_import_name": "fill_basket",
+     "duration_s": 3.4,
+     "fps": 30,
+     "frames": 102,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "one-shot: two spadefuls into the basket at the feet, from idle to idle",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:spade_grip_L": {
+        "max_m": 0.01465,
+        "p95_m": 0.0024
+       },
+       "R:spade_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.00014,
+      "prop_visibility_switches_s": {
+       "basket_ground": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "basket_ground_load": [
+        [
+         0.0,
+         0
+        ],
+        [
+         2.733,
+         1
+        ]
+       ],
+       "basket_ground_load_half": [
+        [
+         0.0,
+         0
+        ],
+        [
+         1.383,
+         1
+        ],
+        [
+         2.733,
+         0
+        ]
+       ],
+       "spade": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "spade_load": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.883,
+         1
+        ],
+        [
+         1.383,
+         0
+        ],
+        [
+         2.2,
+         1
+        ],
+        [
+         2.7,
+         0
+        ]
+       ]
+      }
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "idle",
+     "godot_import_name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "SLAV-PERSON-001 idle, unchanged (all build props hidden)",
+     "contacts": {
+      "soles_min_y_m": -0.0
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "base_rig": "SLAV-PERSON-001 r001 person_slav_a (body, skin, joints, palette, attachment nodes and idle identical; checks/parity_slav_person.json)",
+   "budget": {
+    "basis": "character rules (README): SLAV-PERSON-001 body unchanged + hand/ground props; PERSON r002 body budget 2500",
+    "body_triangles": 2232,
+    "body_within_2500": true,
+    "props_triangles": 262
+   },
+   "godot_bone_attachments": [
+    "forearm_L",
+    "hand_R",
+    "forearm_R",
+    "head",
+    "neck",
+    "chest",
+    "pelvis"
+   ]
+  },
+  {
+   "file": "models/person_build_carry.glb",
+   "bytes": 633332,
+   "sha256": "7d890f41fb9f78df2f19b3faf25f45c84a1a466a0849c2a06cb9a0b4450dca84",
+   "triangles": 2682,
+   "triangles_per_material": {
+    "BUILD_kit": 450,
+    "body": 832,
+    "garment": 1400
+   },
+   "materials": 3,
+   "material_names": [
+    "BUILD_kit",
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "build_atlas",
+    "palette_a"
+   ],
+   "export_bounds_m": {
+    "width": 0.61677,
+    "height": 1.7,
+    "depth": 1.18,
+    "min": [
+     -0.3145,
+     0.0,
+     -0.32
+    ],
+    "max": [
+     0.30227,
+     1.7,
+     0.86
+    ],
+    "note": "skinned body: bind pose; prop nodes at their exported rest transforms (all nodes, incl. hidden)"
+   },
+   "anchors": {
+    "basket_grip_L": {
+     "parent": "basket",
+     "world_translation_m": [
+      -0.02265,
+      1.1129,
+      0.0
+     ]
+    },
+    "basket_grip_R": {
+     "parent": "basket",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ]
+    },
+    "basket_hold": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      0.11898,
+      0.78151,
+      0.0
+     ]
+    },
+    "belt_side.L": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      -0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "world_translation_m": [
+      0.0,
+      1.32,
+      0.12
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "world_translation_m": [
+      0.0,
+      1.452,
+      0.006
+     ]
+    },
+    "rammer_foot": {
+     "parent": "rammer",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.86
+     ]
+    },
+    "rammer_grip_L": {
+     "parent": "rammer",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      -0.22
+     ]
+    },
+    "rammer_grip_R": {
+     "parent": "rammer",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ]
+    },
+    "rammer_hold": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.86
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "world_translation_m": [
+      0.25682,
+      0.8776,
+      0.0
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "world_translation_m": [
+      -0.25682,
+      0.8776,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "basket_carry_walk",
+     "godot_import_name": "basket_carry_walk",
+     "duration_s": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "in-place walk, spoil basket on the right shoulder, loop",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "R:basket_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.00039,
+      "prop_visibility_switches_s": {
+       "basket": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "basket_load": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      }
+     },
+     "chain": "basket_lift -> basket_carry_walk -> basket_tip",
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0518
+     }
+    },
+    {
+     "name": "basket_lift",
+     "godot_import_name": "basket_lift",
+     "duration_s": 2.6,
+     "fps": 30,
+     "frames": 78,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "extra one-shot: idle -> lift the filled basket to the shoulder (enters basket_carry_walk)",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:basket_grip_L": {
+        "max_m": 0.00214,
+        "p95_m": 0.00163
+       },
+       "R:basket_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.00035,
+      "prop_visibility_switches_s": {
+       "basket": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.717,
+         1
+        ]
+       ],
+       "basket_load": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.717,
+         1
+        ]
+       ],
+       "basket_on_ground": [
+        [
+         0.0,
+         1
+        ],
+        [
+         0.717,
+         0
+        ]
+       ]
+      }
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "basket_tip",
+     "godot_import_name": "basket_tip",
+     "duration_s": 3.0,
+     "fps": 30,
+     "frames": 90,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "one-shot: tip spoil forward (+Z) at SLAV-HOUSE-002 spoil_drop, set basket down, back to idle",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:basket_grip_L": {
+        "max_m": 0.00139,
+        "p95_m": 0.00089
+       },
+       "R:basket_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.0002,
+      "prop_visibility_switches_s": {
+       "basket": [
+        [
+         0.0,
+         1
+        ],
+        [
+         2.033,
+         0
+        ]
+       ],
+       "basket_load": [
+        [
+         0.0,
+         1
+        ],
+        [
+         0.817,
+         0
+        ]
+       ],
+       "basket_on_ground": [
+        [
+         0.0,
+         0
+        ],
+        [
+         2.033,
+         1
+        ]
+       ],
+       "spoil_clods": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.817,
+         1
+        ]
+       ]
+      },
+      "spoil_released_t_s": 0.817
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "idle",
+     "godot_import_name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "SLAV-PERSON-001 idle, unchanged (all build props hidden)",
+     "contacts": {
+      "soles_min_y_m": -0.0
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "tamp_loop",
+     "godot_import_name": "tamp",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "tamping with the wooden rammer, loop",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:rammer_grip_L": {
+        "max_m": 0.00324,
+        "p95_m": 0.00173
+       },
+       "R:rammer_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -9e-05,
+      "prop_visibility_switches_s": {
+       "rammer": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      },
+      "rammer_blows_t_s": [
+       0.867,
+       1.367
+      ]
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "base_rig": "SLAV-PERSON-001 r001 person_slav_a (body, skin, joints, palette, attachment nodes and idle identical; checks/parity_slav_person.json)",
+   "budget": {
+    "basis": "character rules (README): SLAV-PERSON-001 body unchanged + hand/ground props; PERSON r002 body budget 2500",
+    "body_triangles": 2232,
+    "body_within_2500": true,
+    "props_triangles": 450
+   },
+   "godot_bone_attachments": [
+    "forearm_L",
+    "hand_R",
+    "forearm_R",
+    "head",
+    "neck",
+    "chest",
+    "pelvis"
+   ]
+  },
+  {
+   "file": "models/person_build_post.glb",
+   "bytes": 1022204,
+   "sha256": "5a952f94e7ef33a082815df49c77aec01a321677f6daee96bb05295f73582a16",
+   "triangles": 2338,
+   "triangles_per_material": {
+    "BUILD_kit": 106,
+    "body": 832,
+    "garment": 1400
+   },
+   "materials": 3,
+   "material_names": [
+    "body",
+    "garment",
+    "BUILD_kit"
+   ],
+   "textures": [
+    "palette_a",
+    "build_atlas"
+   ],
+   "export_bounds_m": {
+    "width": 0.61677,
+    "height": 2.8,
+    "depth": 1.18,
+    "min": [
+     -0.3145,
+     0.0,
+     -0.32
+    ],
+    "max": [
+     0.30227,
+     2.8,
+     0.86
+    ],
+    "note": "skinned body: bind pose; prop nodes at their exported rest transforms (all nodes, incl. hidden)"
+   },
+   "anchors": {
+    "belt_side.L": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      -0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "world_translation_m": [
+      0.0,
+      1.32,
+      0.12
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "lift_a": {
+     "parent": "post",
+     "world_translation_m": [
+      0.0,
+      1.05,
+      0.0
+     ]
+    },
+    "lift_b": {
+     "parent": "post",
+     "world_translation_m": [
+      0.0,
+      2.55,
+      0.0
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "world_translation_m": [
+      0.0,
+      1.452,
+      0.006
+     ]
+    },
+    "pair_b_ram": {
+     "parent": "PERSON_rig",
+     "world_translation_m": [
+      0.62,
+      0.0,
+      0.42
+     ]
+    },
+    "pair_b_root": {
+     "parent": "PERSON_rig",
+     "world_translation_m": [
+      0.0,
+      0.0,
+      3.45
+     ]
+    },
+    "post_foot": {
+     "parent": "post",
+     "world_translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "post_hole": {
+     "parent": "PERSON_rig",
+     "world_translation_m": [
+      0.0,
+      -0.25,
+      0.42
+     ]
+    },
+    "post_top": {
+     "parent": "post",
+     "world_translation_m": [
+      0.0,
+      2.8,
+      0.0
+     ]
+    },
+    "rammer_foot": {
+     "parent": "rammer",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.86
+     ]
+    },
+    "rammer_grip_L": {
+     "parent": "rammer",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      -0.22
+     ]
+    },
+    "rammer_grip_R": {
+     "parent": "rammer",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ]
+    },
+    "rammer_hold": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.86
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "world_translation_m": [
+      0.25682,
+      0.8776,
+      0.0
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "world_translation_m": [
+      -0.25682,
+      0.8776,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "godot_import_name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "SLAV-PERSON-001 idle, unchanged (all build props hidden)",
+     "contacts": {
+      "soles_min_y_m": -0.0
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "post_hold_a",
+     "godot_import_name": "post_hold_a",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "A holds the upright post, loop",
+     "contacts": {
+      "soles_min_y_m": -0.0,
+      "prop_visibility_switches_s": {
+       "post": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      }
+     },
+     "chain": "post_raise_a -> post_hold_a -> post_release_a",
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0482
+     }
+    },
+    {
+     "name": "post_raise_a",
+     "godot_import_name": "post_raise_a",
+     "duration_s": 9.0,
+     "fps": 30,
+     "frames": 270,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "A (holder at the hole) waits in idle to 4.0 s, steps in, takes the post and pulls it upright 4.9-5.5 s as its foot drops into post_hole; ends holding (-> post_hold_a)",
+     "contacts": {
+      "soles_min_y_m": -8e-05,
+      "prop_visibility_switches_s": {
+       "post": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      },
+      "hands_on_post_window_s": [
+       4.733,
+       9.0
+      ],
+      "post_foot_in_post_hole_at_end": true
+     },
+     "chain": "post_raise_a -> post_hold_a -> post_release_a",
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "post_raise_b",
+     "godot_import_name": "post_raise_b",
+     "duration_s": 9.0,
+     "fps": 30,
+     "frames": 270,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "B (lifter, at pair_b_root) lifts the top end 1.0-2.0 s, walks it up hand over hand 2.0-5.0 s, lets go 5.4 s, steps back to idle; same duration and key times as _a",
+     "contacts": {
+      "soles_min_y_m": -0.00164,
+      "hands_on_post_window_s": [
+       0.9,
+       5.267
+      ],
+      "post_foot_in_post_hole_at_end": true
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "post_ram_b",
+     "godot_import_name": "post_ram_b",
+     "duration_s": 2.2,
+     "fps": 30,
+     "frames": 66,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "B rams the earth round the post foot (three blows), idle -> idle loop, root at pair_b_ram",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:rammer_grip_L": {
+        "max_m": 0.06992,
+        "p95_m": 0.00333
+       },
+       "R:rammer_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -9e-05,
+      "prop_visibility_switches_s": {
+       "rammer": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      },
+      "rammer_blows_t_s": [
+       0.8,
+       1.2,
+       1.6
+      ]
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "post_release_a",
+     "godot_import_name": "post_release_a",
+     "duration_s": 1.2,
+     "fps": 30,
+     "frames": 36,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "extra one-shot: post_hold_a -> idle",
+     "contacts": {
+      "soles_min_y_m": -0.0,
+      "prop_visibility_switches_s": {
+       "post": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      }
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "base_rig": "SLAV-PERSON-001 r001 person_slav_a (body, skin, joints, palette, attachment nodes and idle identical; checks/parity_slav_person.json)",
+   "budget": {
+    "basis": "character rules (README): SLAV-PERSON-001 body unchanged + hand/ground props; PERSON r002 body budget 2500",
+    "body_triangles": 2232,
+    "body_within_2500": true,
+    "props_triangles": 106
+   },
+   "godot_bone_attachments": [
+    "forearm_L",
+    "hand_R",
+    "forearm_R",
+    "head",
+    "neck",
+    "chest",
+    "pelvis"
+   ]
+  },
+  {
+   "file": "models/person_build_plank.glb",
+   "bytes": 814568,
+   "sha256": "040bd865d1c86a31504de9fb3219da5fa80ce462515895c3f64b450cba089e35",
+   "triangles": 2532,
+   "triangles_per_material": {
+    "BUILD_kit": 300,
+    "body": 832,
+    "garment": 1400
+   },
+   "materials": 3,
+   "material_names": [
+    "BUILD_kit",
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "build_atlas",
+    "palette_a"
+   ],
+   "export_bounds_m": {
+    "width": 1.6,
+    "height": 2.7,
+    "depth": 2.01638,
+    "min": [
+     -0.8,
+     -1.0,
+     -0.59638
+    ],
+    "max": [
+     0.8,
+     1.7,
+     1.42
+    ],
+    "note": "skinned body: bind pose; prop nodes at their exported rest transforms (all nodes, incl. hidden)"
+   },
+   "anchors": {
+    "belt_side.L": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "world_translation_m": [
+      -0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "world_translation_m": [
+      0.0,
+      1.32,
+      0.12
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "world_translation_m": [
+      0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "world_translation_m": [
+      -0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "maul_face": {
+     "parent": "maul",
+     "world_translation_m": [
+      -0.11279,
+      0.73847,
+      -0.53
+     ]
+    },
+    "maul_grip_L": {
+     "parent": "maul",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      -0.13
+     ]
+    },
+    "maul_grip_R": {
+     "parent": "maul",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ]
+    },
+    "maul_hold": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.07
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "world_translation_m": [
+      0.0,
+      1.452,
+      0.006
+     ]
+    },
+    "plank_grip_L": {
+     "parent": "plank",
+     "world_translation_m": [
+      -0.01431,
+      0.72111,
+      0.62
+     ]
+    },
+    "plank_grip_R": {
+     "parent": "plank",
+     "world_translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ]
+    },
+    "plank_hold": {
+     "parent": "hand.R",
+     "world_translation_m": [
+      -0.12757,
+      0.74108,
+      0.42
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "world_translation_m": [
+      0.25682,
+      0.8776,
+      0.0
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "world_translation_m": [
+      -0.25682,
+      0.8776,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "godot_import_name": "idle",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "SLAV-PERSON-001 idle, unchanged (all build props hidden)",
+     "contacts": {
+      "soles_min_y_m": -0.0
+     },
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "plank_carry",
+     "godot_import_name": "plank_carry",
+     "duration_s": 1.0,
+     "fps": 30,
+     "frames": 30,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "in-place walk, one split plank on the shoulder, loop",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "R:plank_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.00038,
+      "prop_visibility_switches_s": {
+       "plank": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      }
+     },
+     "chain": "plank_lift -> plank_carry -> plank_set",
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0518
+     }
+    },
+    {
+     "name": "plank_lift",
+     "godot_import_name": "plank_lift",
+     "duration_s": 2.4,
+     "fps": 30,
+     "frames": 72,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "extra one-shot: idle -> plank on the right shoulder (enters plank_carry)",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "R:plank_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -0.00039,
+      "prop_visibility_switches_s": {
+       "plank": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.783,
+         1
+        ]
+       ],
+       "plank_ground": [
+        [
+         0.0,
+         1
+        ],
+        [
+         0.783,
+         0
+        ]
+       ]
+      }
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "plank_set",
+     "godot_import_name": "plank_set",
+     "duration_s": 3.2,
+     "fps": 30,
+     "frames": 96,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "one-shot: stand the plank against the pit wall, back to idle",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "R:plank_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": -4e-05,
+      "prop_visibility_switches_s": {
+       "plank": [
+        [
+         0.0,
+         1
+        ],
+        [
+         2.283,
+         0
+        ]
+       ],
+       "plank_placed": [
+        [
+         0.0,
+         0
+        ],
+        [
+         2.283,
+         1
+        ]
+       ]
+      }
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "wedge_kneel_enter",
+     "godot_import_name": "wedge_kneel_enter",
+     "duration_s": 2.4,
+     "fps": 30,
+     "frames": 72,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "extra one-shot: idle -> kneel at the log",
+     "contacts": {
+      "soles_min_y_m": -0.00021,
+      "prop_visibility_switches_s": {
+       "log_split": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "maul": [
+        [
+         0.0,
+         0
+        ],
+        [
+         1.733,
+         1
+        ]
+       ],
+       "maul_ground": [
+        [
+         0.0,
+         1
+        ],
+        [
+         1.733,
+         0
+        ]
+       ]
+      }
+     },
+     "start_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "wedge_kneel_exit",
+     "godot_import_name": "wedge_kneel_exit",
+     "duration_s": 2.4,
+     "fps": 30,
+     "frames": 72,
+     "loop": false,
+     "godot_loop_mode_after_import": 0,
+     "in_place": true,
+     "required_by_brief": false,
+     "role": "extra one-shot: kneel -> idle",
+     "contacts": {
+      "soles_min_y_m": -0.00021,
+      "prop_visibility_switches_s": {
+       "log_split": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "maul": [
+        [
+         0.0,
+         1
+        ],
+        [
+         0.7,
+         0
+        ]
+       ],
+       "maul_ground": [
+        [
+         0.0,
+         0
+        ],
+        [
+         0.7,
+         1
+        ]
+       ]
+      }
+     },
+     "end_vs_idle_t0": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0485
+     }
+    },
+    {
+     "name": "wedge_split_kneel",
+     "godot_import_name": "wedge_split_kneel",
+     "duration_s": 2.0,
+     "fps": 30,
+     "frames": 60,
+     "loop": true,
+     "godot_loop_mode_after_import": 1,
+     "in_place": true,
+     "required_by_brief": true,
+     "role": "kneeling (K1), two maul blows on the middle of three wooden wedges in a fir log, loop K1 -> K1",
+     "contacts": {
+      "hands_on_grips_measured": {
+       "L:maul_grip_L": {
+        "max_m": 0.00383,
+        "p95_m": 0.00248
+       },
+       "R:maul_grip_R": {
+        "max_m": 0.0,
+        "p95_m": 0.0
+       }
+      },
+      "soles_min_y_m": 0.0009,
+      "prop_visibility_switches_s": {
+       "log_split": [
+        [
+         0.0,
+         1
+        ]
+       ],
+       "maul": [
+        [
+         0.0,
+         1
+        ]
+       ]
+      },
+      "maul_blows_t_s": [
+       0.633,
+       1.367
+      ]
+     },
+     "chain": "wedge_kneel_enter -> wedge_split_kneel -> wedge_kneel_exit",
+     "loop_seam_first_vs_last": {
+      "max_joint_pos_m": 0.0,
+      "max_joint_rot_deg": 0.0467
+     }
+    }
+   ],
+   "double_sided_exceptions": [],
+   "base_rig": "SLAV-PERSON-001 r001 person_slav_a (body, skin, joints, palette, attachment nodes and idle identical; checks/parity_slav_person.json)",
+   "budget": {
+    "basis": "character rules (README): SLAV-PERSON-001 body unchanged + hand/ground props; PERSON r002 body budget 2500",
+    "body_triangles": 2232,
+    "body_within_2500": true,
+    "props_triangles": 300
+   },
+   "godot_bone_attachments": [
+    "forearm_L",
+    "hand_R",
+    "forearm_R",
+    "head",
+    "neck",
+    "chest",
+    "pelvis"
+   ]
+  },
+  {
+   "file": "models/build_props.glb",
+   "bytes": 135848,
+   "sha256": "a1f2427d6c8693d00dbfde7a8acb8daae8f648057e85560a103ea0179f8d3237",
+   "triangles": 536,
+   "triangles_per_material": {
+    "BUILD_kit": 536
+   },
+   "materials": 1,
+   "material_names": [
+    "BUILD_kit"
+   ],
+   "textures": [
+    "build_atlas"
+   ],
+   "export_bounds_m": {
+    "width": 4.18222,
+    "height": 2.80475,
+    "depth": 2.0,
+    "min": [
+     -2.285,
+     -0.00475,
+     -1.0
+    ],
+    "max": [
+     1.89722,
+     2.8,
+     1.0
+    ],
+    "note": "skinned body: bind pose; prop nodes at their exported rest transforms (all nodes, incl. hidden)"
+   },
+   "anchors": {
+    "basket_grip_L": {
+     "parent": "Basket",
+     "world_translation_m": [
+      -1.827,
+      0.295,
+      0.0
+     ]
+    },
+    "basket_grip_R": {
+     "parent": "Basket",
+     "world_translation_m": [
+      -1.413,
+      0.295,
+      0.0
+     ]
+    },
+    "half_foot": {
+     "parent": "Post_half",
+     "world_translation_m": [
+      1.16,
+      0.0,
+      0.0
+     ]
+    },
+    "half_lift_a": {
+     "parent": "Post_half",
+     "world_translation_m": [
+      1.16,
+      1.05,
+      0.0
+     ]
+    },
+    "half_lift_b": {
+     "parent": "Post_half",
+     "world_translation_m": [
+      1.16,
+      2.55,
+      0.0
+     ]
+    },
+    "lift_a": {
+     "parent": "Post",
+     "world_translation_m": [
+      0.72,
+      1.05,
+      0.0
+     ]
+    },
+    "lift_b": {
+     "parent": "Post",
+     "world_translation_m": [
+      0.72,
+      2.55,
+      0.0
+     ]
+    },
+    "maul_face": {
+     "parent": "Maul",
+     "world_translation_m": [
+      -0.74,
+      0.068,
+      -0.13
+     ]
+    },
+    "maul_grip_L": {
+     "parent": "Maul",
+     "world_translation_m": [
+      -0.74,
+      0.468,
+      0.0
+     ]
+    },
+    "maul_grip_R": {
+     "parent": "Maul",
+     "world_translation_m": [
+      -0.74,
+      0.598,
+      0.0
+     ]
+    },
+    "plank_grip_L": {
+     "parent": "Plank",
+     "world_translation_m": [
+      0.12,
+      0.02,
+      -0.15
+     ]
+    },
+    "plank_grip_R": {
+     "parent": "Plank",
+     "world_translation_m": [
+      0.12,
+      0.02,
+      0.42
+     ]
+    },
+    "post_foot": {
+     "parent": "Post",
+     "world_translation_m": [
+      0.72,
+      0.0,
+      0.0
+     ]
+    },
+    "post_top": {
+     "parent": "Post",
+     "world_translation_m": [
+      0.72,
+      2.8,
+      0.0
+     ]
+    },
+    "rammer_foot": {
+     "parent": "Rammer",
+     "world_translation_m": [
+      -1.12,
+      0.0,
+      0.0
+     ]
+    },
+    "rammer_grip_L": {
+     "parent": "Rammer",
+     "world_translation_m": [
+      -1.12,
+      1.08,
+      0.0
+     ]
+    },
+    "rammer_grip_R": {
+     "parent": "Rammer",
+     "world_translation_m": [
+      -1.12,
+      0.86,
+      0.0
+     ]
+    },
+    "spade_grip_L": {
+     "parent": "Spade",
+     "world_translation_m": [
+      -2.2,
+      1.125,
+      0.0
+     ]
+    },
+    "spade_grip_R": {
+     "parent": "Spade",
+     "world_translation_m": [
+      -2.2,
+      0.95,
+      0.0
+     ]
+    },
+    "spade_tip": {
+     "parent": "Spade",
+     "world_translation_m": [
+      -2.2,
+      0.0,
+      0.0
+     ]
+    },
+    "spade_tread": {
+     "parent": "Spade",
+     "world_translation_m": [
+      -2.255,
+      0.33,
+      0.0
+     ]
+    },
+    "wedge_1_grip_R": {
+     "parent": "Wedge_1",
+     "world_translation_m": [
+      -0.42,
+      0.025,
+      0.37
+     ]
+    },
+    "wedge_1_head": {
+     "parent": "Wedge_1",
+     "world_translation_m": [
+      -0.42,
+      0.025,
+      0.45
+     ]
+    },
+    "wedge_2_grip_R": {
+     "parent": "Wedge_2",
+     "world_translation_m": [
+      -0.3,
+      0.0225,
+      0.11
+     ]
+    },
+    "wedge_2_head": {
+     "parent": "Wedge_2",
+     "world_translation_m": [
+      -0.3,
+      0.0225,
+      0.18
+     ]
+    },
+    "wedge_3_grip_R": {
+     "parent": "Wedge_3",
+     "world_translation_m": [
+      -0.42,
+      0.0275,
+      -0.12
+     ]
+    },
+    "wedge_3_head": {
+     "parent": "Wedge_3",
+     "world_translation_m": [
+      -0.42,
+      0.0275,
+      -0.03
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "mesh_nodes": {
+    "Basket": 108,
+    "Basket_load": 34,
+    "Log_split": 44,
+    "Log_wedge_1": 12,
+    "Log_wedge_2": 12,
+    "Log_wedge_3": 12,
+    "Maul": 44,
+    "Plank": 44,
+    "Post": 50,
+    "Post_half": 24,
+    "Rammer": 56,
+    "Spade": 60,
+    "Wedge_1": 12,
+    "Wedge_2": 12,
+    "Wedge_3": 12
+   },
+   "budget_triangles": 1500
+  }
+ ],
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "BUILD_kit",
+  "body",
+  "garment"
+ ],
+ "kit_unique_textures": [
+  "build_atlas (256x256, source/textures/build_atlas.png)",
+  "palette_a (256x256, SLAV-PERSON-001 fixture)"
+ ],
+ "material_inventory": {
+  "double_sided_materials": [],
+  "non_opaque_alpha_modes": [],
+  "extensions_used": []
+ },
+ "repeated_instance_demo": {
+  "instances": 12,
+  "materials": 1,
+  "note": "repeated-instance demo: 12 x build_props.glb (one kit per building site)",
+  "textures": 1,
+  "triangles": 6432
+ },
+ "godot_import": {
+  "engine": "4.5.1-stable (official)",
+  "clip_name_note": "Godot 4.5 strips a trailing _loop from glTF animation names: dig_spade_loop -> dig_spade, tamp_loop -> tamp",
+  "recommended_import_options_per_person_glb": {
+   "_subresources.animations.<clip>.settings/loop_mode": "1 (LOOP_LINEAR) on every loop clip and idle",
+   "_subresources.nodes.PATH:AnimationPlayer.optimizer/enabled": false
+  },
+  "why_optimizer_off": "with the default optimizer the rammer foot lands 7 mm above ground at the blow frames (checks/godot_check_default.json); with it off all probes match Blender/NumPy",
+  "evidence": [
+   "checks/person_build_*.glb.import.recommended.txt",
+   "checks/godot_check_recommended.json"
+  ]
+ },
+ "reference_ids": [
+  "SLAV-S1 pp. 419-420, 425",
+  "SLAV-S2 pp. 339, 347",
+  "content/research/slavic/settlement-subsistence.md §3.2, §3.4"
+ ],
+ "fixture_hashes": {
+  "SLAV-PERSON-001/r001/models/person_slav_a.glb (origin/art/slav-person-001-r001 @0ea85e5)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001/r001/source/person_slav_a.blend (copied to source/fixture_SLAV-PERSON-001/)": "c2f746ba6749ed8b39ff96db19e426bf184caa0e3e512ff77ec16b702e1a1ab5",
+  "SLAV-PERSON-001/r001/source/palette_a.png": "3cc93390e968c6d1bbe85e77bd2509e3c8762f0444b4bfd3109300155e9684ce",
+  "SLAV-PERSON-001/r001/source/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "SLAV-HOUSE-002/r001/models/house_state_dig.glb (origin/art/slav-house-002-r001 @cd7bddb)": "b3a227fa309cd2692b82735ea7d104db145ca39e34f9c14744f70e020aa667d0",
+  "SLAV-HOUSE-002/r001/models/house_state_levelled.glb": "7b8d8694fd8030bcebb5385280d33f7b3c4d2f23d2ad2c6ca2b0708770b7c92e",
+  "SLAV-HOUSE-002/r001/models/house_state_frame.glb": "edb97beae6db62f6646228b739b2f72ae7ba776579aa4e6130e2127ce5d64ea4",
+  "SLAV-HOUSE-002/r001/models/house_state_abandoned.glb": "bee0ee11cfcf92955c0f296ddaeb33b588c703efd66433a670bfcb653d2a8c70",
+  "bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (scale fixture)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "bronze-bohemia-opus-v2/fixtures/POT-001/model.glb (copied into the Godot project, not shown)": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "pit dig / spoil to the old pit / plank lining / central post in a hole",
+   "status": "E/R after SLAV-S1 pp. 419-420, 425; SLAV-S2 p. 339"
+  },
+  {
+   "part": "wooden spade with narrow blade, wooden rammer, maul, three wedges, wicker spoil basket",
+   "status": "R (no iron shoes, saws or nails)"
+  },
+  {
+   "part": "postures, rhythms, two-person post raising, team size",
+   "status": "R"
+  },
+  {
+   "part": "who helps whom",
+   "status": "F"
+  },
+  {
+   "part": "fir timber (plank, post, log)",
+   "status": "E preliminary (SLAV-S1 p. 420)"
+  }
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [
+  {
+   "resource": "SLAV-PERSON-001 r001 person_slav_a (rig, body, garment, palette_a, idle, attachment nodes)",
+   "origin": "project return (unmerged branch art/slav-person-001-r001)",
+   "use": "base character, unchanged"
+  }
+ ],
+ "deviations": [
+  "Extra chaining clips beyond the brief: basket_lift, plank_lift, wedge_kneel_enter, wedge_kneel_exit, post_release_a (needed so every loop is entered from and left to idle).",
+  "Godot imports dig_spade_loop as 'dig_spade' and tamp_loop as 'tamp' (engine strips _loop); hosts must use the Godot names.",
+  "post_raise_a ends on the holding pose (continues into post_hold_a -> post_release_a); post_raise_b ends on idle.",
+  "Base rig is SLAV-PERSON-001 r001 (allowed by the brief) rather than PERSON r002.",
+  "Grip anchors are prefixed per tool (spade_grip_R/L, rammer_grip_R/L, maul_grip_R/L, basket_grip_R/L, plank_grip_R/L, wedge_n_grip_R) because several tools share one GLB and glTF node names must be unique; post keeps lift_a/lift_b (Post_half: half_lift_a/b).",
+  "Demo: house_state_frame (SLAV-HOUSE-002) already contains its standing posts, so the post_raise pair is staged at the ridge-post spot 0.9 m north of the dig pit rather than inside the frame.",
+  "Person-file export bounds include hidden prop rest transforms (props are visibility-switched by STEP scale tracks)."
+ ],
+ "known_limits": [
+  "post_raise_b: B's body passes inside the 0.10 m post radius while shouldering the post (vertex-to-axis min 0.016 m at t=1.37 s; < 0.06 m only for t 1.33-1.73 s; about 0.084 m for t 2.2-5.0 s).",
+  "post_raise_b: generator IK reach error up to 0.065 m (source/person_report_post.json).",
+  "post_raise_a: A stands in idle until 4.0 s while B walks the post up alone (R staging choice); A's hands are on the post from t=4.7 s.",
+  "Left hand off grip axis at single frames: post_ram_b 0.070 m max (p95 0.003), dig_spade_loop 0.034 m max (p95 0.002).",
+  "Godot default animation optimizer offsets the rammer foot by ~7 mm; use the recommended import (optimizer off)."
+ ]
+}

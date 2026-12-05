@@ -1,0 +1,1378 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-OVEN-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-OVEN-001.md (Early Slavic batch 1 proposal, priority 2) + art/briefs/slavic-batch1/README.md",
+ "label": "Stone corner oven — after Roztoky, Kolín-Štítary and Skramníky; height and vault are reconstruction",
+ "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller; model identity as stated by the dispatching harness)",
+ "actual_agent_model": "RECORD_OR_UNKNOWN: dispatched as Opus 5.5 modeller; not independently verifiable by the agent",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF export, re-import, BVH ray casts and contact checks, reopen check)",
+  "4.5.1-stable (official) (headless import/check; windowed GPU captures gl_compatibility / opengl3, Apple M1 Pro)",
+  "Python 3.9.6 + NumPy 1.26.4 (independent GLB parser and skinning evaluator), Pillow 11.3.0",
+  "FFmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "oven_stone_nw / oven_dismantled: inner NW pit corner on the floor (oven in +X/+Z); oven_stone_ne_step: inner NE corner (oven in -X/+Z); oven_fire_states: firebox floor centre; oven_front: the mouth on the floor (front_set anchor); drying_rack: rack centre; oven_clay_bread: dome base centre; person_oven: floor point between the feet, root PERSON_rig identity. Floor y = 0 (host places the kit at the house's oven_corner, y = -0.60)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": {
+  "firebox_interior_m": [
+   0.6,
+   0.4
+  ],
+  "firebox_interior_source": "SLAV-S1 p. 421 (Roztoky): firebox internal 60 x 40 cm (E)",
+  "oven_plan_side_range_m": [
+   1.0,
+   1.5
+  ],
+  "oven_plan_source": "SLAV-S1 p. 421: oven remains approximately square, sides 100-150 cm (E)",
+  "heights": null,
+  "modelled": "plan 1.2 x 1.2 m (inside the E range); firebox 0.60 deep x 0.40 wide (measured in the export); height about 0.70 m (R)"
+ },
+ "zone": "B — lower terrace (inside SLAV-HOUSE-001 sunken houses)",
+ "models": [
+  {
+   "file": "models/oven_stone_nw.glb",
+   "sha256": "708edac00599d3554f6daaa1547155775c546042134ff32a18d67d0f799b8d0a",
+   "bytes": 212944,
+   "triangles": 1019,
+   "triangles_per_mesh_node": {
+    "Clay": 448,
+    "Firebox_floor": 5,
+    "Lintel": 28,
+    "Slabs": 364,
+    "Soot": 6,
+    "Vault": 168
+   },
+   "godot_imported_triangles": 1019,
+   "blender_reimport_triangles": 1019,
+   "materials": 1,
+   "material_names": [
+    "OVEN_kit"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 6,
+   "export_bounds_m": {
+    "width": 1.2315,
+    "height": 0.7075,
+    "depth": 1.2917,
+    "min": [
+     0.0,
+     -0.0235,
+     -0.0017
+    ],
+    "max": [
+     1.2315,
+     0.684,
+     1.29
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "clay_oven_base": {
+     "translation_m": [
+      1.64,
+      0.0,
+      0.38
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "clay_oven_mouth": {
+     "translation_m": [
+      1.64,
+      0.0,
+      0.74
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "clay_oven_work_spot": {
+     "translation_m": [
+      1.64,
+      0.0,
+      1.6
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "parent": "oven_stone_nw"
+    },
+    "firebox_center": {
+     "translation_m": [
+      0.6,
+      0.0,
+      0.9
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "front_pit": {
+     "translation_m": [
+      0.6,
+      0.0,
+      1.5
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "front_set": {
+     "translation_m": [
+      0.6,
+      0.0,
+      1.22
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "fuel_spot": {
+     "translation_m": [
+      1.45,
+      0.0,
+      0.98
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "kneel_spot": {
+     "translation_m": [
+      0.6,
+      0.0,
+      1.82
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "parent": "oven_stone_nw"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.6,
+      1.05,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "mouth": {
+     "translation_m": [
+      0.6,
+      0.0,
+      1.22
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "rack_center": {
+     "translation_m": [
+      0.6,
+      0.0,
+      2.38
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "rack_hang_point": {
+     "translation_m": [
+      0.6,
+      0.0,
+      1.88
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "smoke_origin": {
+     "translation_m": [
+      0.6,
+      0.62,
+      1.3
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "sunk_pot": {
+     "translation_m": [
+      1.05,
+      0.0,
+      1.39
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "warm_zone": {
+     "translation_m": [
+      0.6,
+      0.0,
+      1.7
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_nw"
+    },
+    "warm_zone_edge": {
+     "translation_m": [
+      2.2,
+      0.0,
+      1.7
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "warm_zone"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 1400,
+    "basis": "file",
+    "within": true
+   },
+   "role": "Stone corner oven for the NW corner (origin = inner NW pit corner on the floor, oven in +X/+Z, mouth to +Z). Nodes Slabs (lining slabs on edge + outer packing blocks), Lintel, Vault (corbelled flat stones), Clay (hand-smoothed mantle), Firebox_floor (burnt), Soot (films). Carries all placement anchors of the kit.",
+   "label": "Stone corner oven — after Roztoky, Kolín-Štítary and Skramníky; height and vault are reconstruction",
+   "firebox_inner_measured_m": {
+    "vertex_extremes": {
+     "width_x": 0.39891,
+     "depth_z": 0.60133
+    },
+    "blender_ray_casts": {
+     "width_x": {
+      "max": 0.4006,
+      "min": 0.3992,
+      "rays": 16
+     },
+     "depth_z": {
+      "max": 0.6045,
+      "min": 0.6041,
+      "rays": 12
+     },
+     "height_to_vault": {
+      "max": 0.5165,
+      "min": 0.4116,
+      "rays": 9
+     }
+    }
+   },
+   "warm_zone": "anchor warm_zone + child warm_zone_edge at +1.6 m on local X: radius = distance between the two (1.6 m, R)"
+  },
+  {
+   "file": "models/oven_stone_ne_step.glb",
+   "sha256": "2a2e80341825bdf685f06d10699fe3a174e59b12aff12aa61cccbeea406b830c",
+   "bytes": 214464,
+   "triangles": 1029,
+   "triangles_per_mesh_node": {
+    "Clay": 448,
+    "Firebox_floor": 5,
+    "Lintel": 28,
+    "Slabs": 364,
+    "Soot": 6,
+    "Step": 10,
+    "Vault": 168
+   },
+   "godot_imported_triangles": 1029,
+   "blender_reimport_triangles": 1029,
+   "materials": 1,
+   "material_names": [
+    "OVEN_kit"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 7,
+   "export_bounds_m": {
+    "width": 1.35,
+    "height": 0.794,
+    "depth": 1.3217,
+    "min": [
+     -1.35,
+     -0.01,
+     -0.0017
+    ],
+    "max": [
+     0.0,
+     0.784,
+     1.32
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "clay_oven_base": {
+     "translation_m": [
+      -1.64,
+      0.0,
+      0.38
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "clay_oven_mouth": {
+     "translation_m": [
+      -1.64,
+      0.0,
+      0.74
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "clay_oven_work_spot": {
+     "translation_m": [
+      -1.64,
+      0.0,
+      1.6
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "firebox_center": {
+     "translation_m": [
+      -0.6,
+      0.1,
+      0.9
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "front_pit": {
+     "translation_m": [
+      -0.6,
+      0.0,
+      1.55
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "front_set": {
+     "translation_m": [
+      -0.6,
+      0.0,
+      1.27
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "fuel_spot": {
+     "translation_m": [
+      -1.45,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "kneel_spot": {
+     "translation_m": [
+      -0.6,
+      0.0,
+      1.82
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "label_anchor": {
+     "translation_m": [
+      -0.6,
+      1.05,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "mouth": {
+     "translation_m": [
+      -0.6,
+      0.1,
+      1.22
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "rack_center": {
+     "translation_m": [
+      -0.6,
+      0.0,
+      2.38
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "rack_hang_point": {
+     "translation_m": [
+      -0.6,
+      0.0,
+      1.88
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "smoke_origin": {
+     "translation_m": [
+      -0.6,
+      0.72,
+      1.3
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "sunk_pot": {
+     "translation_m": [
+      -0.15,
+      0.0,
+      1.44
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "warm_zone": {
+     "translation_m": [
+      -0.6,
+      0.0,
+      1.7
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_stone_ne_step"
+    },
+    "warm_zone_edge": {
+     "translation_m": [
+      1.0,
+      0.0,
+      1.7
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "warm_zone"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 1500,
+    "basis": "file",
+    "within": true
+   },
+   "role": "Mirror variant for the NE corner (origin = inner NE pit corner, oven in -X/+Z) on a 0.10 m earth step (node Step), Skramníky 6. Mirrored with reversed winding (no negative scale). Same node names + Step; same anchor names (mouth/firebox_center at y 0.10; front_set on the floor at the step edge; fuel_spot on the open west side).",
+   "label": "Stone corner oven — after Roztoky, Kolín-Štítary and Skramníky; height and vault are reconstruction"
+  },
+  {
+   "file": "models/oven_fire_states.glb",
+   "sha256": "0b438ad10a7e06af3936e57dbc463379fa1dacf75ce51ee02de043951121d94c",
+   "bytes": 200776,
+   "triangles": 622,
+   "triangles_per_mesh_node": {
+    "Fire_cold": 178,
+    "Fire_embers": 198,
+    "Fire_lit": 246
+   },
+   "godot_imported_triangles": 622,
+   "blender_reimport_triangles": 622,
+   "materials": 2,
+   "material_names": [
+    "OVEN_kit",
+    "OVEN_glow"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 3,
+   "export_bounds_m": {
+    "width": 0.354,
+    "height": 0.24,
+    "depth": 0.5226,
+    "min": [
+     -0.1697,
+     0.0,
+     -0.2827
+    ],
+    "max": [
+     0.1843,
+     0.24,
+     0.2399
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "firebox_center": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_fire_states"
+    },
+    "flame_top": {
+     "translation_m": [
+      0.0,
+      0.3,
+      -0.02
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_fire_states"
+    },
+    "smoke_origin_local": {
+     "translation_m": [
+      0.0,
+      0.42,
+      0.4
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_fire_states"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)",
+    "OVEN_glow": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 400,
+    "basis": "per state",
+    "within": true
+   },
+   "triangles_per_state_node": {
+    "Fire_lit": 246,
+    "Fire_embers": 198,
+    "Fire_cold": 178
+   },
+   "triangles_per_shown_configuration": {
+    "Fire_lit": 246,
+    "Fire_embers": 198,
+    "Fire_cold": 178
+   },
+   "role": "Fire states inside the firebox (origin = firebox floor centre; place at the oven's firebox_center anchor)",
+   "state_nodes": [
+    "Fire_lit",
+    "Fire_embers",
+    "Fire_cold"
+   ],
+   "state_rule": "mutually exclusive: show exactly one state node",
+   "emissive": "OVEN_glow (core emissiveFactor [1,1,1] + emissiveTexture = the kit atlas; no KHR_materials_emissive_strength) on flames and ember beds"
+  },
+  {
+   "file": "models/oven_front.glb",
+   "sha256": "aa13c815b95736bad63926a0a06372a68b0b1e682920390c5e557eeda63f9e7d",
+   "bytes": 192148,
+   "triangles": 518,
+   "triangles_per_mesh_node": {
+    "Charcoal_patch": 124,
+    "Pit_filled": 108,
+    "Pit_open": 156,
+    "Sunk_pot": 130
+   },
+   "godot_imported_triangles": 518,
+   "blender_reimport_triangles": 518,
+   "materials": 1,
+   "material_names": [
+    "OVEN_kit"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 4,
+   "export_bounds_m": {
+    "width": 0.9703,
+    "height": 0.2,
+    "depth": 0.5965,
+    "min": [
+     -0.3983,
+     -0.15,
+     0.048
+    ],
+    "max": [
+     0.572,
+     0.05,
+     0.6445
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "broom_sweep_end": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.28
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_front"
+    },
+    "front_pit": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.28
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_front"
+    },
+    "front_set": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_front"
+    },
+    "sunk_pot": {
+     "translation_m": [
+      0.45,
+      0.0,
+      0.17
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_front"
+    },
+    "sunk_pot_rim": {
+     "translation_m": [
+      0.45,
+      0.046,
+      0.17
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_front"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 600,
+    "basis": "file (all states)",
+    "within": true
+   },
+   "triangles_per_state_node": {
+    "Pit_filled": 108,
+    "Pit_open": 156,
+    "Charcoal_patch": 124,
+    "Sunk_pot": 130
+   },
+   "triangles_per_shown_configuration": {
+    "Pit_filled": 362,
+    "Pit_open": 410
+   },
+   "role": "Front-of-oven set (origin = front_set anchor: the mouth on the floor; +Z away from the oven): front pit Ø 0.30 m (Pit_filled flush heap for solid floors / Pit_open 0.15 m deep bowl for floors with a hole), sunk pot rim right (east) of the mouth, trampled charcoal patch",
+   "state_nodes": [
+    "Pit_filled",
+    "Pit_open"
+   ],
+   "state_rule": "show one of Pit_filled / Pit_open; Charcoal_patch and Sunk_pot always"
+  },
+  {
+   "file": "models/drying_rack.glb",
+   "sha256": "7e71b6448aa3be0959f37c174d6f17657d7e5575d405db3dc84463b4bfb34903",
+   "bytes": 204412,
+   "triangles": 690,
+   "triangles_per_mesh_node": {
+    "Hurdle_shelf": 80,
+    "Pole_middle": 20,
+    "Pole_upper": 32,
+    "Rack_cloth": 136,
+    "Rack_frame": 176,
+    "Rack_grain": 246
+   },
+   "godot_imported_triangles": 690,
+   "blender_reimport_triangles": 690,
+   "materials": 1,
+   "material_names": [
+    "OVEN_kit"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 6,
+   "export_bounds_m": {
+    "width": 1.3607,
+    "height": 1.1626,
+    "depth": 0.3338,
+    "min": [
+     -0.6803,
+     -0.0404,
+     -0.16
+    ],
+    "max": [
+     0.6804,
+     1.1223,
+     0.1738
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "Rack_empty": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "drying_rack"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      1.45,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "drying_rack"
+    },
+    "pole_upper_mid": {
+     "translation_m": [
+      0.0,
+      1.06,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "drying_rack"
+    },
+    "rack_center": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "drying_rack"
+    },
+    "rack_hang_point": {
+     "translation_m": [
+      0.0,
+      0.0,
+      -0.5
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "drying_rack"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 700,
+    "basis": "file (all states)",
+    "within": true
+   },
+   "triangles_per_state_node": {
+    "Rack_empty": 0,
+    "Rack_grain": 246,
+    "Rack_cloth": 136,
+    "Rack_frame": 176,
+    "Pole_upper": 32,
+    "Pole_middle": 20,
+    "Hurdle_shelf": 80
+   },
+   "triangles_per_shown_configuration": {
+    "Rack_empty": 308,
+    "Rack_grain": 554,
+    "Rack_cloth": 444
+   },
+   "role": "Drying rack (origin = rack centre on the floor): two forked oak posts 1.0 m apart along X, 1.12 m high, removable Pole_upper (in the forks) and Pole_middle (on pegs), Hurdle_shelf on pegs",
+   "state_nodes": [
+    "Rack_empty",
+    "Rack_grain",
+    "Rack_cloth"
+   ],
+   "state_rule": "show one state node (Rack_empty is an empty node); Rack_frame, Pole_upper, Pole_middle, Hurdle_shelf always (poles/shelf may be hidden by the host as 'removed')"
+  },
+  {
+   "file": "models/oven_clay_bread.glb",
+   "sha256": "a77adba85775783bdf02aa757308c53f63585242d73a4406f71e78472c67abc1",
+   "bytes": 189200,
+   "triangles": 636,
+   "triangles_per_mesh_node": {
+    "Clay_cold": 68,
+    "Clay_dome": 318,
+    "Clay_lit": 158,
+    "Clay_loaf": 92
+   },
+   "godot_imported_triangles": 636,
+   "blender_reimport_triangles": 636,
+   "materials": 2,
+   "material_names": [
+    "OVEN_kit",
+    "OVEN_glow"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 4,
+   "export_bounds_m": {
+    "width": 0.9048,
+    "height": 0.5149,
+    "depth": 0.8134,
+    "min": [
+     -0.3486,
+     -0.0149,
+     -0.3516
+    ],
+    "max": [
+     0.5562,
+     0.5,
+     0.4618
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "clay_oven_base": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_clay_bread"
+    },
+    "clay_oven_mouth": {
+     "translation_m": [
+      0.0,
+      0.0,
+      0.36
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_clay_bread"
+    },
+    "clay_oven_work_spot": {
+     "translation_m": [
+      0.0,
+      0.0,
+      1.22
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "parent": "oven_clay_bread"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.0,
+      0.8,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_clay_bread"
+    },
+    "loaf_spot": {
+     "translation_m": [
+      0.0,
+      0.006,
+      -0.02
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_clay_bread"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)",
+    "OVEN_glow": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 700,
+    "basis": "file (all states)",
+    "within": true
+   },
+   "triangles_per_state_node": {
+    "Clay_cold": 68,
+    "Clay_lit": 158,
+    "Clay_loaf": 92,
+    "Clay_dome": 318
+   },
+   "triangles_per_shown_configuration": {
+    "Clay_cold": 386,
+    "Clay_lit": 476,
+    "Clay_loaf": 410
+   },
+   "role": "Small domed clay bread oven, 0.70 m diameter, 0.50 m high, mouth with a stone door slab (origin = dome base centre, back toward -Z against the wall)",
+   "label": "Clay bread oven — secondary; about five known at Roztoky (form reconstruction)",
+   "state_nodes": [
+    "Clay_cold",
+    "Clay_lit",
+    "Clay_loaf"
+   ],
+   "state_rule": "show Clay_cold (door slab closed, ash) or Clay_lit (embers, flames, door slab leaning aside); Clay_loaf optional (loaves inside, after bread_load)"
+  },
+  {
+   "file": "models/oven_dismantled.glb",
+   "sha256": "ffc7c2d485ddf0469611c4ab3003b6c6666e7e2c044463bf3d6f698a21c2eb9f",
+   "bytes": 172424,
+   "triangles": 234,
+   "triangles_per_mesh_node": {
+    "Burnt_floor": 4,
+    "Charcoal_bits": 88,
+    "Clay_base": 46,
+    "Leftover_stones": 84,
+    "Stone_imprints": 12
+   },
+   "godot_imported_triangles": 234,
+   "blender_reimport_triangles": 234,
+   "materials": 1,
+   "material_names": [
+    "OVEN_kit"
+   ],
+   "textures": [
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 5,
+   "export_bounds_m": {
+    "width": 1.6055,
+    "height": 0.2679,
+    "depth": 1.3617,
+    "min": [
+     -0.0001,
+     -0.0313,
+     0.0167
+    ],
+    "max": [
+     1.6053,
+     0.2366,
+     1.3784
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "firebox_center": {
+     "translation_m": [
+      0.6,
+      0.03,
+      0.9
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_dismantled"
+    },
+    "label_anchor": {
+     "translation_m": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_dismantled"
+    },
+    "leftover_stones": {
+     "translation_m": [
+      1.36,
+      0.0,
+      0.84
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "oven_dismantled"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "OVEN_kit": "absent (OPAQUE)"
+   },
+   "budget": {
+    "limit": 400,
+    "basis": "file",
+    "within": true
+   },
+   "role": "After abandonment (NW kit space, replaces oven_stone_nw): clay base remnant, burnt reddened firebox floor, stone imprints, three leftover stones by the east side, charcoal bits"
+  },
+  {
+   "file": "models/person_oven.glb",
+   "sha256": "75ee22bf78f7253a1aaf5c564da421cf6c8c8e9b0e2c01bf685e47ef66352ced",
+   "bytes": 1054072,
+   "triangles": 2664,
+   "triangles_per_mesh_node": {
+    "broom": 94,
+    "ears_bundle": 180,
+    "log": 52,
+    "loaf": 46,
+    "peel": 60,
+    "PERSON_body": 2232
+   },
+   "godot_imported_triangles": 2664,
+   "blender_reimport_triangles": 2744,
+   "materials": 3,
+   "material_names": [
+    "body",
+    "garment",
+    "OVEN_kit"
+   ],
+   "textures": [
+    "palette_a 256x256 PNG (embedded)",
+    "oven_atlas 512x512 PNG (embedded)"
+   ],
+   "visible_mesh_nodes": 6,
+   "export_bounds_m": {
+    "width": 0.6086,
+    "height": 1.7,
+    "depth": 1.14,
+    "min": [
+     -0.3063,
+     0.0,
+     -0.22
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.92
+    ],
+    "note": "skinned meshes: bind pose; others: node transforms applied; all state nodes included"
+   },
+   "anchors": {
+    "belt_side.L": {
+     "translation_m": [
+      0.172,
+      1.016,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "pelvis"
+    },
+    "belt_side.R": {
+     "translation_m": [
+      -0.172,
+      1.016,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "pelvis"
+    },
+    "broom_grip_R": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "broom"
+    },
+    "broom_hold": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "hand.R"
+    },
+    "broom_tip": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.72
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "broom"
+    },
+    "carry_anchor": {
+     "translation_m": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ],
+     "yaw_deg_about_plusY": 179.573,
+     "parent": "hand.R"
+    },
+    "chest_appliqué": {
+     "translation_m": [
+      0.0,
+      1.32,
+      0.12
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "chest"
+    },
+    "ear_ornament.L": {
+     "translation_m": [
+      0.078,
+      1.542,
+      -0.004
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "head"
+    },
+    "ear_ornament.R": {
+     "translation_m": [
+      -0.078,
+      1.542,
+      -0.004
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "head"
+    },
+    "ears_grip_L": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.2
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "ears_bundle"
+    },
+    "ears_grip_R": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "ears_bundle"
+    },
+    "ears_hold": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "hand.R"
+    },
+    "hair_ornament.L": {
+     "translation_m": [
+      0.07536,
+      1.6,
+      0.06981
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "head"
+    },
+    "hair_ornament.R": {
+     "translation_m": [
+      -0.07536,
+      1.6,
+      0.06981
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "head"
+    },
+    "log_grip_R": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "log"
+    },
+    "log_hold": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "hand.R"
+    },
+    "log_tip": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.55
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "log"
+    },
+    "neck_ornament": {
+     "translation_m": [
+      0.0,
+      1.452,
+      0.006
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "neck"
+    },
+    "peel_blade_mid": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.78
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "peel"
+    },
+    "peel_grip_L": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.2
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "peel"
+    },
+    "peel_grip_R": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "peel"
+    },
+    "peel_hold": {
+     "translation_m": [
+      -0.24082,
+      0.76105,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "parent": "hand.R"
+    },
+    "wrist_ornament.L": {
+     "translation_m": [
+      0.25682,
+      0.8776,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -0.0,
+     "parent": "forearm.L"
+    },
+    "wrist_ornament.R": {
+     "translation_m": [
+      -0.25682,
+      0.8776,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "parent": "forearm.R"
+    }
+   },
+   "animations": [
+    {
+     "name": "bread_load",
+     "duration_s": 4.4,
+     "godot_loop_mode": "LOOP_NONE",
+     "note": "4.4 s one-shot K0 -> K0 at clay_oven_work_spot: pick the peel with the loaf, slide it into the clay oven, jerk the loaf off (2.45 s), withdraw, lay the peel down"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "note": "unchanged SLAV-PERSON-001 r001 idle (2.0 s loop); props hidden"
+    },
+    {
+     "name": "oven_blow",
+     "duration_s": 2.4,
+     "godot_loop_mode": "LOOP_NONE",
+     "note": "2.4 s one-shot K0 -> K0: both palms on the floor, face toward the mouth, two blows (0.95 s, 1.45 s)"
+    },
+    {
+     "name": "oven_kneel_enter",
+     "duration_s": 1.3,
+     "godot_loop_mode": "LOOP_NONE",
+     "note": "1.3 s one-shot: SLAV-PERSON idle t=0 -> K0 (kneeling rest, hands on the thighs); feet step back in a half crouch, both knees down"
+    },
+    {
+     "name": "oven_kneel_exit",
+     "duration_s": 1.3,
+     "godot_loop_mode": "LOOP_NONE",
+     "note": "1.3 s one-shot: K0 -> SLAV-PERSON idle t=0 (time-reverse of the enter path)"
+    },
+    {
+     "name": "oven_stoke_kneel",
+     "duration_s": 3.0,
+     "godot_loop_mode": "LOOP_LINEAR",
+     "note": "3.0 s loop at K0: pick a log from the floor at the right (0.55 s), lean in, push it into the firebox under the lintel (clearances in checks/motion_contact.json), let go at 2.0 s, back to K0"
+    },
+    {
+     "name": "oven_sweep_out",
+     "duration_s": 4.2,
+     "godot_loop_mode": "LOOP_NONE",
+     "note": "4.2 s one-shot K0 -> K0: pick the twig broom (0.5 s), three strokes from inside the mouth (tip 0.72 m) to the front-pit edge (0.48 m), lay it down (3.45 s)"
+    },
+    {
+     "name": "rack_hang",
+     "duration_s": 3.6,
+     "godot_loop_mode": "LOOP_NONE",
+     "note": "3.6 s one-shot idle -> idle, standing at rack_hang_point: take the ear bundle from the hurdle shelf, lay it over the upper pole, release at 2.5 s (host then shows Rack_grain)"
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "body": "absent (OPAQUE)",
+    "garment": "absent (OPAQUE)",
+    "OVEN_kit": "absent (OPAQUE)"
+   },
+   "budget": {
+    "basis": "character rules: SLAV-PERSON-001 mesh unchanged + held props"
+   },
+   "base": "SLAV-PERSON-001 r001 person_slav_a (origin/art/slav-person-001-r001 @ 0ea85e5): mesh, skin, inverse bind matrices, joint rest TRS, palette, carry_anchor, ten attachment nodes and the idle clip byte-identical (checks/parity_slav_person.json)",
+   "new_nodes": [
+    "log_hold, broom_hold, peel_hold, ears_hold (under hand.R)",
+    "prop meshes log, broom, peel (+ loaf child of peel_hold), ears_bundle",
+    "grip anchors log_grip_R, log_tip, broom_grip_R, broom_tip, peel_grip_R, peel_grip_L, peel_blade_mid, ears_grip_R, ears_grip_L (local +Y = rod axis)"
+   ],
+   "prop_visibility": "STEP scale tracks (0/1) on log, broom, peel, loaf, ears_bundle in every clip (incl. idle: all hidden)",
+   "godot_import": "loop_mode 1 on oven_stoke_kneel and idle; AnimationPlayer optimizer disabled (recommended); other clips LOOP_NONE",
+   "placement": {
+    "oven_kneel_enter/oven_stoke_kneel/oven_sweep_out/oven_blow/oven_kneel_exit": "root on kneel_spot (yaw 180)",
+    "bread_load": "root on clay_oven_work_spot (yaw 180)",
+    "rack_hang": "root on rack_hang_point (yaw 0, facing the rack)"
+   }
+  }
+ ],
+ "kit_unique_materials": 4,
+ "kit_unique_material_names": [
+  "OVEN_glow",
+  "OVEN_kit",
+  "body",
+  "garment"
+ ],
+ "kit_unique_textures": [
+  "oven_atlas 512x512",
+  "palette_a 256x256"
+ ],
+ "gltf_extensions": [],
+ "double_sided_exceptions": [],
+ "alpha_mode_exceptions": [],
+ "emissive_materials": [
+  "OVEN_glow"
+ ],
+ "repeated_instance_demo": {
+  "description": "3 oven_stone_nw + 3 oven_fire_states showing Fire_lit + 3 drying_rack showing Rack_grain (frame, poles, shelf, grain)",
+  "triangles": 5457,
+  "mesh_instances": 36,
+  "emissive_materials_unique": [
+   "OVEN_glow"
+  ],
+  "emissive_triangles": 558
+ },
+ "all_state_budget_note": "Budgets met with every state node counted in the file (fire states: per state <= 400). See checks/glb_inspect.json triangles_per_shown_configuration for one-state counts.",
+ "reference_ids": [
+  "SLAV-S1 pp. 420-424 (Roztoky: corner position, 100-150 cm plan, 60 x 40 cm firebox, 300-500 kg stone, lintel, vault, clay ovens, posts in front, charcoal, phosphates, oak fuel)",
+  "SLAV-S2 pp. 339, 343 (Skramníky 6: NE corner on a slight step, Kouřim orthogneiss, 60 x 60 cm firebox, postholes, dismantling)",
+  "SLAV-S3 p. 373 (Štítary 520: NW corner open to the south, upright stones, front pit Ø 0.30 m, sunk vessel right of the mouth, 1.3 x 1.1 m)",
+  "SLAV-S11 p. 558 (orthogneiss on the Kouřim plateau)",
+  "SA05, SA06 (comparators, look only)"
+ ],
+ "fixture_hashes": {
+  "PERSON-001 r002 model.glb (rig reference, not used in previews)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "SLAV-PERSON-001 r001 model.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001 r001 models/person_slav_a.glb (origin/art/slav-person-001-r001 @ 0ea85e5)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001 r001 models/person_slav_b.glb (preview only)": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+  "brief art/briefs/slavic-batch1/README.md": "4aad79b45318cc4d576da2b390b962500a53bb97f1193128631c3207d705e5b7",
+  "brief art/briefs/slavic-batch1/SLAV-OVEN-001.md": "b2eac90194d065d846cad33cbbcace335e5bd83a414b20ac9c868f4a8bc7ad38",
+  "reference SA05 (comparator, viewed only)": "fef6fceffec7417d7f410f990a4e4e4d94e3ec2236359fc9adbf413e1aa46078",
+  "reference SA06 (comparator, viewed only)": "9037078bf47cb455ba95b9b8a136ced5aae0514e38cab7c3186625afccea4c53",
+  "research content/research/slavic/settlement-subsistence.md": "3e706b8656c7f3145414f1792aa6b9b12cb18f8e295636e248af4ee6bc0e702b"
+ },
+ "parts_and_uncertainties": [
+  "E: corner position (NW default, NE variant), firebox interior 0.60 x 0.40 m, plan 1.0-1.5 m, lintel + vault construction, upright lining stones, front pit Ø 0.30 m, sunk pot right of the mouth, posts 1.0 m apart in front, clay ovens exist (about five at Roztoky), charcoal in front, oak fuel, dismantling leaves burnt floor and imprints.",
+  "R: oven height (about 0.70 m), vault profile, clay mantle, smoke exit (none), rack form and states, clay-oven form and door slab, peel/broom/log shapes, every posture and timing.",
+  "F: who tends the oven and when.",
+  "person_oven uses SLAV-PERSON-001 r001 from its PR branch (not yet merged); re-check parity if SLAV-PERSON-001 changes before merge.",
+  "SLAV-HOUSE-001 is not merged: demos use a labelled preview pit box 3.12 x 2.98 x 0.60 m with a preview main post.",
+  "The kneel family (enter, stoke loop, sweep, blow, bread_load, exit) starts and ends on K0; enter/exit connect K0 to the SLAV-PERSON idle.",
+  "Knee contact: kneeling knees measured -2.4 to +12 mm from the floor; during the deepest yawed reach the right knee pad sinks up to 8 mm (soft contact)."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "Clips added beyond the brief list: oven_kneel_enter and oven_kneel_exit (idle <-> K0). oven_sweep_out, oven_blow and bread_load start and end on K0 (kneeling rest), not on the standing idle; rack_hang starts and ends on idle.",
+  "bread_load is kneeling at a separate anchor clay_oven_work_spot (0.86 m in front of the clay-oven mouth).",
+  "rack_hang takes the ear bundle from the rack's hurdle shelf (a standing floor pick needs a deep squat the r002 rig cannot do cleanly); rack_hang_point is on the oven side of the rack (0.50 m north of its centre).",
+  "Extra anchors: front_set, firebox_center, clay_oven_base, clay_oven_work_spot, warm_zone_edge, plus prop grip anchors in person_oven.",
+  "oven_front has two pit states (Pit_filled flush heap, Pit_open true 0.15 m bowl) because a solid host floor would hide a bowl below y = 0.",
+  "oven_dismantled is authored in NW kit space only."
+ ]
+}

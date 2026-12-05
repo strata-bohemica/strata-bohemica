@@ -1,0 +1,1313 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-IRONKIT-001",
+ "revision": "r001",
+ "brief": "SLAV-IRONKIT-001 r001 - Scarce iron and stone: knives, axe, adze, awl, rings, whetstone, pounder (art/briefs/slavic-batch2/SLAV-IRONKIT-001.md; Early Slavic batch 2 proposal; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, kit spec 2.0)",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (dispatched as the Opus 5.5 modeller slot) for the Bronze Bohemia project; procedural generators written for this job",
+ "actual_agent_model": "Dispatched as 'Opus 5.5'; the underlying model identity cannot be verified from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, GLB export via Khronos glTF I/O, re-import check)",
+  "Godot 4.5.1.stable.official.f62fdbde1 (headless import check; windowed GPU captures, gl_compatibility / opengl3)",
+  "Python 3 + NumPy (independent GLB parser, skinning evaluator, contact checks), Pillow",
+  "FFmpeg (GIF/MP4)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "each tool: centre of its footprint on the floor (y = 0 at the lowest point of the union of all its nodes); toolrack_slav: post base centre. Root node of every GLB = an empty named after the model with identity transform.",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "Composite kit: null as the batch README requires. Senica-measured items (SLAV-B7 p. 394) are modelled within +-3 mm (checks/dimensions.json: whetstone 85.0 x 68.0 x 44.0 mm, eyelet 38.9 x 31.9 mm, wire 6.0 mm, knife blade height 14.3 mm, spine 4.0 mm); values in PROVENANCE.md.",
+ "models": [
+  {
+   "file": "models/knife_convex.glb",
+   "role": "iron knife, convex back, blade 0.110 m (R; Senica fragment 0.082 m preserved, H 1.4 cm, thickness 0.4 cm = E), tang in a wooden handle 0.090 m; leather sheath with a slotted hanger strap. Rest pose: lying on its side with the strap side up, tip +X, spine +Z, cutting edge -Z.",
+   "sha256": "c410e03a74ecfee0020e6b626d63125e1b80de107236f9acec67e4efc7a4e15f",
+   "bytes": 15572,
+   "triangles": 158,
+   "triangle_budget": 200,
+   "budget_ok": true,
+   "godot_imported_triangles": 158,
+   "triangles_per_mesh_node": {
+    "knife": 80,
+    "sheath": 78
+   },
+   "materials": 2,
+   "material_names": [
+    "SLAV_IRONKIT_iron",
+    "SLAV_IRONKIT_matte"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 2,
+   "export_bounds_m": {
+    "width": 0.228,
+    "height": 0.02833,
+    "depth": 0.02871,
+    "min": [
+     -0.114,
+     0.0,
+     -0.01436
+    ],
+    "max": [
+     0.114,
+     0.02833,
+     0.01436
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "belt_hook": {
+     "parent": "knife_convex",
+     "translation": [
+      -0.1115,
+      0.02833,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0.70711,
+      0.70711
+     ],
+     "note": "top edge of the strap slot on the strap's body-side face (state Sheathed). Hanging frame: +Y up (towards the handle butt), +X into the wearer's body, +Z = spine side. Rule: knife = carrier node * inverse(belt_hook). On SLAV-PERSON-001 use belt_side.R * sheath_hold (adapters.json) so the sheath clears the hanging right arm; on a peg/pin the slot axis (hook X) runs along the pin."
+    },
+    "grip": {
+     "parent": "knife_convex",
+     "translation": [
+      -0.054,
+      0.01242,
+      0.0
+     ],
+     "rotation_xyzw": [
+      -0.70711,
+      -0.70711,
+      0,
+      0.0
+     ],
+     "note": "centre of the handle on its axis; +Y towards the tip, +Z towards the cutting edge. Hand rule: knife = hand node * inverse(grip local transform); the SLAV-PERSON-001 adapter node knife_hold under hand.R is in adapters.json."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "states": {
+    "Bare": {
+     "visible_nodes": [
+      "knife"
+     ],
+     "hidden_nodes": [
+      "sheath"
+     ],
+     "triangles": 80
+    },
+    "Sheathed": {
+     "visible_nodes": [
+      "knife",
+      "sheath"
+     ],
+     "hidden_nodes": [],
+     "triangles": 158,
+     "note": "the blade sits inside the sheath (checked: 0 blade/sheath crossings); belt_hook is meaningful in this state"
+    }
+   }
+  },
+  {
+   "file": "models/knife_small.glb",
+   "role": "small iron knife, blade 0.080 m (R), antler handle with a leather thong loop at the butt. Rest pose: lying on its side, tip +X, spine +Z, edge -Z.",
+   "sha256": "d6fd8561f23fcf90dc3d668542a316d75e652201cebba552704425d0f8b41532",
+   "bytes": 10712,
+   "triangles": 100,
+   "triangle_budget": 150,
+   "budget_ok": true,
+   "godot_imported_triangles": 100,
+   "triangles_per_mesh_node": {
+    "knife": 100
+   },
+   "materials": 2,
+   "material_names": [
+    "SLAV_IRONKIT_iron",
+    "SLAV_IRONKIT_matte"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.17216,
+    "height": 0.01386,
+    "depth": 0.02625,
+    "min": [
+     -0.08608,
+     0.0,
+     -0.01312
+    ],
+    "max": [
+     0.08608,
+     0.01386,
+     0.01312
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "belt_hook": {
+     "parent": "knife_small",
+     "translation": [
+      -0.08872,
+      0.00693,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.5,
+      -0.5,
+      0.5,
+      0.5
+     ],
+     "note": "outer end of the thong loop at the butt; +Y up (towards the butt) when hung, +Z = tool thickness axis."
+    },
+    "grip": {
+     "parent": "knife_small",
+     "translation": [
+      -0.02892,
+      0.00693,
+      0.0
+     ],
+     "rotation_xyzw": [
+      -0.70711,
+      -0.70711,
+      0,
+      0.0
+     ],
+     "note": "centre of the antler handle; +Y towards the tip, +Z towards the edge."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/axe_shafthole.glb",
+   "role": "narrow iron axe head with shaft-hole (eye block around the haft) on a 0.60 m ash haft (R). Rest pose: lying flat, head at +X, blade towards +Z.",
+   "sha256": "e99d869abaab77e3d71a1d287331d4b165c4cda6889e1935697c5fbeb6018bef",
+   "bytes": 12988,
+   "triangles": 136,
+   "triangle_budget": 300,
+   "budget_ok": true,
+   "godot_imported_triangles": 136,
+   "triangles_per_mesh_node": {
+    "axe": 136
+   },
+   "materials": 2,
+   "material_names": [
+    "SLAV_IRONKIT_iron",
+    "SLAV_IRONKIT_matte"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.608,
+    "height": 0.0336,
+    "depth": 0.163,
+    "min": [
+     -0.304,
+     0.0,
+     -0.0815
+    ],
+    "max": [
+     0.304,
+     0.0336,
+     0.0815
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "grip": {
+     "parent": "axe_shafthole",
+     "translation": [
+      -0.204,
+      0.0168,
+      -0.0515
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.70711,
+      0.70711
+     ],
+     "note": "on the haft 0.10 m from the butt; +Y along the haft towards the head, +Z towards the blade."
+    },
+    "hang": {
+     "parent": "axe_shafthole",
+     "translation": [
+      0.248,
+      0.0168,
+      0.0045
+     ],
+     "rotation_xyzw": [
+      0.5,
+      0.5,
+      -0.5,
+      0.5
+     ],
+     "note": "flat underside of the neck (between eye block and blade) where it rests on a peg top; +Y up = towards the head, +Z = blade-thickness axis = peg axis. Rule: axe = peg-top frame * inverse(hang)."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/adze_iron.glb",
+   "role": "iron adze blade (socketed, edge transverse) on a bent knee haft, handle 0.40 m, knee 110 deg (R). Rest pose: dropped on its side, handle butt and blade edge on the floor, haft plane = XY (profile faces +Z).",
+   "sha256": "32e4b99ab300bdc9f903f8e6a0be1ce60682a08c2bd4356475e920da72d61b09",
+   "bytes": 13012,
+   "triangles": 136,
+   "triangle_budget": 300,
+   "budget_ok": true,
+   "godot_imported_triangles": 136,
+   "triangles_per_mesh_node": {
+    "adze": 136
+   },
+   "materials": 2,
+   "material_names": [
+    "SLAV_IRONKIT_iron",
+    "SLAV_IRONKIT_matte"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.48826,
+    "height": 0.15461,
+    "depth": 0.0524,
+    "min": [
+     -0.24413,
+     0.0,
+     -0.0262
+    ],
+    "max": [
+     0.24413,
+     0.15461,
+     0.0262
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "grip": {
+     "parent": "adze_iron",
+     "translation": [
+      -0.14412,
+      0.04426,
+      0.0
+     ],
+     "rotation_xyzw": [
+      -0.41922,
+      -0.56944,
+      -0.41922,
+      0.56944
+     ],
+     "note": "on the handle 0.10 m from the butt; +Y along the handle towards the knee, +Z towards the foot/blade side."
+    },
+    "hang": {
+     "parent": "adze_iron",
+     "translation": [
+      0.15045,
+      0.09127,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.59286,
+      0.8053
+     ],
+     "note": "top point of a reference 6-sided peg (circumradius 11.5 mm = toolrack_slav pegs) that sits in the crook under the foot 35 mm below the knee; +Y up = along the handle towards the knee (handle hangs straight down), +Z = peg axis. Other peg radii touch the 20 deg inclined foot underside slightly off this point."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/awl_bone_handle.glb",
+   "role": "iron awl point (square section) in a bone handle with the articular end at the butt (R). Rest pose: lying along +X.",
+   "sha256": "fb936fd4a955d25ee0430b5a50157c65ea42b3a99476a309f76c502078184d74",
+   "bytes": 8452,
+   "triangles": 70,
+   "triangle_budget": 100,
+   "budget_ok": true,
+   "godot_imported_triangles": 70,
+   "triangles_per_mesh_node": {
+    "awl": 70
+   },
+   "materials": 2,
+   "material_names": [
+    "SLAV_IRONKIT_matte",
+    "SLAV_IRONKIT_iron"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.13,
+    "height": 0.0184,
+    "depth": 0.01912,
+    "min": [
+     -0.065,
+     0.0,
+     -0.00956
+    ],
+    "max": [
+     0.065,
+     0.0184,
+     0.00956
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "grip": {
+     "parent": "awl_bone_handle",
+     "translation": [
+      -0.023,
+      0.0092,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.5,
+      0.5,
+      -0.5,
+      0.5
+     ],
+     "note": "centre of the bone handle; +Y towards the point."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/ring_wire_set.glb",
+   "role": "open eyelet of rectangular iron wire with hammered tips, 0.039 x 0.032 m, wire 0.006 m (E, Senica) + two small closed wire rings 0.025 / 0.019 m (R; Roztoky ring, size not stated). Lying flat.",
+   "sha256": "116063cdbd5c72518411a7c0fc551b143ea98295ca36be566c87ab631b051da8",
+   "bytes": 13808,
+   "triangles": 144,
+   "triangle_budget": 150,
+   "budget_ok": true,
+   "godot_imported_triangles": 144,
+   "triangles_per_mesh_node": {
+    "eyelet": 60,
+    "ring_a": 42,
+    "ring_b": 42
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_IRONKIT_iron"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 3,
+   "export_bounds_m": {
+    "width": 0.06874,
+    "height": 0.006,
+    "depth": 0.04727,
+    "min": [
+     -0.03437,
+     0.0,
+     -0.02364
+    ],
+    "max": [
+     0.03437,
+     0.006,
+     0.02364
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/whetstone.glb",
+   "role": "rusty sandstone whetstone 0.085 x 0.068 x 0.044 m with slightly convex worn upper face and ground vertical sides (E, Senica). Lying flat, long axis X.",
+   "sha256": "6b91095e24392de0ebf5d4999332d7ae06fc4ee17b79e899484552068899a94f",
+   "bytes": 7656,
+   "triangles": 76,
+   "triangle_budget": 150,
+   "budget_ok": true,
+   "godot_imported_triangles": 76,
+   "triangles_per_mesh_node": {
+    "stone": 76
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_IRONKIT_matte"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.085,
+    "height": 0.044,
+    "depth": 0.068,
+    "min": [
+     -0.0425,
+     0.0,
+     -0.034
+    ],
+    "max": [
+     0.0425,
+     0.044,
+     0.034
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "work_face": {
+     "parent": "whetstone",
+     "translation": [
+      0.0,
+      0.044,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "note": "top centre of the worn convex face (0, 0.044, 0); +Y = face normal, +X along the stone. A blade is stroked here."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/pounder_stone.glb",
+   "role": "rounded river cobble pounder 0.106 x 0.063 x 0.083 m with a battered (pecked) working end at +X (R; Roztoky pounders, sizes not stated). Lying on its flatter side.",
+   "sha256": "f55f05531fd23b6aea74d0e54736b2de99599d8ef76eaf127c18a4be7eec607d",
+   "bytes": 9880,
+   "triangles": 100,
+   "triangle_budget": 120,
+   "budget_ok": true,
+   "godot_imported_triangles": 100,
+   "triangles_per_mesh_node": {
+    "cobble": 100
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_IRONKIT_matte"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 1,
+   "export_bounds_m": {
+    "width": 0.106,
+    "height": 0.06292,
+    "depth": 0.08322,
+    "min": [
+     -0.053,
+     0.0,
+     -0.04161
+    ],
+    "max": [
+     0.053,
+     0.06292,
+     0.04161
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "grip": {
+     "parent": "pounder_stone",
+     "translation": [
+      0.003,
+      0.02857,
+      -0.00069
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.70711,
+      0.70711
+     ],
+     "note": "centre of the cobble; +Y towards the battered end."
+    },
+    "strike_face": {
+     "parent": "pounder_stone",
+     "translation": [
+      0.053,
+      0.02857,
+      -0.00069
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      -0.70711,
+      0.70711
+     ],
+     "note": "centre of the battered end at +X; +Y = outward normal (+X world)."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/toolrack_slav.glb",
+   "role": "interior post 1.80 m (dia 0.15 m) with three pegs: the knife_convex (sheath + handle; the hidden blade is omitted) on a 8 mm pin by its strap slot, the axe by the underside of its neck, the adze by its crook. Origin = post base centre; tools on the +Z side.",
+   "sha256": "f34dda93222c0832d34df5c15ccbd55c3db4ea9dbc1096bf6f2818859912789e",
+   "bytes": 39704,
+   "triangles": 486,
+   "triangle_budget": 600,
+   "budget_ok": true,
+   "godot_imported_triangles": 486,
+   "triangles_per_mesh_node": {
+    "post": 104,
+    "rack_adze": 136,
+    "rack_axe": 136,
+    "rack_knife": 110
+   },
+   "materials": 2,
+   "material_names": [
+    "SLAV_IRONKIT_matte",
+    "SLAV_IRONKIT_iron"
+   ],
+   "textures": [
+    {
+     "name": "ironkit_atlas",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true
+    }
+   ],
+   "visible_meshes": 4,
+   "export_bounds_m": {
+    "width": 0.35247,
+    "height": 1.8,
+    "depth": 0.24656,
+    "min": [
+     -0.15535,
+     0.0,
+     -0.07615
+    ],
+    "max": [
+     0.19712,
+     1.8,
+     0.17041
+    ]
+   },
+   "closed_outward_surfaces": true,
+   "anchors": {
+    "hang_adze": {
+     "parent": "toolrack_slav",
+     "translation": [
+      0.10041,
+      1.47996,
+      0.10041
+     ],
+     "rotation_xyzw": [
+      0,
+      0.38268,
+      0,
+      0.92388
+     ],
+     "note": "flat top of the adze peg where adze_iron.hang sits (+Y up, +Z along the peg)."
+    },
+    "hang_axe": {
+     "parent": "toolrack_slav",
+     "translation": [
+      -0.10041,
+      1.52996,
+      0.10041
+     ],
+     "rotation_xyzw": [
+      0,
+      -0.38268,
+      0,
+      0.92388
+     ],
+     "note": "flat top of the axe peg where axe_shafthole.hang sits (+Y up, +Z along the peg)."
+    },
+    "hang_knife": {
+     "parent": "toolrack_slav",
+     "translation": [
+      0.0,
+      1.20364,
+      0.088
+     ],
+     "rotation_xyzw": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "note": "top of the 8 mm knife pin at the strap-slot position (peg-top frame: +Y up, +Z along the pin); the knife's slot axis runs along the pin."
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  }
+ ],
+ "kit_triangles_all_models": 1406,
+ "kit_triangle_budget": 2000,
+ "kit_budget_ok": true,
+ "budget_states": {
+  "knife_convex_Bare": 80,
+  "knife_convex_Sheathed": 158,
+  "kit_one_state_each_loose_items_plus_rack": 1328,
+  "kit_all_states": 1406,
+  "repeated_instance_demo": "village preview: 2 knife_convex (1 Bare in hand, 1 Sheathed at the belt), whetstone, axe, pounder, adze = 686 triangles; interior preview: toolrack_slav + knife_convex Sheathed + whetstone = 720 triangles"
+ },
+ "states": {
+  "knife_convex": "Bare = hide node 'sheath'; Sheathed = show it. One GLB, mutually exclusive node visibility; no other model has states."
+ },
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "SLAV_IRONKIT_iron",
+  "SLAV_IRONKIT_matte"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "ironkit_atlas",
+   "width": 256,
+   "height": 256,
+   "role": "shared 4x4 flat-cell base-colour atlas (iron, ground edge, hammered iron, haft wood, handle wood, antler, bone, leather, dark leather, sandstone, worn sandstone, cobble, pecked cobble, post, peg); source/ironkit_atlas.png; sampler NEAREST"
+  }
+ ],
+ "material_details": [
+  {
+   "name": "SLAV_IRONKIT_iron",
+   "metallic": 0.2,
+   "roughness": 0.6,
+   "use": "all worked iron"
+  },
+  {
+   "name": "SLAV_IRONKIT_matte",
+   "metallic": 0.0,
+   "roughness": 0.88,
+   "use": "wood, antler, bone, leather, sandstone, cobble"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_inventory": "none: every material in every GLB has doubleSided absent (= false); Godot imports CULL_BACK (checks/godot_check.json)",
+ "alpha_mode_inventory": "none: alphaMode absent (= OPAQUE) everywhere; Godot transparency 0",
+ "animations_note": "No kit GLB contains animation. The demo motion is the unchanged SLAV-PERSON-001 `work` / `walk` clips with the kit attached through adapter nodes (adapters.json).",
+ "person_attachment": {
+  "fixture": "SLAV-PERSON-001 r001 (origin/art/slav-person-001-r001 @ 0ea85e59, person_slav_b.glb; person_slav_a and PERSON r002 also checked)",
+  "knife_in_hand": {
+   "parent": "hand.R (bone; in Godot: the BoneAttachment3D of hand.R that also holds carry_anchor)",
+   "node_name": "knife_hold",
+   "translation": [
+    0.028,
+    0.068,
+    -0.008
+   ],
+   "axis_y_towards_tip": [
+    0.0,
+    0.6691,
+    -0.7431
+   ],
+   "axis_z_towards_edge": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "rule": "knife_convex (state Bare) = knife_hold * inverse(grip local transform)",
+   "derivation": "grid search on the exported GLBs (x 0.026-0.038, y 0.06-0.11, z -0.008/0, blade 35-50 deg from the thumb axis towards the fingers); the chosen pose has no edge/triangle crossing with the hand and the handle 0.5-0.7 mm off the palm at 16 samples; verified at 60 Hz in checks/contact_check.json"
+  },
+  "knife_at_belt": {
+   "parent": "belt_side.R (SLAV-PERSON-001 node; Godot node belt_side_R). PERSON r002 has no such node: the preview recreates it under a pelvis BoneAttachment3D at the SLAV-PERSON-001 local offset (-0.172, 0.116, 0)",
+   "node_name": "sheath_hold",
+   "translation": [
+    0.03559,
+    0.0,
+    -0.07524
+   ],
+   "rotation_xyzw": [
+    -0.056864,
+    -0.356026,
+    -0.09568,
+    0.927824
+   ],
+   "basis_columns": [
+    [
+     0.728182,
+     -0.137059,
+     0.67154
+    ],
+    [
+     0.218039,
+     0.975224,
+     -0.03739
+    ],
+    [
+     -0.649777,
+     0.173648,
+     0.740024
+    ]
+   ],
+   "meaning": "moved 1.6 belt-polygon facets back from belt_side.R onto the belt facet behind the hip (4 mm outside the belt), turned so the strap lies flat on that facet, tip swung 10 deg backwards and 8 deg outwards (follows the skirt flare); keeps the sheath out of the hanging right arm",
+   "derivation": "belt_adapter_search.py grid search (s, tilt, lean, gap 4 mm) on person_slav_b, person_slav_a and PERSON r002, 8 samples per clip; verified at 60 Hz in checks/contact_check.json",
+   "search_parameters": {
+    "s": 1.6,
+    "pos": [
+     0.0356,
+     0.0,
+     -0.0752
+    ],
+    "tilt": -10.0,
+    "lean": -8.0
+   },
+   "rule": "knife_convex (state Sheathed) = belt_side.R * sheath_hold * inverse(belt_hook local transform)"
+  },
+  "measured": {
+   "person_b": {
+    "person": "person_slav_b.glb",
+    "knife_in_hand_work": {
+     "samples": 121,
+     "crossing_max_depth_mm": 0.0,
+     "crossing_count_total": 0,
+     "worst_time_s": null,
+     "handle_to_hand_min_gap_mm": 0.48,
+     "handle_to_hand_max_gap_mm": 0.72,
+     "lowest_knife_point_y_m": 0.6571
+    },
+    "sheathed_at_belt_side_R_via_sheath_hold": {
+     "carry_walk": {
+      "samples": 61,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 2.7
+     },
+     "idle": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 3.36
+     },
+     "rest": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 3.26
+     },
+     "walk": {
+      "samples": 61,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 2.73
+     },
+     "work": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 4.73
+     }
+    },
+    "label": "SLAV-PERSON-001 r001 person_slav_b"
+   },
+   "person_slav_a": {
+    "person": "person_slav_a.glb",
+    "knife_in_hand_work": {
+     "samples": 121,
+     "crossing_max_depth_mm": 0.0,
+     "crossing_count_total": 0,
+     "worst_time_s": null,
+     "handle_to_hand_min_gap_mm": 0.48,
+     "handle_to_hand_max_gap_mm": 0.72,
+     "lowest_knife_point_y_m": 0.6571
+    },
+    "sheathed_at_belt_side_R_via_sheath_hold": {
+     "carry_walk": {
+      "samples": 61,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 2.7
+     },
+     "idle": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 3.36
+     },
+     "rest": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 3.26
+     },
+     "walk": {
+      "samples": 61,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 2.73
+     },
+     "work": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 4.73
+     }
+    },
+    "label": "SLAV-PERSON-001 r001 person_slav_a"
+   },
+   "person_r002": {
+    "person": "person_r002.glb",
+    "knife_in_hand_work": {
+     "samples": 121,
+     "crossing_max_depth_mm": 0.0,
+     "crossing_count_total": 0,
+     "worst_time_s": null,
+     "handle_to_hand_min_gap_mm": 0.48,
+     "handle_to_hand_max_gap_mm": 0.72,
+     "lowest_knife_point_y_m": 0.6571
+    },
+    "sheathed_at_belt_side_R_via_sheath_hold": {
+     "carry_walk": {
+      "samples": 61,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 0.23
+     },
+     "idle": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 0.73
+     },
+     "rest": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 0.57
+     },
+     "walk": {
+      "samples": 61,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 0.52
+     },
+     "work": {
+      "samples": 121,
+      "crossing_max_depth_mm": 0.0,
+      "crossing_count": 0,
+      "worst_time_s": null,
+      "min_vertex_clearance_mm": 2.55
+     }
+    },
+    "label": "PERSON r002 (rig fixture)"
+   }
+  }
+ },
+ "measured_contact": {
+  "toolrack": {
+   "method": "sampled surface points (vertices, 9 points per edge, centroids); depth = distance to the other surface of points inside it (winding number > 0.5); gap = min distance; crossings = edge/triangle hits",
+   "pairs": {
+    "rack_knife_vs_post_and_pegs": {
+     "max_penetration_mm": 0.0,
+     "min_gap_mm": 0.0,
+     "edge_triangle_crossings": 20
+    },
+    "rack_axe_vs_post_and_pegs": {
+     "max_penetration_mm": 0.0,
+     "min_gap_mm": 0.0,
+     "edge_triangle_crossings": 20
+    },
+    "rack_adze_vs_post_and_pegs": {
+     "max_penetration_mm": 0.0,
+     "min_gap_mm": 0.85,
+     "edge_triangle_crossings": 0
+    },
+    "rack_knife_vs_rack_axe": {
+     "max_penetration_mm": 0.0,
+     "min_gap_mm": 41.77,
+     "edge_triangle_crossings": 0
+    },
+    "rack_knife_vs_rack_adze": {
+     "max_penetration_mm": 0.0,
+     "min_gap_mm": 47.13,
+     "edge_triangle_crossings": 0
+    },
+    "rack_axe_vs_rack_adze": {
+     "max_penetration_mm": 0.0,
+     "min_gap_mm": 88.35,
+     "edge_triangle_crossings": 0
+    }
+   },
+   "min_y_m": 0.0
+  },
+  "knife_vs_own_sheath": {
+   "crossing_max_depth_mm": 16.0,
+   "crossings": 82,
+   "note": "the handle passes through the sheath mouth cap by design; blade must not cross"
+  },
+  "blade_vs_sheath": {
+   "crossing_max_depth_mm": 0.0,
+   "crossings": 0
+  },
+  "floor_min_y_m": {
+   "knife_convex": 0.0,
+   "knife_small": 0.0,
+   "axe_shafthole": 0.0,
+   "adze_iron": 0.0,
+   "awl_bone_handle": 0.0,
+   "ring_wire_set": 0.0,
+   "whetstone": 0.0,
+   "pounder_stone": 0.0,
+   "toolrack_slav": 0.0
+  },
+  "culling_pixel_diff": {
+   "cull_below_floor": {
+    "pixels_different": 1,
+    "of": 1024000,
+    "max_channel_delta": 1
+   },
+   "cull_control_inside_post": {
+    "pixels_different": 1012872,
+    "of": 1024000,
+    "max_channel_delta": 107
+   },
+   "cull_rack_close": {
+    "pixels_different": 0,
+    "of": 1024000,
+    "max_channel_delta": 0
+   },
+   "cull_sheath_mouth": {
+    "pixels_different": 0,
+    "of": 1024000,
+    "max_channel_delta": 0
+   }
+  }
+ },
+ "dimensions_measured": {
+  "rows": [
+   {
+    "item": "knife_convex blade length exposed (brief R 0.10-0.12; Senica fragment 0.082 preserved, tang broken)",
+    "measured_m": 0.11,
+    "label": "R"
+   },
+   {
+    "item": "knife_convex blade height max (Senica H 1.4 cm)",
+    "measured_m": 0.0143,
+    "label": "E",
+    "target_m": 0.014,
+    "delta_mm": 0.3,
+    "within_3mm": true
+   },
+   {
+    "item": "knife_convex spine thickness max (Senica 0.4 cm)",
+    "measured_m": 0.004,
+    "label": "E",
+    "target_m": 0.004,
+    "delta_mm": -0.0,
+    "within_3mm": true
+   },
+   {
+    "item": "knife_convex handle length",
+    "measured_m": 0.09,
+    "label": "R"
+   },
+   {
+    "item": "knife_convex overall length incl. sheath (Sheathed)",
+    "measured_m": 0.228,
+    "label": "R"
+   },
+   {
+    "item": "knife_small blade length exposed (brief c. 0.08)",
+    "measured_m": 0.08,
+    "label": "R"
+   },
+   {
+    "item": "knife_small blade height max",
+    "measured_m": 0.0127,
+    "label": "R"
+   },
+   {
+    "item": "ring_wire_set eyelet outer length (Senica 3.9 cm)",
+    "measured_m": 0.0389,
+    "label": "E",
+    "target_m": 0.039,
+    "delta_mm": -0.1,
+    "within_3mm": true
+   },
+   {
+    "item": "ring_wire_set eyelet outer width (Senica 3.2 cm)",
+    "measured_m": 0.0319,
+    "label": "E",
+    "target_m": 0.032,
+    "delta_mm": -0.1,
+    "within_3mm": true
+   },
+   {
+    "item": "ring_wire_set eyelet wire height, rectangular wire (Senica wire 0.6 cm)",
+    "measured_m": 0.006,
+    "label": "E",
+    "target_m": 0.006,
+    "delta_mm": 0.0,
+    "within_3mm": true
+   },
+   {
+    "item": "ring_wire_set ring_a outer diameter",
+    "measured_m": 0.0253,
+    "label": "R"
+   },
+   {
+    "item": "ring_wire_set ring_b outer diameter",
+    "measured_m": 0.0194,
+    "label": "R"
+   },
+   {
+    "item": "whetstone length (Senica 8.5 cm)",
+    "measured_m": 0.085,
+    "label": "E",
+    "target_m": 0.085,
+    "delta_mm": 0.0,
+    "within_3mm": true
+   },
+   {
+    "item": "whetstone width (Senica 6.8 cm)",
+    "measured_m": 0.068,
+    "label": "E",
+    "target_m": 0.068,
+    "delta_mm": 0.0,
+    "within_3mm": true
+   },
+   {
+    "item": "whetstone height incl. convex upper side (Senica 4.4 cm)",
+    "measured_m": 0.044,
+    "label": "E",
+    "target_m": 0.044,
+    "delta_mm": -0.0,
+    "within_3mm": true
+   },
+   {
+    "item": "axe_shafthole overall extent x",
+    "measured_m": 0.608,
+    "label": "R"
+   },
+   {
+    "item": "axe_shafthole overall extent y",
+    "measured_m": 0.0336,
+    "label": "R"
+   },
+   {
+    "item": "axe_shafthole overall extent z",
+    "measured_m": 0.163,
+    "label": "R"
+   },
+   {
+    "item": "adze_iron overall extent x",
+    "measured_m": 0.4883,
+    "label": "R"
+   },
+   {
+    "item": "adze_iron overall extent y",
+    "measured_m": 0.1546,
+    "label": "R"
+   },
+   {
+    "item": "adze_iron overall extent z",
+    "measured_m": 0.0524,
+    "label": "R"
+   },
+   {
+    "item": "pounder_stone overall extent x",
+    "measured_m": 0.106,
+    "label": "R"
+   },
+   {
+    "item": "pounder_stone overall extent y",
+    "measured_m": 0.0629,
+    "label": "R"
+   },
+   {
+    "item": "pounder_stone overall extent z",
+    "measured_m": 0.0832,
+    "label": "R"
+   },
+   {
+    "item": "awl_bone_handle overall extent x",
+    "measured_m": 0.13,
+    "label": "R"
+   },
+   {
+    "item": "awl_bone_handle overall extent y",
+    "measured_m": 0.0184,
+    "label": "R"
+   },
+   {
+    "item": "awl_bone_handle overall extent z",
+    "measured_m": 0.0191,
+    "label": "R"
+   },
+   {
+    "item": "axe_shafthole iron head length poll-edge (z extent of iron)",
+    "measured_m": 0.163,
+    "label": "R"
+   },
+   {
+    "item": "axe_shafthole iron head edge width (x extent of iron)",
+    "measured_m": 0.076,
+    "label": "R"
+   },
+   {
+    "item": "axe_shafthole haft length incl. 8 mm above the head (x extent of wood)",
+    "measured_m": 0.608,
+    "label": "R"
+   },
+   {
+    "item": "adze_iron iron blade edge width (z extent of iron)",
+    "measured_m": 0.0524,
+    "label": "R"
+   }
+  ],
+  "senica_all_within_3mm": true
+ },
+ "scarcity_rule": "Iron is scarce: one knife per adult; one axe and one adze per two houses; no swords, spears or sickles in this job (and no shears, saws, chains, keys or locks). Whetstone and stone pounders are common household stone tools.",
+ "label": "Iron was scarce — knife and whetstone after Senica (Slovakia, 6th c.); other tools reconstruction.",
+ "reference_ids": [
+  "SLAV-B7 p. 394 (Senica knife, eyelet, whetstone; Slovak comparator)",
+  "SLAV-B3 p. 162 (Roztoky ring, pounders, stone sources)",
+  "SLAV-B10 p. 370 (tool forms changed little after the Late Iron Age)",
+  "SB04, SB08 (iron blades among grave goods; captions L)",
+  "content/research/slavic/people-crafts.md sections 4.4, 4.7, 4.8, 9"
+ ],
+ "fixture_hashes": {
+  "art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_b.glb (origin/art/slav-person-001-r001 @ 0ea85e59)": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+  "art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_a.glb (origin/art/slav-person-001-r001 @ 0ea85e59)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb (copied into the check project, not rendered)": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0"
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "knife_convex blade",
+   "status": "E for height/thickness and convex blade (Senica, Slovak comparator); length 0.110 m within the brief's R range; handle material and length R"
+  },
+  {
+   "part": "knife sheath and slotted hanger strap",
+   "status": "R (no sheath inspected); placement at the belt is a game-fit adapter"
+  },
+  {
+   "part": "knife_small",
+   "status": "R (size from the brief); antler handle and thong loop R"
+  },
+  {
+   "part": "axe_shafthole",
+   "status": "R: narrow shaft-hole axe silhouette after the brief; no 6th-7th-century Bohemian axe inspected; La Tene-like form permitted as reference only (SLAV-B10 p. 370)"
+  },
+  {
+   "part": "adze_iron",
+   "status": "R: socketed transverse blade on a knee haft; form and size not attested in the inspected sources"
+  },
+  {
+   "part": "awl_bone_handle",
+   "status": "R"
+  },
+  {
+   "part": "ring_wire_set",
+   "status": "eyelet E (Senica); small rings R (Roztoky ring, size not given)"
+  },
+  {
+   "part": "whetstone",
+   "status": "E (Senica sandstone whetstone, measured)"
+  },
+  {
+   "part": "pounder_stone",
+   "status": "R shape and size; stone pounders E at Roztoky (three features)"
+  },
+  {
+   "part": "toolrack_slav",
+   "status": "R / F: an interior post with pegs; placement and furniture are fictional game layout"
+  },
+  {
+   "part": "household ownership",
+   "status": "F"
+  }
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "consulted_resources": [
+  "SLAV-PERSON-001 r001 source/glb_eval.py and garment_check.py, copied unchanged into source/ (project material) for the person contact checks",
+  "Reference images SB04/SB08 viewed as comparators only; no pixels copied"
+ ],
+ "deviations": [
+  "D1 Belt: adapter node sheath_hold under belt_side.R (36 mm inwards, 75 mm backwards onto the rear belt facet, 4 mm outside the belt, tip 10 deg back / 8 deg out); directly at belt_side.R the sheath crosses the hanging right sleeve and the skirt flare (up to 51 mm, checks/belt_adapter_search.log).",
+  "D2 Hand: adapter node knife_hold under hand.R (handle diagonal across the palm, 0.48-0.72 mm off it); the shared rig's mitten fingers do not wrap the handle.",
+  "D3 toolrack_slav carries the knife without its hidden blade (saves 48 triangles).",
+  "D4 belt_hook hangs the knife straight; any tilt is the wearer adapter's.",
+  "D5 The sheath strap has a real 11 x 11.6 mm slot so a pin can pass through it.",
+  "D6 Straight 6-sided pegs; the adze crook rests 0.85 mm above its peg (inclined foot underside on a hexagonal peg).",
+  "D7 Knives lie strap side up; knife_convex state Bare floats 4.2 mm above the floor because the sheath mouth defines the floor contact of the union.",
+  "D8 HOUSE-001 is a scale stand-in for the unmerged batch-1 Early Slavic house; preview-only cut-away shader for the interior still.",
+  "D9 Extra anchors beyond the brief: grip on axe, adze, awl and pounder; strike_face on the pounder; hang_* peg tops on the rack."
+ ]
+}

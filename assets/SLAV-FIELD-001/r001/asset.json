@@ -1,0 +1,2280 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-FIELD-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-FIELD-001.md (Early Slavic batch 1 proposal, not a frozen pack); contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md",
+ "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller) for the Bronze Bohemia project",
+ "actual_agent_model": "Requested Opus 5.5; the runtime exposes no verifiable model identifier (unverified)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, glTF export, clean re-import, .blend re-export)",
+  "Godot 4.5.1-stable (headless import + scene check; windowed GPU captures, gl_compatibility / opengl3, Apple M1 Pro)",
+  "Python 3 + Pillow + numpy (procedural texture painter, independent GLB parser, visible-height and contact checks, sheets/GIF)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "model_front_note": "+Z = south (chapter convention). Patches have no intrinsic front; work_row_* sit on the +Z edge and face -Z into the plot.",
+ "origin": "patch centre on the ground (0,0,0); soil top 0.008 m along every outline, up to ~0.022 m inside; slab bottom -0.03 m",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/fallow_long_old.glb",
+   "description": "Old long fallow: grass sward, thorn seedlings, birch saplings, a few thistles; two trampled grazing paths",
+   "bytes": 1878400,
+   "sha256": "1663b04a0bbb623a1391c9ec7026dc8383eb471974c8b9d253b3ef6b32e30b25",
+   "triangles": 2182,
+   "triangle_budget": 2500,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 232,
+    "slav_field_plant": 1950
+   },
+   "vertices": 6546,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    },
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    },
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.94,
+    "height": 2.457954,
+    "depth": 9.820002,
+    "min": [
+     -4.97,
+     -0.03,
+     -4.850002
+    ],
+    "max": [
+     4.97,
+     2.427954,
+     4.97
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 2.2634,
+    "p95": 0.3254
+   },
+   "mesh_nodes": [
+    "path",
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.806061
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.864623,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -4.778087
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.815292,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.1,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.976,
+      0.0,
+      4.081033
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.7335,
+      0.0,
+      4.42556
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.756061
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.7335,
+      0.0,
+      4.456075
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 3.796468,
+    "top_y_max": 0.022247,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/fallow_long_young.glb",
+   "description": "Young weedy long fallow on old ard-scratched ground: grasses, goosefoot, thistles, brome; two trampled grazing paths",
+   "bytes": 1864940,
+   "sha256": "93cdb5b46a0184712d1f2277550c565a357c0fa268184702bc1c4e5e841358f5",
+   "triangles": 2050,
+   "triangle_budget": 2500,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 234,
+    "slav_field_plant": 1816
+   },
+   "vertices": 6150,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    },
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    },
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.78109,
+    "height": 0.991446,
+    "depth": 9.862927,
+    "min": [
+     -4.97,
+     -0.03,
+     -4.97
+    ],
+    "max": [
+     4.81109,
+     0.961446,
+     4.892928
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.864,
+    "p95": 0.4167
+   },
+   "mesh_nodes": [
+    "path",
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.801388
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.743586,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -4.625848
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.964578,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.912436,
+      0.0,
+      4.78477
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.6898,
+      0.0,
+      4.692467
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.751388
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.6898,
+      0.0,
+      4.548896
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 3.828999,
+    "top_y_max": 0.021965,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/mixed_plot_mature.glb",
+   "description": "'Old arable' plot: naked-wheat-dominant stand with scattered taller rye, weedy thin patches and margin (brome, yellow foxtail, low broadleaf weeds)",
+   "bytes": 2007724,
+   "sha256": "23671b97d9b34d916e885e5ec3a32cd1d3095d7acda5be7fd1058a8997217c64",
+   "triangles": 3458,
+   "triangle_budget": 3500,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 174,
+    "slav_field_plant": 3284
+   },
+   "vertices": 10374,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.94,
+    "height": 1.548198,
+    "depth": 9.725815,
+    "min": [
+     -4.97,
+     -0.03,
+     -4.819965
+    ],
+    "max": [
+     4.97,
+     1.518198,
+     4.905849
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 1.4838,
+    "p95": 0.8747
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.758503
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.618331,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -4.660867
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.976,
+      0.0,
+      4.953881
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.7335,
+      0.0,
+      4.013489
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.708503
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.7335,
+      0.0,
+      4.595266
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 3.75091,
+    "top_y_max": 0.02203,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/oats_growing.glb",
+   "description": "Small oats patch (~6.7 x 6 m), young broad-leaved stand",
+   "bytes": 1779252,
+   "sha256": "090a412b19348f3b0eb2fef652da4d0379a12b6c2a183961d970b16d9880a93d",
+   "triangles": 1218,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 168,
+    "slav_field_plant": 1050
+   },
+   "vertices": 3654,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.701546,
+    "height": 0.447949,
+    "depth": 6.012601,
+    "min": [
+     -3.328176,
+     -0.03,
+     -3.028231
+    ],
+    "max": [
+     3.37337,
+     0.417949,
+     2.984369
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.358,
+    "p95": 0.2709
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      2.901577
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      3.290213,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -2.792611
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -3.29589,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.44,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      2.680618,
+      0.0,
+      2.734462
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -1.842925,
+      0.0,
+      2.591306
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      2.851578
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      1.842925,
+      0.0,
+      2.535967
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 1.462959,
+    "top_y_max": 0.020695,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/oats_harvested.glb",
+   "description": "Small oats patch after reaping: short stubble, straw",
+   "bytes": 1720080,
+   "sha256": "57dc500901e8b51afa8788cc2f3931818e5f001efa1d663ff879a2475cfaf05a",
+   "triangles": 638,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 168,
+    "slav_field_plant": 470
+   },
+   "vertices": 1914,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.701546,
+    "height": 0.349124,
+    "depth": 5.949356,
+    "min": [
+     -3.328176,
+     -0.03,
+     -3.028231
+    ],
+    "max": [
+     3.37337,
+     0.319124,
+     2.921125
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.2338,
+    "p95": 0.1778
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      2.901577
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      3.290213,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -2.792611
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -3.29589,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.44,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      2.680618,
+      0.0,
+      2.734462
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -1.842925,
+      0.0,
+      2.591306
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      2.851578
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      1.842925,
+      0.0,
+      2.535967
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 1.465462,
+    "top_y_max": 0.0214,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/oats_mature.glb",
+   "description": "Small oats patch, open drooping panicles (~0.9 m)",
+   "bytes": 1879468,
+   "sha256": "3e17d4e7ea68a74b81ec0d383388421f57e842e80437f90d3fcfe50ba08ef343",
+   "triangles": 2238,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 168,
+    "slav_field_plant": 2070
+   },
+   "vertices": 6714,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.798997,
+    "height": 0.981228,
+    "depth": 5.949356,
+    "min": [
+     -3.425627,
+     -0.03,
+     -3.028231
+    ],
+    "max": [
+     3.37337,
+     0.951228,
+     2.921125
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.8668,
+    "p95": 0.7257
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      2.901577
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      3.290213,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -2.792611
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -3.29589,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.44,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      2.680618,
+      0.0,
+      2.734462
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -1.842925,
+      0.0,
+      2.591306
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      2.851578
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      1.842925,
+      0.0,
+      2.535967
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 1.468133,
+    "top_y_max": 0.021679,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/plot_edge_kit.glb",
+   "description": "Irregular plot-edge props on a ~6.6 m stretch: three oak stumps, a pile of picked field stones, a brushwood edge with lying branches",
+   "bytes": 1714740,
+   "sha256": "b477476ea39f85fd3dc437badad42e1e232ac91a7f71e4c7d15d12970b3c57aa",
+   "triangles": 590,
+   "triangle_budget": 800,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 580,
+    "slav_field_plant": 10
+   },
+   "vertices": 1770,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.649764,
+    "height": 1.033182,
+    "depth": 2.226993,
+    "min": [
+     -3.006008,
+     -0.06,
+     -1.034966
+    ],
+    "max": [
+     3.643755,
+     0.973182,
+     1.192027
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.9732,
+    "p95": 0.792
+   },
+   "mesh_nodes": [
+    "brushwood_edge",
+    "brushwood_logs",
+    "stone_pile",
+    "stumps"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      3.2,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      -3.2,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "stone_pile_top": {
+     "position_m": [
+      0.619,
+      0.366,
+      0.45
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": []
+  },
+  {
+   "file": "models/rye_growing.glb",
+   "description": "Rye edge strip (~10 x 3 m), young grey-green stand",
+   "bytes": 1766768,
+   "sha256": "e5f5cfaa345dbbfedf0ce9cc98bccbe2f302eee53f081a000154cb2694315f71",
+   "triangles": 1096,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 146,
+    "slav_field_plant": 950
+   },
+   "vertices": 3288,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.856971,
+    "height": 0.546172,
+    "depth": 3.254172,
+    "min": [
+     -4.886971,
+     -0.03,
+     -1.591947
+    ],
+    "max": [
+     4.97,
+     0.516172,
+     1.662225
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.4634,
+    "p95": 0.3656
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      1.537585
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -1.564682
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.886971,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.942789,
+      0.0,
+      1.804039
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.710667,
+      0.0,
+      1.339111
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      1.487585
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.710667,
+      0.0,
+      1.428099
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 1.150515,
+    "top_y_max": 0.023416,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/rye_harvested.glb",
+   "description": "Rye edge strip after reaping: tall stubble, straw",
+   "bytes": 1709028,
+   "sha256": "a0af43455693d824685a577853e3d248f7d68464229f14907a985a496ed2307e",
+   "triangles": 530,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 146,
+    "slav_field_plant": 384
+   },
+   "vertices": 1590,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.856971,
+    "height": 0.365382,
+    "depth": 3.254172,
+    "min": [
+     -4.886971,
+     -0.03,
+     -1.591947
+    ],
+    "max": [
+     4.97,
+     0.335382,
+     1.662225
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.301,
+    "p95": 0.2384
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      1.537585
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -1.564682
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.886971,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.942789,
+      0.0,
+      1.804039
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.710667,
+      0.0,
+      1.339111
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      1.487585
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.710667,
+      0.0,
+      1.428099
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 1.150712,
+    "top_y_max": 0.021971,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/rye_mature.glb",
+   "description": "Rye edge strip, tallest cereal (~1.4-1.5 m), long awned nodding ears, straw-yellow",
+   "bytes": 1861836,
+   "sha256": "65da1193b94944b5aceda0ec4062fac80a49c10ee9697b903c5266def3e7683b",
+   "triangles": 2028,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 146,
+    "slav_field_plant": 1882
+   },
+   "vertices": 6084,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.856971,
+    "height": 1.535316,
+    "depth": 3.451431,
+    "min": [
+     -4.886971,
+     -0.03,
+     -1.789206
+    ],
+    "max": [
+     4.97,
+     1.505316,
+     1.662225
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 1.5053,
+    "p95": 1.2888
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      1.537585
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -1.564682
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.886971,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.942789,
+      0.0,
+      1.804039
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.710667,
+      0.0,
+      1.339111
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      1.487585
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.710667,
+      0.0,
+      1.428099
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 1.150829,
+    "top_y_max": 0.021162,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/spelt_growing.glb",
+   "description": "Spelt plot, young green stand (~0.4 m), irregular 10 x 10 m patch",
+   "bytes": 1932036,
+   "sha256": "9ac83927adeddd68aef7bbee38dfce6841b237ebcc51904e1d3a84e86c55308e",
+   "triangles": 2716,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 174,
+    "slav_field_plant": 2542
+   },
+   "vertices": 8148,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.901449,
+    "height": 0.500708,
+    "depth": 9.638467,
+    "min": [
+     -4.97,
+     -0.03,
+     -4.763288
+    ],
+    "max": [
+     4.931449,
+     0.470708,
+     4.875179
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.3987,
+    "p95": 0.3064
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.435479
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.743287,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -4.491373
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.75,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.957777,
+      0.0,
+      4.143481
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.720971,
+      0.0,
+      4.722707
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.385479
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.720971,
+      0.0,
+      4.241992
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 3.66615,
+    "top_y_max": 0.021467,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/spelt_harvested.glb",
+   "description": "Spelt plot after reaping: stubble, loose straw, a few green weeds",
+   "bytes": 1777396,
+   "sha256": "548df751a0ccf70a50afa297d3c2160aa1c28a2c2a0dfbc71fb70da06f2c424d",
+   "triangles": 1200,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 174,
+    "slav_field_plant": 1026
+   },
+   "vertices": 3600,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.894441,
+    "height": 0.34608,
+    "depth": 9.429522,
+    "min": [
+     -4.97,
+     -0.03,
+     -4.554343
+    ],
+    "max": [
+     4.924441,
+     0.31608,
+     4.875179
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 0.2696,
+    "p95": 0.196
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.435479
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.743287,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -4.491373
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.75,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.957777,
+      0.0,
+      4.143481
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.720971,
+      0.0,
+      4.722707
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.385479
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.720971,
+      0.0,
+      4.241992
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 3.669651,
+    "top_y_max": 0.021732,
+    "unmatched_directed_edges": 0
+   }
+  },
+  {
+   "file": "models/spelt_mature.glb",
+   "description": "Spelt plot, ripe: tall slender stems, flat russet-golden ears (~1.1-1.2 m)",
+   "bytes": 1956908,
+   "sha256": "8fffe1cf32681b0bf4b0f4d49de2a96c7f3425ddd588296bbaebd588d041b0e9",
+   "triangles": 2960,
+   "triangle_budget": 3000,
+   "within_budget": true,
+   "triangles_per_material": {
+    "slav_field_ground": 174,
+    "slav_field_plant": 2786
+   },
+   "vertices": 8880,
+   "materials": 2,
+   "material_details": [
+    {
+     "name": "slav_field_plant",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true
+    },
+    {
+     "name": "slav_field_ground",
+     "alphaMode": "OPAQUE",
+     "alphaCutoff": null,
+     "doubleSided": false
+    }
+   ],
+   "textures": [
+    {
+     "name": "slav_field_plant",
+     "format": "PNG RGBA",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97"
+    },
+    {
+     "name": "slav_field_ground",
+     "format": "JPEG",
+     "width": 1024,
+     "height": 1024,
+     "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 9.894441,
+    "height": 1.292076,
+    "depth": 9.663355,
+    "min": [
+     -4.97,
+     -0.03,
+     -4.693356
+    ],
+    "max": [
+     4.924441,
+     1.262076,
+     4.97
+    ]
+   },
+   "visible_plant_height_m": {
+    "max": 1.205,
+    "p95": 1.0507
+   },
+   "mesh_nodes": [
+    "plants_band_1",
+    "plants_band_2",
+    "plants_band_3",
+    "soil"
+   ],
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_1": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.435479
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_2": {
+     "position_m": [
+      4.743287,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_3": {
+     "position_m": [
+      0.0,
+      0.0,
+      -4.491373
+     ],
+     "yaw_deg": 0.0
+    },
+    "edge_4": {
+     "position_m": [
+      -4.97,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.75,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "sheaf_drop": {
+     "position_m": [
+      3.957777,
+      0.0,
+      4.143481
+     ],
+     "yaw_deg": 0.0
+    },
+    "work_row_1": {
+     "position_m": [
+      -2.720971,
+      0.0,
+      4.722707
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_2": {
+     "position_m": [
+      0.0,
+      0.0,
+      4.385479
+     ],
+     "yaw_deg": -179.999995
+    },
+    "work_row_3": {
+     "position_m": [
+      2.720971,
+      0.0,
+      4.241992
+     ],
+     "yaw_deg": -179.999995
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    "slav_field_plant"
+   ],
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "soil_slab": {
+    "bottom_y": -0.03,
+    "duplicated_directed_edges": 0,
+    "signed_volume_m3": 3.667708,
+    "top_y_max": 0.021871,
+    "unmatched_directed_edges": 0
+   }
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_material_inventory": {
+  "slav_field_ground": {
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": false
+  },
+  "slav_field_plant": {
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5,
+   "doubleSided": true
+  }
+ },
+ "kit_unique_textures": [
+  {
+   "name": "slav_field_ground",
+   "format": "JPEG",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "36987a7557f3e935ba5aa3ba89e6e99f13ddf5b853cb6ce66fd75e75f91301ce",
+   "source": "source/textures/slav_field_ground.jpg"
+  },
+  {
+   "name": "slav_field_plant",
+   "format": "PNG RGBA",
+   "size": [
+    1024,
+    1024
+   ],
+   "sha256": "42eb6111270c347280b547f79861ebddd04b7abd5316c4ab0b22101ee6b2da97",
+   "source": "source/textures/slav_field_plant.png"
+  }
+ ],
+ "kit_gltf_extensions": [],
+ "double_sided_exceptions": {
+  "slav_field_plant": "alphaMode MASK (cutoff 0.5) cut-out plant/brushwood cards, doubleSided=true; listed exception in the brief"
+ },
+ "budgets": {
+  "per_state_limit": {
+   "crop states": 3000,
+   "mixed_plot_mature": 3500,
+   "fallow_long_*": 2500,
+   "plot_edge_kit": 800
+  },
+  "all_states_total_triangles": 22904,
+  "spelt_states_total": 6876,
+  "rye_states_total": 3654,
+  "oats_states_total": 4094,
+  "aggregate12_spelt_mature": {
+   "draw_calls_in_frame": 196,
+   "expected_from_glb": 35520,
+   "godot_instantiated_kit_triangles": 35520,
+   "match": true,
+   "materials_in_scene": [
+    "slav_field_plant",
+    "slav_field_ground"
+   ],
+   "primitives_in_frame": 141198,
+   "visible_mesh_instances": 48
+  },
+  "aggregate12_mixed_plot_mature": {
+   "draw_calls_in_frame": 196,
+   "expected_from_glb": 41496,
+   "godot_instantiated_kit_triangles": 41496,
+   "match": true,
+   "materials_in_scene": [
+    "slav_field_plant",
+    "slav_field_ground"
+   ],
+   "primitives_in_frame": 164942,
+   "visible_mesh_instances": 48
+  },
+  "plateau_demo_ortho25": {
+   "draw_calls_in_frame": 1677,
+   "instantiated_triangles": 53922,
+   "kit_triangles": 14076,
+   "primitives_in_frame": 91074,
+   "triangles_by_source": {
+    "barley_mature": 10530,
+    "fallow_long_old": 2182,
+    "fallow_long_young": 2050,
+    "millet_mature": 3120,
+    "oats_mature": 2238,
+    "person": 6696,
+    "plot_edge_kit": 590,
+    "rye_mature": 4056,
+    "spelt_mature": 2960,
+    "wheat_mature": 19500
+   },
+   "visible_mesh_instances": 458
+  }
+ },
+ "reuse_without_new_modelling": {
+  "naked wheat plots": "FIELD-002 r001 wheat_* (1 x 1 m tiles)",
+  "millet patch": "FIELD-002 r001 millet_*",
+  "barley": "FIELD-001 r001 barley_*",
+  "tillage": "ARD-001 (labelled stand-in; not modelled here)"
+ },
+ "label": "Early Slavic fields — crop mix after Roztoky; plot layout is reconstruction",
+ "reference_ids": [
+  "SLAV-S4 p. 59",
+  "SLAV-S5 pp. 461, 471, 474-475 (citing SLAV-S4 Fig. 24)",
+  "SLAV-S8 p. 178",
+  "SA11",
+  "SA12",
+  "SA13",
+  "SA14",
+  "SA15"
+ ],
+ "fixture_hashes": {
+  "SLAV-PERSON-001 r001 models/person_slav_a.glb (origin/art/slav-person-001-r001 @ 0ea85e59; == model.glb)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "PERSON-001 r002 model.glb (art/returns/bronze-bohemia-opus-v2/PERSON-001/r002; same body/rig, not rendered)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "FIELD-001 r001 models/barley_bare.glb": "aa3d50b75543ed92eab05405189f5754cee3259ae4b17d254b4cab8b8833deec",
+  "FIELD-001 r001 models/barley_growing.glb": "836e37cd681730c96fc319e509d46c4c8039783eea649310d526384f02e47055",
+  "FIELD-001 r001 models/barley_mature.glb": "1b84e13ee53f3310da1d707b3794bed14f3bc9855056cdf8bb907f1d9623b095",
+  "FIELD-001 r001 models/barley_harvested.glb": "0a027a8d7cca9434b50aa79f4b9660680a93742ee62ebebdce4639e13cdae70b",
+  "FIELD-002 r001 models/wheat_growing.glb": "9a56cf83dfff5bec6d9981402b2b1a5f45f86d06da6a3e168079e251514f0360",
+  "FIELD-002 r001 models/wheat_mature.glb": "02db9ea38063f88dab63c0e4ec2ceac1a0e3fb8ef4d4c2c1e6975ab0635904b2",
+  "FIELD-002 r001 models/wheat_harvested.glb": "cfdb9d5655f8a33c7377e3e99f4d3b03e1b831f967c972a0cf1a3144bd3ffe45",
+  "FIELD-002 r001 models/millet_growing.glb": "37cdfbf55b784118b0aadd03b59b07a8564ab500c0b8c60308b0e07a2147d087",
+  "FIELD-002 r001 models/millet_mature.glb": "fc56ddfd8d7bf9d107ebf6f068d262126d2cb8d1f25658327664d3f08f4a5f42",
+  "FIELD-002 r001 models/millet_harvested.glb": "da080b18104300d2a35da68f9bee57d7cb4e20f3bf4306da74cf892047a3d4b3",
+  "reference (viewed only) content/research/slavic/references/SA11-millet-field-biskupin.jpg": "4a5b9726a81894e3ae1e8658d574e4dd258ecdba3b472510d7cfda7249f2affd",
+  "reference (viewed only) content/research/slavic/references/SA12-millet-habitus.jpg": "be8706152cc59f2d937aa213d158f8e173780594ed1c411b15ac8d5168eefafe",
+  "reference (viewed only) content/research/slavic/references/SA13-bread-wheat-ripe.jpg": "5f7bbb48aa2aa42235338e2cfa2688c7eaff109c4eb43be3ddb16446284a1d95",
+  "reference (viewed only) content/research/slavic/references/SA14-spelt-field-biskupin.jpg": "42c596f85bbd6a59b05cee931b273dca47724fd10d3f124086e80e049cd4987e",
+  "reference (viewed only) content/research/slavic/references/SA15-rye-habitus.jpg": "a55aadd285e39e348cbde6348bc0c598233fbd337e50b12d81832160f01661cf",
+  "input art/briefs/slavic-batch1/SLAV-FIELD-001.md": "783418a6888de64d613910cddd765bab4726458aad2ca818eb81c8bd4b894728",
+  "input art/briefs/slavic-batch1/README.md": "4aad79b45318cc4d576da2b390b962500a53bb97f1193128631c3207d705e5b7",
+  "input art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+  "input art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+  "input art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+  "input content/research/slavic/settlement-subsistence.md": "3e706b8656c7f3145414f1792aa6b9b12cb18f8e295636e248af4ee6bc0e702b"
+ },
+ "parts_and_uncertainties": [
+  "All plot sizes and outlines, crop heights, densities, colours, weed composition and fallow vegetation are R (game-fit reconstruction).",
+  "Crop list and order of importance by weight come from one site (Roztoky, second-hand via SLAV-S5); the kit shows plots, not percentages.",
+  "Spelt, rye and oat silhouettes follow modern comparator photos (SA13-SA15) only as silhouettes; cultivars unknown.",
+  "Mixed plot weed flora (brome, yellow foxtail) follows a Ukrainian comparator (SLAV-S5 pp. 474-475), not a Bohemian record.",
+  "Fallow age stages (young vs old) and grazing paths are R illustrations of the long-fallow assumption (SLAV-S8 p. 178, R).",
+  "Plot-edge stumps, stone pile and brushwood edge are R; no source read describes Early Slavic field edges.",
+  "Which household works which plot is F; anchors only offer places to stand.",
+  "FIELD-002 wheat_* was authored as a generic (hulled) wheat; the brief reuses it as naked wheat without new modelling."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "Scale figure is SLAV-PERSON-001 r001 person_slav_a.glb (origin branch art/slav-person-001-r001, PR #198, read-only), the Early Slavic appearance on the exact PERSON r002 body; the brief names PERSON r002, the batch README prefers SLAV-PERSON-001 once its PR exists.",
+  "Six standard stills are Godot 4.5.1 GPU renders of the actual GLBs (not Blender), matching the batch README rule that renders come from Godot Compatibility/OpenGL.",
+  "rye and oats patches are smaller than 10 x 10 m (rye edge strip ~9.9 x 3.3 m, oats ~6.7 x 6.0 m) inside the 10 x 10 m patch frame, as the brief describes them as narrow strips / a small patch.",
+  "plot_edge_kit is not a 10 x 10 m patch; it has base_center, stone_pile_top, edge_1/2 (ends of the stretch) and label_anchor instead of work rows.",
+  "Ground atlas is embedded as JPEG (image/jpeg, core glTF) to keep each self-contained GLB under 2 MB; the plant atlas is PNG RGBA."
+ ]
+}
