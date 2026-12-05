@@ -26,9 +26,11 @@ static func fire_at_oven(mouth: Vector3) -> Vector3:
 static func craft() -> Dictionary:
 	return {"id": "cooking", "schema": 2, "skin": SKIN, "props": [], "lights": []}
 
-func _view(model: String) -> HomesteadView:
+## Build the view from the homestead as filed; only a non-empty model overrides the house (the roof-off slice).
+func _view(model: String = "") -> HomesteadView:
 	var homestead: Dictionary = Schema.load_json(HOMESTEAD)
-	homestead["house"] = {"model": model}
+	if model != "":
+		homestead["house"] = {"model": model}
 	var view := HomesteadView.new()
 	view.build(homestead, craft(), func(_x: float, _z: float) -> float: return 0.0)
 	return view
@@ -52,8 +54,13 @@ func _initialize() -> void:
 		var spot: Dictionary = Catalogue.anchor(ref, "hearth_spot")
 		t.ok(not spot.is_empty(), "%s: Catalogue.anchor reads hearth_spot as a model-space point" % ref)
 
-	# The built view: the fire stands at the oven, not at the model origin.
-	for ref in [FULL, ROOFOFF]:
+	# The built view: the fire stands at the oven, not at the model origin. The full-house case uses the
+	# homestead's own house as filed, so a reassigned cook would fail here; only the roof-off case overrides it.
+	var configured := str(homestead.get("house", {}).get("model", ""))
+	t.ok(configured != "", "the cook's homestead names its house model")
+	for c in [["", configured], [ROOFOFF, ROOFOFF]]:
+		var build_model: String = c[0]
+		var ref: String = c[1]
 		var raw: Dictionary = Catalogue.model(ref).get("anchors", {}).get("oven_mouth", {})
 		var tr: Array = raw.get("translation", [])
 		t.ok(tr.size() == 3, "%s: oven_mouth has a translation" % ref)
@@ -61,7 +68,7 @@ func _initialize() -> void:
 			continue
 		var mouth := Vector3(float(tr[0]), float(tr[1]), float(tr[2]))
 		var want := fire_at_oven(mouth)
-		var view := _view(ref)
+		var view := _view(build_model)
 		root.add_child(view)
 		t.ok(view.hearth != null, "%s: the built view has a hearth light" % ref)
 		if view.hearth == null:
