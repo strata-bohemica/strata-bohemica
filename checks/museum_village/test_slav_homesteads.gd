@@ -1,8 +1,8 @@
 extends SceneTree
-## SB-145: the four SLAV homesteads on their own (the epoch is not registered and the craft cards come in SB-146).
-## Three lived sunken houses and one house under construction. Every lived homestead has a bed on the built bench,
-## a person who walks from the bed up the ramp to the door, animals whose cycles divide the day, and a hearth anchor.
-## The full VillageLoader path is deliberately not used here, because it would need the SB-146 crafts.
+## SB-145: the four SLAV homesteads on their own. Three lived sunken houses and one house under construction,
+## whose builder now lives and works on it (SB-359). Every lived homestead has a bed on the built bench, a person
+## who walks from the bed up the ramp to the door, animals whose cycles divide the day, and a hearth anchor; the
+## builder has a bed on the pit floor and works at the frame's own spoil_drop anchor.
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Schema = preload("res://museum/core/schema.gd")
@@ -81,9 +81,32 @@ func _init() -> void:
 		t.ok(Catalogue.has_model(model) and ResourceLoader.exists(Catalogue.path(model)), "%s: %s imports" % [tag, model])
 
 		if i == 4:
-			t.ok(hs.has("pending"), "%s: the unfinished house is pending" % tag)
-			t.ok(str(hs.pending.get("cs", "")) != "" and str(hs.pending.get("en", "")) != "", "%s: the pending reason is in both languages" % tag)
-			t.ok(not hs.has("bed") and not hs.has("walker") and not hs.has("sleeper"), "%s: the unfinished house has no people or bed yet" % tag)
+			# SB-359: the builder is staffed. The frame house has no bench, no smoke vent and no ramp facts, so the
+			# general block below would assert things this house does not have; it gets its own checks instead.
+			t.ok(not hs.has("pending"), "%s: the builder's homestead is staffed, not pending" % tag)
+			for key in ["workplace", "bed", "walker", "sleeper"]:
+				t.ok(hs.has(key), "%s: it has a %s" % [tag, key])
+			var half := PIT_HALF[4]
+			var place: Vector3 = Catalogue.anchor(model, "spoil_drop").pos
+			t.ok(Vector2(float(hs.workplace.pos[0]), float(hs.workplace.pos[2])).distance_to(Vector2(place.x, place.z)) < 0.02,
+				"%s: the builder works at the frame's spoil_drop anchor" % tag)
+			t.ok(absf(float(hs.workplace.pos[1]) - place.y) < 0.02, "%s: and stands on the yard level" % tag)
+			t.ok(absf(float(hs.bed.pos[1]) + 0.6) < 1e-6, "%s: the bed lies on the pit floor (-0.60 m)" % tag)
+			t.ok(absf(float(hs.bed.pos[0])) < half.x and absf(float(hs.bed.pos[2])) < half.y,
+				"%s: the bed stands inside the pit" % tag)
+			t.eq(str(hs.bed.model), "SLEEP-001/bed_straw", "%s: the straw bed is used" % tag)
+			var foot := bed_footprint(Vector2(float(hs.bed.pos[0]), float(hs.bed.pos[2])), float(hs.bed.yaw_deg), bed_half)
+			var foot_inside := true
+			for c in foot:
+				foot_inside = foot_inside and inside_half(c, half)
+			t.ok(foot_inside, "%s: the whole bed lies inside the pit" % tag)
+			var stand := sleeper_origin(Vector2(float(hs.bed.pos[0]), float(hs.bed.pos[2])), float(hs.bed.yaw_deg), sleeper_local)
+			t.ok(inside_half(stand, half), "%s: the sleeper stands inside the pit" % tag)
+			t.ok(Fixture.poly_dist(foot, stand) > 0.02, "%s: the sleeper stands beside the bed, not in it" % tag)
+			var door: Vector3 = Catalogue.anchor(model, str(hs.house.entry_anchor)).pos
+			t.ok(Fixture.seg_poly_dist(stand, Vector2(door.x, door.z), foot) > 0.02, "%s: the walk to the door does not cross the bed" % tag)
+			t.ok(not hs.has("animals") or (hs.animals as Array).is_empty(), "%s: the builder keeps no animals" % tag)
+			t.eq(str(hs.walker), "SLAV-PERSON-001/person_slav_d", "%s: the fourth body walks for the builder" % tag)
 			continue
 
 		t.ok(not hs.has("pending"), "%s: a lived house is not pending" % tag)

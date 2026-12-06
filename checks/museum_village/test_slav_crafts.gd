@@ -51,10 +51,10 @@ func _init() -> void:
 	seen.sort()
 	t.eq(seen, EXPECTED, "four SLAV craft cards: building, grinding, pig_herding, pottery")
 
-	# The epoch is deliberately not in the registry yet (SB-148 adds the transition and registration).
+	# SB-359: the epoch is registered, so a visitor can switch into it (test_epoch owns the registry's contents).
 	var registry: Dictionary = Schema.load_json("res://museum/data/periods/index.json")
-	t.ok(not (registry.get("epochs", []) as Array).has("early_slavic"),
-		"the SLAV epoch is still outside the registry")
+	t.ok((registry.get("epochs", []) as Array).has("early_slavic"),
+		"the SLAV epoch is registered (SB-359)")
 
 	for id in EXPECTED:
 		var path: String = DIR + str(id) + ".json"

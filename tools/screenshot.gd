@@ -1,7 +1,8 @@
 extends SceneTree
 ## Renders the museum scene to PNG files (needs a display, not --headless).
-## usage: godot --path . --windowed --resolution 960x540 -s res://tools/screenshot.gd -- OUTDIR 0.3 0.5@3 0.7@7@c@cs ...
+## usage: godot --path . --windowed --resolution 960x540 -s res://tools/screenshot.gd -- OUTDIR [epoch=ID] 0.3 0.5@3 0.7@7@c@cs ...
 ## Each token is DAYFRACTION[@HOUSE[@c][@cs|en]]: house 0 = overview, otherwise a house id (its card opens); @c turns the cutaway on.
+## A token `epoch=ID` switches to that epoch first (an instant transition), so an epoch other than the default can be shot.
 const Scene = preload("res://museum/app/museum_village.tscn")
 
 func _initialize() -> void:
@@ -16,6 +17,12 @@ func _initialize() -> void:
 	var day: float = float(app.period.day_length_s)
 	for i in range(1, args.size()):
 		var parts := args[i].split("@")
+		if parts[0].begins_with("epoch="):
+			# SB-359: an epoch that is not the default can be photographed; the transition is instant and finished here
+			app.switch_epoch(parts[0].trim_prefix("epoch="), 0.0)
+			app._apply_transition(1.0)
+			await process_frame
+			continue
 		var frac := float(parts[0])
 		app.t = frac * day
 		app.cutaway = "c" in parts

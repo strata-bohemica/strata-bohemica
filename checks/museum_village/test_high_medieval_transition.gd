@@ -377,6 +377,10 @@ static func year_tokens(from_label: Variant, to_label: Variant) -> Array:
 			era = "př. n. l."
 		elif text.contains("BCE"):
 			era = "BCE"
+		elif text.contains("n. l."):
+			era = "n. l."
+		elif text.contains("CE"):
+			era = "CE"
 		out.append([str(int(absf(y))), era])
 	return out
 

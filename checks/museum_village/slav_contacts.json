@@ -11,16 +11,17 @@
     "staffed": {
       "hs-01": "grinding",
       "hs-02": "pottery",
-      "hs-03": "pig_herding"
-    },
-    "pending": {
+      "hs-03": "pig_herding",
       "hs-04": "building"
     },
+    "pending": {},
     "models": [
       "ANIMAL-001/sheep",
       "CHILDPLAY-001/person_childplay",
       "PERSON-VAR-001/person_child",
       "PERSON-VAR-001/person_elder",
+      "SLAV-BUILD-001/build_props",
+      "SLAV-BUILD-001/person_build_dig",
       "SLAV-FIELD-001/fallow_long_young",
       "SLAV-FIELD-001/mixed_plot_mature",
       "SLAV-FIELD-001/oats_mature",
@@ -30,13 +31,13 @@
       "SLAV-HEN-001/chick",
       "SLAV-HEN-001/cock",
       "SLAV-HEN-001/hen",
-      "SLAV-HOUSE-002/house_state_frame",
       "SLAV-OVEN-001/drying_rack",
       "SLAV-OVEN-001/oven_fire_states",
       "SLAV-OVEN-001/oven_stone_nw",
       "SLAV-PERSON-001/person_slav_a",
       "SLAV-PERSON-001/person_slav_b",
       "SLAV-PERSON-001/person_slav_c",
+      "SLAV-PERSON-001/person_slav_d",
       "SLAV-PIG-001/acorn_ground",
       "SLAV-PIG-001/person_herd_pigs",
       "SLAV-PIG-001/pig_piglet",
@@ -61,6 +62,8 @@
     "clips": [
       "call_pigs",
       "crow",
+      "dig_spade",
+      "fill_basket",
       "flutter",
       "graze",
       "grind_kneel_enter",
@@ -168,7 +171,7 @@
       "source": "C: SLAV-BUILD-001, the body enters the carrying pole by 2-8 cm",
       "asset": "SLAV-BUILD-001",
       "status": "excluded",
-      "reason": "the builder's homestead hs-04 is pending, so no BUILD model is placed in the assembled scene; when the card is staffed, the craft's block (dig_spade, fill_basket) still does not use the pole clips (post_raise_a/b, post_ram_b, basket_carry_walk, basket_lift, basket_tip, tamp), so the defect would stay out of the scene",
+      "reason": "the builder's homestead hs-04 is staffed since SB-359, so BUILD-001 is in the scene, but its block uses only the digger's clips (dig_spade, fill_basket): the pole clips (post_raise_a/b, post_ram_b, basket_carry_walk, basket_lift, basket_tip, tamp) are in no v1 block, so the interpenetration the asset review found cannot show. The card that adds carrying a pole must measure it first.",
       "measurement": {
         "before_mm": "20-80",
         "after_mm": "not applicable: the clip is not used",
