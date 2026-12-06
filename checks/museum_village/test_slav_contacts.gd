@@ -548,7 +548,7 @@ func _exclusions(t, ev: Dictionary, defects: Dictionary) -> void:
 		t.ok(str(d.get("status", "")) in ["measured", "excluded"], "'%s' is measured or excluded (%s)" % [id, d.get("status")])
 		t.ok(str(d.get("reason", "")).strip_edges() != "", "'%s' gives its reason" % id)
 	# the excluded ones are out of the assembled scene for a reason the data still shows
-	var groups := {"interior-bench": "SLAV-INTERIOR-001/", "sheath-hold": "SLAV-IRONKIT-001/", "build-pole": "SLAV-BUILD-001/"}
+	var groups := {"interior-bench": "SLAV-INTERIOR-001/", "sheath-hold": "SLAV-IRONKIT-001/"}
 	for id in groups:
 		var used := []
 		for model in now.models:
@@ -569,8 +569,10 @@ func _exclusions(t, ev: Dictionary, defects: Dictionary) -> void:
 	# the pole clips are not in any v1 block, so the BUILD interpenetration cannot show
 	for clip in ["post_raise_a", "post_raise_b", "post_ram_b", "basket_carry_walk", "basket_lift", "basket_tip", "tamp"]:
 		t.ok(not now.clips.has(clip), "the pole clip '%s' is not in the v1 inventory" % clip)
-	# the builder's homestead is pending, so even the digger's clips are out of the assembled scene
+	# the builder is staffed (SB-359), so the digger's clips are in the scene and the pole clips are not
 	for clip in ["dig_spade", "fill_basket"]:
-		t.ok(not now.clips.has(clip), "the builder's clip '%s' is out too: hs-04 is pending" % clip)
+		t.ok(now.clips.has(clip), "control: the builder's clip '%s' is in the inventory" % clip)
+	t.ok(not now.clips.has("post_raise_a") and not now.clips.has("basket_carry_walk"),
+		"the pole clips are not in any v1 block, so the BUILD interpenetration has no v1 clip")
 	# the pottery defect is the one v1 clip the pass measures: it must stay in the inventory, or the pass is moot
 	t.ok(now.clips.has("pot_coil_build"), "control: the measured pottery clip is in the v1 inventory")

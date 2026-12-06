@@ -11,12 +11,29 @@
     "door_inside_anchor": "entry",
     "entry_anchor": "entry",
     "hearth_anchor": "oven_corner",
-    "note": "F: the fourth house is still under construction (the frame state of the 3.12 x 2.98 m house); its pit and place are our choice."
+    "note": "F: the fourth house is still under construction (the frame state of the 3.12 x 2.98 m house, pit to -0.60 m, posts and half the rafters); its pit and place are our choice. The builder works on it and sleeps in its pit."
   },
+  "workplace": {
+    "pos": [
+      -0.8,
+      0.0,
+      2.05
+    ],
+    "yaw_deg": 180.0,
+    "note": "F: the builder works at the frame house's own spoil_drop anchor, by the door, where the dug earth and the carried stones lie; the workplace is our choice."
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      0.4,
+      -0.6,
+      -0.9
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: no sleeping place is known for a house under construction. The straw bed lies on the pit floor along the north side, its head to the west, out of the walk from the pit to the door."
+  },
+  "walker": "SLAV-PERSON-001/person_slav_d",
+  "sleeper": "SLEEP-001/person_sleep",
   "day_offset": 0.041,
-  "pending": {
-    "cs": "Dům je ve stavbě. Usedlost hs-04 je zapsaná jako stavitelova, ale lidé, lůžko a zvířata přijdou až s dokončením domu (po SB-146); do té doby ji scéna staví jako rozestavěný dům.",
-    "en": "The house is under construction. Homestead hs-04 is recorded as the builder's, but the people, the bed and the animals come only when the house is finished (after SB-146); until then the scene builds it as the frame."
-  },
-  "note": "SLAV epoch. Homestead hs-04 (house building and wood), craft `building` (the card comes in SB-146). The frame is SLAV-HOUSE-002 (R); its place, turning and our decision to show the house unfinished are F. No claim of actual settlement at Březnice."
+  "note": "SLAV epoch. Homestead hs-04 (house building): the builder digs and carries in the pit of the unfinished house and sleeps there (F). The frame is SLAV-HOUSE-002 (R); its place, turning and our decision to show the house unfinished are F. No claim of actual settlement at Březnice."
 }

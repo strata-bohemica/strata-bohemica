@@ -5,10 +5,9 @@ extends SceneTree
 ## a pure, monotone function whose end points are exactly the two epochs, that nobody works while it runs, and how
 ## long it takes.
 ##
-## The SLAV epoch is not in periods/index.json yet (see the manifest's note: the `oven` and `building` craft cards
-## are not attached to a staffed homestead, so test_epoch.gd's registry pass would refuse the epoch). The
-## destination descriptor is therefore built from the shipped manifest and layout the way Epoch.describe builds it;
-## _helpers() controls that helper against the real loader on an epoch that does load.
+## The SLAV epoch is registered (SB-359), so the destination descriptor is checked against the real loader as well
+## as built from the shipped manifest and layout the way Epoch.describe builds it; _helpers() controls that helper
+## against the real loader on an epoch that loads.
 const T = preload("res://checks/museum_village/t.gd")
 const Epoch = preload("res://museum/core/epoch.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
@@ -346,13 +345,15 @@ func _data(t) -> void:
 	t.ok(period.has("transition"), "the SLAV epoch carries a transition (the schema alone treats it as optional)")
 	var raw: Variant = period.get("transition", null)
 	t.eq(str(raw.get("class", "")) if raw is Dictionary else "", "F", "the SLAV transition is class F (a choice, not a find)")
-	# the epoch is deliberately not in the registry yet: the refusal is clean and names the epoch, and this suite
-	# fails the day the registry lists it without the texts for the new predecessors
+	# SB-359: the epoch is registered and loads, so the texts for its predecessors are what a visitor actually sees
 	var registered: bool = Loader.registry().get("epochs", []).has(SLAV)
-	if not registered:
-		var refused := Loader.load_all(SLAV)
-		t.ok(refused.get("loaded", true) == false and refused.get("errors", []).size() == 1 and str(refused.errors[0]).contains("no epoch"),
-			"an unregistered SLAV epoch is refused with one clear error %s" % [refused.get("errors")])
+	t.ok(registered, "the SLAV epoch is in the registry (SB-359)")
+	if registered:
+		var world := Loader.load_all(SLAV)
+		t.ok(world.get("loaded", false) and world.get("errors", []).size() == 0,
+			"the registered SLAV epoch loads without errors %s" % [world.get("errors")])
+		if world.get("loaded", false):
+			t.eq(describe_from_files(SLAV), Epoch.describe(world), "describing the registered epoch by hand matches Epoch.describe")
 	var tr := shipped_transition()
 	if not validation.is_empty() or tr.is_empty():
 		return
