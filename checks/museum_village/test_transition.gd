@@ -258,6 +258,13 @@ func _dock(t) -> void:
 			for b in app.epoch_dock.buttons.values():
 				var r: Rect2 = b.get_global_rect()
 				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and dock_r.encloses(r), "%s: '%s' is 44 x 44 px and inside the switch" % [tag, b.text.replace("\n", " / ")])
+			# a phone shows "≈ 1900 ..." for "around 1900 ...", a wide screen the label as written
+			var around: String = I18n.tr_("ui.epoch_around", lang) + " "
+			for e in real:
+				var label: String = I18n.pick(e.label, lang)
+				var shown: String = app.epoch_dock.buttons[e.id].text.split("\n")[0]
+				var want: String = ("≈ " + label.substr(around.length())) if sz.x < 700 and label.begins_with(around) else label
+				t.eq(shown, want, "%s: %s shows its years as '%s'" % [tag, e.id, want])
 	app.queue_free()
 	await process_frame
 
