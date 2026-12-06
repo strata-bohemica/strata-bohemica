@@ -1,0 +1,2854 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "MBA-HOUSE-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/middle-bronze-batch1/MBA-HOUSE-001.md (Middle Bronze Age batch 1)",
+  "author": "GitHub Copilot agent (assigned 3D modeller role for MBA-HOUSE-001; detached run)",
+  "actual_agent_model": "claude-opus-5.5 (self-reported)",
+  "variant_of": "EBA-HOUSE-001 r001 (unmerged branch origin/art/eba-house-001-r001): same node names, anchor names, roof-off convention, generator architecture and atlas logic",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF exporter, re-import, reopen/re-export)",
+    "Godot 4.5.1 stable (gl_compatibility / OpenGL GPU renders, import probe)",
+    "Python 3.9 + numpy 1.26.4 (independent GLB inspector and contact checks)",
+    "Pillow (atlas pixels via Blender's numpy; variant sheet / GIF composition)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation_note": "Long axis on X, west end at -X (rounded on the 25 x 8 m house), east gable at +X, entrance long wall at +Z (batch README / brief). The host rotates the younger houses to NW-SE (yaw about -45 deg puts the east end to the SE and the door wall to the SW) and the older long house to E-W.",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "plan_footprint_m": {
+    "value": [
+      [
+        25.0,
+        8.0
+      ],
+      [
+        12.0,
+        5.0
+      ],
+      [
+        8.0,
+        6.0
+      ]
+    ],
+    "status": "E",
+    "source": "MBA-S1 p. 94 (Čáslav-Na Skále, fig. 51)",
+    "measured_on_exports_upright_centre_lines_m": {
+      "trenchhouse_12x5": [
+        12.019,
+        5.017
+      ],
+      "trenchhouse_8x6": [
+        8.009,
+        6.019
+      ],
+      "trenchhouse_25x8": [
+        25.013,
+        8.019
+      ]
+    },
+    "measured_on_plan_set_trench_centre_lines_m": {
+      "trenchhouse_12x5": [
+        12.0,
+        5.0
+      ],
+      "trenchhouse_25x8": [
+        25.0,
+        8.0
+      ],
+      "trenchhouse_8x6": [
+        8.0,
+        6.0
+      ]
+    }
+  },
+  "models": [
+    {
+      "file": "models/trenchhouse_12x5.glb",
+      "role": "Younger-phase trench house, wall footprint 12.0 x 5.0 m on the upright centre lines (E plan size, Čáslav-Na Skále). Trench-set uprights with wattle-and-daub infill, gabled thatch on a ridge carried by two internal posts and the two gable posts, door in the +Z wall towards the east end, central floor hearth 0.6 x 0.5 m. Default scene house.",
+      "sha256": "74186ac96dec2fc5baaba502e231ff36f0438e24e558e0cf1799115f4a0c5a9f",
+      "bytes": 1384736,
+      "triangles": 3172,
+      "triangle_budget": 3500,
+      "budget_ok": true,
+      "godot_imported_triangles": 3172,
+      "vertices_exported": 4883,
+      "materials": 3,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood",
+        "MBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 10,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 24,
+        "Hearth": 46,
+        "Posts_ridge": 56,
+        "Posts_wall": 816,
+        "Roof": 600,
+        "RoofFrame_upper": 476,
+        "Wallplates_ties": 72,
+        "Walls": 1044
+      },
+      "export_bounds_m": {
+        "width": 13.0039,
+        "height": 5.0127,
+        "depth": 6.3933,
+        "min": [
+          -6.5016,
+          -0.12,
+          -3.1967
+        ],
+        "max": [
+          6.5023,
+          4.8927,
+          3.1967
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            3.0,
+            0.0,
+            3.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            3.0,
+            0.02,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            -0.6,
+            0.02,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            0.0,
+            5.7,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            5.0,
+            0.02,
+            1.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            0.0,
+            0.0,
+            -6.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            0.0,
+            0.0,
+            6.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            -2.0,
+            2.4062,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            -4.6,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            -4.6,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            -4.6,
+            0.02,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            1.0,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            2.6,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            4.0,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_12x5",
+          "translation": [
+            5.3,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_12x5_limewash.glb",
+      "role": "Rare variant of trenchhouse_12x5: white lime-coat patches on the daub (Radčice comparator). Same geometry and triangle count; UVs of some wall panels moved to the lime atlas strip.",
+      "sha256": "bbdb5f89e22531a27f4dc6fd1519a639fec9e359b5b3bda2300abb683e20edd4",
+      "bytes": 1384832,
+      "triangles": 3172,
+      "triangle_budget": 3500,
+      "budget_ok": true,
+      "godot_imported_triangles": 3172,
+      "vertices_exported": 4883,
+      "materials": 3,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood",
+        "MBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 10,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 24,
+        "Hearth": 46,
+        "Posts_ridge": 56,
+        "Posts_wall": 816,
+        "Roof": 600,
+        "RoofFrame_upper": 476,
+        "Wallplates_ties": 72,
+        "Walls": 1044
+      },
+      "export_bounds_m": {
+        "width": 13.0039,
+        "height": 5.0127,
+        "depth": 6.3933,
+        "min": [
+          -6.5016,
+          -0.12,
+          -3.1967
+        ],
+        "max": [
+          6.5023,
+          4.8927,
+          3.1967
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            3.0,
+            0.0,
+            3.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            3.0,
+            0.02,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            -0.6,
+            0.02,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            0.0,
+            5.7,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            5.0,
+            0.02,
+            1.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            0.0,
+            0.0,
+            -6.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            0.0,
+            0.0,
+            6.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            -2.0,
+            2.4062,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            -4.6,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            -4.6,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            -4.6,
+            0.02,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            1.0,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            2.6,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            4.0,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_12x5_limewash",
+          "translation": [
+            5.3,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_12x5_roofoff.glb",
+      "role": "trenchhouse_12x5 without the Roof and RoofFrame_upper nodes (walls end at eaves level).",
+      "sha256": "7819ec6f18df00474d77175127c6c11152238be070dec3783501cdb41d9c6b8e",
+      "bytes": 1329836,
+      "triangles": 2096,
+      "triangle_budget": null,
+      "budget_ok": null,
+      "godot_imported_triangles": 2096,
+      "vertices_exported": 3447,
+      "materials": 2,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 24,
+        "Hearth": 46,
+        "Posts_ridge": 56,
+        "Posts_wall": 816,
+        "Wallplates_ties": 72,
+        "Walls": 1044
+      },
+      "export_bounds_m": {
+        "width": 12.1813,
+        "height": 2.256,
+        "depth": 5.25,
+        "min": [
+          -6.0913,
+          -0.12,
+          -2.59
+        ],
+        "max": [
+          6.09,
+          2.136,
+          2.66
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            3.0,
+            0.0,
+            3.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            3.0,
+            0.02,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            -0.6,
+            0.02,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            0.0,
+            5.7,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            5.0,
+            0.02,
+            1.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            -6.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            6.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            -2.0,
+            2.4062,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            -4.6,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            -4.6,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            -4.6,
+            0.02,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            1.0,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            2.6,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            4.0,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_12x5_roofoff",
+          "translation": [
+            5.3,
+            0.02,
+            -2.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_8x6.glb",
+      "role": "Younger-phase trench house, 8.0 x 6.0 m (E plan size), same logic as the 12 x 5 m house.",
+      "sha256": "df783e5216301505631ffe494e66b06ece389f6010ec12cdd5b0f73e04f0175c",
+      "bytes": 1352244,
+      "triangles": 2516,
+      "triangle_budget": 3000,
+      "budget_ok": true,
+      "godot_imported_triangles": 2516,
+      "vertices_exported": 3993,
+      "materials": 3,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood",
+        "MBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 10,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 24,
+        "Hearth": 46,
+        "Posts_ridge": 56,
+        "Posts_wall": 688,
+        "Roof": 424,
+        "RoofFrame_upper": 380,
+        "Wallplates_ties": 72,
+        "Walls": 788
+      },
+      "export_bounds_m": {
+        "width": 9.0001,
+        "height": 5.4364,
+        "depth": 7.3933,
+        "min": [
+          -4.5,
+          -0.12,
+          -3.6967
+        ],
+        "max": [
+          4.5,
+          5.3164,
+          3.6967
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            2.2,
+            0.0,
+            4.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            2.2,
+            0.02,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            -0.6,
+            0.02,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            0.0,
+            6.1,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            3.3,
+            0.02,
+            2.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            0.0,
+            0.0,
+            -7.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            0.0,
+            0.0,
+            7.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            -1.5,
+            2.4541,
+            3.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            -3.35,
+            0.02,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            -3.35,
+            0.02,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            -2.5,
+            0.02,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            -0.2,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            1.0,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            2.2,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_8x6",
+          "translation": [
+            3.3,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_8x6_roofoff.glb",
+      "role": "trenchhouse_8x6 without Roof and RoofFrame_upper.",
+      "sha256": "fe8793a60261fc47aafcfce42086fd6ac16192d980d1a92818f465a86353a9be",
+      "bytes": 1309356,
+      "triangles": 1712,
+      "triangle_budget": null,
+      "budget_ok": null,
+      "godot_imported_triangles": 1712,
+      "vertices_exported": 2881,
+      "materials": 2,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 24,
+        "Hearth": 46,
+        "Posts_ridge": 56,
+        "Posts_wall": 688,
+        "Wallplates_ties": 72,
+        "Walls": 788
+      },
+      "export_bounds_m": {
+        "width": 8.18,
+        "height": 2.256,
+        "depth": 6.25,
+        "min": [
+          -4.09,
+          -0.12,
+          -3.09
+        ],
+        "max": [
+          4.09,
+          2.136,
+          3.16
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            2.2,
+            0.0,
+            4.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            2.2,
+            0.02,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            -0.6,
+            0.02,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            0.0,
+            6.1,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            3.3,
+            0.02,
+            2.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            -7.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            7.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            -1.5,
+            2.4541,
+            3.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            -3.35,
+            0.02,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            -3.35,
+            0.02,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            -2.5,
+            0.02,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            -0.2,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            1.0,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            2.2,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_8x6_roofoff",
+          "translation": [
+            3.3,
+            0.02,
+            -2.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_25x8.glb",
+      "role": "Older-phase long house, 25.0 x 8.0 m (E plan size) with a rounded west end (uprights on a semicircle) and one central post row (0.3 m posts at 3.5 m) carrying the ridge; east end gabled; door in the +Z wall near the east end; hearth in the east half (R). Optional earlier state.",
+      "sha256": "b233dfedb22339c6fcae1ba4a986b94517741387f809e4006fc79e51b89877b4",
+      "bytes": 1549488,
+      "triangles": 6092,
+      "triangle_budget": 6500,
+      "budget_ok": true,
+      "godot_imported_triangles": 6092,
+      "vertices_exported": 9471,
+      "materials": 3,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood",
+        "MBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 10,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 48,
+        "Hearth": 46,
+        "Posts_ridge": 168,
+        "Posts_wall": 1504,
+        "Roof": 1340,
+        "RoofFrame_upper": 1032,
+        "Wallplates_ties": 192,
+        "Walls": 1724
+      },
+      "export_bounds_m": {
+        "width": 26.1968,
+        "height": 6.3149,
+        "depth": 9.3933,
+        "min": [
+          -13.1967,
+          -0.12,
+          -4.6967
+        ],
+        "max": [
+          13.0002,
+          6.1949,
+          4.6967
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            10.5,
+            0.0,
+            5.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            10.5,
+            0.02,
+            2.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            7.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            3.75,
+            0.02,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            0.0,
+            7.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            8.6,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            0.0,
+            0.0,
+            -8.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            0.0,
+            2.3639,
+            4.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            -9.5,
+            0.02,
+            -2.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            -10.5,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            -9.5,
+            0.02,
+            2.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            11.3,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            9.8,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            8.3,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            6.8,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            5.2,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_6": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            3.6,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_7": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            2.0,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_8": {
+          "parent": "trenchhouse_25x8",
+          "translation": [
+            0.4,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_25x8_roofoff.glb",
+      "role": "trenchhouse_25x8 without Roof and RoofFrame_upper.",
+      "sha256": "4b45e53ffba8c207ae961d0615d5e48de8e3972427f4c599db4f464775ff3f3e",
+      "bytes": 1429020,
+      "triangles": 3720,
+      "triangle_budget": null,
+      "budget_ok": null,
+      "godot_imported_triangles": 3720,
+      "vertices_exported": 6229,
+      "materials": 2,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_S": 2,
+        "Floor": 48,
+        "Hearth": 46,
+        "Posts_ridge": 168,
+        "Posts_wall": 1504,
+        "Wallplates_ties": 192,
+        "Walls": 1724
+      },
+      "export_bounds_m": {
+        "width": 25.1966,
+        "height": 2.256,
+        "depth": 8.25,
+        "min": [
+          -12.6066,
+          -0.12,
+          -4.09
+        ],
+        "max": [
+          12.59,
+          2.136,
+          4.16
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            10.5,
+            0.0,
+            5.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            10.5,
+            0.02,
+            2.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            7.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            3.75,
+            0.02,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            0.0,
+            7.2,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            8.6,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            -8.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            0.0,
+            2.3639,
+            4.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            -9.5,
+            0.02,
+            -2.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            -10.5,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            -9.5,
+            0.02,
+            2.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            11.3,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            9.8,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            8.3,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            6.8,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            5.2,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_6": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            3.6,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_7": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            2.0,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_8": {
+          "parent": "trenchhouse_25x8_roofoff",
+          "translation": [
+            0.4,
+            0.02,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_plan_set.glb",
+      "role": "Ground-only plan markers of the three E footprints side by side: 0.4 m perimeter trench strips (door gaps on the +Z walls), central/ridge post marks, hearth patches. Anchors origin_25x8 / origin_12x5 / origin_8x6 give each plan's house origin.",
+      "sha256": "0b3a754732c21a8dfb07c58cb86ce13d45c5ed4abc580ea9b7b1dcb270590248",
+      "bytes": 1242408,
+      "triangles": 802,
+      "triangle_budget": 1500,
+      "budget_ok": true,
+      "godot_imported_triangles": 802,
+      "vertices_exported": 1159,
+      "materials": 1,
+      "material_names": [
+        "MBAHOUSE_earth"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 3,
+      "mesh_nodes": [
+        "Hearth",
+        "PostMarks",
+        "TrenchStrip"
+      ],
+      "triangles_by_node": {
+        "Hearth": 138,
+        "PostMarks": 280,
+        "TrenchStrip": 384
+      },
+      "export_bounds_m": {
+        "width": 25.5,
+        "height": 0.05,
+        "depth": 20.0,
+        "min": [
+          -12.75,
+          -0.02,
+          -11.75
+        ],
+        "max": [
+          12.75,
+          0.03,
+          8.25
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "parent": "trenchhouse_plan_set",
+          "translation": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "origin_12x5": {
+          "parent": "trenchhouse_plan_set",
+          "translation": [
+            -6.5,
+            0.0,
+            4.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "origin_25x8": {
+          "parent": "trenchhouse_plan_set",
+          "translation": [
+            0.0,
+            0.0,
+            -7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "origin_8x6": {
+          "parent": "trenchhouse_plan_set",
+          "translation": [
+            8.5,
+            0.0,
+            5.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_25x8_ruin.glb",
+      "role": "Abandoned 25 x 8 m long house: collapsed thatch slabs, leaning and fallen posts, daub wall stubs and heaps, central post stumps. Same origin and plan as trenchhouse_25x8.",
+      "sha256": "4136c76ff8d944bc7118ae4b1eedb3791e09e7d49fe8cb67f4ef4c6fc62395c8",
+      "bytes": 1373224,
+      "triangles": 2814,
+      "triangle_budget": 4000,
+      "budget_ok": true,
+      "godot_imported_triangles": 2814,
+      "vertices_exported": 4717,
+      "materials": 3,
+      "material_names": [
+        "MBAHOUSE_earth",
+        "MBAHOUSE_wood",
+        "MBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "mbahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "DaubHeaps",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DaubHeaps": 520,
+        "Floor": 36,
+        "Hearth": 46,
+        "Posts_ridge": 148,
+        "Posts_wall": 880,
+        "Roof": 536,
+        "RoofFrame_upper": 156,
+        "Walls": 492
+      },
+      "export_bounds_m": {
+        "width": 27.9864,
+        "height": 2.8208,
+        "depth": 10.2044,
+        "min": [
+          -13.7173,
+          -0.1704,
+          -4.988
+        ],
+        "max": [
+          14.2691,
+          2.6504,
+          5.2164
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            10.5,
+            0.0,
+            5.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            10.5,
+            0.02,
+            2.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            7.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            3.75,
+            0.02,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_N": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            0.0,
+            0.0,
+            -8.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "trenchhouse_25x8_ruin",
+          "translation": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_material_names": [
+    "MBAHOUSE_earth",
+    "MBAHOUSE_thatch",
+    "MBAHOUSE_wood"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "mbahouse_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "e856f819dbba2ff90e365bb3c4472ae74aeb7f7b78221af5b585545b320954ea",
+      "note": "one procedural atlas shared by all three materials and all nine GLBs (embedded in each)"
+    }
+  ],
+  "kit_gltf_extensions": [],
+  "kit_double_sided_true": [],
+  "kit_alpha_modes": [
+    "OPAQUE"
+  ],
+  "budgets": {
+    "per_model": {
+      "models/trenchhouse_12x5.glb": [
+        3172,
+        3500
+      ],
+      "models/trenchhouse_12x5_limewash.glb": [
+        3172,
+        3500
+      ],
+      "models/trenchhouse_12x5_roofoff.glb": [
+        2096,
+        null
+      ],
+      "models/trenchhouse_8x6.glb": [
+        2516,
+        3000
+      ],
+      "models/trenchhouse_8x6_roofoff.glb": [
+        1712,
+        null
+      ],
+      "models/trenchhouse_25x8.glb": [
+        6092,
+        6500
+      ],
+      "models/trenchhouse_25x8_roofoff.glb": [
+        3720,
+        null
+      ],
+      "models/trenchhouse_plan_set.glb": [
+        802,
+        1500
+      ],
+      "models/trenchhouse_25x8_ruin.glb": [
+        2814,
+        4000
+      ]
+    },
+    "roofoff_ratio": {
+      "trenchhouse_12x5": {
+        "base": 3172,
+        "le_80_percent": true,
+        "ratio": 0.6608,
+        "roofoff": 2096
+      },
+      "trenchhouse_25x8": {
+        "base": 6092,
+        "le_80_percent": true,
+        "ratio": 0.6106,
+        "roofoff": 3720
+      },
+      "trenchhouse_8x6": {
+        "base": 2516,
+        "le_80_percent": true,
+        "ratio": 0.6804,
+        "roofoff": 1712
+      }
+    },
+    "all_nine_models_once_triangles": 26096,
+    "repeat_demo": {
+      "layout": [
+        [
+          "trenchhouse_12x5",
+          [
+            0.0,
+            0.0
+          ],
+          -45.0
+        ],
+        [
+          "trenchhouse_12x5",
+          [
+            10.6000003814697,
+            -10.6000003814697
+          ],
+          -43.0
+        ],
+        [
+          "trenchhouse_8x6",
+          [
+            -5.0,
+            -14.8000001907349
+          ],
+          -47.0
+        ],
+        [
+          "trenchhouse_25x8_ruin",
+          [
+            -46.0999984741211,
+            -44.5
+          ],
+          0.0
+        ]
+      ],
+      "description": "2 x trenchhouse_12x5 + 1 x trenchhouse_8x6 grouped NW-SE (c. 15-16 m apart) + trenchhouse_25x8_ruin E-W 60 m from the group centroid",
+      "parser_sum_triangles": 11674,
+      "godot_instantiated": {
+        "albedo_texture_sizes": [
+          "1024x1024"
+        ],
+        "materials": [
+          "MBAHOUSE_earth",
+          "MBAHOUSE_wood",
+          "MBAHOUSE_thatch"
+        ],
+        "triangles": 11674,
+        "visible_meshes": 38
+      }
+    }
+  },
+  "reference_ids": [
+    "MBA-S1 pp. 81, 93, 94",
+    "research §3.2, §3.8"
+  ],
+  "input_hashes": {
+    "art/briefs/middle-bronze-batch1/MBA-HOUSE-001.md": "7aac2c77f9050614c260f4894aa9a80ab6c0f444e1a8846d85dea49d25942089",
+    "art/briefs/middle-bronze-batch1/README.md": "200e51fd4ab3a8e8c64d5b033d09c387bdb9c6975371ef3c8ae2ad4410208895",
+    "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "content/research/epochs/README.md": "4a0b0da2defbf0c9eda87979ef50b024db97ee07d0322bf8360a1fd8778be83b",
+    "content/research/middle-bronze/README.md": "616a50b1e53a1b2f419fae62a09f8dbe967940fc90debf645ab9ff611b7b6889",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/models/longhouse_21m.glb (unmerged branch, read-only)": "48462a13ce6f276ccf87ac45a29e9b07a554e0b650a581f4135032b87da113af",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/build_all.sh (unmerged branch, read-only)": "8850505acadaa598e1871fa244e2a3cc887207d2bd7dedef94ad6bb76f749783",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/ebahouse_atlas.py (unmerged branch, read-only)": "75b34f927e142c04378582170bd1a81571e6e38866f8dceb0bc7c90b6b4218ce",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/ebahouse_geom.py (unmerged branch, read-only)": "752aa1bc65d7df6eae1bc8ebea91509959ce192f9fc20d29ab19fa5810e2812d",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/ebahouse_roof.py (unmerged branch, read-only)": "89367c7c432f08945f829e4441522acb45f60e290897c840f15f7d02c22a9a2a",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/gen_house.py (unmerged branch, read-only)": "22f73fd02de8014da6982d704e66343b29f1e7aec6b4ee7b8dea4b213da5d917",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/godot/check.gd (unmerged branch, read-only)": "483feebbfd2321e4add4235f91b6e3b06a41412a9d617c40396b4a26967200cd",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/godot/run_godot.sh (unmerged branch, read-only)": "9f16f5c14396ac9e06086e4f00567112e5d00da51c8c2935dbc12cd5d562cba6",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/godot/shot.gd (unmerged branch, read-only)": "a0c4866576deec8dd1eb818348ec06fdf54ae1b64a829e9ee8816580ef7c14e1",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/inspect_glb.py (unmerged branch, read-only)": "4106035beb1db11784ffea4bc7614ddd2447a6ff37ff8a195f8856a998507523",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/reopen_check.py (unmerged branch, read-only)": "dfd496c8c00d4669b76f9b51a5b66c002be1dce8c87c3f2d601620281f8f68f3",
+    "origin/art/eba-house-001-r001:art/returns/eba-batch1/EBA-HOUSE-001/r001/source/verify_reimport.py (unmerged branch, read-only)": "4333380cd2846351cc86533a0409437f6ec232c25faa22224a674bee98aaa6c9"
+  },
+  "parts_and_uncertainties": [
+    "E (Čáslav-Na Skále, MBA-S1 p. 94): foundation trenches; plan sizes 25 x 8, 12 x 5, 8 x 6 m; older long house with a rounded west wall and one central post row, mostly E-W; younger smaller houses NW-SE in a group; older houses up to 60 m apart.",
+    "E (comparators): hearth 50 x 60 cm (Meclov-Březí, MBA-S1 p. 94); white lime coat on daub (Radčice, MBA-S1 p. 93).",
+    "R: every height (eave rim c. 1.8 m, wall plate 2.12 m, ridge cap top 4.89 / 5.32 / 6.19 m for 12x5 / 8x6 / 25x8), 41 deg pitch, thatch 0.30 m, 0.5 m overhang, upright size and spacing in the trench (0.6-0.72 m measured), wattle-and-daub infill, door 0.9 x 1.7 m and its position, ridge-post positions in the small houses, hearth positions, interior anchors, oak timber.",
+    "R: the trench is shown only in trenchhouse_plan_set (0.4 m wide, slightly sunken strip); in the house GLBs uprights and wall infill continue to y = -0.12 m (set in the trench line) and the ground hides them.",
+    "F: households, furnishings, sleeping/storage/loom places, ruin debris layout.",
+    "Entrance side (R): no door position is recorded for the Čáslav plans; the brief puts the door in the +Z long wall towards the east end. With the demo yaw of -45 deg (NW-SE axis) that wall faces SW; a host yaw of +135 deg keeps the NW-SE axis and turns the door to the NE.",
+    "Character fixture: PERSON-001 r002 used as the 1.70 m scale stand-in (batch body rule: EBA-PERSON-001 is not merged; MBA-ADORN-001 not merged)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "deviations": [
+    "Additional nodes beyond the brief list: DoorLeaf (optional in the brief); PostMarks and Hearth in trenchhouse_plan_set; DaubHeaps in the ruin.",
+    "The ruin keeps only a reduced anchor set (entry, entry_inside, label_anchor, interior_center, hearth_spot, pitcluster_N, pitcluster_S); store/sleep/loom/roof_repair anchors are meaningless in a collapsed house.",
+    "trenchhouse_plan_set lays the three plans out side by side in one GLB (anchors origin_*), not one GLB per plan.",
+    "The small houses' ridge is carried by two internal posts plus king posts in the gable walls (brief R option); the long house uses the E central post row (6 posts at 3.5 m) plus the east gable king post.",
+    "EBA-HOUSE-001 is not merged; the chapter-comparison still reads its r001 longhouse_21m.glb from the unmerged branch origin/art/eba-house-001-r001, labelled as such."
+  ]
+}

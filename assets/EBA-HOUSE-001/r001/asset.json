@@ -1,0 +1,2704 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "EBA-HOUSE-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/eba-batch1/EBA-HOUSE-001.md (EBA batch 1 proposal)",
+  "author": "GitHub Copilot agent (assigned Opus 5.5 3D modeller role for EBA-HOUSE-001)",
+  "actual_agent_model": "claude-opus-5.5 (as assigned; self-reported)",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF exporter, re-import)",
+    "Godot 4.5.1 stable (gl_compatibility / OpenGL GPU renders, import probe)",
+    "Python 3.9 + numpy 1.26.4 (independent GLB inspector and contact checks)",
+    "Pillow 11.3 (variant sheet composition only)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation_note": "Long axis on X: west gable (hipped) at -X, east gable (gabled, entrance) at +X, south long wall at +Z (batch README convention). The host rotates houses to roughly E-W.",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "plan_dimensions_note": "Wall-post centre footprint measured on the exports: 21m house [21.018, 7.021] m, 16m house [16.016, 6.62] m (comparator sizes from EBA-S1 pp. 36-37; plan proportions E, everything else R). physical_dimensions_m stays null (no measured source for this hamlet).",
+  "models": [
+    {
+      "file": "models/longhouse_21m.glb",
+      "role": "Two-aisled post longhouse, wall footprint 21.0 x 7.0 m (Chudeřín size), ridge-post row, three-aisled western third, hipped west end with chamfered corners, gabled east end with door and porch; horizontal split-plank walls (default).",
+      "sha256": "48462a13ce6f276ccf87ac45a29e9b07a554e0b650a581f4135032b87da113af",
+      "bytes": 1495412,
+      "triangles": 5052,
+      "triangle_budget": 6500,
+      "budget_ok": true,
+      "godot_imported_triangles": 5052,
+      "vertices_exported": 8027,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE_earth",
+        "EBAHOUSE_wood",
+        "EBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 11,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_inner_west",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_E": 2,
+        "Floor": 32,
+        "Hearth": 238,
+        "Posts_inner_west": 112,
+        "Posts_ridge": 140,
+        "Posts_wall": 1240,
+        "Roof": 1244,
+        "RoofFrame_upper": 1168,
+        "Wallplates_ties": 144,
+        "Walls": 696
+      },
+      "export_bounds_m": {
+        "width": 23.3507,
+        "height": 6.1852,
+        "depth": 8.6014,
+        "min": [
+          -11.3007,
+          -0.1,
+          -4.3007
+        ],
+        "max": [
+          12.05,
+          6.0852,
+          4.3007
+        ]
+      },
+      "anchors": {
+        "annex_attach_S": {
+          "parent": "longhouse_21m",
+          "translation": [
+            0.0,
+            0.0,
+            3.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "east_part_center": {
+          "parent": "longhouse_21m",
+          "translation": [
+            3.5,
+            0.02,
+            1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry": {
+          "parent": "longhouse_21m",
+          "translation": [
+            11.3,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "longhouse_21m",
+          "translation": [
+            8.9,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "longhouse_21m",
+          "translation": [
+            5.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "longhouse_21m",
+          "translation": [
+            1.75,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "longhouse_21m",
+          "translation": [
+            0.0,
+            6.8,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "longhouse_21m",
+          "translation": [
+            8.7,
+            0.02,
+            2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -2.0,
+            0.0,
+            -7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "longhouse_21m",
+          "translation": [
+            5.0,
+            0.0,
+            7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -1.0,
+            2.8569,
+            3.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -8.8,
+            0.02,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -5.25,
+            0.02,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -8.8,
+            0.02,
+            -2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_4": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -5.25,
+            0.02,
+            -2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "longhouse_21m",
+          "translation": [
+            8.6,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "longhouse_21m",
+          "translation": [
+            6.2,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "longhouse_21m",
+          "translation": [
+            1.8,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -1.6,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "longhouse_21m",
+          "translation": [
+            6.2,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "store_spot_6": {
+          "parent": "longhouse_21m",
+          "translation": [
+            1.8,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "west_part_center": {
+          "parent": "longhouse_21m",
+          "translation": [
+            -7.0,
+            0.02,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/longhouse_16m.glb",
+      "role": "Same logic at 16.0 x 6.6 m (Postoloprty width); two-aisled throughout.",
+      "sha256": "a39420f17bd4c1b11513b9a3b2d8b4a7b51878a4e996c573d7f449091a1b1fd1",
+      "bytes": 1446256,
+      "triangles": 4180,
+      "triangle_budget": 5000,
+      "budget_ok": true,
+      "godot_imported_triangles": 4180,
+      "vertices_exported": 6677,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE_earth",
+        "EBAHOUSE_wood",
+        "EBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 10,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_E": 2,
+        "Floor": 32,
+        "Hearth": 238,
+        "Posts_ridge": 112,
+        "Posts_wall": 1032,
+        "Roof": 1016,
+        "RoofFrame_upper": 884,
+        "Wallplates_ties": 132,
+        "Walls": 696
+      },
+      "export_bounds_m": {
+        "width": 18.3507,
+        "height": 5.9996,
+        "depth": 8.2014,
+        "min": [
+          -8.8007,
+          -0.1,
+          -4.1007
+        ],
+        "max": [
+          9.55,
+          5.8996,
+          4.1007
+        ]
+      },
+      "anchors": {
+        "annex_attach_S": {
+          "parent": "longhouse_16m",
+          "translation": [
+            0.0,
+            0.0,
+            3.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "east_part_center": {
+          "parent": "longhouse_16m",
+          "translation": [
+            4.05,
+            0.02,
+            1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry": {
+          "parent": "longhouse_16m",
+          "translation": [
+            8.8,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "longhouse_16m",
+          "translation": [
+            6.4,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "longhouse_16m",
+          "translation": [
+            4.05,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "longhouse_16m",
+          "translation": [
+            0.55,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "longhouse_16m",
+          "translation": [
+            0.0,
+            6.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "longhouse_16m",
+          "translation": [
+            6.4,
+            0.02,
+            2.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -2.0,
+            0.0,
+            -7.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "longhouse_16m",
+          "translation": [
+            4.0,
+            0.0,
+            7.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -1.0,
+            2.8576,
+            3.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -6.5,
+            0.02,
+            2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -3.4,
+            0.02,
+            2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -6.5,
+            0.02,
+            -2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_4": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -3.4,
+            0.02,
+            -2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "longhouse_16m",
+          "translation": [
+            6.4,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "longhouse_16m",
+          "translation": [
+            4.0,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "longhouse_16m",
+          "translation": [
+            0.55,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -2.5,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "longhouse_16m",
+          "translation": [
+            4.0,
+            0.02,
+            2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "store_spot_6": {
+          "parent": "longhouse_16m",
+          "translation": [
+            0.55,
+            0.02,
+            2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "west_part_center": {
+          "parent": "longhouse_16m",
+          "translation": [
+            -5.3,
+            0.02,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/longhouse_21m_wattle.glb",
+      "role": "21 m house, wall variant: wattle panels with patchy, partly fallen daub (gable triangle daubed); same posts, frame and roof.",
+      "sha256": "e45c3d5f3173f8e9e42f3b6b121e264f47b643dfcb87083ec543335c1ded67ef",
+      "bytes": 1522152,
+      "triangles": 5668,
+      "triangle_budget": 6500,
+      "budget_ok": true,
+      "godot_imported_triangles": 5668,
+      "vertices_exported": 8699,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE_earth",
+        "EBAHOUSE_wood",
+        "EBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 11,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_inner_west",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_E": 2,
+        "Floor": 32,
+        "Hearth": 238,
+        "Posts_inner_west": 112,
+        "Posts_ridge": 140,
+        "Posts_wall": 1240,
+        "Roof": 1244,
+        "RoofFrame_upper": 1080,
+        "Wallplates_ties": 144,
+        "Walls": 1400
+      },
+      "export_bounds_m": {
+        "width": 23.3507,
+        "height": 6.1852,
+        "depth": 8.6014,
+        "min": [
+          -11.3007,
+          -0.1,
+          -4.3007
+        ],
+        "max": [
+          12.05,
+          6.0852,
+          4.3007
+        ]
+      },
+      "anchors": {
+        "annex_attach_S": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            0.0,
+            0.0,
+            3.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "east_part_center": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            3.5,
+            0.02,
+            1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            11.3,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            8.9,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            5.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            1.75,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            0.0,
+            6.8,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            8.7,
+            0.02,
+            2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -2.0,
+            0.0,
+            -7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            5.0,
+            0.0,
+            7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -1.0,
+            2.8569,
+            3.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -8.8,
+            0.02,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -5.25,
+            0.02,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -8.8,
+            0.02,
+            -2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_4": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -5.25,
+            0.02,
+            -2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            8.6,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            6.2,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            1.8,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -1.6,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            6.2,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "store_spot_6": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            1.8,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "west_part_center": {
+          "parent": "longhouse_21m_wattle",
+          "translation": [
+            -7.0,
+            0.02,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/longhouse_16m_wattle.glb",
+      "role": "16 m house, wattle + patchy daub wall variant.",
+      "sha256": "bd26329244316d41948172ac5e0ee21d231f852c35434152e455f4c73e4731b1",
+      "bytes": 1464632,
+      "triangles": 4616,
+      "triangle_budget": 5000,
+      "budget_ok": true,
+      "godot_imported_triangles": 4616,
+      "vertices_exported": 7121,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE_earth",
+        "EBAHOUSE_wood",
+        "EBAHOUSE_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 10,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_E": 2,
+        "Floor": 32,
+        "Hearth": 238,
+        "Posts_ridge": 112,
+        "Posts_wall": 1032,
+        "Roof": 1016,
+        "RoofFrame_upper": 796,
+        "Wallplates_ties": 132,
+        "Walls": 1220
+      },
+      "export_bounds_m": {
+        "width": 18.3507,
+        "height": 5.9996,
+        "depth": 8.2014,
+        "min": [
+          -8.8007,
+          -0.1,
+          -4.1007
+        ],
+        "max": [
+          9.55,
+          5.8996,
+          4.1007
+        ]
+      },
+      "anchors": {
+        "annex_attach_S": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            0.0,
+            0.0,
+            3.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "east_part_center": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            4.05,
+            0.02,
+            1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            8.8,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            6.4,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            4.05,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            0.55,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            0.0,
+            6.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            6.4,
+            0.02,
+            2.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -2.0,
+            0.0,
+            -7.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            4.0,
+            0.0,
+            7.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -1.0,
+            2.8576,
+            3.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -6.5,
+            0.02,
+            2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -3.4,
+            0.02,
+            2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -6.5,
+            0.02,
+            -2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_4": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -3.4,
+            0.02,
+            -2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            6.4,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            4.0,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            0.55,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -2.5,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            4.0,
+            0.02,
+            2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "store_spot_6": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            0.55,
+            0.02,
+            2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "west_part_center": {
+          "parent": "longhouse_16m_wattle",
+          "translation": [
+            -5.3,
+            0.02,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/longhouse_21m_roofoff.glb",
+      "role": "21 m plank house without the Roof and RoofFrame_upper nodes (walls end at eaves level).",
+      "sha256": "9077a41403a126701992b295acd61719570110229406758c7c54811b5cb5cbe9",
+      "bytes": 1371764,
+      "triangles": 2640,
+      "triangle_budget": 5500,
+      "budget_ok": true,
+      "godot_imported_triangles": 2640,
+      "vertices_exported": 4671,
+      "materials": 2,
+      "material_names": [
+        "EBAHOUSE_earth",
+        "EBAHOUSE_wood"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 9,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_inner_west",
+        "Posts_ridge",
+        "Posts_wall",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_E": 2,
+        "Floor": 32,
+        "Hearth": 238,
+        "Posts_inner_west": 112,
+        "Posts_ridge": 140,
+        "Posts_wall": 1240,
+        "Wallplates_ties": 144,
+        "Walls": 696
+      },
+      "export_bounds_m": {
+        "width": 22.457,
+        "height": 2.416,
+        "depth": 7.2404,
+        "min": [
+          -10.6202,
+          -0.1,
+          -3.6202
+        ],
+        "max": [
+          11.8368,
+          2.316,
+          3.6202
+        ]
+      },
+      "anchors": {
+        "annex_attach_S": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            3.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "east_part_center": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            3.5,
+            0.02,
+            1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            11.3,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            8.9,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            5.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            1.75,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            0.0,
+            6.8,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            8.7,
+            0.02,
+            2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -2.0,
+            0.0,
+            -7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            5.0,
+            0.0,
+            7.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -1.0,
+            2.8569,
+            3.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -8.8,
+            0.02,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -5.25,
+            0.02,
+            2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -8.8,
+            0.02,
+            -2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_4": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -5.25,
+            0.02,
+            -2.7
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            8.6,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            6.2,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            1.8,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -1.6,
+            0.02,
+            -3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            6.2,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "store_spot_6": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            1.8,
+            0.02,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "west_part_center": {
+          "parent": "longhouse_21m_roofoff",
+          "translation": [
+            -7.0,
+            0.02,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/longhouse_16m_roofoff.glb",
+      "role": "16 m plank house without Roof and RoofFrame_upper.",
+      "sha256": "83a0a85237e7c756c796841672445466f826724c279c2632ebe5d90824b3c4ee",
+      "bytes": 1347636,
+      "triangles": 2280,
+      "triangle_budget": 4200,
+      "budget_ok": true,
+      "godot_imported_triangles": 2280,
+      "vertices_exported": 4007,
+      "materials": 2,
+      "material_names": [
+        "EBAHOUSE_earth",
+        "EBAHOUSE_wood"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "Posts_ridge",
+        "Posts_wall",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 36,
+        "Door_E": 2,
+        "Floor": 32,
+        "Hearth": 238,
+        "Posts_ridge": 112,
+        "Posts_wall": 1032,
+        "Wallplates_ties": 132,
+        "Walls": 696
+      },
+      "export_bounds_m": {
+        "width": 17.4581,
+        "height": 2.416,
+        "depth": 6.8404,
+        "min": [
+          -8.1202,
+          -0.1,
+          -3.4202
+        ],
+        "max": [
+          9.3379,
+          2.316,
+          3.4202
+        ]
+      },
+      "anchors": {
+        "annex_attach_S": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            3.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "east_part_center": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            4.05,
+            0.02,
+            1.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "entry": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            8.8,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            6.4,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            4.05,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            0.55,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            0.0,
+            6.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            6.4,
+            0.02,
+            2.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "pitcluster_N": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -2.0,
+            0.0,
+            -7.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pitcluster_S": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            4.0,
+            0.0,
+            7.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -1.0,
+            2.8576,
+            3.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -6.5,
+            0.02,
+            2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -3.4,
+            0.02,
+            2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_3": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -6.5,
+            0.02,
+            -2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_4": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -3.4,
+            0.02,
+            -2.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            6.4,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            4.0,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_3": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            0.55,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_4": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -2.5,
+            0.02,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_5": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            4.0,
+            0.02,
+            2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "store_spot_6": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            0.55,
+            0.02,
+            2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "west_part_center": {
+          "parent": "longhouse_16m_roofoff",
+          "translation": [
+            -5.3,
+            0.02,
+            0.9
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/annex_leanto.glb",
+      "role": "Lean-to annex for the south long wall, c. 5.3 x 3.1 m: posts, board roof passing under the main 1.9 m eave, open front, west wattle hurdle. Origin = annex_attach_S of either house.",
+      "sha256": "5c32fcbede4b82fc36d516f161af92c87ddcb2214d67525108cbf649c0c3f341",
+      "bytes": 1228252,
+      "triangles": 412,
+      "triangle_budget": 1200,
+      "budget_ok": true,
+      "godot_imported_triangles": 412,
+      "vertices_exported": 798,
+      "materials": 1,
+      "material_names": [
+        "EBAHOUSE_wood"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "Annex_frame",
+        "Annex_posts",
+        "Annex_roof",
+        "Annex_side_W"
+      ],
+      "triangles_by_node": {
+        "Annex_frame": 96,
+        "Annex_posts": 100,
+        "Annex_roof": 132,
+        "Annex_side_W": 84
+      },
+      "export_bounds_m": {
+        "width": 5.3,
+        "height": 2.0184,
+        "depth": 3.0585,
+        "min": [
+          -2.65,
+          -0.1,
+          0.03
+        ],
+        "max": [
+          2.65,
+          1.9184,
+          3.0885
+        ]
+      },
+      "anchors": {
+        "annex_center": {
+          "parent": "annex_leanto",
+          "translation": [
+            0.3,
+            0.0,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "annex_front": {
+          "parent": "annex_leanto",
+          "translation": [
+            0.0,
+            0.0,
+            3.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "annex_store_1": {
+          "parent": "annex_leanto",
+          "translation": [
+            -1.6,
+            0.0,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "annex_store_2": {
+          "parent": "annex_leanto",
+          "translation": [
+            1.6,
+            0.0,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "attach_wall": {
+          "parent": "annex_leanto",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_material_names": [
+    "EBAHOUSE_earth",
+    "EBAHOUSE_thatch",
+    "EBAHOUSE_wood"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "ebahouse_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "af8563eeb019a82b27ed50b2651fc04541d923009577b457a38e3cabbd550644",
+      "note": "one procedural atlas shared by all three materials and all seven GLBs (embedded in each)"
+    }
+  ],
+  "kit_gltf_extensions": [],
+  "kit_double_sided_true": [],
+  "kit_alpha_modes": [
+    "OPAQUE"
+  ],
+  "budgets": {
+    "per_model": {
+      "models/longhouse_21m.glb": [
+        5052,
+        6500
+      ],
+      "models/longhouse_16m.glb": [
+        4180,
+        5000
+      ],
+      "models/longhouse_21m_wattle.glb": [
+        5668,
+        6500
+      ],
+      "models/longhouse_16m_wattle.glb": [
+        4616,
+        5000
+      ],
+      "models/longhouse_21m_roofoff.glb": [
+        2640,
+        5500
+      ],
+      "models/longhouse_16m_roofoff.glb": [
+        2280,
+        4200
+      ],
+      "models/annex_leanto.glb": [
+        412,
+        1200
+      ]
+    },
+    "state_totals_triangles": {
+      "16m_full_plus_annex": 4592,
+      "16m_wattle_plus_annex": 5028,
+      "21m_full_plus_annex": 5464,
+      "21m_wattle_plus_annex": 6080
+    },
+    "all_seven_models_once_triangles": 24848,
+    "repeat_demo": {
+      "layout": "3 houses 30 m apart (z = -30, 0, +30), E-W: longhouse_21m, longhouse_21m + annex_leanto, longhouse_16m",
+      "parser_sum_triangles": 14696,
+      "godot_instantiated": {
+        "albedo_texture_sizes": [
+          "1024x1024"
+        ],
+        "materials": [
+          "EBAHOUSE_earth",
+          "EBAHOUSE_wood",
+          "EBAHOUSE_thatch"
+        ],
+        "triangles": 14696,
+        "visible_meshes": 36
+      }
+    }
+  },
+  "reference_ids": [
+    "EBA-S1 pp. 34, 36-38, 41",
+    "EBA-S3 pp. 100-101",
+    "EB03 (Benzingerode post-marking; plan logic only)"
+  ],
+  "fixture_hashes": {
+    "art/briefs/eba-batch1/EBA-HOUSE-001.md": "1299ac1d61ccab035e222cdbb087f57ccdcc9a3d4182423affa6b549c945a9f1",
+    "art/briefs/eba-batch1/README.md": "dc5ae3e3f1fd047d113277e6ea1116f0073757a017ab94e64520f0627404afce",
+    "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/asset.json": "92eee8ad1f10cfd570016f542479211e0e7816b8da87297bcc9fc58d1786b2c4",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_base.glb": "2e12bf68e61480642433a85b1d4c949f23b7207032adbb00fcef2cbcef631de2",
+    "content/research/eba/README.md": "95d4eb80cdf03519924507dcdf3b69abed36ed9fef5f8f128aed51e60a48a1c5",
+    "content/research/eba/references/CREDITS.md": "b3c943329fd5f3a066af8dc781e26c345d42c8e97f33b0df345ab871f5b6eae4",
+    "content/research/eba/references/EB03-benzingerode-longhouse-post-plan.jpg": "a94922685f8e38cf254cf2a7a1d070d2b36ab9ea68bcb27a096b3f609f0e1ac4",
+    "content/research/eba/references/EBAregistry.json": "f449535eecae2545b52fa9695e4ececae6f7389b47013768039c583ce39e0713",
+    "content/research/epochs/README.md": "4a0b0da2defbf0c9eda87979ef50b024db97ee07d0322bf8360a1fd8778be83b",
+    "origin/art/neo-house-001-r001:art/returns/neolithic-batch1/NEO-HOUSE-001/r001/models/longhouse_3part.glb (unmerged branch, comparison still only)": "50e516f3bf2b92c62843bb351246f671c436dec6e5f890482ad0ddfcd47fa46d"
+  },
+  "parts_and_uncertainties": [
+    "E (comparators): plan sizes 21 x 7 m (Chudeřín) and 6.6 m width (Postoloprty house 10); densely set wall posts; central post row; rounded/chamfered west corners; east-end closure not recognisable (EBA-S1 pp. 36-37).",
+    "E/R (authors): central row read as ridge posts; two-aisled with a three-aisled western third (Březno 100/64); west hip from two west-gable posts; long-wall annexes as a 'farmstead' (EBA-S1 p. 37; EBA-S3 p. 100).",
+    "R: every height (eave 1.9 m, ridge c. 6.0 / 5.9 m, walls 2.15 m), 42 deg pitch, thatch 0.30 m, 0.6 m overhang, plank and wattle infill, door 1.0 x 1.8 m in the east gable, porch, hearth position, inner post positions (z = +-1.95 m), annex covering and size, all anchors.",
+    "R: plank wall and wattle-with-patchy-daub variants follow EBA-S3 pp. 100-101 (little daub, no loam pits; plank/groove wall possible).",
+    "F: household use, furnishings, sleeping/storage/loom places.",
+    "Annex: to pass under the 1.9 m main eave its board roof is pitched 7 deg; front beam underside 1.39 m (stoop to enter; storage lean-to, function R).",
+    "Character fixture: PERSON-001 r002 used as a 1.70 m stand-in (EBA-PERSON-001 not merged; no art/eba-person-001-r001 ref available when this job ran)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "deviations": [
+    "longhouse_16m has no Posts_inner_west node (brief: two-aisled throughout).",
+    "Additional nodes beyond the brief list: DoorLeaf (optional in the brief), Hearth stones and ash bed in node Hearth; porch posts in Posts_wall, porch beam in Wallplates_ties, porch rafters in RoofFrame_upper, porch thatch in Roof.",
+    "Wall-post centres c. 0.75 m on the long walls (0.75-0.76 m measured), 0.52-0.53 m on the chamfers and 0.72-0.73 m on the gables; all within the E 0.5-1.0 m range.",
+    "Annex front clearance is below person height (see parts_and_uncertainties); annex_leanto has its own 5 anchors (attach_wall, annex_center, annex_store_1/2, annex_front).",
+    "NEO-HOUSE-001 is not merged; the chapter-comparison still uses its r001 GLB read from the unmerged branch origin/art/neo-house-001-r001, labelled as such."
+  ]
+}

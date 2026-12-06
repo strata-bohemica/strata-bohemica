@@ -1,0 +1,3288 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ROM-HOUSE-002",
+ "revision": "r001",
+ "brief": "art/briefs/roman-period-batch1/ROM-HOUSE-002.md r001 + art/briefs/roman-period-batch1/README.md shared rules; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (procedural Blender generator written for this job)",
+ "actual_agent_model": "GitHub Copilot CLI session reporting model claude-opus-5.5 (Claude Opus 5.5); not independently verifiable from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator source/gen_house.py, glTF export, clean-scene re-import source/verify_reimport.py)",
+  "Python 3 + numpy + Pillow (atlas source/gen_atlas.py), numpy/scipy (independent GLB parser source/inspect_glb.py, source/headroom_raycast.py, source/contact_check.py)",
+  "4.5.1-stable (official) (headless import + probe source/godot/check.gd; GPU viewport captures source/godot/shot.gd, Compatibility renderer over OpenGL)",
+  "ffmpeg (state sequence GIF/MP4)",
+  "macOS, Apple M1 Pro"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "floor centre on the terrain line (y = 0) for every model; long axis on X (west -X, east +X); door in the south (+Z) long wall; root nodes carry no TRS",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "design_plan_sizes_m": {
+  "house_600x500": [
+   6.0,
+   5.0
+  ],
+  "house_560x500": [
+   5.6,
+   5.0
+  ],
+  "byrehouse_1400x500_option": [
+   14.0,
+   5.0
+  ]
+ },
+ "physical_dimensions_note": "null per batch rule (composite reconstruction). Design plan sizes are wall-post outer faces. 28-30 m2 scale is E for Jenisuv Ujezd stage A (ROM-S1 p. 51); its use for stage B2 near Kolin is R (open question 1). Wall height, post spacing, roof pitch/ridge, door, bench and hearth are R. 14 x 5 m option is the Gerolzhofen comparator size (ROM-S1 pp. 48-49).",
+ "labels": {
+  "house": "Post-built house — reconstruction; Bohemian plans are rare",
+  "byrehouse_option": "Byre-house — comparator from the Main region; not found in Bohemia"
+ },
+ "default_layout": {
+  "uses": [
+   "models/house_600x500.glb",
+   "models/house_560x500.glb",
+   "models/house_600x500_roofoff.glb",
+   "models/house_states.glb"
+  ],
+  "never_uses": [
+   "models/byrehouse_1400x500_option.glb",
+   "models/byrehouse_option_roofoff.glb"
+  ]
+ },
+ "models": [
+  {
+   "file": "models/house_600x500.glb",
+   "role": "Default dwelling. 6.0 x 5.0 m (outer faces of the wall posts, 30 m2), single room. 5 x 5 wall-post grid dia 0.20 at 1.45/1.2 m, wattle-and-daub walls 1.6 m, wall plates top 1.76 m, two ridge posts on the long axis (x +/-1.45), ridge 4.6 m (thatch top), straw-thatch saddle roof 41.1 deg, eaves 1.5 m, open-gable wattle infill with smoke gap; central clay hearth disc dia 0.90 with kerb; raised sleeping bench (planks on posts, straw pads) along the north wall; shelf board on the west wall; plank door in the south wall near the east end, open 80 deg inward.",
+   "label": "Post-built house — reconstruction; Bohemian plans are rare",
+   "sha256": "2918e4c521b55f55593992f92756df0055b6f70f8542178dafecd1bc012fbba7",
+   "bytes": 763068,
+   "triangles": 2840,
+   "triangle_budget": 4500,
+   "godot_imported_triangles": 2840,
+   "triangles_per_node": {
+    "Bench": 332,
+    "Door": 36,
+    "Floor": 34,
+    "Hearth": 158,
+    "Posts_ridge": 56,
+    "Posts_wall": 496,
+    "Rafters": 432,
+    "Ridge": 28,
+    "Roof": 776,
+    "Shelf": 36,
+    "Wallplates": 48,
+    "Walls": 408
+   },
+   "vertices_exported": 4490,
+   "materials": 4,
+   "material_names": [
+    "M_Timber",
+    "M_Thatch",
+    "M_Earth",
+    "M_Daub"
+   ],
+   "textures": [
+    {
+     "name": "rom_house2_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.74,
+    "height": 4.6,
+    "depth": 5.9426,
+    "min": [
+     -3.37,
+     0.0,
+     -2.9713
+    ],
+    "max": [
+     3.37,
+     4.6,
+     2.9713
+    ]
+   },
+   "anchors": {
+    "bench_seat_1": {
+     "translation": [
+      -1.85333,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "bench_seat_2": {
+     "translation": [
+      0.0,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "bench_seat_3": {
+     "translation": [
+      1.85333,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "cook_spot": {
+     "translation": [
+      0.55,
+      0.02,
+      0.62
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.9349,
+      0.0,
+      0.35491
+     ],
+     "yaw_deg_about_plusY": -138.424,
+     "forward_plusZ": [
+      -0.6636,
+      0.0,
+      -0.7481
+     ],
+     "parent": "house_600x500"
+    },
+    "entry": {
+     "translation": [
+      2.175,
+      0.0,
+      3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "entry_inside": {
+     "translation": [
+      2.175,
+      0.02,
+      1.65
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "hearth_center": {
+     "translation": [
+      0.0,
+      0.035,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "hearth_spot": {
+     "translation": [
+      -0.85,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "interior_center": {
+     "translation": [
+      0.0,
+      0.02,
+      1.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "loom_spot": {
+     "translation": [
+      -0.55,
+      0.02,
+      2.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "quern_spot": {
+     "translation": [
+      1.025,
+      0.02,
+      1.65
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_600x500"
+    },
+    "roof_repair_point": {
+     "translation": [
+      -1.45,
+      3.10268,
+      1.63423
+     ],
+     "rotation_xyzw": [
+      0.3513,
+      0.0,
+      0.0,
+      0.93626
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      -0.6578,
+      0.7532
+     ],
+     "parent": "house_600x500"
+    },
+    "sleep_spot_1": {
+     "translation": [
+      -1.85333,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "sleep_spot_2": {
+     "translation": [
+      0.0,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "sleep_spot_3": {
+     "translation": [
+      1.85333,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "store_spot_1": {
+     "translation": [
+      -2.45,
+      0.02,
+      -0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "store_spot_2": {
+     "translation": [
+      -2.45,
+      0.02,
+      0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "store_spot_3": {
+     "translation": [
+      -2.45,
+      0.02,
+      1.45
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    },
+    "store_spot_4": {
+     "translation": [
+      -1.9,
+      0.02,
+      1.95
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "root_node": [
+    "house_600x500"
+   ],
+   "wall_footprint_m": {
+    "width_x": 6.0031,
+    "depth_z": 5.0034,
+    "target": [
+     6.0,
+     5.0
+    ],
+    "error": [
+     0.0031,
+     0.0034
+    ],
+    "within_0_05": true,
+    "godot_aabb_size": [
+     6.0031,
+     1.76,
+     5.0034
+    ]
+   },
+   "triangle_budget_ok": true,
+   "hearth_bounds_centre_xz": [
+    0.0195,
+    -0.011
+   ],
+   "hearth_disc_diameter_m": 0.9
+  },
+  {
+   "file": "models/house_600x500_roofoff.glb",
+   "role": "Same plan, interior and anchors without Roof and Rafters; Wallplates, Ridge and Posts_ridge kept (brief).",
+   "label": "Post-built house — reconstruction; Bohemian plans are rare",
+   "sha256": "8bec62ba7b1f2a6e71ee30bec3fc9e13c20909de4876f1452b4c39c17872b2b5",
+   "bytes": 696560,
+   "triangles": 1632,
+   "triangle_budget": 3200,
+   "godot_imported_triangles": 1632,
+   "triangles_per_node": {
+    "Bench": 332,
+    "Door": 36,
+    "Floor": 34,
+    "Hearth": 158,
+    "Posts_ridge": 56,
+    "Posts_wall": 496,
+    "Ridge": 28,
+    "Shelf": 36,
+    "Wallplates": 48,
+    "Walls": 408
+   },
+   "vertices_exported": 2710,
+   "materials": 4,
+   "material_names": [
+    "M_Timber",
+    "M_Thatch",
+    "M_Earth",
+    "M_Daub"
+   ],
+   "textures": [
+    {
+     "name": "rom_house2_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.24,
+    "height": 3.8505,
+    "depth": 5.0034,
+    "min": [
+     -3.12,
+     0.0,
+     -2.5015
+    ],
+    "max": [
+     3.12,
+     3.8505,
+     2.5019
+    ]
+   },
+   "anchors": {
+    "bench_seat_1": {
+     "translation": [
+      -1.85333,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "bench_seat_2": {
+     "translation": [
+      0.0,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "bench_seat_3": {
+     "translation": [
+      1.85333,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "cook_spot": {
+     "translation": [
+      0.55,
+      0.02,
+      0.62
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.9349,
+      0.0,
+      0.35491
+     ],
+     "yaw_deg_about_plusY": -138.424,
+     "forward_plusZ": [
+      -0.6636,
+      0.0,
+      -0.7481
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "entry": {
+     "translation": [
+      2.175,
+      0.0,
+      3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "entry_inside": {
+     "translation": [
+      2.175,
+      0.02,
+      1.65
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "hearth_center": {
+     "translation": [
+      0.0,
+      0.035,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "hearth_spot": {
+     "translation": [
+      -0.85,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "interior_center": {
+     "translation": [
+      0.0,
+      0.02,
+      1.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "loom_spot": {
+     "translation": [
+      -0.55,
+      0.02,
+      2.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "quern_spot": {
+     "translation": [
+      1.025,
+      0.02,
+      1.65
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "roof_repair_point": {
+     "translation": [
+      -1.45,
+      3.10268,
+      1.63423
+     ],
+     "rotation_xyzw": [
+      0.3513,
+      0.0,
+      0.0,
+      0.93626
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      -0.6578,
+      0.7532
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "sleep_spot_1": {
+     "translation": [
+      -1.85333,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "sleep_spot_2": {
+     "translation": [
+      0.0,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "sleep_spot_3": {
+     "translation": [
+      1.85333,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "store_spot_1": {
+     "translation": [
+      -2.45,
+      0.02,
+      -0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "store_spot_2": {
+     "translation": [
+      -2.45,
+      0.02,
+      0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "store_spot_3": {
+     "translation": [
+      -2.45,
+      0.02,
+      1.45
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    },
+    "store_spot_4": {
+     "translation": [
+      -1.9,
+      0.02,
+      1.95
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_600x500_roofoff"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "root_node": [
+    "house_600x500_roofoff"
+   ],
+   "wall_footprint_m": {
+    "width_x": 6.0031,
+    "depth_z": 5.0034,
+    "target": [
+     6.0,
+     5.0
+    ],
+    "error": [
+     0.0031,
+     0.0034
+    ],
+    "within_0_05": true,
+    "godot_aabb_size": [
+     6.0031,
+     1.76,
+     5.0034
+    ]
+   },
+   "triangle_budget_ok": true,
+   "hearth_bounds_centre_xz": [
+    0.0195,
+    -0.011
+   ],
+   "hearth_disc_diameter_m": 0.9
+  },
+  {
+   "file": "models/house_560x500.glb",
+   "role": "Twin 5.6 x 5.0 m (28 m2) with mirrored door (south wall near the WEST end); otherwise the same construction and anchor set.",
+   "label": "Post-built house — reconstruction; Bohemian plans are rare",
+   "sha256": "0bbb7903ba10641c4378845f858c4f77d171517d75533a966f74d0a3ad7cbffc",
+   "bytes": 760052,
+   "triangles": 2780,
+   "triangle_budget": 4500,
+   "godot_imported_triangles": 2780,
+   "triangles_per_node": {
+    "Bench": 332,
+    "Door": 36,
+    "Floor": 34,
+    "Hearth": 158,
+    "Posts_ridge": 56,
+    "Posts_wall": 496,
+    "Rafters": 432,
+    "Ridge": 28,
+    "Roof": 716,
+    "Shelf": 36,
+    "Wallplates": 48,
+    "Walls": 408
+   },
+   "vertices_exported": 4408,
+   "materials": 4,
+   "material_names": [
+    "M_Timber",
+    "M_Thatch",
+    "M_Earth",
+    "M_Daub"
+   ],
+   "textures": [
+    {
+     "name": "rom_house2_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 6.34,
+    "height": 4.6,
+    "depth": 5.9426,
+    "min": [
+     -3.17,
+     0.0,
+     -2.9713
+    ],
+    "max": [
+     3.17,
+     4.6,
+     2.9713
+    ]
+   },
+   "anchors": {
+    "bench_seat_1": {
+     "translation": [
+      -1.72,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "bench_seat_2": {
+     "translation": [
+      0.0,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "bench_seat_3": {
+     "translation": [
+      1.72,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "cook_spot": {
+     "translation": [
+      -0.55,
+      0.02,
+      0.62
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.9349,
+      0.0,
+      0.35491
+     ],
+     "yaw_deg_about_plusY": 138.424,
+     "forward_plusZ": [
+      0.6636,
+      0.0,
+      -0.7481
+     ],
+     "parent": "house_560x500"
+    },
+    "entry": {
+     "translation": [
+      -2.025,
+      0.0,
+      3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "entry_inside": {
+     "translation": [
+      -2.025,
+      0.02,
+      1.65
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "hearth_center": {
+     "translation": [
+      0.0,
+      0.035,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "hearth_spot": {
+     "translation": [
+      0.85,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "forward_plusZ": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "interior_center": {
+     "translation": [
+      0.0,
+      0.02,
+      1.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "loom_spot": {
+     "translation": [
+      0.55,
+      0.02,
+      2.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "quern_spot": {
+     "translation": [
+      -0.875,
+      0.02,
+      1.65
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_560x500"
+    },
+    "roof_repair_point": {
+     "translation": [
+      1.45,
+      3.10268,
+      1.63423
+     ],
+     "rotation_xyzw": [
+      0.3513,
+      0.0,
+      0.0,
+      0.93626
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      -0.6578,
+      0.7532
+     ],
+     "parent": "house_560x500"
+    },
+    "sleep_spot_1": {
+     "translation": [
+      -1.72,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "sleep_spot_2": {
+     "translation": [
+      0.0,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "sleep_spot_3": {
+     "translation": [
+      1.72,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "store_spot_1": {
+     "translation": [
+      2.25,
+      0.02,
+      -0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "forward_plusZ": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "store_spot_2": {
+     "translation": [
+      2.25,
+      0.02,
+      0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "forward_plusZ": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "store_spot_3": {
+     "translation": [
+      2.25,
+      0.02,
+      1.45
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "forward_plusZ": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    },
+    "store_spot_4": {
+     "translation": [
+      1.7,
+      0.02,
+      1.95
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": -90.0,
+     "forward_plusZ": [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "house_560x500"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "root_node": [
+    "house_560x500"
+   ],
+   "wall_footprint_m": {
+    "width_x": 5.6031,
+    "depth_z": 5.0034,
+    "target": [
+     5.6,
+     5.0
+    ],
+    "error": [
+     0.0031,
+     0.0034
+    ],
+    "within_0_05": true,
+    "godot_aabb_size": [
+     5.6031,
+     1.76,
+     5.0034
+    ]
+   },
+   "triangle_budget_ok": true,
+   "hearth_bounds_centre_xz": [
+    -0.0195,
+    -0.011
+   ],
+   "hearth_disc_diameter_m": 0.9
+  },
+  {
+   "file": "models/house_states.glb",
+   "role": "Three mutually exclusive state groups (show exactly one): State_Build (posts, plates, ridge, rafters, half the wattle panels, sails, oak ladder, daub-mixing heap, thatch bundle heap), State_Abandoned (sagging holed roof, daub fallen from three bays, door down, debris), State_Demolished (post stumps, pulled timbers, central daub heap = source for ROM-PIT-001 Filled_Daub, hearth remains).",
+   "label": "Post-built house — reconstruction; Bohemian plans are rare",
+   "sha256": "58e32ff904b22f872a62902fb2edffc837f8bd0ea38ce3735c31bcfd8c23763f",
+   "bytes": 918660,
+   "triangles": 6242,
+   "triangle_budget": "per state <= 4000",
+   "godot_imported_triangles": 6242,
+   "triangles_per_node": {
+    "Aband_Bench": 296,
+    "Aband_Debris": 318,
+    "Aband_Floor": 222,
+    "Aband_Hearth": 158,
+    "Aband_Posts_ridge": 56,
+    "Aband_Posts_wall": 496,
+    "Aband_Rafters": 412,
+    "Aband_Ridge": 140,
+    "Aband_Roof": 724,
+    "Aband_Wallplates": 48,
+    "Aband_Walls": 444,
+    "Build_Floor": 34,
+    "Build_Posts_ridge": 56,
+    "Build_Posts_wall": 496,
+    "Build_Rafters": 432,
+    "Build_Ridge": 28,
+    "Build_Site": 292,
+    "Build_Wallplates": 48,
+    "Build_Walls": 240,
+    "Demol_DaubHeap": 574,
+    "Demol_Floor": 34,
+    "Demol_HearthRemains": 158,
+    "Demol_Stumps": 448,
+    "Demol_Timbers": 88
+   },
+   "vertices_exported": 8519,
+   "materials": 4,
+   "material_names": [
+    "M_Timber",
+    "M_Daub",
+    "M_Thatch",
+    "M_Earth"
+   ],
+   "textures": [
+    {
+     "name": "rom_house2_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 7.5268,
+    "height": 4.6151,
+    "depth": 8.0171,
+    "min": [
+     -3.9065,
+     -0.0151,
+     -3.8291
+    ],
+    "max": [
+     3.6203,
+     4.6,
+     4.1879
+    ]
+   },
+   "anchors": {
+    "State_Abandoned": {
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_states"
+    },
+    "State_Build": {
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_states"
+    },
+    "State_Demolished": {
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_states"
+    },
+    "daub_heap_top": {
+     "translation": [
+      0.3,
+      0.64,
+      -0.4
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_states"
+    },
+    "debris_take_spot": {
+     "translation": [
+      0.3,
+      0.02,
+      1.3
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_states"
+    },
+    "entry": {
+     "translation": [
+      2.175,
+      0.0,
+      3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_states"
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "house_states"
+    },
+    "ladder_foot": {
+     "translation": [
+      0.2,
+      0.0,
+      3.45
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "house_states"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "root_node": [
+    "house_states"
+   ],
+   "states": {
+    "State_Abandoned": {
+     "triangles": 3314,
+     "budget": 4000,
+     "budget_ok": true,
+     "godot_triangles": 3314
+    },
+    "State_Build": {
+     "triangles": 1626,
+     "budget": 4000,
+     "budget_ok": true,
+     "godot_triangles": 1626
+    },
+    "State_Demolished": {
+     "triangles": 1302,
+     "budget": 4000,
+     "budget_ok": true,
+     "godot_triangles": 1302
+    }
+   },
+   "states_mutually_exclusive": "yes: the host shows exactly one State_* node (all three are visible by default in the GLB)",
+   "min_y_note": "export min y -0.0151 is the bedded foot of the leaning oak ladder poles in State_Build/Build_Site (tilted pole end cap)"
+  },
+  {
+   "file": "models/byrehouse_1400x500_option.glb",
+   "role": "OPTION, OFF BY DEFAULT, separate file not referenced by the default layout. 14.0 x 5.0 m three-aisled house (Gerolzhofen comparator): two rows of aisle posts (z +/-1.0), living end with hearth at -X, cross-passage x 0..1.38 with Door_N and Door_S, stall end at +X with four stalls (hurdle partitions, mangers at the long walls, straw litter), fodder heap in the east bay. Label: Byre-house — comparator from the Main region; not found in Bohemia",
+   "label": "Byre-house — comparator from the Main region; not found in Bohemia",
+   "sha256": "80fffe213535371486809cff766d7851545a8fb9f25e6d4eac4f9aa38995503c",
+   "bytes": 916064,
+   "triangles": 5560,
+   "triangle_budget": 7000,
+   "godot_imported_triangles": 5560,
+   "triangles_per_node": {
+    "Bench": 384,
+    "CrossPassage": 80,
+    "Door_N": 36,
+    "Door_S": 36,
+    "Floor": 80,
+    "Fodder": 94,
+    "Hearth": 158,
+    "Posts_aisle": 280,
+    "Posts_wall": 880,
+    "Purlins": 56,
+    "Rafters": 912,
+    "Ridge": 20,
+    "Roof": 1580,
+    "Shelf": 36,
+    "Stalls": 160,
+    "Wallplates": 48,
+    "Walls": 720
+   },
+   "vertices_exported": 8595,
+   "materials": 4,
+   "material_names": [
+    "M_Timber",
+    "M_Thatch",
+    "M_Earth",
+    "M_Daub"
+   ],
+   "textures": [
+    {
+     "name": "rom_house2_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.74,
+    "height": 4.6,
+    "depth": 5.9426,
+    "min": [
+     -7.37,
+     0.0,
+     -2.9713
+    ],
+    "max": [
+     7.37,
+     4.6,
+     2.9713
+    ]
+   },
+   "anchors": {
+    "bench_seat_1": {
+     "translation": [
+      -5.67,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "bench_seat_2": {
+     "translation": [
+      -3.45,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "bench_seat_3": {
+     "translation": [
+      -1.23,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "cook_spot": {
+     "translation": [
+      -2.9,
+      0.02,
+      0.62
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.9349,
+      0.0,
+      0.35491
+     ],
+     "yaw_deg_about_plusY": -138.424,
+     "forward_plusZ": [
+      -0.6636,
+      0.0,
+      -0.7481
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "entry": {
+     "translation": [
+      0.69,
+      0.0,
+      3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "entry_inside": {
+     "translation": [
+      0.69,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "entry_north": {
+     "translation": [
+      0.69,
+      0.0,
+      -3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "feed_spot": {
+     "translation": [
+      5.33,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "hearth_center": {
+     "translation": [
+      -3.45,
+      0.035,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "hearth_spot": {
+     "translation": [
+      -4.3,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "interior_center": {
+     "translation": [
+      -3.45,
+      0.02,
+      1.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "loom_spot": {
+     "translation": [
+      -1.85,
+      0.02,
+      2.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "muck_spot": {
+     "translation": [
+      2.76,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "quern_spot": {
+     "translation": [
+      -0.9,
+      0.02,
+      1.6
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "roof_repair_point": {
+     "translation": [
+      -3.0,
+      3.10268,
+      1.63423
+     ],
+     "rotation_xyzw": [
+      0.3513,
+      0.0,
+      0.0,
+      0.93626
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      -0.6578,
+      0.7532
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "sleep_spot_1": {
+     "translation": [
+      -5.67,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "sleep_spot_2": {
+     "translation": [
+      -3.45,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "sleep_spot_3": {
+     "translation": [
+      -1.23,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "stall_1": {
+     "translation": [
+      2.07,
+      0.02,
+      1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "stall_2": {
+     "translation": [
+      3.45,
+      0.02,
+      1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "stall_3": {
+     "translation": [
+      2.07,
+      0.02,
+      -1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "stall_4": {
+     "translation": [
+      3.45,
+      0.02,
+      -1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "store_spot_1": {
+     "translation": [
+      -6.45,
+      0.02,
+      -0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "store_spot_2": {
+     "translation": [
+      -6.45,
+      0.02,
+      0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "store_spot_3": {
+     "translation": [
+      -6.45,
+      0.02,
+      1.45
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    },
+    "store_spot_4": {
+     "translation": [
+      -5.9,
+      0.02,
+      1.95
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_1400x500_option"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "root_node": [
+    "byrehouse_1400x500_option"
+   ],
+   "wall_footprint_m": {
+    "width_x": 14.0029,
+    "depth_z": 5.0037,
+    "target": [
+     14.0,
+     5.0
+    ],
+    "error": [
+     0.0029,
+     0.0037
+    ],
+    "within_0_05": true,
+    "godot_aabb_size": [
+     14.0029,
+     1.76,
+     5.0037
+    ]
+   },
+   "triangle_budget_ok": true,
+   "hearth_bounds_centre_xz": [
+    -3.4305,
+    -0.011
+   ],
+   "hearth_disc_diameter_m": 0.9,
+   "default_off": true,
+   "option_note": "Foreign comparator (Main region). Must never appear in default scenes or learning text as Bohemian."
+  },
+  {
+   "file": "models/byrehouse_option_roofoff.glb",
+   "role": "Roof-off of the option (no Roof, Rafters); Wallplates, Ridge, Purlins and posts kept. Same label and default_off.",
+   "label": "Byre-house — comparator from the Main region; not found in Bohemia",
+   "sha256": "c7615665261ac8e20d4b324a4dd4a145d0a1c308ebeb91041c307fc7c2fc8854",
+   "bytes": 780948,
+   "triangles": 3068,
+   "triangle_budget": 5000,
+   "godot_imported_triangles": 3068,
+   "triangles_per_node": {
+    "Bench": 384,
+    "CrossPassage": 80,
+    "Door_N": 36,
+    "Door_S": 36,
+    "Floor": 80,
+    "Fodder": 94,
+    "Hearth": 158,
+    "Posts_aisle": 280,
+    "Posts_wall": 880,
+    "Purlins": 56,
+    "Ridge": 20,
+    "Shelf": 36,
+    "Stalls": 160,
+    "Wallplates": 48,
+    "Walls": 720
+   },
+   "vertices_exported": 4913,
+   "materials": 4,
+   "material_names": [
+    "M_Timber",
+    "M_Thatch",
+    "M_Earth",
+    "M_Daub"
+   ],
+   "textures": [
+    {
+     "name": "rom_house2_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 14.24,
+    "height": 3.8558,
+    "depth": 5.0037,
+    "min": [
+     -7.12,
+     0.0,
+     -2.5019
+    ],
+    "max": [
+     7.12,
+     3.8558,
+     2.5018
+    ]
+   },
+   "anchors": {
+    "bench_seat_1": {
+     "translation": [
+      -5.67,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "bench_seat_2": {
+     "translation": [
+      -3.45,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "bench_seat_3": {
+     "translation": [
+      -1.23,
+      0.48,
+      -1.715
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "cook_spot": {
+     "translation": [
+      -2.9,
+      0.02,
+      0.62
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -0.9349,
+      0.0,
+      0.35491
+     ],
+     "yaw_deg_about_plusY": -138.424,
+     "forward_plusZ": [
+      -0.6636,
+      0.0,
+      -0.7481
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "entry": {
+     "translation": [
+      0.69,
+      0.0,
+      3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "entry_inside": {
+     "translation": [
+      0.69,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "entry_north": {
+     "translation": [
+      0.69,
+      0.0,
+      -3.25
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "feed_spot": {
+     "translation": [
+      5.33,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "hearth_center": {
+     "translation": [
+      -3.45,
+      0.035,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "hearth_spot": {
+     "translation": [
+      -4.3,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "interior_center": {
+     "translation": [
+      -3.45,
+      0.02,
+      1.15
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "loom_spot": {
+     "translation": [
+      -1.85,
+      0.02,
+      2.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "muck_spot": {
+     "translation": [
+      2.76,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "quern_spot": {
+     "translation": [
+      -0.9,
+      0.02,
+      1.6
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "roof_repair_point": {
+     "translation": [
+      -3.0,
+      3.10268,
+      1.63423
+     ],
+     "rotation_xyzw": [
+      0.3513,
+      0.0,
+      0.0,
+      0.93626
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      -0.6578,
+      0.7532
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "sleep_spot_1": {
+     "translation": [
+      -5.67,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "sleep_spot_2": {
+     "translation": [
+      -3.45,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "sleep_spot_3": {
+     "translation": [
+      -1.23,
+      0.48,
+      -1.895
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "stall_1": {
+     "translation": [
+      2.07,
+      0.02,
+      1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "stall_2": {
+     "translation": [
+      3.45,
+      0.02,
+      1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "yaw_deg_about_plusY": 0.0,
+     "forward_plusZ": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "stall_3": {
+     "translation": [
+      2.07,
+      0.02,
+      -1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "stall_4": {
+     "translation": [
+      3.45,
+      0.02,
+      -1.08
+     ],
+     "rotation_xyzw": [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -180.0,
+     "forward_plusZ": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "store_spot_1": {
+     "translation": [
+      -6.45,
+      0.02,
+      -0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "store_spot_2": {
+     "translation": [
+      -6.45,
+      0.02,
+      0.55
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "store_spot_3": {
+     "translation": [
+      -6.45,
+      0.02,
+      1.45
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    },
+    "store_spot_4": {
+     "translation": [
+      -5.9,
+      0.02,
+      1.95
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.70711,
+      0.0,
+      0.70711
+     ],
+     "yaw_deg_about_plusY": 90.0,
+     "forward_plusZ": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "parent": "byrehouse_option_roofoff"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "root_node": [
+    "byrehouse_option_roofoff"
+   ],
+   "wall_footprint_m": {
+    "width_x": 14.0029,
+    "depth_z": 5.0037,
+    "target": [
+     14.0,
+     5.0
+    ],
+    "error": [
+     0.0029,
+     0.0037
+    ],
+    "within_0_05": true,
+    "godot_aabb_size": [
+     14.0029,
+     1.76,
+     5.0037
+    ]
+   },
+   "triangle_budget_ok": true,
+   "hearth_bounds_centre_xz": [
+    -3.4305,
+    -0.011
+   ],
+   "hearth_disc_diameter_m": 0.9,
+   "default_off": true,
+   "option_note": "Foreign comparator (Main region). Must never appear in default scenes or learning text as Bohemian."
+  }
+ ],
+ "kit_unique_materials": 4,
+ "kit_unique_material_names": [
+  "M_Daub",
+  "M_Earth",
+  "M_Thatch",
+  "M_Timber"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "rom_house2_atlas",
+   "width": 1024,
+   "height": 1024,
+   "sha256": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe",
+   "note": "the same 1024^2 PNG atlas embedded in every GLB"
+  }
+ ],
+ "kit_double_sided_true": [],
+ "kit_alpha_modes": [
+  "OPAQUE"
+ ],
+ "kit_gltf_extensions": [],
+ "budgets": {
+  "per_model": {
+   "models/house_600x500.glb": {
+    "triangles": 2840,
+    "budget": 4500
+   },
+   "models/house_600x500_roofoff.glb": {
+    "triangles": 1632,
+    "budget": 3200
+   },
+   "models/house_560x500.glb": {
+    "triangles": 2780,
+    "budget": 4500
+   },
+   "models/house_states.glb": {
+    "triangles": 6242,
+    "budget": "per state <= 4000"
+   },
+   "models/byrehouse_1400x500_option.glb": {
+    "triangles": 5560,
+    "budget": 7000
+   },
+   "models/byrehouse_option_roofoff.glb": {
+    "triangles": 3068,
+    "budget": 5000
+   }
+  },
+  "house_states_per_state": {
+   "State_Abandoned": 3314,
+   "State_Build": 1626,
+   "State_Demolished": 1302
+  },
+  "all_six_glbs_together_triangles": 22122,
+  "repeat_demo_godot": {
+   "instances": "2 x house_600x500 + 2 x house_560x500 + 4 PERSON r002 (godot_repeat_demo_ortho25_*.png)",
+   "scene_triangles_incl_people": 19448
+  },
+  "materials_per_model_max": 4,
+  "atlas": "1 x 1024^2 per model (shared)"
+ },
+ "headroom": {
+  "requirement": ">= 2.0 m under the ridge zone (R)",
+  "file": "checks/headroom_raycast.json",
+  "house_600x500_clear_band_width_m": 4.2,
+  "house_600x500_on_axis_clearance_m": 3.625
+ },
+ "cattle_stall_check": {
+  "file": "checks/contact_check.json",
+  "fixture": "returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb",
+  "all_clear": true
+ },
+ "anchor_notes": {
+  "entry": "outside the door on the ground, local +Z faces into the house (yaw 180 = facing -Z)",
+  "entry_inside": "just inside the door on the floor (y 0.02), facing in",
+  "interior_center": "free floor 1.15 m south of the central hearth (the geometric centre is the hearth)",
+  "hearth_center": "top of the clay hearth disc (y 0.035) for fire/pot props (extra)",
+  "hearth_spot": "standing/warming place 0.85 m west of the hearth centre, facing it",
+  "cook_spot": "kneeling/cooking place at the hearth kerb, facing the fire",
+  "bench_seat_1..3": "pelvis contact on the bench straw pad (y 0.48), facing +Z (south, into the room)",
+  "sleep_spot_1..3": "lying place on the bench pad (y 0.48); local +Z runs head->feet (east)",
+  "store_spot_1..4": "floor places for jars/sacks along the west (shelf) wall and the south-west corner",
+  "quern_spot": "QUERN-002 base centre near the door (light, R); grinder kneels on its +Z side facing -Z",
+  "loom_spot": "optional loom base centre against the south wall; weaver faces +Z",
+  "roof_repair_point": "on the south thatch surface; local +Y = roof normal, local +Z = down-slope",
+  "label_anchor": "floating label point 0.6 m above the ridge (y 5.2)",
+  "entry_north (option)": "outside Door_N, facing in",
+  "stall_1..4 (option)": "cattle base centre (origin between the hooves) on the floor; local +Z toward the manger at the outer wall",
+  "feed_spot (option)": "beside the fodder heap, facing it",
+  "muck_spot (option)": "central dung aisle behind the stalls",
+  "states: ladder_foot / daub_heap_top / debris_take_spot": "Build ladder foot; Demolished daub heap top; worker spot for shovelling daub into ROM-PIT-001 Filled_Daub"
+ },
+ "reference_ids": [
+  "ROM-S1 pp. 46, 48-49, 51, 57",
+  "ROM-S2 pp. 64-65, 79",
+  "content/research/roman-period/README.md section 3.2"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c"
+ },
+ "input_hashes": {
+  "repo_head": "518779ff52d881e0fb42907af57961cba71fe74c",
+  "inputs": {
+   "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": {
+    "sha256": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "role": "PERSON-001 r002 stand-in (ROM-PERSON-001 r001 branch does not exist on origin)"
+   },
+   "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": {
+    "sha256": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "role": "POT-001 scale fixture"
+   },
+   "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": {
+    "sha256": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "role": "HOUSE-001 visual-family/scale fixture"
+   },
+   "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": {
+    "sha256": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+    "role": "ANIMAL-001 cattle (LT-CATTLE-001 not merged)"
+   },
+   "art/briefs/roman-period-batch1/ROM-HOUSE-002.md": {
+    "sha256": "482c40ab09431ef559e0913ead3e859a6f713925b709a53ee3664f6ecc3c7641",
+    "role": "brief"
+   },
+   "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": {
+    "sha256": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "role": "contract"
+   },
+   "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": {
+    "sha256": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "role": "contract"
+   }
+  },
+  "unmerged_branch_fixtures": {
+   "origin/art/lt-house-002-r001:art/returns/latene-batch1/LT-HOUSE-002/r001/models/house_12x6.glb": {
+    "commit": "7f8f0600976389aee61a548525df21d418181fe1",
+    "sha256": "e2f91ce59dedd3425aff1176be089ed6f7317b907a6dcbdc037f8ff5bda3773f",
+    "role": "village scale comparison only (open PR, not merged)"
+   }
+  },
+  "outputs": {
+   "byrehouse_1400x500_option.glb": "80fffe213535371486809cff766d7851545a8fb9f25e6d4eac4f9aa38995503c",
+   "byrehouse_option_roofoff.glb": "c7615665261ac8e20d4b324a4dd4a145d0a1c308ebeb91041c307fc7c2fc8854",
+   "house_560x500.glb": "0bbb7903ba10641c4378845f858c4f77d171517d75533a966f74d0a3ad7cbffc",
+   "house_600x500.glb": "2918e4c521b55f55593992f92756df0055b6f70f8542178dafecd1bc012fbba7",
+   "house_600x500_roofoff.glb": "8bec62ba7b1f2a6e71ee30bec3fc9e13c20909de4876f1452b4c39c17872b2b5",
+   "house_states.glb": "58e32ff904b22f872a62902fb2edffc837f8bd0ea38ce3735c31bcfd8c23763f"
+  },
+  "atlas": {
+   "source/textures/rom_house2_atlas.png": "922ee5eccf8242804a257bbb9fe2f421f47e00de2f4cd5dccc3354f0a0a1effe"
+  }
+ },
+ "parts_and_uncertainties": [
+  {
+   "part": "28-30 m2 post house scale",
+   "status": "E comparator (Jenisuv Ujezd stage A, ROM-S1 p. 51); R for B2 near Kolin"
+  },
+  {
+   "part": "surface houses exist, few concrete plans",
+   "status": "E (ROM-S1 p. 49)"
+  },
+  {
+   "part": "daubed wattle walls",
+   "status": "E local (Plaňany daub debris, ROM-S2 pp. 64-65, 79); panel layout R"
+  },
+  {
+   "part": "pine/oak axe-worked timber",
+   "status": "E comparator (Tuchlovice, ROM-S1 p. 46); sizes and colours R"
+  },
+  {
+   "part": "plan proportions, post grid, wall height 1.6, ridge 4.6, pitch 41 deg, eaves 1.5, door, hearth, bench, shelf",
+   "status": "R"
+  },
+  {
+   "part": "W-E orientation of the long axis",
+   "status": "E most common (ROM-S1 p. 49)"
+  },
+  {
+   "part": "build/abandon/demolish states, daub heap reuse in pits",
+   "status": "R (daub-in-pits E, ROM-S2 pp. 64-65)"
+  },
+  {
+   "part": "byre-house option 14 x 5 m three-aisled",
+   "status": "E foreign comparator (Gerolzhofen, ROM-S1 pp. 48-49); stall layout R; not found in Bohemia (ROM-S1 p. 57)"
+  },
+  {
+   "part": "household, furnishings, anchor use",
+   "status": "F/R"
+  }
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "fixtures_used_not_incorporated": [
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (previews only; stand-in for ROM-PERSON-001, which has no branch on origin)",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb (store_spot_1 preview)",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb (village views, 'LBA fixture, scale only')",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb (byre previews + contact check; LT-CATTLE-001 not merged)",
+  "origin/art/lt-house-002-r001 LT-HOUSE-002 r001 house_12x6.glb (village views only, labelled 'open PR'; not merged)"
+ ],
+ "godot_import": {
+  "version": "4.5.1-stable (official)",
+  "renderer": "gl_compatibility",
+  "settings": "defaults (static kit; no animations)",
+  "import_log": "checks/godot_import.log",
+  "warnings": 0,
+  "probe": "checks/godot_check.json",
+  "gpu_previews": "checks/godot_shot_log.json (45 shots, Apple M1 Pro)"
+ },
+ "deviations": [
+  "D1 ROM-PERSON-001 r001 does not exist on origin; PERSON-001 r002 (Bronze Age stand-in, 1.70 m) is used for scale/contact previews.",
+  "D2 PERSON r002 has no sit clip; bench_seat_1 previews use a PREVIEW-ONLY bone pose set in source/godot/shot.gd (not exported, not an animation deliverable).",
+  "D3 ROM-HOUSE-001 has no branch/PR yet, so the village views omit the medium hut 6 m away (the brief makes it conditional on merge).",
+  "D4 LT-HOUSE-002 is not merged; it is shown read-only from its open-PR branch in the village views, labelled 'La Tène house — LT-HOUSE-002 r001 (open PR, scale comparison)'.",
+  "D5 LT-CATTLE-001 is not merged; ANIMAL-001 r001 cattle are used at stall_1..2 (option still) and stall_1..4 (roof-off still, contact check).",
+  "D6 Extra anchors beyond the brief: hearth_center (all houses); entry_north (option, second door); state-sheet anchors in house_states.",
+  "D7 Byre roof-off keeps Purlins and aisle posts (structure, not roof cover) in addition to Wallplates, Ridge and Posts_ridge equivalents."
+ ]
+}

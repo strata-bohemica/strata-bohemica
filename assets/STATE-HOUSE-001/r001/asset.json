@@ -1,0 +1,1080 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "STATE-HOUSE-001",
+  "revision": "r001",
+  "brief": "art/briefs/early-state-batch1/STATE-HOUSE-001.md + README.md; research content/research/early-state/README.md sections 3.2, 3.3; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (procedural generator written for this job)",
+  "actual_agent_model": "Dispatched as a detached GitHub Copilot CLI modeller run (Claude Opus 5.5); not independently verifiable from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator source/gen_state_house.py, GLB export, re-import and ray-cast checks)",
+    "Khronos glTF Blender I/O bundled with Blender 5.2.3",
+    "Godot 4.5.1-stable (official) (headless import + probe; GPU viewport captures, Compatibility renderer, driver opengl3, Apple M1 Pro)",
+    "Python 3 + numpy + Pillow (atlas source/gen_atlas.py, independent GLB parser source/inspect_glb.py)",
+    "ffmpeg (state sequence GIF/MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "sunken_440*: centre of the pit plan, y = 0 at the surrounding ground surface, pit floor at y = -0.60 (README sunken-feature rule). house_official*: centre of the footprint on the ground line; corner stones sink to -0.11 m.",
+  "host_terrain_note": "sunken_440 / _roofoff / _states need a hole in the host terrain: a circle of radius 2.5 m centred on the origin (the collar ring reaches r 2.65 m and slopes 4 cm under the ground beyond r 2.45 m, so the hole edge is covered). State_Dug's spoil heap and lying posts sit on the ground outside the hole (to x = -6.9 m).",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "sunken_440": {
+      "diameter": 4.4,
+      "floor_depth_below_ground": 0.6,
+      "source": "STATE-S1 pp. 560-561 (Kourim, Komenskeho St, feature 508: sunken feature diam. c. 440 cm, 60 cm deep)",
+      "modelled_as": "superellipse plan (exponent 2.4) 4.40 m across on the X and Z axes, c. 4.6 m on the diagonals ('round-cornered'); pit floor y = -0.60 m; pit walls vertical"
+    },
+    "house_official": null
+  },
+  "physical_dimensions_note": "Only the plan diameter and floor depth of the sunken building are measured (STATE-S1). Its superstructure, the whole official's house (c. 9 x 6 m is a brief design value) and all interiors are R/F.",
+  "head_clearance_sunken": {
+    "method": "checks/contact_check.json: rays straight up from 0.01 m above the floor (y = -0.60) on a polar grid, Roof/Wall/Posts only",
+    "person_crown_y_on_floor": 1.1,
+    "floor_polar": [
+      {
+        "max_height_above_floor_m": 3.767,
+        "min_height_above_floor_m": 3.767,
+        "no_hit": 0,
+        "radius_m": 0.0,
+        "samples": 1,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 3.558,
+        "min_height_above_floor_m": 3.479,
+        "no_hit": 0,
+        "radius_m": 0.4,
+        "samples": 24,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 3.334,
+        "min_height_above_floor_m": 3.059,
+        "no_hit": 0,
+        "radius_m": 0.8,
+        "samples": 24,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 3.11,
+        "min_height_above_floor_m": 2.639,
+        "no_hit": 0,
+        "radius_m": 1.2,
+        "samples": 24,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 2.942,
+        "min_height_above_floor_m": 2.324,
+        "no_hit": 0,
+        "radius_m": 1.5,
+        "samples": 24,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 2.774,
+        "min_height_above_floor_m": 2.009,
+        "no_hit": 0,
+        "radius_m": 1.8,
+        "samples": 24,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 2.663,
+        "min_height_above_floor_m": 1.799,
+        "no_hit": 0,
+        "radius_m": 2.0,
+        "samples": 24,
+        "share_ge_1_70": 1.0
+      },
+      {
+        "max_height_above_floor_m": 2.579,
+        "min_height_above_floor_m": 1.642,
+        "no_hit": 0,
+        "radius_m": 2.15,
+        "samples": 24,
+        "share_ge_1_70": 0.625
+      }
+    ],
+    "door_axis_x0": [
+      {
+        "height_above_tread_m": 3.166,
+        "overhead_y": 2.566,
+        "tread_y": -0.6,
+        "z": 1.1
+      },
+      {
+        "height_above_tread_m": 2.77,
+        "overhead_y": 2.32,
+        "tread_y": -0.45,
+        "z": 1.54
+      },
+      {
+        "height_above_tread_m": 2.463,
+        "overhead_y": 2.163,
+        "tread_y": -0.3,
+        "z": 1.82
+      },
+      {
+        "height_above_tread_m": 2.151,
+        "overhead_y": 2.001,
+        "tread_y": -0.15,
+        "z": 2.11
+      },
+      {
+        "height_above_tread_m": 1.633,
+        "overhead_y": 1.643,
+        "tread_y": 0.0104,
+        "z": 2.32
+      }
+    ],
+    "summary": "A 1.70 m person standing anywhere on the floor within r 2.0 m has >= 1.80 m from floor to the roof underside (3.77 m at the centre). In the outer 0.2 m ring (r 2.15 m) the eave comes down to 1.64 m above the floor. On the steps the lifted eyebrow leaves 1.63 m above the top tread and the door opening is 1.62 m above ground."
+  },
+  "models": [
+    {
+      "file": "models/sunken_440.glb",
+      "role": "Sunken workshop / poor dwelling on the measured plan of Kourim feature 508 (E: diam. c. 4.4 m, floor 0.60 m below ground). Pit lining = closed earth-ring solid from the pit edge out to r 2.65 m (inner face = cut loess wall with a dark topsoil band; top = a collar that slopes 4 cm under the host ground beyond r 2.45 m) and a closed floor slab at y = -0.60 m. R: 10 earth-fast posts + 2 door posts on a ring at r 2.38 m, a 0.13 m wattle-and-daub wall 0.80 m above ground, conical thatch (0.24 m thick, eaves to r 2.88 m) lifted into an eyebrow over the +Z door, smoke vent with a thatch crown; door 0.84 x 1.62 m (above ground) with a wattle-hurdle leaf (DoorHinge, opened 82 deg inward); 3 earth steps (treads -0.45/-0.30/-0.15 m) cut into the pit wall on +Z. Inside: clay hearth disc with 4 stones, plank work table, seat bench, chopping block, straw pallet with a cloth.",
+      "sha256": "c1a925e019475c0ad6b2df4a661f029fdede6bb09fec2226b209a4314bc04b29",
+      "bytes": 956356,
+      "triangles": 2068,
+      "triangle_budget": 3000,
+      "godot_imported_triangles": 2068,
+      "vertices_exported": 3331,
+      "materials": 1,
+      "material_names": [
+        "STATEHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "6476d39b5a23fdc58ed2b7de92f485ef6eb6ff8b7d3df342c174abdf1417958a"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 12,
+        "Interior": 196,
+        "Pit": 674,
+        "Posts": 220,
+        "Roof": 678,
+        "Wall": 288
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 5.76,
+        "height": 4.207,
+        "depth": 5.53,
+        "min": [
+          -2.88,
+          -0.74,
+          -2.88
+        ],
+        "max": [
+          2.88,
+          3.467,
+          2.65
+        ]
+      },
+      "physical_dimensions_m": {
+        "diameter": 4.4,
+        "floor_depth_below_ground": 0.6,
+        "source": "STATE-S1 pp. 560-561 (Kourim, Komenskeho St, feature 508: sunken feature diam. c. 440 cm, 60 cm deep)",
+        "modelled_as": "superellipse plan (exponent 2.4) 4.40 m across on the X and Z axes, c. 4.6 m on the diagonals ('round-cornered'); pit floor y = -0.60 m; pit walls vertical"
+      },
+      "anchors": {
+        "bench_seat": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            0.6,
+            -0.18,
+            -0.45
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "chopping_block": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            -0.35,
+            -0.15,
+            -1.45
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_front": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            0.0,
+            0.0,
+            2.75
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            -0.95,
+            -0.575,
+            -0.55
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            0.0,
+            4.037,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "steps_bottom": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            0.0,
+            -0.6,
+            1.22
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "steps_top": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            0.0,
+            0.0104,
+            2.32
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "work_spot": {
+          "parent": "STATE_sunken_440",
+          "translation": [
+            0.18,
+            -0.6,
+            -1.45
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 2,
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/sunken_440_roofoff.glb",
+      "role": "Same pit, steps and interior; posts and wall cut at 0.30 m above ground (real wall thickness visible); no roof, crown, lintel or door leaf.",
+      "sha256": "dfee95c971ed658d828b81d67bd42ba59e0e544973ddb96827f1050958485196",
+      "bytes": 915108,
+      "triangles": 1346,
+      "triangle_budget": 3000,
+      "godot_imported_triangles": 1346,
+      "vertices_exported": 2231,
+      "materials": 1,
+      "material_names": [
+        "STATEHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "6476d39b5a23fdc58ed2b7de92f485ef6eb6ff8b7d3df342c174abdf1417958a"
+        }
+      ],
+      "mesh_nodes": {
+        "Interior": 196,
+        "Pit": 674,
+        "Posts": 200,
+        "Wall": 276
+      },
+      "group_nodes": [],
+      "export_bounds_m": {
+        "width": 5.3,
+        "height": 1.06,
+        "depth": 5.3,
+        "min": [
+          -2.65,
+          -0.74,
+          -2.65
+        ],
+        "max": [
+          2.65,
+          0.32,
+          2.65
+        ]
+      },
+      "physical_dimensions_m": {
+        "diameter": 4.4,
+        "floor_depth_below_ground": 0.6,
+        "source": "STATE-S1 pp. 560-561 (Kourim, Komenskeho St, feature 508: sunken feature diam. c. 440 cm, 60 cm deep)",
+        "modelled_as": "superellipse plan (exponent 2.4) 4.40 m across on the X and Z axes, c. 4.6 m on the diagonals ('round-cornered'); pit floor y = -0.60 m; pit walls vertical"
+      },
+      "anchors": {
+        "bench_seat": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            0.6,
+            -0.18,
+            -0.45
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "chopping_block": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            -0.35,
+            -0.15,
+            -1.45
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_front": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            2.75
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            -0.95,
+            -0.575,
+            -0.55
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            0.0,
+            1.6,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "steps_bottom": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            0.0,
+            -0.6,
+            1.22
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "steps_top": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            0.0,
+            0.0104,
+            2.32
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "work_spot": {
+          "parent": "STATE_sunken_440_roofoff",
+          "translation": [
+            0.18,
+            -0.6,
+            -1.45
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 2,
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/sunken_440_states.glb",
+      "role": "Four mutually exclusive state nodes (show exactly one): State_Dug (open pit + steps, spoil heap c. 10.8 m3 vs c. 9.7 m3 dug, four posts lying ready), State_Done (= sunken_440), State_Abandoned (roof sagging on -X with a hole, wall gaps showing wattle, no door or crown, stripped interior with a fallen post and daub lumps), State_Filled (shallow hollow, max 0.155 m deep, with 14 fired-daub lumps and 3 stones: what the excavation sees). Child nodes are prefixed with the state name.",
+      "sha256": "2ac76ef78cb950f99da22382058c66eb9a9c7f8c52992b83d7ecf506a3bc0af1",
+      "bytes": 1158480,
+      "triangles": 5488,
+      "triangle_budget": "3000 per state",
+      "godot_imported_triangles": 5488,
+      "vertices_exported": 8907,
+      "materials": 1,
+      "material_names": [
+        "STATEHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "6476d39b5a23fdc58ed2b7de92f485ef6eb6ff8b7d3df342c174abdf1417958a"
+        }
+      ],
+      "mesh_nodes": {
+        "Abandoned_Interior": 180,
+        "Abandoned_Pit": 674,
+        "Abandoned_Posts": 220,
+        "Abandoned_Roof": 604,
+        "Abandoned_Wall": 304,
+        "Done_Door": 12,
+        "Done_Interior": 196,
+        "Done_Pit": 674,
+        "Done_Posts": 220,
+        "Done_Roof": 678,
+        "Done_Wall": 288,
+        "Dug_Pit": 756,
+        "Dug_Posts": 80,
+        "Filled_Fill": 398,
+        "Filled_Lumps": 204
+      },
+      "group_nodes": [
+        "Done_DoorHinge",
+        "State_Abandoned",
+        "State_Done",
+        "State_Dug",
+        "State_Filled"
+      ],
+      "export_bounds_m": {
+        "width": 10.4043,
+        "height": 4.207,
+        "depth": 5.9292,
+        "min": [
+          -6.9101,
+          -0.74,
+          -2.88
+        ],
+        "max": [
+          3.4942,
+          3.467,
+          3.0492
+        ]
+      },
+      "physical_dimensions_m": {
+        "diameter": 4.4,
+        "floor_depth_below_ground": 0.6,
+        "source": "STATE-S1 pp. 560-561 (Kourim, Komenskeho St, feature 508: sunken feature diam. c. 440 cm, 60 cm deep)",
+        "modelled_as": "superellipse plan (exponent 2.4) 4.40 m across on the X and Z axes, c. 4.6 m on the diagonals ('round-cornered'); pit floor y = -0.60 m; pit walls vertical"
+      },
+      "anchors": {
+        "Abandoned_door_front": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            0.0,
+            2.75
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Abandoned_hearth_center": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -0.95,
+            -0.575,
+            -0.55
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_label_anchor": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            4.037,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_steps_bottom": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            -0.6,
+            1.22
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Abandoned_steps_top": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            0.0104,
+            2.32
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_bench_seat": {
+          "parent": "State_Done",
+          "translation": [
+            0.6,
+            -0.18,
+            -0.45
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "Done_chopping_block": {
+          "parent": "State_Done",
+          "translation": [
+            -0.35,
+            -0.15,
+            -1.45
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_door_front": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            0.0,
+            2.75
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_hearth_center": {
+          "parent": "State_Done",
+          "translation": [
+            -0.95,
+            -0.575,
+            -0.55
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_label_anchor": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            4.037,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_steps_bottom": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            -0.6,
+            1.22
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_steps_top": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            0.0104,
+            2.32
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_work_spot": {
+          "parent": "State_Done",
+          "translation": [
+            0.18,
+            -0.6,
+            -1.45
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Dug_label_anchor": {
+          "parent": "State_Dug",
+          "translation": [
+            0.0,
+            1.6,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Dug_spoil_top": {
+          "parent": "State_Dug",
+          "translation": [
+            -4.95,
+            0.86,
+            0.25
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Dug_steps_bottom": {
+          "parent": "State_Dug",
+          "translation": [
+            0.0,
+            -0.6,
+            1.22
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Dug_steps_top": {
+          "parent": "State_Dug",
+          "translation": [
+            0.0,
+            0.0104,
+            2.32
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Filled_hollow_center": {
+          "parent": "State_Filled",
+          "translation": [
+            0.0,
+            -0.155,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Filled_label_anchor": {
+          "parent": "State_Filled",
+          "translation": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 6,
+      "closed_outward_solid": true,
+      "per_state": {
+        "State_Abandoned": {
+          "triangles": 1982,
+          "visible_meshes": 5
+        },
+        "State_Done": {
+          "triangles": 2068,
+          "visible_meshes": 6
+        },
+        "State_Dug": {
+          "triangles": 836,
+          "visible_meshes": 2
+        },
+        "State_Filled": {
+          "triangles": 602,
+          "visible_meshes": 2
+        }
+      },
+      "budget_ok": true,
+      "godot_visible_triangles_per_state": {
+        "State_Abandoned": 1982,
+        "State_Done": 2068,
+        "State_Dug": 836,
+        "State_Filled": 602
+      }
+    },
+    {
+      "file": "models/house_official.glb",
+      "role": "Official's log house in the court (R/F): 6.0 m (X) x 9.0 m (Z) outer wall lines, 10 courses of hexagonal logs to 2.35 m eaves, saddle-notched projecting corners on corner stones, clay caulk; shingle roof of pitch 1.2 (c. 50 deg), ridge 5.95 m (+ ridge boards), vertical-board gables; door 0.95 x 1.73 m on a raised sill in the +Z gable, plank leaf with plain iron straps (DoorHinge), lean-to porch on two posts with a stone step; shuttered window in each long wall. Front room: stone-set hearth (9 stones), table, bench, shelf, pegs; plank partition with a doorway; rear chamber with plank floor, bed platform and an iron-strapped chest; loft boards on tie beams over the rear chamber, ladder.",
+      "sha256": "c9be4f311d68d92468ff0a156719b8d920077c28e2a0ddc53f8414eca5b8fe3d",
+      "bytes": 995344,
+      "triangles": 2568,
+      "triangle_budget": 4000,
+      "godot_imported_triangles": 2568,
+      "vertices_exported": 4404,
+      "materials": 1,
+      "material_names": [
+        "STATEHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "6476d39b5a23fdc58ed2b7de92f485ef6eb6ff8b7d3df342c174abdf1417958a"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 72,
+        "GableBoards": 16,
+        "Interior": 664,
+        "Porch": 112,
+        "PorchRoof": 24,
+        "Roof": 188,
+        "Structure": 1412,
+        "TieBeams": 80
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 7.24,
+        "height": 6.2836,
+        "depth": 11.43,
+        "min": [
+          -3.62,
+          -0.1136,
+          -5.08
+        ],
+        "max": [
+          3.62,
+          6.17,
+          6.35
+        ]
+      },
+      "physical_dimensions_m": null,
+      "anchors": {
+        "bench_seat": {
+          "parent": "STATE_house_official",
+          "translation": [
+            -2.5812,
+            0.43,
+            2.5
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "chest_front": {
+          "parent": "STATE_house_official",
+          "translation": [
+            1.65,
+            0.035,
+            -3.2212
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_front": {
+          "parent": "STATE_house_official",
+          "translation": [
+            0.0,
+            0.0,
+            5.45
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_inner": {
+          "parent": "STATE_house_official",
+          "translation": [
+            0.0,
+            0.012,
+            3.65
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "STATE_house_official",
+          "translation": [
+            0.35,
+            0.025,
+            1.35
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "STATE_house_official",
+          "translation": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ladder_foot": {
+          "parent": "STATE_house_official",
+          "translation": [
+            -1.9,
+            0.012,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "loft_center": {
+          "parent": "STATE_house_official",
+          "translation": [
+            0.0,
+            2.57,
+            -2.75
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "table_center": {
+          "parent": "STATE_house_official",
+          "translation": [
+            -1.825,
+            0.74,
+            2.5
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 10,
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/house_official_roofoff.glb",
+      "role": "Same house without the Roof, GableBoards and PorchRoof nodes; tie beams, loft boards, ladder, bench, chest, table and hearth kept.",
+      "sha256": "7ca5f0d37e5a61221512e8e586e2cf6f5c813c0b91cee79f91dd6e139b64fc3c",
+      "bytes": 976992,
+      "triangles": 2340,
+      "triangle_budget": 4000,
+      "godot_imported_triangles": 2340,
+      "vertices_exported": 3948,
+      "materials": 1,
+      "material_names": [
+        "STATEHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "6476d39b5a23fdc58ed2b7de92f485ef6eb6ff8b7d3df342c174abdf1417958a"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 72,
+        "Interior": 664,
+        "Porch": 112,
+        "Structure": 1412,
+        "TieBeams": 80
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 6.6,
+        "height": 3.3503,
+        "depth": 10.89,
+        "min": [
+          -3.3,
+          -0.1136,
+          -4.8
+        ],
+        "max": [
+          3.3,
+          3.2367,
+          6.09
+        ]
+      },
+      "physical_dimensions_m": null,
+      "anchors": {
+        "bench_seat": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            -2.5812,
+            0.43,
+            2.5
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "chest_front": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            1.65,
+            0.035,
+            -3.2212
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_front": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            5.45
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_inner": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            0.0,
+            0.012,
+            3.65
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            0.35,
+            0.025,
+            1.35
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            0.0,
+            6.75,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "ladder_foot": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            -1.9,
+            0.012,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "loft_center": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            0.0,
+            2.57,
+            -2.75
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "table_center": {
+          "parent": "STATE_house_official_roofoff",
+          "translation": [
+            -1.825,
+            0.74,
+            2.5
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 10,
+      "closed_outward_solid": true,
+      "budget_ok": true
+    }
+  ],
+  "anchor_conventions": {
+    "door_front": "standing point outside the door on the host ground (y = 0), +Z of the anchor facing into the house (yaw 180 = facing -Z); sunken_440: 0.1 m outside the collar, which is tucked under the host terrain",
+    "door_inner": "(house_official) standing point inside the door on the floor",
+    "steps_top": "(sunken) person root on the collar at the head of the steps, facing down the steps",
+    "steps_bottom": "(sunken) person root on the pit floor (y = -0.60) at the foot of the steps, facing into the house",
+    "hearth_center": "centre of the hearth at its top surface",
+    "bench_seat": "seat surface point under the pelvis, +Z = facing direction of the sitter (towards the table)",
+    "work_spot": "(sunken, extra) standing point on the floor at the chopping block, facing it",
+    "chopping_block": "(sunken, extra) top centre of the chopping block",
+    "table_center": "(house_official) centre of the table top",
+    "chest_front": "(house_official) standing point in front of the chest, facing it",
+    "ladder_foot": "(house_official) floor point at the foot of the loft ladder, facing the ladder",
+    "loft_center": "(house_official) top of the loft boards over the rear chamber",
+    "spoil_top": "(State_Dug) top of the spoil heap",
+    "hollow_center": "(State_Filled) lowest point of the filled hollow",
+    "label_anchor": "point above the roof (0.75 m above the crown / ridge) or above the open pit for UI labels"
+  },
+  "anchor_notes": [
+    "Brief anchors present: door_front, hearth_center, bench_seat, steps_bottom, steps_top (sunken), label_anchor.",
+    "Extra anchors: work_spot, chopping_block (sunken); door_inner, table_center, chest_front, ladder_foot, loft_center (house_official); spoil_top (State_Dug), hollow_center (State_Filled).",
+    "sunken_440_states.glb repeats the anchors valid for each state with the state prefix (e.g. Done_steps_bottom): Dug = steps_top, steps_bottom, spoil_top, label_anchor; Done = full set; Abandoned = door_front, steps_*, hearth_center, label_anchor; Filled = hollow_center, label_anchor.",
+    "Door leaves: node DoorHinge (pivot on the -X jamb) with child Door; positive rotation about +Y opens the leaf inward. sunken_440 ships the hurdle open 82 deg; house_official ships the door closed."
+  ],
+  "states": {
+    "description": "Four mutually exclusive state nodes (show exactly one): State_Dug (open pit + steps, spoil heap c. 10.8 m3 vs c. 9.7 m3 dug, four posts lying ready), State_Done (= sunken_440), State_Abandoned (roof sagging on -X with a hole, wall gaps showing wattle, no door or crown, stripped interior with a fallen post and daub lumps), State_Filled (shallow hollow, max 0.155 m deep, with 14 fired-daub lumps and 3 stones: what the excavation sees). Child nodes are prefixed with the state name.",
+    "per_state_triangles": {
+      "State_Abandoned": {
+        "triangles": 1982,
+        "visible_meshes": 5
+      },
+      "State_Done": {
+        "triangles": 2068,
+        "visible_meshes": 6
+      },
+      "State_Dug": {
+        "triangles": 836,
+        "visible_meshes": 2
+      },
+      "State_Filled": {
+        "triangles": 602,
+        "visible_meshes": 2
+      }
+    },
+    "all_states_triangles": 5488,
+    "sequence_preview": "previews/states_sequence.gif, previews/states_sequence.mp4 (state nodes switched in Godot; no animation in the GLB)"
+  },
+  "repeated_instance_demo": {
+    "preview": "previews/repeat_6sunken_2official_ortho30_grid.png",
+    "content": "6 x sunken_440 + 2 x house_official + 1 PERSON r002",
+    "godot_visible_triangles": 19596,
+    "visible_meshes": 53
+  },
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "STATEHOUSE_atlas"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "state_house_atlas",
+      "width": 1024,
+      "height": 1024,
+      "format": "image/png",
+      "sha256": "6476d39b5a23fdc58ed2b7de92f485ef6eb6ff8b7d3df342c174abdf1417958a",
+      "note": "same embedded atlas in every GLB; procedural (numpy/PIL) original work, source/textures/state_house_atlas.png"
+    }
+  ],
+  "gltf_extensions_used": [],
+  "double_sided_inventory": [],
+  "alpha_mode_inventory": [
+    "OPAQUE"
+  ],
+  "reference_ids": [
+    "STATE-S1",
+    "STATE-S3",
+    "HILL-S23"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "origin/art/hill-house-001-r001:art/returns/hillfort-age-batch1/HILL-HOUSE-001/r001/models/loghouse_450x400.glb": "3c15ce439fb60de95d0c3e01573e4f14b0e697afd942b2b89a2f409c274cae02"
+  },
+  "fixtures_used_not_incorporated": [
+    "PERSON-001 r002 (1.70 m scale stand-in, labelled 'appearance pending HILL-PERSON-001'; seated poses in previews are bone rotations applied in Godot for the preview only)",
+    "HOUSE-001 fixture (scale line-up; byte-identical in art/returns/bronze-bohemia-v1/HOUSE-001/r001 and the opus-v2 handoff fixtures)",
+    "HILL-HOUSE-001 r001 loghouse_450x400.glb read from origin/art/hill-house-001-r001 (unmerged) for one labelled scale line-up preview only"
+  ],
+  "parts_and_uncertainties": [
+    "E: plan diameter c. 4.4 m and floor depth 0.60 m of Kourim feature 508 (STATE-S1 pp. 560-561). The 'round-cornered' plan shape, vertical pit walls and flat floor are R.",
+    "E: the fills held daub with organic impressions and 61 g of slag (STATE-S1). Used only for State_Filled (fired-daub lumps) and as support for daubed walls; the slag is not interpreted (it could be vitrified daub as much as metalworking) and no smithing is shown.",
+    "R: superstructure - post ring, low wattle-and-daub wall above ground, conical thatch, smoke vent, door eyebrow, earth steps; use as a workshop (table, bench, chopping block, hearth) or poor dwelling (straw pallet).",
+    "R/F: the official's house - size (brief c. 9 x 6 m), log technique (shared with the HILL kit), two rooms, loft, shingle roof pitch, porch, chest, windows. Comparators only: HILL-S23 (above-ground buildings on the Stara Boleslav acropolis, 10th c.) and STATE-S3 p. 660 (Libice castellan's seat, 11th c., no plan). F: the official and his household.",
+    "Historical boundary kept: no stone/brick house, chimney, glazed window or tiled roof; iron limited to plain straps, pull and chest hasp.",
+    "Not shown: pits 502/505 (not part of this job)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "code_reuse": "source/gen_state_house.py helper functions (closed-solid primitives, log walls, shingle roof, door leaf, export plumbing), source/gen_atlas.py structure, the check scripts and the Godot scripts are adapted from this project's own HILL-HOUSE-001 r001 return (unmerged branch origin/art/hill-house-001-r001); no third-party code or assets.",
+  "deviations": [
+    "D1 orientation: README asks houses for 'ridge along X, door in the +Z gable', which cannot both hold. As in HILL-HOUSE-001 the door stays in the +Z gable (model_front +Z) and house_official's ridge runs along Z (6 m across X, 9 m along Z). sunken_440 has a conical roof, so only the +Z door applies.",
+    "D2 the sunken house needs a host-terrain hole of r 2.5 m (see host_terrain_note); the kit ships no ground mesh.",
+    "D3 head clearance is not available over the whole floor: the outer 0.2 m ring under the eave is lower than 1.70 m (reported).",
+    "D4 extra anchors (see anchor_notes); house_official has no steps_* anchors (not sunken).",
+    "D5 dependencies not merged: HILL-PERSON-001 (PERSON r002 stands in) and HILL-HOUSE-001 (HOUSE-001 fixture in the main scale line-up; an extra line-up shows the unmerged HILL loghouse, labelled).",
+    "D6 no seated clip exists for PERSON r002; seated previews use preview-only bone rotations in Godot, no character GLB is changed or shipped."
+  ]
+}
