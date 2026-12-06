@@ -1,0 +1,177 @@
+{
+  "id": "hillfort_age",
+  "schema": 1,
+  "disc_radius_m": 70.0,
+  "note": "F: hypothetical Hillfort-period village on the museum terrain, T0 step: 5 houses (4 log, 1 wattle) after the epoch plan, without a rampart; every position is our choice (F). No fields, paths or trees yet (T1).",
+  "houses": [
+    {
+      "id": 1,
+      "cluster": "t0",
+      "label": "Srub",
+      "class": "F",
+      "pos": [
+        24.5,
+        18.0
+      ],
+      "y": 10.63,
+      "yaw_deg": 15.0,
+      "door": "S"
+    },
+    {
+      "id": 2,
+      "cluster": "t0",
+      "label": "Srub",
+      "class": "F",
+      "pos": [
+        11.0,
+        19.5
+      ],
+      "y": 10.88,
+      "yaw_deg": 0.0,
+      "door": "S"
+    },
+    {
+      "id": 3,
+      "cluster": "t0",
+      "label": "Srub",
+      "class": "F",
+      "pos": [
+        32.0,
+        15.0
+      ],
+      "y": 10.64,
+      "yaw_deg": 15.0,
+      "door": "S"
+    },
+    {
+      "id": 4,
+      "cluster": "t0",
+      "label": "Srub",
+      "class": "F",
+      "pos": [
+        9.5,
+        10.5
+      ],
+      "y": 10.88,
+      "yaw_deg": 0.0,
+      "door": "S"
+    },
+    {
+      "id": 5,
+      "cluster": "t0",
+      "label": "Pletený dům",
+      "class": "F",
+      "pos": [
+        30.5,
+        31.5
+      ],
+      "y": 11.33,
+      "yaw_deg": 0.0,
+      "door": "S"
+    }
+  ],
+  "paths": [],
+  "fields": [],
+  "stream": {
+    "points": [
+      [
+        -52.09,
+        43.71
+      ],
+      [
+        -52.68,
+        40.0
+      ],
+      [
+        -53.82,
+        36.0
+      ],
+      [
+        -55.21,
+        32.0
+      ],
+      [
+        -56.39,
+        28.0
+      ],
+      [
+        -56.86,
+        24.0
+      ],
+      [
+        -56.23,
+        20.0
+      ],
+      [
+        -54.38,
+        16.0
+      ],
+      [
+        -51.52,
+        12.0
+      ],
+      [
+        -48.13,
+        8.0
+      ],
+      [
+        -44.84,
+        4.0
+      ],
+      [
+        -42.25,
+        -0.0
+      ],
+      [
+        -40.8,
+        -4.0
+      ],
+      [
+        -40.61,
+        -8.0
+      ],
+      [
+        -41.49,
+        -12.0
+      ],
+      [
+        -43.02,
+        -16.0
+      ],
+      [
+        -44.65,
+        -20.0
+      ],
+      [
+        -45.95,
+        -24.0
+      ],
+      [
+        -46.67,
+        -28.0
+      ],
+      [
+        -46.86,
+        -32.0
+      ],
+      [
+        -46.81,
+        -36.0
+      ],
+      [
+        -46.94,
+        -40.0
+      ],
+      [
+        -47.65,
+        -44.0
+      ],
+      [
+        -48.84,
+        -47.31
+      ]
+    ],
+    "width_m": 4.0
+  },
+  "trees": []
+}

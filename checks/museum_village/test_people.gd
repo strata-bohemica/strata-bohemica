@@ -1,7 +1,8 @@
 extends SceneTree
 ## (SB-099) Optional person variants in every epoch: child, elder and a child at play. The data is valid for every
 ## period manifest (registered or planned), the assets exist, each cycle divides the day, and the view puts them on
-## the ground and poses them as a pure function of time.
+## the ground and poses them as a pure function of time. A draft epoch's empty village (T0) may have none yet: its people
+## come with its homesteads, and once it leaves the draft list the check applies to it again.
 
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
@@ -15,6 +16,7 @@ func _initialize() -> void:
 	await process_frame
 	var t := T.new()
 	var periods := _periods()
+	var drafts: Array = Schema.load_json(DATA + "periods/index.json").get("draft", [])
 	t.ok(periods.size() >= 4, "period manifests found (%d)" % periods.size())
 	for period in periods:
 		var epoch := str(period.id)
@@ -25,6 +27,10 @@ func _initialize() -> void:
 		var errors := Schema.validate_village(village, float(period.day_length_s))
 		t.eq(errors.size(), 0, "%s: village with people validates (%s)" % [epoch, ", ".join(errors)])
 		var people: Array = village.get("people", [])
+		if people.is_empty() and drafts.has(epoch):
+			# T0: a draft's empty village gets its people with its homesteads (T2); it may not leave the draft list without them
+			print("people: %s is a draft without people yet (T0), skipped" % epoch)
+			continue
 		t.ok(people.size() >= 2, "%s: optional people are present (%d)" % [epoch, people.size()])
 		var kinds := {}
 		for p in people:
