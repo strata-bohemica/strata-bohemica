@@ -256,6 +256,10 @@ static func validate_structures(list: Variant, disc_radius_m: float) -> PackedSt
 				errors.append("%s: pos is [x, z]" % where)
 			elif Vector2(float(s.pos[0]), float(s.pos[1])).length() > disc_radius_m:
 				errors.append("%s: pos %s is outside the %s m disc" % [where, s.pos, disc_radius_m])
+		if s.has("yaw_deg") and not (s.yaw_deg is float or s.yaw_deg is int):
+			errors.append("%s: yaw_deg must be a number" % where)
+		if s.has("scale") and not ((s.scale is float or s.scale is int) and float(s.scale) > 0.0):
+			errors.append("%s: scale must be a positive number" % where)
 		if s.has("name") and not (s.name is Dictionary and s.name.has("cs") and s.name.has("en")):
 			errors.append("%s: name needs cs and en" % where)
 		if s.has("class") and not str(s["class"]) in ["E", "R", "F"]:

@@ -12,6 +12,14 @@ const Epoch = preload("res://museum/core/epoch.gd")
 const DATA := "res://museum/data/"
 const REGISTRY_PATH := DATA + "periods/index.json"
 
+## Everything the village and terrain files must satisfy before a village is built.
+static func village_errors(village: Dictionary, terrain_data: Dictionary, day_length_s: float) -> PackedStringArray:
+	var errors := Schema.validate_village(village, day_length_s)
+	errors.append_array(Schema.validate_terrain(terrain_data))
+	if errors.is_empty():      # the models are only read once the shape is known to be right
+		errors.append_array(structure_errors(village.get("structures", [])))
+	return errors
+
 ## SB-380: every structure's model is in the catalogue (the schema checks the shape; the catalogue is not core).
 static func structure_errors(structures: Array) -> PackedStringArray:
 	var errors := PackedStringArray()
@@ -86,10 +94,7 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 	if not furrows is Dictionary:      # a missing or broken file is one clear error here, not a crash further down
 		errors.append("furrows: cannot read %s" % (DATA + str(period.village.furrows)))
 		furrows = {}
-	errors.append_array(Schema.validate_village(village, float(period.day_length_s)))
-	errors.append_array(Schema.validate_terrain(terrain_data))
-	if errors.is_empty():
-		errors.append_array(structure_errors(village.get("structures", [])))
+	errors.append_array(village_errors(village, terrain_data, float(period.day_length_s)))
 	if not errors.is_empty():
 		return _refused(errors)
 	village["furrows"] = furrows

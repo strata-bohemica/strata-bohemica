@@ -28,6 +28,8 @@ func _init() -> void:
 	# outer arc: every outer structure stays 20-25 m (+-5) off the palisade
 	var segs := []
 	for p in v.structures:    # SB-380: the palisade is a list of structures; local x runs along the wall, half a segment each way
+		if not str(p.model).begins_with("ENE-PALISADE-001/") or str(p.model).contains("ditch"):
+			continue    # a ditch or a fence would not be a palisade
 		var a := deg_to_rad(float(p.yaw_deg))
 		var half := 5.0 if str(p.model).ends_with("palisade_10m") else 3.0
 		var dir := Vector2(cos(a), -sin(a)) * half

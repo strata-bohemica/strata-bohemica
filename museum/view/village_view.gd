@@ -188,6 +188,8 @@ func set_landscape_visible(on: bool) -> void:
 		barrow.visible = on
 	for trace in traces:
 		trace.visible = on
+	for s in structures:
+		s.visible = on
 
 ## How much of a house stands, 0..1 (SB-073 transition): 1 whole, less sinks it into the ground, 0 gone. Not part of the day's function of time.
 func show_house(id: int, amount: float) -> void:
