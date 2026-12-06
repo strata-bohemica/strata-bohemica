@@ -1,10 +1,29 @@
 {
   "id": "high_medieval",
   "schema": 2,
-  "name": {"cs": "Vrcholný středověk (kolem 1320)", "en": "High Middle Ages (around 1320)"},
-  "label": {"cs": "kolem 1320", "en": "around 1320"},
-  "village": {"layout": "villages/high_medieval.json", "furrows": "villages/breznice-furrows.json", "terrain": "villages/high_medieval-terrain.json"},
-  "homesteads": ["hs-01", "hs-02", "hs-03", "hs-04", "hs-05", "hs-06", "hs-07", "hs-08"],
+  "name": {
+    "cs": "Vrcholný středověk (kolem 1320)",
+    "en": "High Middle Ages (around 1320)"
+  },
+  "label": {
+    "cs": "kolem 1320",
+    "en": "around 1320"
+  },
+  "village": {
+    "layout": "villages/high_medieval.json",
+    "furrows": "villages/breznice-furrows.json",
+    "terrain": "villages/high_medieval-terrain.json"
+  },
+  "homesteads": [
+    "hs-01",
+    "hs-02",
+    "hs-03",
+    "hs-04",
+    "hs-05",
+    "hs-06",
+    "hs-07",
+    "hs-08"
+  ],
   "exhibits": [],
   "class_note": {
     "cs": "Štítek „kolem 1320“ je naše volba (R); scéna je složená hypotetická vesnice (F): kolonizační vesnice složená z existujících modelů, bez tvrzení o skutečném osídlení konkrétní lokality.",
@@ -15,19 +34,71 @@
   "transition": {
     "class": "F",
     "from": {
-      "bronze_late": {"text": {"cs": "Naše rekonstrukce (F): mezi vsí doby bronzové kolem 1100 př. n. l. a touto vsí kolem 1320 leží zhruba 2400 let. Kontinuita osídlení zde není doložena. Stejné místo je naše volba, ne nález. Stará vesnice zanikla, krajina zarostla a noví usedlíci ji zase mýtili a stavěli na jejích plochách. Terén a potok zůstávají a z vysázených stromů jich několik také; domy, ploty a pásy polí se stavějí znovu. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.", "en": "Our reconstruction (F): roughly 2400 years lie between the Bronze Age village of around 1100 BCE and this village of around 1320. No continuity of settlement is attested here. The same place is our choice, not a find. The old village was abandoned, the land overgrew and the new settlers cleared it again and built on its plots. The terrain and the brook stay, and so do some of the planted trees; the houses, fences and field strips are built anew. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."}},
-      "hallstatt_c": {"text": {"cs": "Naše rekonstrukce (F): mezi halštatskou vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let. Kontinuita osídlení zde není doložena. Vsi nestojí na stejném místě podle nálezu, ale podle naší volby. Stará vesnice zanikla, krajina zarostla a noví usedlíci ji zase mýtili a stavěli na jejích plochách. Terén a potok zůstávají a z vysázených stromů jich několik také; domy, ploty a pásy polí se stavějí znovu a mohyly, které ukazovala předchozí epocha, byly naše vrstva paměti třídy F, kterou tato scéna neopakuje. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.", "en": "Our reconstruction (F): roughly 2000 years lie between the Hallstatt village of around 650 BCE and this village of around 1320. No continuity of settlement is attested here. The villages stand in the same place by our choice, not by a find. The old village was abandoned, the land overgrew and the new settlers cleared it again and built on its plots. The terrain and the brook stay, and so do some of the planted trees; the houses, fences and field strips are built anew, and the burial mounds the earlier epoch showed were our class-F memory layer, which this scene does not repeat. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."}}
+      "bronze_late": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): mezi vsí doby bronzové kolem 1100 př. n. l. a touto vsí kolem 1320 leží zhruba 2400 let. Kontinuita osídlení zde není doložena. Stejné místo je naše volba, ne nález. Stará vesnice zanikla, krajina zarostla a noví usedlíci ji zase mýtili a stavěli na jejích plochách. Terén a potok zůstávají a z vysázených stromů jich několik také; domy, ploty a pásy polí se stavějí znovu. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.",
+          "en": "Our reconstruction (F): roughly 2400 years lie between the Bronze Age village of around 1100 BCE and this village of around 1320. No continuity of settlement is attested here. The same place is our choice, not a find. The old village was abandoned, the land overgrew and the new settlers cleared it again and built on its plots. The terrain and the brook stay, and so do some of the planted trees; the houses, fences and field strips are built anew. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+        }
+      },
+      "hallstatt_c": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): mezi halštatskou vsí kolem 650 př. n. l. a touto vsí kolem 1320 leží zhruba 2000 let. Kontinuita osídlení zde není doložena. Vsi nestojí na stejném místě podle nálezu, ale podle naší volby. Stará vesnice zanikla, krajina zarostla a noví usedlíci ji zase mýtili a stavěli na jejích plochách. Terén a potok zůstávají a z vysázených stromů jich několik také; domy, ploty a pásy polí se stavějí znovu a mohyly, které ukazovala předchozí epocha, byly naše vrstva paměti třídy F, kterou tato scéna neopakuje. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.",
+          "en": "Our reconstruction (F): roughly 2000 years lie between the Hallstatt village of around 650 BCE and this village of around 1320. No continuity of settlement is attested here. The villages stand in the same place by our choice, not by a find. The old village was abandoned, the land overgrew and the new settlers cleared it again and built on its plots. The terrain and the brook stay, and so do some of the planted trees; the houses, fences and field strips are built anew, and the burial mounds the earlier epoch showed were our class-F memory layer, which this scene does not repeat. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+        }
+      },
+      "eneolithic": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): mezi eneolitickou ostrožní osadou kolem 2900 př. n. l. a touto vsí kolem 1320 leží zhruba 4200 let. Kontinuita osídlení zde není doložena. Vsi nestojí na stejném místě podle nálezu, ale podle naší volby. Stará osada zanikla, krajina zarostla a noví usedlíci ji zase mýtili a stavěli na jejích plochách. Terén a potok zůstávají a z vysázených stromů jich několik také; domy, palisáda a pásy polí se stavějí znovu a mohyly, které ukazovala předchozí epocha, byly naše vrstva paměti třídy F, kterou tato scéna neopakuje. Jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.",
+          "en": "Our reconstruction (F): roughly 4200 years lie between the Eneolithic spur settlement of around 2900 BCE and this village of around 1320. No continuity of settlement is attested here. The villages stand in the same place by our choice, not by a find. The old settlement was abandoned, the land overgrew and the new settlers cleared it again and built on its plots. The terrain and the brook stay, and so do some of the planted trees; the houses, the palisade and the field strips are built anew, and the barrows the previous epoch showed were our class-F memory layer, which this scene does not repeat. This is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+        }
+      }
     }
   },
   "segments": [
-    {"id": "sleep",     "from": 0.000, "to": 0.185},
-    {"id": "wake",      "from": 0.185, "to": 0.215},
-    {"id": "walk_out",  "from": 0.215, "to": 0.290},
-    {"id": "work",      "from": 0.290, "to": 0.500},
-    {"id": "meal",      "from": 0.500, "to": 0.580},
-    {"id": "work",      "from": 0.580, "to": 0.710},
-    {"id": "walk_home", "from": 0.710, "to": 0.785},
-    {"id": "settle",    "from": 0.785, "to": 0.815},
-    {"id": "sleep",     "from": 0.815, "to": 1.000}
+    {
+      "id": "sleep",
+      "from": 0.0,
+      "to": 0.185
+    },
+    {
+      "id": "wake",
+      "from": 0.185,
+      "to": 0.215
+    },
+    {
+      "id": "walk_out",
+      "from": 0.215,
+      "to": 0.29
+    },
+    {
+      "id": "work",
+      "from": 0.29,
+      "to": 0.5
+    },
+    {
+      "id": "meal",
+      "from": 0.5,
+      "to": 0.58
+    },
+    {
+      "id": "work",
+      "from": 0.58,
+      "to": 0.71
+    },
+    {
+      "id": "walk_home",
+      "from": 0.71,
+      "to": 0.785
+    },
+    {
+      "id": "settle",
+      "from": 0.785,
+      "to": 0.815
+    },
+    {
+      "id": "sleep",
+      "from": 0.815,
+      "to": 1.0
+    }
   ]
 }

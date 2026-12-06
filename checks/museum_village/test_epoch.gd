@@ -74,7 +74,7 @@ func _init() -> void:
 func _registry_and_manifest(t, all: Dictionary) -> void:
 	var reg := Loader.registry()
 	t.eq(Schema.validate_registry(reg).size(), 0, "the registry validates")
-	t.eq(reg.epochs, ["bronze_late", "hallstatt_c"], "the registry lists both epochs (bronze_late, hallstatt_c)")
+	t.eq(reg.epochs, ["bronze_late", "hallstatt_c", "eneolithic", "high_medieval"], "the registry lists the four epochs in the order of the plan (LBA, Ha C, ENE, MED)")
 	t.eq(reg.default, "bronze_late", "the default epoch is epoch 1")
 	t.eq(Loader.load_all().epoch, "bronze_late", "load_all() with no id loads the default epoch")
 
@@ -98,7 +98,10 @@ func _registry_and_manifest(t, all: Dictionary) -> void:
 				var used := false
 				for house_id in ep_world.occupied:
 					used = used or ep_world.occupied[house_id].craft.id == file.get_basename()
-				t.ok(used, "%s: craft %s is used by a homestead of the epoch" % [ep_id, file])
+				# a written card may stay unstaffed in this version (SB-207: ENE water), but only if it says so in the data
+				var card: Dictionary = Schema.load_json(crafts_dir + file)
+				var unstaffed: bool = card.get("staffed", true) == false and str(card.get("staffed_note", "")) != ""
+				t.ok(used or unstaffed, "%s: craft %s is used by a homestead of the epoch, or declares itself unstaffed" % [ep_id, file])
 	# a manifest may be filed before its village and homesteads exist (SB-204, SB-166): it is not in the registry yet,
 	# but it must still validate and name its own file
 	for file in DirAccess.get_files_at("res://museum/data/periods/"):

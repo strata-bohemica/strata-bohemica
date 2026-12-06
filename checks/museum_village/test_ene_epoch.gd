@@ -10,6 +10,8 @@ const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Lighting = preload("res://museum/core/lighting.gd")
 const LightView = preload("res://museum/view/light_view.gd")
+const TerrainView = preload("res://museum/view/terrain_view.gd")
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 
 const ENE := "eneolithic"
 const DAY := 360.0
@@ -104,6 +106,18 @@ static func _day_failures(L: Variant, lv: LightView, live_max: int, shadow_max: 
 			x += 15.0
 	return bad
 
+## WCAG 2.1 contrast ratio of two sRGB colours (1 : 1 to 21 : 1).
+static func _contrast(a: Color, b: Color) -> float:
+	var la := _luminance(a)
+	var lb := _luminance(b)
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+static func _luminance(c: Color) -> float:
+	return 0.2126 * _linear(c.r) + 0.7152 * _linear(c.g) + 0.0722 * _linear(c.b)
+
+static func _linear(v: float) -> float:
+	return v / 12.92 if v <= 0.04045 else pow((v + 0.055) / 1.055, 2.4)
+
 func _initialize() -> void:
 	await process_frame
 	var t := T.new()
@@ -161,6 +175,31 @@ func _initialize() -> void:
 	world.remove_child(lvc)
 	lvc.free()
 
+	# the ground draws the ENE paths, whose records wrap the points ({points, kind}: high_medieval and eneolithic);
+	# bronze_late and hallstatt_c still give a bare list, and both must draw (SB-213 found the record shape unhandled)
+	t.ok(all.village.paths[0] is Dictionary and all.village.paths[0].has("points"), "ENE paths are records around their points")
+	var tv := TerrainView.new()
+	root.add_child(tv)
+	tv.build(all.terrain, all.village)
+	var ribbons := 0
+	for child in tv.get_children():
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh != null:
+			ribbons += 1
+	t.ok(ribbons >= 3, "the ENE ground builds its paths and stream (%d surfaces)" % ribbons)
+	tv.queue_free()
+	for other in ["bronze_late", "hallstatt_c", "high_medieval"]:
+		var w := Fixture.load_all(self, other)
+		t.ok(w.get("loaded", false), "%s loads" % other)
+		var tv2 := TerrainView.new()
+		root.add_child(tv2)
+		tv2.build(w.terrain, w.village)
+		var n := 0
+		for child in tv2.get_children():
+			if child is MeshInstance3D:
+				n += 1
+		t.ok(n >= 3, "%s: the ground draws its paths and stream too (%d surfaces)" % [other, n])
+		tv2.queue_free()
+
 	# the LBA epoch and its ground are untouched by ENE: the same bytes as before this branch
 	const SHA := {
 		"res://museum/data/periods/bronze_late.json": "8430047306a5dcf59c0bef8e31bae293325ceb72342e4c4783705da478293e52",
@@ -180,6 +219,12 @@ func _initialize() -> void:
 		t.ok(text.contains("composed") or text.contains("složen"), "%s: the class note calls the reconstruction composed" % lang)
 		t.ok(text.contains("museum terrain") or text.contains("terén muzea"), "%s: the class note says the terrain is the museum's" % lang)
 		t.ok(not text.contains("březnice u bechyně") and not text.contains("breznice u bechyn"), "%s: the class note makes no claim about a real site" % lang)
+
+	# the epoch switch's label on a phone: the button text against the panel it sits on, WCAG contrast at least 4.5 : 1
+	# (the dock's panel is the theme's panel style, its buttons take the theme's font colours; the labels are the years)
+	for fg in [MuseumTheme.BONE, MuseumTheme.STRAW]:
+		for bg in [MuseumTheme.INK, MuseumTheme.SOIL]:
+			t.ok(_contrast(fg, bg) >= 4.5, "the epoch label (%s) on the panel (%s) reads at %.2f : 1 on a phone" % [fg.to_html(false), bg.to_html(false), _contrast(fg, bg)])
 
 	# the day length of the epoch reaches the soundscape (SB-072): the daily bucket divides the ENE day
 	var sound: Dictionary = Schema.load_json("res://museum/data/sound.json")
