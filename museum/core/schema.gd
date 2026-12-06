@@ -106,6 +106,10 @@ static func validate_craft(d: Dictionary) -> PackedStringArray:
 		if p.has("held"):
 			for rule in p.held:
 				_need(rule, ["node", "clip"], "%s prop '%s' held rule" % [where, p.get("id", "?")], errors)
+		if p.has("morph"):
+			_need(p.morph, ["clip", "from", "to"], "%s prop '%s' morph rule" % [where, p.get("id", "?")], errors)
+			if p.morph.has("from") and p.morph.has("to") and float(p.morph["to"]) <= float(p.morph["from"]):
+				errors.append("%s prop '%s': morph rule needs to > from" % [where, p.get("id", "?")])
 	_need(d.card, ["status", "sources", "unknown", "evidence", "reconstruction"], where + " card", errors)
 	if d.card.has("unknown"):
 		for u in d.card.unknown:

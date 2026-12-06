@@ -2,17 +2,16 @@
  "example_only": false,
  "spec_version": "2.0",
  "asset_id": "POTTERY-001",
- "revision": "r001",
- "previous_revision": null,
- "brief": "SB-058 part 1 (team/museum-kanban/tasks/SB-058.md, SB-057): museum pottery package. Owner decisions 2026-11-23: (a) public release of MUSEUM-018/019 models under CC BY 4.0 allowed; (b) choreography solved by splitting clips (enter / cycle / exit, no walking), not by changing CraftProps code; (c) scope: existing hand-forming of the MUSEUM-018 bowl as an experimental variant (BREZ-008/010: no firing, no Hněvotín). Contract: art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md, kit spec 2.0.",
+ "revision": "r002",
+ "previous_revision": "r001",
+ "brief": "BREZ-009 variant B (team/museum-kanban/tasks/BREZ-009.md): show the wall smoothing under the hands, which r001 could not (CraftProps could only show or hide a whole bowl). The museum asks for one morph per work block: the bowl is the unfinished one through the cycle, and form_exit starts with the take's 2 s smoothing window, then the sweep on the smoothed wall and the withdrawal. Owner decision 2026-11-23 on the artefact, technique and scope is unchanged; only the display of the motion changes.",
  "status": "draft",
- "author": "Claude Code agent (SB-058 part 1); clip split and skin nodes are new, pose math and all meshes are MUSEUM-018/019 project work",
+ "author": "pi agent session (BREZ-009), following the manager's choice of variant B; the pose math is still MUSEUM-019's, the morph mesh is MUSEUM-019's FormingTransition, the bowls and props are MUSEUM-018",
  "actual_agent_model": "Claude Code session reporting model id claude-opus-5-5; the commit trailer requested by the dispatcher names Claude Sonnet 5.5. Not independently verifiable from inside the session.",
  "tools": [
-  "Python 3 standard library (source/build.py, imports MUSEUM-019 source/build.py unchanged)",
-  "numpy (independent GLB parser, skinning, contact) via uv",
-  "Blender 5.0.1 as the bpy module from PyPI via uv, Python 3.11 (glTF re-import, Workbench stills); Blender is not installed on this machine",
-  "Godot Engine 4.5.1-stable (headless import/probe, museum CraftTimeline/CraftProps simulation; GPU captures gl_compatibility/opengl3)"
+  "Python 3 standard library (source/build.py, source/build_transition.py, both importing MUSEUM-019 build.py unchanged)",
+  "numpy via uv (source/verify_morph.py: independent GLB reader, skinning, fingertip-to-wall distance)",
+  "Godot Engine 4.5.1-stable (museum headless checks: data, view, core; GPU captures of the exhibit)"
  ],
  "units": "metres",
  "up_axis": "+Y",
@@ -37,12 +36,11 @@
   {
    "file": "models/person_forming.glb",
    "role": "craft skin: PERSON-001 r002 body/rig/skin byte-identical (via MUSEUM-019), clips form_enter / form / form_exit, in place, no walking; static skin nodes block_place and vessel_hold",
-   "sha256": "cb00fd4a2aa91ecfe692cf8e893176a7a35a1fb48cbf1b3e7a8cd05061318952",
-   "file_bytes": 361632,
+   "sha256": "b78692589a05a5d33dfd17962960cb897d27500ee94cb38e08f81e7563bcc335",
+   "file_bytes": 446880,
    "triangles": 2052,
    "godot_triangles": 2052,
    "godot_cull_back": true,
-   "blender_reimport_triangles": 2132,
    "materials": 2,
    "material_names": [
     "body",
@@ -140,7 +138,8 @@
      ],
      "first_pose": "standing, arms at rest twist (= form_exit last pose)",
      "last_pose": "crouched, hands settled above the raised bowl (= form first pose)",
-     "loop": "none (one-shot)"
+     "loop": "none (one-shot)",
+     "unchanged_from_r001_mm": 0.0
     },
     {
      "name": "form",
@@ -156,7 +155,8 @@
      "first_pose": "hands above the raised bowl",
      "last_pose": "identical to first pose (seam 0.0 deg)",
      "loop": "cycle clip; seamless (museum CraftTimeline repeats it by clip time; the glTF/Godot loop flag is not used)",
-     "bowl": "bowl_coil_raised only; hands on the raised wall geometry in every key"
+     "bowl": "bowl_coil_raised only; hands on the raised wall geometry in every key",
+     "unchanged_from_r001_mm": 0.0
     },
     {
      "name": "form_exit",
@@ -166,17 +166,20 @@
      "interpolation": "LINEAR",
      "godot_length_s": 3.45,
      "take_range_s": [
-      12.55,
+      7.0,
       16.0
      ],
-     "first_pose": "= form last pose; bowl_smoothed swapped in here (the one swap), hands above the rim",
-     "last_pose": "standing (= form_enter first pose, 2e-06 deg)",
-     "loop": "none (one-shot); ends standing in place, no turn or walk"
+     "first_pose": "hands on the raised bowl wall, the take's smoothing window begins",
+     "last_pose": "standing (= form_enter first pose, seam 0.0 mm)",
+     "loop": "none (one-shot); ends standing in place, no turn or walk",
+     "wall": "the morph weight ramps 0 -> 1 over 0-2 s (the take's 7-9 s ease); the hands follow the changing wall (fingertips 1.32 mm L / 0.46 mm R at the closest, 2.92 / 3.66 mm at the farthest key of the move)",
+     "cut": "the museum starts form_exit at block end - 9.0 s, mid-cycle: body jump 128.3 mm from the cycle end and 131.7 mm from the worst cycle key (r001: up to 134 mm, unchanged class)"
     }
    ],
    "export_bounds_note": "bind pose; animated poses differ",
    "blender_reimport_note": "Blender count includes the importer's 80-triangle Icosphere bone-display shape; body = 2052",
-   "root_motion": "none: PERSON_rig root identity and never animated; pelvis translates locally"
+   "root_motion": "none: PERSON_rig root identity and never animated; pelvis translates locally",
+   "unverified_here": "Blender re-import and Godot import probe not re-run for r002; the body mesh, rig, skin and palette are the r001 bytes (same source prefix), only the clips differ."
   },
   {
    "file": "models/work_block.glb",
@@ -429,7 +432,7 @@
   },
   {
    "file": "models/bowl_coil_raised.glb",
-   "role": "MUSEUM-018 unfired bowl during raising (coils visible), byte copy; shown (held at vessel_hold, grip base_center) in form_enter and form",
+   "role": "MUSEUM-018 unfired bowl during raising (coils visible), byte copy; endpoint evidence for bowl_transition (the museum shows the morphing prop instead)",
    "sha256": "34af7bf611f4b8797ad33492123b3f1b0785734eda23cb46cf8ffae7da5a6ec0",
    "file_bytes": 84416,
    "triangles": 3456,
@@ -526,7 +529,7 @@
   },
   {
    "file": "models/bowl_smoothed.glb",
-   "role": "MUSEUM-018 unfired bowl after smoothing, byte copy; shown (held at vessel_hold, grip base_center) in form_exit only",
+   "role": "MUSEUM-018 unfired bowl after smoothing, byte copy; endpoint evidence for bowl_transition (the museum shows the morphing prop instead)",
    "sha256": "4219205a1bd6cac07efc881b4591907453ce39c8ce094c0a9bd5a247c72a617b",
    "file_bytes": 75196,
    "triangles": 3072,
@@ -620,70 +623,93 @@
    },
    "animations": [],
    "identical_to": "art/returns/museum-pottery/models/bowl_smoothed.glb (MUSEUM-018, frozen)"
+  },
+  {
+   "file": "models/bowl_transition.glb",
+   "role": "NEW. The unfinished bowl as one morphing prop: MUSEUM-019's FormingTransition blend-shape mesh (MUSEUM-018's two bowls resampled onto one topology), exported standalone with the raised bowl's origin, material and anchor conventions; morph weight 0 = coil-raised bowl, 1 = smoothed bowl",
+   "sha256": "c392959cc70c51f863f30b39130ed8788cc73fdb79ca3841c09b0568eb772156",
+   "file_bytes": 209544,
+   "triangles": 5760,
+   "vertices": 2882,
+   "morph_targets": 1,
+   "morph_target_names": [
+    "Smooth"
+   ],
+   "material_names": [
+    "Unfired earth-brown clay"
+   ],
+   "anchors": {
+    "base_center": {
+     "parent": "bowl_transition",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "note": "NEW (prop grip). No opening_center or work-contact anchors: the wall moves, so a fixed point on it would be wrong at the other end of the morph."
+    }
+   },
+   "endpoints": {
+    "max_vertex_to_surface_mm": {
+     "bowl_coil_raised": 0.0,
+     "bowl_smoothed": 0.0
+    },
+    "note": "measured by source/build_transition.py, which fails above 0.5 mm"
+   },
+   "animations": [],
+   "unverified_here": "Godot import of the blend shape not probed in this run; the museum checks read the mesh."
   }
  ],
  "kit_totals": {
-  "triangles_all_models": 13844,
-  "glb_bytes_total": 651708,
-  "shown_at_once_while_working": "person_forming + work_block + clay_stock + clay_coil + one bowl"
+  "triangles_all_models": 19604,
+  "glb_bytes_total": 946500,
+  "shown_at_once_while_working": "person_forming + work_block + clay_stock + clay_coil + bowl_transition"
  },
  "contact_summary": {
+  "method": "source/verify_morph.py: linear blend skinning (glTF rules) per 1/40 s key, fingertip vertices (>0.5 weight on fingers.L/R) to the nearest triangle of the wall at that key's morph weight",
   "form_enter": {
    "keys": 139,
-   "keys_with_body_inside_a_prop": 0,
-   "max_bowl_penetration_depth_mm": 0.0,
-   "ground_min_y_m": 0.0,
-   "max_vertex_step_per_key_m": 0.01611,
-   "fingertip_gap_mm": {
-    "L": {
-     "min": 41.71,
-     "max": 652.03
-    },
-    "R": {
-     "min": 78.14,
-     "max": 714.8
-    }
-   }
+   "note": "unchanged from r001: hands settle above the raised bowl; see r001/checks/contact.json"
   },
   "form": {
    "keys": 365,
-   "keys_with_body_inside_a_prop": 8,
-   "max_bowl_penetration_depth_mm": 3.59,
-   "ground_min_y_m": 0.0,
-   "max_vertex_step_per_key_m": 0.00903,
-   "fingertip_gap_mm": {
-    "L": {
-     "min": 1.28,
-     "max": 79.24
-    },
-    "R": {
-     "min": 0.04,
-     "max": 78.14
-    }
-   }
+   "note": "unchanged from r001 (0.000 mm against r001 keys): raised bowl, hands on its wall"
   },
   "form_exit": {
-   "keys": 139,
-   "keys_with_body_inside_a_prop": 0,
-   "max_bowl_penetration_depth_mm": 0.0,
-   "ground_min_y_m": 0.0,
-   "max_vertex_step_per_key_m": 0.02952,
-   "fingertip_gap_mm": {
+   "keys": 361,
+   "keys_with_wall_moving": 77,
+   "keys_with_hands_on_the_wall": 208,
+   "fingertip_gap_mm_during_the_move": {
     "L": {
-     "min": 9.91,
-     "max": 619.57
+     "min": 1.32,
+     "max": 2.92
     },
     "R": {
-     "min": 43.89,
-     "max": 683.22
+     "min": 0.46,
+     "max": 3.66
     }
-   }
-  },
-  "museum019_take_max_vertex_step_per_key_m": 0.10739,
-  "form_to_exit_start_jump_max_m": 0.13409,
-  "source": "checks/contact.json"
+   },
+   "fingertip_gap_mm_whole_clip": {
+    "L": 1.32,
+    "R": 0.01
+   },
+   "max_vertex_step_per_key_mm": 29.9,
+   "seams_mm": {
+    "enter_end_to_form_start": 0.0,
+    "form_end_to_form_start_loop": 0.0,
+    "form_end_to_exit_start_cut": 128.3,
+    "exit_end_to_enter_start": 0.0
+   },
+   "cut_jump_from_every_form_key_mm": 131.7
+  }
  },
- "museum_wiring_proposal": "source/craft_example.json (not applied; museum PR is a separate follow-up step)",
+ "museum_wiring_proposal": "source/craft_example.json: one prop `bowl` = POTTERY-001/bowl_transition held at the skin node vessel_hold in form_enter, form and form_exit, with morph weight 0-2 s of form_exit (smoothstep); the two kit bowls stay in the package as the endpoint evidence, not as props.",
  "museum_import_requirements": "person_forming.glb.import: AnimationPlayer optimizer/enabled=false and gltf/naming_version=2 (tested here, checks/godot_person_forming.glb.import.txt); props default import",
  "input_hashes": {
   "art/returns/museum-pottery/models/bowl_coil_raised.glb": "34af7bf611f4b8797ad33492123b3f1b0785734eda23cb46cf8ffae7da5a6ec0",
@@ -703,7 +729,8 @@
   "team/museum-kanban/tasks/SB-058.md": "69c58214751d3ef8ac3f92a656ed25a0ccc80fb5094c5be4bf554a6f8c08a63a",
   "team/museum-kanban/tasks/BREZ-008.md": "9a657a994b282be592b99a027a0211a76192e30e1795ee54210f4ba69862830c",
   "team/museum-kanban/tasks/BREZ-010.md": "347edf7f13c5cc1b8dd7d16815750e06a8e267e125d7f047be9e5bd7d28fb4a8",
-  "team/evidence/breznice/BREZ-008/README.md": "21da4656a7c2770486f3b3999b401ac819ebbf16dde73a701431c937ce76a0ed"
+  "team/evidence/breznice/BREZ-008/README.md": "21da4656a7c2770486f3b3999b401ac819ebbf16dde73a701431c937ce76a0ed",
+  "art/returns/museum-pottery-v3/POTTERY-001/r001/models/person_forming.glb": "cb00fd4a2aa91ecfe692cf8e893176a7a35a1fb48cbf1b3e7a8cd05061318952"
  },
  "parts_and_uncertainties": [
   "Bowl shape class M2 and wall thickness: local Březnice evidence (BREZ-008, DTB1) — M.",
@@ -711,15 +738,16 @@
   "Flat base: not attested for M2 at Březnice (no M2 with a recorded base); regional analogy only.",
   "Coil building and the forming gestures: analogy (experiments, general syntheses), not local evidence.",
   "Discrete bowl swap, once, at the start of form_exit (the cycle shows only the raised bowl): display convention of this package (F), not a claim about how fast a bowl was made.",
-  "No firing, no kiln, no wheel, no Hněvotín (owner decision (c); BREZ-010 deferred)."
+  "No firing, no kiln, no wheel, no Hněvotín (owner decision (c); BREZ-010 deferred).",
+  "The smoothing motion and the 2 s window: MUSEUM-019's authored take (R/F), not a local record of how fast a Březnice bowl was smoothed; the displayed duration is a display choice."
  ],
  "own_work_license": "CC BY 4.0 for the original project models of this package (MUSEUM-018/019 derived) — owner approval 2026-11-23 in conversation; see PROVENANCE.md",
  "incorporated_resources": [],
  "deviations": [
-  "MUSEUM-019's FormingTransition blend-shape mesh is not exported: CraftProps can show or hide whole props but not drive a blend shape, so the bowls swap discretely.",
-  "Arm roll of upper_arm/forearm made continuous (twist about the segment axis only; joint positions and hand orientation per key unchanged); MUSEUM-019 had a 113 deg single-key roll at 3.4 s.",
-  "No ZIP; package made inside the studio repository (precedent HOUSE-004 r002, LOOMWEIGHT-001 r002).",
-  "No village views at ortho 25/16, no PERSON/POT/HOUSE line-up: sizes are unchanged MUSEUM-018 kit; see CHECKS.md.",
-  "GPU captures at the window size the compositor gave (checks/godot_shot_log.json), not forced 1280x800."
+  "The smoothing is shown once per work block, at the start of form_exit, not every cycle: the wall can only move 0 -> 1 and the museum's cycle repeats. The bowl stays smoothed to the end of the block and is hidden at rest, so the return to the unfinished bowl is never visible (BREZ-009 variant B).",
+  "form_exit now starts at take 7.0 s instead of 12.55 s, so the museum's mid-cycle cut jumps the body by 128.3 mm (131.7 mm from the worst cycle key). r001 had the same class of defect (up to 134 mm); the fix is block lengths of 3.45 + n x 9.1 + 9.0 s, which belongs to the period data, not to the clip.",
+  "The morph weight uses the take's own smoothstep (u*u*(3-2u)) over 0-2 s of form_exit, so the wall and the hands move together; a linear weight would let them drift apart by up to 2.7 mm of height.",
+  "Blender re-import, the Godot import probe and the GPU still set were not re-run for r002 (no Blender on this machine in this run); the museum's own headless checks were run instead.",
+  "Arm roll: r002 keeps r001's continuous-roll pass; the exit is unwrapped from its own first key because it no longer starts where the cycle ends."
  ]
 }

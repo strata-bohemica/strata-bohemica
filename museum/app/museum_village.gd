@@ -17,6 +17,7 @@ const Picking = preload("res://museum/core/picking.gd")
 const CardPanel = preload("res://museum/ui/card_panel.gd")
 const TimeBar = preload("res://museum/ui/time_bar.gd")
 const SoundView = preload("res://museum/view/sound_view.gd")
+const SoundSourcesView = preload("res://museum/view/sound_sources_view.gd")
 const CameraRig = preload("res://museum/core/camera_rig.gd")
 const ObjectView = preload("res://museum/core/object_view.gd")
 const ObjectStage = preload("res://museum/view/object_stage.gd")
@@ -67,6 +68,7 @@ var night_sky                      # view/night_sky.gd: stars and the moon when 
 var epoch_id := ""                 # "" = the saved choice, else the registry's default; the checks preset another to see the refusal
 var transition: Dictionary = {}    # while the village changes: {from, to, world, view, p, duration_s}; {} otherwise
 var sound
+var sound_sources                  # view/sound_sources_view.gd: the stream, hearth and animal sources (SB-020)
 var object_stage                   # the object viewer's own little world (view/object_stage.gd)
 var object_viewer                  # its panel (ui/object_viewer.gd)
 var weather                        # view/weather_view.gd: applies core/weather.gd, owns on/off and quality
@@ -121,6 +123,9 @@ func _ready() -> void:
 	village = VillageView.new()
 	add_child(village)
 	village.build(world.village, world.terrain, world.occupied, world.pending)
+	sound_sources = SoundSourcesView.new()
+	add_child(sound_sources)
+	sound_sources.build(world, village)
 	_build_weather_and_light()
 	t = START_FRACTION * float(period.day_length_s)
 	_fit_ui_scale()
@@ -154,6 +159,10 @@ func _build_world() -> void:
 	camera.fov = 40
 	camera.far = 600.0
 	add_child(camera)
+	camera.current = true
+	var listener := AudioListener3D.new()    # the 3D sources are heard from the village camera, also while the object viewer is open
+	camera.add_child(listener)
+	listener.make_current()
 	night_sky = NightSky.new()
 	add_child(night_sky)
 	night_sky.build()
@@ -452,6 +461,7 @@ func _finish_transition() -> void:
 	village.queue_free()
 	weather.queue_free()
 	light.queue_free()
+	sound_sources.queue_free()
 	world = target
 	period = target.period
 	epoch_id = str(period.id)
@@ -460,6 +470,9 @@ func _finish_transition() -> void:
 	focus_ids = world.occupied.keys()
 	focus_ids.sort()
 	sound.day_length = float(period.day_length_s)
+	sound_sources = SoundSourcesView.new()
+	add_child(sound_sources)
+	sound_sources.build(world, village)
 	_build_weather_and_light()
 	weather.set_enabled(was_enabled)
 	weather.set_quality(quality)
@@ -569,6 +582,7 @@ func _refresh(delta: float) -> void:
 	weather.apply(t, base_light, camera.position)
 	sun.visible = sun.light_energy > 1e-3        # below the horizon: no light, and no shadow map to draw
 	light.apply(camera.position, cutaway, weather.quality, 1.0 - daylight)
+	sound_sources.apply(t, camera.position, 1.0 - daylight, cutaway, paused, speed)
 	# keep the subject in the free part of the screen while the card covers the right side
 	_card_shift = lerpf(_card_shift, 1.0 if card_panel.visible else 0.0, k)
 	var aspect: float = get_viewport().get_visible_rect().size.aspect()

@@ -43,8 +43,8 @@
       }
     },
     {
-      "id": "bowl_raised",
-      "asset": "POTTERY-001/bowl_coil_raised",
+      "id": "bowl",
+      "asset": "POTTERY-001/bowl_transition",
       "grip": "base_center",
       "held": [
         {
@@ -54,19 +54,17 @@
         {
           "node": "vessel_hold",
           "clip": "form"
-        }
-      ]
-    },
-    {
-      "id": "bowl_smoothed",
-      "asset": "POTTERY-001/bowl_smoothed",
-      "grip": "base_center",
-      "held": [
+        },
         {
           "node": "vessel_hold",
           "clip": "form_exit"
         }
-      ]
+      ],
+      "morph": {
+        "clip": "form_exit",
+        "from": 0.0,
+        "to": 2.0
+      }
     }
   ],
   "card": {
@@ -102,8 +100,8 @@
       }
     ],
     "reconstruction": {
-      "cs": "Ukázka je pokusná varianta: jak se na Březnici nádoby vyráběly, doloženo není. Dřep u špalku, pohyby rukou na stěně misky, příchod a odchod, pracovní špalek, zásoba hlíny a váleček jsou rekonstrukce. Rozpracovaná miska s viditelnými válečky se při odchodu najednou vymění za zhlazenou; je to zkratka zobrazení, ne údaj o tom, jak dlouho výroba misky trvala. Samotné zhlazování se neukazuje. Nádoba zůstává nevypálená.",
-      "en": "This is an experimental variant: how vessels were made at Březnice is not attested. Crouching at the block, the hand movements on the bowl wall, getting down to work and leaving it, the work block, the clay stock and the spare coil are reconstructed. The unfinished bowl with visible coils is replaced at once by a smoothed one when the potter leaves; this is a display shortcut, not a statement about how long making a bowl took. The smoothing itself is not shown. The vessel stays unfired."
+      "cs": "Ukázka je pokusná varianta: jak se na Březnici nádoby vyráběly, doloženo není. Dřep u špalku, pohyby rukou na stěně misky, příchod a odchod, pracovní špalek, zásoba hlíny a váleček jsou rekonstrukce. Na konci pracovní doby se rozpracovaná miska s viditelnými válečky pod rukama hrnčíře zhladí: stěna se zvedne a rozevře, ruce jedou po ní. Dvě sekundy zhlazování jsou zobrazovací čas, ne údaj o tom, jak dlouho výroba misky trvala. Nádoba zůstává nevypálená.",
+      "en": "This is an experimental variant: how vessels were made at Březnice is not attested. Crouching at the block, the hand movements on the bowl wall, getting down to work and leaving it, the work block, the clay stock and the spare coil are reconstructed. At the end of the working spell the unfinished bowl with visible coils is smoothed under the potter's hands: the wall rises and opens out while the hands travel over it. The two seconds of smoothing are display time, not a statement about how long making a bowl took. The vessel stays unfired."
     },
     "unknown": [
       {
