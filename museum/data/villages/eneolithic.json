@@ -2,7 +2,7 @@
   "id": "eneolithic",
   "schema": 1,
   "disc_radius_m": 70.0,
-  "note": "F: hypothetical Eneolithic (Řivnáč) spur village on the museum terrain; 9 structures, 5 occupied, 4 outer/abandoned. Variant B plateau (SB-202), 52.7 m from the stream.",
+  "note": "F: hypothetical Eneolithic (Řivnáč) spur village on the museum terrain; 9 structures, 5 occupied, 4 outer/abandoned; the abandoned one stands as a house since SB-379. Variant B plateau (SB-202), 52.7 m from the stream.",
   "memory_class": "F",
   "memory_note": "F: long and round barrows at the edge are a memory layer, not a settlement claim.",
   "houses": [
@@ -125,18 +125,21 @@
       "door": "E",
       "orig_house_id": 8,
       "occupied": true
-    }
-  ],
-  "abandoned_platforms": [
+    },
     {
+      "id": 9,
+      "cluster": "outer",
+      "craft": "field",
+      "label": "Opuštěný dům",
       "pos": [
         -24.0,
         -8.0
       ],
+      "y": 10.88,
+      "yaw_deg": 90.0,
+      "door": "E",
       "orig_house_id": 9,
-      "note": "F: fourth outer platform, left unoccupied (S2/S4).",
-      "state": "grassed",
-      "y": 10.88
+      "occupied": false
     }
   ],
   "palisade": [

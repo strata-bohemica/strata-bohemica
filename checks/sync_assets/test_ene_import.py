@@ -14,7 +14,8 @@ CATALOGUE = json.load(open(os.path.join(ROOT, 'museum/data/assets.json')))
 # Whole assets (every model of the newest revision) are given as a count only.
 EXPECTED_WHOLE = {'ENE-TOOLKIT-001': 27, 'ENE-TEXTILE-001': 9, 'ENE-ADORN-001': 7, 'ANIMAL-003': 3, 'PERSON-VAR-001': 2, 'WATERCARRY-001': 1}
 EXPECTED_PARTIAL = {
-    'ENE-HOUSE-001': ['sunken_4x4', 'sunken_4x4_roofoff', 'sunken_2room', 'sunken_2room_roofoff', 'sunken_rockcut', 'sunken_rockcut_roofoff'],
+    'ENE-HOUSE-001': ['sunken_4x4', 'sunken_4x4_roofoff', 'sunken_2room', 'sunken_2room_roofoff', 'sunken_rockcut', 'sunken_rockcut_roofoff',
+                      'sunken_4x4_abandoned'],
     'ENE-HOUSE-002': ['surface_5x4', 'surface_5x4_roofoff'],
     'ENE-PIT-001': ['oven_dome_cold', 'oven_dome_use', 'oven_dome_collapsed', 'claypit_fresh', 'claypit_old', 'silo_open', 'silo_sealed', 'silo_emptied'],
     'ENE-PALISADE-001': ['palisade_10m', 'palisade_corner', 'palisade_curve_15deg', 'palisade_10m_halfbuilt', 'gate_corridor_12m', 'postern',
@@ -69,7 +70,7 @@ class EneImport(unittest.TestCase):
                     self.assertEqual(len(got), EXPECTED_WHOLE[aid], got)
         ene = [a for a in manifest_ids() if a.startswith('ENE-')]
         self.assertEqual(sorted(ene), sorted(a for a in IMPORTED if a.startswith('ENE-')), 'an ENE asset outside the selection')
-        self.assertEqual(sum(len(CATALOGUE[a]['models']) for a in ene), 103)
+        self.assertEqual(sum(len(CATALOGUE[a]['models']) for a in ene), 104)
 
     def test_every_model_file_is_present(self):
         for aid in IMPORTED:

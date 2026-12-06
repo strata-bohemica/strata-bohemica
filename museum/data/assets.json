@@ -5786,6 +5786,240 @@
       "parent": "sunken_rockcut_roofoff"
      }
     }
+   },
+   "sunken_4x4_abandoned": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_4x4_abandoned.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0346,
+       3.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.65
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       0.45
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "interior_center": {
+      "translation": [
+       -1.0,
+       -0.5,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.9,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -4.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "pit_spot_2": {
+      "translation": [
+       4.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       2.75
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.25
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.852,
+       1.3059,
+       1.065
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -0.8,
+       -0.5,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.8,
+       -0.5,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.55,
+       -0.5,
+       -0.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "store_spot_3": {
+      "translation": [
+       -1.58,
+       -0.5,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "store_spot_4": {
+      "translation": [
+       1.58,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     },
+     "work_spot": {
+      "translation": [
+       1.0,
+       -0.5,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4_abandoned"
+     }
+    }
    }
   }
  },
@@ -27318,6 +27552,172 @@
    }
   }
  },
+ "ROM-HOUSE-001": {
+  "source": "roman-period-batch1/ROM-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "hut_m_420x340": {
+    "file": "ROM-HOUSE-001/r001/models/hut_m_420x340.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       2.55,
+       0.0,
+       0.495
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "entry_inside": {
+      "translation": [
+       1.15,
+       -0.6,
+       0.495
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "hearth_spot": {
+      "translation": [
+       -0.55,
+       -0.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "interior_center": {
+      "translation": [
+       0.2,
+       -0.6,
+       0.25
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "loom_spot": {
+      "translation": [
+       0.0,
+       -0.6,
+       -0.21
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.0,
+       0.0,
+       -2.9571
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.1,
+       -0.6,
+       1.1
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -1.1,
+       -0.6,
+       -1.05
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "spin_spot": {
+      "translation": [
+       0.85,
+       -0.6,
+       0.75
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.7,
+       -0.6,
+       -1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_2": {
+      "translation": [
+       -1.7,
+       -0.6,
+       1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_3": {
+      "translation": [
+       1.1,
+       -0.6,
+       -1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_4": {
+      "translation": [
+       1.1,
+       -0.6,
+       1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   }
+  }
+ },
  "MBA-HOUSE-001": {
   "source": "middle-bronze-batch1/MBA-HOUSE-001",
   "rev": "r001",
@@ -27715,6 +28115,162 @@
       "frame": "local",
       "source_key": "translation",
       "parent": "trenchhouse_8x6"
+     }
+    }
+   }
+  }
+ },
+ "MBA-HOUSE-002": {
+  "source": "middle-bronze-batch2/MBA-HOUSE-002",
+  "rev": "r001",
+  "models": {
+   "posthut_4x6": {
+    "file": "MBA-HOUSE-002/r001/models/posthut_4x6.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       3.75,
+       0.02,
+       0.475
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "entry_inside": {
+      "translation": [
+       2.35,
+       0.02,
+       0.475
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       0.06,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.1,
+       0.02,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "interior_center": {
+      "translation": [
+       -1.35,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "label_anchor": {
+      "translation": [
+       0.5,
+       4.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.0,
+       2.7108,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -2.15,
+       0.02,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -2.15,
+       0.02,
+       0.85
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.45,
+       0.02,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.55,
+       0.02,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
+     },
+     "work_spot_porch": {
+      "translation": [
+       3.8,
+       0.02,
+       -1.15
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "posthut_4x6"
      }
     }
    }

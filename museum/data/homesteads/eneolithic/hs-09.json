@@ -1,0 +1,16 @@
+{
+  "id": "hs-09",
+  "schema": 2,
+  "name": {
+    "cs": "Opuštěný dům",
+    "en": "The abandoned house"
+  },
+  "house": {
+    "model": "ENE-HOUSE-001/sunken_4x4_abandoned"
+  },
+  "pending": {
+    "cs": "Zatím neobsazeno: dům je opuštěný; proč ho lidé opustili, přijde v dalších krocích epochy (připravujeme).",
+    "en": "Not occupied yet: the house is abandoned; why the people left it comes in later steps of the epoch (in preparation)."
+  },
+  "note": "ENE epoch, T0 (SB-379). The ninth house of the plan, the one outer house left unoccupied (F); it stands as a house in the abandoned state instead of the empty platform of earlier data. The sunken house stands on the surface until the terrain cut-out (class F)."
+}

@@ -156,7 +156,8 @@
         "sunken_2room",
         "sunken_2room_roofoff",
         "sunken_rockcut",
-        "sunken_rockcut_roofoff"
+        "sunken_rockcut_roofoff",
+        "sunken_4x4_abandoned"
       ]
     },
     {
@@ -664,10 +665,22 @@
       ]
     },
     {
+      "id": "roman-period-batch1/ROM-HOUSE-001",
+      "models": [
+        "hut_m_420x340"
+      ]
+    },
+    {
       "id": "middle-bronze-batch1/MBA-HOUSE-001",
       "models": [
         "trenchhouse_12x5",
         "trenchhouse_8x6"
+      ]
+    },
+    {
+      "id": "middle-bronze-batch2/MBA-HOUSE-002",
+      "models": [
+        "posthut_4x6"
       ]
     },
     {

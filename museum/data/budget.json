@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "class": "F",
-  "note": "Provisional data and triangle budget for every epoch (SB-098). The owner has not confirmed these numbers yet; they are our choice (F), with headroom over the measured 2026-12 values. The early_slavic row is 43 MB after its crafts (SB-146), find cards (SB-153) and the corner oven that now stands in hs-01 (its five props, SB-146 follow-up) were added; the measured value is 42.05 MB. The test checks every period manifest, registered or planned, and fails if a new epoch has no row here. Frame time on the Intel UHD 620 and in the web build is measured separately with the same data: see museum/README.md, 'Data and performance budget'. The ten rows from early_bronze on are the T0 villages (only their houses, measured 2026-12: 1.2-4.3 MB, 1 589-11 536 triangles), set at about 1.5 times the measured value; each epoch raises its row with its later steps.",
+  "note": "Provisional data and triangle budget for every epoch (SB-098). The owner has not confirmed these numbers yet; they are our choice (F), with headroom over the measured 2026-12 values. The early_slavic row is 43 MB after its crafts (SB-146), find cards (SB-153) and the corner oven that now stands in hs-01 (its five props, SB-146 follow-up) were added; the measured value is 42.05 MB. The test checks every period manifest, registered or planned, and fails if a new epoch has no row here. Frame time on the Intel UHD 620 and in the web build is measured separately with the same data: see museum/README.md, 'Data and performance budget'. The ten rows from early_bronze on are the T0 villages (only their houses, measured 2026-12: 1.2-4.3 MB, 1 589-11 536 triangles), set at about 1.5 times the measured value; each epoch raises its row with its later steps (middle_bronze 4.0 -> 6.0 MB with the optional post hut, SB-379: measured 4.09 MB).",
   "thresholds": {
     "max_data_mb": 45.0,
     "max_triangles": 180000
@@ -44,7 +44,7 @@
       "max_triangles": 8500
     },
     "middle_bronze": {
-      "max_data_mb": 4.0,
+      "max_data_mb": 6.0,
       "max_triangles": 9000
     },
     "late_neolithic": {
