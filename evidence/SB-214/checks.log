@@ -1,19 +1,14 @@
 sync_assets: OK
-PASS core (153493 assertions)
-ERROR: Couldn't open directory at path "res://museum/data/crafts/high_medieval/".
-   at: get_files_at (core/io/dir_access.cpp:572)
-   GDScript backtrace (most recent call first):
-       [0] _registry_and_manifest (res://checks/museum_village/test_epoch.gd:96)
-       [1] _init (res://checks/museum_village/test_epoch.gd:69)
-PASS epoch (88 assertions)
+PASS core (152052 assertions)
+PASS epoch (100 assertions)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _dock (res://checks/museum_village/test_transition.gd:185)
          [5] _initialize (res://checks/museum_village/test_transition.gd:101)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
@@ -21,8 +16,8 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _dock (res://checks/museum_village/test_transition.gd:185)
          [4] _initialize (res://checks/museum_village/test_transition.gd:101)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
@@ -30,9 +25,9 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _app (res://checks/museum_village/test_transition.gd:225)
          [5] _initialize (res://checks/museum_village/test_transition.gd:102)
          [6] _dock (res://checks/museum_village/test_transition.gd:219)
@@ -41,8 +36,8 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _app (res://checks/museum_village/test_transition.gd:225)
          [4] _initialize (res://checks/museum_village/test_transition.gd:102)
          [5] _dock (res://checks/museum_village/test_transition.gd:219)
@@ -50,21 +45,21 @@ PASS transition (202 assertions)
 ERROR: Catalogue.anchor(HAL-PERSON-001/person_hal_a, carry_anchor): the anchor hangs on node 'hand.R' (frame local), not a point in the model's space
    at: push_error (core/variant/variant_utility.cpp:1024)
    GDScript backtrace (most recent call first):
-       [0] anchor (res://museum/assets/catalogue.gd:49)
-       [1] _init (res://checks/museum_village/test_data.gd:137)
-PASS data (1215 assertions)
+       [0] anchor (res://museum/assets/catalogue.gd:74)
+       [1] _init (res://checks/museum_village/test_data.gd:145)
+PASS data (1277 assertions)
 PASS data_epoch2 (265 assertions)
 PASS ene_village (29 assertions)
 PASS ene_homesteads (412 assertions)
 ERROR: Catalogue.anchor(ENE-ADORN-001/bone_disc_1hole, origin): the anchor hangs on node 'chest_fastener' (frame local), not a point in the model's space
    at: push_error (core/variant/variant_utility.cpp:1024)
    GDScript backtrace (most recent call first):
-       [0] anchor (res://museum/assets/catalogue.gd:49)
+       [0] anchor (res://museum/assets/catalogue.gd:74)
        [1] _init (res://checks/museum_village/test_ene_crafts.gd:118)
 ERROR: Catalogue.anchor(HAL-PERSON-001/person_hal_a, carry_anchor): the anchor hangs on node 'hand.R' (frame local), not a point in the model's space
    at: push_error (core/variant/variant_utility.cpp:1024)
    GDScript backtrace (most recent call first):
-       [0] anchor (res://museum/assets/catalogue.gd:49)
+       [0] anchor (res://museum/assets/catalogue.gd:74)
        [1] _init (res://checks/museum_village/test_ene_crafts.gd:119)
 PASS ene_crafts (234 assertions)
 PASS ene_exhibits (280 assertions)
@@ -72,29 +67,45 @@ PASS ene_epoch (48 assertions)
 PASS eneolithic_transition (106 assertions)
 PASS high_medieval (127 assertions)
 PASS high_medieval_assets (130 assertions)
+PASS high_medieval_crafts (267 assertions)
 PASS high_medieval_hearth (24 assertions)
 PASS high_medieval_homesteads (394 assertions)
 PASS high_medieval_transition (130 assertions)
-PASS terrain (27335 assertions)
-PASS boundary (994 assertions)
+PASS slav_import (63 assertions)
+PASS slav_village (332 assertions)
+PASS slav_homesteads (253 assertions)
+PASS slav_crafts (228 assertions)
+PASS slav_exhibits (169 assertions)
+slav_transition: 201 state steps in 8.3 ms (0.041 ms per step, 0.2 % of a 60 Hz frame); the SLAV village and terrain data load in 2.6 ms; sizes 14354 / 196511 bytes
+PASS slav_transition (112 assertions)
+PASS slav_contacts (103 assertions)
+PASS people (96 assertions)
+budget bronze_late      21.49 MB    93195 tris   213.5 ms  69 models
+budget early_slavic     42.05 MB    79233 tris   289.3 ms  49 models
+budget eneolithic       17.36 MB    48623 tris    85.9 ms  35 models
+budget hallstatt_c      10.63 MB    62322 tris    58.0 ms  35 models
+budget high_medieval    27.37 MB    78103 tris   145.2 ms  58 models
+PASS budget (297 assertions)
+PASS terrain (27367 assertions)
+PASS boundary (1223 assertions)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_view.gd:283)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_view.gd:283)
-PASS view (4061 assertions)
+PASS view (3944 assertions)
 continuity, two days at 1/60 s: team step max 0.1163 m (t=128.97), at work start 0.0028 m (4 starts); ard step max 0.0910 m, turn max 3.84 deg; hand off grip max 0.00001 m; hitch gap max 0.428 m (38 frames over 0.3 m), 0.0000 m with the team fully hitched (14524 frames); share in the turn +0.561 m over ground; share under ground by >5 cm away from the soil: 0 frames 
 shipped field              samples  231  turns fwd/back 5/3  hoof vs clip floor min -0.001 (t=253.1 exit ox1 (hoof -0.001 m vs ground))  vs clip top max +0.007 (t=240.1 exit ox1 (hoof 0.007 m vs ground))  tilt 9.9  max step/0.1s 0.000  oxen-on-seat 0.006  hitch gap 0.0000
 steepest, uphill start     samples  231  turns fwd/back 5/3  hoof vs clip floor min -0.004 (t=214.2 turn ox0 (hoof -0.004 m vs ground))  vs clip top max +0.036 (t=134.3 walk ox1 (hoof 0.040 m vs ground))  tilt 19.8  max step/0.1s 0.000  oxen-on-seat 0.015  hitch gap 0.0025
@@ -109,61 +120,63 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_observer_layout.gd:40)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_observer_layout.gd:40)
 PASS observer_layout (270 assertions)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
-         [4] _initialize (res://checks/museum_village/test_ui.gd:131)
-         [5] _figure_card (res://checks/museum_village/test_ui.gd:600)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
+         [4] _initialize (res://checks/museum_village/test_ui.gd:134)
+         [5] _figure_card (res://checks/museum_village/test_ui.gd:622)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
-         [3] _initialize (res://checks/museum_village/test_ui.gd:131)
-         [4] _figure_card (res://checks/museum_village/test_ui.gd:600)
-ambient ready: 5 layers, 2583 kB, rendering 3179 ms of work in 7939 ms of wall time
-PASS ui (1684 assertions)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
+         [3] _initialize (res://checks/museum_village/test_ui.gd:134)
+         [4] _figure_card (res://checks/museum_village/test_ui.gd:622)
+ambient ready: 5 layers, 2583 kB, rendering 1991 ms of work in 5381 ms of wall time
+PASS ui (1705 assertions)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _observer_guards (res://checks/museum_village/test_guards.gd:76)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _observer_guards (res://checks/museum_village/test_guards.gd:76)
 ERROR: epochs: no epoch 'no_such_epoch' (known: bronze_late, hallstatt_c, eneolithic, high_medieval)
    at: push_error (core/variant/variant_utility.cpp:1024)
    GDScript backtrace (most recent call first):
-       [0] _ready (res://museum/app/museum_village.gd:105)
+       [0] _ready (res://museum/app/museum_village.gd:112)
        [1] _initialize (res://checks/museum_village/test_guards.gd:237)
        [2] _observer_guards (res://checks/museum_village/test_guards.gd:166)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
@@ -171,90 +184,92 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_guards.gd:248)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_guards.gd:248)
 NOTE guards: the SCRIPT ERROR lines that follow come from deliberate mutants and are expected
 SCRIPT ERROR: Invalid access to property or key 'occupied' on a base object of type 'Dictionary'.
-          at: _refresh (gdscript://-9223371825663179096.gd:530)
+          at: _refresh (gdscript://-9223371813231259884.gd:553)
           GDScript backtrace (most recent call first):
-              [0] _refresh (gdscript://-9223371825663179096.gd:530)
-              [1] _process (gdscript://-9223371825663179096.gd:510)
+              [0] _refresh (gdscript://-9223371813231259884.gd:553)
+              [1] _process (gdscript://-9223371813231259884.gd:533)
               [2] _drive (res://checks/museum_village/test_guards.gd:51)
               [3] _initialize (res://checks/museum_village/test_guards.gd:258)
-SCRIPT ERROR: Invalid access to property or key 'current' on a base object of type 'Nil'.
-          at: _process (gdscript://-9223371825663179096.gd:511)
+SCRIPT ERROR: Invalid access to property or key 'day_length_s' on a base object of type 'Dictionary'.
+          at: _process (gdscript://-9223371813231259884.gd:534)
           GDScript backtrace (most recent call first):
-              [0] _process (gdscript://-9223371825663179096.gd:511)
+              [0] _process (gdscript://-9223371813231259884.gd:534)
               [1] _drive (res://checks/museum_village/test_guards.gd:51)
               [2] _initialize (res://checks/museum_village/test_guards.gd:258)
 SCRIPT ERROR: Invalid access to property or key 'occupied' on a base object of type 'Dictionary'.
-          at: _refresh (gdscript://-9223371825663179096.gd:530)
+          at: _refresh (gdscript://-9223371813231259884.gd:553)
           GDScript backtrace (most recent call first):
-              [0] _refresh (gdscript://-9223371825663179096.gd:530)
-              [1] _process (gdscript://-9223371825663179096.gd:510)
+              [0] _refresh (gdscript://-9223371813231259884.gd:553)
+              [1] _process (gdscript://-9223371813231259884.gd:533)
               [2] _drive (res://checks/museum_village/test_guards.gd:51)
               [3] _initialize (res://checks/museum_village/test_guards.gd:258)
-SCRIPT ERROR: Invalid access to property or key 'current' on a base object of type 'Nil'.
-          at: _process (gdscript://-9223371825663179096.gd:511)
+SCRIPT ERROR: Invalid access to property or key 'day_length_s' on a base object of type 'Dictionary'.
+          at: _process (gdscript://-9223371813231259884.gd:534)
           GDScript backtrace (most recent call first):
-              [0] _process (gdscript://-9223371825663179096.gd:511)
+              [0] _process (gdscript://-9223371813231259884.gd:534)
               [1] _drive (res://checks/museum_village/test_guards.gd:51)
               [2] _initialize (res://checks/museum_village/test_guards.gd:258)
 SCRIPT ERROR: Invalid access to property or key 'occupied' on a base object of type 'Dictionary'.
-          at: _refresh (gdscript://-9223371825663179096.gd:530)
+          at: _refresh (gdscript://-9223371813231259884.gd:553)
           GDScript backtrace (most recent call first):
-              [0] _refresh (gdscript://-9223371825663179096.gd:530)
-              [1] _process (gdscript://-9223371825663179096.gd:510)
+              [0] _refresh (gdscript://-9223371813231259884.gd:553)
+              [1] _process (gdscript://-9223371813231259884.gd:533)
               [2] _drive (res://checks/museum_village/test_guards.gd:51)
               [3] _initialize (res://checks/museum_village/test_guards.gd:258)
-SCRIPT ERROR: Invalid access to property or key 'current' on a base object of type 'Nil'.
-          at: _process (gdscript://-9223371825663179096.gd:511)
+SCRIPT ERROR: Invalid access to property or key 'day_length_s' on a base object of type 'Dictionary'.
+          at: _process (gdscript://-9223371813231259884.gd:534)
           GDScript backtrace (most recent call first):
-              [0] _process (gdscript://-9223371825663179096.gd:511)
+              [0] _process (gdscript://-9223371813231259884.gd:534)
               [1] _drive (res://checks/museum_village/test_guards.gd:51)
               [2] _initialize (res://checks/museum_village/test_guards.gd:258)
 SCRIPT ERROR: Invalid call. Nonexistent function 'hide_card' in base 'Nil'.
-          at: select (gdscript://-9223371822559392273.gd:315)
+          at: select (gdscript://-9223371809892594066.gd:330)
           GDScript backtrace (most recent call first):
-              [0] select (gdscript://-9223371822559392273.gd:315)
-              [1] _unhandled_input (gdscript://-9223371822559392273.gd:620)
+              [0] select (gdscript://-9223371809892594066.gd:330)
+              [1] _unhandled_input (gdscript://-9223371809892594066.gd:652)
               [2] _drive (res://checks/museum_village/test_guards.gd:53)
               [3] _initialize (res://checks/museum_village/test_guards.gd:262)
 SCRIPT ERROR: Invalid call. Nonexistent function 'pick_targets' in base 'Nil'.
-          at: pick_at (gdscript://-9223371822559392273.gd:599)
+          at: pick_at (gdscript://-9223371809892594066.gd:631)
           GDScript backtrace (most recent call first):
-              [0] pick_at (gdscript://-9223371822559392273.gd:599)
-              [1] _unhandled_input (gdscript://-9223371822559392273.gd:672)
+              [0] pick_at (gdscript://-9223371809892594066.gd:631)
+              [1] _unhandled_input (gdscript://-9223371809892594066.gd:704)
               [2] _drive (res://checks/museum_village/test_guards.gd:53)
               [3] _initialize (res://checks/museum_village/test_guards.gd:262)
 ERROR: epochs: no epoch 'no_such_epoch' (known: bronze_late, hallstatt_c, eneolithic, high_medieval)
    at: push_error (core/variant/variant_utility.cpp:1024)
    GDScript backtrace (most recent call first):
-       [0] _ready (gdscript://-9223371819522716178.gd:105)
+       [0] _ready (gdscript://-9223371806621036939.gd:112)
        [1] _initialize (res://checks/museum_village/test_guards.gd:270)
 SCRIPT ERROR: Invalid access to property or key 'period' on a base object of type 'Dictionary'.
-          at: _ready (gdscript://-9223371819522716178.gd:108)
+          at: _ready (gdscript://-9223371806621036939.gd:115)
           GDScript backtrace (most recent call first):
-              [0] _ready (gdscript://-9223371819522716178.gd:108)
+              [0] _ready (gdscript://-9223371806621036939.gd:115)
               [1] _initialize (res://checks/museum_village/test_guards.gd:270)
 PASS guards (26 assertions)
-PASS sound (370 assertions)
-render ms per layer (8 s, 22.05 kHz, native): { "wind": 107.717, "day": 240.939, "dusk": 178.725, "night": 346.269, "dawn": 207.059 }
+PASS sound (391 assertions)
+render ms per layer (8 s, 22.05 kHz, native): { "wind": 155.403, "day": 254.691, "dusk": 176.948, "night": 336.059, "dawn": 183.668, "stream": 102.266, "fire": 104.732 }
 seam wind: jump 0.148 slope 0.881
 seam day: jump 1.652 slope 1.395
 seam dusk: jump 1.576 slope 0.872
 seam night: jump 0.131 slope 0.17
 seam dawn: jump 3.713 slope 0.838
+seam stream: jump 2.123 slope 1.302
+seam fire: jump 0.609 slope 0.87
 WARNING: ambient layer 'wind': file 'res://museum/data/sound/not_there.ogg' is missing or not an audio stream; using the generator recipe 'wind'
      at: push_warning (core/variant/variant_utility.cpp:1034)
      GDScript backtrace (most recent call first):
@@ -264,22 +279,22 @@ WARNING: ambient layer 'wind': file 'res://museum/data/sound/not_there.ogg' is m
 WARNING: ambient layer 'wind': file 'res://museum/data/sound/not_there.ogg' is missing or not an audio stream; using the generator recipe 'wind'
      at: push_warning (core/variant/variant_utility.cpp:1034)
      GDScript backtrace (most recent call first):
-         [0] _resolve (gdscript://-9223372007108770429.gd:46)
-         [1] _init (gdscript://-9223372007108770429.gd:24)
+         [0] _resolve (gdscript://-9223372006840334973.gd:46)
+         [1] _init (gdscript://-9223372006840334973.gd:24)
          [2] _initialize (res://checks/museum_village/test_ambient.gd:592)
 WARNING: 
      at: push_warning (core/variant/variant_utility.cpp:1034)
      GDScript backtrace (most recent call first):
-         [0] _resolve (gdscript://-9223372006957775482.gd:46)
-         [1] _init (gdscript://-9223372006957775482.gd:24)
+         [0] _resolve (gdscript://-9223372006689340026.gd:46)
+         [1] _init (gdscript://-9223372006689340026.gd:24)
          [2] _initialize (res://checks/museum_village/test_ambient.gd:592)
-ambient set: 2646000 bytes as 16-bit mono, render 2631.6 ms native
+ambient set: 2646000 bytes as 16-bit mono, render 1690.5 ms native
 period wind: envelope autocorrelation at half a loop (3.0 s) 0.1, at a loop (6.0 s) 0.98
 period day: envelope autocorrelation at half a loop (3.0 s) 0.27, at a loop (6.0 s) 0.99
 period dusk: envelope autocorrelation at half a loop (3.0 s) 0.0, at a loop (6.0 s) 1.0
 period night: envelope autocorrelation at half a loop (3.0 s) 0.39, at a loop (6.0 s) 0.99
 period dawn: envelope autocorrelation at half a loop (3.0 s) 0.07, at a loop (6.0 s) 1.0
-ambient ready: 5 layers, 2583 kB, rendering 2368 ms of work in 2380 ms of wall time
+ambient ready: 5 layers, 2583 kB, rendering 1700 ms of work in 1708 ms of wall time
 layer lifecycle: noon ["day", "wind"], midnight ["night", "wind"], worst level at a stop -47.6 dB, at a start -48.6 dB, most layers at once 4
 WARNING: ambient layer 'dusk': file 'res://museum/assets/sound/missing.ogg' is missing or not an audio stream; using the generator recipe 'dusk'
      at: push_warning (core/variant/variant_utility.cpp:1034)
@@ -295,7 +310,7 @@ WARNING: ambient layer 'dusk': file 'res://museum/assets/sound/missing.ogg' is m
      GDScript backtrace (most recent call first):
          [0] _resolve (res://museum/core/ambient_bank.gd:46)
          [1] _init (res://museum/core/ambient_bank.gd:24)
-         [2] set_ambient (gdscript://-9223371803299150362.gd:71)
+         [2] set_ambient (gdscript://-9223371803030714906.gd:71)
          [3] _view_with (res://checks/museum_village/test_ambient.gd:340)
          [4] _file_probe (res://checks/museum_village/test_ambient.gd:407)
          [5] _initialize (res://checks/museum_village/test_ambient.gd:765)
@@ -311,12 +326,13 @@ WARNING: ambient layer 'dusk': file 'res://museum/assets/sound/missing.ogg' is m
 WARNING: ambient layer 'dusk': file 'res://museum/assets/sound/missing.ogg' is missing or not an audio stream; using the generator recipe 'dusk'
      at: push_warning (core/variant/variant_utility.cpp:1034)
      GDScript backtrace (most recent call first):
-         [0] _resolve (gdscript://-9223371802376403451.gd:46)
-         [1] _init (gdscript://-9223371802376403451.gd:24)
+         [0] _resolve (gdscript://-9223371802107967995.gd:46)
+         [1] _init (gdscript://-9223371802107967995.gd:24)
          [2] _view_with (res://checks/museum_village/test_ambient.gd:343)
          [3] _file_probe (res://checks/museum_village/test_ambient.gd:407)
          [4] _initialize (res://checks/museum_village/test_ambient.gd:768)
-PASS ambient (236 assertions)
+PASS ambient (250 assertions)
+PASS spatial_sound (602 assertions)
 camera grid: 124416 inputs, raw worst -10.01 m, lifted worst 1.5 m
 camera bend: largest second difference over the lift 0.000157 m
 camera sweeps: 58401 samples, largest step / raw step = 1.2
@@ -325,34 +341,34 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_camera.gd:120)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_camera.gd:120)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_camera.gd:142)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_camera.gd:142)
 camera overview target: 360 pans, worst distance from ground + 3.0 m = 0.0 m
 camera drag: 720 frames, max slope 1.2, worst height step 0.8459 m, worst lag 0.0 m
@@ -362,17 +378,17 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_camera.gd:219)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_camera.gd:219)
 camera app inputs: lowest clearance 1.5 m
 PASS camera (59527 assertions)
@@ -381,17 +397,17 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
          [4] _initialize (res://checks/museum_village/test_object_view.gd:147)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
          [3] _initialize (res://checks/museum_village/test_object_view.gd:147)
 PASS object_view (168 assertions)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
@@ -399,37 +415,40 @@ If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
-         [4] _initialize (res://checks/museum_village/test_weather.gd:343)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
+         [4] _initialize (res://checks/museum_village/test_weather.gd:362)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
-         [3] _initialize (res://checks/museum_village/test_weather.gd:343)
-PASS weather (69 assertions)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
+         [3] _initialize (res://checks/museum_village/test_weather.gd:362)
+PASS weather (74 assertions)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2514)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _refresh (res://museum/app/museum_village.gd:575)
-         [3] _ready (res://museum/app/museum_village.gd:123)
-         [4] _initialize (res://checks/museum_village/test_lighting.gd:450)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _refresh (res://museum/app/museum_village.gd:607)
+         [3] _ready (res://museum/app/museum_village.gd:133)
+         [4] _initialize (res://checks/museum_village/test_lighting.gd:451)
 WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
 If you want to set size, change the anchors or consider using set_deferred().
      at: _set_size (scene/gui/control.cpp:1476)
      GDScript backtrace (most recent call first):
          [0] apply_layout (res://museum/ui/observer_overlay.gd:211)
-         [1] apply_layout (res://museum/app/museum_village.gd:257)
-         [2] _ready (res://museum/app/museum_village.gd:124)
-         [3] _initialize (res://checks/museum_village/test_lighting.gd:450)
+         [1] apply_layout (res://museum/app/museum_village.gd:272)
+         [2] _ready (res://museum/app/museum_village.gd:134)
+         [3] _initialize (res://checks/museum_village/test_lighting.gd:451)
 PASS lighting (93 assertions)
+PASS season (41 assertions)
 PASS sky (9 assertions)
 ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
    at: ~PagedAllocator (./core/templates/paged_allocator.h:169)
