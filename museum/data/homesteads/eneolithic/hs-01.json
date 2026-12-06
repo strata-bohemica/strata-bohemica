@@ -7,7 +7,8 @@
     "en": "The ploughman"
   },
   "house": {
-    "model": "ENE-HOUSE-001/sunken_4x4"
+    "model": "ENE-HOUSE-001-3d/sunken_4x4",
+    "model_note": "F: the imported ENE-HOUSE-001 carries no door_inside anchor (SB-213). The scene names the drawing-only +3d adapter of the same model (catalogue.gd), which adds door_inside at the inside face of the model's entry; the +3d id means the anchor exists only in the drawing, not in the exported geometry."
   },
   "site": true,
   "workplace": {

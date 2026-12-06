@@ -13,12 +13,18 @@ static func _ensure() -> void:
 		var loaded: Variant = Schema.load_json(ASSETS_JSON)
 		_data = loaded if loaded is Dictionary else {}
 
+## A model named "<ASSET-ID-3d>/<model>" is a drawing-only adapter of a selected model (SB-213, SB-214): the same model
+## and geometry, with the extra anchors the museum scene needs (a house kit need not carry the door_inside of HOUSE-004).
+## The rest of the asset (".../model") is the imported model as the factory returned it, unchanged.
+static func _section(id: String) -> String:
+	return id + "-3d" if _data.has(id + "-3d") else id
+
 static func model(ref: String) -> Dictionary:
 	_ensure()
 	var parts := ref.split("/")
 	if parts.size() != 2:
 		return {}
-	var asset: Dictionary = _data.get(parts[0], {})
+	var asset: Dictionary = _data.get(_section(parts[0]), {})
 	return asset.get("models", {}).get(parts[1], {})
 
 static func has_model(ref: String) -> bool:

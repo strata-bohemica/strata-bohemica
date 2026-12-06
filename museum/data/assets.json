@@ -5592,6 +5592,514 @@
    }
   }
  },
+ "ENE-HOUSE-001-3d": {
+  "source": "eneolithic-batch1/ENE-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "sunken_4x4": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_4x4.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0346,
+       3.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.65
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       0.45
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "interior_center": {
+      "translation": [
+       -1.0,
+       -0.5,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       2.9,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -4.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "pit_spot_2": {
+      "translation": [
+       4.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       2.75
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.25
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.852,
+       1.5475,
+       1.065
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -0.8,
+       -0.41,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.8,
+       -0.41,
+       -1.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -1.55,
+       -0.5,
+       -0.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.58,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_3": {
+      "translation": [
+       -1.58,
+       -0.5,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "store_spot_4": {
+      "translation": [
+       1.58,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "work_spot": {
+      "translation": [
+       1.0,
+       -0.5,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_4x4"
+     },
+     "door_inside": {
+      "translation": [
+       0.0,
+       0.0346,
+       3.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "adapter_door_inside"
+     }
+    }
+   },
+   "sunken_2room": {
+    "file": "ENE-HOUSE-001/r001/models/sunken_2room.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.0,
+       0.0345,
+       3.7
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "entry_inside": {
+      "translation": [
+       0.0,
+       -0.5,
+       1.9
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       -0.485,
+       -0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.22,
+       -0.5,
+       -0.5
+      ],
+      "yaw_deg_about_plusY": -110.0,
+      "yaw_deg": -110.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       -0.5,
+       -0.1
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0854,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "oven_mouth": {
+      "translation": [
+       -1.33,
+       -0.5,
+       1.32
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "pit_spot_1": {
+      "translation": [
+       -5.63,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "pit_spot_2": {
+      "translation": [
+       5.63,
+       0.0,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "ramp_step_1": {
+      "translation": [
+       0.0,
+       -0.1667,
+       3.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "ramp_step_2": {
+      "translation": [
+       0.0,
+       -0.3333,
+       2.5
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "roof_repair_point": {
+      "translation": [
+       1.252,
+       1.6402,
+       1.19
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.1,
+       -0.41,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       1.1,
+       -0.41,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -2.2,
+       -0.5,
+       -1.63
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.58,
+       -0.5,
+       1.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.58,
+       -0.5,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_3": {
+      "translation": [
+       -2.58,
+       -0.5,
+       -0.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "store_spot_4": {
+      "translation": [
+       2.58,
+       -0.5,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "work_spot": {
+      "translation": [
+       1.3,
+       -0.5,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sunken_2room"
+     },
+     "door_inside": {
+      "translation": [
+       0.0,
+       0.0345,
+       3.3000000000000003
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "adapter_door_inside"
+     }
+    }
+   }
+  }
+ },
  "ENE-HOUSE-002": {
   "source": "eneolithic-batch1/ENE-HOUSE-002",
   "rev": "r001",

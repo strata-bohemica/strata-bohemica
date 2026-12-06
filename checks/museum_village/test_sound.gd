@@ -7,6 +7,7 @@ const Soundscape = preload("res://museum/core/soundscape.gd")
 const SoundView = preload("res://museum/view/sound_view.gd")
 const TimeBar = preload("res://museum/ui/time_bar.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
+const Loader = preload("res://museum/app/village_loader.gd")
 const Schema = preload("res://museum/core/schema.gd")
 ## The length of a day in these checks. The daily repeat of one-shots needs every bucket_s to divide it (checked below),
 ## so the step of the windows used here must divide the period's day, and DAY must be the period's day_length_s (checked).
@@ -23,6 +24,18 @@ func _mutant(path: String, from: String, to: String, from2 := "", to2 := "") -> 
 	var s := GDScript.new()
 	s.source_code = src
 	return s if s.reload() == OK else null
+
+## The day length of every epoch the museum carries, read from the registry and each epoch's own manifest. A check that
+## pins one epoch (bronze_late) would still pass today, because every epoch has a 360 s day; the count is what makes the
+## pin visible, so it is asserted against the registry (SB-213: the soundscape reads the epoch's day, not a fixed path).
+static func epoch_days() -> Array:
+	var reg: Dictionary = Schema.load_json("res://museum/data/periods/index.json")
+	var out := []
+	for id in reg.get("epochs", []):
+		var m = Schema.load_json(Loader.epoch_path(str(id)))
+		if m is Dictionary:
+			out.append([str(id), float(m.get("day_length_s", 0.0)), str(m.get("id", ""))])
+	return out
 
 func _close(a: Dictionary, b: Dictionary) -> bool:
 	for k in a:
@@ -221,6 +234,27 @@ func _initialize() -> void:
 		return    # Fixture.load_all already printed the errors and called quit(1)
 	var period: Dictionary = period_world.period
 	t.eq(float(period.day_length_s), DAY, "DAY in these checks is the period's day length (the events repeat daily only if bucket_s divides it)")
+
+	# every epoch of the registry, not one pinned path: its own manifest gives the day, and each one-shot's bucket divides it
+	var reg: Dictionary = Schema.load_json("res://museum/data/periods/index.json")
+	var days := epoch_days()
+	t.eq(days.size(), Array(reg.epochs).size(), "the sound checks read every epoch of the registry (%d of %d): no epoch is pinned" % [days.size(), Array(reg.epochs).size()])
+	for e in days:
+		t.eq(e[2], e[0], "%s: the manifest names its own file" % e[0])
+		t.ok(float(e[1]) > 0.0, "%s: the manifest gives its day length" % e[0])
+		t.eq(float(e[1]) / DAY - round(float(e[1]) / DAY), 0.0, "%s: DAY in these checks is the epoch's day (%s s)" % [e[0], e[1]])
+		for k in data.one_shots:
+			var b: float = float(e[1]) / float(k.bucket_s)
+			t.eq(b - round(b), 0.0, "%s: one-shot %s: its bucket divides the epoch's day" % [e[0], k.id])
+	# the mutant: a check that reads bronze_late alone (the pinned path this card removes) covers one epoch and must fail
+	var pinned := _mutant("res://checks/museum_village/test_sound.gd",
+		'var reg: Dictionary = Schema.load_json("res://museum/data/periods/index.json")',
+		'var reg: Dictionary = {"epochs": ["bronze_late"]}')
+	t.ok(pinned != null, "the registry line is where the pinned-path mutant expects it")
+	if pinned != null:
+		var pinned_days: Array = pinned.call("epoch_days")
+		t.eq(pinned_days.size(), 1, "mutant: a pinned bronze_late path reads one epoch")
+		t.ok(pinned_days.size() != Array(reg.epochs).size(), "mutant: the pinned path is caught by the count (%d of %d epochs)" % [pinned_days.size(), Array(reg.epochs).size()])
 	t.eq(data.layers, Array(Soundscape.LAYERS), "sound.json lists the layers the code mixes")
 	var bus_names := []
 	for b in data.buses:
