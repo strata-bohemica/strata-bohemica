@@ -256,8 +256,8 @@ static func validate_structures(list: Variant, disc_radius_m: float) -> PackedSt
 				errors.append("%s: pos is [x, z]" % where)
 			elif Vector2(float(s.pos[0]), float(s.pos[1])).length() > disc_radius_m:
 				errors.append("%s: pos %s is outside the %s m disc" % [where, s.pos, disc_radius_m])
-		if s.has("parcel") and not s.parcel is int and not s.parcel is float:
-			errors.append("%s: parcel is the id of a parcel" % where)
+		if s.has("parcel") and not ((s.parcel is int or s.parcel is float) and float(s.parcel) >= 1.0 and float(s.parcel) == floorf(float(s.parcel))):
+			errors.append("%s: parcel is the id (a whole number from 1) of a parcel" % where)
 		if s.has("yaw_deg") and not (s.yaw_deg is float or s.yaw_deg is int):
 			errors.append("%s: yaw_deg must be a number" % where)
 		if s.has("scale") and not ((s.scale is float or s.scale is int) and float(s.scale) > 0.0):
