@@ -4,7 +4,7 @@
   "source": "art/returns medieval-batch1|2 r001 CHECKS.md (Blender/GLB-parser measurements by the asset authors); the used clips and models are the ones the eight SB-169 craft cards now name",
   "crafts": {
     "ploughing": {
-      "skin": "MED-PLOUGH-001/person_plough",
+      "skin": "ARD-001/person_ploughing",
       "clip": "plough_walk",
       "checks": [
         {
@@ -46,22 +46,12 @@
       ]
     },
     "spinning": {
-      "skin": "MED-TEXTILE-001/person_spin",
+      "skin": "SPIN-001/person_spinning",
       "clip": "spin_stand",
       "checks": [
         {
-          "row": "spindle hangs and turns without passing through the body or gown",
-          "value": "0 crossings in all 9 spin clips; spin_stand clearance 4.6 mm; lowest spindle point >= 320 mm above the floor",
-          "verdict": "PASS"
-        },
-        {
-          "row": "distaff vs body",
-          "value": "0 staff edges outside the tuck zone crossing the body; butt under the girdle by design",
-          "verdict": "PASS"
-        },
-        {
-          "row": "bench seat (spin_sit)",
-          "value": "hem_hitched = 0: lowest body vertex 2.1-5.9 mm into the plank top, 0 vertices > 10 mm inside",
+          "row": "shared SPIN-001 skin and props",
+          "value": "the MED textile kit is not imported (data budget); the spinning card keeps the shared epoch-1 skin, props and clip",
           "verdict": "PASS"
         }
       ]

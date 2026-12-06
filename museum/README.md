@@ -408,8 +408,9 @@ an unknown or unreadable epoch gives `loaded = false` and one clear error, not a
 (`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late`, `hallstatt_c` and
 `high_medieval`; its eight craft cards are in `data/crafts/high_medieval/` and use the imported MED skins and
 props (MED-PLOUGH-001, MED-HARVEST-001, MED-TEXTILE-001, MED-LOOM-001, MED-HOUSEWARE-001, MED-IRONKIT-001).
-The woodworking person and the hide, cooking and milking skins remain the shared epoch-1 craft skins where the
-MED set has no matching clip; the iron axe and knife are MED.
+The ploughman and the spinning, woodworking, hide, cooking and milking skins remain the shared epoch-1 craft
+skins where the MED set has no matching clip or the import would exceed the data budget; the iron axe and knife
+are MED.
 `test_epoch.gd` compares every epoch-1 homestead's state over a day with `checks/museum_village/fixtures/bronze_late_states.json`,
 captured before the refactor.
 

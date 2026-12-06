@@ -5,16 +5,14 @@
     "cs": "Orba",
     "en": "Ploughing"
   },
-  "skin": "MED-PLOUGH-001/person_plough",
+  "skin": "ARD-001/person_ploughing",
   "block": {
-    "enter": "plough_enter",
     "cycle": [
       [
         "plough_walk",
         null
       ]
-    ],
-    "exit": "plough_exit"
+    ]
   },
   "props": [
     {
@@ -23,16 +21,8 @@
       "grip": "handle_R",
       "held": [
         {
-          "node": "handle_hold_R",
-          "clip": "plough_enter"
-        },
-        {
-          "node": "handle_hold_R",
+          "node": "stilt_hold",
           "clip": "plough_walk"
-        },
-        {
-          "node": "handle_hold_R",
-          "clip": "plough_exit"
         }
       ]
     },

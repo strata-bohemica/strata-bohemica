@@ -5,71 +5,21 @@
     "cs": "Předení",
     "en": "Spinning"
   },
-  "skin": "MED-TEXTILE-001/person_spin",
+  "skin": "SPIN-001/person_spinning",
   "block": {
-    "enter": "spin_stand_in",
+    "enter": "spin_enter",
     "cycle": [
       [
         "spin_stand",
         null
       ]
     ],
-    "exit": "spin_stand_out"
+    "exit": "spin_exit"
   },
   "props": [
     {
-      "id": "bench",
-      "asset": "MED-TEXTILE-001/bench_plank",
-      "place": {
-        "at": [
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      }
-    },
-    {
-      "id": "distaff",
-      "asset": "MED-TEXTILE-001/distaff_long",
-      "grip": "tuck",
-      "held": [
-        {
-          "node": "distaff_tuck",
-          "clip": "spin_stand_in"
-        },
-        {
-          "node": "distaff_tuck",
-          "clip": "spin_stand"
-        },
-        {
-          "node": "distaff_tuck",
-          "clip": "spin_stand_out"
-        }
-      ]
-    },
-    {
-      "id": "spindle",
-      "asset": "MED-TEXTILE-001/spindle_whorl",
-      "grip": "hang",
-      "held": [
-        {
-          "node": "hand_spindle",
-          "clip": "spin_stand_in"
-        },
-        {
-          "node": "hand_spindle",
-          "clip": "spin_stand"
-        },
-        {
-          "node": "hand_spindle",
-          "clip": "spin_stand_out"
-        }
-      ]
-    },
-    {
-      "id": "fibre",
-      "asset": "MED-TEXTILE-001/fibre_bundles",
+      "id": "basket",
+      "asset": "SPIN-001/fibre_basket",
       "place": {
         "at": [
           1.0,
@@ -78,6 +28,44 @@
           0.0
         ]
       }
+    },
+    {
+      "id": "distaff",
+      "asset": "SPIN-001/distaff_with_fibre",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "distaff_hold",
+          "clip": "spin_enter"
+        },
+        {
+          "node": "distaff_hold",
+          "clip": "spin_stand"
+        },
+        {
+          "node": "distaff_hold",
+          "clip": "spin_exit"
+        }
+      ]
+    },
+    {
+      "id": "spindle",
+      "asset": "SPIN-001/spindle_whorl",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "spindle_hold",
+          "clip": "spin_enter"
+        },
+        {
+          "node": "spindle_hold",
+          "clip": "spin_stand"
+        },
+        {
+          "node": "spindle_hold",
+          "clip": "spin_exit"
+        }
+      ]
     }
   ],
   "card": {
