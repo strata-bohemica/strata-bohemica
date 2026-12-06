@@ -10,6 +10,7 @@ const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const TOUCH := 44.0
 
 var switch_row: HFlowContainer
+var scroll: ScrollContainer            # the rows scroll when the switch is capped to a share of a small screen (SB-358: 15 epochs)
 var buttons: Dictionary = {}
 var _epochs: Array = []
 var _current := ""
@@ -23,7 +24,12 @@ func _init() -> void:
 	switch_row.add_theme_constant_override("h_separation", 4)
 	switch_row.add_theme_constant_override("v_separation", 4)
 	switch_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(switch_row)
+	switch_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.add_child(switch_row)
+	add_child(scroll)
 	switch_row.sort_children.connect(_shrink_to_place)
 
 ## The app's layout rect. A Control never shrinks below its minimum, and the row's minimum is only updated when it
@@ -77,9 +83,9 @@ func preferred_width() -> float:
 	var style := get_theme_stylebox("panel")
 	return total + style.get_minimum_size().x + 24.0
 
-## Height of the switch when it may use `avail_w` of width: the buttons wrap like the HFlowContainer's (greedy rows), so a row of
+## Height of the switch when it may use `avail_w` of width, at most `max_h` (the rows then scroll): the buttons wrap like the HFlowContainer's (greedy rows), so a row of
 ## two-line buttons (an epoch in progress) or many epochs on a phone get the rows they need. Only the live buttons count.
-func preferred_height(avail_w: float) -> float:
+func preferred_height(avail_w: float, max_h: float = INF) -> float:
 	var style := get_theme_stylebox("panel")
 	var inner := maxf(avail_w - style.get_minimum_size().x, 1.0)
 	var sep_x := float(switch_row.get_theme_constant("h_separation"))
@@ -99,7 +105,7 @@ func preferred_height(avail_w: float) -> float:
 			row_w = m.x
 			row_h = m.y
 	total_h += row_h + (sep_y if rows > 1 else 0.0)
-	return total_h + style.get_minimum_size().y
+	return minf(total_h + style.get_minimum_size().y, maxf(max_h, TOUCH + style.get_minimum_size().y))
 
 func set_narrow(narrow: bool) -> void:
 	_narrow = narrow

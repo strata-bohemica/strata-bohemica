@@ -7,6 +7,7 @@ const Schedule = preload("res://museum/core/schedule.gd")
 const Terrain = preload("res://museum/core/terrain.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const ObjectView = preload("res://museum/core/object_view.gd")
+const Epoch = preload("res://museum/core/epoch.gd")
 
 const DATA := "res://museum/data/"
 const REGISTRY_PATH := DATA + "periods/index.json"
@@ -20,10 +21,23 @@ static func homestead_path(epoch_id: String, homestead_id: String) -> String:
 static func craft_path(epoch_id: String, craft_id: String) -> String:
 	return DATA + "crafts/%s/%s.json" % [epoch_id, craft_id]
 
-## The registry of epochs (order, default). Empty if it cannot be read.
+## The registry of epochs (which ones are offered, which are drafts). Empty if it cannot be read.
 static func registry() -> Dictionary:
 	var d = Schema.load_json(REGISTRY_PATH)
 	return d if d is Dictionary else {}
+
+## The epochs of the registry as {id, year (null if the manifest has none), label, draft}, in registry order; `Epoch.sorted_entries`
+## orders them (SB-358). An epoch whose manifest cannot be read has no label and no year.
+static func epoch_entries(reg: Dictionary = {}) -> Array:
+	if reg.is_empty():
+		reg = registry()
+	var drafts: Array = reg.get("draft", [])
+	var out: Array = []
+	for id in reg.get("epochs", []):
+		var manifest = Schema.load_json(epoch_path(str(id)))
+		var m: Dictionary = manifest if manifest is Dictionary else {}
+		out.append({"id": str(id), "year": m.get("year"), "label": m.get("label"), "draft": drafts.has(str(id))})
+	return out
 
 ## The result when an epoch cannot be loaded at all: its errors and nothing to build a scene from.
 static func _refused(errors: PackedStringArray) -> Dictionary:
@@ -31,7 +45,7 @@ static func _refused(errors: PackedStringArray) -> Dictionary:
 
 ## -> {loaded, epoch, period, village, terrain, occupied: {house id: {homestead, craft, schedule}}, pending: {house id: homestead}, errors}
 ## An unknown, missing or unreadable epoch gives loaded = false and its error (one line for an unknown id), not a crash further down.
-## epoch_id "" means the registry's default.
+## epoch_id "" means the oldest epoch that is not a draft (Epoch.default_id).
 static func load_all(epoch_id: String = "") -> Dictionary:
 	var reg := registry()
 	if reg.is_empty():
@@ -39,8 +53,12 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 	var errors := Schema.validate_registry(reg)
 	if not errors.is_empty():
 		return _refused(errors)
+	var entries := epoch_entries(reg)
+	errors = Schema.validate_epoch_entries(entries)
+	if not errors.is_empty():
+		return _refused(errors)
 	if epoch_id == "":
-		epoch_id = str(reg.default)
+		epoch_id = Epoch.default_id(entries)
 	if not reg.epochs.has(epoch_id):
 		return _refused(PackedStringArray(["epochs: no epoch '%s' (known: %s)" % [epoch_id, ", ".join(PackedStringArray(reg.epochs))]]))
 	var period = Schema.load_json(epoch_path(epoch_id))

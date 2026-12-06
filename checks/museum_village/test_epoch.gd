@@ -7,6 +7,7 @@ const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
 const Schema = preload("res://museum/core/schema.gd")
+const Epoch = preload("res://museum/core/epoch.gd")
 const REFERENCE := "res://checks/museum_village/fixtures/bronze_late_states.json"
 const STEP_S := 10.0
 
@@ -77,8 +78,16 @@ func _registry_and_manifest(t, all: Dictionary) -> void:
 	const DRAFTS := ["eneolithic", "early_bronze", "la_tene", "hillfort_age", "roman_period", "middle_bronze", "late_neolithic", "final_eneolithic", "migration_period", "early_state", "late_medieval"]
 	t.eq(reg.epochs, ["bronze_late", "hallstatt_c", "early_slavic", "high_medieval"] + DRAFTS, "the registry lists the four finished epochs in the SB-094 order, then the draft epochs (T0) in the order they were added")
 	t.eq(reg.get("draft", []), DRAFTS, "the draft list is exactly the T0 epochs")
-	t.eq(reg.default, "bronze_late", "the default epoch is epoch 1")
-	t.eq(Loader.load_all().epoch, "bronze_late", "load_all() with no id loads the default epoch")
+	t.ok(not reg.has("default"), "the registry has no hand-written default (SB-358)")
+	var entries := Loader.epoch_entries(reg)
+	t.eq(Schema.validate_epoch_entries(entries).size(), 0, "every epoch has its own year, none shared %s" % [Schema.validate_epoch_entries(entries)])
+	t.eq(Epoch.default_id(entries), "bronze_late", "the default is the oldest epoch that is not a draft: bronze_late (the older ones are drafts)")
+	t.eq(Loader.load_all().epoch, "bronze_late", "load_all() with no id loads that default")
+	var years: Array = Epoch.sorted_entries(entries).map(func(e): return int(e.year))
+	var ascending := years.duplicate()
+	ascending.sort()
+	t.eq(years, ascending, "the epochs come oldest first")
+	t.eq(Epoch.sorted_entries(entries).map(func(e): return e.id).slice(0, 3), ["late_neolithic", "eneolithic", "final_eneolithic"], "the oldest epochs lead the order, whatever the registry order")
 
 	for ep_id in reg.epochs:
 		var ep_world := Fixture.load_all(self, ep_id)
@@ -134,18 +143,36 @@ func _refusals(t) -> void:
 	for bad in ["no_such_epoch", "../periods/bronze_late", "bronze_late/", "BRONZE_LATE", "epoch2"]:
 		var r := Loader.load_all(bad)
 		t.ok(refuses_cleanly(r), "epoch '%s' is refused with one clear error %s" % [bad, r.get("errors")])
-	t.ok(Schema.validate_registry({"schema": 1, "default": "x", "epochs": ["a"]}).size() == 1, "a registry whose default is not listed is refused")
-	t.ok(Schema.validate_registry({"schema": 1, "default": "a", "epochs": []}).size() > 0, "an empty registry is refused")
-	t.ok(Schema.validate_registry({"schema": 9, "default": "a", "epochs": ["a"]}).size() > 0, "a registry of another schema is refused")
-	# SB-364: draft epochs. A draft is a listed epoch, and never the default.
-	var reg := {"schema": 1, "default": "a", "epochs": ["a", "b"]}
+	t.eq(Schema.validate_registry({"schema": 1, "default": "a", "epochs": ["a"]}).size(), 1, "a registry that still has a hand-written default is one clear error")
+	t.ok(Schema.validate_registry({"schema": 1, "epochs": []}).size() > 0, "an empty registry is refused")
+	t.ok(Schema.validate_registry({"schema": 9, "epochs": ["a"]}).size() > 0, "a registry of another schema is refused")
+	# SB-364: draft epochs. A draft is a listed epoch.
+	var reg := {"schema": 1, "epochs": ["a", "b"]}
 	t.eq(Schema.validate_registry(reg.merged({"draft": ["b"]})).size(), 0, "a registry with a listed draft epoch validates")
 	t.eq(Schema.validate_registry(reg.merged({"draft": []})).size(), 0, "an empty draft list validates")
-	t.eq(Schema.validate_registry(reg.merged({"draft": ["a"]})).size(), 1, "a registry whose default is a draft is one clear error")
 	t.eq(Schema.validate_registry(reg.merged({"draft": ["zz"]})).size(), 1, "a draft that is not listed is one clear error")
 	t.eq(Schema.validate_registry(reg.merged({"draft": "b"})).size(), 1, "a draft that is not a list is one clear error")
-	t.eq(Schema.validate_registry({"schema": 1, "default": "a", "epochs": 5, "draft": ["a"]}).size(), 1, "a broken epochs list with a draft list is still one error")
+	t.eq(Schema.validate_registry({"schema": 1, "epochs": 5, "draft": ["a"]}).size(), 1, "a broken epochs list with a draft list is still one error")
 	t.eq(Schema.validate_registry(reg.merged({"draft": [3]})).size(), 1, "a draft id that is not a string is one clear error, not a crash")
+	# SB-358: order and default come from `year`. Registry order does not matter; a draft is never the default.
+	var e := func(id, year, draft): return {"id": id, "year": year, "draft": draft}
+	var shuffled := [e.call("c", 600, false), e.call("a", -1100, false), e.call("b", -650, false)]
+	t.eq(Epoch.sorted_entries(shuffled).map(func(x): return x.id), ["a", "b", "c"], "epochs written in another order are shown oldest first")
+	t.eq(Epoch.default_id(shuffled), "a", "the default is the oldest")
+	var with_older_draft := shuffled + [e.call("d", -2900, true)]
+	t.eq(Epoch.default_id(with_older_draft), "a", "an older draft is not the default")
+	var with_older_finished := shuffled + [e.call("d", -2900, false)]
+	t.eq(Epoch.default_id(with_older_finished), "d", "once an older epoch is finished, it becomes the default")
+	t.eq(Epoch.default_id([e.call("d", -2900, true)]), "", "only drafts: no default")
+	t.eq(Schema.validate_epoch_entries(shuffled).size(), 0, "a clean set of epochs validates")
+	t.eq(Schema.validate_epoch_entries([e.call("a", null, false)]).size(), 1, "an epoch without a year is one clear error")
+	t.eq(Schema.validate_epoch_entries([e.call("a", "x", false)]).size(), 1, "a year that is not a number is one clear error, not a crash")
+	t.eq(Schema.validate_epoch_entries([e.call("a", 1.5, false)]).size(), 1, "a year with a fraction is one clear error")
+	t.eq(Schema.validate_epoch_entries([e.call("a", 5, false), e.call("b", 5, false)]).size(), 1, "two epochs with the same year are one clear error")
+	t.eq(Schema.validate_epoch_entries([e.call("a", 5, true)]).size(), 1, "no finished epoch is one clear error")
+	var undated: Dictionary = Loader.load_all("bronze_late").period.duplicate(true)
+	undated.erase("year")
+	t.ok(Schema.validate_period(undated).size() == 1, "a manifest without year is one clear error")
 	var manifest: Dictionary = Loader.load_all("bronze_late").period.duplicate(true)
 	manifest.erase("homesteads")
 	t.ok(Schema.validate_period(manifest).size() == 1, "a manifest without its homesteads is one clear error")

@@ -100,9 +100,16 @@ static func step(p: float, delta_s: float, duration_s: float) -> float:
 		return 1.0
 	return clamp_p(clamp_p(p) + maxf(delta_s, 0.0) / duration_s)
 
-## The epoch to start in: the saved choice if the registry still lists it, else the registry's default ("" if the registry is unusable).
-static func choose(registry: Dictionary, saved: Variant) -> String:
-	var listed: Array = registry.get("epochs", [])
-	if saved is String and listed.has(saved):
-		return saved
-	return str(registry.get("default", ""))
+## The epochs the registry offers as entries {id, year, draft, ...}, oldest first (SB-358). `year` is the only source of the
+## order; entries with the same year (a validation error elsewhere) keep a stable order by id.
+static func sorted_entries(entries: Array) -> Array:
+	var out := entries.duplicate()
+	out.sort_custom(func(a, b): return int(a.year) < int(b.year) or (int(a.year) == int(b.year) and str(a.id) < str(b.id)))
+	return out
+
+## The epoch to start in: the oldest one that is not a draft ("" if every epoch is a draft). No saved choice, no hand-written default.
+static func default_id(entries: Array) -> String:
+	for e in sorted_entries(entries):
+		if not e.get("draft", false):
+			return str(e.id)
+	return ""

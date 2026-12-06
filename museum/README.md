@@ -453,11 +453,11 @@ selection has such a node.
 
 ## Evidence
 
-Epochs (SB-072): `data/periods/index.json` is the registry (order, default); `data/periods/<epoch>.json` is the epoch manifest (schema 2:
-`name`, `label`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). An epoch still being built is listed in the registry's
-`"draft": [ids]` (SB-364): its button shows the "in progress" label, and the default must not be a draft. Finishing an epoch
+Epochs (SB-072): `data/periods/index.json` is the registry (which epochs are offered, which are drafts); `data/periods/<epoch>.json` is the epoch manifest (schema 2:
+`name`, `label`, `year`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). An epoch still being built is listed in the registry's
+`"draft": [ids]` (SB-364): its button shows the "in progress" label, and it is never the start epoch. The order of the buttons and the start epoch come only from the manifests' integer `year` (negative before our era; no two epochs share one): oldest first, and the start is always the oldest finished epoch, whatever the visitor chose last time (nothing is saved). With more epochs than fit, the switch is capped to about a third of the screen height and scrolls. Finishing an epoch
 is one change: remove its id from `draft`. Homesteads and crafts live in
-`data/homesteads/<epoch>/` and `data/crafts/<epoch>/`. `VillageLoader.load_all(epoch_id)` builds one epoch (no id: the default);
+`data/homesteads/<epoch>/` and `data/crafts/<epoch>/`. `VillageLoader.load_all(epoch_id)` builds one epoch (no id: the oldest epoch that is not a draft);
 an unknown or unreadable epoch gives `loaded = false` and one clear error, not a crash. Schema versions are per file type
 (`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late`, `hallstatt_c` and
 `high_medieval`; its eight craft cards are in `data/crafts/high_medieval/` and use the imported MED skins and
