@@ -211,12 +211,7 @@ func _build_world() -> void:
 	weather_toggle = observer.weather
 	weather_toggle.weather_toggled.connect(toggle_weather)
 	weather_toggle.quality_toggled.connect(toggle_weather_quality)
-	var epochs: Array = []
-	for id in Loader.registry().get("epochs", []):       # only the labels are read here; an epoch's world is loaded when it is chosen
-		var manifest = Schema.load_json(Loader.epoch_path(str(id)))
-		if manifest is Dictionary and manifest.has("label"):
-			epochs.append({"id": str(id), "label": manifest.label})
-	epoch_dock.set_epochs(epochs, epoch_id)
+	epoch_dock.set_epochs(dock_epochs(Loader.registry()), epoch_id)
 	observer.sync(lang)
 	hud.visible = false
 	add_child(layer)
@@ -409,6 +404,17 @@ func _show_detail() -> void:
 	object_stage.set_active(true)
 	object_stage.apply(ObjectView.framing(detail, detail_state.view, object_stage.anchors()))
 	object_viewer.show_page(ObjectView.page(detail, detail_state, lang, world.occupied[selected].craft.card.sources))
+
+## What the epoch switch needs of a registry: id, label and whether the epoch is still a draft (SB-364). Only the labels are
+## read here; an epoch's world is loaded when it is chosen.
+static func dock_epochs(registry: Dictionary) -> Array:
+	var drafts: Array = registry.get("draft", [])
+	var epochs: Array = []
+	for id in registry.get("epochs", []):
+		var manifest = Schema.load_json(Loader.epoch_path(str(id)))
+		if manifest is Dictionary and manifest.has("label"):
+			epochs.append({"id": str(id), "label": manifest.label, "draft": drafts.has(str(id))})
+	return epochs
 
 # ---- epochs (SB-073): the choice, and the transition scene between two of them ------------------------------------
 

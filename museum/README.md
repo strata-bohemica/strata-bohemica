@@ -452,7 +452,9 @@ selection has such a node.
 ## Evidence
 
 Epochs (SB-072): `data/periods/index.json` is the registry (order, default); `data/periods/<epoch>.json` is the epoch manifest (schema 2:
-`name`, `label`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). Homesteads and crafts live in
+`name`, `label`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). An epoch still being built is listed in the registry's
+`"draft": [ids]` (SB-364): its button shows the "in progress" label, and the default must not be a draft. Finishing an epoch
+is one change: remove its id from `draft`. Homesteads and crafts live in
 `data/homesteads/<epoch>/` and `data/crafts/<epoch>/`. `VillageLoader.load_all(epoch_id)` builds one epoch (no id: the default);
 an unknown or unreadable epoch gives `loaded = false` and one clear error, not a crash. Schema versions are per file type
 (`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late`, `hallstatt_c` and

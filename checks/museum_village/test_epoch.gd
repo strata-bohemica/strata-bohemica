@@ -135,6 +135,15 @@ func _refusals(t) -> void:
 	t.ok(Schema.validate_registry({"schema": 1, "default": "x", "epochs": ["a"]}).size() == 1, "a registry whose default is not listed is refused")
 	t.ok(Schema.validate_registry({"schema": 1, "default": "a", "epochs": []}).size() > 0, "an empty registry is refused")
 	t.ok(Schema.validate_registry({"schema": 9, "default": "a", "epochs": ["a"]}).size() > 0, "a registry of another schema is refused")
+	# SB-364: draft epochs. A draft is a listed epoch, and never the default.
+	var reg := {"schema": 1, "default": "a", "epochs": ["a", "b"]}
+	t.eq(Schema.validate_registry(reg.merged({"draft": ["b"]})).size(), 0, "a registry with a listed draft epoch validates")
+	t.eq(Schema.validate_registry(reg.merged({"draft": []})).size(), 0, "an empty draft list validates")
+	t.eq(Schema.validate_registry(reg.merged({"draft": ["a"]})).size(), 1, "a registry whose default is a draft is one clear error")
+	t.eq(Schema.validate_registry(reg.merged({"draft": ["zz"]})).size(), 1, "a draft that is not listed is one clear error")
+	t.eq(Schema.validate_registry(reg.merged({"draft": "b"})).size(), 1, "a draft that is not a list is one clear error")
+	t.eq(Schema.validate_registry({"schema": 1, "default": "a", "epochs": 5, "draft": ["a"]}).size(), 1, "a broken epochs list with a draft list is still one error")
+	t.eq(Schema.validate_registry(reg.merged({"draft": [3]})).size(), 1, "a draft id that is not a string is one clear error, not a crash")
 	var manifest: Dictionary = Loader.load_all("bronze_late").period.duplicate(true)
 	manifest.erase("homesteads")
 	t.ok(Schema.validate_period(manifest).size() == 1, "a manifest without its homesteads is one clear error")
