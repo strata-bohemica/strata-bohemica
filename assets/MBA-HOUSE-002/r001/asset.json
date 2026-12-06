@@ -1,0 +1,1382 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "MBA-HOUSE-002",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/middle-bronze-batch2/MBA-HOUSE-002.md (Middle Bronze Age batch 2)",
+  "author": "GitHub Copilot agent (assigned 3D modeller role for MBA-HOUSE-002; detached run)",
+  "actual_agent_model": "claude-opus-5.5 (self-reported)",
+  "follows_conventions_of": "MBA-HOUSE-001 r001 (unmerged branch origin/art/mba-house-001-r001): node names, anchor names, roof-off convention, generator/check architecture; own geometry, atlas and material names (POSTHUT_*)",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF exporter, re-import, reopen/re-export)",
+    "Godot 4.5.1 stable (gl_compatibility / OpenGL GPU renders on Apple M1 Pro, import probe)",
+    "Python 3.9 + numpy 1.26.4 (independent GLB inspector and contact checks)",
+    "Pillow (variant sheet / GIF composition)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation_note": "Origin = plan centre on the ground (y = 0 is terrain; floor top y = 0.02). Long axis on X, west gable at -X, east gable with the door and porch at +X (the porch makes the bounds asymmetric towards +X). The demo places the hut NW-SE (yaw -45 deg) about 10 m from the trench house.",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "plan_footprint_m": {
+    "value": [
+      6.0,
+      4.0
+    ],
+    "status": "E (comparator size, West Bohemia; not a local plan)",
+    "source": "MBA-S1 pp. 93-94 (Meclov-Březí, Vochov); research middle-bronze README",
+    "modelled_post_centre_lines_m": {
+      "length_x": 6.0,
+      "width_west_gable": 3.6,
+      "width_east_gable": 4.0,
+      "trapezoid_status": "R (\"trapezoidal tendency\" is E; this form is R)"
+    }
+  },
+  "measured": {
+    "pitch_deg": 35.18,
+    "eave_low_y": 1.6,
+    "wall_plate_top_y": 1.76,
+    "ridge_cap_top_y": {
+      "west": 3.4347,
+      "east": 3.6168,
+      "note": "constant pitch on a trapezoid makes the ridge rise towards the wider east end (R)"
+    },
+    "door_E": {
+      "clear_height_m": 1.62,
+      "clear_width_m": 0.8044,
+      "person_1p70_must_stoop": true
+    },
+    "walking_lanes_m": {
+      "north_-Z": 1.2925,
+      "south_+Z": 1.3061
+    },
+    "hearth_rack_underside_y": 1.4475,
+    "posts_enter_ground": {
+      "HearthPosts": true,
+      "Porch_posts": true,
+      "Posts_ridge": true,
+      "Posts_wall": true
+    },
+    "post_top_to_plate_max_gap_m": 0.0,
+    "feet_on_floor_or_porch_all_ok": true
+  },
+  "models": [
+    {
+      "file": "models/posthut_4x6.glb",
+      "role": "Small post-built hut, wall line 6.0 m long (E-W) on the post centre lines, 3.6 m wide at the west gable widening to 4.0 m at the east gable (trapezoidal tendency, R). Earth-fast oak posts with wattle-and-daub walls, gabled thatch roof on a ridge carried by the two gable posts, east door under a two-post porch (Vochov comparator), central stepped hearth 0.6 x 0.5 m with three hearth posts carrying a drying rack (Meclov-Březí comparator). Default scene hut.",
+      "sha256": "e8b3716ff8a1a8a347c0416b2c0338f70f7b517d7c65a91c6e257c9d23b234e8",
+      "bytes": 1353924,
+      "triangles": 1792,
+      "triangle_budget": 2200,
+      "budget_ok": true,
+      "godot_imported_triangles": 1792,
+      "vertices_exported": 2817,
+      "materials": 3,
+      "material_names": [
+        "POSTHUT_earth",
+        "POSTHUT_wood",
+        "POSTHUT_thatch"
+      ],
+      "textures": [
+        {
+          "name": "posthut_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "39ff1121368104a65993c918008fe331ccbcf242d39376b5801e9f7eaa5737fd"
+        }
+      ],
+      "visible_meshes": 13,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "HearthPosts",
+        "HearthRack",
+        "Porch",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 12,
+        "Door_E": 2,
+        "Floor": 24,
+        "Hearth": 110,
+        "HearthPosts": 48,
+        "HearthRack": 72,
+        "Porch": 76,
+        "Posts_ridge": 40,
+        "Posts_wall": 320,
+        "Roof": 352,
+        "RoofFrame_upper": 352,
+        "Wallplates_ties": 48,
+        "Walls": 336
+      },
+      "export_bounds_m": {
+        "width": 7.8548,
+        "height": 3.8812,
+        "depth": 5.1851,
+        "min": [
+          -3.4048,
+          -0.25,
+          -2.5925
+        ],
+        "max": [
+          4.45,
+          3.6312,
+          2.5925
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "posthut_4x6",
+          "translation": [
+            3.75,
+            0.02,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "posthut_4x6",
+          "translation": [
+            2.35,
+            0.02,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_center": {
+          "parent": "posthut_4x6",
+          "translation": [
+            0.0,
+            0.06,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "posthut_4x6",
+          "translation": [
+            0.1,
+            0.02,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "interior_center": {
+          "parent": "posthut_4x6",
+          "translation": [
+            -1.35,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "label_anchor": {
+          "parent": "posthut_4x6",
+          "translation": [
+            0.5,
+            4.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "posthut_4x6",
+          "translation": [
+            0.0,
+            2.7108,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "posthut_4x6",
+          "translation": [
+            -2.15,
+            0.02,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "posthut_4x6",
+          "translation": [
+            -2.15,
+            0.02,
+            0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "posthut_4x6",
+          "translation": [
+            2.45,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "posthut_4x6",
+          "translation": [
+            2.55,
+            0.02,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "work_spot_porch": {
+          "parent": "posthut_4x6",
+          "translation": [
+            3.8,
+            0.02,
+            -1.15
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/posthut_4x6_roofoff.glb",
+      "role": "posthut_4x6 without the Roof and RoofFrame_upper nodes (walls, plates and ties, hearth posts and rack remain); for interior views.",
+      "sha256": "11ec5435167045f0787cd868c9eb5875edc004ceb6ea45cb0e295edae4521bf0",
+      "bytes": 1314644,
+      "triangles": 1088,
+      "triangle_budget": null,
+      "budget_ok": null,
+      "godot_imported_triangles": 1088,
+      "vertices_exported": 1799,
+      "materials": 2,
+      "material_names": [
+        "POSTHUT_earth",
+        "POSTHUT_wood"
+      ],
+      "textures": [
+        {
+          "name": "posthut_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "39ff1121368104a65993c918008fe331ccbcf242d39376b5801e9f7eaa5737fd"
+        }
+      ],
+      "visible_meshes": 11,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "HearthPosts",
+        "HearthRack",
+        "Porch",
+        "Posts_ridge",
+        "Posts_wall",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 12,
+        "Door_E": 2,
+        "Floor": 24,
+        "Hearth": 110,
+        "HearthPosts": 48,
+        "HearthRack": 72,
+        "Porch": 76,
+        "Posts_ridge": 40,
+        "Posts_wall": 320,
+        "Wallplates_ties": 48,
+        "Walls": 336
+      },
+      "export_bounds_m": {
+        "width": 7.512,
+        "height": 2.018,
+        "depth": 4.2217,
+        "min": [
+          -3.092,
+          -0.25,
+          -2.107
+        ],
+        "max": [
+          4.42,
+          1.768,
+          2.1147
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            3.75,
+            0.02,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            2.35,
+            0.02,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_center": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            0.0,
+            0.06,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            0.1,
+            0.02,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "interior_center": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            -1.35,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "label_anchor": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            0.5,
+            4.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            0.0,
+            2.7108,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            -2.15,
+            0.02,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            -2.15,
+            0.02,
+            0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            2.45,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            2.55,
+            0.02,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "work_spot_porch": {
+          "parent": "posthut_4x6_roofoff",
+          "translation": [
+            3.8,
+            0.02,
+            -1.15
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "triangle_budget_note": "no separate budget in the brief; 60.7 % of posthut_4x6 (= base minus Roof and RoofFrame_upper)"
+    },
+    {
+      "file": "models/posthut_4x6_noporch.glb",
+      "role": "Variant without the porch: east gable wall closed, door Door_S in the +Z (south) long wall near the east end, eave over the door.",
+      "sha256": "aa059748ed91455f9320970b1e76a7aef5b94266d642e6929cb8afe0ef21b587",
+      "bytes": 1341064,
+      "triangles": 1608,
+      "triangle_budget": 2000,
+      "budget_ok": true,
+      "godot_imported_triangles": 1608,
+      "vertices_exported": 2497,
+      "materials": 3,
+      "material_names": [
+        "POSTHUT_earth",
+        "POSTHUT_wood",
+        "POSTHUT_thatch"
+      ],
+      "textures": [
+        {
+          "name": "posthut_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "39ff1121368104a65993c918008fe331ccbcf242d39376b5801e9f7eaa5737fd"
+        }
+      ],
+      "visible_meshes": 12,
+      "mesh_nodes": [
+        "Door_S",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "HearthPosts",
+        "HearthRack",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 12,
+        "Door_S": 2,
+        "Floor": 24,
+        "Hearth": 110,
+        "HearthPosts": 48,
+        "HearthRack": 72,
+        "Posts_ridge": 40,
+        "Posts_wall": 320,
+        "Roof": 320,
+        "RoofFrame_upper": 276,
+        "Wallplates_ties": 48,
+        "Walls": 336
+      },
+      "export_bounds_m": {
+        "width": 6.8048,
+        "height": 3.8565,
+        "depth": 5.1151,
+        "min": [
+          -3.4048,
+          -0.25,
+          -2.5575
+        ],
+        "max": [
+          3.4,
+          3.6065,
+          2.5575
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            1.97,
+            0.0,
+            2.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "entry_inside": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            1.97,
+            0.02,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            0.0,
+            0.06,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            0.1,
+            0.02,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "interior_center": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            -1.35,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "label_anchor": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            0.5,
+            4.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            0.0,
+            2.7108,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            -2.15,
+            0.02,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            -2.15,
+            0.02,
+            0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            2.45,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            2.55,
+            0.02,
+            0.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "work_spot_porch": {
+          "parent": "posthut_4x6_noporch",
+          "translation": [
+            2.92,
+            0.0,
+            2.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/posthut_4x6_plan.glb",
+      "role": "Ground-only plan markers at y = 0: wall post-holes (20 wall + 2 ridge), 2 porch post-holes, 3 hearth post-holes and the hearth patch. Same origin as posthut_4x6.",
+      "sha256": "090a5766d72c61887ee8a4c271b73ea9c35453dca8dfb5d5dd5a71e860720f05",
+      "bytes": 1271948,
+      "triangles": 470,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "godot_imported_triangles": 470,
+      "vertices_exported": 851,
+      "materials": 1,
+      "material_names": [
+        "POSTHUT_earth"
+      ],
+      "textures": [
+        {
+          "name": "posthut_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "39ff1121368104a65993c918008fe331ccbcf242d39376b5801e9f7eaa5737fd"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "Hearth",
+        "HearthPostHoles",
+        "PorchPostHoles",
+        "PostHoles"
+      ],
+      "triangles_by_node": {
+        "Hearth": 38,
+        "HearthPostHoles": 48,
+        "PorchPostHoles": 32,
+        "PostHoles": 352
+      },
+      "export_bounds_m": {
+        "width": 7.5328,
+        "height": 0.034,
+        "depth": 4.3875,
+        "min": [
+          -3.1728,
+          -0.02,
+          -2.1953
+        ],
+        "max": [
+          4.36,
+          0.014,
+          2.1922
+        ]
+      },
+      "anchors": {
+        "hearth_center": {
+          "parent": "posthut_4x6_plan",
+          "translation": [
+            0.0,
+            0.012,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "posthut_4x6_plan",
+          "translation": [
+            0.5,
+            0.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/posthut_4x6_abandoned.glb",
+      "role": "Abandoned hut (R decay state): sagging roof with stripped thatch holes (three roof cells removed, three rafters missing), east gable infill fallen out, two south wall posts leaning out over a broken wall run, lower ragged daub and four daub heaps (one inside the south lane), north porch post leaning, door leaf and drying rack on the floor, one hearth post fallen, cold hearth. Same origin and plan as posthut_4x6.",
+      "sha256": "a5ddebb6efb11a01bcb819355856a02b6480646c6898d42b4c7bd907fc125f0d",
+      "bytes": 1358464,
+      "triangles": 1770,
+      "triangle_budget": 1800,
+      "budget_ok": true,
+      "godot_imported_triangles": 1770,
+      "vertices_exported": 2957,
+      "materials": 3,
+      "material_names": [
+        "POSTHUT_earth",
+        "POSTHUT_wood",
+        "POSTHUT_thatch"
+      ],
+      "textures": [
+        {
+          "name": "posthut_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "39ff1121368104a65993c918008fe331ccbcf242d39376b5801e9f7eaa5737fd"
+        }
+      ],
+      "visible_meshes": 13,
+      "mesh_nodes": [
+        "Door_E",
+        "DoorLeaf",
+        "Floor",
+        "Hearth",
+        "HearthPosts",
+        "HearthRack",
+        "Porch",
+        "Posts_ridge",
+        "Posts_wall",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "DoorLeaf": 12,
+        "Door_E": 2,
+        "Floor": 24,
+        "Hearth": 64,
+        "HearthPosts": 44,
+        "HearthRack": 48,
+        "Porch": 76,
+        "Posts_ridge": 40,
+        "Posts_wall": 320,
+        "Roof": 360,
+        "RoofFrame_upper": 324,
+        "Wallplates_ties": 96,
+        "Walls": 360
+      },
+      "export_bounds_m": {
+        "width": 8.3735,
+        "height": 3.8812,
+        "depth": 5.3958,
+        "min": [
+          -3.8103,
+          -0.25,
+          -2.7543
+        ],
+        "max": [
+          4.5631,
+          3.6312,
+          2.6415
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            3.75,
+            0.02,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            2.35,
+            0.02,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_center": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            0.0,
+            0.06,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            0.1,
+            0.02,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "interior_center": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            -1.35,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "label_anchor": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            0.5,
+            4.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_point": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            0.8,
+            2.5617,
+            1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_spot_1": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            -2.15,
+            0.02,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_spot_2": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            -2.15,
+            0.02,
+            0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "store_spot_1": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            2.45,
+            0.02,
+            -1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            2.55,
+            0.02,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "work_spot_porch": {
+          "parent": "posthut_4x6_abandoned",
+          "translation": [
+            3.8,
+            0.02,
+            -1.15
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_material_names": [
+    "POSTHUT_earth",
+    "POSTHUT_thatch",
+    "POSTHUT_wood"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "posthut_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "39ff1121368104a65993c918008fe331ccbcf242d39376b5801e9f7eaa5737fd",
+      "note": "one procedural atlas shared by all three materials and all five GLBs (embedded in each); source/textures/posthut_atlas.png"
+    }
+  ],
+  "kit_gltf_extensions": [],
+  "kit_double_sided_true": [],
+  "kit_alpha_modes": [
+    "OPAQUE"
+  ],
+  "budgets": {
+    "per_model": {
+      "models/posthut_4x6.glb": [
+        1792,
+        2200
+      ],
+      "models/posthut_4x6_roofoff.glb": [
+        1088,
+        null
+      ],
+      "models/posthut_4x6_noporch.glb": [
+        1608,
+        2000
+      ],
+      "models/posthut_4x6_plan.glb": [
+        470,
+        600
+      ],
+      "models/posthut_4x6_abandoned.glb": [
+        1770,
+        1800
+      ]
+    },
+    "roofoff_ratio": {
+      "base": 1792,
+      "le_80_percent": true,
+      "ratio": 0.6071,
+      "roofoff": 1088
+    },
+    "all_five_models_once_triangles": 6728,
+    "repeat_demo": {
+      "layout": [
+        [
+          "trenchhouse_12x5.glb",
+          [
+            0.0,
+            0.0
+          ],
+          -45.0
+        ],
+        [
+          "trenchhouse_12x5.glb",
+          [
+            10.6000003814697,
+            -10.6000003814697
+          ],
+          -43.0
+        ],
+        [
+          "trenchhouse_12x5.glb",
+          [
+            -5.0,
+            -14.8000001907349
+          ],
+          -47.0
+        ],
+        [
+          "posthut_4x6.glb",
+          [
+            8.10000038146973,
+            5.30000019073486
+          ],
+          -45.0
+        ],
+        [
+          "posthut_4x6.glb",
+          [
+            17.0,
+            -2.0
+          ],
+          -48.0
+        ],
+        [
+          "posthut_4x6_abandoned.glb",
+          [
+            -9.5,
+            2.5
+          ],
+          -41.0
+        ]
+      ],
+      "description": "3 x trenchhouse_12x5 (MBA-HOUSE-001 r001, unmerged branch) + 2 x posthut_4x6 + 1 x posthut_4x6_abandoned",
+      "parser_sum_huts_only": 5354,
+      "godot_instantiated": {
+        "albedo_texture_sizes": [
+          "1024x1024"
+        ],
+        "materials": [
+          "MBAHOUSE_earth",
+          "MBAHOUSE_wood",
+          "MBAHOUSE_thatch",
+          "POSTHUT_earth",
+          "POSTHUT_wood",
+          "POSTHUT_thatch"
+        ],
+        "triangles": 14870,
+        "visible_meshes": 69
+      }
+    }
+  },
+  "reference_ids": [
+    "MBA-S1 pp. 93-94 (Meclov-Březí hearth and post-holes, stage B B; Vochov east porch)",
+    "MBA-S1 p. 94 (shallow foundations)",
+    "EBA-S8 pp. 341-342 (oak; fir excluded in the lowland)",
+    "research middle-bronze README §3, §8"
+  ],
+  "fixture_hashes": {
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "origin/art/land-002-r001@1dfc77d8:art/returns/eba-batch1/LAND-002/r001/models/ruin_mound_grassed.glb (unmerged branch, read-only)": "51c5051a8189b4da77c504ec37326824fa7677ed5af38956a820d6c60caa34ee",
+    "origin/art/land-002-r001@1dfc77d8:art/returns/eba-batch1/LAND-002/r001/models/ruin_postframe_low.glb (unmerged branch, read-only)": "137d802823ebd8f277c5b94837432756a0ca9dadfc173340129eb3486ceb4edb",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/models/trenchhouse_12x5.glb (unmerged branch, read-only)": "74186ac96dec2fc5baaba502e231ff36f0438e24e558e0cf1799115f4a0c5a9f",
+    "origin/art/mba-pottery-001-r001@8d2e9dd8:art/returns/middle-bronze-batch1/MBA-POTTERY-001/r001/models/storage_jar_cordon_lugs.glb (unmerged branch, read-only)": "727104fb9b033638192d6d7f1af39e48c95c058f65ba811187e46067c52c2ad6"
+  },
+  "input_hashes": {
+    "art/briefs/middle-bronze-batch2/MBA-HOUSE-002.md": "dafdf771beaa446920bdce13d3837489c57277f5f6b2895260f2696813d9841a",
+    "art/briefs/middle-bronze-batch2/README.md": "8ffbe1fc2f4c02358ff9398864bec4416bffb40ffc11f38b53921746d51d15eb",
+    "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "content/research/middle-bronze/README.md": "616a50b1e53a1b2f419fae62a09f8dbe967940fc90debf645ab9ff611b7b6889",
+    "origin/art/land-002-r001@1dfc77d8:art/returns/eba-batch1/LAND-002/r001/models/ruin_mound_grassed.glb (unmerged branch, read-only)": "51c5051a8189b4da77c504ec37326824fa7677ed5af38956a820d6c60caa34ee",
+    "origin/art/land-002-r001@1dfc77d8:art/returns/eba-batch1/LAND-002/r001/models/ruin_postframe_low.glb (unmerged branch, read-only)": "137d802823ebd8f277c5b94837432756a0ca9dadfc173340129eb3486ceb4edb",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/asset.json (unmerged branch, read-only)": "de31904443589b65f93131eec31ac47f721eb5c17c18889debdba1ff29b0a0e6",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/models/trenchhouse_12x5.glb (unmerged branch, read-only)": "74186ac96dec2fc5baaba502e231ff36f0438e24e558e0cf1799115f4a0c5a9f",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/build_all.sh (unmerged branch, read-only)": "af96000e8f0cfa061b4cdee8e3f1100ce3379d24a444b0a4e66df7ffbfddac56",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/compose_sheet.py (unmerged branch, read-only)": "528d18b94e088909010d216938a9100b768334bc13461023e72eb0ec7d2e84b1",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/contact_check.py (unmerged branch, read-only)": "c0fbfdd19170bb62da9227cc74b45a450a38f8d97041e935954dfe811ebd87d4",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/gen_house.py (unmerged branch, read-only)": "99dbb060070414c3c16d5aacc87e35595a84ad17fc08a68149f112b9f27073f5",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/godot/check.gd (unmerged branch, read-only)": "570f2f7826df071f7b3ff35f94c744d91cdd8630b370779a0ca4567a911e147a",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/godot/run_godot.sh (unmerged branch, read-only)": "f24a0dbb03c9f88bf3f342d42025eef1cd95b0b012156c0f9504507a7a334a8a",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/godot/shot.gd (unmerged branch, read-only)": "0aeac402c8ca99dabfd20042a937608cd926307868f2c77bf2b3436b6fed630c",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/input_hashes.py (unmerged branch, read-only)": "edb19a2d0e1d54b36c52ae2f4689998ae1a237baeb7fcbabd8aa3abee9ca13d5",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/inspect_glb.py (unmerged branch, read-only)": "7c4a622693d6a599830cac5f90b9ed0b29d250b1679dde960464b33c9edf4ad7",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/mbahouse_atlas.py (unmerged branch, read-only)": "b978ea0fd3d07cf6026f1cbf289a220bee8dfad2b521f43ea7d4dd963b5ac713",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/mbahouse_geom.py (unmerged branch, read-only)": "aa81fab91474c13449eceb2910563d3e751658fc4c0b9cde45ef1c7e40b34f72",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/mbahouse_roof.py (unmerged branch, read-only)": "d90861f15fb8e80c6f5da471e283d0f4fff1713efe1f29ac67bb7fe0756e6a0c",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/reopen_check.py (unmerged branch, read-only)": "41eb4bebfd7fe75d77482f5ed892485a9b8692165e4a4ece80bc477fd1324196",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/verify_reimport.py (unmerged branch, read-only)": "383844642fa4277828d8127e18faf98532e464ba084b082780069f23622a50b8",
+    "origin/art/mba-house-001-r001@f31f6d1e:art/returns/middle-bronze-batch1/MBA-HOUSE-001/r001/source/write_asset.py (unmerged branch, read-only)": "0971bf881a9df49bef1ca36805f63dfbfa0b2cca351638a57eb325f71799b11d",
+    "origin/art/mba-pottery-001-r001@8d2e9dd8:art/returns/middle-bronze-batch1/MBA-POTTERY-001/r001/models/storage_jar_cordon_lugs.glb (unmerged branch, read-only)": "727104fb9b033638192d6d7f1af39e48c95c058f65ba811187e46067c52c2ad6"
+  },
+  "parts_and_uncertainties": [
+    "E (West Bohemia, MBA-S1 pp. 93-94): the post-built house as the basic type (authors' reading); comparator size about 4 x 6 m; a trapezoidal tendency; a central hearth about 0.5 x 0.6 m with three post-holes around it (Meclov-Březí, stage B B); an east porch (Vochov). None of these is a Kolín-area plan.",
+    "R: every height (eave 1.60 m, wall plate 1.76 m, ridge cap 3.43-3.62 m), the 35.2 deg pitch, the trapezoid form, post sizes and spacing, wattle-and-daub walls, thatch, oak timber, the porch form, the door (0.80 x 1.62 m clear: a 1.70 m person stoops), the drying rack at 1.45 m, the stepped hearth form and the decay state.",
+    "F: use of the hut and its users, interior anchors (sleep/store/work spots).",
+    "Posts and walls continue below y = 0 (posts to -0.25 m, hearth posts to -0.20 m, walls to -0.03 m) so the terrain hides the base; the plan GLB shows the post-holes.",
+    "Excluded (research §8): sunken floor (Tuchlovice), fir-only timber, stone footings, windows, chimney, byre, second storey.",
+    "Character fixture: PERSON-001 r002 used as the 1.70 m scale stand-in (no merged MBA body)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "deviations": [
+    "posthut_4x6_noporch has Door_S (door in the south long wall) instead of Door_E, because its east gable is closed.",
+    "Additional nodes: DoorLeaf in the hut GLBs; PostHoles, HearthPostHoles, PorchPostHoles and Hearth in posthut_4x6_plan. Extra anchor hearth_center (all hut GLBs and the plan).",
+    "posthut_4x6_plan carries only hearth_center and label_anchor (people anchors are meaningless on a ground plan).",
+    "The atlas is 1024 x 1024 (one shared atlas), not 2048; materials are named POSTHUT_* so they do not collide with MBA-HOUSE-001's MBAHOUSE_* materials.",
+    "Abandoned roof holes are clean cell cut-outs (triangle budget 1800); ragged edges would exceed it.",
+    "MBA-HOUSE-001, MBA-POTTERY-001 and LAND-002 are not merged; the village, compare, repeat and GIF stills read their r001 GLBs from the unmerged branches (hashed in input_hashes) and say so in the labels.",
+    "The walking-lane criterion (>= 0.8 m) is met in the intact variants (1.29 / 1.31 m); in posthut_4x6_abandoned a daub heap narrows the south lane (informational)."
+  ]
+}

@@ -9,18 +9,29 @@ const Epoch = preload("res://museum/core/epoch.gd")
 const App = preload("res://museum/app/museum_village.gd")
 ## epoch id -> [houses in the village, of them staffed]; a new T0 epoch adds its row here.
 const EXPECTED := {
-	"eneolithic": [8, 0],
+	"eneolithic": [9, 0],
 	"early_bronze": [5, 0],
 	"la_tene": [3, 0],
 	"hillfort_age": [5, 0],
-	"roman_period": [2, 0],
-	"middle_bronze": [3, 0],
+	"roman_period": [3, 0],
+	"middle_bronze": [4, 0],
 	"late_neolithic": [4, 0],
 	"final_eneolithic": [2, 0],
 	"migration_period": [2, 0],
 	"early_state": [4, 0],
 	"late_medieval": [3, 0],
 }
+
+## epoch id -> models its empty village must draw (one per building type the plan names; SB-379). Pending homesteads carry them.
+const REQUIRED_MODELS := {
+	"early_state": ["STATE-CHURCH-001/church_aisleless", "STATE-HOUSE-001/house_official"],
+	"eneolithic": ["ENE-HOUSE-001/sunken_4x4_abandoned", "ENE-HOUSE-001/sunken_rockcut", "ENE-HOUSE-002/surface_5x4"],
+	"roman_period": ["ROM-HOUSE-001/hut_m_420x340", "ROM-HOUSE-002/house_600x500"],
+	"middle_bronze": ["MBA-HOUSE-002/posthut_4x6", "MBA-HOUSE-001/trenchhouse_12x5"],
+}
+
+## epoch id -> house ids SB-379 added; each stands on level ground (circle of 3 m, spread <= 0.3 m) at the terrain's height.
+const ADDED_BUILDINGS := {"eneolithic": [9], "roman_period": [3], "middle_bronze": [4]}
 
 func _initialize() -> void:
 	await process_frame
@@ -43,7 +54,8 @@ func _initialize() -> void:
 		t.eq(w.occupied.size() + w.pending.size(), houses, "%s: every house is drawn, staffed or pending" % id)
 		for h in w.pending.values():
 			t.ok(h.pending.has("cs") and h.pending.has("en"), "%s %s: the pending reason is in cs and en" % [id, h.id])
-	_state_has_a_church(t)
+	_t0_draws_every_building_type(t)
+	_added_buildings_stand_level(t)
 	var listed: Array = App.dock_epochs(reg)
 	for e in listed:
 		t.eq(e.draft, drafts.has(e.id), "the switch flags %s as %s" % [e.id, "draft" if e.draft else "finished"])
@@ -52,14 +64,27 @@ func _initialize() -> void:
 	await _app_runs_in_drafts(t, drafts)
 	quit(t.finish("draft_epochs"))
 
-## STATE T0: the church stands in the empty village, as a pending homestead (a house without a homestead file is not drawn).
-func _state_has_a_church(t) -> void:
-	var w := Loader.load_all("early_state")
-	var models := []
-	for h in w.pending.values():
-		models.append(h.house.get("model", ""))
-	t.ok(models.has("STATE-CHURCH-001/church_aisleless"), "early_state draws the church (pending homesteads: %s)" % [models])
-	t.ok(models.has("STATE-HOUSE-001/house_official"), "early_state still draws the official's house")
+func _added_buildings_stand_level(t) -> void:
+	for id in ADDED_BUILDINGS:
+		var w := Loader.load_all(id)
+		for house in w.village.houses:
+			if not ADDED_BUILDINGS[id].has(int(house.id)):
+				continue
+			var x := float(house.pos[0])
+			var z := float(house.pos[1])
+			var spread: float = w.terrain.spread_in_circle(x, z, 3.0)
+			t.ok(spread <= 0.3, "%s house %d: terrain spread %.2f m under the plan (<= 0.3)" % [id, int(house.id), spread])
+			t.ok(absf(w.terrain.height_at(x, z) - float(house.y)) < 0.05, "%s house %d: y matches the terrain" % [id, int(house.id)])
+
+## T0 draws every building type of REQUIRED_MODELS, as a pending homestead (a house without a homestead file is not drawn).
+func _t0_draws_every_building_type(t) -> void:
+	for id in REQUIRED_MODELS:
+		var w := Loader.load_all(id)
+		var models := []
+		for h in w.pending.values():
+			models.append(h.house.get("model", ""))
+		for m in REQUIRED_MODELS[id]:
+			t.ok(models.has(m), "%s draws %s (pending homesteads: %s)" % [id, m, models])
 
 ## SB-358: the app starts in the oldest finished epoch even when an older build saved another one (nothing reads or writes it).
 func _start_ignores_saved_choice(t) -> void:

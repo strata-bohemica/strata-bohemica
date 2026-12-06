@@ -2,7 +2,7 @@
   "id": "middle_bronze",
   "schema": 1,
   "disc_radius_m": 70.0,
-  "note": "F: hypothetical Middle Bronze Age hamlet on the museum terrain, T0 step: 3 trench-founded houses (two 12 x 5 m, one 8 x 6 m) in one group, long axis NW-SE as the plan asks; positions are our choice (F). The second 12 x 5 m house uses the plain model instead of the limewashed variant (F). No fields, paths, barrows or trees yet (T1).",
+  "note": "F: hypothetical Middle Bronze Age hamlet on the museum terrain, T0 step: 3 trench-founded houses (two 12 x 5 m, one 8 x 6 m) and the optional 4 x 6 m post hut (F, SB-379) in one group, long axis NW-SE as the plan asks; positions are our choice (F). The second 12 x 5 m house uses the plain model instead of the limewashed variant (F). No fields, paths, barrows or trees yet (T1).",
   "houses": [
     {
       "id": 1,
@@ -40,6 +40,19 @@
         34.5
       ],
       "y": 11.33,
+      "yaw_deg": -45.0,
+      "door": "S"
+    },
+    {
+      "id": 4,
+      "cluster": "t0",
+      "label": "Kůlová chata 4 × 6 m (volitelná)",
+      "class": "F",
+      "pos": [
+        16.0,
+        23.0
+      ],
+      "y": 10.87,
       "yaw_deg": -45.0,
       "door": "S"
     }

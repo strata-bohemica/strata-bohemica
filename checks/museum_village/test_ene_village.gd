@@ -18,8 +18,8 @@ func _init() -> void:
 	var terrain = Terrain.from_dict(td)
 	t.eq(Schema.validate_village(v).size(), 0, "the ENE village validates %s" % [Schema.validate_village(v)])
 	t.eq(Schema.validate_terrain(td).size(), 0, "the ENE terrain validates %s" % [Schema.validate_terrain(td)])
-	t.eq(v.houses.size() + v.abandoned_platforms.size(), 9, "nine structures (8 houses + 1 abandoned platform)")
-	t.eq(v.abandoned_platforms.size(), 1, "one abandoned outer platform")
+	t.eq(v.houses.size(), 9, "nine houses (SB-379: the abandoned outer one stands as a house)")
+	t.ok(not v.has("abandoned_platforms"), "no abandoned platform is left over beside the ninth house")
 	var occupied := 0
 	for h in v.houses:
 		if bool(h.get("occupied", false)):
@@ -36,8 +36,6 @@ func _init() -> void:
 	for h in v.houses:
 		if str(h.cluster) == "outer":
 			outer.append(Vector2(float(h.pos[0]), float(h.pos[1])))
-	for p in v.abandoned_platforms:
-		outer.append(Vector2(float(p.pos[0]), float(p.pos[1])))
 	t.eq(outer.size(), 3, "three outer structures")
 	for q in outer:
 		var best := INF
@@ -47,23 +45,26 @@ func _init() -> void:
 	# farmstead: 50-100 m from the nearest other structure (cluster)
 	var farm := Vector2.ZERO
 	var others := []
+	var ruin := Vector2.ZERO
 	for h in v.houses:
 		var q := Vector2(float(h.pos[0]), float(h.pos[1]))
 		if str(h.cluster) == "farmstead":
 			farm = q
-		elif str(h.cluster) != "farmstead":
+		elif int(h.id) == 9:
+			ruin = q    # the abandoned house is not a living cluster (SB-379); it stood here as a platform before and was never counted
+		else:
 			others.append(q)
 	var near := INF
 	for q in others:
 		near = minf(near, farm.distance_to(q))
 	t.ok(near >= 50.0 and near <= 100.0, "the farmstead is %.1f m from the nearest cluster (50-100)" % near)
+	# the abandoned ninth house stands on the only level pad there (SB-202): 48.9 m, within the +-5 m the outer arc also allows
+	t.ok(farm.distance_to(ruin) >= 45.0 and farm.distance_to(ruin) <= 100.0, "the abandoned house is %.1f m from the farmstead (45-100)" % farm.distance_to(ruin))
 	# level pads and the house floor sits on the terrain
 	for h in v.houses:
 		var p := Vector2(float(h.pos[0]), float(h.pos[1]))
 		t.ok(terrain.spread_in_circle(p.x, p.y, 3.0) < 0.35, "house %d stands on a level pad (%.2f m)" % [int(h.id), terrain.spread_in_circle(p.x, p.y, 3.0)])
 		t.ok(absf(terrain.height_at(p.x, p.y) - float(h.y)) < 0.05, "house %d: y matches the terrain" % int(h.id))
-	for p in v.abandoned_platforms:
-		t.ok(terrain.spread_in_circle(float(p.pos[0]), float(p.pos[1]), 3.0) < 0.35, "the abandoned platform is level")
 	# the plateau itself: flat top, readable bank
 	t.ok(terrain.spread_in_circle(8.0, 16.0, 12.0) < 0.1, "the spur top is flat")
 	quit(t.finish("ene_village"))

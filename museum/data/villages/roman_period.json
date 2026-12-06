@@ -2,7 +2,7 @@
   "id": "roman_period",
   "schema": 1,
   "disc_radius_m": 70.0,
-  "note": "F: hypothetical Roman-period hamlet on the museum terrain, T0 step: 2 post houses (6 x 5 m and 5.6 x 5 m), one per homestead, within 45 m of each other as the plan asks; positions are our choice (F). The sunken huts and storage pits wait for the terrain cut-out. No fields, paths or trees yet (T1).",
+  "note": "F: hypothetical Roman-period hamlet on the museum terrain, T0 step: 2 post houses (6 x 5 m and 5.6 x 5 m), one per homestead, and one sunken hut (4.2 x 3.4 m, SB-379), within 45 m of each other as the plan asks; positions are our choice (F). The sunken hut stands on the surface (the epoch has no terrain file of its own, so no cut-out); storage pits wait for the terrain cut-out. No fields, paths or trees yet (T1).",
   "houses": [
     {
       "id": 1,
@@ -27,6 +27,19 @@
         18.0
       ],
       "y": 10.88,
+      "yaw_deg": 0.0,
+      "door": "S"
+    },
+    {
+      "id": 3,
+      "cluster": "t0",
+      "label": "Zemnice 4,2 × 3,4 m",
+      "class": "F",
+      "pos": [
+        29.0,
+        31.0
+      ],
+      "y": 11.33,
       "yaw_deg": 0.0,
       "door": "S"
     }

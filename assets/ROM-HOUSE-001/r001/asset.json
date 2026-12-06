@@ -1,0 +1,2165 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "ROM-HOUSE-001",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/roman-period-batch1/ROM-HOUSE-001.md (Roman period batch 1, proposal) + art/briefs/roman-period-batch1/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+  "author": "GitHub Copilot CLI (autonomous AI modelling agent dispatched as the requested Opus 5.5 modeller) for the Bronze Bohemia project",
+  "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5) as stated by the dispatching harness",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF export, clean re-import, .blend reopen/re-export)",
+    "Khronos glTF Blender I/O v5.2.41 (bundled)",
+    "Godot Engine 4.5.1-stable (official) (headless import + contact rays; GPU captures with gl_compatibility / OpenGL 4.1 Metal, Apple M1 Pro)",
+    "Python 3 + Pillow (procedural atlas, independent GLB parser, preview composition)",
+    "FFmpeg (MP4 of Godot frames)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation": "long axis on X (west -X, east +X); south long wall faces +Z; door gap in the east gable (+X) just south of the gable post, reached by two cut earth steps inside the pit (type B1: no entrance projection)",
+  "origin": "pit centre at ground level (y = 0 = surrounding ground); floors at y = -0.50 / -0.60 / -0.70 (s / m / l); scene roots identity",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "label": "Six-post sunken hut — reconstruction after Bohemian Early Roman plans (type B1)",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "null by batch rule: plan sizes stay inside the measured Mlékojedy size classes (7-10 m², 10-20 m², max 29 m²; ROM-S1 p. 42) but no single measured hut is reproduced; ranges in PROVENANCE.md.",
+  "models": [
+    {
+      "file": "models/hut_l_560x460.glb",
+      "sha256": "959e7607fcf30bf996e869195bdff8edf07ef0f2e4e1fe60e94c259af8230403",
+      "role": "Full large hut, pit 5.60 x 4.60 m (25.8 m², below the 29 m² maximum), floor -0.70, vertical split-plank lining, knee props under the ridge, ladder prop",
+      "triangles": 1838,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 7.5,
+        "height": 3.3751,
+        "depth": 7.7128,
+        "min": [
+          -3.75,
+          -0.7251,
+          -3.8564
+        ],
+        "max": [
+          3.75,
+          2.65,
+          3.8564
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 72,
+        "Ladder": 112,
+        "Pit": 190,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Props": 40,
+        "Rafters": 480,
+        "Ridge": 28,
+        "Roof": 552,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 136
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            3.25,
+            0.0,
+            0.52
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.85,
+            -0.7,
+            0.52
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            0.9,
+            -0.7,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0.0,
+            3.15,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.7,
+            -0.803
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -3.7064
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -1.6,
+            -0.7,
+            1.55
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -1.6,
+            -0.7,
+            -1.5
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            1.3,
+            -0.7,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -2.4,
+            -0.7,
+            -1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -2.4,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            0.4,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.55,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 1838,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 3600,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          5.6,
+          4.6
+        ],
+        "pit_area_m2": 25.76,
+        "floor_y": -0.7,
+        "pit_depth_m": 0.7,
+        "lining_top_y": 0.3,
+        "roof_top_y": 2.65,
+        "eave_bottom_y": -0.03,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.7085,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.466,
+        "door_clear_height_above_top_tread_m": 1.6993,
+        "door_clear_height_above_floor_m": 2.166,
+        "door_clear_width_m": 0.7,
+        "step_rises_m": [
+          0.2333,
+          0.2334,
+          0.2333
+        ]
+      }
+    },
+    {
+      "file": "models/hut_l_560x460_roofoff.glb",
+      "sha256": "1f9dbd52c4b9b47d89e7317c7bf31f6f8ddad94fee2a1626bceb416b770589a6",
+      "role": "Roof-off variant of hut_l_560x460",
+      "triangles": 806,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 7.5,
+        "height": 2.8999,
+        "depth": 7.7128,
+        "min": [
+          -3.75,
+          -0.7251,
+          -3.8564
+        ],
+        "max": [
+          3.75,
+          2.1748,
+          3.8564
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 72,
+        "Ladder": 112,
+        "Pit": 190,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Props": 40,
+        "Ridge": 28,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 136
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            3.25,
+            0.0,
+            0.52
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.85,
+            -0.7,
+            0.52
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            0.9,
+            -0.7,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0.0,
+            3.15,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.7,
+            -0.803
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -3.7064
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -1.6,
+            -0.7,
+            1.55
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -1.6,
+            -0.7,
+            -1.5
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            1.3,
+            -0.7,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -2.4,
+            -0.7,
+            -1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -2.4,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            0.4,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.55,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 806,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 2600,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          5.6,
+          4.6
+        ],
+        "pit_area_m2": 25.76,
+        "floor_y": -0.7,
+        "pit_depth_m": 0.7,
+        "lining_top_y": 0.3,
+        "roof_top_y": null,
+        "eave_bottom_y": null,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.7085,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.466,
+        "door_clear_height_above_top_tread_m": 1.6993,
+        "door_clear_height_above_floor_m": 2.166,
+        "door_clear_width_m": 0.7,
+        "step_rises_m": [
+          0.2333,
+          0.2334,
+          0.2333
+        ]
+      }
+    },
+    {
+      "file": "models/hut_l_oven.glb",
+      "sha256": "d60af30a890c25f50c8b846576b84b19ae7dceaeb296670590c4e7628252308f",
+      "role": "hut_l_560x460 with a domed clay oven in the centre-west, c. 19 % of the floor (Mlékojedy 87 type) — label 'rare; workshop'",
+      "triangles": 2032,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 7.5,
+        "height": 3.3751,
+        "depth": 7.7128,
+        "min": [
+          -3.75,
+          -0.7251,
+          -3.8564
+        ],
+        "max": [
+          3.75,
+          2.65,
+          3.8564
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 72,
+        "Ladder": 112,
+        "Oven": 194,
+        "Pit": 190,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Props": 40,
+        "Rafters": 480,
+        "Ridge": 28,
+        "Roof": 552,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 136
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            3.25,
+            0.0,
+            0.52
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.85,
+            -0.7,
+            0.52
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            1.3,
+            -0.7,
+            0.55
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0.0,
+            3.15,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.7,
+            -0.803
+          ],
+          "yaw_deg": -180.0
+        },
+        "oven_mouth": {
+          "pos": [
+            0.75,
+            -0.694,
+            0.0
+          ],
+          "yaw_deg": -90.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -3.7064
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            1.1,
+            -0.7,
+            1.55
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            1.1,
+            -0.7,
+            -1.4
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            1.3,
+            -0.7,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -2.4,
+            -0.7,
+            -1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -2.4,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            0.4,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.55,
+            -0.7,
+            1.95
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 2032,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 4000,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          5.6,
+          4.6
+        ],
+        "pit_area_m2": 25.76,
+        "floor_y": -0.7,
+        "pit_depth_m": 0.7,
+        "lining_top_y": 0.3,
+        "roof_top_y": 2.65,
+        "eave_bottom_y": -0.03,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.7085,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.466,
+        "door_clear_height_above_top_tread_m": 1.6993,
+        "door_clear_height_above_floor_m": 2.166,
+        "door_clear_width_m": 0.7,
+        "step_rises_m": [
+          0.2333,
+          0.2334,
+          0.2333
+        ],
+        "oven_dome_footprint_share_of_floor": 0.1929
+      }
+    },
+    {
+      "file": "models/hut_m_420x340.glb",
+      "sha256": "a598041783b42b38eb1810872ac94c672930f4129cc8fea987694cf14a9d3667",
+      "role": "Full medium hut, pit 4.20 x 3.40 m (14.3 m², 10-20 m² class), floor -0.60, wattle-and-daub lining, daub hearth slab with river pebbles in the west third",
+      "triangles": 1550,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 6.1,
+        "height": 3.1211,
+        "depth": 6.2142,
+        "min": [
+          -3.05,
+          -0.6211,
+          -3.1071
+        ],
+        "max": [
+          3.05,
+          2.5,
+          3.1071
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 48,
+        "Hearth": 202,
+        "Pit": 150,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Rafters": 360,
+        "Ridge": 28,
+        "Roof": 428,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 106
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            2.55,
+            0.0,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.15,
+            -0.6,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "hearth_spot": {
+          "pos": [
+            -0.55,
+            -0.6,
+            0.0
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            0.2,
+            -0.6,
+            0.25
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.6,
+            -0.21
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -2.9571
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -1.1,
+            -0.6,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -1.1,
+            -0.6,
+            -1.05
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            0.85,
+            -0.6,
+            0.75
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -1.7,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -1.7,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            1.1,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.1,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 1550,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 3000,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          4.2,
+          3.4
+        ],
+        "pit_area_m2": 14.28,
+        "floor_y": -0.6,
+        "pit_depth_m": 0.6,
+        "lining_top_y": 0.3,
+        "roof_top_y": 2.5,
+        "eave_bottom_y": -0.03,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.4254,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.18,
+        "door_clear_height_above_top_tread_m": 1.38,
+        "door_clear_height_above_floor_m": 1.78,
+        "door_clear_width_m": 0.65,
+        "step_rises_m": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "hearth_slab_top_above_floor_m": 0.006,
+        "hearth_in_west_third": true
+      }
+    },
+    {
+      "file": "models/hut_m_420x340_roofoff.glb",
+      "sha256": "3a5967f51b79f8720aba69315ca6b786997d7922b3811baeac7d754127ab4045",
+      "role": "Roof-off variant of hut_m_420x340",
+      "triangles": 762,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 6.1,
+        "height": 2.6128,
+        "depth": 6.2142,
+        "min": [
+          -3.05,
+          -0.6211,
+          -3.1071
+        ],
+        "max": [
+          3.05,
+          1.9917,
+          3.1071
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 48,
+        "Hearth": 202,
+        "Pit": 150,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Ridge": 28,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 106
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            2.55,
+            0.0,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.15,
+            -0.6,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "hearth_spot": {
+          "pos": [
+            -0.55,
+            -0.6,
+            0.0
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            0.2,
+            -0.6,
+            0.25
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.6,
+            -0.21
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -2.9571
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -1.1,
+            -0.6,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -1.1,
+            -0.6,
+            -1.05
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            0.85,
+            -0.6,
+            0.75
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -1.7,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -1.7,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            1.1,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.1,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 762,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 2200,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          4.2,
+          3.4
+        ],
+        "pit_area_m2": 14.28,
+        "floor_y": -0.6,
+        "pit_depth_m": 0.6,
+        "lining_top_y": 0.3,
+        "roof_top_y": null,
+        "eave_bottom_y": null,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.4254,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.18,
+        "door_clear_height_above_top_tread_m": 1.38,
+        "door_clear_height_above_floor_m": 1.78,
+        "door_clear_width_m": 0.65,
+        "step_rises_m": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "hearth_slab_top_above_floor_m": 0.006,
+        "hearth_in_west_third": true
+      }
+    },
+    {
+      "file": "models/hut_m_loom.glb",
+      "sha256": "660bb5a40cfa2672e1cd052365a63d3c29395e282a89577e587c67c47fe81d47",
+      "role": "hut_m_420x340 with a labelled PLACEHOLDER warp-weighted loom (node Loom_placeholder) at the north wall between the long-wall posts (LOOM-001 / ROM-TEXTILE-001 not merged)",
+      "triangles": 1742,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 6.1,
+        "height": 3.1211,
+        "depth": 6.2142,
+        "min": [
+          -3.05,
+          -0.6211,
+          -3.1071
+        ],
+        "max": [
+          3.05,
+          2.5,
+          3.1071
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 48,
+        "Hearth": 202,
+        "Loom_placeholder": 192,
+        "Pit": 150,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Rafters": 360,
+        "Ridge": 28,
+        "Roof": 428,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 106
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            2.55,
+            0.0,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.15,
+            -0.6,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "hearth_spot": {
+          "pos": [
+            -0.55,
+            -0.6,
+            0.0
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            0.2,
+            -0.6,
+            0.25
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.6,
+            -0.21
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -2.9571
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -1.1,
+            -0.6,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -1.1,
+            -0.6,
+            -1.05
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            0.85,
+            -0.6,
+            0.75
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -1.7,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -1.7,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            1.1,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.1,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 1742,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 3600,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          4.2,
+          3.4
+        ],
+        "pit_area_m2": 14.28,
+        "floor_y": -0.6,
+        "pit_depth_m": 0.6,
+        "lining_top_y": 0.3,
+        "roof_top_y": 2.5,
+        "eave_bottom_y": -0.03,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.4254,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.18,
+        "door_clear_height_above_top_tread_m": 1.38,
+        "door_clear_height_above_floor_m": 1.78,
+        "door_clear_width_m": 0.65,
+        "step_rises_m": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "hearth_slab_top_above_floor_m": 0.006,
+        "hearth_in_west_third": true,
+        "loom_between_long_posts": true,
+        "loom_top_to_thatch_m": 0.0927
+      }
+    },
+    {
+      "file": "models/hut_m_planks.glb",
+      "sha256": "ff2e59bff4e9cebc8babed64f01fd949b6cdcc76b9f980f5d366eb710c90df18",
+      "role": "hut_m_420x340 with split-plank lining instead of wattle and daub (variety)",
+      "triangles": 1550,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 6.1,
+        "height": 3.1211,
+        "depth": 6.2142,
+        "min": [
+          -3.05,
+          -0.6211,
+          -3.1071
+        ],
+        "max": [
+          3.05,
+          2.5,
+          3.1071
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 48,
+        "Hearth": 202,
+        "Pit": 150,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Rafters": 360,
+        "Ridge": 28,
+        "Roof": 428,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 106
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            2.55,
+            0.0,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            1.15,
+            -0.6,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "hearth_spot": {
+          "pos": [
+            -0.55,
+            -0.6,
+            0.0
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            0.2,
+            -0.6,
+            0.25
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.6,
+            -0.21
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -2.9571
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -1.1,
+            -0.6,
+            1.1
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -1.1,
+            -0.6,
+            -1.05
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            0.85,
+            -0.6,
+            0.75
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -1.7,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -1.7,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            1.1,
+            -0.6,
+            -1.35
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            1.1,
+            -0.6,
+            1.35
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 1550,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 3100,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          4.2,
+          3.4
+        ],
+        "pit_area_m2": 14.28,
+        "floor_y": -0.6,
+        "pit_depth_m": 0.6,
+        "lining_top_y": 0.3,
+        "roof_top_y": 2.5,
+        "eave_bottom_y": -0.03,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.4254,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.18,
+        "door_clear_height_above_top_tread_m": 1.38,
+        "door_clear_height_above_floor_m": 1.78,
+        "door_clear_width_m": 0.65,
+        "step_rises_m": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "hearth_slab_top_above_floor_m": 0.006,
+        "hearth_in_west_third": true
+      }
+    },
+    {
+      "file": "models/hut_s_300x280.glb",
+      "sha256": "a5313fd83e63f7d5332a9ea388697f1a1a1c5afe3cc30dcda6828f37d7d4f231",
+      "role": "Full small hut, pit 3.00 x 2.80 m (8.4 m², 7-10 m² class), floor -0.50, wattle-and-daub lining, no hearth",
+      "triangles": 1114,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 4.9,
+        "height": 3.02,
+        "depth": 5.4056,
+        "min": [
+          -2.45,
+          -0.52,
+          -2.7028
+        ],
+        "max": [
+          2.45,
+          2.5,
+          2.7028
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 32,
+        "Pit": 104,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Rafters": 280,
+        "Ridge": 28,
+        "Roof": 366,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 76
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            1.95,
+            0.0,
+            0.47
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            0.55,
+            -0.5,
+            0.47
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            -0.1,
+            -0.5,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.5,
+            0.077
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -2.5528
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -0.85,
+            -0.5,
+            0.75
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -0.85,
+            -0.5,
+            -0.7
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            0.55,
+            -0.5,
+            0.45
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -1.15,
+            -0.5,
+            -1.05
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -1.15,
+            -0.5,
+            1.05
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            1.05,
+            -0.5,
+            -1.05
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            0.0,
+            -0.5,
+            1.1
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 1114,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 2800,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          3.0,
+          2.8
+        ],
+        "pit_area_m2": 8.4,
+        "floor_y": -0.5,
+        "pit_depth_m": 0.5,
+        "lining_top_y": 0.3,
+        "roof_top_y": 2.5,
+        "eave_bottom_y": -0.03,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.2868,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.051,
+        "door_clear_height_above_top_tread_m": 1.2177,
+        "door_clear_height_above_floor_m": 1.551,
+        "door_clear_width_m": 0.6,
+        "step_rises_m": [
+          0.1667,
+          0.1666,
+          0.1667
+        ]
+      }
+    },
+    {
+      "file": "models/hut_s_300x280_roofoff.glb",
+      "sha256": "8257ae8588c175c87d380875a9592c1b94639b6c0564ce733afeb7ce688edf82",
+      "role": "Roof-off variant of hut_s_300x280 (no Roof, no Rafters; ridge pole, posts, wall plates kept)",
+      "triangles": 468,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 4.9,
+        "height": 2.4731,
+        "depth": 5.4056,
+        "min": [
+          -2.45,
+          -0.52,
+          -2.7028
+        ],
+        "max": [
+          2.45,
+          1.9531,
+          2.7028
+        ]
+      },
+      "mesh_nodes": {
+        "Door": 38,
+        "Floor": 32,
+        "Pit": 104,
+        "Posts_gable": 44,
+        "Posts_long": 88,
+        "Ridge": 28,
+        "Steps": 18,
+        "Wallplates": 40,
+        "Walls": 76
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            1.95,
+            0.0,
+            0.47
+          ],
+          "yaw_deg": -90.0
+        },
+        "entry_inside": {
+          "pos": [
+            0.55,
+            -0.5,
+            0.47
+          ],
+          "yaw_deg": -90.0
+        },
+        "interior_center": {
+          "pos": [
+            -0.1,
+            -0.5,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "loom_spot": {
+          "pos": [
+            0.0,
+            -0.5,
+            0.077
+          ],
+          "yaw_deg": -180.0
+        },
+        "roof_repair_point": {
+          "pos": [
+            0.0,
+            0.0,
+            -2.5528
+          ],
+          "yaw_deg": 0.0
+        },
+        "sleep_spot_1": {
+          "pos": [
+            -0.85,
+            -0.5,
+            0.75
+          ],
+          "yaw_deg": 90.0
+        },
+        "sleep_spot_2": {
+          "pos": [
+            -0.85,
+            -0.5,
+            -0.7
+          ],
+          "yaw_deg": 90.0
+        },
+        "spin_spot": {
+          "pos": [
+            0.55,
+            -0.5,
+            0.45
+          ],
+          "yaw_deg": 90.0
+        },
+        "store_spot_1": {
+          "pos": [
+            -1.15,
+            -0.5,
+            -1.05
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_2": {
+          "pos": [
+            -1.15,
+            -0.5,
+            1.05
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_3": {
+          "pos": [
+            1.05,
+            -0.5,
+            -1.05
+          ],
+          "yaw_deg": 0.0
+        },
+        "store_spot_4": {
+          "pos": [
+            0.0,
+            -0.5,
+            1.1
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 468,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles": 2000,
+      "within_budget": true,
+      "measured": {
+        "pit_cut_m": [
+          3.0,
+          2.8
+        ],
+        "pit_area_m2": 8.4,
+        "floor_y": -0.5,
+        "pit_depth_m": 0.5,
+        "lining_top_y": 0.3,
+        "roof_top_y": null,
+        "eave_bottom_y": null,
+        "post_count": 6,
+        "long_posts_fraction_of_length": [
+          0.3333,
+          0.3333,
+          0.6667,
+          0.6667
+        ],
+        "type_B1_six_post_rule": true,
+        "no_entrance_projection": true,
+        "ridge_underside_above_floor_m": 2.2868,
+        "headroom_ge_1p90": true,
+        "door_clear_height_above_ground_m": 1.051,
+        "door_clear_height_above_top_tread_m": 1.2177,
+        "door_clear_height_above_floor_m": 1.551,
+        "door_clear_width_m": 0.6,
+        "step_rises_m": [
+          0.1667,
+          0.1666,
+          0.1667
+        ]
+      }
+    },
+    {
+      "file": "models/hut_states.glb",
+      "sha256": "8f95848348300b10f4c0218ce191ab5d1431f0d770958586a612a998d2ca16d0",
+      "role": "Life-cycle states of the 4.20 x 3.40 m hut, four mutually exclusive group nodes at the origin: State_Dig, State_Build, State_Abandoned, State_Hollow",
+      "triangles": 4596,
+      "materials": 1,
+      "material_names": [
+        "ROMHUT_atlas"
+      ],
+      "textures": [
+        {
+          "name": "romhut_atlas",
+          "size_px": [
+            1024,
+            1024
+          ],
+          "mime": "image/png",
+          "embedded": true
+        }
+      ],
+      "export_bounds_m": {
+        "width": 6.6,
+        "height": 3.1339,
+        "depth": 8.5142,
+        "min": [
+          -3.05,
+          -0.6339,
+          -5.4071
+        ],
+        "max": [
+          3.55,
+          2.5,
+          3.1071
+        ]
+      },
+      "mesh_nodes": {
+        "Abandoned_Debris": 416,
+        "Abandoned_Door": 38,
+        "Abandoned_Floor": 48,
+        "Abandoned_Pit": 150,
+        "Abandoned_Posts_gable": 44,
+        "Abandoned_Posts_long": 88,
+        "Abandoned_Rafters": 360,
+        "Abandoned_Ridge": 56,
+        "Abandoned_Roof": 360,
+        "Abandoned_Steps": 18,
+        "Abandoned_Wallplates": 40,
+        "Abandoned_Walls": 88,
+        "Abandoned_Weeds": 378,
+        "Build_Door": 28,
+        "Build_Floor": 48,
+        "Build_Materials": 122,
+        "Build_Pit": 150,
+        "Build_Posts_gable": 44,
+        "Build_Posts_long": 88,
+        "Build_Rafters": 200,
+        "Build_Ridge": 28,
+        "Build_Steps": 18,
+        "Build_Wallplates": 40,
+        "Build_Walls": 106,
+        "Dig_Cut": 34,
+        "Dig_Floor": 48,
+        "Dig_Pit": 192,
+        "Dig_Postholes": 48,
+        "Dig_Spoil": 324,
+        "Dig_Steps": 18,
+        "Hollow_Finds": 176,
+        "Hollow_Grass": 408,
+        "Hollow_Ground": 392
+      },
+      "anchors": {
+        "entry": {
+          "pos": [
+            2.55,
+            0.0,
+            0.495
+          ],
+          "yaw_deg": -90.0
+        },
+        "label_anchor": {
+          "pos": [
+            0,
+            3,
+            0
+          ],
+          "yaw_deg": 0.0
+        },
+        "salvage_spot": {
+          "pos": [
+            0.4,
+            -0.6,
+            0.1
+          ],
+          "yaw_deg": 0.0
+        },
+        "build_spot": {
+          "pos": [
+            0.4,
+            -0.6,
+            0.4
+          ],
+          "yaw_deg": 0.0
+        },
+        "materials_spot": {
+          "pos": [
+            3.0,
+            0.0,
+            1.8571
+          ],
+          "yaw_deg": 0.0
+        },
+        "dig_spot": {
+          "pos": [
+            0.0,
+            -0.6,
+            0.0
+          ],
+          "yaw_deg": -180.0
+        },
+        "spoil_spot": {
+          "pos": [
+            -1.2,
+            0.0,
+            -2.0
+          ],
+          "yaw_deg": -180.0
+        },
+        "finds_spot": {
+          "pos": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "extensions_used": [],
+      "godot_triangles": 4596,
+      "godot_cull_modes": [
+        "CULL_BACK"
+      ],
+      "budget_triangles_per_state": 3200,
+      "states": {
+        "State_Abandoned": {
+          "triangles": 2084,
+          "within_budget": true,
+          "children": [
+            "Abandoned_Debris",
+            "Abandoned_Door",
+            "Abandoned_Floor",
+            "Abandoned_Pit",
+            "Abandoned_Posts_gable",
+            "Abandoned_Posts_long",
+            "Abandoned_Rafters",
+            "Abandoned_Ridge",
+            "Abandoned_Roof",
+            "Abandoned_Steps",
+            "Abandoned_Wallplates",
+            "Abandoned_Walls",
+            "Abandoned_Weeds",
+            "salvage_spot"
+          ]
+        },
+        "State_Build": {
+          "triangles": 872,
+          "within_budget": true,
+          "children": [
+            "Build_Door",
+            "Build_Floor",
+            "Build_Materials",
+            "Build_Pit",
+            "Build_Posts_gable",
+            "Build_Posts_long",
+            "Build_Rafters",
+            "Build_Ridge",
+            "build_spot",
+            "Build_Steps",
+            "Build_Wallplates",
+            "Build_Walls",
+            "materials_spot"
+          ]
+        },
+        "State_Dig": {
+          "triangles": 664,
+          "within_budget": true,
+          "children": [
+            "Dig_Cut",
+            "Dig_Floor",
+            "Dig_Pit",
+            "Dig_Postholes",
+            "Dig_Spoil",
+            "dig_spot",
+            "Dig_Steps",
+            "spoil_spot"
+          ]
+        },
+        "State_Hollow": {
+          "triangles": 976,
+          "within_budget": true,
+          "children": [
+            "finds_spot",
+            "Hollow_Finds",
+            "Hollow_Grass",
+            "Hollow_Ground"
+          ]
+        }
+      },
+      "mutually_exclusive_groups": [
+        "State_Dig",
+        "State_Build",
+        "State_Abandoned",
+        "State_Hollow"
+      ],
+      "triangles_all_states_together": 4596,
+      "measured": {
+        "spoil_heap_volume_m3": 8.2392,
+        "pit_volume_m3": 8.568,
+        "dig_has_posts": false,
+        "abandoned_ridge_y_range": [
+          1.4762,
+          1.9909
+        ],
+        "hollow_min_y": -0.18
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "ROMHUT_atlas"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "romhut_atlas",
+      "size_px": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "kit_triangles_all_models": 16458,
+  "kit_extensions_used": [],
+  "kit_double_sided_true": [],
+  "kit_alpha_modes": [
+    "OPAQUE"
+  ],
+  "repeated_instance_demo": {
+    "layout": "farmstead: hut_l_oven, hut_m_420x340, hut_s_300x280, hut_m_planks + 4 storage-pit preview BOXES (ROM-PIT-001 not merged; boxes are Godot BoxMesh helpers, not kit output)",
+    "instantiated_kit_triangles_from_glb": 6246,
+    "evidence": "previews/farmstead_o25_grid.png, previews/farmstead_o25_clean.png, previews/farmstead_o16_grid.png, checks/godot_shot_log.json"
+  },
+  "reference_ids": [
+    "ROM-S1 pp. 41-42, 45-48 (sunken huts, type B1, sizes, walls, hearths, oven, looms)",
+    "ROM-S1 p. 46 (Tuchlovice timber, oak ladder)",
+    "ROM-S2 pp. 64-65, 79 (Plaňany 'U silnice' daub debris)",
+    "RO01 (Elsarn low hut, comparator R)",
+    "RO02 (Elsarn hut interior with loom, comparator R)"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0"
+  },
+  "fixture_note": "PERSON r002 (labelled stand-in: ROM-PERSON-001 has no PR/branch on origin at build time) and POT-001 fixture read byte-for-byte from the clone's working tree; used only in Godot previews/checks, never re-exported.",
+  "parts_and_uncertainties": [
+    "E: six-post type B1 plan (gable posts mid short walls, two posts per long wall at the thirds), no entrance projection, W-E long axis, size classes, saddle roof, wattle-and-daub or plank/log wall options, trampled-earth floor, rare hearths (daub slab with river pebbles), Mlékojedy 87 oven c. 20 % of the floor, looms in sunken huts (ROM-S1 pp. 41-48).",
+    "R: depths 0.50/0.60/0.70 m, lining 0.07 m rising 0.30 m above ground, wall plates on the kerb, ridge c. 2.5 m above ground (thatch 0.20 m, 4 courses), rafters to the ground, posts Ø 0.20 m, door position and size, two cut earth steps, hide-curtain door, hearth and oven forms, ladder, knee props, every anchor, every state content.",
+    "R/integration: the door gap sits under the low thatch slope; clear height above outside ground is 1.05 / 1.18 / 1.47 m (s / m / l), 1.55 / 1.78 / 2.17 m above the floor. A 1.70 m person must stoop on the steps; the PERSON r002 clip set has no stoop/crouch clip (see CHECKS.md).",
+    "Integration: each hut needs a rectangular hole in the host terrain = the `Pit` apron rectangle (godot/make_params.py reads it from checks/glb_inspect.json).",
+    "store_spot_1..4 are floor points for jars along the walls under the low roof (no standing headroom there); sleep_spot_1..2 are lying spots.",
+    "Loom in hut_m_loom is a labelled placeholder frame + 12 weights (LOOM-001 PR #41 and ROM-TEXTILE-001 not merged).",
+    "F: which hut serves as dwelling, workshop, store or weaving room; who uses which spot; preview layouts."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "third_party_media_used_in_outputs": "none (atlas is procedural; reference photos RO01/RO02 were viewed as comparators only, no pixels copied)",
+  "adapted_project_code": "Generator structure adapted from LT-HOUSE-001 r001 (original project code on unmerged branch art/lt-house-001-r001, PR #169), read-only.",
+  "deviations": [
+    "Door clear height is below 1.70 m above the outside ground (stoop entry, R); no stoop clip exists in the PERSON fixture.",
+    "Extra mesh nodes beyond the brief list: `Props` (large hut knee props), `Loom_placeholder` (loom variant). `Hearth` only in medium-size models, `Oven` only in hut_l_oven, `Ladder` only in the large hut models.",
+    "`hearth_spot` exists only in the medium-size models (brief: medium); `oven_mouth` only in hut_l_oven; `loom_spot` in all sizes (brief).",
+    "`*_roofoff` keep every anchor of the full hut, including roof_repair_point.",
+    "hut_states.glb carries its own anchors: entry, label_anchor at the root and dig_spot, spoil_spot, build_spot, materials_spot, salvage_spot, finds_spot under the state nodes.",
+    "Oven dome footprint 19 % of the floor (brief: c. 20 %).",
+    "ROM-PERSON-001 not available on origin: PERSON r002 used as labelled stand-in in all previews; LT-HOUSE-001 (unmerged) not shown beside the kit; ROM-PIT-001 not merged: preview boxes."
+  ]
+}
