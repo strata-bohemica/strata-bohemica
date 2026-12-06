@@ -1,0 +1,68 @@
+{
+  "id": "slav-corner-oven",
+  "name": {
+    "cs": "Rohová pec a otopné zařízení",
+    "en": "The corner oven and heating"
+  },
+  "kind": {
+    "cs": "Nálezová karta: otopné zařízení",
+    "en": "Find card: heating device"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pec stojí vždy v rohu. V Roztokách je 80 % pecí v severozápadním rohu, 15 % v jihozápadním a kolem 5 % v severovýchodním; strana pece měří 100–150 cm, topeniště 60 × 40 cm, na pec bylo potřeba 300–500 kg kamene, bloky až 100 kg, s překladem a klenbou (SLAV-S1 s. 420–421, 423).",
+          "en": "The oven always stands in a corner. At Roztoky, 80% are in the north-west corner, 15% in the south-west and about 5% in the north-east; an oven side is 100–150 cm, the firebox 60 × 40 cm, one oven took 300–500 kg of stone (blocks up to 100 kg), with a lintel and a vault (SLAV-S1 pp. 420–421, 423)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Ve Skramníkách stojí pec domu 6 v severovýchodním rohu na malém stupni, je otevřená k jihu, z místní kouřimské ortoruly, a topeniště má 60 × 60 cm (SLAV-S2 s. 339).",
+          "en": "At Skramníky the oven of house 6 stands in the north-east corner on a low step, open to the south, of local Kouřim orthogneiss, and its firebox is 60 × 60 cm (SLAV-S2 p. 339)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Hliněné klenuté pece jako vedlejší otopné zařízení (kolem pěti v Roztokách) a velká hliněná pec vybíhající z objektu v Kolíně-obchvatu jsou doloženy jen jako tvary; jejich klenba, výška a sled topení jsou rekonstrukce (SLAV-S1 s. 421; SLAV-B1 s. 162).",
+          "en": "Domed clay ovens as a secondary heater (about five at Roztoky) and a large clay oven projecting from a building at Kolín-obchvat are attested only as forms; their vault, height and firing sequence are R (SLAV-S1 p. 421; SLAV-B1 p. 162)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "U pece bývá zapuštěná nádoba; dvojice kůlů asi 1 m od sebe před pecí se vykládá jako sušicí zařízení. Podlaha se pravidelně zametala; topilo se hlavně dubem, v posledních topeních bukem a jedlí (SLAV-S1 s. 421–425).",
+          "en": "A vessel is often sunk near the oven, and a pair of posts about 1 m apart in front of it is read as drying equipment. Floors were swept, not covered; oak was the main fuel, beech and fir in the last firings (SLAV-S1 pp. 421–425)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Model pece, klenba, výška, kouř a podoba otopného zařízení jsou R. Oděv je rekonstrukce, doklad není: oděv se nedochoval (ojedinělý len na nášivce z Roztok), střih, barva i obuv jsou R (SLAV-B1 s. 149–152).",
+      "en": "The oven model, vault, height and smoke are R. The dress is a reconstruction, not evidence: the dress has not survived (one linen scrap at Roztoky); cut, colour and footwear are R (SLAV-B1 pp. 149–152)."
+    },
+    "unknown": [
+      {
+        "cs": "Kdo pec obsluhoval a jak často se topilo.",
+        "en": "Who tended the oven and how often it was fired."
+      },
+      {
+        "cs": "Přesná výška pece a podoba klenby.",
+        "en": "The oven height and its vault form."
+      },
+      {
+        "cs": "Co se v peci peklo nebo sušilo.",
+        "en": "What was baked or dried."
+      }
+    ],
+    "sources": [
+      "Kuna – Profantová 2011, Histria Antiqua 20, pp. 420–425 (SLAV-S1)",
+      "Baloun – Zemanová 2010, Archeologie ve středních Čechách 14, p. 339 (SLAV-S2)",
+      "Profantová 2013, Památky archeologické 104, p. 162 (SLAV-B1)",
+      "SLAV-OVEN-001 r001 PROVENANCE.md"
+    ]
+  }
+}

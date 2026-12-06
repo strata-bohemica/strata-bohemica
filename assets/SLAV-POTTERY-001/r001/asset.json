@@ -1,0 +1,1678 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-POTTERY-001",
+ "revision": "r001",
+ "brief": "art/briefs/slavic-batch2/SLAV-POTTERY-001.md (Early Slavic batch 2 proposal, not a frozen pack) + art/briefs/slavic-batch2/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (procedural Blender generator written for this job)",
+ "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot; the underlying model identity cannot be independently verified from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, re-import checks, reopen/re-export)",
+  "Khronos glTF Blender I/O (bundled with Blender 5.2.3)",
+  "Godot Engine 4.5.1-stable (official) (headless import check; GPU captures, gl_compatibility / opengl3 on Apple M1 Pro, 4.1 Metal - 90.5)",
+  "Python 3 + NumPy (independent GLB parser, carry-contact evaluator), Pillow (sheets, crops, GIF)",
+  "FFmpeg (MP4 of Godot frames)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "base centre on the floor (y = 0) at the origin for every vessel; pot_sunk_floor: floor_level (y = 0) at the origin, pot base at y = -0.255; sherd_scatter: patch centre on the floor",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "Composite kit: null per the batch rule. pot_vase_l, pot_vase_m, pot_wide_s and pot_squat_s stay inside the Libice measurements (SLAV-B2 pp. 165, 172) and cup_small inside the Senica comparator (SLAV-B7 p. 393) within +-5 mm (checks/dimension_table.json); every other size, the maximum diameters and wall thicknesses are R.",
+ "label": "Prague-type pottery — forms and sizes after finds from Libice and Kolín; other sizes are reconstruction.",
+ "notes": [
+  "hand-made, undecorated phase I; decoration excluded",
+  "No wheel rilling, no comb-incised wavy lines, no graphite, painted or glazed ware, no handles or spouts; the only lid is the urn's stone cover.",
+  "States: pot_vase_l and pot_vase_m carry two mutually exclusive mesh nodes 'Clean' and 'Sooted' (identical geometry, different atlas region); tray_roasting carries 'Empty' and 'Grain'. Godot's default import shows both (coincident); the adapter must hide one.",
+  "Carry adapter (POT-001 rule, generalised): pot.transform under SLAV-PERSON carry_anchor = T(0, 0.02, 0) x inverse(base_center) = T(0, carry_grip.y + 0.02, 0) x inverse(carry_grip). For POT-001 (carry_grip y 0.23) this is the original T(0,0.25,0) x inverse(carry_grip); the fixed 0.25 lift would float pot_vase_m 0.15 m above the head.",
+  "carry_grip is on the vessel axis at half height (POT-001 convention).",
+  "pot_sunk_floor needs a hole (radius <= 0.15 m) in the house floor mesh under it; its collar covers the hole edge (collar above y = 0 out to r ~ 0.15 m, dipping to y = -0.009 at r 0.18-0.23 m).",
+  "pot_vase_urn: the lid underside rests on the highest rim points (tilt 0.5 deg); lid_seat carries that plane's rotation.",
+  "The roasting-tray image SB10 is 8th-9th century; only the type is attested for the scene (SLAV-B1 p. 162; SLAV-B8)."
+ ],
+ "models": [
+  {
+   "file": "models/pot_vase_l.glb",
+   "role": "slender vase-shaped pot, widest in the upper third, short slightly everted rim, foot-like base; Libice house 17 pot 1 (H 0.258, rim Ø 0.137, base Ø 0.098 m)",
+   "triangles": 944,
+   "triangles_per_state": 472,
+   "triangle_budget": 500,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Clean": 472,
+    "Sooted": 472
+   },
+   "vertices": 662,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.18721,
+    "height": 0.25903,
+    "depth": 0.19273,
+    "min": [
+     -0.09301,
+     0.0,
+     -0.09525
+    ],
+    "max": [
+     0.09421,
+     0.25903,
+     0.09749
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Clean": {
+     "height_rim_top_min_m": 0.25777,
+     "height_rim_top_max_m": 0.25903,
+     "rim_outer_diameter_mean_m": 0.13763,
+     "rim_outer_radius_min_max_m": [
+      0.06446,
+      0.0731
+     ],
+     "rim_radius_asymmetry_pm_mm": 4.32,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 5.63,
+     "rim_centre_offset_from_axis_mm": 6.37,
+     "base_diameter_mean_m": 0.09806,
+     "base_radius_min_max_m": [
+      0.04663,
+      0.05145
+     ],
+     "max_diameter_m": 0.197,
+     "max_radius_at_y_m": 0.178,
+     "rim_azimuth_groups": 14,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "pot_vase_l",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 2,
+   "states": {
+    "nodes": [
+     "Clean",
+     "Sooted"
+    ],
+    "rule": "mutually exclusive: show exactly one (default import shows both, coincident)"
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "POT_VASE_L",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "carry_grip": {
+     "parent": "POT_VASE_L",
+     "translation": [
+      0.0,
+      0.1293,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_VASE_L",
+     "translation": [
+      0.0,
+      0.2591,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "1f89bf1d33999c77cc85d9bfce20f5f0c05c75eb93a8e00f916904d63c3bbcf8"
+  },
+  {
+   "file": "models/pot_vase_m.glb",
+   "role": "vase-shaped pot; Libice house 17 pot 2 (H 0.198, rim Ø 0.153, base Ø 0.102 m); the carried pot (carry_grip)",
+   "triangles": 876,
+   "triangles_per_state": 438,
+   "triangle_budget": 450,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Clean": 438,
+    "Sooted": 438
+   },
+   "vertices": 612,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.17164,
+    "height": 0.20003,
+    "depth": 0.17913,
+    "min": [
+     -0.08567,
+     0.0,
+     -0.08954
+    ],
+    "max": [
+     0.08597,
+     0.20003,
+     0.08959
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Clean": {
+     "height_rim_top_min_m": 0.1964,
+     "height_rim_top_max_m": 0.20003,
+     "rim_outer_diameter_mean_m": 0.15342,
+     "rim_outer_radius_min_max_m": [
+      0.07322,
+      0.0806
+     ],
+     "rim_radius_asymmetry_pm_mm": 3.69,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 6.24,
+     "rim_centre_offset_from_axis_mm": 4.35,
+     "base_diameter_mean_m": 0.10234,
+     "base_radius_min_max_m": [
+      0.04855,
+      0.05346
+     ],
+     "max_diameter_m": 0.18065,
+     "max_radius_at_y_m": 0.132,
+     "rim_azimuth_groups": 13,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "pot_vase_m",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 2,
+   "states": {
+    "nodes": [
+     "Clean",
+     "Sooted"
+    ],
+    "rule": "mutually exclusive: show exactly one (default import shows both, coincident)"
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "POT_VASE_M",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "carry_grip": {
+     "parent": "POT_VASE_M",
+     "translation": [
+      0.0,
+      0.0993,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_VASE_M",
+     "translation": [
+      0.0,
+      0.2001,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "47499d632b2d360ed7b5e4a911e7d2f819ee17cb872a7be260d39fa997046aa4"
+  },
+  {
+   "file": "models/pot_wide_s.glb",
+   "role": "low wide pot; Libice house 17 pot 3 (H 0.151, rim Ø 0.142, base Ø 0.082 m)",
+   "triangles": 388,
+   "triangles_per_state": 388,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Body": 388
+   },
+   "vertices": 269,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.1682,
+    "height": 0.15262,
+    "depth": 0.16605,
+    "min": [
+     -0.08432,
+     0.0,
+     -0.08376
+    ],
+    "max": [
+     0.08387,
+     0.15262,
+     0.08229
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Body": {
+     "height_rim_top_min_m": 0.14978,
+     "height_rim_top_max_m": 0.15262,
+     "rim_outer_diameter_mean_m": 0.14322,
+     "rim_outer_radius_min_max_m": [
+      0.06787,
+      0.07647
+     ],
+     "rim_radius_asymmetry_pm_mm": 4.3,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 6.5,
+     "rim_centre_offset_from_axis_mm": 6.51,
+     "base_diameter_mean_m": 0.08194,
+     "base_radius_min_max_m": [
+      0.03852,
+      0.04317
+     ],
+     "max_diameter_m": 0.17127,
+     "max_radius_at_y_m": 0.094,
+     "rim_azimuth_groups": 14,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "pot_wide_s",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "POT_WIDE_S",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "carry_grip": {
+     "parent": "POT_WIDE_S",
+     "translation": [
+      0.0,
+      0.0755,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_WIDE_S",
+     "translation": [
+      0.0,
+      0.1526,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "912b4ae7c717c1eb3c7b8318839093d4ec22a29080063751f9f77e1a49efbeba"
+  },
+  {
+   "file": "models/pot_squat_s.glb",
+   "role": "squat (bulbous compressed) pot; Libice feature 128 (H 0.112, rim Ø 0.13, base Ø 0.084 m)",
+   "triangles": 388,
+   "triangles_per_state": 388,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Body": 388
+   },
+   "vertices": 283,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.15141,
+    "height": 0.11326,
+    "depth": 0.14727,
+    "min": [
+     -0.07521,
+     0.0,
+     -0.07287
+    ],
+    "max": [
+     0.07621,
+     0.11326,
+     0.0744
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Body": {
+     "height_rim_top_min_m": 0.11118,
+     "height_rim_top_max_m": 0.11326,
+     "rim_outer_diameter_mean_m": 0.13042,
+     "rim_outer_radius_min_max_m": [
+      0.05972,
+      0.06879
+     ],
+     "rim_radius_asymmetry_pm_mm": 4.53,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 5.62,
+     "rim_centre_offset_from_axis_mm": 4.49,
+     "base_diameter_mean_m": 0.08357,
+     "base_radius_min_max_m": [
+      0.03947,
+      0.04365
+     ],
+     "max_diameter_m": 0.15771,
+     "max_radius_at_y_m": 0.07,
+     "rim_azimuth_groups": 14,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "pot_squat_s",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "POT_SQUAT_S",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "carry_grip": {
+     "parent": "POT_SQUAT_S",
+     "translation": [
+      0.0,
+      0.0563,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_SQUAT_S",
+     "translation": [
+      0.0,
+      0.1133,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "9ead361f832f7a2c059dbd749f751ace16da14af2413fb90759174f3aa8eb595"
+  },
+  {
+   "file": "models/cup_small.glb",
+   "role": "small barrel-shaped cup; Senica comparator (H 0.079, rim Ø 0.085, base Ø 0.07 m)",
+   "triangles": 238,
+   "triangles_per_state": 238,
+   "triangle_budget": 250,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Body": 238
+   },
+   "vertices": 166,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.09459,
+    "height": 0.08029,
+    "depth": 0.09005,
+    "min": [
+     -0.04736,
+     0.0,
+     -0.0459
+    ],
+    "max": [
+     0.04724,
+     0.08029,
+     0.04416
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Body": {
+     "height_rim_top_min_m": 0.07847,
+     "height_rim_top_max_m": 0.08029,
+     "rim_outer_diameter_mean_m": 0.08521,
+     "rim_outer_radius_min_max_m": [
+      0.03972,
+      0.04647
+     ],
+     "rim_radius_asymmetry_pm_mm": 3.38,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 5.4,
+     "rim_centre_offset_from_axis_mm": 3.69,
+     "base_diameter_mean_m": 0.06989,
+     "base_radius_min_max_m": [
+      0.03368,
+      0.03631
+     ],
+     "max_diameter_m": 0.09699,
+     "max_radius_at_y_m": 0.04,
+     "rim_azimuth_groups": 11,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "cup_small",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "CUP_SMALL",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "CUP_SMALL",
+     "translation": [
+      0.0,
+      0.0803,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "11ab83d02151e02b128d517f98122af5250463b28611908ff9d4f88c34f40a47"
+  },
+  {
+   "file": "models/bowl_inturned.glb",
+   "role": "hand-made bowl with inturned rim, max Ø c. 0.20 m (R)",
+   "triangles": 284,
+   "triangles_per_state": 284,
+   "triangle_budget": 300,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Body": 284
+   },
+   "vertices": 206,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.20263,
+    "height": 0.08719,
+    "depth": 0.19808,
+    "min": [
+     -0.09958,
+     0.0,
+     -0.0981
+    ],
+    "max": [
+     0.10305,
+     0.08719,
+     0.09997
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Body": {
+     "height_rim_top_min_m": 0.08457,
+     "height_rim_top_max_m": 0.08719,
+     "rim_outer_diameter_mean_m": 0.17901,
+     "rim_outer_radius_min_max_m": [
+      0.08646,
+      0.09285
+     ],
+     "rim_radius_asymmetry_pm_mm": 3.19,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 7.27,
+     "rim_centre_offset_from_axis_mm": 8.36,
+     "base_diameter_mean_m": 0.09014,
+     "base_radius_min_max_m": [
+      0.04236,
+      0.04701
+     ],
+     "max_diameter_m": 0.20619,
+     "max_radius_at_y_m": 0.064,
+     "rim_azimuth_groups": 12,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "bowl_inturned",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "BOWL_INTURNED",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "BOWL_INTURNED",
+     "translation": [
+      0.0,
+      0.0873,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "fc0c28b2736eb5ef0446563d652f1eea0eb7cb32fa92f5b37b859c3a6c14ba03"
+  },
+  {
+   "file": "models/plate_flat.glb",
+   "role": "thick flat clay plate with a low rim, Ø c. 0.30 m (R)",
+   "triangles": 236,
+   "triangles_per_state": 236,
+   "triangle_budget": 250,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Body": 236
+   },
+   "vertices": 196,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.30038,
+    "height": 0.03323,
+    "depth": 0.30114,
+    "min": [
+     -0.15236,
+     0.0,
+     -0.1489
+    ],
+    "max": [
+     0.14802,
+     0.03323,
+     0.15225
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Body": {
+     "height_rim_top_min_m": 0.03087,
+     "height_rim_top_max_m": 0.03323,
+     "rim_outer_diameter_mean_m": 0.301,
+     "rim_outer_radius_min_max_m": [
+      0.14737,
+      0.15326
+     ],
+     "rim_radius_asymmetry_pm_mm": 2.95,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 6.67,
+     "rim_centre_offset_from_axis_mm": 5.53,
+     "base_diameter_mean_m": 0.25605,
+     "base_radius_min_max_m": [
+      0.1255,
+      0.13096
+     ],
+     "max_diameter_m": 0.30653,
+     "max_radius_at_y_m": 0.0276,
+     "rim_azimuth_groups": 15,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "plate_flat",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "PLATE_FLAT",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "PLATE_FLAT",
+     "translation": [
+      0.0,
+      0.0333,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "e059495e122c5de119f55d99b4716b157fe5408e4ecd94850086c0c0307c5cec"
+  },
+  {
+   "file": "models/tray_roasting.glb",
+   "role": "large rectangular clay roasting tray with rounded corners and a low thick raised rim, 0.61 x 0.51 x 0.07 m (R; SB10 shape only)",
+   "triangles": 552,
+   "triangles_per_state": 276,
+   "triangle_budget": 300,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Empty": 276,
+    "Grain": 276
+   },
+   "vertices": 480,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.6099,
+    "height": 0.07104,
+    "depth": 0.50502,
+    "min": [
+     -0.30542,
+     0.0,
+     -0.25283
+    ],
+    "max": [
+     0.30449,
+     0.07104,
+     0.25219
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {},
+   "root_node": "tray_roasting",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 2,
+   "states": {
+    "nodes": [
+     "Empty",
+     "Grain"
+    ],
+    "rule": "mutually exclusive: show exactly one (default import shows both, coincident); grain is a texture layer on the floor of the Grain node"
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "TRAY_ROASTING",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "grain_surface": {
+     "parent": "TRAY_ROASTING",
+     "translation": [
+      0.0,
+      0.02,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "TRAY_ROASTING",
+     "translation": [
+      0.0,
+      0.0715,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "4d80cd52e00cc68e574996e01c3260c5ad4653d8332beb423cfc5b917af004f9"
+  },
+  {
+   "file": "models/pot_sunk_floor.glb",
+   "role": "pot_vase_l (same geometry and texture as its Clean state) lowered so the rim is at floor level, with a packed-clay collar (floor disc) around the mouth",
+   "triangles": 528,
+   "triangles_per_state": 528,
+   "triangle_budget": 550,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Collar": 56,
+    "Pot": 472
+   },
+   "vertices": 373,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.39305,
+    "height": 0.26161,
+    "depth": 0.43898,
+    "min": [
+     -0.19051,
+     -0.255,
+     -0.22417
+    ],
+    "max": [
+     0.20254,
+     0.00661,
+     0.21481
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Pot": {
+     "height_rim_top_min_m": 0.25777,
+     "height_rim_top_max_m": 0.25903,
+     "rim_outer_diameter_mean_m": 0.13763,
+     "rim_outer_radius_min_max_m": [
+      0.06446,
+      0.0731
+     ],
+     "rim_radius_asymmetry_pm_mm": 4.32,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 5.63,
+     "rim_centre_offset_from_axis_mm": 6.37,
+     "base_diameter_mean_m": 0.09806,
+     "base_radius_min_max_m": [
+      0.04663,
+      0.05145
+     ],
+     "max_diameter_m": 0.197,
+     "max_radius_at_y_m": 0.178,
+     "rim_azimuth_groups": 14,
+     "lowest_y_m": -0.255
+    }
+   },
+   "root_node": "pot_sunk_floor",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 2,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "POT_SUNK_FLOOR",
+     "translation": [
+      0.0,
+      -0.255,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "floor_level": {
+     "parent": "POT_SUNK_FLOOR",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_SUNK_FLOOR",
+     "translation": [
+      0.0,
+      0.0041,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "2d9e7daf67d2f6f69da32d23841c78fd7f4a5987da07b4f352575abe2a255467"
+  },
+  {
+   "file": "models/pot_vase_urn.glb",
+   "role": "pot_vase_m (same geometry and texture as its Clean state) covered with a flat stone lid resting on the uneven rim, for SLAV-BURIAL-001",
+   "triangles": 470,
+   "triangles_per_state": 470,
+   "triangle_budget": 500,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Lid": 32,
+    "Pot": 438
+   },
+   "vertices": 360,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.19971,
+    "height": 0.22071,
+    "depth": 0.19093,
+    "min": [
+     -0.10521,
+     0.0,
+     -0.09318
+    ],
+    "max": [
+     0.0945,
+     0.22071,
+     0.09775
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Pot": {
+     "height_rim_top_min_m": 0.1964,
+     "height_rim_top_max_m": 0.20003,
+     "rim_outer_diameter_mean_m": 0.15342,
+     "rim_outer_radius_min_max_m": [
+      0.07322,
+      0.0806
+     ],
+     "rim_radius_asymmetry_pm_mm": 3.69,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 6.24,
+     "rim_centre_offset_from_axis_mm": 4.35,
+     "base_diameter_mean_m": 0.10234,
+     "base_radius_min_max_m": [
+      0.04855,
+      0.05346
+     ],
+     "max_diameter_m": 0.18065,
+     "max_radius_at_y_m": 0.132,
+     "rim_azimuth_groups": 13,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "pot_vase_urn",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 2,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "POT_VASE_URN",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "lid_seat": {
+     "parent": "POT_VASE_URN",
+     "translation": [
+      0.0,
+      0.19946,
+      0.0
+     ],
+     "rotation_xyzw": [
+      -0.00208,
+      0.0,
+      0.00398,
+      0.99999
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_VASE_URN",
+     "translation": [
+      0.0,
+      0.2001,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "c283a9a7d6993e223b4c7b6ca6db624cf6283a90ad504fd071354cf0828615fa"
+  },
+  {
+   "file": "models/sherd_scatter.glb",
+   "role": "broken-pot scatter for house fills and pits: 15 curved wall/rim sherds and one base fragment with a wall stub, about 0.86 x 0.60 m",
+   "triangles": 358,
+   "triangles_per_state": 358,
+   "triangle_budget": 400,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Sherds": 358
+   },
+   "vertices": 587,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.86115,
+    "height": 0.041,
+    "depth": 0.60442,
+    "min": [
+     -0.42088,
+     0.0,
+     -0.31129
+    ],
+    "max": [
+     0.44027,
+     0.041,
+     0.29312
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {},
+   "root_node": "sherd_scatter",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "SHERD_SCATTER",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "861384788e042b5cc1ebe7fa12758084d875aa0352042a8e23e75a24d553b1f3"
+  },
+  {
+   "file": "models/pot_burnt_deformed.glb",
+   "role": "pot_vase_l after a house fire (Libice house 17 situation): slumped ~3 %, leaning ~1 cm, one side bulged, a piece broken out of the rim, crack and fire patches",
+   "triangles": 540,
+   "triangles_per_state": 540,
+   "triangle_budget": 550,
+   "budget_ok": true,
+   "triangles_per_mesh_node": {
+    "Body": 540
+   },
+   "vertices": 394,
+   "materials": 1,
+   "material_names": [
+    "SLAVPOT_clay"
+   ],
+   "textures": [
+    {
+     "name": "slav_pottery_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "sha256": "beb8ef40c69c91981169efe9b630ec7e702afb21eb73fa9e9ec831b2a1df3220",
+     "embedded": true,
+     "role": "base colour (sRGB) atlas"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.19043,
+    "height": 0.25126,
+    "depth": 0.19481,
+    "min": [
+     -0.09172,
+     0.0,
+     -0.09686
+    ],
+    "max": [
+     0.09871,
+     0.25126,
+     0.09795
+    ],
+    "note": "all mesh nodes together (decoded POSITION x node world matrices)"
+   },
+   "measured_dimensions_m": {
+    "Body": {
+     "height_rim_top_min_m": 0.24801,
+     "height_rim_top_max_m": 0.25126,
+     "rim_outer_diameter_mean_m": 0.13609,
+     "rim_outer_radius_min_max_m": [
+      0.0553,
+      0.07879
+     ],
+     "rim_radius_asymmetry_pm_mm": 11.74,
+     "rim_radius_about_rim_centre_asymmetry_pm_mm": 4.61,
+     "rim_centre_offset_from_axis_mm": 8.81,
+     "base_diameter_mean_m": 0.09805,
+     "base_radius_min_max_m": [
+      0.04672,
+      0.05145
+     ],
+     "max_diameter_m": 0.20053,
+     "max_radius_at_y_m": 0.1743,
+     "rim_azimuth_groups": 14,
+     "lowest_y_m": 0.0
+    }
+   },
+   "root_node": "pot_burnt_deformed",
+   "root_transform": "identity (parser and Godot)",
+   "visible_meshes_all_states": 1,
+   "states": null,
+   "anchors": {
+    "base_center": {
+     "parent": "POT_BURNT_DEFORMED",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rim_top": {
+     "parent": "POT_BURNT_DEFORMED",
+     "translation": [
+      0.0,
+      0.2513,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "sha256": "c38610be9049abd5477ee57e56d588691e8a542b3b1ff9fc59ed135351c8b4e9"
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "SLAVPOT_clay"
+ ],
+ "kit_material_details": {
+  "SLAVPOT_clay": "atlas base colour, roughness 0.93, metallic 0 - every vessel, the stone lid, the floor collar and the sherds",
+  "doubleSided": "omitted (= false) in the material of every GLB",
+  "alphaMode": "omitted (= OPAQUE) everywhere"
+ },
+ "kit_unique_textures": [
+  {
+   "name": "slav_pottery_atlas",
+   "width": 1024,
+   "height": 1024,
+   "file": "source/textures/slav_pottery_atlas.png (embedded in every GLB)"
+  }
+ ],
+ "gltf_extensions": [],
+ "double_sided_exceptions": [],
+ "alpha_mode_exceptions": [],
+ "open_surface_exceptions": [
+  {
+   "model": "pot_sunk_floor.glb",
+   "node": "Collar",
+   "note": "single-sided floor-surface collar (decal-like, 56 triangles, all facing up); inner edge buried 1.2 mm inside the pot wall, outer edge 9 mm below floor_level; it has no underside because it lies on/in the floor. doubleSided stays false."
+  }
+ ],
+ "budgets": {
+  "per_state_all_models_sum": 4616,
+  "all_states_all_models_sum": 5802,
+  "note": "per_state counts one of Clean/Sooted (pots) and Empty/Grain (tray); all_states counts every mesh node in every GLB",
+  "instancing_demo": {
+   "instances": 40,
+   "instantiated_visible_triangles": 14476,
+   "visible_mesh_instances": 42,
+   "godot_rs_total_primitives_in_frame_no_shadows": 11562,
+   "godot_rs_draw_calls_no_shadows": 43,
+   "godot_rs_total_primitives_no_shadows_lod_off": 14478,
+   "note": "sum over visible MeshInstance3D surfaces of the 40 instantiated GLB scenes (one state shown per stateful model). RS counters include the 2-triangle preview floor. With Godot's default import (meshes/generate_lods=true) the renderer draws automatic LODs at this zoom; with Viewport.mesh_lod_threshold = 0 it draws the full LOD0 meshes.",
+   "preview": "previews/godot_instancing_40_iso.png"
+  }
+ },
+ "measured_from_exports": {
+  "dimension_table": "checks/dimension_table.json",
+  "wall_thickness_normal_mm": {
+   "pot_vase_l.glb": [
+    6.65,
+    7.11
+   ],
+   "pot_vase_m.glb": [
+    6.59,
+    7.28
+   ],
+   "pot_wide_s.glb": [
+    5.92,
+    11.34
+   ],
+   "pot_squat_s.glb": [
+    5.54,
+    11.53
+   ],
+   "cup_small.glb": [
+    4.71,
+    4.86
+   ],
+   "bowl_inturned.glb": [
+    5.82,
+    11.72
+   ],
+   "plate_flat.glb": [
+    7.56,
+    12.17
+   ],
+   "pot_sunk_floor.glb": [
+    6.65,
+    7.11
+   ],
+   "pot_vase_urn.glb": [
+    6.59,
+    7.28
+   ],
+   "pot_burnt_deformed.glb": [
+    6.43,
+    7.13
+   ]
+  },
+  "floor_thickness_on_axis_mm": {
+   "pot_vase_l.glb": 10.5,
+   "pot_vase_m.glb": 10.5,
+   "pot_wide_s.glb": 9.5,
+   "pot_squat_s.glb": 9.0,
+   "cup_small.glb": 7.0,
+   "bowl_inturned.glb": 9.0,
+   "plate_flat.glb": 15.0,
+   "pot_sunk_floor.glb": 10.5,
+   "pot_vase_urn.glb": 10.5,
+   "pot_burnt_deformed.glb": 10.49
+  },
+  "tray_floor_thickness_mm": 20.0,
+  "urn_lid": {
+   "underside_faces": 7,
+   "underside_normal_up": [
+    -0.00795,
+    0.99996,
+    -0.00416
+   ],
+   "tilt_deg": 0.514,
+   "rim_region_vertices": 84,
+   "gap_min_mm": -0.0,
+   "gap_max_mm": 6.432,
+   "rim_vertices_touching_le_0.05mm": 6,
+   "pot_vertices_above_lid_underside": 0,
+   "lid_radius_max_m": 0.1052,
+   "lid_top_y_max": 0.2207,
+   "loose_parts": 1
+  },
+  "sunk_collar": {
+   "vertices": 42,
+   "faces_up": 56,
+   "faces": 56,
+   "inner_edge_vertices": 14,
+   "inner_edge_classification_vs_pot": {
+    "wall": 14
+   },
+   "inner_edge_depth_inside_pot_outer_surface_mm": [
+    1.19,
+    1.2
+   ],
+   "y_range": [
+    -0.01019,
+    0.00661
+   ],
+   "outer_radius_range": [
+    0.1839,
+    0.2267
+   ]
+  },
+  "sunk_rim": {
+   "rim_top_y_max": 0.00403,
+   "rim_top_y_min_over_rim_region": -0.00023,
+   "pot_lowest_y": -0.255,
+   "pot_vertices_more_than_12mm_below_rim_that_are_above_floor": 0
+  }
+ },
+ "carry_demo": {
+  "person": "SLAV-PERSON-001 r001 models/person_slav_b.glb (origin/art/slav-person-001-r001, commit 0ea85e5)",
+  "pot": "pot_vase_m.glb (state node Clean; Sooted is identical geometry)",
+  "rule": "pot_world = carry_anchor_world x T(0,0.02,0) x inverse(base_center_local)",
+  "clip": "carry_walk",
+  "samples": 121,
+  "base_gap_above_head_any_material_min_m": 0.008,
+  "base_gap_above_head_any_material_max_m": 0.008,
+  "max_body_vertices_inside_pot": 0,
+  "max_pot_tilt_deg": 1.328,
+  "right_hand_min_distance_to_pot_vertex_m": [
+   0.1418,
+   0.1418
+  ]
+ },
+ "reference_ids": [
+  "SLAV-B1 p. 162",
+  "SLAV-B2 pp. 165, 172, 181",
+  "SLAV-B3 p. 162",
+  "SLAV-B4 p. 123",
+  "SLAV-B6 pp. 428-430",
+  "SLAV-B7 pp. 392-393",
+  "SLAV-B8 abstract",
+  "SLAV-S1 p. 421",
+  "SLAV-S3 p. 373",
+  "SB01, SB02, SB03, SB05, SB09, SB10 (comparator images)"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_base.glb": "2e12bf68e61480642433a85b1d4c949f23b7207032adbb00fcef2cbcef631de2",
+  "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_dome_top.glb": "86a69b024454f98a657cf498f79268555a010a1fefd3e804738398b2df8a3750",
+  "art/returns/bronze-bohemia-v3/KILN-001/r001/models/fire_embers.glb": "c9dfda43f5390b5fb305fcf36ad167fa0cf2062000eeb3b21267fdb37b9a5a82",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+  "SLAV-PERSON-001/r001/models/person_slav_a.glb (origin/art/slav-person-001-r001 @ 0ea85e5)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001/r001/models/person_slav_b.glb (origin/art/slav-person-001-r001 @ 0ea85e5)": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481"
+ },
+ "input_hashes": "checks/input_hashes.json",
+ "reopen_reexport_byte_identical": true,
+ "parts_and_uncertainties": [
+  {
+   "part": "heights, rim and base diameters of the four Libice pots",
+   "class": "E",
+   "basis": "SLAV-B2 pp. 165, 172 (brief table)",
+   "uncertainty": "maximum diameters, exact profiles and wall thickness are R"
+  },
+  {
+   "part": "cup_small size",
+   "class": "E (comparator)",
+   "basis": "Senica, SLAV-B7 p. 393 (Slovak)",
+   "uncertainty": "barrel shape after the brief; profile R"
+  },
+  {
+   "part": "vase-shaped / bulbous compressed forms, low vertical or slightly everted rims, rounded shoulders, flat bases often set off like a foot, bowl with inturned rim",
+   "class": "E (form list) / R (profiles)",
+   "basis": "SLAV-B2 p. 181",
+   "uncertainty": "bowl size c. 0.20 m R"
+  },
+  {
+   "part": "hand-made, no wheel; undecorated",
+   "class": "E",
+   "basis": "SLAV-B2 pp. 165, 172, 181; SLAV-B3 p. 162",
+   "uncertainty": "-"
+  },
+  {
+   "part": "gritty grey-brown fabric with small stones and mica, red-brown slip patches, dark firing clouds",
+   "class": "E (fabric, slip) / R (look)",
+   "basis": "SLAV-B2 pp. 165, 172, 181; SB03 (firing clouds, comparator photo)",
+   "uncertainty": "procedural stylisation; colours R"
+  },
+  {
+   "part": "fingertip smoothing smudges, chaff impressions on bases, fingertip impression on the inner floor, black-core sherd break",
+   "class": "E (comparators) / R (look)",
+   "basis": "SLAV-B7 pp. 392-393 (Slovak); SLAV-B6 p. 428 (Moravian); SLAV-B1 p. 162 (fingerprint inside a base, Kolin)",
+   "uncertainty": "pattern invented"
+  },
+  {
+   "part": "thickened base (10.5 mm) and lower wall",
+   "class": "E (Kolin: bases thickened 'like a cauldron') / R (value)",
+   "basis": "SLAV-B1 p. 162",
+   "uncertainty": "thickness R"
+  },
+  {
+   "part": "plate and roasting tray",
+   "class": "E (type) / R (size, shape)",
+   "basis": "SLAV-B1 p. 162 (plate rims, plate or tray fragment); SLAV-B8 abstract (trays for roasting grain); SB10 shape only (8th-9th c.)",
+   "uncertainty": "0.30 m plate, 0.61 x 0.51 m tray are R"
+  },
+  {
+   "part": "soot band (Sooted state)",
+   "class": "R",
+   "basis": "cooking use (design)",
+   "uncertainty": "pattern invented"
+  },
+  {
+   "part": "vessel sunk into the floor by the oven",
+   "class": "E (feature) / R (pot choice, collar)",
+   "basis": "SLAV-B4 p. 123; SLAV-S1 p. 421 (hearthside vessel sunk into the floor, common at Roztoky); SLAV-S3 p. 373 (Stitary house 520: lower part of a vessel sunk into the floor right of the oven mouth)",
+   "uncertainty": "pot size, collar and rim height R"
+  },
+  {
+   "part": "urn with a flat stone lid",
+   "class": "R",
+   "basis": "brief (cover requested for SLAV-BURIAL-001); SB01 caption 'ca 600 AD' (L)",
+   "uncertainty": "lid material and form R"
+  },
+  {
+   "part": "fire-damaged pot (slump, lean, break, crack)",
+   "class": "E (situation) / R (damage form)",
+   "basis": "SLAV-B2 (house 17 burnt with three restorable pots on the floor)",
+   "uncertainty": "damage pattern invented"
+  },
+  {
+   "part": "sherd scatter",
+   "class": "R",
+   "basis": "house fills and pits (brief); sherd look after SLAV-B6 p. 428",
+   "uncertainty": "count, sizes and layout R"
+  },
+  {
+   "part": "firing 550-850 C (not modelled; colour only)",
+   "class": "E",
+   "basis": "SLAV-B8 abstract",
+   "uncertainty": "-"
+  },
+  {
+   "part": "who owns which pot, placement, the carrying villager, head-carrying",
+   "class": "F / R",
+   "basis": "fiction; head-carry is the PERSON rig's game-fit carry_walk",
+   "uncertainty": "-"
+  }
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "adapted_project_code": [
+  "source/inspect_glb.py, reopen_check.py, godot/run_godot.sh, godot/check.gd, godot/shot.gd, compose_previews.py, write_asset_json.py and carry_contact.py adapted from the LT-POTTERY-001 r001 return (same project; origin/art/lt-pottery-001-r001), which in turn adapted POTTERY-003 r001",
+  "source/godot/collect_check.py copied from LT-POTTERY-001 r001 / POTTERY-003 r001 (same project)",
+  "source/carry_contact.py imports (does not copy) SLAV-PERSON-001 r001 source/glb_eval.py"
+ ],
+ "deviations": [
+  "SLAV-PERSON-001 r001 (origin/art/slav-person-001-r001, commit 0ea85e5, open PR #198, not merged) is used for every person in the previews and the carry test: person_slav_a (idle, scale) and person_slav_b (carry_walk). Its GLBs were copied unchanged into the throwaway Godot project. PERSON r002 is not used.",
+  "Batch-1 house and corner oven (SLAV-HOUSE-001 / SLAV-OVEN-001) are not merged: the household still uses KILN-001 r001 hearth_base + hearth_dome_top + fire_embers as a labelled oven stand-in on a preview-only loess floor patch (no house walls).",
+  "Carry adapter: the POT-001 rule's fixed 0.25 m lift is generalised to carry_grip.y + 0.02, so pot_vase_m sits like POT-001 (8.0 mm above the head-cloth). In carry_walk the raised right hand is fitted to POT-001's 0.40 m pot; with this 0.18 m pot the hand stays 0.142 m from the pot (no hand contact).",
+  "State nodes Clean/Sooted and Empty/Grain are coincident; Godot default import shows both - the game adapter must hide one.",
+  "Extra anchor beyond the brief: grain_surface (tray floor top). lid_seat has a rotation (the lid's resting plane, 0.5 deg).",
+  "pot_sunk_floor: its collar is a one-sided floor surface (open, faces up); see open_surface_exceptions. The house floor needs a hole under it.",
+  "Rim asymmetry +-3-5 mm and lumpy silhouette: measured on the exports (checks/dimension_table.json); at ortho 16 (50 px/m) a 4 mm deviation is 0.2 px, so the asymmetry is not resolvable at that zoom (see CHECKS).",
+  "Six standard stills show the whole kit in a row; 'side' and 'back' turn each model in place (-90 / 180 deg) in front of a +Z camera.",
+  "The dispatch's economy-research path (econ/content/research/economy/) and work4 economy-batch4 README do not exist in this checkout; the economy research was read from origin/docs/economy-research and the motion rules from the batch README (restated). No new clips were needed.",
+  "tools/inspect_asset.py does not know this ID and was not run or edited; independent measurements in checks/ replace it."
+ ]
+}

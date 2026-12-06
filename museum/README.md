@@ -4,11 +4,11 @@ A digital open-air museum of Bohemian prehistory. M6: the plougher walks a real 
 Everything the scene does is a pure function of time; the view only applies it.
 
 ```
-core/    day clock, soundscape, weather, lighting, craft timeline, craft props, animals, travel, schedule, terrain, card, i18n, picking, schema,
+core/    day clock, season, soundscape, weather, lighting, craft timeline, craft props, animals, travel, schedule, terrain, card, i18n, picking, schema,
          object view   (no nodes, testable headless)
 data/    epoch registry + manifests, crafts, homesteads (per epoch), village + terrain, asset catalogue  (JSON, shared with the web page)
 assets/  catalogue: "WORK-001/person_grinding" -> path, clips, anchors
-view/    thin Godot adapters: sound, pose driver, homestead view, terrain view, village view, object stage, weather, light
+view/    thin Godot adapters: sound, pose driver, homestead view, terrain view, village view, object stage, weather (rain, snow), light
 ui/      card panel, time bar, object viewer and weather switch (they draw what core/card.gd, core/object_view.gd and the app give them)
 app/     the main scene and the loader that assembles the village
 ```
@@ -90,6 +90,24 @@ On a phone the viewer fills the screen above the time bar, picture on top, text 
 Checked in `checks/museum_village/test_object_view.gd` (data and wording, cs/en parity, the tour whole -> hole -> whole with
 three mutants of the core that must fail, the stage light at night, phone widths 320-400 px with real taps).
 
+## Seasons (SB-016)
+
+The year is a pure function of time in `core/season.gd`: 48 game days (12 months of four days) at the period's own `day_length_s` (360 s), so it does not change the day. Phase 0 is spring, 0.25 summer, 0.5 autumn, 0.75 winter; the four seasons therefore pass in about 7 minutes at x40 and 29 minutes at x10. The time bar names the current season; tapping that name switches the slider between the day and the year.
+
+```
+core/season.gd     phase, season, value, noon altitude, daylight hours, sunrise/sunset, elevation, field state, foliage, snow
+core/lighting.gd   the same light of the day with the season's sun path and sky tint
+view/terrain_view.gd   ground and field colours, field state, snow; view/village_view.gd   leaf colour and density
+view/weather_view.gd   snow flakes (view/snow.gdshader) when the cold turns precipitation to snow
+ui/time_bar.gd     the season name and the day/year switch
+```
+
+- **Sun path (target, not a source):** calculated for about 49° N. Noon is 64° in summer and 18° in winter; the day is 16 h in summer and 8 h in winter (sunrise 1/6 and 1/3 of the day). The annual phase is continuous and wraps after the year; the day's own cycles (fire flicker, hearth, animals) still divide the day.
+- **Fields:** six states (ploughed, sown, green, ripe, stubble, fallow) pass with the year, staggered by about a day between fields; winter is fallow and snow-covered. The state colours are our choice (F); the crop calendar is R after `research/economy/subsistence.md` §3.3 (spring sowing, summer/autumn harvest, winter fallow).
+- **Trees and ground:** oak and hazel leaves change colour and density, winter is bare; grass, sky and snow follow the season. Snow lies only around midwinter. All of this is visual (F).
+- **Crafts:** every craft in `museum/data/crafts/bronze_late/` is either `year_round` or carries `season: {seasons, class, source}`. The assignments and their E/R/F labels are in the data and the card's "now" line names them; examples: ploughing spring (R), threshing summer/autumn (R), weaving autumn/winter (R), spinning and grinding year-round. A craft without a source would stay year-round or be marked F.
+- Checked in `checks/museum_village/test_season.gd`: purity and a hidden-state mutant, the year wrap and continuity, four seasons, the sun targets, all six field states, four leaf tints and bare winter, snow, the year slider, and the fire/hearth/animal cycles a day later. `test_ui.gd` checks the season name in cs/en and the year slider; `test_weather.gd` checks the snow flakes.
+
 ## Weather (SB-015)
 
 The weather is a **simulation (F)**: plausible Central European weather of our choosing, not a reconstruction of the weather of Březnice in 1150–1000 BCE, which no source gives. It lives in the **Settings** popover (top right, `⚙ Nastavení` / `⚙ Settings`), with its weather switch "Simulace počasí [P] · zapnuto" / "Weather simulation [P] · on" and the note (simulation, F) as tooltip. The label names its key P; it never says "(F)", which read as the F key (Follow; SB-059 R2-3).
@@ -102,7 +120,7 @@ ui/weather_toggle.gd   on/off and quality (lower/higher), key P
 
 - Pure function of time, like the rest of the scene: each channel is smooth value noise (hashed values at knots 120 s and 40 s apart, eased between them), no state and no random generator, so the time slider, scrubbing backwards and the speeds x1/x10/x40 show the same weather for the same time. The knots repeat after 7 days (2520 s), so the weather has its own period, a whole number of days. The day's own cycles (fire flicker, smoke on/off, animals, work) do not read the weather and still repeat every day; the whole scene repeats every 7 days.
 - Over the 7 days (measured in `test_weather.gd`): above half strength rain 15 % of the time, cloud 50 %, wind 24 %, mist 4 % (it forms around dawn and the wind blows it away); clear 27 %. A visit starts (07:12 on the first day) in clear weather. Neighbouring times 0.1 s apart differ by at most 0.01 per channel.
-- Snow is only a state of the function: precipitation falls as snow when `season` (0 winter .. 1 summer, as in `core/soundscape.gd`) is below 0.3. Until SB-016 brings seasons there is one climate (season 1), so there is never snow; snow has no picture yet (SB-016).
+- Snow is only a state of the function: precipitation falls as snow when `season` (0 winter .. 1 summer, as in `core/soundscape.gd`) is below 0.3. SB-016 passes the year's season, so it snows in winter; the flakes are one mesh (`view/snow.gdshader`) driven by the clock like the rain, and the ground whitens through `core/season.gd` and `view/terrain_view.gd`.
 - The weather multiplies the light of the day, it does not replace it (`core/lighting.gd` computes that base light, SB-017): sun energy x0.28 under full cloud (less in rain and mist), the sky turns towards overcast grey and darker, the ambient a little stronger. Mist is `Environment.fog` (exponential depth fog, supported by GL Compatibility) in the colour of the sky; rain and cloud add a light haze.
 - Rain is one mesh of thin streaks in a 48 x 28 x 48 m box around the camera (`view/rain.gdshader`): 4000 streaks at the higher quality, 1200 at the lower, one draw call, moved in the vertex shader by the museum clock (not the engine's `TIME`), so paused rain stands still and scrubbing shows the rain of that time. The streaks fall at 7 m/s and drift 1.5 m/s with the wind, the way they lean (`WeatherView.rain_drift`; the shader draws a streak at its place + drift, modulo the box). No particle simulation runs on the CPU (the web build is single-threaded). It does not wet the ground (a wet surface was left out: the house and ground materials would have to change).
 - Wind (fixed direction, F) pushes the hearth smoke sideways (the smoke's `gravity`) and leans the trees about their bases by 0.1–2.3 degrees at full wind, a slow sway (node rotation only; the village data are not changed). The ambient wind and the bird layers of the soundscape follow `Weather.storm` (the larger of wind and rain).
@@ -113,7 +131,7 @@ ui/weather_toggle.gd   on/off and quality (lower/higher), key P
 
 ## Light (SB-017)
 
-The light is **artistic (F)**: the colours of the sky and the sun and the flicker of the fires are chosen to read well on screen (a dark night lit by warm fires, a cool dawn, a white noon, a warm sunset with long shadows). It is not a reconstruction of how Březnice looked by night or day in 1150–1000 BCE; no source gives that. The sun's path is the old one (highest 65 degrees at noon) until SB-016 brings seasons.
+The light is **artistic (F)**: the colours of the sky and the sun and the flicker of the fires are chosen to read well on screen (a dark night lit by warm fires, a cool dawn, a white noon, a warm sunset with long shadows). It is not a reconstruction of how Březnice looked by night or day in 1150–1000 BCE; no source gives that. Since SB-016 the sun's path follows the year (64 degrees at noon in summer, 18 in winter; `core/season.gd`).
 
 ```
 core/lighting.gd   base(t) -> sun energy, colour, pitch, yaw; sky; ambient colour and energy; hearth(t); fire(t, phase, motion); budget(lights, camera, ...)
@@ -144,6 +162,36 @@ app/museum_village.gd   base light -> weather.apply (the weather multiplies it) 
 
   Single runs of the same state differed by up to 40 % (heat), so these are rough: no slowdown against main can be seen; at night the switched-off sun's shadow pays for the hearth's shadow. A second fire shadow was not measured. Not measured on a phone or on a reference device (SB-009 lists none), so the minimum frame rate of the web build on a weak device is not established.
 - Checked in `checks/museum_village/test_lighting.gd`: purity (same t, any order, negative times), the day's period (and across midnight), continuity of the light of the day and of the hearth, noon white and high, night dark, dusk warmer than dawn and low with long shadows, a lively fire calmer with reduced motion, no frame-to-frame jitter at x10/x40 while x1 is unchanged and the fast flicker fades smoothly with the speed, the app's speed reaching the fires, the hearth's windows against the period's segments, the budget (at most 8 whatever is asked, shadows a subset, a hearth inside only with its shadow or cut away, nearest first, no energy no place), over a day from near and far at most 4/8 lights and 0/1 shadows, no visible light keeping a shadow after higher -> lower quality, night -> day or a cutaway (read from the lights themselves), no shadow by day, night dark away from the fires and lit by a door, the same lights for the same time and camera after scrubbing, the app's light with the weather off and multiplied by cloud with it on, the quality button and its saved choice, no new control on screen; mutants that must fail: a counter between calls, a random generator, a remembered last value, a flicker that does not fit the day, a jump at dawn, a flicker not scaled by the speed, no cap at 8 lights, a light view that keeps the lights it had, a light view that never switches a shadow off.
+
+## Data and performance budget (SB-098)
+
+One provisional budget covers every epoch, registered or planned. `museum/data/budget.json` holds the thresholds
+(class **F**, our choice; the owner has not confirmed the numbers yet) and `checks/museum_village/test_budget.gd`
+reads every `museum/data/periods/*.json`, resolves every `ASSET/model` reference in its village, homesteads, crafts
+and exhibits, and sums the unique GLB files and their triangles. A new period manifest without a budget row fails the
+test, so no epoch can skip the measurement.
+
+```sh
+checks/museum_village/run.sh budget
+```
+
+Measured on 2026-12-05 (data files as shipped; triangles from the GLB index buffers):
+
+| Epoch | GLB data | Triangles | Budget |
+|---|---:|---:|---:|
+| `bronze_late` (reference) | 21.36 MB | 93 963 | 30 MB / 120 000 |
+| `hallstatt_c` | 10.55 MB | 62 322 | 18 MB / 90 000 |
+| `eneolithic` (village only; homesteads planned) | 1.64 MB | 6 028 | 35 MB / 140 000 |
+| `high_medieval` | 17.19 MB | 51 301 | 28 MB / 90 000 |
+| `early_slavic` (village, homesteads, crafts and find cards) | 39.73 MB | 75 838 | 42 MB / 120 000 |
+| global cap | 45 MB | 180 000 | — |
+
+The table sums the source GLBs an epoch references, which a headless test can measure; it is not the compressed
+`.pck` or the first-load transfer, which the web export adds separately (the engine alone is about 30 MB). The frame
+rate on the Intel UHD 620 and in the web build is a separate, manual measurement on the same build (the weather and
+light sections record the method: interleaved 300-frame runs, overview, vsync off, three runs per state, because the
+same build differed by up to 40 % between runs). Compare a web export by its `.pck` and first-load bytes, not by the
+source GLBs alone.
 
 ## Web build
 
@@ -184,7 +232,7 @@ keeps priority over the HUD, and hidden controls are not focusable.
 This is the frame the ambient, spatial and craft sounds (SB-019..021) plug into. No recordings are shipped yet: the ambient layer is made by script (see Ambient below).
 
 - `core/soundscape.gd`: pure functions of time. `layers(t, season, weather, day_length)` gives the loudness 0..1 of `dawn`, `day`, `dusk`, `night`, `wind`
-  (season 0 winter..1 summer is a placeholder, default summer, until SB-016; the app passes `Weather.storm` of the weather on screen as weather 0..1, SB-015). `events(kinds, t0, t1, ...)` plans the
+  (season 0 winter..1 summer now comes from `core/season.gd`; the app passes `Weather.storm` of the weather on screen as weather 0..1, SB-015). `events(kinds, t0, t1, ...)` plans the
   random one-shots (bird call, dog bark; kinds in `data/sound.json`) from a stateless hash of (kind, time bucket of the day): same window, same events,
   independent of how the window is cut, repeating every day (this needs every `bucket_s` to divide the period's `day_length_s`, 360 s today; `test_sound.gd` checks both, and its `DAY` equals the period's day). No random generator, no state, so scrubbing the slider keeps the scene a function of time.
 - `view/sound_view.gd`: sets the volumes of the buses `Ambient`, `Sources` (3D sources), `Craft`, `UI` under `Master` (they are defined in `../default_bus_layout.tres`, see "Sound on the web: buses and the output check"; offsets in `data/sound.json`), keeps volume and
@@ -338,7 +386,7 @@ when the source names one:
 
 Log levels, one line per anchor and finding: `error`, `bone_attached`, `borrowed`, `heuristic`, `degenerate_yaw`, and
 `world_with_parent`: the position is a world/rest-pose value although the anchor hangs on a parent (881 anchors in the returns, e.g.
-SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor that hangs on a parent with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
+SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor on the model root is accepted even when the export calls its frame `local`, while an anchor that hangs on a bone with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
 
 Not converted (state of the returns, `--check-anchors`): HAL-FIRING-001 `firing_props`/`firing_states_extra` lists of child node names
 (ash_rake, daub_basket, daub_lump, pole_stoke, pot_green_tray, sherd_basket, State_CoverHalf, State_Unloading: positions only in the GLB
@@ -354,13 +402,33 @@ models needed), prints one `anchor <level> ...` line per finding and a count, an
 anchors out, and exits 0; `--dry-run` writes nothing and exits 0 even when anchors are in error (read the log). Test:
 `checks/museum_village/run.sh sync_assets` (Python, `checks/sync_assets/`; real anchors from the returns as fixtures).
 
+### Clip names and `Helpers` (SB-142)
+
+Godot 4.5.1 trims a trailing `_loop` (or `-loop`) from a GLB animation name and turns the clip's loop on. `sync_assets.py`
+stores the trimmed name in `data/assets.json` (`dig_spade_loop` -> `dig_spade`), or `PoseDriver.apply` would silently skip the
+clip. The four older clips stored with the raw suffix were renamed together with their data references.
+
+`Catalogue.instantiate` hides a node named `Helpers` (a preview outline; Godot ignores `KHR_node_visibility`), so the
+reference-only `hamlet_markers.glb` cannot draw its 40 m square if another epoch imports it. No model of the SLAV v1
+selection has such a node.
+
+### Licence on the imported copies (SB-097, SB-142)
+
+`LICENSE-ASSETS.md` covers every model in `assets/`. The studio returns still say "unselected"; each imported asset's
+`asset.json` (`own_work_license`) and `PROVENANCE.md` (`## Museum use`) carry the museum licence instead.
+
 ## Evidence
 
 Epochs (SB-072): `data/periods/index.json` is the registry (order, default); `data/periods/<epoch>.json` is the epoch manifest (schema 2:
 `name`, `label`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). Homesteads and crafts live in
 `data/homesteads/<epoch>/` and `data/crafts/<epoch>/`. `VillageLoader.load_all(epoch_id)` builds one epoch (no id: the default);
 an unknown or unreadable epoch gives `loaded = false` and one clear error, not a crash. Schema versions are per file type
-(`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late` and `hallstatt_c`;
+(`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late`, `hallstatt_c` and
+`high_medieval`; its eight craft cards are in `data/crafts/high_medieval/` and use the imported MED skins and
+props (MED-PLOUGH-001, MED-HARVEST-001, MED-TEXTILE-001, MED-LOOM-001, MED-HOUSEWARE-001, MED-IRONKIT-001).
+The ploughman and the spinning, woodworking, hide, cooking and milking skins remain the shared epoch-1 craft
+skins where the MED set has no matching clip or the import would exceed the data budget; the iron axe and knife
+are MED.
 `test_epoch.gd` compares every epoch-1 homestead's state over a day with `checks/museum_village/fixtures/bronze_late_states.json`,
 captured before the refactor.
 

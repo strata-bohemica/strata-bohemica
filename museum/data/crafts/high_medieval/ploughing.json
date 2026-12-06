@@ -1,0 +1,91 @@
+{
+  "id": "ploughing",
+  "schema": 2,
+  "name": {
+    "cs": "Orba",
+    "en": "Ploughing"
+  },
+  "skin": "ARD-001/person_ploughing",
+  "block": {
+    "cycle": [
+      [
+        "plough_walk",
+        null
+      ]
+    ]
+  },
+  "props": [
+    {
+      "id": "plough",
+      "asset": "MED-PLOUGH-001/plough_wheeled",
+      "grip": "handle_R",
+      "held": [
+        {
+          "node": "stilt_hold",
+          "clip": "plough_walk"
+        }
+      ]
+    },
+    {
+      "id": "yoke",
+      "asset": "MED-PLOUGH-001/yoke_withers",
+      "place": {
+        "hitch": {
+          "on": "prop:plough",
+          "node": "hitch",
+          "own": "draught_ring"
+        }
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pravidelná náves a pásy polí jsou doloženy povrchovým průzkumem Horní Lhotky; pole měla pásy 25–40 × 200–400 m a stupně až 1,2 m.",
+          "en": "The regular common and field strips are attested by surface survey at Horní Lhotka; the strips were 25–40 × 200–400 m with steps up to 1.2 m."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Železné nástroje (kosa, sekery, srpy) jsou doloženy v Semonicích na počátku 14. století; pluh se v písemných pramenech objevuje později (Březová Lhota, inventář 1606).",
+          "en": "Iron tools (scythe, axes, sickles) are attested at Semonice in the early 14th century; the plough appears in written sources later (Březová Lhota, 1606 inventory)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Typ pluhu (kolový s radlicí a odkrojkem, nebo rádlo) a spřežení (kůň, nebo vůl) pro vesnici kolem 1320 v přečtených pramenech doloženy nejsou. Scéna ukazuje kolový pluh z importované sady MED-PLOUGH-001 jako naši rekonstrukci (R).",
+          "en": "The type of plough (wheeled with share and coulter, or ard) and the team (horse or ox) are not attested for a village around 1320 in the sources read. The scene shows the wheeled plough from the imported MED-PLOUGH-001 set as our reconstruction (R)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Kolový pluh s železnou radlicí a odkrojkem a spřežení koně nebo vola jsou naše volba (R) podle obrazových komparátorů (Velislavova bible, fol. 185r; datace L) a podle pozdějšího inventáře. Pohyb po pásu a obracení na souvrati jsou rekonstrukce. V této scéně oráč stojí na dvoře a animace šlape na místě; kolový pluh, jho a oráč jsou z importované sady MED-PLOUGH-001, pás pole se do dat MED vsi zatím nepřipojil.",
+      "en": "The wheeled plough with an iron share and coulter, and a horse or ox team, are our choice (R) after image comparators (Velislavova Bible, fol. 185r; dating L) and a later inventory. The movement along the strip and the turn at the headland are reconstructions. In this scene the plougher stands in the yard and the animation walks in place; the wheeled plough, yoke and ploughman come from the imported MED-PLOUGH-001 set, while the field strip is not yet wired into the MED village data."
+    },
+    "unknown": [
+      {
+        "cs": "Kdo oral a zda měl každý dvůr vlastní pluh.",
+        "en": "Who ploughed and whether each farm had its own plough."
+      },
+      {
+        "cs": "Zda se v této vsi oralo každý rok, nebo v trojpolním střídání; to pro rok 1320 v přečtených pramenech doloženo není.",
+        "en": "Whether the village ploughed every year or in a three-field rotation; this is not attested for 1320 in the sources read."
+      },
+      {
+        "cs": "Podoba dřevěné konstrukce pluhu a jha.",
+        "en": "The form of the wooden plough and yoke."
+      }
+    ],
+    "sources": [
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), pp. 9–10",
+      "Šulista–Preusz 2022, Březová Lhota 1320/1338, rp. 2–3",
+      "Hošek 2006, Památky archeologické 97, pp. 266, 293, 300–302",
+      "Velislavova bible, fol. 185r (image comparator; dating L)"
+    ]
+  }
+}

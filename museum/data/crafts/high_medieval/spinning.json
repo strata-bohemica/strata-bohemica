@@ -1,0 +1,119 @@
+{
+  "id": "spinning",
+  "schema": 2,
+  "name": {
+    "cs": "Předení",
+    "en": "Spinning"
+  },
+  "skin": "SPIN-001/person_spinning",
+  "block": {
+    "enter": "spin_enter",
+    "cycle": [
+      [
+        "spin_stand",
+        null
+      ]
+    ],
+    "exit": "spin_exit"
+  },
+  "props": [
+    {
+      "id": "basket",
+      "asset": "SPIN-001/fibre_basket",
+      "place": {
+        "at": [
+          1.0,
+          0.0,
+          0.4,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "distaff",
+      "asset": "SPIN-001/distaff_with_fibre",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "distaff_hold",
+          "clip": "spin_enter"
+        },
+        {
+          "node": "distaff_hold",
+          "clip": "spin_stand"
+        },
+        {
+          "node": "distaff_hold",
+          "clip": "spin_exit"
+        }
+      ]
+    },
+    {
+      "id": "spindle",
+      "asset": "SPIN-001/spindle_whorl",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "spindle_hold",
+          "clip": "spin_enter"
+        },
+        {
+          "node": "spindle_hold",
+          "clip": "spin_stand"
+        },
+        {
+          "node": "spindle_hold",
+          "clip": "spin_exit"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "R",
+        "text": {
+          "cs": "Recenze Březinové 2007 (neověřeno) uvádí, že přeslen mizí z měst po roce 1300, na zaniklých vsích zůstává do poloviny 16. století; přibývají nůžky z vesnic, což se dává do souvislosti s chovem ovcí.",
+          "en": "The review of Březinová 2007 (unverified) reports that the spindle whorl disappears from towns after 1300 but remains on deserted villages until the mid-16th century; shears become more common in villages, linked to sheep keeping."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Len a konopí se odváděly v dávkách po lánech (urbář Roudnice, 1338).",
+          "en": "Flax and hemp were due in amounts per lán (Roudnice urbarium, 1338)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Postoj s přeslicí a vřetenem a podoba přeslenu jsou rekonstrukce; detailní tvary přeslenů a vláken jsou převzaty přes recenzi Březinové 2007 a jsou označeny jako neověřené.",
+          "en": "The stance with distaff and spindle and the form of the whorl are reconstructions; detailed whorl and fibre forms are taken via the review of Březinová 2007 and are marked unverified."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Předení vsedě nebo vestoje s přeslicí je naše volba (R); scéna ukazuje vřeteno s přeslenem a přeslici s vláknem.",
+      "en": "Spinning seated or standing with a distaff is our choice (R); the scene shows a spindle with a whorl and a distaff with fibre."
+    },
+    "unknown": [
+      {
+        "cs": "Jaký byl tvar a materiál přeslenů v této vsi.",
+        "en": "The shape and material of the whorls in this village."
+      },
+      {
+        "cs": "Zda se předlo vlnu, len, nebo konopí.",
+        "en": "Whether wool, flax or hemp was spun."
+      },
+      {
+        "cs": "Kdo předl a jak dlouho.",
+        "en": "Who spun and for how long."
+      }
+    ],
+    "sources": [
+      "Blažková-Dubská 2008, Archeologické rozhledy 60, pp. 164–165 (review of Březinová 2007; unverified)",
+      "Dvořáčková-Malá 2024, HG 50/2, pp. 99, 101–102"
+    ]
+  }
+}

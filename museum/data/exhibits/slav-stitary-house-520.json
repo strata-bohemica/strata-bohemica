@@ -1,0 +1,59 @@
+{
+  "id": "slav-stitary-house-520",
+  "name": {
+    "cs": "Dům 520 ze Štítar",
+    "en": "House 520 at Štítary"
+  },
+  "kind": {
+    "cs": "Nálezová karta: polozemnice",
+    "en": "Find card: sunken house"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Dům 520 ze Štítar má půdorys 394 × 366 cm (necelých 14,5 m²) a hloubku asi 22 cm od skrývky; kůlové jamky jsou uprostřed jižní stěny a v severovýchodním rohu. Pec v severozápadním rohu je otevřená k jihu, předpecní jamka má průměr asi 30 cm, vpravo od ústí je zapuštěna spodní část nádoby a prostor vymezený kameny měří asi 1,3 × 1,1 m (SLAV-S3 s. 373).",
+          "en": "House 520 at Štítary has a plan of 394 × 366 cm (just under 14.5 m²) and a depth of about 22 cm below stripping; postholes lie at the middle of the south wall and in the north-east corner. The oven in the north-west corner is open to the south, its ash pit is about 30 cm across, the lower part of a vessel is sunk to the right of the mouth, and the stone-defined space is about 1.3 × 1.1 m (SLAV-S3 p. 373)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pro srovnání: dům 640 ze Štítar má půdorys 297 × 288 cm (asi 8,5 m²) a hloubku 48 cm; tři kůlové jámy jsou uprostřed západní, východní a jižní strany a v severozápadním rohu je propálená plocha asi 40 × 30 cm, nejisté otopné zařízení (SLAV-S3 s. 374).",
+          "en": "For comparison: house 640 at Štítary has a plan of 297 × 288 cm (about 8.5 m²) and a depth of 48 cm; three postholes lie at the middle of the west, east and south sides, and a burnt area about 40 × 30 cm in the north-west corner is an uncertain heating device (SLAV-S3 p. 374)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Podoba stěn, střechy a vchodu je rekonstrukce; dům 520 je nejlépe dochovaná polozemnice pražského typu ve Štítarech, ale nadzemní stavba doložena není.",
+          "en": "The form of the walls, roof and entrance is reconstructed; house 520 is the best-preserved Prague-type sunken house at Štítary, but its above-ground structure is not attested."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Karta vychází z publikovaných rozměrů domu 520 a jako srovnání uvádí dům 640. Dům v této scéně je model SLAV-HOUSE-001/house_394x366, ne kopie konkrétního nálezu; vnitřní vybavení je R.",
+      "en": "The card follows the published dimensions of house 520 and gives house 640 as a comparison. The house in this scene is the SLAV-HOUSE-001/house_394x366 model, not a copy of the particular find; the interior fittings are R."
+    },
+    "unknown": [
+      {
+        "cs": "Výška stěn a podoba střechy.",
+        "en": "The wall height and the form of the roof."
+      },
+      {
+        "cs": "Které kůlové jamky nesly konstrukci a které vybavení.",
+        "en": "Which postholes carried the structure and which held fittings."
+      },
+      {
+        "cs": "Zda byl dům 520 současný s domem 640.",
+        "en": "Whether house 520 was contemporary with house 640."
+      }
+    ],
+    "sources": [
+      "Malyková – Lutovský 2016, Archeologie ve středních Čechách 20, pp. 373–374 (SLAV-S3)",
+      "SLAV-HOUSE-001 r001 PROVENANCE.md"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 {
   "id": "pottery",
   "schema": 2,
+  "season": {"seasons": ["spring", "autumn"], "class": "R", "source": "research/economy/crafts-exchange.md, section 2.1 (ethnographic pottery seasonality, analogy)"},
   "name": {
     "cs": "Ruční formování misky",
     "en": "Hand-forming a bowl"

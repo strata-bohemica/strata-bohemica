@@ -1,0 +1,97 @@
+{
+  "id": "woodworking",
+  "schema": 2,
+  "name": {
+    "cs": "Opracování dřeva",
+    "en": "Woodworking"
+  },
+  "skin": "BRONZE-001/person_chopping",
+  "block": {
+    "enter": "chop_enter",
+    "cycle": [
+      [
+        "chop",
+        null
+      ]
+    ],
+    "exit": "chop_exit"
+  },
+  "props": [
+    {
+      "id": "block",
+      "asset": "BRONZE-001/chopping_block",
+      "place": {
+        "station": "worker_origin"
+      }
+    },
+    {
+      "id": "axe",
+      "asset": "MED-IRONKIT-001/axe_felling",
+      "grip": "grip_R",
+      "held": [
+        {
+          "node": "axe_hold",
+          "clip": "chop_enter"
+        },
+        {
+          "node": "axe_hold",
+          "clip": "chop"
+        },
+        {
+          "node": "axe_hold",
+          "clip": "chop_exit"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Železné nástroje včetně seker jsou doloženy v Semonicích na počátku 14. století; vesnické kovárny 13. století jsou známy z Mutějovic (citováno z Pleinera 1969, nečteno).",
+          "en": "Iron tools including axes are attested at Semonice in the early 14th century; 13th-century village smithies are known from Mutějovice (cited from Pleiner 1969, not read)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Dřevo bylo hlavním stavebním materiálem; domy na plošinách byly převážně dřevěné. Druh dřeva v této vsi doložen není.",
+          "en": "Wood was the main building material; houses on the platforms were mostly wooden. The wood species in this village is not attested."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Sekání železnou sekerou na špalku je rekonstrukce; postoj a přesné gesto nejsou pro českou vesnici kolem 1320 doloženy. Scéna ukazuje železnou sekeru z MED-IRONKIT-001.",
+          "en": "Chopping with an iron axe on a block is a reconstruction; the stance and exact gesture are not attested for a Bohemian village around 1320. The scene shows the iron axe from MED-IRONKIT-001."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Špalek a sekera jsou naše volba (R); železná sekera je z importovaného MED-IRONKIT-001, špalek z doby bronzové. Postava zůstává sdílená sekací figurína z doby bronzové, protože importovaná sada MED nemá samostatný klip sekání; železná sekera je z MED-IRONKIT-001 a kontakt ruky a sekery je změřen.",
+      "en": "The block and axe are our choice (R); the iron axe comes from the imported MED-IRONKIT-001, the block from the Bronze Age. The person remains the shared Bronze Age chopping figure because the imported MED set has no separate chopping clip; the iron axe is from MED-IRONKIT-001 and the hand–axe contact is measured."
+    },
+    "unknown": [
+      {
+        "cs": "Jaké dřevo se opracovávalo a k čemu.",
+        "en": "Which wood was worked and for what."
+      },
+      {
+        "cs": "Kdo pracoval se dřevem a zda to byl specialista.",
+        "en": "Who worked the wood and whether it was a specialist."
+      },
+      {
+        "cs": "Přesná podoba a hmotnost sekery.",
+        "en": "The exact form and weight of the axe."
+      }
+    ],
+    "sources": [
+      "Hošek 2006, Památky archeologické 97, pp. 266, 293, 300–302",
+      "Štefan et al. 2020, Archeologické rozhledy 72, p. 131",
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), pp. 4, 9",
+      "MED-IRONKIT-001 PROVENANCE.md"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 {
   "id": "parching",
   "schema": 2,
+  "season": {"seasons": ["summer"], "class": "R", "source": "research/economy/subsistence.md, section 3.3 and F3 (after harvest; parching itself is R only)"},
   "name": {
     "cs": "Pražení obilí",
     "en": "Parching grain"

@@ -1,452 +1,650 @@
 {
-  "schema": 1,
-  "note": "Factory assets the museum uses: 'pack/ID', or {id, models} to copy only some models. The sync script copies the newest revision of each into assets/<ID>/<rev>/ and writes museum/data/assets.json.",
-  "assets": [
-    "bronze-bohemia-opus-v2/PERSON-001",
-    "bronze-bohemia-opus-v2/WORK-001",
-    "museum-houses/HOUSE-004",
-    "museum-houses/HOUSE-005",
-    "economy-batch8/SLEEP-001",
-    "economy-batch8/COOK-002",
-    "bronze-bohemia-v3/KILN-001",
-    "bronze-bohemia-v1/POT-001",
-    "economy-batch5/MEAL-001",
-    "economy-batch8/WEAVE-001",
-    "economy-batch5/LOOM-001",
-    {
-      "id": "bronze-bohemia-v3/LOOMWEIGHT-001",
-      "models": [
-        "loomweight"
-      ]
-    },
-    "economy-batch4/BRONZE-001",
-    {
-      "id": "economy-batch5/SPIN-001",
-      "models": [
-        "person_spinning",
-        "distaff_with_fibre",
-        "spindle_whorl",
-        "fibre_basket"
-      ]
-    },
-    {
-      "id": "economy-batch4/THRESH-001",
-      "models": [
-        "person_threshing",
-        "threshing_floor_strewn",
-        "beating_stick",
-        "winnowing_tray",
-        "sheaf_bundle",
-        "grain_heap_small",
-        "chaff_heap_small"
-      ]
-    },
-    {
-      "id": "economy-batch9/PARCH-001",
-      "models": [
-        "person_parching",
-        "parching_tray_with_grain",
-        "stir_stick"
-      ]
-    },
-    {
-      "id": "economy-batch8/HIDE-001",
-      "models": [
-        "person_hide",
-        "hide_frame",
-        "hide_drying_rack",
-        "scraper_bone",
-        "leather_bundle"
-      ]
-    },
-    {
-      "id": "economy-batch5/MILK-001",
-      "models": [
-        "person_herding",
-        "milking_stool",
-        "milk_pail"
-      ]
-    },
-    {
-      "id": "economy-batch4/CLAY-001",
-      "models": [
-        "person_clay",
-        "daub_mix_patch",
-        "clay_heap_medium"
-      ]
-    },
-    "bronze-bohemia-v3/ANIMAL-001",
-    "economy-batch5/ANIMAL-002",
-    "economy-batch8/DOG-001",
-    {
-      "id": "bronze-bohemia-opus-v2/VEG-001",
-      "models": [
-        "oak_summer",
-        "hazel_leafed"
-      ]
-    },
-    {
-      "id": "economy-batch6/ARD-001",
-      "models": [
-        "person_ploughing",
-        "ard",
-        "yoke_pair"
-      ]
-    },
-    {
-      "id": "museum-pottery-v3/POTTERY-001",
-      "models": [
-        "person_forming",
-        "work_block",
-        "clay_stock",
-        "clay_coil",
-        "bowl_coil_raised",
-        "bowl_smoothed"
-      ]
-    },
-    {
-      "id": "hallstatt-batch1/HAL-IRON-001",
-      "models": [
-        "axe_socketed_iron",
-        "axe_winged_iron",
-        "chisel_iron",
-        "knife_iron_short",
-        "sickle_knife"
-      ]
-    },
-    {
-      "id": "museum-houses/HOUSE-006",
-      "models": [
-        "house_006_plain",
-        "house_006_limewash",
-        "house_006_pattern"
-      ]
-    },
-    {
-      "id": "hallstatt-batch1/HAL-PERSON-001",
-      "models": [
-        "person_hal_a",
-        "person_hal_b",
-        "person_hal_c",
-        "person_hal_nocloak"
-      ]
-    },
-    {
-      "id": "hallstatt-batch2/HAL-INTERVAL-001",
-      "models": [
-        "hal_interval_lbahouse_states"
-      ]
-    },
-    {
-      "id": "slavic-batch1/SLAV-HOUSE-002",
-      "models": [
-        "house_state_dig",
-        "house_state_frame"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-HOUSE-001",
-      "models": [
-        "sunken_4x4",
-        "sunken_4x4_roofoff",
-        "sunken_2room",
-        "sunken_2room_roofoff",
-        "sunken_rockcut",
-        "sunken_rockcut_roofoff"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-HOUSE-002",
-      "models": [
-        "surface_5x4",
-        "surface_5x4_roofoff"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-PIT-001",
-      "models": [
-        "oven_dome_cold",
-        "oven_dome_use",
-        "oven_dome_collapsed",
-        "claypit_fresh",
-        "claypit_old"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-PALISADE-001",
-      "models": [
-        "palisade_10m",
-        "palisade_corner",
-        "palisade_curve_15deg",
-        "palisade_10m_halfbuilt",
-        "gate_corridor_12m",
-        "postern",
-        "ditch_10m_finished",
-        "ditch_10m_unfinished",
-        "ditch_causeway"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-SETTLE-001",
-      "models": [
-        "midden_small",
-        "path_steep_10m"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-FIELD-001",
-      "models": [
-        "balk_10m",
-        "plot_10m_ploughed_cross",
-        "plot_10m_sown",
-        "plot_10m_stubble",
-        "fallow_10m_grazed",
-        "turf_breaking_10m"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-POTTERY-001",
-      "models": [
-        "amphora_plain",
-        "bowl_funnel_rim",
-        "bowl_inturned_rim",
-        "cup_bernburg",
-        "cup_raised_handle",
-        "jug_lunata_large",
-        "jug_lunata_small",
-        "jug_strap",
-        "storage_roughened_large",
-        "storage_roughened_medium",
-        "ladle_clay",
-        "spoon_clay",
-        "sherds_pile"
-      ]
-    },
-    "eneolithic-batch1/ENE-TOOLKIT-001",
-    "eneolithic-batch1/ENE-TEXTILE-001",
-    "eneolithic-batch1/ENE-ADORN-001",
-    {
-      "id": "eneolithic-batch1/ENE-PERSON-001",
-      "models": [
-        "person_ene_a",
-        "person_ene_b",
-        "person_ene_c"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-HUNT-001",
-      "models": [
-        "person_butcher",
-        "person_pole_carry",
-        "deer_carcass_pole",
-        "boar_carcass",
-        "meat_rack"
-      ]
-    },
-    {
-      "id": "eneolithic-batch1/ENE-WORKSHOP-001",
-      "models": [
-        "stone_spot_idle",
-        "stone_spot_working",
-        "debris_spilite"
-      ]
-    },
-    {
-      "id": "eneolithic-batch2/ENE-HERD-001",
-      "models": [
-        "pigpen_hurdle",
-        "person_herd",
-        "herd_props"
-      ]
-    },
-    {
-      "id": "eneolithic-batch2/ENE-FIRING-001",
-      "models": [
-        "firing_props",
-        "oven_loaded",
-        "sherd_band_states",
-        "person_firing"
-      ]
-    },
-    {
-      "id": "eneolithic-batch2/ENE-INTERVAL-001",
-      "models": [
-        "ene_interval_longhouse_states",
-        "ene_interval_ditch_states",
-        "ene_interval_terrace_hollows"
-      ]
-    },
-    "economy-batch11/ANIMAL-003",
-    "economy-batch6/PERSON-VAR-001",
-    "economy-batch6/WATERCARRY-001",
-    {
-      "id": "economy-batch4/FENCE-001",
-      "models": [
-        "pen_demo",
-        "gate_hurdle_closed",
-        "gate_hurdle_open"
-      ]
-    },
-    {
-      "id": "eba-batch1/LAND-003",
-      "models": [
-        "barrow_long_fresh",
-        "barrow_long_grassed",
-        "barrow_long_eroded",
-        "ditch_corner_open",
-        "ditch_corner_silting",
-        "ditch_corner_silted",
-        "ditch_entrance_gap_open",
-        "ditch_entrance_gap_silting",
-        "ditch_entrance_gap_silted",
-        "ditch_segment_open",
-        "ditch_segment_silting",
-        "ditch_segment_silted",
-        "ditch_terminal_end_open",
-        "ditch_terminal_end_silting",
-        "ditch_terminal_end_silted",
-        "ditch_terminal_start_open",
-        "ditch_terminal_start_silting",
-        "ditch_terminal_start_silted",
-        "rampart_remnant_low",
-        "rampart_remnant_overgrown",
-        "hollow_way_fresh",
-        "hollow_way_old",
-        "field_balk"
-      ]
-    },
-    {
-      "id": "neolithic-batch1/NEO-WOODLAND-001",
-      "models": [
-        "oak_open_grown_summer",
-        "oak_open_grown_winter",
-        "ash_tree",
-        "elm_tree",
-        "hazel_edge_clump"
-      ]
-    },
-    {
-      "id": "hallstatt-batch1/HAL-FIELD-001",
-      "models": [
-        "tree_lopped_ash",
-        "tree_lopped_elm",
-        "tree_lopped_lime"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-FARMHOUSE-001",
-      "models": [
-        "farmhouse_three_part",
-        "farmhouse_three_part_roofoff"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-FARMSTEAD-001",
-      "models": [
-        "well_sweep",
-        "fence_wattle_5m"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-BARN-001",
-      "models": [
-        "barn_through",
-        "granary_log"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-FIELD-001",
-      "models": [
-        "strip_wheat_ripe",
-        "strip_fallow_grazed"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-PLOUGH-001",
-      "models": [
-        "plough_wheeled",
-        "team_ox_plough"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-HORSE-001",
-      "models": [
-        "horse_mare"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-HARVEST-001",
-      "models": [
-        "sheaves"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-MILL-001",
-      "models": [
-        "mill_house"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-CHURCH-001",
-      "models": [
-        "church_parish"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-POULTRY-001",
-      "models": [
-        "hen"
-      ]
-    },
-    {
-      "id": "medieval-batch1/MED-WOODLAND-001",
-      "models": [
-        "coppice_stool",
-        "hornbeam_pollard",
-        "oak_pollard",
-        "stumps_set"
-      ]
-    },
-    {
-      "id": "latene-batch1/LT-HAY-001",
-      "models": [
-        "meadow_tile",
-        "haycock"
-      ]
-    },
-    {
-      "id": "eba-batch1/LAND-002",
-      "models": [
-        "field_fallow_weedy",
-        "field_scrub",
-        "regrowth_saplings",
-        "pit_sinking"
-      ]
-    },
-    {
-      "id": "medieval-batch2/MED-PERSON-001",
-      "models": [
-        "person_med_a",
-        "person_med_b"
-      ]
-    },
-    {
-      "id": "medieval-batch2/MED-IRONKIT-001",
-      "models": [
-        "axe_felling"
-      ]
-    },
-    {
-      "id": "medieval-batch2/MED-HOUSEWARE-001",
-      "models": [
-        "barrel_small"
-      ]
-    },
-    {
-      "id": "medieval-batch2/MED-LOOM-001",
-      "models": [
-        "loom_vertical_twobeam"
-      ]
-    }
-  ]
+ "schema": 1,
+ "note": "Factory assets the museum uses: 'pack/ID', or {id, models} to copy only some models. The sync script copies the newest revision of each into assets/<ID>/<rev>/ and writes museum/data/assets.json.",
+ "assets": [
+  "bronze-bohemia-opus-v2/PERSON-001",
+  "bronze-bohemia-opus-v2/WORK-001",
+  "museum-houses/HOUSE-004",
+  "museum-houses/HOUSE-005",
+  "economy-batch8/SLEEP-001",
+  "economy-batch8/COOK-002",
+  "bronze-bohemia-v3/KILN-001",
+  "bronze-bohemia-v1/POT-001",
+  "economy-batch5/MEAL-001",
+  "economy-batch8/WEAVE-001",
+  "economy-batch5/LOOM-001",
+  {
+   "id": "bronze-bohemia-v3/LOOMWEIGHT-001",
+   "models": [
+    "loomweight"
+   ]
+  },
+  "economy-batch4/BRONZE-001",
+  {
+   "id": "economy-batch5/SPIN-001",
+   "models": [
+    "person_spinning",
+    "distaff_with_fibre",
+    "spindle_whorl",
+    "fibre_basket"
+   ]
+  },
+  {
+   "id": "economy-batch4/THRESH-001",
+   "models": [
+    "person_threshing",
+    "threshing_floor_strewn",
+    "beating_stick",
+    "winnowing_tray",
+    "sheaf_bundle",
+    "grain_heap_small",
+    "chaff_heap_small"
+   ]
+  },
+  {
+   "id": "economy-batch9/PARCH-001",
+   "models": [
+    "person_parching",
+    "parching_tray_with_grain",
+    "stir_stick"
+   ]
+  },
+  {
+   "id": "economy-batch8/HIDE-001",
+   "models": [
+    "person_hide",
+    "hide_frame",
+    "hide_drying_rack",
+    "scraper_bone",
+    "leather_bundle"
+   ]
+  },
+  {
+   "id": "economy-batch5/MILK-001",
+   "models": [
+    "person_herding",
+    "milking_stool",
+    "milk_pail"
+   ]
+  },
+  {
+   "id": "economy-batch4/CLAY-001",
+   "models": [
+    "person_clay",
+    "daub_mix_patch",
+    "clay_heap_medium"
+   ]
+  },
+  "bronze-bohemia-v3/ANIMAL-001",
+  "economy-batch5/ANIMAL-002",
+  "economy-batch8/DOG-001",
+  {
+   "id": "bronze-bohemia-opus-v2/VEG-001",
+   "models": [
+    "oak_summer",
+    "hazel_leafed"
+   ]
+  },
+  {
+   "id": "economy-batch6/ARD-001",
+   "models": [
+    "person_ploughing",
+    "ard",
+    "yoke_pair"
+   ]
+  },
+  {
+   "id": "museum-pottery-v3/POTTERY-001",
+   "models": [
+    "person_forming",
+    "work_block",
+    "clay_stock",
+    "clay_coil",
+    "bowl_coil_raised",
+    "bowl_smoothed"
+   ]
+  },
+  {
+   "id": "hallstatt-batch1/HAL-IRON-001",
+   "models": [
+    "axe_socketed_iron",
+    "axe_winged_iron",
+    "chisel_iron",
+    "knife_iron_short",
+    "sickle_knife"
+   ]
+  },
+  {
+   "id": "museum-houses/HOUSE-006",
+   "models": [
+    "house_006_plain",
+    "house_006_limewash",
+    "house_006_pattern"
+   ]
+  },
+  {
+   "id": "hallstatt-batch1/HAL-PERSON-001",
+   "models": [
+    "person_hal_a",
+    "person_hal_b",
+    "person_hal_c",
+    "person_hal_nocloak"
+   ]
+  },
+  {
+   "id": "hallstatt-batch2/HAL-INTERVAL-001",
+   "models": [
+    "hal_interval_lbahouse_states"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-HOUSE-002",
+   "models": [
+    "house_state_dig",
+    "house_state_frame",
+    "house_state_abandoned",
+    "house_state_refuse",
+    "house_fill_section"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-HOUSE-001",
+   "models": [
+    "sunken_4x4",
+    "sunken_4x4_roofoff",
+    "sunken_2room",
+    "sunken_2room_roofoff",
+    "sunken_rockcut",
+    "sunken_rockcut_roofoff"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-HOUSE-002",
+   "models": [
+    "surface_5x4",
+    "surface_5x4_roofoff"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-PIT-001",
+   "models": [
+    "oven_dome_cold",
+    "oven_dome_use",
+    "oven_dome_collapsed",
+    "claypit_fresh",
+    "claypit_old"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-PALISADE-001",
+   "models": [
+    "palisade_10m",
+    "palisade_corner",
+    "palisade_curve_15deg",
+    "palisade_10m_halfbuilt",
+    "gate_corridor_12m",
+    "postern",
+    "ditch_10m_finished",
+    "ditch_10m_unfinished",
+    "ditch_causeway"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-SETTLE-001",
+   "models": [
+    "midden_small",
+    "path_steep_10m"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-FIELD-001",
+   "models": [
+    "balk_10m",
+    "plot_10m_ploughed_cross",
+    "plot_10m_sown",
+    "plot_10m_stubble",
+    "fallow_10m_grazed",
+    "turf_breaking_10m"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-POTTERY-001",
+   "models": [
+    "amphora_plain",
+    "bowl_funnel_rim",
+    "bowl_inturned_rim",
+    "cup_bernburg",
+    "cup_raised_handle",
+    "jug_lunata_large",
+    "jug_lunata_small",
+    "jug_strap",
+    "storage_roughened_large",
+    "storage_roughened_medium",
+    "ladle_clay",
+    "spoon_clay",
+    "sherds_pile"
+   ]
+  },
+  "eneolithic-batch1/ENE-TOOLKIT-001",
+  "eneolithic-batch1/ENE-TEXTILE-001",
+  "eneolithic-batch1/ENE-ADORN-001",
+  {
+   "id": "eneolithic-batch1/ENE-PERSON-001",
+   "models": [
+    "person_ene_a",
+    "person_ene_b",
+    "person_ene_c"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-HUNT-001",
+   "models": [
+    "person_butcher",
+    "person_pole_carry",
+    "deer_carcass_pole",
+    "boar_carcass",
+    "meat_rack"
+   ]
+  },
+  {
+   "id": "eneolithic-batch1/ENE-WORKSHOP-001",
+   "models": [
+    "stone_spot_idle",
+    "stone_spot_working",
+    "debris_spilite"
+   ]
+  },
+  {
+   "id": "eneolithic-batch2/ENE-HERD-001",
+   "models": [
+    "pigpen_hurdle",
+    "person_herd",
+    "herd_props"
+   ]
+  },
+  "economy-batch11/ANIMAL-003",
+  "economy-batch6/PERSON-VAR-001",
+  "economy-batch6/WATERCARRY-001",
+  {
+   "id": "economy-batch4/FENCE-001",
+   "models": [
+    "pen_demo",
+    "gate_hurdle_closed",
+    "gate_hurdle_open"
+   ]
+  },
+  {
+   "id": "eba-batch1/LAND-003",
+   "models": [
+    "barrow_long_fresh",
+    "barrow_long_grassed",
+    "barrow_long_eroded",
+    "ditch_corner_open",
+    "ditch_corner_silting",
+    "ditch_corner_silted",
+    "ditch_entrance_gap_open",
+    "ditch_entrance_gap_silting",
+    "ditch_entrance_gap_silted",
+    "ditch_segment_open",
+    "ditch_segment_silting",
+    "ditch_segment_silted",
+    "ditch_terminal_end_open",
+    "ditch_terminal_end_silting",
+    "ditch_terminal_end_silted",
+    "ditch_terminal_start_open",
+    "ditch_terminal_start_silting",
+    "ditch_terminal_start_silted",
+    "rampart_remnant_low",
+    "rampart_remnant_overgrown",
+    "hollow_way_fresh",
+    "hollow_way_old",
+    "field_balk"
+   ]
+  },
+  {
+   "id": "neolithic-batch1/NEO-WOODLAND-001",
+   "models": [
+    "oak_open_grown_summer",
+    "oak_open_grown_winter",
+    "ash_tree",
+    "elm_tree",
+    "hazel_edge_clump"
+   ]
+  },
+  {
+   "id": "hallstatt-batch1/HAL-FIELD-001",
+   "models": [
+    "tree_lopped_ash",
+    "tree_lopped_elm",
+    "tree_lopped_lime"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-FARMHOUSE-001",
+   "models": [
+    "farmhouse_three_part",
+    "farmhouse_three_part_roofoff"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-FARMSTEAD-001",
+   "models": [
+    "well_sweep",
+    "fence_wattle_5m"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-BARN-001",
+   "models": [
+    "barn_through",
+    "granary_log"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-FIELD-001",
+   "models": [
+    "strip_wheat_ripe",
+    "strip_fallow_grazed"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-PLOUGH-001",
+   "models": [
+    "plough_wheeled",
+    "team_ox_plough",
+    "yoke_withers"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-HORSE-001",
+   "models": [
+    "horse_mare"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-HARVEST-001",
+   "models": [
+    "sheaves",
+    "person_harvest",
+    "threshing_floor_props"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-MILL-001",
+   "models": [
+    "mill_house"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-CHURCH-001",
+   "models": [
+    "church_parish"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-POULTRY-001",
+   "models": [
+    "hen"
+   ]
+  },
+  {
+   "id": "medieval-batch1/MED-WOODLAND-001",
+   "models": [
+    "coppice_stool",
+    "hornbeam_pollard",
+    "oak_pollard",
+    "stumps_set"
+   ]
+  },
+  {
+   "id": "latene-batch1/LT-HAY-001",
+   "models": [
+    "meadow_tile",
+    "haycock"
+   ]
+  },
+  {
+   "id": "eba-batch1/LAND-002",
+   "models": [
+    "field_fallow_weedy",
+    "field_scrub",
+    "regrowth_saplings",
+    "pit_sinking"
+   ]
+  },
+  {
+   "id": "medieval-batch2/MED-PERSON-001",
+   "models": [
+    "person_med_a",
+    "person_med_b"
+   ]
+  },
+  {
+   "id": "medieval-batch2/MED-IRONKIT-001",
+   "models": [
+    "axe_felling",
+    "flail",
+    "knife_med"
+   ]
+  },
+  {
+   "id": "medieval-batch2/MED-HOUSEWARE-001",
+   "models": [
+    "barrel_small",
+    "cauldron_cast_tripod",
+    "bucket_coopered"
+   ]
+  },
+  {
+   "id": "medieval-batch2/MED-LOOM-001",
+   "models": [
+    "loom_vertical_twobeam",
+    "person_weave"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-HOUSE-001",
+   "models": [
+    "house_297x288",
+    "house_312x298",
+    "house_394x366"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-OVEN-001",
+   "models": [
+    "oven_stone_nw",
+    "oven_stone_ne_step",
+    "oven_fire_states",
+    "drying_rack",
+    "oven_clay_bread",
+    "person_oven"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-INTERIOR-001",
+   "models": [
+    "interior_bench_dressing",
+    "interior_floor",
+    "interior_props",
+    "interior_sunk_pot",
+    "interior_textile_corner"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-QUERN-001",
+   "models": [
+    "quern_rotary_slav",
+    "quern_floor_set",
+    "quern_worn",
+    "quern_broken",
+    "person_grind_floor"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-PIG-001",
+   "models": [
+    "pig_sow",
+    "pig_piglet",
+    "pig_young",
+    "pig_boar",
+    "acorn_ground",
+    "person_herd_pigs"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-HEN-001",
+   "models": [
+    "hen",
+    "cock",
+    "chick",
+    "hen_roost"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-FIELD-001",
+   "models": [
+    "rye_mature",
+    "spelt_mature",
+    "oats_mature",
+    "mixed_plot_mature",
+    "fallow_long_young"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-WOODLAND-001",
+   "models": [
+    "tree_pine_mature",
+    "tree_birch_mature",
+    "scrub_birch_hazel",
+    "tree_aspen_young",
+    "woodland_open_patch"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-HAMLET-001",
+   "models": [
+    "path_segments",
+    "refuse_hollow",
+    "spoil_heap_fresh",
+    "spoil_heap_weathered",
+    "stone_stack",
+    "woodpile_oven"
+   ]
+  },
+  {
+   "id": "slavic-batch1/SLAV-BUILD-001",
+   "models": [
+    "build_props",
+    "person_build_carry",
+    "person_build_dig",
+    "person_build_plank",
+    "person_build_post"
+   ]
+  },
+  {
+   "id": "slavic-batch2/SLAV-HOUSEWARE-001",
+   "models": [
+    "basket_wicker_set",
+    "bedding_hides",
+    "birchbark_box",
+    "bowl_wooden_set",
+    "bucket_stave",
+    "sack_grain",
+    "shelf_plank",
+    "trough_wooden_l"
+   ]
+  },
+  {
+   "id": "slavic-batch2/SLAV-PERSON-001",
+   "models": [
+    "person_slav_a",
+    "person_slav_b",
+    "person_slav_c",
+    "person_slav_d"
+   ]
+  },
+  {
+   "id": "slavic-batch2/SLAV-POTTERY-001",
+   "models": [
+    "pot_vase_l",
+    "pot_vase_m",
+    "pot_squat_s",
+    "pot_wide_s",
+    "pot_sunk_floor",
+    "cup_small",
+    "bowl_inturned",
+    "plate_flat",
+    "tray_roasting"
+   ]
+  },
+  {
+   "id": "slavic-batch2/SLAV-POTTERY-002",
+   "models": [
+    "person_potting",
+    "person_firing",
+    "potting_board",
+    "firing_hollow",
+    "drying_row",
+    "fired_pot",
+    "clay_lump_set"
+   ]
+  },
+  {
+   "id": "slavic-batch2/SLAV-IRONKIT-001",
+   "models": [
+    "adze_iron",
+    "awl_bone_handle",
+    "axe_shafthole",
+    "knife_convex",
+    "knife_small",
+    "pounder_stone",
+    "ring_wire_set",
+    "toolrack_slav",
+    "whetstone"
+   ]
+  },
+  {
+   "id": "roman-period-batch1/ROM-PIT-001",
+   "models": [
+    "pit_storage_s",
+    "pit_storage_l",
+    "loampit_small"
+   ]
+  },
+  {
+   "id": "middle-bronze-batch1/MBA-SETTLE-001",
+   "models": [
+    "pit_conical_open",
+    "pit_conical_sealed",
+    "pit_conical_emptied"
+   ]
+  },
+  {
+   "id": "economy-batch8/CHILDPLAY-001",
+   "models": [
+    "person_childplay",
+    "pebbles",
+    "toy_clay_animal",
+    "small_bundle"
+   ]
+  },
+  {
+   "id": "eneolithic-batch2/ENE-FIRING-001",
+   "models": [
+    "firing_props",
+    "oven_loaded",
+    "sherd_band_states",
+    "person_firing"
+   ]
+  },
+  {
+   "id": "eneolithic-batch2/ENE-INTERVAL-001",
+   "models": [
+    "ene_interval_longhouse_states",
+    "ene_interval_ditch_states",
+    "ene_interval_terrace_hollows"
+   ]
+  }
+ ]
 }

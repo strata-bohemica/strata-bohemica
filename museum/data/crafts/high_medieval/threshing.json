@@ -1,0 +1,109 @@
+{
+  "id": "threshing",
+  "schema": 2,
+  "name": {
+    "cs": "Mlácení obilí",
+    "en": "Threshing grain"
+  },
+  "skin": "MED-HARVEST-001/person_harvest",
+  "block": {
+    "enter": "thresh_flail_enter",
+    "cycle": [
+      [
+        "thresh_flail",
+        null
+      ]
+    ],
+    "exit": "thresh_flail_exit"
+  },
+  "props": [
+    {
+      "id": "floor",
+      "asset": "MED-HARVEST-001/threshing_floor_props",
+      "place": {
+        "at": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "sheaf",
+      "asset": "MED-HARVEST-001/sheaves",
+      "place": {
+        "on": "prop:floor",
+        "node": "straw_spread"
+      }
+    },
+    {
+      "id": "flail",
+      "asset": "MED-IRONKIT-001/flail",
+      "grip": "grip_R",
+      "held": [
+        {
+          "node": "flail_grip_R",
+          "clip": "thresh_flail_enter"
+        },
+        {
+          "node": "flail_grip_R",
+          "clip": "thresh_flail"
+        },
+        {
+          "node": "flail_grip_R",
+          "clip": "thresh_flail_exit"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Izotopová analýza kostí z Kutné Hory (14. století) neukazuje signál prosa; ve střední Evropě se proso opouští. Druhy obilí (žito, pšenice, oves, ječmen) opíráme o pozdější inventář z roku 1606, ne o tento rozbor.",
+          "en": "Isotope analysis of bones from Kutná Hora (14th century) shows no millet signal; millet was being abandoned in central Europe. The cereal species (rye, wheat, oats, barley) rest on a later 1606 inventory, not on this analysis."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Zakládací listina Březové Lhoty z roku 1320 ukládá robotu při žních; zrno a slepice byly součástí renty.",
+          "en": "The foundation charter of Březová Lhota (1320) imposes harvest labour; grain and hens were part of the rent."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Vlastní mlácení cepem nebo holí není pro českou vesnici kolem 1320 v přečtených pramenech doloženo; scéna ukazuje mlácení holí na udusané ploše jako rekonstrukci (R).",
+          "en": "Threshing itself, with a flail or a stick, is not attested for a Bohemian village around 1320 in the sources read; the scene shows beating with a stick on a trodden floor as a reconstruction (R)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Mlácení holí a vějení na podnosu jsou rekonstrukce; cep je známý středověký nástroj, ale v této scéně se neukazuje a pro vesnici kolem 1320 není v přečtených pramenech doložen. Zrno, plevy a sláma jsou hmotné zbytky, které se v archeobotanických souborech dochovávají.",
+      "en": "Beating with a stick and winnowing on a tray are reconstructions; the flail is a known medieval tool but is not shown in this scene and is not attested for a village around 1320 in the sources read. Grain, chaff and straw are the material remains that survive in archaeobotanical assemblages."
+    },
+    "unknown": [
+      {
+        "cs": "Jaké obilí se v této vsi pěstovalo a v jakém poměru.",
+        "en": "Which grain was grown in this village and in what proportion."
+      },
+      {
+        "cs": "Zda se mlátilo cepem, nebo holí.",
+        "en": "Whether threshing used a flail or a stick."
+      },
+      {
+        "cs": "Kdo mlátil a kde.",
+        "en": "Who threshed and where."
+      }
+    ],
+    "sources": [
+      "Drtikolová Kaupová et al. 2026, Archaeological and Anthropological Sciences 18:17, pp. 8, 10",
+      "Šulista–Preusz 2022, Březová Lhota 1320/1338, rp. 2–3",
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), p. 10"
+    ]
+  }
+}

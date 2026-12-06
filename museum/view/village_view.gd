@@ -5,6 +5,9 @@ const Catalogue = preload("res://museum/assets/catalogue.gd")
 const HomesteadView = preload("res://museum/view/homestead_view.gd")
 const BarrowView = preload("res://museum/view/barrow_view.gd")
 const TerrainView = preload("res://museum/view/terrain_view.gd")
+const PoseDriver = preload("res://museum/view/pose_driver.gd")
+const Animals = preload("res://museum/core/animals.gd")
+const Season = preload("res://museum/core/season.gd")
 const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
 
@@ -16,6 +19,10 @@ var empty_houses: Array[Node3D] = []
 var trees: Array[Node3D] = []
 var barrows: Array[Node3D] = []      # burial landscape, a memory layer (SB-079)
 var traces: Array[Node3D] = []       # decayed/overgrown LBA house states on abandoned platforms (SB-079)
+var people: Array = []              # optional villagers who are not a homestead worker (SB-099): child, elder, child at play
+var crop_patches: Array[Node3D] = [] # SLAV/ENE field patches: a crop model standing in its field (SB-144)
+var tree_entries: Array = []          # per tree: {"node", "kind", "surfaces": [{"mesh", "index", "base", "leaf"}]}
+var _tree_season := ""
 var house_roots: Dictionary = {}      # house id -> Node3D (every house, staffed or not)
 var house_boxes: Dictionary = {}      # house id -> AABB of the house model in the house frame
 
@@ -28,12 +35,28 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 	add_child(terrain_view)
 	terrain_view.build(terrain, village)
 	for tr in village.trees:
-		var tree := Catalogue.instantiate("VEG-001/%s" % tr.kind)
+		var tree_ref := str(tr.get("asset", "VEG-001/%s" % tr.kind))
+		var tree := Catalogue.instantiate(tree_ref)
 		tree.position = Vector3(tr.pos[0], terrain.height_at(tr.pos[0], tr.pos[1]), tr.pos[1])
 		tree.rotation.y = deg_to_rad(float(tr.yaw_deg))
 		tree.scale = Vector3.ONE * float(tr.scale)
 		add_child(tree)
 		trees.append(tree)
+		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
+	for crop in village.get("crop_patches", []):
+		var patch := Catalogue.instantiate(str(crop.asset))
+		patch.position = Vector3(float(crop.pos[0]), terrain.height_at(float(crop.pos[0]), float(crop.pos[1])), float(crop.pos[1]))
+		patch.rotation.y = deg_to_rad(float(crop.get("yaw_deg", 0.0)))
+		patch.scale = Vector3.ONE * float(crop.get("scale", 1.0))
+		add_child(patch)
+		crop_patches.append(patch)
+	for p in village.get("people", []):
+		var person := Catalogue.instantiate(str(p.asset))
+		person.position = Vector3(float(p.pos[0]), terrain.height_at(float(p.pos[0]), float(p.pos[1])), float(p.pos[1]))
+		person.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
+		person.scale = Vector3.ONE * float(p.get("scale", 1.0))
+		add_child(person)
+		people.append({"root": person, "driver": PoseDriver.new(person), "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))})
 	for b in village.get("barrows", []):
 		var barrow := BarrowView.new()
 		barrow.build(terrain, b)
@@ -52,7 +75,8 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		var lba := trace.find_child("State_LBAHouse", true, false)
 		if lba is Node3D:
 			lba.visible = false
-		trace.position = Vector3(float(p.pos[0]), terrain.height_at(float(p.pos[0]), float(p.pos[1])), float(p.pos[1]))
+		var trace_y := float(p.get("root_y", terrain.height_at(float(p.pos[0]), float(p.pos[1]))))
+		trace.position = Vector3(float(p.pos[0]), trace_y, float(p.pos[1]))
 		trace.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
 		trace.scale = Vector3.ONE
 		trace.visible = true
@@ -60,7 +84,8 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		traces.append(trace)
 	for h in village.houses:
 		var root := Node3D.new()
-		root.position = Vector3(h.pos[0], terrain.height_at(h.pos[0], h.pos[1]), h.pos[1])
+		var root_y := float(h.get("root_y", terrain.height_at(h.pos[0], h.pos[1])))
+		root.position = Vector3(h.pos[0], root_y, h.pos[1])
 		root.rotation.y = deg_to_rad(float(h.yaw_deg))
 		add_child(root)
 		house_roots[int(h.id)] = root
@@ -92,12 +117,55 @@ static func _model_box(node: Node3D, root: Node3D) -> AABB:
 		first = false
 	return box
 
-func apply(t: float, night: float, cutaway: bool) -> void:
+func apply(t: float, night: float, cutaway: bool, season: float = 1.0) -> void:
 	for id in homesteads:
 		var info: Dictionary = homesteads[id]
+		info.view.season = season
 		info.view.apply(info.schedule.state_at(t), night, cutaway, t)
+	for p in people:
+		var pose: Dictionary = Animals.pose_at(p.def, t, p.lengths)
+		p.driver.apply(pose.clip, float(pose.clip_time))
 	for house in empty_houses:
 		house.visible = not cutaway
+
+## The surfaces of a tree that carry leaves (the material names come from the VEG-001 asset).
+func _leaf_surfaces(node: Node3D) -> Array:
+	var out: Array = []
+	for mi in node.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (mi as MeshInstance3D).mesh
+		if mesh == null:
+			continue
+		for i in mesh.get_surface_count():
+			var mat: Material = (mi as MeshInstance3D).get_active_material(i)
+			var name_ := str(mat.resource_name).to_lower() if mat != null else ""
+			out.append({"mesh": mi, "index": i, "base": mat, "leaf": name_.contains("leaf") or name_.contains("foliage")})
+	return out
+
+## The season on screen: leaves change colour and density, winter is bare. Only surface overrides are set, so the
+## weather's sway (the node transform) and the day's cycles are untouched.
+func apply_season(season_id: String, year_phase: float, snow: float) -> void:
+	if terrain_view != null:
+		terrain_view.apply_season(season_id, year_phase, snow)
+	if season_id == _tree_season:
+		return
+	_tree_season = season_id
+	for entry in tree_entries:
+		var tint := Season.foliage_tint(season_id, str(entry.kind))
+		var density := Season.foliage_density(season_id, str(entry.kind))
+		for s in entry.surfaces:
+			if not bool(s.leaf):
+				continue
+			var mi: MeshInstance3D = s.mesh
+			var base: Material = s.base
+			if base == null:
+				continue
+			var mat: StandardMaterial3D = base.duplicate()
+			var c: Color = mat.albedo_color
+			mat.albedo_color = Color(c.r * tint.r, c.g * tint.g, c.b * tint.b, c.a * density)
+			if density < 0.999 or c.a < 0.999:
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			# at full density keep the asset's own mode (the leaf cards use alpha cut-out, not plain alpha)
+			mi.set_surface_override_material(int(s.index), mat)
 
 ## Show or hide this epoch's terrain and trees. During a transition the incoming epoch keeps them hidden so the two
 ## landscapes do not overlap (the ground they share is already on screen); the returning/cleared cover itself is SB-079.
@@ -106,6 +174,8 @@ func set_landscape_visible(on: bool) -> void:
 		terrain_view.visible = on
 	for tree in trees:
 		tree.visible = on
+	for patch in crop_patches:
+		patch.visible = on
 	for barrow in barrows:
 		barrow.visible = on
 	for trace in traces:

@@ -1,0 +1,82 @@
+{
+  "id": "weaving",
+  "schema": 2,
+  "name": {
+    "cs": "Tkaní",
+    "en": "Weaving"
+  },
+  "skin": "MED-LOOM-001/person_weave",
+  "block": {
+    "enter": "weave_vertical_enter",
+    "cycle": [
+      [
+        "weave_vertical",
+        null
+      ]
+    ],
+    "exit": "weave_vertical_exit"
+  },
+  "props": [
+    {
+      "id": "loom",
+      "asset": "MED-LOOM-001/loom_vertical_twobeam",
+      "place": {
+        "at": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Vodorovný stav je doložen v Semonicích na počátku 14. století; našly se železné rozpínky. Je to nejstarší doklad v Čechách.",
+          "en": "A horizontal loom is attested at Semonice in the early 14th century; iron tensioners were found. It is the earliest evidence in Bohemia."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Žádný středověký obraz tkalcovského stavu z Čech není; podobu stavu známe jen z nálezů a nepřímých dokladů.",
+          "en": "No medieval image of a Bohemian loom survives; the form is known only from finds and indirect evidence."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Svislý stav v domácnosti předpokládá Březinová 2007; její práci jsme četli jen přes recenzi, proto je tvrzení označeno jako neověřené.",
+          "en": "A vertical loom in the household is assumed by Březinová 2007; her work was read only through a review, so the claim is marked unverified."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Scéna ukazuje svislý stav jako výchozí (R); vodorovný stav je volitelná varianta. Tkaní útku a přirážení jsou z importované sady MED-LOOM-001 (svislý dvounosný stav).",
+      "en": "The scene shows the vertical loom as the default (R); the horizontal loom is an optional variant. Passing the weft and beating it come from the imported MED-LOOM-001 set (the vertical two-beam loom)."
+    },
+    "unknown": [
+      {
+        "cs": "Jaký stav stál v tomto domě.",
+        "en": "Which loom stood in this house."
+      },
+      {
+        "cs": "Šířka a délka tkaniny.",
+        "en": "The width and length of the cloth."
+      },
+      {
+        "cs": "Kdo tkal a zda se tkalo na prodej.",
+        "en": "Who wove and whether cloth was made for sale."
+      }
+    ],
+    "sources": [
+      "Brych 2009, Archeologické rozhledy 61, pp. 673–675, 677, 681",
+      "Blažková-Dubská 2008, Archeologické rozhledy 60, pp. 164–165 (review; unverified)",
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), p. 10"
+    ]
+  }
+}

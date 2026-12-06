@@ -34,7 +34,7 @@ const ACTIVITY := {
 		"props": ["ENE-WORKSHOP-001/stone_spot_working", "ENE-TOOLKIT-001/axe_spilite_hafted", "ENE-TOOLKIT-001/whetstone_sandstone"],
 	},
 	"herd": {
-		"skin": "ENE-HERD-001/person_herd", "clip": "count_through_loop", "contact_m": 0.020,
+		"skin": "ENE-HERD-001/person_herd", "clip": "count_through", "contact_m": 0.020,
 		"contact_src": "ENE-HERD-001 CHECKS: count_through soles 20 mm above y = 0",
 		"props": ["ENE-HERD-001/pigpen_hurdle", "ENE-HERD-001/herd_props"],
 	},

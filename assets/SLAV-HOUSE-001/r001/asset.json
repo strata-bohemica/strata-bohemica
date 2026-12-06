@@ -1,0 +1,1771 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-HOUSE-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-HOUSE-001.md (Early Slavic batch 1 proposal, not a frozen pack); contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, kit spec 2.0",
+ "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the Opus 5.5 modeller) for the Bronze Bohemia project",
+ "actual_agent_model": "Opus 5.5 as stated by the dispatching harness (not independently verifiable by the agent)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, Khronos glTF exporter/importer, re-import and contact checks)",
+  "Godot 4.5.1-stable official (headless import + load check; windowed GPU captures, gl_compatibility / opengl3, Apple M1 Pro)",
+  "Python 3 + NumPy + Pillow (atlas, independent GLB parser, preview quantisation)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "orientation": "+Z = south (front, door gable), +X = east; pit edges on the cardinal axes; oven corner NW (-X, -Z); ridge N-S",
+ "origin": "centre of the pit footprint at original ground level (y = 0); pit floor y = -0.60",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": {
+  "pit_footprints_E": {
+   "house_312x298": {
+    "x": 3.12,
+    "z": 2.98,
+    "source": "SLAV-S2 pp. 339, 341 (Skramniky house 6; 0.26 m deep as preserved)"
+   },
+   "house_394x366": {
+    "x": 3.94,
+    "z": 3.66,
+    "source": "SLAV-S3 p. 373 (Kolin-Stitary house 520; 0.22 m deep as preserved)"
+   },
+   "house_297x288": {
+    "x": 2.97,
+    "z": 2.88,
+    "source": "SLAV-S3 p. 374 (Kolin-Stitary house 640; 0.48 m deep as preserved)"
+   }
+  },
+  "heights": null,
+  "note": "Only the pit footprints are measured (E). Pit depth 0.60, every height, roof, wall, bench, ramp and door dimension is R."
+ },
+ "models": [
+  {
+   "file": "models/house_297x288.glb",
+   "state": "full (default gabled roof)",
+   "sha256": "671ab76d9d63b825a8c0e8330e99e0c1809794fd955720d760b0052be7f20a1a",
+   "bytes": 514020,
+   "triangles": 2398,
+   "triangle_budget": 3200,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 2398,
+    "blender_reimport": 2398,
+    "godot_import_get_faces": 2398
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Bench",
+    "Door",
+    "Floor",
+    "Gables",
+    "Pit",
+    "PitWalls_planks",
+    "Post_main",
+    "Post_second",
+    "Posts_corner",
+    "Posts_side",
+    "Rafters",
+    "Ramp",
+    "Ridge",
+    "Roof",
+    "Sills"
+   ],
+   "visible_mesh_instances_in_godot": 15,
+   "export_bounds_m": {
+    "width": 5.5261,
+    "height": 3.21,
+    "depth": 6.5507,
+    "min": [
+     -2.8833,
+     -0.65,
+     -3.4996
+    ],
+    "max": [
+     2.6428,
+     2.56,
+     3.0511
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_297x288",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bench_1": {
+     "position_m": [
+      -0.475,
+      0.1,
+      -1.89
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "bench top (y +0.10), centre of a 1.8 x 0.9 m sleeping place (SLEEP-001); anchor +Z (yaw 90) points along the body to the head end (east)"
+    },
+    "bench_2": {
+     "position_m": [
+      0.975,
+      0.1,
+      -1.89
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top (y +0.10), east end, storage pots"
+    },
+    "entry": {
+     "position_m": [
+      0.5,
+      0.012,
+      2.23
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "outside the south door on the apron (ground level +0.012); +Z of the anchor faces north into the door"
+    },
+    "entry_inside": {
+     "position_m": [
+      0.5,
+      -0.6,
+      0.28
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor (y -0.60) 0.22 m north of the foot of the ramp; faces north"
+    },
+    "interior_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor centre (y -0.60)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.15,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "oven_corner": {
+     "position_m": [
+      -1.445,
+      -0.6,
+      -1.4
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, NW inner corner of the plank lining = origin for SLAV-OVEN-001; anchor +Z = oven mouth direction (south); NW corner post set behind the lining, front board of the bench stops 1.25 m from the corner"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.0525,
+      1.285,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      1.6573,
+      1.48
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.185,
+      -0.6,
+      -0.98
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_2": {
+     "position_m": [
+      1.185,
+      -0.6,
+      -0.168
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_3": {
+     "position_m": [
+      1.185,
+      -0.6,
+      0.448
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "work_spot_1": {
+     "position_m": [
+      0.5491,
+      -0.6,
+      -0.63
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    },
+    "work_spot_2": {
+     "position_m": [
+      0.5491,
+      -0.6,
+      0.168
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "pit_footprint": "Kolin-Stitary house 640: 2.97 x 2.88 m (SLAV-S3 p. 374) - E",
+   "geometry_facts_R": {
+    "pit_floor_y": -0.6,
+    "ridge_top_y": 2.55,
+    "roof_pitch_deg": 49.33,
+    "eave_outer_x": 2.105,
+    "second_post_z": -2.34,
+    "main_post_z": 1.3,
+    "door_x": [
+     0.15,
+     0.85
+    ],
+    "door_head_y": 1.0524,
+    "smoke_gap_from_y": 1.4473,
+    "bench": {
+     "x": [
+      -1.475,
+      1.475
+     ],
+     "z": [
+      -2.36,
+      -1.44
+     ],
+     "top_y": 0.1
+    },
+    "ramp_treads_y": [
+     0.0,
+     -0.2,
+     -0.4
+    ],
+    "ramp_step_edges_from_south_edge_m": [
+     0.28,
+     0.61,
+     0.94
+    ],
+    "apron_top_y": 0.012,
+    "terrain_cut_rect_xz": [
+     [
+      -1.485,
+      -1.44
+     ],
+     [
+      1.485,
+      1.44
+     ]
+    ],
+    "apron_outline_bbox_xz": [
+     [
+      -2.8833,
+      -3.4996
+     ],
+     [
+      2.6428,
+      3.0511
+     ]
+    ],
+    "rafter_pairs": 7
+   }
+  },
+  {
+   "file": "models/house_297x288_roofoff.glb",
+   "state": "roof_off (no Roof/Rafters/Gables)",
+   "sha256": "d010f1d9ab542f4aaee73e0bde2566e6cf29585d6a79e1f310eb98c9f828a012",
+   "bytes": 423596,
+   "triangles": 1122,
+   "triangle_budget": 2200,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 1122,
+    "blender_reimport": 1122,
+    "godot_import_get_faces": 1122
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Bench",
+    "Door",
+    "Floor",
+    "Pit",
+    "PitWalls_planks",
+    "Post_main",
+    "Post_second",
+    "Posts_corner",
+    "Posts_side",
+    "Ramp",
+    "Ridge",
+    "Sills"
+   ],
+   "visible_mesh_instances_in_godot": 12,
+   "export_bounds_m": {
+    "width": 5.5261,
+    "height": 2.6288,
+    "depth": 6.5507,
+    "min": [
+     -2.8833,
+     -0.65,
+     -3.4996
+    ],
+    "max": [
+     2.6428,
+     1.9788,
+     3.0511
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_297x288_roofoff",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bench_1": {
+     "position_m": [
+      -0.475,
+      0.1,
+      -1.89
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "bench top (y +0.10), centre of a 1.8 x 0.9 m sleeping place (SLEEP-001); anchor +Z (yaw 90) points along the body to the head end (east)"
+    },
+    "bench_2": {
+     "position_m": [
+      0.975,
+      0.1,
+      -1.89
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top (y +0.10), east end, storage pots"
+    },
+    "entry": {
+     "position_m": [
+      0.5,
+      0.012,
+      2.23
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "outside the south door on the apron (ground level +0.012); +Z of the anchor faces north into the door"
+    },
+    "entry_inside": {
+     "position_m": [
+      0.5,
+      -0.6,
+      0.28
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor (y -0.60) 0.22 m north of the foot of the ramp; faces north"
+    },
+    "interior_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor centre (y -0.60)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.15,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "oven_corner": {
+     "position_m": [
+      -1.445,
+      -0.6,
+      -1.4
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, NW inner corner of the plank lining = origin for SLAV-OVEN-001; anchor +Z = oven mouth direction (south); NW corner post set behind the lining, front board of the bench stops 1.25 m from the corner"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.0525,
+      1.285,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      1.6573,
+      1.48
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.185,
+      -0.6,
+      -0.98
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_2": {
+     "position_m": [
+      1.185,
+      -0.6,
+      -0.168
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_3": {
+     "position_m": [
+      1.185,
+      -0.6,
+      0.448
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "work_spot_1": {
+     "position_m": [
+      0.5491,
+      -0.6,
+      -0.63
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    },
+    "work_spot_2": {
+     "position_m": [
+      0.5491,
+      -0.6,
+      0.168
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "pit_footprint": "Kolin-Stitary house 640: 2.97 x 2.88 m (SLAV-S3 p. 374) - E",
+   "geometry_facts_R": {
+    "pit_floor_y": -0.6,
+    "ridge_top_y": 2.55,
+    "roof_pitch_deg": 49.33,
+    "eave_outer_x": 2.105,
+    "second_post_z": -2.34,
+    "main_post_z": 1.3,
+    "door_x": [
+     0.15,
+     0.85
+    ],
+    "door_head_y": 1.0524,
+    "smoke_gap_from_y": 1.4473,
+    "bench": {
+     "x": [
+      -1.475,
+      1.475
+     ],
+     "z": [
+      -2.36,
+      -1.44
+     ],
+     "top_y": 0.1
+    },
+    "ramp_treads_y": [
+     0.0,
+     -0.2,
+     -0.4
+    ],
+    "ramp_step_edges_from_south_edge_m": [
+     0.28,
+     0.61,
+     0.94
+    ],
+    "apron_top_y": 0.012,
+    "terrain_cut_rect_xz": [
+     [
+      -1.485,
+      -1.44
+     ],
+     [
+      1.485,
+      1.44
+     ]
+    ],
+    "apron_outline_bbox_xz": [
+     [
+      -2.8833,
+      -3.4996
+     ],
+     [
+      2.6428,
+      3.0511
+     ]
+    ],
+    "rafter_pairs": 7
+   }
+  },
+  {
+   "file": "models/house_312x298.glb",
+   "state": "full (default gabled roof)",
+   "sha256": "82dd9b4464756ce61ca479f56f0aeca0dbd8bf8e057504b8c1e97a50a398136a",
+   "bytes": 514996,
+   "triangles": 2414,
+   "triangle_budget": 3200,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 2414,
+    "blender_reimport": 2414,
+    "godot_import_get_faces": 2414
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Bench",
+    "Door",
+    "Floor",
+    "Gables",
+    "Pit",
+    "PitWalls_planks",
+    "Post_main",
+    "Post_second",
+    "Posts_corner",
+    "Rafters",
+    "Ramp",
+    "Ridge",
+    "Roof",
+    "Sills"
+   ],
+   "visible_mesh_instances_in_godot": 14,
+   "export_bounds_m": {
+    "width": 5.5813,
+    "height": 3.26,
+    "depth": 6.4711,
+    "min": [
+     -2.7918,
+     -0.65,
+     -3.3593
+    ],
+    "max": [
+     2.7895,
+     2.61,
+     3.1118
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_312x298",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bench_1": {
+     "position_m": [
+      -0.55,
+      0.1,
+      -1.94
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "bench top (y +0.10), centre of a 1.8 x 0.9 m sleeping place (SLEEP-001); anchor +Z (yaw 90) points along the body to the head end (east)"
+    },
+    "bench_2": {
+     "position_m": [
+      1.05,
+      0.1,
+      -1.94
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top (y +0.10), east end, storage pots"
+    },
+    "entry": {
+     "position_m": [
+      0.5,
+      0.012,
+      2.28
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "outside the south door on the apron (ground level +0.012); +Z of the anchor faces north into the door"
+    },
+    "entry_inside": {
+     "position_m": [
+      0.5,
+      -0.6,
+      0.33
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor (y -0.60) 0.22 m north of the foot of the ramp; faces north"
+    },
+    "interior_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor centre (y -0.60)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.2,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "oven_corner": {
+     "position_m": [
+      -1.52,
+      -0.6,
+      -1.45
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, NW inner corner of the plank lining = origin for SLAV-OVEN-001; anchor +Z = oven mouth direction (south); NW corner post set behind the lining, front board of the bench stops 1.25 m from the corner"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.09,
+      1.31,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      1.7111,
+      1.53
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.26,
+      -0.6,
+      -1.03
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_2": {
+     "position_m": [
+      1.26,
+      -0.6,
+      -0.174
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_3": {
+     "position_m": [
+      1.26,
+      -0.6,
+      0.464
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "work_spot_1": {
+     "position_m": [
+      0.5776,
+      -0.6,
+      -0.6525
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    },
+    "work_spot_2": {
+     "position_m": [
+      0.5776,
+      -0.6,
+      0.174
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "pit_footprint": "Skramniky house 6: 3.12 x 2.98 m (SLAV-S2 pp. 339, 341) - E",
+   "geometry_facts_R": {
+    "pit_floor_y": -0.6,
+    "ridge_top_y": 2.6,
+    "roof_pitch_deg": 48.91,
+    "eave_outer_x": 2.18,
+    "second_post_z": -2.39,
+    "main_post_z": 1.35,
+    "door_x": [
+     0.15,
+     0.85
+    ],
+    "door_head_y": 1.1201,
+    "smoke_gap_from_y": 1.5011,
+    "bench": {
+     "x": [
+      -1.55,
+      1.55
+     ],
+     "z": [
+      -2.41,
+      -1.49
+     ],
+     "top_y": 0.1
+    },
+    "ramp_treads_y": [
+     0.0,
+     -0.2,
+     -0.4
+    ],
+    "ramp_step_edges_from_south_edge_m": [
+     0.28,
+     0.61,
+     0.94
+    ],
+    "apron_top_y": 0.012,
+    "terrain_cut_rect_xz": [
+     [
+      -1.56,
+      -1.49
+     ],
+     [
+      1.56,
+      1.49
+     ]
+    ],
+    "apron_outline_bbox_xz": [
+     [
+      -2.7918,
+      -3.3593
+     ],
+     [
+      2.7895,
+      3.1118
+     ]
+    ],
+    "rafter_pairs": 7
+   }
+  },
+  {
+   "file": "models/house_312x298_roofoff.glb",
+   "state": "roof_off (no Roof/Rafters/Gables)",
+   "sha256": "21a225c3637a83fae0d2490a2357900ed72d2c2f42ee26d9c7c68f8e4726a8d7",
+   "bytes": 423732,
+   "triangles": 1126,
+   "triangle_budget": 2200,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 1126,
+    "blender_reimport": 1126,
+    "godot_import_get_faces": 1126
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Bench",
+    "Door",
+    "Floor",
+    "Pit",
+    "PitWalls_planks",
+    "Post_main",
+    "Post_second",
+    "Posts_corner",
+    "Ramp",
+    "Ridge",
+    "Sills"
+   ],
+   "visible_mesh_instances_in_godot": 11,
+   "export_bounds_m": {
+    "width": 5.5813,
+    "height": 2.6826,
+    "depth": 6.4711,
+    "min": [
+     -2.7918,
+     -0.65,
+     -3.3593
+    ],
+    "max": [
+     2.7895,
+     2.0326,
+     3.1118
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_312x298_roofoff",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bench_1": {
+     "position_m": [
+      -0.55,
+      0.1,
+      -1.94
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "bench top (y +0.10), centre of a 1.8 x 0.9 m sleeping place (SLEEP-001); anchor +Z (yaw 90) points along the body to the head end (east)"
+    },
+    "bench_2": {
+     "position_m": [
+      1.05,
+      0.1,
+      -1.94
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top (y +0.10), east end, storage pots"
+    },
+    "entry": {
+     "position_m": [
+      0.5,
+      0.012,
+      2.28
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "outside the south door on the apron (ground level +0.012); +Z of the anchor faces north into the door"
+    },
+    "entry_inside": {
+     "position_m": [
+      0.5,
+      -0.6,
+      0.33
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor (y -0.60) 0.22 m north of the foot of the ramp; faces north"
+    },
+    "interior_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor centre (y -0.60)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.2,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "oven_corner": {
+     "position_m": [
+      -1.52,
+      -0.6,
+      -1.45
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, NW inner corner of the plank lining = origin for SLAV-OVEN-001; anchor +Z = oven mouth direction (south); NW corner post set behind the lining, front board of the bench stops 1.25 m from the corner"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.09,
+      1.31,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      1.7111,
+      1.53
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.26,
+      -0.6,
+      -1.03
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_2": {
+     "position_m": [
+      1.26,
+      -0.6,
+      -0.174
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_3": {
+     "position_m": [
+      1.26,
+      -0.6,
+      0.464
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "work_spot_1": {
+     "position_m": [
+      0.5776,
+      -0.6,
+      -0.6525
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    },
+    "work_spot_2": {
+     "position_m": [
+      0.5776,
+      -0.6,
+      0.174
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "pit_footprint": "Skramniky house 6: 3.12 x 2.98 m (SLAV-S2 pp. 339, 341) - E",
+   "geometry_facts_R": {
+    "pit_floor_y": -0.6,
+    "ridge_top_y": 2.6,
+    "roof_pitch_deg": 48.91,
+    "eave_outer_x": 2.18,
+    "second_post_z": -2.39,
+    "main_post_z": 1.35,
+    "door_x": [
+     0.15,
+     0.85
+    ],
+    "door_head_y": 1.1201,
+    "smoke_gap_from_y": 1.5011,
+    "bench": {
+     "x": [
+      -1.55,
+      1.55
+     ],
+     "z": [
+      -2.41,
+      -1.49
+     ],
+     "top_y": 0.1
+    },
+    "ramp_treads_y": [
+     0.0,
+     -0.2,
+     -0.4
+    ],
+    "ramp_step_edges_from_south_edge_m": [
+     0.28,
+     0.61,
+     0.94
+    ],
+    "apron_top_y": 0.012,
+    "terrain_cut_rect_xz": [
+     [
+      -1.56,
+      -1.49
+     ],
+     [
+      1.56,
+      1.49
+     ]
+    ],
+    "apron_outline_bbox_xz": [
+     [
+      -2.7918,
+      -3.3593
+     ],
+     [
+      2.7895,
+      3.1118
+     ]
+    ],
+    "rafter_pairs": 7
+   }
+  },
+  {
+   "file": "models/house_394x366.glb",
+   "state": "full (default gabled roof)",
+   "sha256": "62da294ddbb68988132e2a9b4a2720e5325e861f43c95fbc4212320c9c1e233f",
+   "bytes": 531972,
+   "triangles": 2658,
+   "triangle_budget": 3600,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 2658,
+    "blender_reimport": 2658,
+    "godot_import_get_faces": 2658
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Bench",
+    "Door",
+    "Floor",
+    "Gables",
+    "Pit",
+    "PitWalls_planks",
+    "Post_main",
+    "Post_second",
+    "Posts_corner",
+    "Rafters",
+    "Ramp",
+    "Ridge",
+    "Roof",
+    "Sills"
+   ],
+   "visible_mesh_instances_in_godot": 14,
+   "export_bounds_m": {
+    "width": 6.5798,
+    "height": 3.56,
+    "depth": 7.2547,
+    "min": [
+     -3.3765,
+     -0.65,
+     -3.738
+    ],
+    "max": [
+     3.2033,
+     2.91,
+     3.5167
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_394x366",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bench_1": {
+     "position_m": [
+      -0.55,
+      0.1,
+      -2.28
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "bench top (y +0.10), centre of a 1.8 x 0.9 m sleeping place (SLEEP-001); anchor +Z (yaw 90) points along the body to the head end (east)"
+    },
+    "bench_2": {
+     "position_m": [
+      1.05,
+      0.1,
+      -2.28
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top (y +0.10), east end, storage pots"
+    },
+    "entry": {
+     "position_m": [
+      0.5,
+      0.012,
+      2.62
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "outside the south door on the apron (ground level +0.012); +Z of the anchor faces north into the door"
+    },
+    "entry_inside": {
+     "position_m": [
+      0.5,
+      -0.6,
+      0.67
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor (y -0.60) 0.22 m north of the foot of the ramp; faces north"
+    },
+    "interior_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor centre (y -0.60)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.5,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "oven_corner": {
+     "position_m": [
+      -1.93,
+      -0.6,
+      -1.79
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, NW inner corner of the plank lining = origin for SLAV-OVEN-001; anchor +Z = oven mouth direction (south); NW corner post set behind the lining, front board of the bench stops 1.25 m from the corner"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.295,
+      1.46,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      2.0256,
+      1.87
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.67,
+      -0.6,
+      -1.37
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_2": {
+     "position_m": [
+      1.67,
+      -0.6,
+      -0.2148
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_3": {
+     "position_m": [
+      1.67,
+      -0.6,
+      0.5728
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "work_spot_1": {
+     "position_m": [
+      0.7334,
+      -0.6,
+      -0.8055
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    },
+    "work_spot_2": {
+     "position_m": [
+      0.7334,
+      -0.6,
+      0.2148
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "pit_footprint": "Kolin-Stitary house 520: 3.94 x 3.66 m (SLAV-S3 p. 373) - E",
+   "geometry_facts_R": {
+    "pit_floor_y": -0.6,
+    "ridge_top_y": 2.9,
+    "roof_pitch_deg": 47.23,
+    "eave_outer_x": 2.59,
+    "second_post_z": -2.73,
+    "main_post_z": 1.69,
+    "door_x": [
+     0.15,
+     0.85
+    ],
+    "door_head_y": 1.3,
+    "smoke_gap_from_y": 1.8156,
+    "bench": {
+     "x": [
+      -1.55,
+      1.55
+     ],
+     "z": [
+      -2.75,
+      -1.83
+     ],
+     "top_y": 0.1
+    },
+    "ramp_treads_y": [
+     0.0,
+     -0.2,
+     -0.4
+    ],
+    "ramp_step_edges_from_south_edge_m": [
+     0.28,
+     0.61,
+     0.94
+    ],
+    "apron_top_y": 0.012,
+    "terrain_cut_rect_xz": [
+     [
+      -1.97,
+      -1.83
+     ],
+     [
+      1.97,
+      1.83
+     ]
+    ],
+    "apron_outline_bbox_xz": [
+     [
+      -3.3765,
+      -3.738
+     ],
+     [
+      3.2033,
+      3.5167
+     ]
+    ],
+    "rafter_pairs": 8
+   }
+  },
+  {
+   "file": "models/house_394x366_roofoff.glb",
+   "state": "roof_off (no Roof/Rafters/Gables)",
+   "sha256": "455d762d032194b301082ea21c39c0424e19a30ce8fe4bd0cfd082e334e7e35c",
+   "bytes": 433524,
+   "triangles": 1266,
+   "triangle_budget": 2200,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 1266,
+    "blender_reimport": 1266,
+    "godot_import_get_faces": 1266
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Bench",
+    "Door",
+    "Floor",
+    "Pit",
+    "PitWalls_planks",
+    "Post_main",
+    "Post_second",
+    "Posts_corner",
+    "Ramp",
+    "Ridge",
+    "Sills"
+   ],
+   "visible_mesh_instances_in_godot": 11,
+   "export_bounds_m": {
+    "width": 6.5798,
+    "height": 2.997,
+    "depth": 7.2547,
+    "min": [
+     -3.3765,
+     -0.65,
+     -3.738
+    ],
+    "max": [
+     3.2033,
+     2.347,
+     3.5167
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_394x366_roofoff",
+    "transform_identity": true
+   },
+   "anchors": {
+    "bench_1": {
+     "position_m": [
+      -0.55,
+      0.1,
+      -2.28
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "bench top (y +0.10), centre of a 1.8 x 0.9 m sleeping place (SLEEP-001); anchor +Z (yaw 90) points along the body to the head end (east)"
+    },
+    "bench_2": {
+     "position_m": [
+      1.05,
+      0.1,
+      -2.28
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "bench top (y +0.10), east end, storage pots"
+    },
+    "entry": {
+     "position_m": [
+      0.5,
+      0.012,
+      2.62
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "outside the south door on the apron (ground level +0.012); +Z of the anchor faces north into the door"
+    },
+    "entry_inside": {
+     "position_m": [
+      0.5,
+      -0.6,
+      0.67
+     ],
+     "yaw_deg": -180.0,
+     "purpose": "pit floor (y -0.60) 0.22 m north of the foot of the ramp; faces north"
+    },
+    "interior_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor centre (y -0.60)"
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.5,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "oven_corner": {
+     "position_m": [
+      -1.93,
+      -0.6,
+      -1.79
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "pit floor, NW inner corner of the plank lining = origin for SLAV-OVEN-001; anchor +Z = oven mouth direction (south); NW corner post set behind the lining, front board of the bench stops 1.25 m from the corner"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.295,
+      1.46,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      2.0256,
+      1.87
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    },
+    "store_spot_1": {
+     "position_m": [
+      1.67,
+      -0.6,
+      -1.37
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_2": {
+     "position_m": [
+      1.67,
+      -0.6,
+      -0.2148
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "store_spot_3": {
+     "position_m": [
+      1.67,
+      -0.6,
+      0.5728
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor along the east wall"
+    },
+    "work_spot_1": {
+     "position_m": [
+      0.7334,
+      -0.6,
+      -0.8055
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    },
+    "work_spot_2": {
+     "position_m": [
+      0.7334,
+      -0.6,
+      0.2148
+     ],
+     "yaw_deg": -90.0,
+     "purpose": "pit floor, east half, faces west (batch2 textile work)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "pit_footprint": "Kolin-Stitary house 520: 3.94 x 3.66 m (SLAV-S3 p. 373) - E",
+   "geometry_facts_R": {
+    "pit_floor_y": -0.6,
+    "ridge_top_y": 2.9,
+    "roof_pitch_deg": 47.23,
+    "eave_outer_x": 2.59,
+    "second_post_z": -2.73,
+    "main_post_z": 1.69,
+    "door_x": [
+     0.15,
+     0.85
+    ],
+    "door_head_y": 1.3,
+    "smoke_gap_from_y": 1.8156,
+    "bench": {
+     "x": [
+      -1.55,
+      1.55
+     ],
+     "z": [
+      -2.75,
+      -1.83
+     ],
+     "top_y": 0.1
+    },
+    "ramp_treads_y": [
+     0.0,
+     -0.2,
+     -0.4
+    ],
+    "ramp_step_edges_from_south_edge_m": [
+     0.28,
+     0.61,
+     0.94
+    ],
+    "apron_top_y": 0.012,
+    "terrain_cut_rect_xz": [
+     [
+      -1.97,
+      -1.83
+     ],
+     [
+      1.97,
+      1.83
+     ]
+    ],
+    "apron_outline_bbox_xz": [
+     [
+      -3.3765,
+      -3.738
+     ],
+     [
+      3.2033,
+      3.5167
+     ]
+    ],
+    "rafter_pairs": 8
+   }
+  },
+  {
+   "file": "models/house_roof_variant_ground.glb",
+   "state": "roof module - museum alternative (Brezno-type roof to the ground), for house_312x298_roofoff",
+   "sha256": "87056bd06451f8e16627e12bae6aa6937ca85bcb2769aa5a54ff976d32d19e1f",
+   "bytes": 373792,
+   "triangles": 532,
+   "triangle_budget": 1500,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 532,
+    "blender_reimport": 532,
+    "godot_import_get_faces": 532
+   },
+   "materials": 1,
+   "material_names": [
+    "SLAV_HOUSE_atlas"
+   ],
+   "textures": [
+    {
+     "name": "atlas_slav_house",
+     "mime": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": [
+    "Rafters_ground",
+    "Roof_ground"
+   ],
+   "visible_mesh_instances_in_godot": 2,
+   "export_bounds_m": {
+    "width": 4.4999,
+    "height": 2.7677,
+    "depth": 6.7593,
+    "min": [
+     -2.25,
+     -0.1577,
+     -3.8796
+    ],
+    "max": [
+     2.25,
+     2.61,
+     2.8796
+    ],
+    "note": "all mesh geometry incl. the ground apron and parts below ground (pit floor -0.60, posts to -0.65)"
+   },
+   "root": {
+    "name": "SLAV_HOUSE_roof_variant_ground",
+    "transform_identity": true
+   },
+   "anchors": {
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      3.2,
+      -0.5
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "0.6 m above the ridge, roof centre"
+    },
+    "roof_repair_point": {
+     "position_m": [
+      1.09,
+      1.31,
+      -0.5
+     ],
+     "yaw_deg": 90.0,
+     "purpose": "on the outer thatch surface, middle of the east slope; +Z faces east (outward)"
+    },
+    "smoke_vent": {
+     "position_m": [
+      0.0,
+      2.125,
+      1.85
+     ],
+     "yaw_deg": 0.0,
+     "purpose": "centre of the smoke gap under the ridge in the south gable"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "geometry_facts_R": {
+    "ridge_top_y": 2.6,
+    "hip_pitch_deg": 64,
+    "side_pitch_deg": 48.91,
+    "smoke_gablets_from_y": 1.95,
+    "hip_run_m": 0.9511,
+    "door_opening_x": [
+     0.15,
+     0.85
+    ],
+    "door_opening_head_y": 1.25,
+    "use_with": "models/house_312x298_roofoff.glb"
+   }
+  }
+ ],
+ "budgets": {
+  "per_model": {
+   "models/house_297x288.glb": [
+    2398,
+    3200
+   ],
+   "models/house_297x288_roofoff.glb": [
+    1122,
+    2200
+   ],
+   "models/house_312x298.glb": [
+    2414,
+    3200
+   ],
+   "models/house_312x298_roofoff.glb": [
+    1126,
+    2200
+   ],
+   "models/house_394x366.glb": [
+    2658,
+    3600
+   ],
+   "models/house_394x366_roofoff.glb": [
+    1266,
+    2200
+   ],
+   "models/house_roof_variant_ground.glb": [
+    532,
+    1500
+   ]
+  },
+  "all_states_together_triangles": 11516,
+  "repeated_instance_demo": {
+   "instances": "3 full + 3 roof-off (godot_gpu_shots instances_demo)",
+   "instantiated_triangles": 10984,
+   "mesh_instances": 77,
+   "materials": 1,
+   "evidence": "previews/instances_demo.png, checks/godot_gpu_shots.json"
+  },
+  "one_hamlet_state_example": "3 full houses = 7470 triangles"
+ },
+ "kit_unique_materials": 1,
+ "kit_unique_textures": [
+  {
+   "name": "atlas_slav_house",
+   "width": 1024,
+   "height": 1024,
+   "format": "PNG (embedded in every GLB)",
+   "source": "source/atlas_slav_house.png from source/make_atlas.py (procedural, original)",
+   "regions": [
+    "straw thatch",
+    "weathered thatch (underside, edges, ridge roll)",
+    "split fir plank",
+    "weathered fir plank",
+    "round wood / bark",
+    "yellow-brown loess",
+    "beaten-earth floor",
+    "trampled chernozem ground apron",
+    "pit-wall profile (dark chernozem topsoil over loess)"
+   ]
+  }
+ ],
+ "double_sided_exceptions": [],
+ "gltf_extensions": [],
+ "metal": "none (no metal parts, metallicFactor 0)",
+ "reference_ids": [
+  "SLAV-S1 pp. 415, 419-421, 423",
+  "SLAV-S2 pp. 339, 341-343",
+  "SLAV-S3 pp. 373-374",
+  "SA01 (Brezno open-air reconstruction, R comparator)",
+  "SA04",
+  "SA05",
+  "content/research/slavic/settlement-subsistence.md section 3.2"
+ ],
+ "fixture_hashes": {
+  "SLAV-PERSON-001 r001 model.glb (= models/person_slav_a.glb), origin/art/slav-person-001-r001 @0ea85e5": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001 r001 models/person_slav_b.glb, same commit": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+  "PERSON-001 r002 model.glb (art/returns/bronze-bohemia-opus-v2/PERSON-001/r002)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "HOUSE-001 r001 model.glb (art/returns/bronze-bohemia-v1/HOUSE-001/r001)": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+ },
+ "parts_and_uncertainties": [
+  "E: the three pit footprints (Skramniky 6, Kolin-Stitary 520 and 640); square plan aligned to the cardinal points; main post in the middle of the south wall; second ridge post missing inside the pit (outside at ground level, type 2B); oven in the NW corner; extra postholes mid W and E walls of Stitary 640.",
+  "R: pit depth 0.60 m (preserved 0.22-0.48 m are minimums); split fir plank lining 0.20-0.30 x 0.04 m held by corner posts 0.12 m; main and second posts 0.20 m; bench 0.9 m deep, top +0.10 m, earth core with plank front board; ridge 2.60 / 2.90 / 2.55 m; roof pitch about 50 deg with thatch eaves reaching the ground on sill logs E and W; plank gables with a smoke gap under the ridge; door, ramp and threshold.",
+  "R: the trampled ground apron (Pit node) around each house is a game-fit ground patch that also covers the edge of the terrain cut; the host terrain must be cut (or lowered) over terrain_cut_rect_xz so the pit is visible.",
+  "R/museum alternative: house_roof_variant_ground (Brezno-type roof to the ground on all sides, smoke gablets, door opening in the south hip) - SA01 is an open-air-museum reconstruction, not evidence.",
+  "F: who lives in which house; placement in the hamlet."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "Gables: the brief's 'low plank gable walls N and S (0.4 m above ground)' is implemented as plank gable infill standing on the ground and closing the gable triangle up to a smoke gap under the ridge (the gap starts about 1.5 m above ground). A 0.4 m wall alone would leave the gable triangle open, which contradicts the brief's 'smoke gap under the ridge at both gables'. Editable in gen_house.py (Gables block).",
+  "NW corner post: to leave the oven corner free (brief) the NW corner post stands in the earth just behind the plank lining (stub visible above ground); the other three stand inside the lining. Oven placeholder overlaps only this post's buried part (checks/contact_check.json).",
+  "Bench width: 3.1 m as briefed (2.95 m in house_297x288, whose pit is 2.97 m wide), centred; in house_394x366 the bench is narrower than the 3.94 m pit. The bench front board stops 1.25 m short of the NW corner (oven zone).",
+  "Extra nodes beyond the brief's list: Sills (ground logs carrying the rafter feet, kept in roof-off), Posts_side (house_297x288 only, Stitary 640 postholes). The roof variant uses Roof_ground and Rafters_ground.",
+  "Anchors carry a yaw (anchor +Z = facing); previews turn people at `entry` by 180 deg to face the camera (documented on each preview).",
+  "Walking on the ramp: threshold 0.28 m, treads 0.33 m deep; standing idle on every tread has 0-2 mm sole contact, but the in-place flat `walk` clip on a tread puts the trailing foot up to 0.20 m into the next riser - a stair clip is outside this kit (checks/contact_check.json walk_on_lower_tread)."
+ ]
+}

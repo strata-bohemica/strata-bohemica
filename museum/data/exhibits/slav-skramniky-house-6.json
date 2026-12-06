@@ -1,0 +1,60 @@
+{
+  "id": "slav-skramniky-house-6",
+  "name": {
+    "cs": "Dům 6 ze Skramníků",
+    "en": "House 6 at Skramníky"
+  },
+  "kind": {
+    "cs": "Nálezová karta: polozemnice",
+    "en": "Find card: sunken house"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Dům 6 ze Skramníků má půdorys 312 × 298 cm a zachovanou hloubku 26 cm; jeho celková rozloha je 9,3 m² (SLAV-S2 s. 339, 341).",
+          "en": "House 6 at Skramníky has a plan of 312 × 298 cm and a preserved depth of 26 cm; its total floor area is 9.3 m² (SLAV-S2 pp. 339, 341)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pec stojí v severovýchodním rohu na malém stupni, je otevřená k jihu, z místní kouřimské ortoruly, a topeniště má 60 × 60 cm (SLAV-S2 s. 339).",
+          "en": "The oven stands in the north-east corner on a low step, open to the south, of local Kouřim orthogneiss, with a firebox 60 × 60 cm (SLAV-S2 p. 339)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Stěny, střecha, vchod a vnitřní vybavení jsou rekonstrukce; karta popisuje dům, ne kresbu výzkumu. Původní hloubka domu není známa (SLAV-S1 s. 419).",
+          "en": "The walls, roof, entrance and interior fittings are reconstructed; the card describes the house, not an excavation drawing. The original depth of the house is unknown (SLAV-S1 p. 419)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Karta vychází z publikovaných rozměrů domu 6; podobu nadzemní stavby a vnitřku doplňuje jako R. Dům v této scéně je model SLAV-HOUSE-001/house_312x298, ne kopie konkrétního nálezu.",
+      "en": "The card follows the published dimensions of house 6; it supplies the above-ground form and the interior as R. The house in this scene is the SLAV-HOUSE-001/house_312x298 model, not a copy of the particular find."
+    },
+    "unknown": [
+      {
+        "cs": "Původní hloubka zahloubení a výška stěn.",
+        "en": "The original sunken depth and the wall height."
+      },
+      {
+        "cs": "Krytina střechy a podoba vchodu.",
+        "en": "The roof covering and the form of the entrance."
+      },
+      {
+        "cs": "Vnitřní vybavení kromě pece.",
+        "en": "The interior fittings other than the oven."
+      }
+    ],
+    "sources": [
+      "Baloun – Zemanová 2010, Archeologie ve středních Čechách 14, pp. 339, 341 (SLAV-S2)",
+      "Kuna – Profantová 2011, Histria Antiqua 20, p. 419 (SLAV-S1)",
+      "SLAV-HOUSE-001 r001 PROVENANCE.md"
+    ]
+  }
+}

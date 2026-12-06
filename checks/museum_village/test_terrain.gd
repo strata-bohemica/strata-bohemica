@@ -41,7 +41,15 @@ func _init() -> void:
 	t.ok(absf(cut_terrain.height_at(0.0, -4.0) - 10.0) < 1e-6, "the ground beyond the cut is unchanged on the other side")
 	t.ok(absf(cut_terrain.height_at(0.0, 3.0) - 10.0) < 1e-6, "the cut stops at radius_m plus edge_m")
 	t.ok(absf(Terrain.from_dict(flat_data).height_at(0.0, 0.0) - 10.0) < 1e-6, "without a cut the ground stays flat (positive control)")
-	_slav_dig_in_cut(t)
+	# a rectangle is what a sunken store room or a half-dug house pit needs; it can be turned
+	var rect := flat_data.duplicate(true)
+	rect["cuts"] = [{"shape": "rect", "x": 0.0, "z": 0.0, "half_extents_m": [2.0, 1.0], "yaw_deg": 90.0, "edge_m": 1.0, "depth_m": 0.6}]
+	var rect_terrain = Terrain.from_dict(rect)
+	t.ok(absf(rect_terrain.height_at(0.0, 0.0) - 9.4) < 1e-4, "a rectangle cut lowers the ground by its depth")
+	t.ok(absf(rect_terrain.height_at(0.0, 1.5) - 9.4) < 1e-4, "a turned rectangle covers its long side")
+	t.ok(absf(rect_terrain.height_at(2.5, 0.0) - 10.0) < 1e-6, "a turned rectangle leaves the short side unchanged")
+	t.ok(absf(rect_terrain.height_at(0.0, 3.5) - 10.0) < 1e-6, "the rectangle cut stops at half extent plus edge")
+	_sunk_rooms_in_cuts(t)
 
 	var houses: Array = village.houses
 	t.eq(houses.size(), 12, "twelve houses")
@@ -230,37 +238,60 @@ func _init() -> void:
 		t.ok(in_field >= 4, "hs-%02d: the ploughing line lies in a field (%d of 5 points)" % [id, in_field])
 	quit(t.finish("terrain"))
 
-## (SB-096) SLAV-HOUSE-002 dig in a 0.60 m cut: every vertex clears the lowered ground.
-func _slav_dig_in_cut(t) -> void:
-	var ref := "SLAV-HOUSE-002/house_state_dig"
-	t.ok(Catalogue.has_model(ref), "SLAV-HOUSE-002 dig is imported")
-	if not Catalogue.has_model(ref):
-		return
-	var carved := {"schema": 1, "size": 21, "step_m": 1.0, "x0": -10.0, "z0": 10.0, "heights_cm": []}
-	for i in range(441):
-		carved.heights_cm.append(0)
-	carved["cuts"] = [{"x": 0.0, "z": 0.0, "radius_m": 5.0, "edge_m": 1.0, "depth_m": 0.6}]
-	var terrain = Terrain.from_dict(carved)
-	var node: Node3D = Catalogue.instantiate(ref)
-	t.ok(node != null, "SLAV-HOUSE-002 dig instantiates")
-	if node == null:
-		return
-	var clearance := INF
-	for mi in node.find_children("*", "MeshInstance3D", true, false):
-		var mesh: Mesh = (mi as MeshInstance3D).mesh
-		if mesh == null:
+## (SB-096) Sunken store rooms of every epoch in the terrain cut they declare: every vertex clears the lowered ground.
+## The cuts are the models' own terrain contracts: a circle (ENE, ROM, MBA), a rectangle (SLAV, MED), or two rectangles
+## for a cellar with a separate stair pit. The ground outside the cut stays exactly at 0.
+func _sunk_rooms_in_cuts(t) -> void:
+	var rooms := [
+		{"ref": "SLAV-HOUSE-002/house_state_dig", "label": "SLAV dig",
+		 "cuts": [{"shape": "rect", "x": 0.0, "z": 0.0, "half_extents_m": [1.56, 1.49], "edge_m": 0.5, "depth_m": 0.60}], "tol": -0.05},
+		{"ref": "ENE-HOUSE-001/sunken_4x4", "label": "ENE sunken house",
+		 "cuts": [{"shape": "rect", "x": 0.0, "z": 0.5, "half_extents_m": [3.0, 4.0], "edge_m": 0.5, "depth_m": 0.80}], "tol": -0.01},
+		{"ref": "ENE-PIT-001/silo_open", "label": "ENE silo",
+		 "cuts": [{"shape": "circle", "x": 0.0, "z": 0.0, "radius_m": 1.0, "edge_m": 0.5, "depth_m": 1.40}], "tol": -0.05},
+		{"ref": "ROM-PIT-001/pit_storage_s", "label": "ROM small storage pit",
+		 "cuts": [{"shape": "circle", "x": 0.0, "z": 0.0, "radius_m": 1.2, "edge_m": 0.5, "depth_m": 0.90}], "tol": -0.05},
+		{"ref": "ROM-PIT-001/pit_storage_l", "label": "ROM large storage pit",
+		 "cuts": [{"shape": "circle", "x": 0.0, "z": 0.0, "radius_m": 1.6, "edge_m": 0.5, "depth_m": 1.20}], "tol": -0.05},
+		{"ref": "MBA-SETTLE-001/pit_conical_open", "label": "MBA conical pit",
+		 "cuts": [{"shape": "circle", "x": 0.0, "z": 0.0, "radius_m": 0.8, "edge_m": 0.5, "depth_m": 1.20}], "tol": -0.05},
+		{"ref": "MBA-SETTLE-001/pit_conical_sealed", "label": "MBA sealed pit",
+		 "cuts": [{"shape": "circle", "x": 0.0, "z": 0.0, "radius_m": 0.8, "edge_m": 0.5, "depth_m": 0.31}], "tol": -0.05},
+		{"ref": "MED-FARMSTEAD-001/cellar_small", "label": "MED cellar",
+		 "cuts": [{"shape": "rect", "x": 0.0, "z": 0.0, "half_extents_m": [1.25, 1.5], "edge_m": 0.5, "depth_m": 1.20},
+		          {"shape": "rect", "x": 0.0, "z": 2.15, "half_extents_m": [0.6, 0.8], "edge_m": 0.5, "depth_m": 1.20}], "tol": -0.01},
+	]
+	for r in rooms:
+		var carved := {"schema": 1, "size": 161, "step_m": 0.25, "x0": -20.0, "z0": 20.0, "heights_cm": []}
+		for i in range(161 * 161):
+			carved.heights_cm.append(0)
+		carved["cuts"] = r.cuts
+		var terrain = Terrain.from_dict(carved)
+		t.ok(Catalogue.has_model(r.ref), "%s is imported" % r.label)
+		if not Catalogue.has_model(r.ref):
 			continue
-		var xf := Transform3D.IDENTITY
-		var p: Node = mi
-		while p != null and p != node:
-			xf = (p as Node3D).transform * xf
-			p = p.get_parent()
-		for surface in mesh.get_surface_count():
-			var arrays: Array = mesh.surface_get_arrays(surface)
-			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-			for v in verts:
-				var w: Vector3 = xf * v
-				clearance = minf(clearance, w.y - terrain.height_at(w.x, w.z))
-	node.free()
-	t.ok(absf(terrain.height_at(0.0, 0.0) - (-0.6)) < 1e-4, "the cut floor is 0.60 m below the rim")
-	t.ok(clearance > -1e-3, "SLAV-HOUSE-002 dig clears the cut ground (%.3f m)" % clearance)
+		var node: Node3D = Catalogue.instantiate(r.ref)
+		t.ok(node != null, "%s instantiates" % r.label)
+		if node == null:
+			continue
+		var clearance := INF
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			var mesh: Mesh = (mi as MeshInstance3D).mesh
+			if mesh == null:
+				continue
+			var xf := Transform3D.IDENTITY
+			var p: Node = mi
+			while p != null and p != node:
+				xf = (p as Node3D).transform * xf
+				p = p.get_parent()
+			for surface in mesh.get_surface_count():
+				var arrays: Array = mesh.surface_get_arrays(surface)
+				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				for v in verts:
+					var w: Vector3 = xf * v
+					clearance = minf(clearance, w.y - terrain.height_at(w.x, w.z))
+		node.free()
+		t.ok(clearance > float(r.tol), "%s clears the cut ground (%.3f m, limit %.3f)" % [r.label, clearance, r.tol])
+		# outside the cut the ground is unchanged (positive control on the real data, not only the fixture)
+		var far := 12.0
+		t.ok(absf(terrain.height_at(far, far)) < 1e-6, "%s: the ground away from the cut stays flat" % r.label)

@@ -1,0 +1,214 @@
+{
+  "id": "cooking",
+  "schema": 2,
+  "name": {
+    "cs": "Vaření",
+    "en": "Cooking"
+  },
+  "skin": "COOK-002/person_cooking",
+  "block": {
+    "enter": "cook_enter",
+    "cycle": [
+      [
+        "tend_fire",
+        null
+      ],
+      [
+        "stir_crouch",
+        null
+      ],
+      [
+        "tend_fire",
+        null
+      ],
+      [
+        "stir_crouch",
+        null
+      ],
+      [
+        "stir_crouch",
+        null
+      ]
+    ],
+    "exit": "cook_exit"
+  },
+  "props": [
+    {
+      "id": "hearth",
+      "asset": "KILN-001/hearth_base",
+      "place": {
+        "on": "skin",
+        "node": "hearth_place"
+      }
+    },
+    {
+      "id": "hearth_top",
+      "asset": "KILN-001/hearth_open_top",
+      "place": {
+        "on": "skin",
+        "node": "hearth_place"
+      }
+    },
+    {
+      "id": "embers",
+      "asset": "KILN-001/fire_embers",
+      "place": {
+        "on": "skin",
+        "node": "hearth_place"
+      }
+    },
+    {
+      "id": "firewood",
+      "asset": "KILN-001/firewood_stack",
+      "place": {
+        "on": "prop:hearth_top",
+        "node": "firewood_spot"
+      }
+    },
+    {
+      "id": "pot",
+      "asset": "MED-HOUSEWARE-001/cauldron_cast_tripod",
+      "place": {
+        "on": "skin",
+        "node": "pot_place"
+      }
+    },
+    {
+      "id": "stew",
+      "asset": "MEAL-001/pot_fill_pulse_stew",
+      "place": {
+        "on": "skin",
+        "node": "pot_place"
+      }
+    },
+    {
+      "id": "kindling",
+      "asset": "COOK-002/fire_stick",
+      "place": {
+        "on": "skin",
+        "node": "kindling_place",
+        "instances": [
+          [
+            -0.0175,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0175,
+            0.0,
+            0.02,
+            3.0
+          ],
+          [
+            0.0,
+            0.0222,
+            -0.015,
+            -2.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ladle",
+      "asset": "MEAL-001/ladle",
+      "grip": "grip",
+      "rest": {
+        "on": "skin",
+        "node": "ladle_rest"
+      },
+      "held": [
+        {
+          "node": "ladle_hold",
+          "clip": "cook_enter",
+          "from": 1.6
+        },
+        {
+          "node": "ladle_hold",
+          "clip": "stir_crouch"
+        },
+        {
+          "node": "ladle_hold",
+          "clip": "tend_fire"
+        },
+        {
+          "node": "ladle_hold",
+          "clip": "cook_exit",
+          "to": 0.4001
+        }
+      ]
+    },
+    {
+      "id": "stick",
+      "asset": "COOK-002/fire_stick",
+      "grip": "grip",
+      "held": [
+        {
+          "node": "stick_hold",
+          "clip": "tend_fire",
+          "from": 0.96,
+          "to": 2.176
+        }
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "on": "prop:embers",
+      "color": "#FF9A4A",
+      "energy": 2.4,
+      "range": 7.0,
+      "flicker": true,
+      "smoke": true
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pec v jihozápadním rohu jizby, o rozměrech asi 120 × 60 cm, je doložena u domu 1902 v Kří (Klír 2008, s. 183–184). Je to komparátor, ne dům z Březnice.",
+          "en": "An oven in the south-west corner of the living room, about 120 × 60 cm, is attested in house 1902 at Kří (Klír 2008, pp. 183–184). It is a comparator, not a house from Březnice."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Komín a kouřovod nebyly nalezeny; dům byl bez komína a kouř odcházel střechou nebo otvorem.",
+          "en": "No chimney or flue was found; the house had no chimney and smoke left through the roof or an opening."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Vaření v hrnci na peci a podoba nádobí jsou rekonstrukce; scéna ukazuje hrnec a kotlík, ne doložený soubor z Březnice.",
+          "en": "Cooking in a pot on the oven and the form of the vessels are reconstructions; the scene shows a pot and a cauldron, not an attested assemblage from Březnice."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Pec, hrnec a kotlík jsou naše rekonstrukce (R) podle domu z Kří a obecných středověkých představ. Kouř z pece je zobrazen jako světlo a kouř v domě, ne jako komín. Kuchařka v této scéně stojí u přenosného ohniště na dvoře; pec v domě ukazuje zvlášť model domu (SB-278).",
+      "en": "The oven, pot and cauldron are our reconstruction (R) after the Kří house and general medieval images. Smoke from the oven is shown as light and smoke in the house, not as a chimney. In this scene the cook stands at a portable hearth in the yard; the oven in the house is shown separately by the house model (SB-278)."
+    },
+    "unknown": [
+      {
+        "cs": "Co se v hrnci vařilo.",
+        "en": "What was cooked in the pot."
+      },
+      {
+        "cs": "Zda se vařilo každý den, nebo jen některé dny.",
+        "en": "Whether cooking happened every day or only on some days."
+      },
+      {
+        "cs": "Podoba pece a nádobí v této vsi.",
+        "en": "The form of the oven and vessels in this village."
+      }
+    ],
+    "sources": [
+      "Klír 2008, pp. 183–184",
+      "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), pp. 9–10",
+      "MED-FARMHOUSE-001 PROVENANCE.md"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 {
   "id": "woodworking",
   "schema": 2,
+  "season": {"seasons": ["winter"], "class": "R", "source": "research/economy/crafts-exchange.md, section 2.4 (felling in the winter/leafless season)"},
   "name": {
     "cs": "Opracování dřeva",
     "en": "Woodworking"

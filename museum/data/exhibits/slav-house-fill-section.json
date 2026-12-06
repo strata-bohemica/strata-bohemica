@@ -1,0 +1,133 @@
+{
+  "id": "slav-house-fill-section",
+  "name": {
+    "cs": "Výplň zaniklého domu (řez)",
+    "en": "Fill of an abandoned house (section)"
+  },
+  "kind": {
+    "cs": "Řezová karta",
+    "en": "Section card"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Výplň zaniklého domu má sled vrstev P–G–C–B (zdola nahoru); vrstva C je zarovnávací vrstva z materiálu vykopaného u nového domu poblíž a vrstva B souvisí s pozdějším odpadním prostorem (SLAV-S1 s. 425–426).",
+          "en": "The fill of an abandoned house follows the layer sequence P–G–C–B (from the bottom up); layer C is a levelling layer of material dug from a new house nearby, and layer B relates to a later refuse area (SLAV-S1 pp. 425–426)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Výklad sledu jako životního cyklu domu je R: vrstvy dokládají zásyp a odpad, ne rekonstrukci podoby domu ani dobu trvání jednotlivých fází.",
+          "en": "The reading of the sequence as a house life cycle is R: the layers attest backfill and refuse, not the reconstruction of the house form or the duration of the individual phases."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Řez je náš model SLAV-HOUSE-002/house_fill_section, ne kresba výzkumu. Vrstvy P–G–C–B a jejich pořadí vycházejí z pramene; jejich tloušťky, tvary a výklad jako životní cyklus domu jsou R. Model ukazuje jen řez, ne 3D jámu ve vesnici.",
+      "en": "The section is our SLAV-HOUSE-002/house_fill_section model, not an excavation drawing. The P–G–C–B layers and their order follow the source; their thicknesses, shapes and the reading as a house life cycle are R, an interpretation of the layers. The model shows only the section, not a 3D pit in the village."
+    },
+    "unknown": [
+      {
+        "cs": "Jak dlouho jednotlivé vrstvy vznikaly.",
+        "en": "How long each layer took to form."
+      },
+      {
+        "cs": "Zda byl mezi zánikem domu a odpadem časový odstup.",
+        "en": "Whether there was a gap between the house's end and the refuse."
+      },
+      {
+        "cs": "Přesná tloušťka a složení jednotlivých vrstev.",
+        "en": "The exact thickness and composition of each layer."
+      }
+    ],
+    "detail": {
+      "model": "SLAV-HOUSE-002/house_fill_section",
+      "button": {
+        "cs": "Prohlédnout řez",
+        "en": "Look at the section"
+      },
+      "title": {
+        "cs": "Výplň zaniklého domu: vrstvy P–G–C–B",
+        "en": "The fill of an abandoned house: layers P–G–C–B"
+      },
+      "views": [
+        {
+          "id": "whole",
+          "label": {
+            "cs": "Celý řez",
+            "en": "Whole section"
+          },
+          "caption": {
+            "cs": "Řez zahloubeným domem po zániku: vrstvy P, G, C a B, kamenná dlažba a nadloží. Pořadí vrstev je doložené, jejich tloušťky a tvary jsou rekonstrukce.",
+            "en": "Section through the sunken house after abandonment: layers P, G, C and B, the stone paving and the topsoil. The layer order is attested; their thicknesses and shapes are reconstructed."
+          },
+          "target": {
+            "anchor": "label_anchor",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [1.8, 1.5, 3.8],
+          "fov_deg": 40.0,
+          "light": {
+            "dir": [-0.4, -0.7, -0.5],
+            "energy": 1.0
+          }
+        },
+        {
+          "id": "layers",
+          "label": {
+            "cs": "Vrstvy",
+            "en": "Layers"
+          },
+          "caption": {
+            "cs": "Pohled na vrstvy P, G, C a B. Popisky označují vrstvy; jejich výklad jako životní cyklus domu je R.",
+            "en": "A closer look at layers P, G, C and B. The labels mark the layers; the reading as a house life cycle is R."
+          },
+          "target": {
+            "anchor": "label_C",
+            "offset": [0.0, 0.0, 0.0]
+          },
+          "eye": [1.2, 0.8, 1.8],
+          "fov_deg": 45.0,
+          "light": {
+            "dir": [0.4, -0.6, 0.7],
+            "energy": 0.7
+          }
+        }
+      ],
+      "notes": [
+        {
+          "kind": "find",
+          "class": "E",
+          "text": {
+            "cs": "Sled vrstev P–G–C–B je doložen; vrstva C je zarovnávací a vrstva B souvisí s pozdějším odpadem (SLAV-S1 s. 425–426).",
+            "en": "The P–G–C–B sequence is attested; layer C is a levelling layer and layer B relates to later refuse (SLAV-S1 pp. 425–426)."
+          }
+        },
+        {
+          "kind": "hypothesis",
+          "class": "R",
+          "text": {
+            "cs": "Výklad vrstev jako životního cyklu domu je R; vrstvy samy dokládají zásyp a odpad, ne přesnou podobu stavby.",
+            "en": "The reading of the layers as a house life cycle is R; the layers themselves attest backfill and refuse, not the exact form of the building."
+          }
+        },
+        {
+          "kind": "model",
+          "class": "R",
+          "text": {
+            "cs": "Model SLAV-HOUSE-002/house_fill_section je náš řez; tloušťky vrstev a podoba kamenné dlažby jsou rekonstrukce.",
+            "en": "The SLAV-HOUSE-002/house_fill_section model is our section; the layer thicknesses and the form of the stone paving are reconstructed."
+          }
+        }
+      ]
+    },
+    "sources": [
+      "Kuna – Profantová 2011, Histria Antiqua 20, pp. 425–426 (SLAV-S1)",
+      "SLAV-HOUSE-002 r001 PROVENANCE.md"
+    ]
+  }
+}

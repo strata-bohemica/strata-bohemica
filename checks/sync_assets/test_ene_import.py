@@ -16,7 +16,7 @@ EXPECTED_WHOLE = {'ENE-TOOLKIT-001': 27, 'ENE-TEXTILE-001': 9, 'ENE-ADORN-001': 
 EXPECTED_PARTIAL = {
     'ENE-HOUSE-001': ['sunken_4x4', 'sunken_4x4_roofoff', 'sunken_2room', 'sunken_2room_roofoff', 'sunken_rockcut', 'sunken_rockcut_roofoff'],
     'ENE-HOUSE-002': ['surface_5x4', 'surface_5x4_roofoff'],
-    'ENE-PIT-001': ['oven_dome_cold', 'oven_dome_use', 'oven_dome_collapsed', 'claypit_fresh', 'claypit_old'],
+    'ENE-PIT-001': ['oven_dome_cold', 'oven_dome_use', 'oven_dome_collapsed', 'claypit_fresh', 'claypit_old', 'silo_open', 'silo_sealed', 'silo_emptied'],
     'ENE-PALISADE-001': ['palisade_10m', 'palisade_corner', 'palisade_curve_15deg', 'palisade_10m_halfbuilt', 'gate_corridor_12m', 'postern',
                          'ditch_10m_finished', 'ditch_10m_unfinished', 'ditch_causeway'],
     'ENE-SETTLE-001': ['midden_small', 'path_steep_10m'],
@@ -71,7 +71,7 @@ class EneImport(unittest.TestCase):
                     self.assertEqual(len(got), EXPECTED_WHOLE[aid], got)
         ene = [a for a in manifest_ids() if a.startswith('ENE-')]
         self.assertEqual(sorted(ene), sorted(a for a in IMPORTED if a.startswith('ENE-')), 'an ENE asset outside the selection')
-        self.assertEqual(sum(len(CATALOGUE[a]['models']) for a in ene), 107)
+        self.assertEqual(sum(len(CATALOGUE[a]["models"]) for a in ene), 110)
 
     def test_every_model_file_is_present(self):
         for aid in IMPORTED:

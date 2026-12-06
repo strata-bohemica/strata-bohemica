@@ -1,6 +1,7 @@
 {
   "id": "milking",
   "schema": 2,
+  "season": {"seasons": ["spring", "summer"], "class": "R", "source": "research/economy/subsistence.md, section 3.3 and F10 (milk in spring and summer)"},
   "name": {
     "cs": "Dojení",
     "en": "Milking"

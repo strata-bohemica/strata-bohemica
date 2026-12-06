@@ -1,0 +1,30 @@
+{
+ "id": "med-iron-axe",
+ "name": {"cs": "Železná sekera", "en": "Iron axe"},
+ "kind": {"cs": "Železné zemědělské a řemeslné nářadí", "en": "Iron farm and craft tool"},
+ "card": {
+  "status": "R",
+  "evidence": [
+   {"class": "E", "text": {
+    "cs": "Železná sekera je doložena v Semonicích (východní Čechy) na počátku 14. století; hlavice 200 mm (v rozsahu 197–205 mm), ostří 123 mm a otvor 45 × 36 mm (Hošek 2006, s. 266, 300). Semonice je panské sídlo použité jako komparátor pro vesnické nářadí, ne nález z Březnice.",
+    "en": "An iron axe is attested at Semonice (East Bohemia) in the early 14th century; the head is 200 mm (in the 197–205 mm range), the edge 123 mm and the haft hole 45 × 36 mm (Hošek 2006, pp. 266, 300). Semonice is a manor used as a comparator for village tools, not a find from Březnice."}},
+   {"class": "R", "text": {
+    "cs": "Přesná mírně se rozevírající podoba hlavice, délka a tvar dřevěného topůrka a hmotnost jsou rekonstrukce; model je MED-IRONKIT-001 (axe_felling). Tímto železným nástrojem ve scéně nahrazujeme bronzovou sekeru epochy 1.",
+    "en": "The exact flaring form of the head, the length and shape of the wooden handle and the weight are reconstructions; the model is MED-IRONKIT-001 (axe_felling). With this iron tool the scene replaces the Bronze Age axe of epoch 1."}}
+  ],
+  "reconstruction": {
+   "cs": "Exponát ukazuje železnou sekeru z MED-IRONKIT-001 jako samostatný předmět (R). Vesnice kolem 1320 je složená hypotetická scéna (F); nález není z Březnice a Semonice je komparátor, ne místo této vsi. Tvar hlavice staví na měřeném nálezu; topůrko a uložení v exponátu jsou rekonstrukce.",
+   "en": "The exhibit shows the iron axe from MED-IRONKIT-001 as a standalone object (R). The village around 1320 is a composed, hypothetical scene (F); the find is not from Březnice and Semonice is a comparator, not this village's site. The head's form rests on the measured find; the handle and case in the exhibit are reconstructions."
+  },
+  "unknown": [
+   {"cs": "jak a k čemu se sekera v tomto domě používala", "en": "how and for what the axe was used in this house"},
+   {"cs": "zda ji opracoval kovář ve vsi, nebo z trhu", "en": "whether it was made by a village smith or bought at a market"},
+   {"cs": "přesná hmotnost a délka topůrka", "en": "the exact weight and handle length"}
+  ],
+  "sources": [
+   "Hošek 2006, Památky archeologické 97, pp. 266, 300",
+   "MED-IRONKIT-001 PROVENANCE.md",
+   "Klír, Kypta, Marounek 2022, Památky středních Čech 36(2), pp. 4, 9"
+  ]
+ }
+}

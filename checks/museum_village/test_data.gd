@@ -116,6 +116,13 @@ func _init() -> void:
 			if m != null:
 				t.ok(FileAccess.file_exists("res://" + m.get_string()), "%s: cited note %s is in the repo" % [tag, m.get_string()])
 		t.ok(craft.card.reconstruction.has("cs") and craft.card.reconstruction.has("en"), "%s: card separates the reconstruction (both languages)" % tag)
+		# SB-016: every craft is either year-round or assigned to seasons with an E/R/F label and a source
+		var seasonal := craft.has("season")
+		t.ok(seasonal != bool(craft.get("year_round", false)), "%s: year_round or a season assignment, not both" % tag)
+		if seasonal:
+			t.ok(craft.season.seasons is Array and not craft.season.seasons.is_empty(), "%s: season assignment names its seasons" % tag)
+			t.ok(str(craft.season.get("class", "")) in ["E", "R", "F"], "%s: season assignment has an E/R/F label" % tag)
+			t.ok(str(craft.season.get("source", "")).strip_edges() != "", "%s: season assignment cites a source" % tag)
 		for ev in craft.card.evidence:
 			t.ok(ev["class"] in ["E", "R", "F"], "%s: evidence entry has a class" % tag)
 			t.ok(ev.text.has("cs") and ev.text.has("en"), "%s: evidence entry has both languages" % tag)
@@ -133,6 +140,7 @@ func _init() -> void:
 	_grinding_card(t)
 	_pottery(t, all)
 	_store_exhibit(t)
+	_early_slavic(t)
 	# Catalogue.anchor refuses an anchor local to a bone (SB-224)
 	t.ok(Catalogue.anchor("HAL-PERSON-001/person_hal_a", "carry_anchor").is_empty(), "a bone-local anchor (carry_anchor on hand.R) is refused")
 	for house_ref in ["HOUSE-004/house_004_plain", "HOUSE-005/house_005_plain"]:
@@ -695,3 +703,28 @@ func _store_exhibit(t) -> void:
 	for path in STORE_FIGURES:
 		t.eq(FileAccess.get_sha256(path), STORE_FIGURES[path], "store 6/05: %s is the byte copy of the studio section" % path.get_file())
 		t.ok(load(path) is Texture2D, "store 6/05: %s imports as a texture" % path.get_file())
+
+
+# SB-143: the SLAV manifest is data only for now (not in the registry until its village and homesteads exist).
+# Its label is our scene label (R), and its class note says the scene is a composed, hypothetical open-air museum (F),
+# built after the Kolín region on the museum terrain, with no claim of actual settlement or ethnicity (D6, D7, S10).
+func _early_slavic(t) -> void:
+	const Schema = preload("res://museum/core/schema.gd")
+	var period: Dictionary = Schema.load_json(Fixture.Loader.epoch_path("early_slavic"))
+	t.ok(not period.is_empty(), "SLAV: the manifest reads")
+	if period.is_empty():
+		return
+	t.eq(str(period.get("id", "")), "early_slavic", "SLAV: the manifest names itself")
+	t.eq(Schema.validate_period(period).size(), 0, "SLAV: the manifest validates")
+	t.eq(period.name, {"cs": "Raný slovanský horizont (kolem 600 n. l.)", "en": "Early Slavic horizon (around 600 CE)"}, "SLAV: the name in both languages")
+	t.eq(period.label, {"cs": "kolem 600 n. l.", "en": "around 600 CE"}, "SLAV: the label is the scene date in both languages")
+	t.eq(float(period.day_length_s), 360.0, "SLAV: the day is 360 s, like the other epochs")
+	t.eq(period.homesteads, ["hs-01", "hs-02", "hs-03", "hs-04"], "SLAV: four homestead ids in the loader's hs-NN form")
+	var note: Dictionary = period.get("class_note", {})
+	for needle in ["hypotetický", "(F)", "Kolínska", "terén muzea", "žádné tvrzení o skutečném osídlení"]:
+		t.ok(str(note.get("cs", "")).contains(needle), "SLAV class note (cs) says '%s'" % needle)
+	for needle in ["hypothetical", "(F)", "Kolín", "museum terrain", "no claim of actual settlement"]:
+		t.ok(str(note.get("en", "")).contains(needle), "SLAV class note (en) says '%s'" % needle)
+	# the label is only a date; it must not turn into an evidence or event claim
+	for needle in ["doloženo", "osídlení", "attested", "settlement"]:
+		t.ok(not str(period.label.cs).to_lower().contains(needle) and not str(period.label.en).to_lower().contains(needle), "SLAV label: it does not claim '%s'" % needle)

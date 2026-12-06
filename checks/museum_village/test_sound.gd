@@ -266,6 +266,22 @@ func _initialize() -> void:
 		for n in k.layers:
 			t.ok(data.layers.has(n), "one-shot %s uses a known layer (%s)" % [k.id, n])
 	t.ok(float(data.default_volume) > 0.0 and float(data.default_volume) <= 0.6, "the default volume is moderate")
+	# SB-143: every epoch manifest, registered or still planned, must keep the one-shots repeating daily.
+	t.ok(FileAccess.file_exists("res://museum/data/periods/early_slavic.json"), "the SLAV manifest is present for the bucket check")
+	for file in DirAccess.get_files_at("res://museum/data/periods/"):
+		if not file.ends_with(".json") or file == "index.json":
+			continue
+		var ep_id := file.get_basename()
+		var ep = Schema.load_json("res://museum/data/periods/" + file)
+		t.ok(ep is Dictionary, "%s: the manifest reads for the bucket check" % ep_id)
+		if not ep is Dictionary:
+			continue
+		var ep_day := float(ep.get("day_length_s", 0.0))
+		t.ok(ep_day > 0.0, "%s: the manifest has a positive day_length_s" % ep_id)
+		for k in data.one_shots:
+			if ep_day > 0.0:
+				var n := ep_day / float(k.bucket_s)
+				t.ok(absf(n - roundf(n)) < 1e-9, "%s: one-shot %s bucket divides the day (%s / %s)" % [ep_id, k.id, ep_day, k.bucket_s])
 
 	# layers: pure, in range, continuous, periodic (positive control: the real code passes)
 	t.eq(_layer_failures(Soundscape), 0, "soundscape.layers passes its guards")

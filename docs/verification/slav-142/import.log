@@ -1,0 +1,329 @@
+PERSON-001   r002   1 models
+WORK-001     r001   4 models
+HOUSE-004    r002   3 models
+HOUSE-005    r002   3 models
+SLEEP-001    r001   4 models
+COOK-002     r001   3 models
+KILN-001     r001   6 models
+POT-001      r001   1 models
+MEAL-001     r001   8 models
+WEAVE-001    r001   3 models
+LOOM-001     r001   3 models
+LOOMWEIGHT-001 r002   1 models
+anchor degenerate_yaw BRONZE-001/r001/person_chopping/axe_hold: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+BRONZE-001   r001   5 models
+SPIN-001     r001   4 models
+THRESH-001   r001   7 models
+PARCH-001    r001   3 models
+HIDE-001     r001   5 models
+anchor degenerate_yaw MILK-001/r001/herding_stick/grip: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw MILK-001/r001/herding_stick/grip_top: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw MILK-001/r001/herding_stick/tip: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw MILK-001/r001/person_herding/pail_hold: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw MILK-001/r001/person_herding/stick_hold: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+MILK-001     r001   3 models
+CLAY-001     r001   3 models
+ANIMAL-001   r001   2 models
+ANIMAL-002   r001   2 models
+DOG-001      r001   1 models
+VEG-001      r001   2 models
+ARD-001      r001   3 models
+POTTERY-001  r001   6 models
+anchor degenerate_yaw HAL-IRON-001/r001/axe_socketed_iron/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/axe_socketed_iron/hang_point: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/axe_winged_iron/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/axe_winged_iron/hang_point: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/axe_socketed_bronze_old/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/axe_socketed_bronze_old/hang_point: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/sickle_iron/hang_point: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/sickle_knife/hang_point: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/chisel_iron/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw HAL-IRON-001/r001/whetstone/hang_point: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+HAL-IRON-001 r001   5 models
+HOUSE-006    r002   3 models
+HAL-PERSON-001 r001   4 models
+HAL-INTERVAL-001 r001   1 models
+SLAV-HOUSE-002 r001   5 models
+ENE-HOUSE-001 r001   6 models
+ENE-HOUSE-002 r001   2 models
+ENE-PIT-001  r001   5 models
+ENE-PALISADE-001 r001   9 models
+ENE-SETTLE-001 r001   2 models
+ENE-FIELD-001 r001   6 models
+ENE-POTTERY-001 r001  13 models
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/axe_banded_flint/ground_rest: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/blank_spilite_ground/ground_rest: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/blank_spilite_pecked/ground_rest: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/blank_spilite_roughout/ground_rest: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/bone_chisel/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/bone_spatula/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/chisel_spilite/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw ENE-TOOLKIT-001/r001/scraper/edge_center: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+ENE-TOOLKIT-001 r001  27 models
+ENE-TEXTILE-001 r001   9 models
+anchor bone_attached ENE-ADORN-001/r001/belt_hook_antler/origin: only parent 'belt_front', no own position -> translation [0,0,0]
+anchor bone_attached ENE-ADORN-001/r001/bone_disc_1hole/origin: only parent 'chest_fastener', no own position -> translation [0,0,0]
+anchor bone_attached ENE-ADORN-001/r001/bone_disc_2hole/origin: only parent 'chest_fastener', no own position -> translation [0,0,0]
+anchor bone_attached ENE-ADORN-001/r001/necklace_teeth_discs/origin: only parent 'neck_ornament', no own position -> translation [0,0,0]
+anchor bone_attached ENE-ADORN-001/r001/necklace_discs/origin: only parent 'neck_ornament', no own position -> translation [0,0,0]
+anchor bone_attached ENE-ADORN-001/r001/bracelet_clay_child/origin: only parent 'wrist_ornament.L', no own position -> translation [0,0,0]
+anchor bone_attached ENE-ADORN-001/r001/spiral_copper_wire/origin: only parent 'neck_ornament', no own position -> translation [0,0,0]
+ENE-ADORN-001 r001   7 models
+ENE-PERSON-001 r001   3 models
+ENE-HUNT-001 r001   5 models
+ENE-WORKSHOP-001 r001   3 models
+ENE-HERD-001 r001   3 models
+ANIMAL-003   r001   3 models
+PERSON-VAR-001 r001   2 models
+WATERCARRY-001 r001   1 models
+FENCE-001    r001   3 models
+LAND-003     r001  23 models
+NEO-WOODLAND-001 r001   5 models
+HAL-FIELD-001 r001   3 models
+MED-FARMHOUSE-001 r001   2 models
+MED-FARMSTEAD-001 r001   2 models
+MED-BARN-001 r001   2 models
+MED-FIELD-001 r001   2 models
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/coulter_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/forecarriage_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/handle_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/handle_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/hitch: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/share_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/plough_wheeled/staff_hang: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harrow_frame/harrow_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harrow_frame/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harrow_frame/trace_ring: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/yoke_withers/draught_ring: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/yoke_withers/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/yoke_withers/team_root: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/yoke_withers/yoke_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/yoke_withers/yoke_seat_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/yoke_withers/yoke_seat_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harness_collar/collar: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harness_collar/hook_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harness_collar/hook_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harness_collar/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harness_collar/trace_end_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/harness_collar/trace_end_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/coulter_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/draught_ring: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/driver_spot: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/forecarriage_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/handle_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/handle_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/hitch: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/ploughman_root: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/share_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/staff_hang: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/team_root: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_ox_plough/yoke_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/collar_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/collar_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/coulter_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/driver_spot: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/forecarriage_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/handle_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/handle_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/hitch: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/ploughman_root: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/share_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/staff_hang: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/team_root: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_plough/whippletree_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/collar_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/collar_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/driver_spot: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/harrow_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/label_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/team_root: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/trace_ring: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/team_horse_harrow/whippletree_center: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/belt_front: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/belt_side.L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/belt_side.R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/carry_anchor: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/goad_hold: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/goad_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/handle_hold_L: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/handle_hold_R: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/head_wear: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/shoulder_cape: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/staff_tip: named in the model but not defined in the asset anchors
+anchor error         MED-PLOUGH-001/r001/person_plough/waist_tuck: named in the model but not defined in the asset anchors
+MED-PLOUGH-001 r001   2 models
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/ground_center: position from world key 'rest_world_position_m' but the anchor hangs on 'mare_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/label_anchor: position from world key 'rest_world_position_m' but the anchor hangs on 'mare_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/bridle: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/lead_rope_end: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/mouth: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/collar: position from world key 'rest_world_position_m' but the anchor hangs on 'spine2': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/trace_L: position from world key 'rest_world_position_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/trace_R: position from world key 'rest_world_position_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/stall_root: position from world key 'rest_world_position_m' but the anchor hangs on 'mare_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_mare/team_pair_offset: position from world key 'rest_world_position_m' but the anchor hangs on 'mare_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/bridle: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/lead_rope_end: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/mouth: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/collar: position from world key 'rest_world_position_m' but the anchor hangs on 'spine2': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/trace_L: position from world key 'rest_world_position_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/trace_R: position from world key 'rest_world_position_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/ground_center: position from world key 'rest_world_position_m' but the anchor hangs on 'gelding_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/label_anchor: position from world key 'rest_world_position_m' but the anchor hangs on 'gelding_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/stall_root: position from world key 'rest_world_position_m' but the anchor hangs on 'gelding_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_gelding/team_pair_offset: position from world key 'rest_world_position_m' but the anchor hangs on 'gelding_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_foal/mouth: position from world key 'rest_world_position_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_foal/ground_center: position from world key 'rest_world_position_m' but the anchor hangs on 'foal_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_foal/label_anchor: position from world key 'rest_world_position_m' but the anchor hangs on 'foal_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_foal/mare_root_suckle: position from world key 'rest_world_position_m' but the anchor hangs on 'foal_rig': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_harness_bridle/lead_rope_end: position from world key 'rest_world_position_m' but the anchor hangs on 'bridle': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/horse_harness_bridle/lead_rope_end_water: position from world key 'rest_world_position_m' but the anchor hangs on 'bridle': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/person_horse/carry_anchor: position from world key 'rest_world_position_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent MED-HORSE-001/r001/person_horse/rope_grip: position from world key 'rest_world_position_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+MED-HORSE-001 r001   1 models
+MED-HARVEST-001 r001   1 models
+MED-MILL-001 r001   1 models
+MED-CHURCH-001 r001   1 models
+MED-POULTRY-001 r001   1 models
+MED-WOODLAND-001 r001   4 models
+LT-HAY-001   r001   2 models
+LAND-002     r001   4 models
+MED-PERSON-001 r001   2 models
+MED-IRONKIT-001 r001   1 models
+MED-HOUSEWARE-001 r001   1 models
+MED-LOOM-001 r001   1 models
+SLAV-HOUSE-001 r001   3 models
+SLAV-OVEN-001 r001   6 models
+SLAV-INTERIOR-001 r001   5 models
+SLAV-QUERN-001 r001   5 models
+SLAV-PIG-001 r001   6 models
+anchor world_with_parent SLAV-HEN-001/r001/hen/base_center: position from world key 'rest_world_position' but the anchor hangs on 'hen_rig': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen/beak_tip: position from world key 'rest_world_position' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/cock/base_center: position from world key 'rest_world_position' but the anchor hangs on 'cock_rig': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/cock/beak_tip: position from world key 'rest_world_position' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/chick/base_center: position from world key 'rest_world_position' but the anchor hangs on 'chick_rig': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/chick/beak_tip: position from world key 'rest_world_position' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen_roost/nest: position from world key 'rest_world_position' but the anchor hangs on 'hen_roost_root': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen_roost/roost_1: position from world key 'rest_world_position' but the anchor hangs on 'hen_roost_root': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen_roost/roost_2: position from world key 'rest_world_position' but the anchor hangs on 'hen_roost_root': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen_roost/roost_3: position from world key 'rest_world_position' but the anchor hangs on 'hen_roost_root': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen_roost/roost_4: position from world key 'rest_world_position' but the anchor hangs on 'hen_roost_root': translation is world, not parent-relative
+anchor world_with_parent SLAV-HEN-001/r001/hen_roost/scratch_area: position from world key 'rest_world_position' but the anchor hangs on 'hen_roost_root': translation is world, not parent-relative
+SLAV-HEN-001 r001   4 models
+SLAV-FIELD-001 r001   5 models
+SLAV-WOODLAND-001 r001   5 models
+SLAV-HAMLET-001 r001   6 models
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/belt_side.L: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/belt_side.R: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/carry_anchor: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/chest_appliqué: position from world key 'world_translation_m' but the anchor hangs on 'chest': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/ear_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/ear_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/hair_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/hair_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/neck_ornament: position from world key 'world_translation_m' but the anchor hangs on 'neck': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/spade_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/spade_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/spade_hold: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/spade_tip: position from world key 'world_translation_m' but the anchor hangs on 'spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/spade_tread: position from world key 'world_translation_m' but the anchor hangs on 'spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/wrist_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'forearm.L': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_dig/wrist_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'forearm.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/basket_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'basket': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/basket_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'basket': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/basket_hold: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/belt_side.L: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/belt_side.R: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/carry_anchor: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/chest_appliqué: position from world key 'world_translation_m' but the anchor hangs on 'chest': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/ear_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/ear_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/hair_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/hair_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/neck_ornament: position from world key 'world_translation_m' but the anchor hangs on 'neck': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/rammer_foot: position from world key 'world_translation_m' but the anchor hangs on 'rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/rammer_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/rammer_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/rammer_hold: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/wrist_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'forearm.L': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_carry/wrist_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'forearm.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/belt_side.L: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/belt_side.R: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/carry_anchor: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/chest_appliqué: position from world key 'world_translation_m' but the anchor hangs on 'chest': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/ear_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/ear_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/hair_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/hair_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/lift_a: position from world key 'world_translation_m' but the anchor hangs on 'post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/lift_b: position from world key 'world_translation_m' but the anchor hangs on 'post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/neck_ornament: position from world key 'world_translation_m' but the anchor hangs on 'neck': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/pair_b_ram: position from world key 'world_translation_m' but the anchor hangs on 'PERSON_rig': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/pair_b_root: position from world key 'world_translation_m' but the anchor hangs on 'PERSON_rig': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/post_foot: position from world key 'world_translation_m' but the anchor hangs on 'post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/post_hole: position from world key 'world_translation_m' but the anchor hangs on 'PERSON_rig': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/post_top: position from world key 'world_translation_m' but the anchor hangs on 'post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/rammer_foot: position from world key 'world_translation_m' but the anchor hangs on 'rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/rammer_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/rammer_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/rammer_hold: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/wrist_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'forearm.L': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_post/wrist_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'forearm.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/belt_side.L: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/belt_side.R: position from world key 'world_translation_m' but the anchor hangs on 'pelvis': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/carry_anchor: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/chest_appliqué: position from world key 'world_translation_m' but the anchor hangs on 'chest': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/ear_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/ear_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/hair_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/hair_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'head': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/maul_face: position from world key 'world_translation_m' but the anchor hangs on 'maul': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/maul_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'maul': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/maul_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'maul': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/maul_hold: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/neck_ornament: position from world key 'world_translation_m' but the anchor hangs on 'neck': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/plank_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'plank': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/plank_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'plank': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/plank_hold: position from world key 'world_translation_m' but the anchor hangs on 'hand.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/wrist_ornament.L: position from world key 'world_translation_m' but the anchor hangs on 'forearm.L': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/person_build_plank/wrist_ornament.R: position from world key 'world_translation_m' but the anchor hangs on 'forearm.R': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/basket_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'Basket': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/basket_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Basket': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/half_foot: position from world key 'world_translation_m' but the anchor hangs on 'Post_half': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/half_lift_a: position from world key 'world_translation_m' but the anchor hangs on 'Post_half': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/half_lift_b: position from world key 'world_translation_m' but the anchor hangs on 'Post_half': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/lift_a: position from world key 'world_translation_m' but the anchor hangs on 'Post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/lift_b: position from world key 'world_translation_m' but the anchor hangs on 'Post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/maul_face: position from world key 'world_translation_m' but the anchor hangs on 'Maul': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/maul_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'Maul': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/maul_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Maul': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/plank_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'Plank': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/plank_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Plank': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/post_foot: position from world key 'world_translation_m' but the anchor hangs on 'Post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/post_top: position from world key 'world_translation_m' but the anchor hangs on 'Post': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/rammer_foot: position from world key 'world_translation_m' but the anchor hangs on 'Rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/rammer_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'Rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/rammer_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Rammer': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/spade_grip_L: position from world key 'world_translation_m' but the anchor hangs on 'Spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/spade_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/spade_tip: position from world key 'world_translation_m' but the anchor hangs on 'Spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/spade_tread: position from world key 'world_translation_m' but the anchor hangs on 'Spade': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/wedge_1_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Wedge_1': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/wedge_1_head: position from world key 'world_translation_m' but the anchor hangs on 'Wedge_1': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/wedge_2_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Wedge_2': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/wedge_2_head: position from world key 'world_translation_m' but the anchor hangs on 'Wedge_2': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/wedge_3_grip_R: position from world key 'world_translation_m' but the anchor hangs on 'Wedge_3': translation is world, not parent-relative
+anchor world_with_parent SLAV-BUILD-001/r001/build_props/wedge_3_head: position from world key 'world_translation_m' but the anchor hangs on 'Wedge_3': translation is world, not parent-relative
+SLAV-BUILD-001 r001   5 models
+SLAV-HOUSEWARE-001 r001   8 models
+SLAV-PERSON-001 r001   4 models
+SLAV-POTTERY-001 r001   9 models
+SLAV-POTTERY-002 r001   7 models
+anchor degenerate_yaw SLAV-IRONKIT-001/r001/knife_small/belt_hook: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw SLAV-IRONKIT-001/r001/axe_shafthole/hang: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+anchor degenerate_yaw SLAV-IRONKIT-001/r001/awl_bone_handle/grip: the orientation points straight up or down: no heading, yaw 0 (tilt is not kept)
+SLAV-IRONKIT-001 r001   9 models
+wrote museum/data/assets.json

@@ -1,0 +1,1099 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-POTTERY-002",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Opus 5.5 3D modeller (AI agent) for the project owner",
+ "actual_agent_model": "Claude Opus 5.5 (assigned model; self-reported)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF exporter, re-import)",
+  "Python 3.9.6 + NumPy + Pillow",
+  "Godot 4.5.1 stable (Compatibility / OpenGL 4.1 Metal, Apple M1 Pro)",
+  "ffmpeg"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "Composite kit: null. Pot placeholders stay inside the measured Libice values quoted in SLAV-POTTERY-001.md (SLAV-B2 pp. 165, 172) - see PROVENANCE.md; everything else is R.",
+ "label": "Hand-made pots fired at low temperature - the firing place is a reconstruction.",
+ "models": [
+  {
+   "file": "models/clay_coil.glb",
+   "role": "Hand-held coil for pot_coil_build (coil_hold under hand.L).",
+   "triangles": 44,
+   "triangles_godot_import": 44,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 0.0159,
+    "height": 0.24,
+    "depth": 0.0175,
+    "min": [
+     -0.00809,
+     -0.12,
+     -0.00883
+    ],
+    "max": [
+     0.00782,
+     0.12,
+     0.00872
+    ]
+   },
+   "anchors": {
+    "grip": {
+     "parent": "clay_coil",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/clay_lump_set.glb",
+   "role": "Clay lump, three rolled coils, sand/grit temper heap, water bowl with inturned rim (placeholder for SLAV-POTTERY-001 bowl_inturned). Placed at potting_board/set_spot.",
+   "triangles": 300,
+   "triangles_godot_import": 300,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 0.4352,
+    "height": 0.0882,
+    "depth": 0.4538,
+    "min": [
+     -0.22509,
+     -0.00021,
+     -0.2157
+    ],
+    "max": [
+     0.21015,
+     0.088,
+     0.23806
+    ]
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "clay_lump_set",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "bowl_dip": {
+     "parent": "clay_lump_set",
+     "rest_position": [
+      0.02,
+      0.052,
+      0.14
+     ]
+    },
+    "coil_pick": {
+     "parent": "clay_lump_set",
+     "rest_position": [
+      0.17,
+      0.017,
+      -0.02
+     ]
+    },
+    "lump_top": {
+     "parent": "clay_lump_set",
+     "rest_position": [
+      0.03,
+      0.088,
+      -0.12
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "budget": {
+    "limit": 400,
+    "applies_to": "model",
+    "measured_max": 300,
+    "within": true
+   }
+  },
+  {
+   "file": "models/drying_row.glb",
+   "role": "Five unfired (green) pots, matte grey, no firing clouds, under a lean-to of branches with brushwood.",
+   "triangles": 1092,
+   "triangles_godot_import": 1092,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 2.0407,
+    "height": 1.0304,
+    "depth": 0.6679,
+    "min": [
+     -1.01036,
+     -0.01039,
+     -0.17591
+    ],
+    "max": [
+     1.0303,
+     1.02003,
+     0.49198
+    ]
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "drying_row",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "pot_slot_0": {
+     "parent": "drying_row",
+     "rest_position": [
+      -0.58,
+      0.0,
+      0.16
+     ]
+    },
+    "pot_slot_1": {
+     "parent": "drying_row",
+     "rest_position": [
+      -0.29,
+      0.0,
+      0.2
+     ]
+    },
+    "pot_slot_2": {
+     "parent": "drying_row",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.15
+     ]
+    },
+    "pot_slot_3": {
+     "parent": "drying_row",
+     "rest_position": [
+      0.28,
+      0.0,
+      0.2
+     ]
+    },
+    "pot_slot_4": {
+     "parent": "drying_row",
+     "rest_position": [
+      0.55,
+      0.0,
+      0.17
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "budget": {
+    "limit": 1200,
+    "applies_to": "model",
+    "measured_max": 1092,
+    "within": true
+   }
+  },
+  {
+   "file": "models/fire_stick.glb",
+   "role": "Hazel stick, two instances for fire_lift_pot (prop_stick under hand.R, prop_stick_L under hand.L).",
+   "triangles": 44,
+   "triangles_godot_import": 44,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 0.0374,
+    "height": 0.68,
+    "depth": 0.0367,
+    "min": [
+     -0.01143,
+     0.0,
+     -0.01773
+    ],
+    "max": [
+     0.02598,
+     0.68,
+     0.01893
+    ]
+   },
+   "anchors": {
+    "grip": {
+     "parent": "fire_stick",
+     "rest_position": [
+      0.0,
+      0.12,
+      0.0
+     ]
+    },
+    "tip": {
+     "parent": "fire_stick",
+     "rest_position": [
+      0.0,
+      0.68,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/fired_pot.glb",
+   "role": "Free copy of fired_pot_2 (same geometry) that follows lift_pot_hold and stays at pot_drop.",
+   "triangles": 140,
+   "triangles_godot_import": 140,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 0.1822,
+    "height": 0.2001,
+    "depth": 0.1804,
+    "min": [
+     -0.09191,
+     0.0,
+     -0.09057
+    ],
+    "max": [
+     0.09034,
+     0.20008,
+     0.08982
+    ]
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "fired_pot",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "rim_top": {
+     "parent": "fired_pot",
+     "rest_position": [
+      0.0,
+      0.198,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/firewood_billet.glb",
+   "role": "Split billet carried in fire_tend (prop_wood under hand.R).",
+   "triangles": 16,
+   "triangles_godot_import": 16,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 0.0744,
+    "height": 0.46,
+    "depth": 0.074,
+    "min": [
+     -0.03359,
+     0.0,
+     -0.03531
+    ],
+    "max": [
+     0.04077,
+     0.46,
+     0.03865
+    ]
+   },
+   "anchors": {
+    "grip": {
+     "parent": "firewood_billet",
+     "rest_position": [
+      0.0,
+      0.08,
+      0.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": []
+  },
+  {
+   "file": "models/firing_hollow.glb",
+   "role": "Shallow firing hollow (floor d 1.12 m, spoil bank to d 1.64 m) with sherd bed and woodpile; exclusive state nodes Stacked / Burning / Cooling / Opened; Opened has six separate fired pots fired_pot_0..5 (pot 4 cracked).",
+   "triangles": 4365,
+   "triangles_godot_import": 4365,
+   "materials": 4,
+   "material_names": [
+    "slav_pottery_kit",
+    "slav_pottery_glow",
+    "slav_pottery_flame",
+    "slav_pottery_smoke"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 1.618,
+    "height": 2.0,
+    "depth": 1.9334,
+    "min": [
+     -0.83094,
+     0.0,
+     -0.80427
+    ],
+    "max": [
+     0.78706,
+     2.0,
+     1.12913
+    ]
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fire_center": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.0,
+      0.004,
+      0.0
+     ]
+    },
+    "lift_anchor": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      -1.05,
+      0.0,
+      0.05
+     ]
+    },
+    "pot_drop": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      -0.77638,
+      0.0,
+      -0.70175
+     ]
+    },
+    "pot_slot_0": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.0,
+      0.016,
+      0.2
+     ]
+    },
+    "pot_slot_1": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.19,
+      0.016,
+      0.04
+     ]
+    },
+    "pot_slot_2": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      -0.18,
+      0.016,
+      0.05
+     ]
+    },
+    "pot_slot_3": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.1,
+      0.016,
+      -0.17
+     ]
+    },
+    "pot_slot_4": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      -0.12,
+      0.016,
+      -0.18
+     ]
+    },
+    "pot_slot_5": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.0,
+      0.016,
+      -0.01
+     ]
+    },
+    "tend_anchor": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.0,
+      0.0,
+      1.18
+     ]
+    },
+    "wood_input": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.08,
+      0.22,
+      0.4
+     ]
+    },
+    "wood_pick": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.21,
+      0.17,
+      0.99
+     ]
+    },
+    "woodpile": {
+     "parent": "firing_hollow",
+     "rest_position": [
+      0.36,
+      0.0,
+      0.98
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [
+    {
+     "material": "slav_pottery_flame",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": false,
+     "why": "fire / smoke cut-out cards (brief: MASK); back faces are explicit reversed triangles, so doubleSided stays false"
+    },
+    {
+     "material": "slav_pottery_smoke",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": false,
+     "why": "fire / smoke cut-out cards (brief: MASK); back faces are explicit reversed triangles, so doubleSided stays false"
+    }
+   ],
+   "extensions": [],
+   "states": {
+    "Burning": {
+     "triangles_state_node_subtree": 1044,
+     "triangles_with_shared_root": 1356
+    },
+    "Cooling": {
+     "triangles_state_node_subtree": 1053,
+     "triangles_with_shared_root": 1365
+    },
+    "Opened": {
+     "triangles_state_node_subtree": 988,
+     "triangles_with_shared_root": 1300
+    },
+    "Stacked": {
+     "triangles_state_node_subtree": 968,
+     "triangles_with_shared_root": 1280
+    }
+   },
+   "shared_root_triangles": 312,
+   "budget": {
+    "limit": 1800,
+    "applies_to": "per state incl. shared hollow",
+    "measured_max": 1365,
+    "within": true
+   }
+  },
+  {
+   "file": "models/person_firing.glb",
+   "role": "SLAV-PERSON-001 r001 body a (byte-identical mesh/skin/palette) with firing clips.",
+   "triangles": 2232,
+   "triangles_godot_import": 2232,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "palette_a 256x256 PNG sha256 3cc93390e968c6d1"
+   ],
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.382,
+    "min": [
+     -0.30227,
+     -0.0,
+     -0.19
+    ],
+    "max": [
+     0.30227,
+     1.7,
+     0.192
+    ]
+   },
+   "anchors": {
+    "belt_side.L": {
+     "parent": "pelvis",
+     "rest_position": [
+      0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "rest_position": [
+      -0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "rest_position": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "rest_position": [
+      0.0,
+      1.32,
+      0.12
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "rest_position": [
+      0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "rest_position": [
+      -0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "rest_position": [
+      0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "rest_position": [
+      -0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "lift_pot_hold": {
+     "parent": "hand.R",
+     "rest_position": [
+      -0.23682,
+      0.46357,
+      0.60493
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "rest_position": [
+      0.0,
+      1.452,
+      0.006
+     ]
+    },
+    "prop_stick": {
+     "parent": "hand.R",
+     "rest_position": [
+      -0.24317,
+      0.75838,
+      2e-05
+     ]
+    },
+    "prop_stick_L": {
+     "parent": "hand.L",
+     "rest_position": [
+      0.24317,
+      0.75838,
+      2e-05
+     ]
+    },
+    "prop_wood": {
+     "parent": "hand.R",
+     "rest_position": [
+      -0.22443,
+      0.75513,
+      -5e-05
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "rest_position": [
+      0.25682,
+      0.8776,
+      0.0
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "rest_position": [
+      -0.25682,
+      0.8776,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "fire_lift_pot",
+     "duration_s": 3.6,
+     "loop_mode": "once (idle -> idle)",
+     "keys_per_channel": [
+      109
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "fire_tend",
+     "duration_s": 4.0,
+     "loop_mode": "loop (idle -> idle)",
+     "keys_per_channel": [
+      121
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "fixture_parity_pass": true,
+   "new_nodes": [
+    "lift_pot_hold",
+    "prop_stick",
+    "prop_stick_L",
+    "prop_wood"
+   ],
+   "triangles_note": "character mesh is the unchanged SLAV-PERSON-001 r001 body a; clips have no tris budget"
+  },
+  {
+   "file": "models/person_potting.glb",
+   "role": "SLAV-PERSON-001 r001 body a (byte-identical mesh/skin/palette) with kneeling potting clips.",
+   "triangles": 2232,
+   "triangles_godot_import": 2232,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    "palette_a 256x256 PNG sha256 3cc93390e968c6d1"
+   ],
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.382,
+    "min": [
+     -0.30227,
+     -0.0,
+     -0.19
+    ],
+    "max": [
+     0.30227,
+     1.7,
+     0.192
+    ]
+   },
+   "anchors": {
+    "belt_side.L": {
+     "parent": "pelvis",
+     "rest_position": [
+      0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "rest_position": [
+      -0.172,
+      1.016,
+      0.0
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "rest_position": [
+      -0.0089,
+      0.94836,
+      0.02789
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "rest_position": [
+      0.0,
+      1.32,
+      0.12
+     ]
+    },
+    "coil_hold": {
+     "parent": "hand.L",
+     "rest_position": [
+      0.24233,
+      0.77553,
+      0.0
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "rest_position": [
+      0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "rest_position": [
+      -0.078,
+      1.542,
+      -0.004
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "rest_position": [
+      0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "rest_position": [
+      -0.07536,
+      1.6,
+      0.06981
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "rest_position": [
+      0.0,
+      1.452,
+      0.006
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "rest_position": [
+      0.25682,
+      0.8776,
+      0.0
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "rest_position": [
+      -0.25682,
+      0.8776,
+      0.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "pot_coil_build",
+     "duration_s": 5.0,
+     "loop_mode": "loop (K0 -> K0)",
+     "keys_per_channel": [
+      151
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "pot_kneel_enter",
+     "duration_s": 2.0,
+     "loop_mode": "once (idle -> K0)",
+     "keys_per_channel": [
+      61
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "pot_kneel_exit",
+     "duration_s": 2.0,
+     "loop_mode": "once (K0 -> idle)",
+     "keys_per_channel": [
+      61
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    },
+    {
+     "name": "pot_smooth",
+     "duration_s": 3.5,
+     "loop_mode": "loop (K0 -> K0)",
+     "keys_per_channel": [
+      106
+     ],
+     "interpolation": [
+      "LINEAR"
+     ]
+    }
+   ],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "fixture_parity_pass": true,
+   "new_nodes": [
+    "coil_hold"
+   ],
+   "triangles_note": "character mesh is the unchanged SLAV-PERSON-001 r001 body a; clips have no tris budget"
+  },
+  {
+   "file": "models/potting_board.glb",
+   "role": "Board on the ground with a chaff/millet husk underlay; pot being built in exclusive state nodes Base / Coils_half / Coils_full / Smoothed (vase-shaped pot, Libice pot 2 size).",
+   "triangles": 880,
+   "triangles_godot_import": 880,
+   "materials": 1,
+   "material_names": [
+    "slav_pottery_kit"
+   ],
+   "textures": [
+    "slav_pottery_002_atlas 1024x1024 PNG sha256 c12ad7f92445563d"
+   ],
+   "export_bounds_m": {
+    "width": 0.4372,
+    "height": 0.2317,
+    "depth": 0.3615,
+    "min": [
+     -0.21861,
+     0.0,
+     -0.18076
+    ],
+    "max": [
+     0.21861,
+     0.23174,
+     0.18076
+    ]
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "potting_board",
+     "rest_position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "pot_base": {
+     "parent": "potting_board",
+     "rest_position": [
+      0.0,
+      0.032,
+      0.0
+     ]
+    },
+    "set_spot": {
+     "parent": "potting_board",
+     "rest_position": [
+      -0.36,
+      0.0,
+      -0.2
+     ]
+    },
+    "work_anchor": {
+     "parent": "potting_board",
+     "rest_position": [
+      0.0,
+      0.0,
+      -0.48
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "extensions": [],
+   "states": {
+    "Base": {
+     "triangles_state_node_subtree": 120,
+     "triangles_with_shared_root": 160
+    },
+    "Coils_full": {
+     "triangles_state_node_subtree": 280,
+     "triangles_with_shared_root": 320
+    },
+    "Coils_half": {
+     "triangles_state_node_subtree": 200,
+     "triangles_with_shared_root": 240
+    },
+    "Smoothed": {
+     "triangles_state_node_subtree": 240,
+     "triangles_with_shared_root": 280
+    }
+   },
+   "shared_root_triangles": 40,
+   "budget": {
+    "limit": 900,
+    "applies_to": "all states together",
+    "measured_max": 880,
+    "within": true
+   }
+  }
+ ],
+ "kit_unique_materials": 4,
+ "kit_unique_material_names": [
+  "slav_pottery_flame",
+  "slav_pottery_glow",
+  "slav_pottery_kit",
+  "slav_pottery_smoke"
+ ],
+ "kit_unique_textures": [
+  "slav_pottery_002_atlas 1024x1024 RGBA PNG sha256 c12ad7f92445563d1e375ed21aab4c424978dad855a84895cec41c71b0b6be63 (one image, embedded in every kit GLB)",
+  "person_palette 256x256 PNG (SLAV-PERSON-001 r001 palette_a, unchanged)"
+ ],
+ "inventories": {
+  "extensionsUsed": [],
+  "doubleSided_true": false,
+  "alphaModes": [
+   "MASK",
+   "absent"
+  ],
+  "MASK_materials": [
+   [
+    "models/firing_hollow.glb",
+    "slav_pottery_flame",
+    "MASK",
+    "absent"
+   ],
+   [
+    "models/firing_hollow.glb",
+    "slav_pottery_smoke",
+    "MASK",
+    "absent"
+   ]
+  ]
+ },
+ "repeat_demo": {
+  "clay_sets": 6,
+  "drying_rows": 6,
+  "fire_people": 2,
+  "firing_hollows": 2,
+  "households": 6,
+  "note": "one state visible per board/hollow (states are exclusive); people counted with their full mesh",
+  "potters": 6,
+  "potting_boards": 6,
+  "visible_mesh_instances": 42,
+  "visible_triangles": 30384
+ },
+ "reference_ids": [
+  "SLAV-B1 p. 162",
+  "SLAV-B2 pp. 165, 172, 181",
+  "SLAV-B3 p. 162",
+  "SLAV-B6 p. 428",
+  "SLAV-B7 pp. 392-393",
+  "SLAV-B8 abstract",
+  "SLAV-B13 abstract",
+  "SB01",
+  "SB02",
+  "SB03",
+  "SB05 (comparators only)"
+ ],
+ "fixture_hashes": {
+  "SLAV-PERSON-001 r001 models/person_slav_a.glb (origin/art/slav-person-001-r001 @ 0ea85e5)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "SLAV-PERSON-001 r001 source/person_slav_a.blend": "c2f746ba6749ed8b39ff96db19e426bf184caa0e3e512ff77ec16b702e1a1ab5",
+  "SLAV-PERSON-001 r001 source/gen_person_r002.py (= PERSON r002 source/gen_person.py)": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "SLAV-PERSON-001 r001 source/gen_slav_person.py": "d7ebc3ba8ae8e88d8c2195d0ac42419f19db90df89693656652dffd1e97e5b66",
+  "SLAV-PERSON-001 r001 source/palette_a.png": "3cc93390e968c6d1bbe85e77bd2509e3c8762f0444b4bfd3109300155e9684ce",
+  "HOUSE-001 fixture model.glb (preview scale stand-in only, not shipped)": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+ },
+ "parts_and_uncertainties": [
+  "Open/pit firing in a hollow is R: the sources give only 550-850 C (SLAV-B8) and no Prague-type kiln was found.",
+  "Hollow size (c. 1.5 m), sherd bed, fuel, batch size (six pots), the lean-to, drying time and all postures are R.",
+  "Pots are this kit's own placeholders for SLAV-POTTERY-001 (not merged when this job ran), sized after Libice pots.",
+  "The potter and the schedule are F; the person body is SLAV-PERSON-001 a."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "SLAV-POTTERY-001 was not available: firing/drying/board pots and the water bowl are labelled placeholders (swap targets: pot_vase_m, pot_wide_s, pot_squat_s, cup_small, bowl_inturned).",
+  "Kneeling clips pot_coil_build / pot_smooth loop on a shared kneeling pose K0; pot_kneel_enter / pot_kneel_exit connect K0 to the SLAV-PERSON-001 idle pose (the brief's 'start/end on idle' is met through these transitions).",
+  "Extra models beyond the required list: clay_coil, fire_stick, firewood_billet, fired_pot (hand props / the lifted pot).",
+  "Extra hand nodes beyond the brief: coil_hold (hand.L), prop_stick_L (hand.L), prop_wood and lift_pot_hold (hand.R).",
+  "Batch-1 sunken house not merged: HOUSE-001 is used in previews for scale only and is not an Early Slavic house.",
+  "The economy-batch4 README path named in the assignment was not present in this workspace; the restated rules in art/briefs/slavic-batch2/README.md were followed.",
+  "Repository intake tool tools/inspect_asset.py does not know this ID; it was not used or edited. Independent measurements are in checks/."
+ ]
+}

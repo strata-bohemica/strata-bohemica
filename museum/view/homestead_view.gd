@@ -36,6 +36,7 @@ var motion := 1.0                   # liveliness of the fires (view/light_view.g
 var speed := 1.0                    # how fast the game runs (view/light_view.gd): fast flicker fades at x10/x40
 var home_id := 0                    # the house id: gives each fire its own flicker phase
 var day_length := 360.0
+var season := 1.0                   # 0 winter .. 1 summer (core/season.gd): the hearth follows the darker winter
 var _hearth_pos := Vector3.ZERO
 var workplace := Transform3D.IDENTITY
 var travels := false                # the worker moves while working (the plough): their transform follows the schedule
@@ -83,26 +84,29 @@ func build(homestead: Dictionary, craft: Dictionary, p_ground: Callable = Callab
 			"pos": light.position, "color": light.light_color, "phase": Lighting.phase_of(home_id, lights.size())})
 	for a in homestead.get("animals", []):
 		_build_animal(a)
+	var door_anchor := str(homestead.house.get("door_inside_anchor", "door_inside"))
+	var entry_anchor := str(homestead.house.get("entry_anchor", "entry"))
+	var hearth_anchor := str(homestead.house.get("hearth_anchor", "hearth_spot"))
 	glow = OmniLight3D.new()
 	glow.light_color = Color("#FFB070")
 	glow.omni_range = DOOR_RANGE
-	glow.position = Catalogue.anchor(homestead.house.model, "door_inside").get("pos", Vector3(0, 1.2, 2.2)) + Vector3(0, 1.4, 0)
+	glow.position = Catalogue.anchor(homestead.house.model, door_anchor).get("pos", Vector3(0, 1.2, 2.2)) + Vector3(0, 1.4, 0)
 	add_child(glow)
 	hearth = OmniLight3D.new()
 	hearth.light_color = HEARTH_COLOR
 	hearth.omni_range = HEARTH_RANGE
-	_hearth_pos = Catalogue.anchor(homestead.house.model, "hearth_spot").get("pos", Vector3.ZERO) + Vector3(0, HEARTH_HEIGHT, 0)
+	_hearth_pos = Catalogue.anchor(homestead.house.model, hearth_anchor).get("pos", Vector3.ZERO) + Vector3(0, HEARTH_HEIGHT, 0)
 	hearth.position = _hearth_pos
 	add_child(hearth)
-	doorway = _doorway(homestead.house.model)
+	doorway = _doorway(homestead.house.model, door_anchor, entry_anchor)
 	add_child(doorway)
 	if travels:
 		_calibrate_team(craft, homestead)      # last: it applies a pose, which needs the whole view built
 
 ## A quad in the door opening, just inside the wall, facing out: it glows with the hearth (emission, no light).
-func _doorway(model: String) -> MeshInstance3D:
-	var inside: Vector3 = Catalogue.anchor(model, "door_inside").get("pos", Vector3(0, 0, 2.2))
-	var entry: Vector3 = Catalogue.anchor(model, "entry").get("pos", inside + Vector3(0, 0, 0.85))
+func _doorway(model: String, door_anchor: String = "door_inside", entry_anchor: String = "entry") -> MeshInstance3D:
+	var inside: Vector3 = Catalogue.anchor(model, door_anchor).get("pos", Vector3(0, 0, 2.2))
+	var entry: Vector3 = Catalogue.anchor(model, entry_anchor).get("pos", inside + Vector3(0, 0, 0.85))
 	var quad := QuadMesh.new()
 	quad.size = DOORWAY_SIZE
 	var mat := StandardMaterial3D.new()
@@ -329,6 +333,19 @@ func _build_prop(def: Dictionary) -> void:
 		elif place.has("station"):
 			var n := root.find_child(str(place.station), true, false) as Node3D
 			root.transform = workplace * n.transform.affine_inverse()
+		elif place.has("anchor"):
+			# An anchor on the house model, not the work place: a prop that belongs to the house (the corner oven).
+			# The prop's own origin lands on the anchor, turned by yaw_deg and lifted by offset_m (an adapter the
+			# contact pass measured: the oven's slabs sit 23.55 mm below its origin).
+			var anchor_node := house.find_child(str(place.anchor), true, false) as Node3D
+			assert(anchor_node != null, "anchor %s not found on the house" % place.anchor)
+			var in_house := Transform3D.IDENTITY
+			var walk: Node = anchor_node
+			while walk != house and walk != null:
+				in_house = (walk as Node3D).transform * in_house
+				walk = walk.get_parent()
+			var offset := _v(place.get("offset_m", [0.0, 0.0, 0.0]))
+			root.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(place.get("yaw_deg", 0.0)))), in_house.origin + offset)
 		else:
 			var anchor := _anchor_transform(str(place.on), str(place.node))
 			if place.has("instances"):
@@ -361,7 +378,7 @@ func apply(state: Dictionary, night: float = 0.0, cutaway: bool = false, time: f
 	house.visible = not cutaway
 	# the house hearth (SB-017): fed in the evening and before work, smouldering at night; the doorway shows it
 	var hf := Lighting.fire(time, Lighting.phase_of(home_id, 9), motion, day_length, speed)
-	var h := Lighting.hearth(time, day_length) * float(hf.energy)
+	var h := Lighting.hearth(time, day_length, season) * float(hf.energy)
 	var hc := Lighting.fire_color(HEARTH_COLOR, float(hf.warmth))
 	glow.light_energy = DOOR_ENERGY * h
 	glow.light_color = Color("#FFB070").lerp(hc, 0.5)
