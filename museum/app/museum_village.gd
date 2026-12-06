@@ -28,6 +28,7 @@ const Weather = preload("res://museum/core/weather.gd")
 const Lighting = preload("res://museum/core/lighting.gd")
 const LightView = preload("res://museum/view/light_view.gd")
 const Season = preload("res://museum/core/season.gd")
+const DayClock = preload("res://museum/core/day_clock.gd")
 
 const START_FRACTION := 0.30    # a bright morning, the households already at work
 const OVERVIEW_DIST := 175.0
@@ -261,8 +262,7 @@ func apply_layout(size: Vector2) -> void:
 	var epoch_rect: Rect2 = layout.epoch
 	_epoch_has_room = epoch_rect.size.x > 0.0
 	if _epoch_has_room:
-		epoch_dock.position = epoch_rect.position
-		epoch_dock.size = epoch_rect.size
+		epoch_dock.place(epoch_rect)
 	observer.apply_layout(layout, size)
 	_fit_hud()
 
@@ -487,7 +487,7 @@ func _finish_transition() -> void:
 
 ## Jump to a time of day (0..1), keeping the day number.
 func scrub(fraction: float) -> void:
-	t = world.occupied[focus_ids[0]].schedule.clock.time_at(t, fraction)
+	t = DayClock.new(float(period.day_length_s)).time_at(t, fraction)
 
 ## Jump to an annual phase (0..1), keeping the time of day.
 func scrub_year(phase: float) -> void:
@@ -557,7 +557,7 @@ func _focus_target() -> Vector3:
 	return (village.character_world(selected) if follow else village.workplace_world(selected)) + Vector3(0, 0.9, 0)
 
 func _refresh(delta: float) -> void:
-	var clock = world.occupied[focus_ids[0]].schedule.clock
+	var clock = DayClock.new(float(period.day_length_s))      # the epoch's day; an epoch with no staffed house (T0) has no schedule to borrow it from
 	var day_length := float(period.day_length_s)
 	year_phase = Season.phase(t, day_length)
 	season_id = Season.season(t, day_length)

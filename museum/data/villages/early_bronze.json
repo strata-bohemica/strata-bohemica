@@ -1,0 +1,177 @@
+{
+  "id": "early_bronze",
+  "schema": 1,
+  "disc_radius_m": 70.0,
+  "note": "F: hypothetical Early Bronze Age (Únětice) settlement on the museum terrain, T0 step: 5 houses (3 longhouses 21/16/16 m, 2 short houses 8 x 5 m) after the epoch plan; long axis roughly E-W (R in the plan, a small sample); every position is our choice (F), placed on the flattest ground of the shared terrain. No fields, paths or trees yet (T1).",
+  "houses": [
+    {
+      "id": 1,
+      "cluster": "t0",
+      "label": "Dlouhý dům 21 m",
+      "class": "F",
+      "pos": [
+        18.5,
+        19.5
+      ],
+      "y": 10.71,
+      "yaw_deg": 0.0,
+      "door": "E"
+    },
+    {
+      "id": 2,
+      "cluster": "t0",
+      "label": "Dlouhý dům 16 m",
+      "class": "F",
+      "pos": [
+        -21.0,
+        18.0
+      ],
+      "y": 7.61,
+      "yaw_deg": 10.0,
+      "door": "E"
+    },
+    {
+      "id": 3,
+      "cluster": "t0",
+      "label": "Dlouhý dům 16 m",
+      "class": "F",
+      "pos": [
+        12.0,
+        -13.5
+      ],
+      "y": 14.32,
+      "yaw_deg": -20.0,
+      "door": "E"
+    },
+    {
+      "id": 4,
+      "cluster": "t0",
+      "label": "Krátký dům 8 × 5 m",
+      "class": "F",
+      "pos": [
+        7.0,
+        8.5
+      ],
+      "y": 10.88,
+      "yaw_deg": 0.0,
+      "door": "E"
+    },
+    {
+      "id": 5,
+      "cluster": "t0",
+      "label": "Krátký dům 8 × 5 m",
+      "class": "F",
+      "pos": [
+        32.5,
+        34.0
+      ],
+      "y": 11.33,
+      "yaw_deg": 0.0,
+      "door": "E"
+    }
+  ],
+  "paths": [],
+  "fields": [],
+  "stream": {
+    "points": [
+      [
+        -52.09,
+        43.71
+      ],
+      [
+        -52.68,
+        40.0
+      ],
+      [
+        -53.82,
+        36.0
+      ],
+      [
+        -55.21,
+        32.0
+      ],
+      [
+        -56.39,
+        28.0
+      ],
+      [
+        -56.86,
+        24.0
+      ],
+      [
+        -56.23,
+        20.0
+      ],
+      [
+        -54.38,
+        16.0
+      ],
+      [
+        -51.52,
+        12.0
+      ],
+      [
+        -48.13,
+        8.0
+      ],
+      [
+        -44.84,
+        4.0
+      ],
+      [
+        -42.25,
+        -0.0
+      ],
+      [
+        -40.8,
+        -4.0
+      ],
+      [
+        -40.61,
+        -8.0
+      ],
+      [
+        -41.49,
+        -12.0
+      ],
+      [
+        -43.02,
+        -16.0
+      ],
+      [
+        -44.65,
+        -20.0
+      ],
+      [
+        -45.95,
+        -24.0
+      ],
+      [
+        -46.67,
+        -28.0
+      ],
+      [
+        -46.86,
+        -32.0
+      ],
+      [
+        -46.81,
+        -36.0
+      ],
+      [
+        -46.94,
+        -40.0
+      ],
+      [
+        -47.65,
+        -44.0
+      ],
+      [
+        -48.84,
+        -47.31
+      ]
+    ],
+    "width_m": 4.0
+  },
+  "trees": []
+}

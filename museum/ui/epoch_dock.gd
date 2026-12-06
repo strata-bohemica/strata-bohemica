@@ -24,9 +24,28 @@ func _init() -> void:
 	switch_row.add_theme_constant_override("v_separation", 4)
 	switch_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(switch_row)
+	switch_row.sort_children.connect(_shrink_to_place)
+
+## The app's layout rect. A Control never shrinks below its minimum, and the row's minimum is only updated when it
+## re-sorts, so a dock placed while it still held more buttons (or was narrower) would keep the old height; after
+## every re-sort the dock shrinks back to the placed rect (or its new minimum, whichever is taller).
+var _placed := Rect2()
+
+func place(rect: Rect2) -> void:
+	_placed = rect
+	position = rect.position
+	size = rect.size
+
+func _shrink_to_place() -> void:
+	if _placed.size == Vector2.ZERO:
+		return
+	var h := maxf(_placed.size.y, get_combined_minimum_size().y)
+	if size.y > h + 0.5:
+		size = Vector2(size.x, h)
 
 func set_epochs(epochs: Array, current: String) -> void:
 	for b in buttons.values():
+		switch_row.remove_child(b)      # at once: a queued button would still count in the row's size until the frame ends
 		b.queue_free()
 	buttons.clear()
 	_epochs = epochs
@@ -104,13 +123,17 @@ func fit_height() -> void:
 func _refresh() -> void:
 	for e in _epochs:
 		var b: Button = buttons[str(e.id)]
-		b.text = button_text(e, _lang)
+		b.text = button_text(e, _lang, _narrow)
 		b.tooltip_text = I18n.tr_("ui.epoch", _lang)
 		b.set_pressed_no_signal(str(e.id) == _current)
 
 ## The years, and for an epoch still in progress (SB-364) a second line with the "in progress" label.
-static func button_text(e: Dictionary, lang: String) -> String:
+## `compact` (a phone): a leading "around" becomes "~", so all registered epochs fit above the time bar at 320 px.
+static func button_text(e: Dictionary, lang: String, compact: bool = false) -> String:
 	var text: String = I18n.pick(e.label, lang)
+	var around: String = I18n.tr_("ui.epoch_around", lang) + " "
+	if compact and text.begins_with(around):
+		text = "~ " + text.substr(around.length())
 	if e.get("draft", false):
 		text += "\n" + I18n.tr_("ui.epoch_draft", lang)
 	return text

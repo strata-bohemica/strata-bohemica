@@ -1,0 +1,2711 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "LNE-HOUSE-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/late-neolithic-batch1/LNE-HOUSE-001.md + README.md (Late Neolithic batch 1); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md; kit metadata spec 2.0",
+ "author": "GitHub Copilot CLI (autonomous AI modelling agent) for the Bronze Bohemia project",
+ "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5) as reported by the harness",
+ "tools": [
+  "Blender 5.2 LTS (bpy generator source/gen_lnehouse.py, glTF exporter, re-import and reopen checks)",
+  "Godot Engine 4.5.1-stable (official) (headless import probe; GPU viewport captures, gl_compatibility over OpenGL 3)",
+  "Python 3 + NumPy (independent GLB parser source/inspect_glb.py; plan/clearance/ray checks source/contact_check.py)",
+  "ffmpeg (state-sequence GIFs from the Godot captures)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "orientation_convention": "long axis on Z; narrow north end at -Z, wide south gable with the door at +Z (= front); east = +X. Host rotates each house yaw +6 deg (6 deg west of north, Mšeno range 4-9 deg)",
+ "origin": "floor centre of the house footprint at (0,0,0); root node identity; all mesh nodes identity",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "plan_reference_m": "Mšeno whole-plan lengths 10.30-31.40 m (LNE-S3 pp. 274, 281); kit lengths 24.0 / 21.0 (18.0 core + 3.0 antae) / 20.0 m",
+ "measured_layout": {
+  "lnehouse_apse": {
+   "whole_plan_length_m": 24.169,
+   "outer_width_south_m": 7.722,
+   "outer_width_north_m": 5.295,
+   "outer_width_mid_m": 7.081,
+   "convex_bulge_per_side_m": 0.286,
+   "ridge_top_y_south_north": [
+    5.9876,
+    4.607
+   ],
+   "inner_triplets_z": [
+    -2.993,
+    4.504
+   ],
+   "inner_post_radius_range_m": [
+    0.154,
+    0.164
+   ],
+   "lane_clear_width_m": [
+    1.282,
+    1.283
+   ],
+   "door_S_opening_m": [
+    0.9,
+    1.7
+   ],
+   "floor_top_y": 0.02,
+   "eave_min_y": 1.7543,
+   "roof_max_y": 6.0943
+  },
+  "lnehouse_antae": {
+   "whole_plan_length_m": 21.212,
+   "outer_width_south_m": 7.224,
+   "outer_width_north_m": 5.292,
+   "outer_width_mid_m": 6.731,
+   "convex_bulge_per_side_m": 0.237,
+   "ridge_top_y_south_north": [
+    5.9856,
+    4.6128
+   ],
+   "inner_triplets_z": [
+    -4.496,
+    1.495
+   ],
+   "inner_post_radius_range_m": [
+    0.153,
+    0.168
+   ],
+   "lane_clear_width_m": [
+    1.276,
+    1.282
+   ],
+   "door_S_opening_m": [
+    0.9,
+    1.7
+   ],
+   "floor_top_y": 0.02,
+   "eave_min_y": 1.7246,
+   "roof_max_y": 6.1161
+  },
+  "lnehouse_postboat": {
+   "whole_plan_length_m": 20.222,
+   "outer_width_south_m": 7.251,
+   "outer_width_north_m": 5.797,
+   "outer_width_mid_m": 7.38,
+   "convex_bulge_per_side_m": 0.428,
+   "ridge_top_y_south_north": [
+    5.9985,
+    4.6928
+   ],
+   "inner_triplets_z": [
+    -5.006,
+    0.004,
+    5.005
+   ],
+   "inner_post_radius_range_m": [
+    0.155,
+    0.166
+   ],
+   "lane_clear_width_m": [
+    1.276,
+    1.264
+   ],
+   "door_S_opening_m": [
+    0.9,
+    1.7
+   ],
+   "floor_top_y": 0.02,
+   "eave_min_y": 1.7159,
+   "roof_max_y": 6.1065
+  }
+ },
+ "models": [
+  {
+   "file": "models/lnehouse_antae.glb",
+   "sha256": "38444f4a76d4c612325b40bd34672faf4dc9225e70d88a5cf9bd1a6cd37f78fe",
+   "bytes": 1473816,
+   "triangles": 5061,
+   "triangle_budget": 6500,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "Antae": 296,
+    "Door_S": 2,
+    "Floor": 112,
+    "PorchRoof": 250,
+    "Posts_internal": 132,
+    "Posts_wall": 833,
+    "Roof": 1236,
+    "RoofFrame_upper": 1056,
+    "Wallplates_ties": 168,
+    "Walls": 976
+   },
+   "godot_imported_triangles": 5061,
+   "materials": 3,
+   "material_names": [
+    "LNEHOUSE_wood",
+    "LNEHOUSE_daub",
+    "LNEHOUSE_thatch"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 8.9894,
+    "height": 6.4744,
+    "depth": 22.1,
+    "min": [
+     -4.4925,
+     -0.1,
+     -11.05
+    ],
+    "max": [
+     4.4969,
+     6.3744,
+     11.05
+    ]
+   },
+   "root_node": [
+    "lnehouse_antae"
+   ],
+   "nodes": [
+    "Antae",
+    "Door_S",
+    "Floor",
+    "PorchRoof",
+    "Posts_internal",
+    "Posts_wall",
+    "Roof",
+    "RoofFrame_upper",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      8.5
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      6.3
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      -1.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      -1.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      -1.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.48002,
+      0.02,
+      5.9
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      -7.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -9.3
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "porch_center": {
+     "position": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "standing point in the unroofed porch between the antae"
+    },
+    "roof_repair_point": {
+     "position": [
+      3.8,
+      1.8056,
+      -1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.3692,
+      0.02,
+      0.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.3692,
+      0.02,
+      0.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.4423,
+      0.02,
+      2.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.4423,
+      0.02,
+      2.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      4.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -2.6914,
+      0.02,
+      -3.1
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      2.6914,
+      0.02,
+      -3.1
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -2.9392,
+      0.02,
+      2.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      2.9392,
+      0.02,
+      2.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.2366,
+      0.02,
+      -8.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.2366,
+      0.02,
+      -8.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.25,
+      0.0,
+      -1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.25,
+      0.0,
+      -1.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_antae_roofoff.glb",
+   "sha256": "0e388d0506e349d42ad661f5411aabf116221fa7d50a0a1cb5acf30995ceccdd",
+   "bytes": 1354096,
+   "triangles": 2519,
+   "triangle_budget": 4048,
+   "budget_rule": "<= 80 % of lnehouse_antae (5061 tris)",
+   "within_budget": true,
+   "roofoff_ratio_of_base": 0.4977,
+   "triangles_by_node": {
+    "Antae": 296,
+    "Door_S": 2,
+    "Floor": 112,
+    "Posts_internal": 132,
+    "Posts_wall": 833,
+    "Wallplates_ties": 168,
+    "Walls": 976
+   },
+   "godot_imported_triangles": 2519,
+   "materials": 2,
+   "material_names": [
+    "LNEHOUSE_wood",
+    "LNEHOUSE_daub"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 7.5566,
+    "height": 2.26,
+    "depth": 21.2117,
+    "min": [
+     -3.7765,
+     -0.1,
+     -10.6031
+    ],
+    "max": [
+     3.7802,
+     2.16,
+     10.6087
+    ]
+   },
+   "root_node": [
+    "lnehouse_antae_roofoff"
+   ],
+   "nodes": [
+    "Antae",
+    "Door_S",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      8.5
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      6.3
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      -1.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      -1.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      -1.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.48002,
+      0.02,
+      5.9
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      -7.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -9.3
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "porch_center": {
+     "position": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "standing point in the unroofed porch between the antae"
+    },
+    "roof_repair_point": {
+     "position": [
+      3.8,
+      1.8056,
+      -1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.3692,
+      0.02,
+      0.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.3692,
+      0.02,
+      0.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.4423,
+      0.02,
+      2.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.4423,
+      0.02,
+      2.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      4.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -2.6914,
+      0.02,
+      -3.1
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      2.6914,
+      0.02,
+      -3.1
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -2.9392,
+      0.02,
+      2.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      2.9392,
+      0.02,
+      2.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.2366,
+      0.02,
+      -8.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.2366,
+      0.02,
+      -8.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.25,
+      0.0,
+      -1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.25,
+      0.0,
+      -1.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_apse.glb",
+   "sha256": "29ac39252c40dc499326fe5edacf6699eed45c5fadf457d3c54b702aa2ebc3a5",
+   "bytes": 1486204,
+   "triangles": 5411,
+   "triangle_budget": 7000,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "ApsePartition": 96,
+    "ApseWall": 372,
+    "Door_S": 2,
+    "Floor": 172,
+    "Posts_internal": 132,
+    "Posts_wall": 1017,
+    "Roof": 1592,
+    "RoofFrame_upper": 932,
+    "Wallplates_ties": 252,
+    "Walls": 844
+   },
+   "godot_imported_triangles": 5411,
+   "materials": 3,
+   "material_names": [
+    "LNEHOUSE_wood",
+    "LNEHOUSE_daub",
+    "LNEHOUSE_thatch"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 9.157,
+    "height": 6.1943,
+    "depth": 25.2864,
+    "min": [
+     -4.5776,
+     -0.1,
+     -12.7364
+    ],
+    "max": [
+     4.5793,
+     6.0943,
+     12.55
+    ]
+   },
+   "root_node": [
+    "lnehouse_apse"
+   ],
+   "nodes": [
+    "ApsePartition",
+    "ApseWall",
+    "Door_S",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Roof",
+    "RoofFrame_upper",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      13.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      10.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.72589,
+      0.02,
+      10.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.0,
+      0.02,
+      -10.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "roof_repair_point": {
+     "position": [
+      3.9285,
+      1.8564,
+      0.75
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      8.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_apse_roofoff.glb",
+   "sha256": "fb9a89380d723cc1e7622bd1d28c00b465440b339209fe745cd956598a409781",
+   "bytes": 1375288,
+   "triangles": 2887,
+   "triangle_budget": 4328,
+   "budget_rule": "<= 80 % of lnehouse_apse (5411 tris)",
+   "within_budget": true,
+   "roofoff_ratio_of_base": 0.5335,
+   "triangles_by_node": {
+    "ApsePartition": 96,
+    "ApseWall": 372,
+    "Door_S": 2,
+    "Floor": 172,
+    "Posts_internal": 132,
+    "Posts_wall": 1017,
+    "Wallplates_ties": 252,
+    "Walls": 844
+   },
+   "godot_imported_triangles": 2887,
+   "materials": 2,
+   "material_names": [
+    "LNEHOUSE_wood",
+    "LNEHOUSE_daub"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 7.732,
+    "height": 2.26,
+    "depth": 24.223,
+    "min": [
+     -3.866,
+     -0.1,
+     -12.083
+    ],
+    "max": [
+     3.866,
+     2.16,
+     12.14
+    ]
+   },
+   "root_node": [
+    "lnehouse_apse_roofoff"
+   ],
+   "nodes": [
+    "ApsePartition",
+    "ApseWall",
+    "Door_S",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      13.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      10.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.72589,
+      0.02,
+      10.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.0,
+      0.02,
+      -10.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "roof_repair_point": {
+     "position": [
+      3.9285,
+      1.8564,
+      0.75
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      8.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_apse_whitewash.glb",
+   "sha256": "340e8188b66dc57cee21f180562efd5fe6d289e3da34fb9e6268b9641204ecf1",
+   "bytes": 1501448,
+   "triangles": 5683,
+   "triangle_budget": 7000,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "ApsePartition": 96,
+    "ApseWall": 372,
+    "Door_S": 2,
+    "Floor": 172,
+    "Posts_internal": 132,
+    "Posts_wall": 1017,
+    "Roof": 1592,
+    "RoofFrame_upper": 932,
+    "Wallplates_ties": 252,
+    "Walls": 844,
+    "Whitewash": 272
+   },
+   "godot_imported_triangles": 5683,
+   "materials": 3,
+   "material_names": [
+    "LNEHOUSE_wood",
+    "LNEHOUSE_daub",
+    "LNEHOUSE_thatch"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 9.157,
+    "height": 6.1943,
+    "depth": 25.2864,
+    "min": [
+     -4.5776,
+     -0.1,
+     -12.7364
+    ],
+    "max": [
+     4.5793,
+     6.0943,
+     12.55
+    ]
+   },
+   "root_node": [
+    "lnehouse_apse_whitewash"
+   ],
+   "nodes": [
+    "ApsePartition",
+    "ApseWall",
+    "Door_S",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Roof",
+    "RoofFrame_upper",
+    "Wallplates_ties",
+    "Walls",
+    "Whitewash"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      13.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      10.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.72589,
+      0.02,
+      10.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.0,
+      0.02,
+      -10.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "roof_repair_point": {
+     "position": [
+      3.9285,
+      1.8564,
+      0.75
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      8.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_construction.glb",
+   "sha256": "65e14215e8ff83bec3586b3a841992e2d8de1d25b42505e0804a6dd576206e92",
+   "bytes": 1406524,
+   "triangles": 3543,
+   "triangle_budget": 6000,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "ApseWall": 252,
+    "Posts_internal": 132,
+    "Posts_wall": 1017,
+    "RoofFrame_upper": 276,
+    "TrenchStrip": 1234,
+    "Wallplates_ties": 252,
+    "Walls": 380
+   },
+   "godot_imported_triangles": 3543,
+   "materials": 2,
+   "material_names": [
+    "LNEHOUSE_wood",
+    "LNEHOUSE_daub"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 11.8577,
+    "height": 5.5397,
+    "depth": 26.4485,
+    "min": [
+     -5.8886,
+     -0.1,
+     -13.9244
+    ],
+    "max": [
+     5.9691,
+     5.4397,
+     12.5242
+    ]
+   },
+   "root_node": [
+    "lnehouse_construction"
+   ],
+   "nodes": [
+    "ApseWall",
+    "Posts_internal",
+    "Posts_wall",
+    "RoofFrame_upper",
+    "TrenchStrip",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      13.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      10.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      0.75
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.72589,
+      0.02,
+      10.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.0,
+      0.02,
+      -10.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.4
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.5132,
+      0.02,
+      2.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6078,
+      0.02,
+      4.35
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      8.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      2.8068,
+      0.02,
+      -0.85
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1825,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.1442,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.425,
+      0.0,
+      1.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_decay.glb",
+   "sha256": "7de2285ac73079a3e89035e78ca20159cd91bee8adb066066b2edcef36752ea8",
+   "bytes": 1373640,
+   "triangles": 3262,
+   "triangle_budget": 4500,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "Debris": 330,
+    "Floor": 116,
+    "Posts_internal": 198,
+    "Posts_wall": 1028,
+    "Roof": 538,
+    "Wallplates_ties": 24,
+    "Walls": 1028
+   },
+   "godot_imported_triangles": 3262,
+   "materials": 3,
+   "material_names": [
+    "LNEHOUSE_daub",
+    "LNEHOUSE_wood",
+    "LNEHOUSE_thatch"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 10.6674,
+    "height": 4.0943,
+    "depth": 21.8649,
+    "min": [
+     -5.2879,
+     -0.1,
+     -10.55
+    ],
+    "max": [
+     5.3795,
+     3.9943,
+     11.3149
+    ]
+   },
+   "root_node": [
+    "lnehouse_decay"
+   ],
+   "nodes": [
+    "Debris",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Roof",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      11.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      8.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      2.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      2.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.55191,
+      0.02,
+      8.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      -7.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.8
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.6786,
+      0.02,
+      4.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.6786,
+      0.02,
+      4.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6525,
+      0.02,
+      6.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6525,
+      0.02,
+      6.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -3.1443,
+      0.02,
+      0.9
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      3.1443,
+      0.02,
+      0.9
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1759,
+      0.02,
+      4.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1759,
+      0.02,
+      4.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.5041,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.5041,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.575,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.575,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_plan_set.glb",
+   "sha256": "1a41a3e8b71f03fda38249a6f8dbf8a2e0c3a0998e78629e0082ce3270dd9bb1",
+   "bytes": 1263776,
+   "triangles": 1166,
+   "triangle_budget": 1500,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "PlanMarkers": 656,
+    "TrenchStrip": 510
+   },
+   "godot_imported_triangles": 1166,
+   "materials": 1,
+   "material_names": [
+    "LNEHOUSE_daub"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 34.1091,
+    "height": 0.05,
+    "depth": 24.45,
+    "min": [
+     -16.95,
+     0.0,
+     -12.2
+    ],
+    "max": [
+     17.1591,
+     0.05,
+     12.25
+    ]
+   },
+   "root_node": [
+    "lnehouse_plan_set"
+   ],
+   "nodes": [
+    "PlanMarkers",
+    "TrenchStrip"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "label_anchor": {
+     "position": [
+      0.0,
+      1.5,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "plan_antae_origin": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor origin of the antae plan in the plan set"
+    },
+    "plan_apse_origin": {
+     "position": [
+      -13.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor origin of the apse plan in the plan set"
+    },
+    "plan_postboat_origin": {
+     "position": [
+      13.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor origin of the post-house plan in the plan set"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_postboat.glb",
+   "sha256": "88c11ed459d8d58b4e5e6c93eb35544ba86383f5f95b307ceb1598c4da046e5c",
+   "bytes": 1515812,
+   "triangles": 5728,
+   "triangle_budget": 7000,
+   "budget_rule": "brief table",
+   "within_budget": true,
+   "roofoff_ratio_of_base": null,
+   "triangles_by_node": {
+    "Door_S": 2,
+    "Floor": 128,
+    "Posts_internal": 198,
+    "Posts_wall": 1472,
+    "Roof": 1356,
+    "RoofFrame_upper": 1180,
+    "Wallplates_ties": 332,
+    "Walls": 1060
+   },
+   "godot_imported_triangles": 5728,
+   "materials": 3,
+   "material_names": [
+    "LNEHOUSE_daub",
+    "LNEHOUSE_wood",
+    "LNEHOUSE_thatch"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 8.8311,
+    "height": 6.2065,
+    "depth": 21.1,
+    "min": [
+     -4.4173,
+     -0.1,
+     -10.55
+    ],
+    "max": [
+     4.4138,
+     6.1065,
+     10.55
+    ]
+   },
+   "root_node": [
+    "lnehouse_postboat"
+   ],
+   "nodes": [
+    "Door_S",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Roof",
+    "RoofFrame_upper",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      11.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      8.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      2.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      2.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.55191,
+      0.02,
+      8.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      -7.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.8
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "roof_repair_point": {
+     "position": [
+      4.1845,
+      1.823,
+      2.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.6786,
+      0.02,
+      4.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.6786,
+      0.02,
+      4.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6525,
+      0.02,
+      6.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6525,
+      0.02,
+      6.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -3.1443,
+      0.02,
+      0.9
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      3.1443,
+      0.02,
+      0.9
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1759,
+      0.02,
+      4.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1759,
+      0.02,
+      4.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.5041,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.5041,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.575,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.575,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  },
+  {
+   "file": "models/lnehouse_postboat_roofoff.glb",
+   "sha256": "5f13e575ba5db6a4ae89c8ad900a3880de210e5c86dc86e7c00ed286f2222e74",
+   "bytes": 1393684,
+   "triangles": 3192,
+   "triangle_budget": 4582,
+   "budget_rule": "<= 80 % of lnehouse_postboat (5728 tris)",
+   "within_budget": true,
+   "roofoff_ratio_of_base": 0.5573,
+   "triangles_by_node": {
+    "Door_S": 2,
+    "Floor": 128,
+    "Posts_internal": 198,
+    "Posts_wall": 1472,
+    "Wallplates_ties": 332,
+    "Walls": 1060
+   },
+   "godot_imported_triangles": 3192,
+   "materials": 2,
+   "material_names": [
+    "LNEHOUSE_daub",
+    "LNEHOUSE_wood"
+   ],
+   "textures": [
+    "embedded PNG 1024x1024 sha256 08231d3c5c88eabf (shared kit atlas)"
+   ],
+   "export_bounds_m": {
+    "width": 8.2993,
+    "height": 2.26,
+    "depth": 20.2374,
+    "min": [
+     -4.1464,
+     -0.1,
+     -10.0974
+    ],
+    "max": [
+     4.153,
+     2.16,
+     10.14
+    ]
+   },
+   "root_node": [
+    "lnehouse_postboat_roofoff"
+   ],
+   "nodes": [
+    "Door_S",
+    "Floor",
+    "Posts_internal",
+    "Posts_wall",
+    "Wallplates_ties",
+    "Walls"
+   ],
+   "node_extensions": {},
+   "anchors": {
+    "entry": {
+     "position": [
+      0.75,
+      0.0,
+      11.0
+     ],
+     "yaw_deg": 180.0,
+     "note": "outside the south door on the ground (1.0 m out), facing the door (-Z)"
+    },
+    "entry_inside": {
+     "position": [
+      0.75,
+      0.02,
+      8.8
+     ],
+     "yaw_deg": 180.0,
+     "note": "inside the south door on the floor, facing into the house"
+    },
+    "hearth_spot": {
+     "position": [
+      -0.8,
+      0.02,
+      2.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "floor point in the west lane; R - no hearths in the cited plans"
+    },
+    "interior_center": {
+     "position": [
+      0.8,
+      0.02,
+      2.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east walking lane between the inner triplets (R)"
+    },
+    "label_anchor": {
+     "position": [
+      0.0,
+      6.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "above the ridge centre"
+    },
+    "loom_spot": {
+     "position": [
+      -2.55191,
+      0.02,
+      8.4
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point near the west wall in the southern part, facing east (R)"
+    },
+    "north_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      -7.0
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the apse (apse house) or the northern room"
+    },
+    "offering_spot": {
+     "position": [
+      -0.6,
+      -0.15,
+      -8.8
+     ],
+     "yaw_deg": 0.0,
+     "note": "0.15 m below the floor near the north partition/north end (LNE-TOOLKIT-001 hoard, after Mšeno house I)"
+    },
+    "roof_repair_point": {
+     "position": [
+      4.1845,
+      1.823,
+      2.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "on the east eave line, facing the roof (-X)"
+    },
+    "sleep_spot_1": {
+     "position": [
+      2.6786,
+      0.02,
+      4.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_2": {
+     "position": [
+      -2.6786,
+      0.02,
+      4.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_3": {
+     "position": [
+      2.6525,
+      0.02,
+      6.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "sleep_spot_4": {
+     "position": [
+      -2.6525,
+      0.02,
+      6.1
+     ],
+     "yaw_deg": 0.0,
+     "note": "R: lying body centre on the floor between the inner side row and the wall; forward +Z = head direction"
+    },
+    "south_part_center": {
+     "position": [
+      0.8,
+      0.02,
+      6.5
+     ],
+     "yaw_deg": 0.0,
+     "note": "standing point in the east lane of the southern part"
+    },
+    "store_spot_1": {
+     "position": [
+      -3.1443,
+      0.02,
+      0.9
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_2": {
+     "position": [
+      3.1443,
+      0.02,
+      0.9
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_3": {
+     "position": [
+      -3.1759,
+      0.02,
+      4.5
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_4": {
+     "position": [
+      3.1759,
+      0.02,
+      4.5
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_5": {
+     "position": [
+      -2.5041,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "store_spot_6": {
+     "position": [
+      2.5041,
+      0.02,
+      -8.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "floor point along a long wall for jars/baskets (NEO-POTTERY-001 storage jar tested)"
+    },
+    "yardfence_E": {
+     "position": [
+      4.575,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": -90.0,
+     "note": "ground point 1.0 m outside the mid-point of the east long wall (LNE-SETTLE-001 fence attach)"
+    },
+    "yardfence_W": {
+     "position": [
+      -4.575,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "note": "ground point 1.0 m outside the mid-point of the west long wall (LNE-SETTLE-001 fence attach)"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "extensions_used": []
+  }
+ ],
+ "budgets": {
+  "per_model": {
+   "models/lnehouse_antae.glb": [
+    5061,
+    6500,
+    true
+   ],
+   "models/lnehouse_antae_roofoff.glb": [
+    2519,
+    4048,
+    true
+   ],
+   "models/lnehouse_apse.glb": [
+    5411,
+    7000,
+    true
+   ],
+   "models/lnehouse_apse_roofoff.glb": [
+    2887,
+    4328,
+    true
+   ],
+   "models/lnehouse_apse_whitewash.glb": [
+    5683,
+    7000,
+    true
+   ],
+   "models/lnehouse_construction.glb": [
+    3543,
+    6000,
+    true
+   ],
+   "models/lnehouse_decay.glb": [
+    3262,
+    4500,
+    true
+   ],
+   "models/lnehouse_plan_set.glb": [
+    1166,
+    1500,
+    true
+   ],
+   "models/lnehouse_postboat.glb": [
+    5728,
+    7000,
+    true
+   ],
+   "models/lnehouse_postboat_roofoff.glb": [
+    3192,
+    4582,
+    true
+   ]
+  },
+  "all_models_once_triangles": 38452,
+  "repeat_demo_apse_antae_postboat_decay_glb_triangles": 19462,
+  "repeat_demo_4_houses_godot_visible_triangles": 19212,
+  "village_3_houses_godot_visible_triangles": 15950,
+  "note": "Full and roof-off GLBs are alternative states of the same house; a scene uses one or the other. Godot visible counts exclude PorchRoof, which the host hides by default (porch unroofed)."
+ },
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "LNEHOUSE_daub",
+  "LNEHOUSE_thatch",
+  "LNEHOUSE_wood"
+ ],
+ "kit_unique_textures": [
+  "lnehouse_atlas 1024x1024 PNG (source/textures/lnehouse_atlas.png), embedded once per GLB; sha256 08231d3c5c88eabf208a06ff07d7eb490a9591450a6da0273807c05295f6aec3"
+ ],
+ "kit_extensions_used": [],
+ "host_state_nodes": [
+  {
+   "file": "lnehouse_antae.glb",
+   "node": "PorchRoof",
+   "visible_in_file": true,
+   "host_default_visible": false,
+   "states": {
+    "hidden": "default: porch between the antae unroofed (authors' R reading of Kolín house G, LNE-S2 p. 440)",
+    "visible": "optional roofed porch"
+   },
+   "triangles": 250,
+   "note": "Toggle Node3D.visible on the node named PorchRoof after instancing; no glTF extension is used for the default."
+  }
+ ],
+ "kit_double_sided_true": [],
+ "kit_alpha_modes": [
+  "OPAQUE"
+ ],
+ "reference_ids": [
+  "LNE-S1 (pp. 21, 55, 57-58)",
+  "LNE-S2 (pp. 438-440, 442)",
+  "LNE-S3 (pp. 274, 281)",
+  "NEO-HOUSE-001 r001 (unmerged; node/anchor/roof-off convention)"
+ ],
+ "fixture_hashes": {
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "unmerged:neo_longhouse_3part.glb": "50e516f3bf2b92c62843bb351246f671c436dec6e5f890482ad0ddfcd47fa46d",
+  "unmerged:neo_storage_vessel_large.glb": "466e366ff82ab0df1df8d3e0d501c7c5efa5e54c5e70ee997239897c2edcc6ca"
+ },
+ "parts_and_uncertainties": [
+  "E: trapezoidal plans narrowing north, perimeter foundation trenches, apse (Kolín F) and antae (Kolín G) types, two inner post triplets in the late houses (LNE-S2 pp. 438-439); unroofed porch reading of house G (authors' R, LNE-S2 p. 440); doubled outer rows in the older post houses and north plank trench (LNE-S1 pp. 55, 57); N-S orientation 4-9 deg west and length range (LNE-S3 pp. 274, 281).",
+  "E as find, R as wall finish: white lime band with grey-black stripes (Libenice daub, LNE-S1 p. 21); one vertical and one oblique stripe per 4 m atlas tile; observed in the previews: 3 stripes on the south gable band (either side of the door), 4 on the east long-wall band (brief: 3-5 per facade).",
+  "R (source-reported): gable roof sloping down to the north, after the Březno reconstructions (LNE-S1 pp. 57-58).",
+  "R: end widths, wall height 2.0 m, eaves, ridge heights, pitch, 0.30 m thatch, 0.55 m eave/gable overhang, wall thickness 0.22 m, door 0.9 x 1.7 m, plank apse/antae/north wall, internal partition doorway, hearth/store/sleep/loom anchors.",
+  "F: which household lives where, furnishings, the village layout used in the previews."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "PorchRoof in lnehouse_antae.glb is a plain mesh node with no glTF extension, so every importer (incl. Godot 4.5.1) loads it visible. The brief's default (porch unroofed, PorchRoof hidden) is a host state toggle: hide the node named PorchRoof after instancing; set it visible for the optional roofed porch (see host_state_nodes). All previews and the Godot repeat/village counts use the default (hidden) except godot_close_antae_porchroof_shown.png; lnehouse_antae_roofoff.glb omits it.",
+  "Roof-off GLBs also drop PorchRoof (a roof node), in addition to Roof and RoofFrame_upper.",
+  "Gable infill above the wall plates and the upper ridge-post extensions are inside RoofFrame_upper so that roof-off walls stop at eave height (as NEO-HOUSE-001).",
+  "TrenchStrip in lnehouse_construction is a ground-surface overlay (y -0.02 to +0.012) with spoil heaps, not a cut in terrain; the host terrain is not modified.",
+  "Plan set: one daub-material node TrenchStrip (trench and plank-wall strips) plus PlanMarkers (posts, twinned rows, inner triplets, doors, pads); colour-coded through atlas cells.",
+  "Decay state has no Door_S and no roof_repair_point; collapsed thatch is in Roof, daub heaps in Debris.",
+  "Measured whole-plan lengths include half the wall thickness at each end (24.17 / 21.21 / 20.22 m against 24.0 / 21.0 / 20.0 m centre-line)."
+ ]
+}

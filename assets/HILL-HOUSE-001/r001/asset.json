@@ -1,0 +1,2139 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "HILL-HOUSE-001",
+  "revision": "r001",
+  "brief": "art/briefs/hillfort-age-batch1/HILL-HOUSE-001.md + README.md (proposal, not a frozen pack); research content/research/hillfort-age/README.md sections 1.1, 3.2, 3.3; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (procedural generator written for this job)",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' 3D-modeller slot (GitHub Copilot CLI session, Claude Opus 5.5); not independently verifiable from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator source/gen_house.py, GLB export, re-import check)",
+    "Khronos glTF Blender I/O bundled with Blender 5.2.3",
+    "4.5.1-stable (official) (headless import + probe; GPU viewport captures, Compatibility renderer, driver opengl3, Apple M1 Pro)",
+    "Python 3 + numpy + Pillow (atlas source/gen_atlas.py, independent GLB parser source/inspect_glb.py)",
+    "ffmpeg (state sequence GIF/MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "centre of the footprint on the ground line (y=0 = floor/terrain) for every house; corner stones and posts sink up to ~0.12 m below y=0",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No plan, size, wall technique, roof or hearth of a 9th-century village house in the Kolin area is known from the sources read. 4.0 x 4.5 m, 1.8 m eaves, 6 x 8 m hall and 2.2 m eaves are brief design values (R/F), not measured objects.",
+  "models": [
+    {
+      "file": "models/loghouse_450x400.glb",
+      "role": "Block (log) house 4.0 m (X) x 4.5 m (Z) outer wall lines, 9 courses of hexagonal-section logs (0.20 m across corners) to 1.8 m eaves, saddle-notch crossings with 0.28 m projecting ends, clay/moss caulk strips, sill course on corner stones; 45 deg gabled straw thatch 0.25 m thick, 0.5 m overhang, ridge roll; vertical-board gables; plank door 0.8 x 1.5 m on a 0.20 m raised sill in the +Z gable (DoorHinge node, swings inward); one small shuttered window in the +X long wall. Inside: beaten-earth floor with a plank zone, clay dome oven in the (-X,-Z) corner (own geometry, SLAV-OVEN-001 not merged), family sleeping platform on the rear wall, bench under the window, hearth patch, shelf, pegs.",
+      "sha256": "3c15ce439fb60de95d0c3e01573e4f14b0e697afd942b2b89a2f409c274cae02",
+      "bytes": 903000,
+      "triangles": 1962,
+      "triangle_budget": 3000,
+      "godot_imported_triangles": 1962,
+      "vertices_exported": 2949,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 36,
+        "GableBoards": 16,
+        "Interior": 446,
+        "Roof": 240,
+        "Structure": 1184,
+        "TieBeams": 40
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 5.0,
+        "height": 4.3353,
+        "depth": 5.54,
+        "min": [
+          -2.5,
+          -0.1157,
+          -2.77
+        ],
+        "max": [
+          2.5,
+          4.2196,
+          2.77
+        ]
+      },
+      "anchors": {
+        "bench_sit_1": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            1.606,
+            0.42,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bench_sit_2": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            1.606,
+            0.42,
+            0.75
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door_inner": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_outer": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_sill": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            -0.5,
+            0.024,
+            0.38
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            1.15,
+            0.012,
+            1.326
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.886
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_tend": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.336
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "quern_spot": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            -1.226,
+            0.012,
+            1.526
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_1": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "roof_repair_2": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_1": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            -0.18,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_2": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            0.6,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_3": {
+          "parent": "HILL_loghouse_450x400",
+          "translation": [
+            1.38,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 12,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/loghouse_450x400_roofoff.glb",
+      "role": "Same house without the Roof and GableBoards nodes; top log course and the two tie beams kept (brief).",
+      "sha256": "550f3aafb317dd68bc37459d03a9e49544b29368d387e798c12b719d754a0d38",
+      "bytes": 891288,
+      "triangles": 1706,
+      "triangle_budget": 2200,
+      "godot_imported_triangles": 1706,
+      "vertices_exported": 2680,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 36,
+        "Interior": 446,
+        "Structure": 1184,
+        "TieBeams": 40
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 4.56,
+        "height": 2.0707,
+        "depth": 5.06,
+        "min": [
+          -2.28,
+          -0.1157,
+          -2.53
+        ],
+        "max": [
+          2.28,
+          1.955,
+          2.53
+        ]
+      },
+      "anchors": {
+        "bench_sit_1": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            1.606,
+            0.42,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bench_sit_2": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            1.606,
+            0.42,
+            0.75
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door_inner": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_outer": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_sill": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            -0.5,
+            0.024,
+            0.38
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            1.15,
+            0.012,
+            1.326
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.886
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_tend": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.336
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "quern_spot": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            -1.226,
+            0.012,
+            1.526
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_1": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "roof_repair_2": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_1": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            -0.18,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_2": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            0.6,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_3": {
+          "parent": "HILL_loghouse_450x400_roofoff",
+          "translation": [
+            1.38,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 6,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/wattlehouse_450x400.glb",
+      "role": "Variant with 9 earth-fast corner/wall/door posts, wall plates and 0.14 m daubed wattle panels (one rear panel bare wattle); same footprint, roof, door, window and interior as the log house.",
+      "sha256": "35718c1d488feab9c6028edf537bba82e189d3d14e54a720f8c91e58a7d0a33b",
+      "bytes": 868384,
+      "triangles": 1306,
+      "triangle_budget": 3000,
+      "godot_imported_triangles": 1306,
+      "vertices_exported": 1991,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 36,
+        "GableBoards": 16,
+        "Interior": 446,
+        "Roof": 240,
+        "Structure": 528,
+        "TieBeams": 40
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 5.0,
+        "height": 4.2905,
+        "depth": 5.54,
+        "min": [
+          -2.5,
+          -0.0709,
+          -2.77
+        ],
+        "max": [
+          2.5,
+          4.2196,
+          2.77
+        ]
+      },
+      "anchors": {
+        "bench_sit_1": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            1.606,
+            0.42,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bench_sit_2": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            1.606,
+            0.42,
+            0.75
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door_inner": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_outer": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_sill": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            -0.5,
+            0.024,
+            0.38
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            1.15,
+            0.012,
+            1.326
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.886
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_tend": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.336
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "quern_spot": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            -1.226,
+            0.012,
+            1.526
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_1": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "roof_repair_2": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_1": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            -0.18,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_2": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            0.6,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_3": {
+          "parent": "HILL_wattlehouse_450x400",
+          "translation": [
+            1.38,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 10,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/wattlehouse_450x400_roofoff.glb",
+      "role": "Wattle variant without Roof and GableBoards; wall plates and tie beams kept.",
+      "sha256": "feddec08d1a0ba477e0a21408d2b5e4193903199cc50057eadc79b2c120126eb",
+      "bytes": 856944,
+      "triangles": 1050,
+      "triangle_budget": 2200,
+      "godot_imported_triangles": 1050,
+      "vertices_exported": 1730,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 36,
+        "Interior": 446,
+        "Structure": 528,
+        "TieBeams": 40
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 4.24,
+        "height": 2.1259,
+        "depth": 4.9,
+        "min": [
+          -2.12,
+          -0.0709,
+          -2.45
+        ],
+        "max": [
+          2.12,
+          2.055,
+          2.45
+        ]
+      },
+      "anchors": {
+        "bench_sit_1": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            1.606,
+            0.42,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bench_sit_2": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            1.606,
+            0.42,
+            0.75
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door_inner": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_outer": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_sill": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "hearth_center": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            -0.5,
+            0.024,
+            0.38
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            1.15,
+            0.012,
+            1.326
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_mouth": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.886
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "oven_tend": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.336
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "quern_spot": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            -1.226,
+            0.012,
+            1.526
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_1": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "roof_repair_2": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_1": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            -0.18,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_2": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            0.6,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "sleep_3": {
+          "parent": "HILL_wattlehouse_450x400_roofoff",
+          "translation": [
+            1.38,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 4,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/hall_800x600.glb",
+      "role": "Acropolis hall of the leading family (R/F): log house 6.0 m (X) x 8.0 m (Z), 11 courses to 2.2 m eaves, door 1.0 x 1.7 m in the +Z gable. Inside: central hearth with stone kerb, two side benches (8 feast seats), trestle table, raised plank dais with high seat, plank partition with doorway to a rear room holding the sleeping places, loom and quern places. Roof alternatives as sibling nodes RoofThatch and RoofShingle - show exactly one.",
+      "sha256": "459ee4cd5b5a0964c397b8aa986b5bf798a2d13efeb4f89d8fff84cded1977d0",
+      "bytes": 941916,
+      "triangles": 2452,
+      "triangle_budget": 4500,
+      "godot_imported_triangles": 2452,
+      "vertices_exported": 4007,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 36,
+        "GableBoards": 16,
+        "Interior": 516,
+        "RoofShingle": 164,
+        "RoofThatch": 240,
+        "Structure": 1420,
+        "TieBeams": 60
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 7.24,
+        "height": 5.8048,
+        "depth": 9.06,
+        "min": [
+          -3.62,
+          -0.1145,
+          -4.53
+        ],
+        "max": [
+          3.62,
+          5.6903,
+          4.53
+        ]
+      },
+      "anchors": {
+        "bench_sit_1": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "bench_sit_2": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door_inner": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.012,
+            3.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_outer": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.0,
+            4.6
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_sill": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.22,
+            3.89
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "feast_seat_1": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_2": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -2.5886,
+            0.43,
+            0.95
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_3": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -2.5886,
+            0.43,
+            1.9
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_4": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -2.5886,
+            0.43,
+            2.85
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_5": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "feast_seat_6": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            2.5886,
+            0.43,
+            0.95
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "feast_seat_7": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            2.5886,
+            0.43,
+            1.9
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "feast_seat_8": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            2.5886,
+            0.43,
+            2.85
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_center": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.025,
+            1.55
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "high_seat": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.68,
+            -1.15
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -2.0,
+            0.012,
+            -2.3
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "quern_spot": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.6,
+            0.012,
+            -2.3
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_1": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            1.8,
+            3.8243,
+            -1.5
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "roof_repair_2": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -1.8,
+            3.8243,
+            1.5
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_1": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            -1.85,
+            0.49,
+            -3.3386
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_2": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.49,
+            -3.3386
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_3": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            1.85,
+            0.49,
+            -3.3386
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "table_center": {
+          "parent": "HILL_hall_800x600",
+          "translation": [
+            0.0,
+            0.74,
+            0.15
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 12,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true,
+      "roof_options": {
+        "RoofShingle_only": 2212,
+        "RoofThatch_only": 2288,
+        "both_roof_nodes_visible": 2452
+      },
+      "godot_visible_triangles_one_roof": {
+        "RoofShingle_only": 2212,
+        "RoofThatch_only": 2288
+      },
+      "budget_note": "budget met with both roof nodes counted (2452 <= 4500); in use exactly one roof node is visible"
+    },
+    {
+      "file": "models/hall_800x600_roofoff.glb",
+      "role": "Hall without RoofThatch, RoofShingle and GableBoards; top course and three tie beams kept.",
+      "sha256": "0a94bade48a511c5de89f5882731417d86e6bd8bf0cd583744dc2f3e104b16e3",
+      "bytes": 918264,
+      "triangles": 2032,
+      "triangle_budget": 3400,
+      "godot_imported_triangles": 2032,
+      "vertices_exported": 3422,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Door": 36,
+        "Interior": 516,
+        "Structure": 1420,
+        "TieBeams": 60
+      },
+      "group_nodes": [
+        "DoorHinge"
+      ],
+      "export_bounds_m": {
+        "width": 6.6,
+        "height": 2.4895,
+        "depth": 8.6,
+        "min": [
+          -3.3,
+          -0.1145,
+          -4.3
+        ],
+        "max": [
+          3.3,
+          2.375,
+          4.3
+        ]
+      },
+      "anchors": {
+        "bench_sit_1": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "bench_sit_2": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door_inner": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.012,
+            3.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_outer": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.0,
+            4.6
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "door_sill": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.22,
+            3.89
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "feast_seat_1": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_2": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -2.5886,
+            0.43,
+            0.95
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_3": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -2.5886,
+            0.43,
+            1.9
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_4": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -2.5886,
+            0.43,
+            2.85
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "feast_seat_5": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            2.5886,
+            0.43,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "feast_seat_6": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            2.5886,
+            0.43,
+            0.95
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "feast_seat_7": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            2.5886,
+            0.43,
+            1.9
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "feast_seat_8": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            2.5886,
+            0.43,
+            2.85
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_center": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.025,
+            1.55
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "high_seat": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.68,
+            -1.15
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            6.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "loom_spot": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -2.0,
+            0.012,
+            -2.3
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "quern_spot": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.6,
+            0.012,
+            -2.3
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_repair_1": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            1.8,
+            3.8243,
+            -1.5
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "roof_repair_2": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -1.8,
+            3.8243,
+            1.5
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_1": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            -1.85,
+            0.49,
+            -3.3386
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_2": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.49,
+            -3.3386
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "sleep_3": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            1.85,
+            0.49,
+            -3.3386
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "table_center": {
+          "parent": "HILL_hall_800x600_roofoff",
+          "translation": [
+            0.0,
+            0.74,
+            0.15
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 6,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true
+    },
+    {
+      "file": "models/loghouse_states.glb",
+      "role": "Six mutually exclusive state nodes for the 4.0 x 4.5 m log house (show exactly one): State_Sill, State_Walls, State_Roofing, State_Done, State_Abandoned, State_Collapsed. Child nodes are prefixed with the state name.",
+      "sha256": "4f608c9109cf295daadd459600aaef4f8978e1c3bc40092a933cb7e70eb917b2",
+      "bytes": 1190024,
+      "triangles": 7054,
+      "triangle_budget": "3000 per state",
+      "godot_imported_triangles": 7054,
+      "vertices_exported": 10772,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "Abandoned_Door": 36,
+        "Abandoned_GableBoards": 16,
+        "Abandoned_Interior": 266,
+        "Abandoned_Roof": 240,
+        "Abandoned_Structure": 1184,
+        "Abandoned_TieBeams": 40,
+        "Collapsed_Structure": 322,
+        "Done_Door": 36,
+        "Done_GableBoards": 16,
+        "Done_Interior": 446,
+        "Done_Roof": 240,
+        "Done_Structure": 1184,
+        "Done_TieBeams": 40,
+        "Roofing_GableBoards": 16,
+        "Roofing_Roof": 104,
+        "Roofing_Structure": 1536,
+        "Roofing_TieBeams": 40,
+        "Sill_Structure": 268,
+        "Walls_Structure": 1024
+      },
+      "group_nodes": [
+        "Abandoned_DoorHinge",
+        "Done_DoorHinge",
+        "State_Abandoned",
+        "State_Collapsed",
+        "State_Done",
+        "State_Roofing",
+        "State_Sill",
+        "State_Walls"
+      ],
+      "export_bounds_m": {
+        "width": 6.4,
+        "height": 4.3353,
+        "depth": 5.54,
+        "min": [
+          -2.5,
+          -0.1157,
+          -2.77
+        ],
+        "max": [
+          3.9,
+          4.2196,
+          2.77
+        ]
+      },
+      "anchors": {
+        "Abandoned_bench_sit_1": {
+          "parent": "State_Abandoned",
+          "translation": [
+            1.606,
+            0.42,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Abandoned_bench_sit_2": {
+          "parent": "State_Abandoned",
+          "translation": [
+            1.606,
+            0.42,
+            0.75
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Abandoned_door_inner": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Abandoned_door_outer": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Abandoned_door_sill": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Abandoned_hearth_center": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -0.5,
+            0.024,
+            0.38
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_label_anchor": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_loom_spot": {
+          "parent": "State_Abandoned",
+          "translation": [
+            1.15,
+            0.012,
+            1.326
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_oven_mouth": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.886
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_oven_tend": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.336
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Abandoned_quern_spot": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -1.226,
+            0.012,
+            1.526
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_roof_repair_1": {
+          "parent": "State_Abandoned",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Abandoned_roof_repair_2": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "Abandoned_sleep_1": {
+          "parent": "State_Abandoned",
+          "translation": [
+            -0.18,
+            0.36,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_sleep_2": {
+          "parent": "State_Abandoned",
+          "translation": [
+            0.6,
+            0.36,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Abandoned_sleep_3": {
+          "parent": "State_Abandoned",
+          "translation": [
+            1.38,
+            0.36,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Collapsed_hearth_center": {
+          "parent": "State_Collapsed",
+          "translation": [
+            -0.15,
+            0.02,
+            0.35
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Collapsed_label_anchor": {
+          "parent": "State_Collapsed",
+          "translation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_bench_sit_1": {
+          "parent": "State_Done",
+          "translation": [
+            1.606,
+            0.42,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Done_bench_sit_2": {
+          "parent": "State_Done",
+          "translation": [
+            1.606,
+            0.42,
+            0.75
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Done_door_inner": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_door_outer": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_door_sill": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_hearth_center": {
+          "parent": "State_Done",
+          "translation": [
+            -0.5,
+            0.024,
+            0.38
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_label_anchor": {
+          "parent": "State_Done",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_loom_spot": {
+          "parent": "State_Done",
+          "translation": [
+            1.15,
+            0.012,
+            1.326
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_oven_mouth": {
+          "parent": "State_Done",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.886
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_oven_tend": {
+          "parent": "State_Done",
+          "translation": [
+            -1.246,
+            0.012,
+            -0.336
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Done_quern_spot": {
+          "parent": "State_Done",
+          "translation": [
+            -1.226,
+            0.012,
+            1.526
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_roof_repair_1": {
+          "parent": "State_Done",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Done_roof_repair_2": {
+          "parent": "State_Done",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "Done_sleep_1": {
+          "parent": "State_Done",
+          "translation": [
+            -0.18,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_sleep_2": {
+          "parent": "State_Done",
+          "translation": [
+            0.6,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Done_sleep_3": {
+          "parent": "State_Done",
+          "translation": [
+            1.38,
+            0.45,
+            -1.148
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Roofing_door_inner": {
+          "parent": "State_Roofing",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Roofing_door_outer": {
+          "parent": "State_Roofing",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Roofing_door_sill": {
+          "parent": "State_Roofing",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Roofing_label_anchor": {
+          "parent": "State_Roofing",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Roofing_roof_repair_1": {
+          "parent": "State_Roofing",
+          "translation": [
+            1.25,
+            2.9036,
+            -0.8
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "Roofing_roof_repair_2": {
+          "parent": "State_Roofing",
+          "translation": [
+            -1.25,
+            2.9036,
+            0.8
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "Sill_door_inner": {
+          "parent": "State_Sill",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Sill_door_outer": {
+          "parent": "State_Sill",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Sill_door_sill": {
+          "parent": "State_Sill",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Sill_label_anchor": {
+          "parent": "State_Sill",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "Walls_door_inner": {
+          "parent": "State_Walls",
+          "translation": [
+            0.0,
+            0.012,
+            1.5
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Walls_door_outer": {
+          "parent": "State_Walls",
+          "translation": [
+            0.0,
+            0.0,
+            2.8
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Walls_door_sill": {
+          "parent": "State_Walls",
+          "translation": [
+            0.0,
+            0.2,
+            2.15
+          ],
+          "yaw_deg_about_plusY": -180.0
+        },
+        "Walls_label_anchor": {
+          "parent": "State_Walls",
+          "translation": [
+            0.0,
+            4.55,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 32,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "per_state": {
+        "State_Abandoned": {
+          "triangles": 1782,
+          "visible_meshes": 6
+        },
+        "State_Collapsed": {
+          "triangles": 322,
+          "visible_meshes": 1
+        },
+        "State_Done": {
+          "triangles": 1962,
+          "visible_meshes": 6
+        },
+        "State_Roofing": {
+          "triangles": 1696,
+          "visible_meshes": 4
+        },
+        "State_Sill": {
+          "triangles": 268,
+          "visible_meshes": 1
+        },
+        "State_Walls": {
+          "triangles": 1024,
+          "visible_meshes": 1
+        }
+      },
+      "budget_ok": true,
+      "godot_visible_triangles_per_state": {
+        "State_Abandoned": 1782,
+        "State_Collapsed": 322,
+        "State_Done": 1962,
+        "State_Roofing": 1696,
+        "State_Sill": 268,
+        "State_Walls": 1024
+      }
+    },
+    {
+      "file": "models/yard_kit.glb",
+      "role": "Separable yard dressing nodes: Woodpile (split billets between posts under a bark slab), ChoppingBlock (stump with an axe bitten into the top, chips), HenHouse (wattle hen house 1.2 x 1.0 m, low door, board pent roof, ramp), GardenBed (3 x 2 m low wattle fence with a gap, three planted strips). Each node is an empty with a '<name>_mesh' child; origins on the ground.",
+      "sha256": "7e6f10808b280ddfc3ff981d5a65cc7968a0bfdbcf3b82fce69df7543986f4ec",
+      "bytes": 842036,
+      "triangles": 828,
+      "triangle_budget": 1500,
+      "godot_imported_triangles": 828,
+      "vertices_exported": 1350,
+      "materials": 1,
+      "material_names": [
+        "HILLHOUSE_atlas"
+      ],
+      "textures": [
+        {
+          "name": "hillhouse_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d"
+        }
+      ],
+      "mesh_nodes": {
+        "ChoppingBlock_mesh": 100,
+        "GardenBed_mesh": 252,
+        "HenHouse_mesh": 176,
+        "Woodpile_mesh": 300
+      },
+      "group_nodes": [
+        "ChoppingBlock",
+        "GardenBed",
+        "HenHouse",
+        "Woodpile"
+      ],
+      "export_bounds_m": {
+        "width": 5.8347,
+        "height": 1.058,
+        "depth": 5.0497,
+        "min": [
+          -2.91,
+          -0.1,
+          -2.025
+        ],
+        "max": [
+          2.9247,
+          0.958,
+          3.0247
+        ]
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "closed_solid_definition": "every welded edge used equally often in both directions (no open edges), no negative-volume component; edge_contacts_between_closed_parts counts edges where two closed parts touch exactly",
+      "edge_contacts_between_closed_parts": 2,
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "closed_outward_solid": true,
+      "budget_ok": true
+    }
+  ],
+  "anchor_conventions": {
+    "door_outer": "standing point outside the door on the ground, 0.55 m in front of the gable, local +Z facing into the house",
+    "door_inner": "standing point inside the door on the floor, +Z facing into the house",
+    "door_sill": "(extra) top of the raised threshold board at the wall centre line, +Z facing into the house",
+    "oven_mouth": "floor level in the oven mouth opening, +Z = out of the mouth",
+    "oven_tend": "(extra) person root in front of the oven, +Z facing the mouth",
+    "hearth_center": "centre of the hearth patch at its top surface",
+    "bench_sit_*": "seat surface point under the pelvis, +Z = facing direction of the sitter",
+    "feast_seat_*": "as bench_sit_*; feast_seat_1 and _5 coincide with bench_sit_1 and _2 of the hall",
+    "high_seat": "seat surface of the high seat on the dais, +Z facing the table/door",
+    "table_center": "centre of the table top",
+    "sleep_*": "body centre on the top of the blanket on the straw bed; head towards local -Z, feet towards +Z",
+    "loom_spot": "floor point where an upright loom stands (no loom modelled), +Z = weaver's facing direction",
+    "quern_spot": "floor point for SLAV-QUERN-001 (not modelled here)",
+    "roof_repair_*": "point on the thatch surface at mid-slope, +Z pointing up-slope",
+    "label_anchor": "point 0.75 m above the ridge for UI labels"
+  },
+  "anchor_notes": [
+    "Extra anchors beyond the brief: door_sill, oven_tend (both houses), hall bench_sit_1..2 (aliases of feast_seat_1/5).",
+    "The hall has no oven, so it has no oven_mouth anchor.",
+    "loghouse_states.glb repeats the anchors valid for each state with the state prefix (e.g. Done_door_outer): Sill/Walls = door_* + label_anchor; Roofing adds roof_repair_* (on the half thatch edge); Done/Abandoned = full set; Collapsed = only Collapsed_hearth_center and Collapsed_label_anchor.",
+    "Door leaf: node DoorHinge (pivot on the -X jamb) with child Door; positive rotation about +Y opens the leaf inward. Abandoned state ships it open."
+  ],
+  "states": {
+    "description": "loghouse_states.glb: show exactly one State_* node. Sill = corner stones + first course; Walls = 6 courses + logs stacked beside; Roofing = full walls, rafters/battens, half thatch, gables open; Done = complete house; Abandoned = sagging thatch, open door, stripped interior; Collapsed = rotted sunken log remains, scattered corner stones, oven debris and reddened hearth patches only.",
+    "per_state_triangles": {
+      "State_Abandoned": {
+        "triangles": 1782,
+        "visible_meshes": 6
+      },
+      "State_Collapsed": {
+        "triangles": 322,
+        "visible_meshes": 1
+      },
+      "State_Done": {
+        "triangles": 1962,
+        "visible_meshes": 6
+      },
+      "State_Roofing": {
+        "triangles": 1696,
+        "visible_meshes": 4
+      },
+      "State_Sill": {
+        "triangles": 268,
+        "visible_meshes": 1
+      },
+      "State_Walls": {
+        "triangles": 1024,
+        "visible_meshes": 1
+      }
+    }
+  },
+  "repeated_instance_demo": {
+    "preview": "previews/repeat_6houses_1hall_ortho25_grid.png",
+    "content": "4 loghouse + 2 wattlehouse + 1 hall (thatch only) + 1 PERSON r002",
+    "godot_visible_triangles": 14800,
+    "visible_meshes": 43
+  },
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "HILLHOUSE_atlas"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "hillhouse_atlas",
+      "width": 1024,
+      "height": 1024,
+      "format": "image/png",
+      "sha256": "8d11ebcfe831ee69f52ae99ee02677ae98b0a3168878ac294affe3d14525998d",
+      "note": "same embedded atlas in every GLB; procedural (numpy/PIL) original work, source/textures/hillhouse_atlas.png"
+    }
+  ],
+  "gltf_extensions_used": [],
+  "double_sided_inventory": [],
+  "alpha_mode_inventory": [
+    "OPAQUE"
+  ],
+  "reference_ids": [
+    "HILL-S2",
+    "HILL-S15",
+    "HILL-S23",
+    "HILL-S8",
+    "HILL-S10",
+    "HILL-S13",
+    "HI14"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "origin/art/slav-person-001-r001:art/returns/slavic-batch2/SLAV-PERSON-001/r001/models/person_slav_a.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee"
+  },
+  "fixtures_used_not_incorporated": [
+    "PERSON-001 r002 (1.70 m scale stand-in; seated poses in previews are bone rotations applied in Godot for the preview only)",
+    "HOUSE-001 handoff fixture (scale comparison only; SLAV-HOUSE-001 not merged)",
+    "SLAV-PERSON-001 r001 villager A from origin/art/slav-person-001-r001 (open PR #198, unmerged) as the villager in village and roof-off views"
+  ],
+  "parts_and_uncertainties": [
+    "Inference, not evidence: that village houses stood above ground in the Middle Hillfort period rests on negative evidence at Kolin-Stitary (HILL-S2 pp. 376, 380, 382: no feature meets dwelling criteria in the grain-pit phase; above-ground dwellings 'evoked' by the spaces between pits) and on comparators (HILL-S23 negatives of above-ground buildings, later; HILL-S8 p. 511, HILL-S10 pp. 793-797, HILL-S13 pp. 154-156 horizontal timber work).",
+    "R: block technique, log section, saddle notches, caulking, corner stones, size, eaves height, door, window, roof pitch, thatch thickness and gable boards.",
+    "R: wattle-and-daub variant offered so the kit does not imply one building tradition.",
+    "R: interior - dome oven (1.1 m wide, 0.82 m high, mouth 0.42 x 0.32 m), sleeping platform, bench, hearth patch, shelf, pegs. Štítary's attested bread oven stood OUTSIDE houses (HILL-S2 p. 375); an indoor oven is the brief's R choice.",
+    "R/F: the hall's size, eaves, partition, dais, high seat, table, benches and both roof covers; who lives in which house is F.",
+    "R: yard kit forms and sizes (brief values for hen house 1.2 x 1.0 m and garden bed 3 x 2 m).",
+    "Not shown: HILL-PIT-001 pits (not merged); SLAV-OVEN-001 parts (not merged, own oven built instead); loom and quern objects (anchors only).",
+    "HI14 (Modra open-air museum, CC BY 4.0, Palickap) viewed as an R reconstruction for timber look only; no pixels, shapes or measurements copied."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "consulted_resources": [
+    {
+      "id": "HI14",
+      "file": "content/research/hillfort-age/references/HI14-modra-archeoskanzen-reconstruction.jpg",
+      "author": "Palickap",
+      "license": "CC BY 4.0",
+      "use": "viewed only (R reconstruction, timber look); nothing incorporated"
+    }
+  ],
+  "deviations": [
+    "D1 orientation: the brief asks for 'ridge along X, door in the +Z gable', which cannot both hold (a gable end is perpendicular to the ridge). Kept door in the +Z gable and model_front +Z; the ridge therefore runs along Z. Log house 4.0 m (X) x 4.5 m (Z), hall 6 m (X) x 8 m (Z); file names keep _450x400 / _800x600.",
+    "D2 extra anchors door_sill and oven_tend; hall bench_sit_1..2 alias feast_seat_1/5; the hall has no oven and no oven_mouth.",
+    "D3 own clay dome oven instead of SLAV-OVEN-001 parts (not merged).",
+    "D4 tie beams are a separate TieBeams node kept in roof-off; gable infill is GableBoards and dropped in roof-off; hall_800x600.glb carries both roof nodes (2452 tris both, 2288 thatch only, 2212 shingle only).",
+    "D5 dependencies not merged: HILL-PIT-001 (no pits shown), SLAV-HOUSE-001 (HOUSE-001 fixture for scale only), HILL-PERSON-001 (PERSON r002 and SLAV-PERSON-001 villager A from unmerged PR #198 stand in).",
+    "D6 no seated clip exists for PERSON r002; seated previews use preview-only bone rotations in Godot, no character GLB is changed or shipped."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "late_neolithic",
+  "schema": 1,
+  "disc_radius_m": 70.0,
+  "note": "F: hypothetical Late Neolithic settlement on the museum terrain, T0 step: 4 longhouses (2 with antae, 2 with an apse) in two loose rows, turned 6 degrees west of north as the house model's notes give; positions are our choice (F). No rondel, pits, fields or trees yet (T1).",
+  "houses": [
+    {
+      "id": 1,
+      "cluster": "t0",
+      "label": "Dlouhý dům s apsidou",
+      "class": "F",
+      "pos": [
+        34.5,
+        25.5
+      ],
+      "y": 10.93,
+      "yaw_deg": 6.0,
+      "door": "S"
+    },
+    {
+      "id": 2,
+      "cluster": "t0",
+      "label": "Dlouhý dům s předsíní",
+      "class": "F",
+      "pos": [
+        9.0,
+        16.5
+      ],
+      "y": 10.88,
+      "yaw_deg": 6.0,
+      "door": "S"
+    },
+    {
+      "id": 3,
+      "cluster": "t0",
+      "label": "Dlouhý dům s apsidou",
+      "class": "F",
+      "pos": [
+        34.5,
+        -25.5
+      ],
+      "y": 14.86,
+      "yaw_deg": 6.0,
+      "door": "S"
+    },
+    {
+      "id": 4,
+      "cluster": "t0",
+      "label": "Dlouhý dům s předsíní",
+      "class": "F",
+      "pos": [
+        21.0,
+        -30.0
+      ],
+      "y": 15.25,
+      "yaw_deg": 6.0,
+      "door": "S"
+    }
+  ],
+  "paths": [],
+  "fields": [],
+  "stream": {
+    "points": [
+      [
+        -52.09,
+        43.71
+      ],
+      [
+        -52.68,
+        40.0
+      ],
+      [
+        -53.82,
+        36.0
+      ],
+      [
+        -55.21,
+        32.0
+      ],
+      [
+        -56.39,
+        28.0
+      ],
+      [
+        -56.86,
+        24.0
+      ],
+      [
+        -56.23,
+        20.0
+      ],
+      [
+        -54.38,
+        16.0
+      ],
+      [
+        -51.52,
+        12.0
+      ],
+      [
+        -48.13,
+        8.0
+      ],
+      [
+        -44.84,
+        4.0
+      ],
+      [
+        -42.25,
+        -0.0
+      ],
+      [
+        -40.8,
+        -4.0
+      ],
+      [
+        -40.61,
+        -8.0
+      ],
+      [
+        -41.49,
+        -12.0
+      ],
+      [
+        -43.02,
+        -16.0
+      ],
+      [
+        -44.65,
+        -20.0
+      ],
+      [
+        -45.95,
+        -24.0
+      ],
+      [
+        -46.67,
+        -28.0
+      ],
+      [
+        -46.86,
+        -32.0
+      ],
+      [
+        -46.81,
+        -36.0
+      ],
+      [
+        -46.94,
+        -40.0
+      ],
+      [
+        -47.65,
+        -44.0
+      ],
+      [
+        -48.84,
+        -47.31
+      ]
+    ],
+    "width_m": 4.0
+  },
+  "trees": []
+}

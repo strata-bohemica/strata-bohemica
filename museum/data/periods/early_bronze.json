@@ -1,0 +1,79 @@
+{
+  "id": "early_bronze",
+  "schema": 2,
+  "name": {
+    "cs": "Starší doba bronzová, únětická kultura (kolem 1900 př. n. l.)",
+    "en": "Early Bronze Age, Únětice culture (around 1900 BCE)"
+  },
+  "label": {
+    "cs": "kolem 1900 př. n. l.",
+    "en": "around 1900 BCE"
+  },
+  "year": -1900,
+  "village": {
+    "layout": "villages/early_bronze.json",
+    "furrows": "villages/t0-furrows.json",
+    "terrain": "villages/breznice-terrain.json"
+  },
+  "homesteads": [
+    "hs-01",
+    "hs-02",
+    "hs-03",
+    "hs-04",
+    "hs-05"
+  ],
+  "exhibits": [],
+  "class_note": {
+    "cs": "Hypotetický skanzen (F): složená osada únětické kultury. Tři dlouhé a dva krátké domy podle srovnávacích nálezů z jiných částí Čech (komparátory, ne doklad místa), terén muzea; žádné tvrzení o osídlení konkrétní lokality.",
+    "en": "Hypothetical open-air museum (F): a composed Únětice settlement. Three longhouses and two short houses after comparators from other parts of Bohemia (not evidence for this place), museum terrain; no claim of actual settlement at a specific site."
+  },
+  "day_length_s": 360,
+  "note": "Epocha EBA. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, 5 domů vesnice má neobsazenou usedlost (pending); obyvatelé, krajina a přechod přijdou v dalších krocích.",
+  "segments": [
+    {
+      "id": "sleep",
+      "from": 0.0,
+      "to": 0.185
+    },
+    {
+      "id": "wake",
+      "from": 0.185,
+      "to": 0.215
+    },
+    {
+      "id": "walk_out",
+      "from": 0.215,
+      "to": 0.29
+    },
+    {
+      "id": "work",
+      "from": 0.29,
+      "to": 0.5
+    },
+    {
+      "id": "meal",
+      "from": 0.5,
+      "to": 0.58
+    },
+    {
+      "id": "work",
+      "from": 0.58,
+      "to": 0.71
+    },
+    {
+      "id": "walk_home",
+      "from": 0.71,
+      "to": 0.785
+    },
+    {
+      "id": "settle",
+      "from": 0.785,
+      "to": 0.815
+    },
+    {
+      "id": "sleep",
+      "from": 0.815,
+      "to": 1.0
+    }
+  ]
+}

@@ -74,8 +74,9 @@ func _init() -> void:
 func _registry_and_manifest(t, all: Dictionary) -> void:
 	var reg := Loader.registry()
 	t.eq(Schema.validate_registry(reg).size(), 0, "the registry validates")
-	t.eq(reg.epochs, ["bronze_late", "hallstatt_c", "early_slavic", "high_medieval", "eneolithic"], "the registry lists the four finished epochs in the SB-094 order, then the draft eneolithic")
-	t.eq(reg.get("draft", []), ["eneolithic"], "eneolithic is the only draft (T0)")
+	const DRAFTS := ["eneolithic", "early_bronze", "la_tene", "hillfort_age", "roman_period", "middle_bronze", "late_neolithic", "final_eneolithic", "migration_period", "early_state", "late_medieval"]
+	t.eq(reg.epochs, ["bronze_late", "hallstatt_c", "early_slavic", "high_medieval"] + DRAFTS, "the registry lists the four finished epochs in the SB-094 order, then the draft epochs (T0) in the order they were added")
+	t.eq(reg.get("draft", []), DRAFTS, "the draft list is exactly the T0 epochs")
 	t.eq(reg.default, "bronze_late", "the default epoch is epoch 1")
 	t.eq(Loader.load_all().epoch, "bronze_late", "load_all() with no id loads the default epoch")
 

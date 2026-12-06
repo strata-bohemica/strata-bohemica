@@ -4,6 +4,7 @@ extends SceneTree
 ## checks that on the real module and on deliberately broken copies (mutants), which it must fail. Then the UI around it:
 ## the epoch dock at phone widths, and the app's transition path.
 const T = preload("res://checks/museum_village/t.gd")
+const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const I18n = preload("res://museum/core/i18n.gd")
 const Epoch = preload("res://museum/core/epoch.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
@@ -258,6 +259,19 @@ func _dock(t) -> void:
 			for b in app.epoch_dock.buttons.values():
 				var r: Rect2 = b.get_global_rect()
 				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and dock_r.encloses(r), "%s: '%s' is 44 x 44 px and inside the switch" % [tag, b.text.replace("\n", " / ")])
+			# a phone shows "~ 1900 ..." for "around 1900 ...", a wide screen the label as written
+			var around: String = I18n.tr_("ui.epoch_around", lang) + " "
+			for e in real:
+				var label: String = I18n.pick(e.label, lang)
+				var shown: String = app.epoch_dock.buttons[e.id].text.split("\n")[0]
+				var want: String = ("~ " + label.substr(around.length())) if sz.x < 700 and label.begins_with(around) else label
+				t.eq(shown, want, "%s: %s shows its years as '%s'" % [tag, e.id, want])
+			# the web build has no system fonts: every character on a button must be in the UI font itself
+			var font: Font = load(MuseumTheme.BODY_FONT)
+			for b in app.epoch_dock.buttons.values():
+				for ch in b.text:
+					if ch != "\n" and ch != " ":
+						t.ok(font.has_char(ch.unicode_at(0)), "%s: '%s' (U+%04X) is in the UI font" % [tag, ch, ch.unicode_at(0)])
 	app.queue_free()
 	await process_frame
 

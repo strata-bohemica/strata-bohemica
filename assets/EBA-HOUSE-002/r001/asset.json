@@ -1,0 +1,1240 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "EBA-HOUSE-002",
+  "revision": "r001",
+  "status": "draft",
+  "brief": "art/briefs/eba-batch1/EBA-HOUSE-002.md (EBA batch 1 proposal)",
+  "author": "GitHub Copilot agent (assigned Opus 5.5 3D modeller role for EBA-HOUSE-002)",
+  "actual_agent_model": "claude-opus-5.5 (as assigned; self-reported)",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF exporter, re-import, reopen/re-export)",
+    "Godot 4.5.1 stable (gl_compatibility / OpenGL GPU renders, import probe)",
+    "Python 3.9 + numpy 1.26.4 (independent GLB inspector, ray-cast contact checks)",
+    "Pillow 11.3 + ffmpeg (GIF/MP4 composed from Godot captures only)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "orientation_note": "Batch convention: long axis on X, west at -X, east at +X (house doors and workshop hearth), south at +Z. Houses: origin = floor centre at ground level. Workshop: origin = ground level (ancient surface) at the pit centre; the pit floor is at y = -1.00.",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "plan_dimensions_note": "Measured on the exports: short house wall-post centres [8.011, 5.004] m (E comparator 8 x 5 m, Plotiště, EBA-S3 p. 103); trench house [10.003, 6.001] m (E comparator 10 x 6 m, EBA-S1 p. 38); workshop pit rim [4.8, 3.2] m (Hlízov 480 x 324 cm, EBA-S1 p. 38), depth 1.00 m (R: game depth, not Hlízov's 1.70 m below the modern surface). physical_dimensions_m stays null (comparators, not this hamlet).",
+  "host_integration": {
+    "terrain_cut": {
+      "applies_to": [
+        "models/sunken_workshop.glb",
+        "models/sunken_workshop_roofoff.glb",
+        "models/sunken_workshop_abandoned.glb"
+      ],
+      "shape": "ellipse centred on the model origin, axes along model X/Z",
+      "semi_axes_m": [
+        2.7,
+        1.9
+      ],
+      "measured": {
+        "workshop_surface_on_cut_line_y": [
+          0.0282,
+          0.0325
+        ],
+        "abandoned_surface_on_cut_line_y": [
+          0.0014,
+          0.004
+        ]
+      },
+      "note": "Without the cut a flat terrain at y = 0 hides the pit (previews/godot_ws_nocut_host_warning.png). The rim lip rises above y = 0 at the cut line, so the cut edge is hidden."
+    },
+    "godot_import": "Default GLB import settings for all six files (static kit, no animations; Godot's default generate_lods left on)."
+  },
+  "models": [
+    {
+      "file": "models/shorthouse_8x5.glb",
+      "role": "Short post house, wall-post footprint [8.011, 5.004] m (Plotiště comparator 8 x 5 m): posts c. 0.18 m at c. 0.67 m, woven wattle walls with near-complete daub (a few fallen patches), gabled thatch roof (eave edge 1.78 m, ridge 4.57 m), door in the east gable, stone-ringed hearth.",
+      "sha256": "364b8763b58711a3176bb39aa8b94c2e459ff9e4628263a43d339485d68a8da3",
+      "bytes": 1327820,
+      "triangles": 2304,
+      "triangle_budget": 2500,
+      "budget_ok": true,
+      "godot_imported_triangles": 2304,
+      "vertices_exported": 3862,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE2_wood",
+        "EBAHOUSE2_earth",
+        "EBAHOUSE2_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse2_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "Door_E",
+        "Floor",
+        "Hearth",
+        "Posts",
+        "Roof",
+        "RoofFrame_upper",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "Door_E": 36,
+        "Floor": 24,
+        "Hearth": 206,
+        "Posts": 656,
+        "Roof": 102,
+        "RoofFrame_upper": 376,
+        "Wallplates_ties": 60,
+        "Walls": 844
+      },
+      "export_bounds_m": {
+        "width": 8.9,
+        "height": 4.6651,
+        "depth": 6.3552,
+        "min": [
+          -4.45,
+          -0.1,
+          -3.183
+        ],
+        "max": [
+          4.45,
+          4.5651,
+          3.1722
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            4.9,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            3.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            1.85,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            0.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            0.0,
+            5.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            -3.2,
+            0.02,
+            -1.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "shorthouse_8x5",
+          "translation": [
+            -3.2,
+            0.02,
+            1.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/shorthouse_8x5_roofoff.glb",
+      "role": "Same short house without the Roof and RoofFrame_upper nodes (ridge-post tops, ridge beam, rafters, gable infill).",
+      "sha256": "9fa0c3772950704c058e59535659fa067d0f5b5fa3a62867e2ec957c690b9904",
+      "bytes": 1295304,
+      "triangles": 1826,
+      "triangle_budget": 2000,
+      "budget_ok": true,
+      "godot_imported_triangles": 1826,
+      "vertices_exported": 3013,
+      "materials": 2,
+      "material_names": [
+        "EBAHOUSE2_wood",
+        "EBAHOUSE2_earth"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse2_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94"
+        }
+      ],
+      "visible_meshes": 6,
+      "mesh_nodes": [
+        "Door_E",
+        "Floor",
+        "Hearth",
+        "Posts",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "Door_E": 36,
+        "Floor": 24,
+        "Hearth": 206,
+        "Posts": 656,
+        "Wallplates_ties": 60,
+        "Walls": 844
+      },
+      "export_bounds_m": {
+        "width": 8.3262,
+        "height": 2.169,
+        "depth": 5.2,
+        "min": [
+          -4.1462,
+          -0.1,
+          -2.6
+        ],
+        "max": [
+          4.18,
+          2.069,
+          2.6
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            4.9,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            3.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            1.85,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            0.25,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            0.0,
+            5.3,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            -3.2,
+            0.02,
+            -1.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "shorthouse_8x5_roofoff",
+          "translation": [
+            -3.2,
+            0.02,
+            1.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/trenchhouse_10x6.glb",
+      "role": "Foundation-trench variant, footprint [10.003, 6.001] m (Vliněves/Vraný comparator 10 x 6 m): continuous wall of vertical split planks set in a trench (darker backfill strip Trench_fill), corner and door posts, ridge posts, gabled thatch roof, east-gable door, hearth.",
+      "sha256": "9a8d778d966e2daa244ca3c38e057ce454c3225b3d09d9d6fa0cf9254f9ae78e",
+      "bytes": 1389704,
+      "triangles": 2956,
+      "triangle_budget": 3000,
+      "budget_ok": true,
+      "godot_imported_triangles": 2956,
+      "vertices_exported": 5692,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE2_wood",
+        "EBAHOUSE2_earth",
+        "EBAHOUSE2_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse2_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94"
+        }
+      ],
+      "visible_meshes": 9,
+      "mesh_nodes": [
+        "Door_E",
+        "Floor",
+        "Hearth",
+        "Posts",
+        "Roof",
+        "RoofFrame_upper",
+        "Trench_fill",
+        "Wallplates_ties",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "Door_E": 36,
+        "Floor": 24,
+        "Hearth": 206,
+        "Posts": 192,
+        "Roof": 102,
+        "RoofFrame_upper": 908,
+        "Trench_fill": 60,
+        "Wallplates_ties": 72,
+        "Walls": 1356
+      },
+      "export_bounds_m": {
+        "width": 10.9,
+        "height": 5.2551,
+        "depth": 7.3617,
+        "min": [
+          -5.45,
+          -0.3,
+          -3.6824
+        ],
+        "max": [
+          5.45,
+          4.9551,
+          3.6792
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            5.9,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "entry_inside": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            4.35,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "hearth_spot": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            3.3,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            0.0,
+            5.8,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            -4.15,
+            0.02,
+            -2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "trenchhouse_10x6",
+          "translation": [
+            -4.15,
+            0.02,
+            2.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/sunken_workshop.glb",
+      "role": "Sunken work building: elliptical pit [4.8, 3.2] m at the rim, floor -1.00 m below ground (game depth, R), smoothed red-fired floor, west steps (rises <= 0.26 m), hearth ring in the east part, four corner posts outside the pit carrying a low pent roof of poles and thatch (R). Origin = ground level at the pit centre; host terrain needs an elliptical cut of 2.70 x 1.90 m semi-axes.",
+      "sha256": "316af633a7b68538e3ca04b07d877c2b6772ec8063600a2a2758c5b76c0ee8ce",
+      "bytes": 1251500,
+      "triangles": 1246,
+      "triangle_budget": 2000,
+      "budget_ok": true,
+      "godot_imported_triangles": 1246,
+      "vertices_exported": 1680,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE2_wood",
+        "EBAHOUSE2_earth",
+        "EBAHOUSE2_thatch"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse2_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94"
+        }
+      ],
+      "visible_meshes": 8,
+      "mesh_nodes": [
+        "Beams",
+        "Floor",
+        "Hearth",
+        "Posts",
+        "Roof",
+        "RoofFrame_upper",
+        "Steps_W",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "Beams": 24,
+        "Floor": 112,
+        "Hearth": 206,
+        "Posts": 80,
+        "Roof": 168,
+        "RoofFrame_upper": 192,
+        "Steps_W": 72,
+        "Walls": 392
+      },
+      "export_bounds_m": {
+        "width": 5.9,
+        "height": 4.276,
+        "depth": 4.3594,
+        "min": [
+          -2.95,
+          -1.12,
+          -2.15
+        ],
+        "max": [
+          2.95,
+          3.156,
+          2.2094
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_workshop",
+          "translation": [
+            -3.05,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "entry_inside": {
+          "parent": "sunken_workshop",
+          "translation": [
+            -1.05,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_workshop",
+          "translation": [
+            1.55,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "sunken_workshop",
+          "translation": [
+            -0.2,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "sunken_workshop",
+          "translation": [
+            0.0,
+            3.4,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_workshop",
+          "translation": [
+            -0.55,
+            -1.0,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_workshop",
+          "translation": [
+            -0.55,
+            -1.0,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "work_spot_1": {
+          "parent": "sunken_workshop",
+          "translation": [
+            0.72,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "work_spot_2": {
+          "parent": "sunken_workshop",
+          "translation": [
+            1.45,
+            -1.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot_3": {
+          "parent": "sunken_workshop",
+          "translation": [
+            1.45,
+            -1.0,
+            0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/sunken_workshop_roofoff.glb",
+      "role": "Same workshop without Roof and RoofFrame_upper (poles); corner posts and the two beams stay.",
+      "sha256": "ee48947cfec1cbfd6b1412214e513a7692e21a92f4fe4fe3d360334d20aeb9e9",
+      "bytes": 1228588,
+      "triangles": 886,
+      "triangle_budget": 1500,
+      "budget_ok": true,
+      "godot_imported_triangles": 886,
+      "vertices_exported": 1110,
+      "materials": 2,
+      "material_names": [
+        "EBAHOUSE2_wood",
+        "EBAHOUSE2_earth"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse2_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94"
+        }
+      ],
+      "visible_meshes": 6,
+      "mesh_nodes": [
+        "Beams",
+        "Floor",
+        "Hearth",
+        "Posts",
+        "Steps_W",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "Beams": 24,
+        "Floor": 112,
+        "Hearth": 206,
+        "Posts": 80,
+        "Steps_W": 72,
+        "Walls": 392
+      },
+      "export_bounds_m": {
+        "width": 5.9,
+        "height": 3.81,
+        "depth": 4.3,
+        "min": [
+          -2.95,
+          -1.12,
+          -2.15
+        ],
+        "max": [
+          2.95,
+          2.69,
+          2.15
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            -3.05,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "entry_inside": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            -1.05,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "hearth_spot": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            1.55,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "interior_center": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            -0.2,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            0.0,
+            3.4,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_1": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            -0.55,
+            -1.0,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_spot_2": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            -0.55,
+            -1.0,
+            0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "work_spot_1": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            0.72,
+            -1.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "work_spot_2": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            1.45,
+            -1.0,
+            -0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "work_spot_3": {
+          "parent": "sunken_workshop_roofoff",
+          "translation": [
+            1.45,
+            -1.0,
+            0.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    },
+    {
+      "file": "models/sunken_workshop_abandoned.glb",
+      "role": "Abandoned state: pit half filled (fill surface c. -0.62 m at the centre), slumped rim, roof thatch collapsed into the pit, poles and beams fallen, NW post leaning, NE/SW stumps, SE post fallen outward; hearth and lower steps buried. Interval state for LAND-002 overlays.",
+      "sha256": "783897957ca7b64377179920143a26d3ab4af2a966ef734982837d2ea7cdab74",
+      "bytes": 1230192,
+      "triangles": 1040,
+      "triangle_budget": 1500,
+      "budget_ok": true,
+      "godot_imported_triangles": 1040,
+      "vertices_exported": 1183,
+      "materials": 3,
+      "material_names": [
+        "EBAHOUSE2_wood",
+        "EBAHOUSE2_thatch",
+        "EBAHOUSE2_earth"
+      ],
+      "textures": [
+        {
+          "name": "ebahouse2_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94"
+        }
+      ],
+      "visible_meshes": 5,
+      "mesh_nodes": [
+        "Posts",
+        "Roof_collapsed",
+        "RoofFrame_collapsed",
+        "Steps_W",
+        "Walls"
+      ],
+      "triangles_by_node": {
+        "Posts": 80,
+        "RoofFrame_collapsed": 144,
+        "Roof_collapsed": 356,
+        "Steps_W": 12,
+        "Walls": 448
+      },
+      "export_bounds_m": {
+        "width": 6.504,
+        "height": 3.2032,
+        "depth": 5.204,
+        "min": [
+          -3.15,
+          -0.75,
+          -2.35
+        ],
+        "max": [
+          3.354,
+          2.4532,
+          2.854
+        ]
+      },
+      "anchors": {
+        "entry": {
+          "parent": "sunken_workshop_abandoned",
+          "translation": [
+            -3.3,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "interior_center": {
+          "parent": "sunken_workshop_abandoned",
+          "translation": [
+            0.0,
+            -0.6178,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "sunken_workshop_abandoned",
+          "translation": [
+            0.0,
+            2.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": []
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_material_names": [
+    "EBAHOUSE2_earth",
+    "EBAHOUSE2_thatch",
+    "EBAHOUSE2_wood"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "ebahouse2_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "4468670c343e177b3e3bf5cc768c01582a52e5c10622d68d18a50e78fd9b9e94",
+      "note": "one procedural atlas shared by all three materials and all six GLBs (embedded in each); adapted from the EBA-HOUSE-001 r001 atlas"
+    }
+  ],
+  "kit_gltf_extensions": [],
+  "kit_double_sided_true": [],
+  "kit_alpha_modes": [
+    "OPAQUE"
+  ],
+  "budgets": {
+    "per_model": {
+      "models/shorthouse_8x5.glb": [
+        2304,
+        2500
+      ],
+      "models/shorthouse_8x5_roofoff.glb": [
+        1826,
+        2000
+      ],
+      "models/trenchhouse_10x6.glb": [
+        2956,
+        3000
+      ],
+      "models/sunken_workshop.glb": [
+        1246,
+        2000
+      ],
+      "models/sunken_workshop_roofoff.glb": [
+        886,
+        1500
+      ],
+      "models/sunken_workshop_abandoned.glb": [
+        1040,
+        1500
+      ]
+    },
+    "state_totals_triangles": {
+      "hamlet_set_short_plus_workshop": 3550,
+      "short_house_full": 2304,
+      "short_house_roofoff": 1826,
+      "trench_house": 2956,
+      "workshop_abandoned": 1040,
+      "workshop_in_use": 1246,
+      "workshop_roofoff": 886
+    },
+    "all_six_models_once_triangles": 10258,
+    "repeat_demo": {
+      "layout": "2 x shorthouse_8x5, 1 x trenchhouse_10x6, 1 x sunken_workshop, 1 x sunken_workshop_abandoned (previews/godot_repeat_demo_ortho34_*.png)",
+      "parser_sum_triangles": 9850,
+      "godot_instantiated": {
+        "albedo_texture_sizes": [
+          "1024x1024"
+        ],
+        "materials": [
+          "EBAHOUSE2_wood",
+          "EBAHOUSE2_earth",
+          "EBAHOUSE2_thatch"
+        ],
+        "triangles": 9850,
+        "visible_meshes": 38
+      }
+    }
+  },
+  "reference_ids": [
+    "EBA-S1 pp. 36-38",
+    "EBA-S3 pp. 100-101, 103, 105",
+    "research note content/research/eba/README.md §2.2, §3.1, §3.2, §8"
+  ],
+  "fixture_hashes": {
+    "art/briefs/eba-batch1/EBA-HOUSE-002.md": "5aa48a1b71e4f8f476a947eceed8488d5aa438bc4b95285f646aa32a95658167",
+    "art/briefs/eba-batch1/README.md": "dc5ae3e3f1fd047d113277e6ea1116f0073757a017ab94e64520f0627404afce",
+    "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/asset.json": "92eee8ad1f10cfd570016f542479211e0e7816b8da87297bcc9fc58d1786b2c4",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/models/fire_lit.glb": "b84b389c7d9892fceeb69e89aeb3f1da228a062d42df79fb46e65a36053058bc",
+    "commit 8d42ebee4936e296b2350db9249ab475fd415f30 (PR branch art/eba-house-001-r001, unmerged):art/returns/eba-batch1/EBA-HOUSE-001/r001/models/longhouse_21m.glb (comparison still only)": "48462a13ce6f276ccf87ac45a29e9b07a554e0b650a581f4135032b87da113af",
+    "content/research/eba/README.md": "95d4eb80cdf03519924507dcdf3b69abed36ed9fef5f8f128aed51e60a48a1c5",
+    "content/research/eba/references/CREDITS.md": "b3c943329fd5f3a066af8dc781e26c345d42c8e97f33b0df345ab871f5b6eae4",
+    "content/research/eba/references/EBAregistry.json": "f449535eecae2545b52fa9695e4ececae6f7389b47013768039c583ce39e0713",
+    "content/research/epochs/README.md": "4a0b0da2defbf0c9eda87979ef50b024db97ee07d0322bf8360a1fd8778be83b"
+  },
+  "parts_and_uncertainties": [
+    "E (comparators, preliminary reports): short post houses about 8 x 5 m with woven, daubed walls (Plotiště nad Labem, EBA-S3 p. 103); foundation-trench houses about 10 x 6 m (Vliněves, Vraný; EBA-S1 p. 38).",
+    "E: Hlízov sunken feature, elliptical 480 x 324 cm, floor smoothed and fired red at 170 cm, hearth in the east part (EBA-S1 p. 38; function unclear / possibly a round cellar, EBA-S3 p. 105); Lomazice 3.20 x 2.40 m; Bílina four corner posts; Vinoř stepped, c. 6 m, hearth (EBA-S1 pp. 37-38). Sunken features are rarer, not clearly dwellings, often read as workshops.",
+    "R: every superstructure - wall height, eave 1.78 m and ridge 4.57 m on the short house, 38 deg pitch, 0.28 m thatch, doors in the east gables (0.94 / 1.02 m clear), hearths, plank wall construction of the trench house, the workshop's pent roof on four corner posts (no roof is evidenced over sunken features), its 1.0 m game depth, steps, open sides, all anchors.",
+    "R: workshop game depth 1.0 m is shallower than Hlízov's 1.70 m below the modern surface, because the ancient surface was higher and for readability (brief).",
+    "R: abandoned state (half fill, collapsed roof) is an interval illustration (framework §1.5; LAND-002), not a recorded fill sequence.",
+    "F: household use of the short house, the casting/pottery activity at the workshop, people and placement.",
+    "Excluded: the seven Hlízov skeletons and any burial in or near the workshop (research §8); the sunken building is not presented as a dwelling (no beds/sleep anchors).",
+    "Character fixture: PERSON-001 r002 used as a 1.70 m stand-in, labelled 'appearance pending EBA-PERSON-001' (EBA-PERSON-001 branch not fetchable from this clone: remote unreachable)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "deviations": [
+    "Node names: houses add Wallplates_ties (wall plates/tie beams; kept in roof-off) and the trench house adds Trench_fill; the workshop adds Beams (kept in roof-off); the abandoned state uses Roof_collapsed / RoofFrame_collapsed (no intact Roof/RoofFrame_upper) and has no Floor/Hearth (buried).",
+    "Door_E is the open plank door leaf (the opening itself is the gap between jamb posts); no separate dark door plane.",
+    "work_spot_1..3 exist only in the workshop GLBs; houses carry entry, entry_inside, interior_center, hearth_spot, label_anchor, store_spot_1..2. The abandoned state carries entry, interior_center (on the fill) and label_anchor.",
+    "Workshop work spots are standing points for the PERSON r002 `work` clip (brief demo); kneeling/sitting poses are not part of this kit.",
+    "EBA-HOUSE-001 is not merged: village views use HOUSE-001 r001 (LBA fixture, labelled scale only); one extra comparison still uses longhouse_21m from the unmerged EBA-HOUSE-001 PR commit, labelled as such.",
+    "Section previews use a preview-only clip shader (discard z > 0; back faces flat dark) and move people 0.3 m behind the cut; the culling slice uses the camera near plane."
+  ]
+}

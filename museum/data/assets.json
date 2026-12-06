@@ -25524,5 +25524,3681 @@
     "anchors": {}
    }
   }
+ },
+ "EBA-HOUSE-001": {
+  "source": "eba-batch1/EBA-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "longhouse_16m": {
+    "file": "EBA-HOUSE-001/r001/models/longhouse_16m.glb",
+    "animations": {},
+    "anchors": {
+     "annex_attach_S": {
+      "translation": [
+       0.0,
+       0.0,
+       3.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "east_part_center": {
+      "translation": [
+       4.05,
+       0.02,
+       1.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "entry": {
+      "translation": [
+       8.8,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "entry_inside": {
+      "translation": [
+       6.4,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "hearth_spot": {
+      "translation": [
+       4.05,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "interior_center": {
+      "translation": [
+       0.55,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "loom_spot": {
+      "translation": [
+       6.4,
+       0.02,
+       2.25
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "pitcluster_N": {
+      "translation": [
+       -2.0,
+       0.0,
+       -7.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "pitcluster_S": {
+      "translation": [
+       4.0,
+       0.0,
+       7.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -1.0,
+       2.8576,
+       3.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -6.5,
+       0.02,
+       2.3
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -3.4,
+       0.02,
+       2.3
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -6.5,
+       0.02,
+       -2.3
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "sleep_spot_4": {
+      "translation": [
+       -3.4,
+       0.02,
+       -2.3
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "store_spot_1": {
+      "translation": [
+       6.4,
+       0.02,
+       -2.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "store_spot_2": {
+      "translation": [
+       4.0,
+       0.02,
+       -2.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "store_spot_3": {
+      "translation": [
+       0.55,
+       0.02,
+       -2.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "store_spot_4": {
+      "translation": [
+       -2.5,
+       0.02,
+       -2.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "store_spot_5": {
+      "translation": [
+       4.0,
+       0.02,
+       2.8
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "store_spot_6": {
+      "translation": [
+       0.55,
+       0.02,
+       2.8
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     },
+     "west_part_center": {
+      "translation": [
+       -5.3,
+       0.02,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_16m"
+     }
+    }
+   },
+   "longhouse_21m": {
+    "file": "EBA-HOUSE-001/r001/models/longhouse_21m.glb",
+    "animations": {},
+    "anchors": {
+     "annex_attach_S": {
+      "translation": [
+       0.0,
+       0.0,
+       3.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "east_part_center": {
+      "translation": [
+       3.5,
+       0.02,
+       1.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "entry": {
+      "translation": [
+       11.3,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "entry_inside": {
+      "translation": [
+       8.9,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "hearth_spot": {
+      "translation": [
+       5.25,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "interior_center": {
+      "translation": [
+       1.75,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.8,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "loom_spot": {
+      "translation": [
+       8.7,
+       0.02,
+       2.45
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "pitcluster_N": {
+      "translation": [
+       -2.0,
+       0.0,
+       -7.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "pitcluster_S": {
+      "translation": [
+       5.0,
+       0.0,
+       7.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -1.0,
+       2.8569,
+       3.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -8.8,
+       0.02,
+       2.7
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -5.25,
+       0.02,
+       2.7
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -8.8,
+       0.02,
+       -2.7
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "sleep_spot_4": {
+      "translation": [
+       -5.25,
+       0.02,
+       -2.7
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "store_spot_1": {
+      "translation": [
+       8.6,
+       0.02,
+       -3.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "store_spot_2": {
+      "translation": [
+       6.2,
+       0.02,
+       -3.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "store_spot_3": {
+      "translation": [
+       1.8,
+       0.02,
+       -3.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "store_spot_4": {
+      "translation": [
+       -1.6,
+       0.02,
+       -3.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "store_spot_5": {
+      "translation": [
+       6.2,
+       0.02,
+       3.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "store_spot_6": {
+      "translation": [
+       1.8,
+       0.02,
+       3.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     },
+     "west_part_center": {
+      "translation": [
+       -7.0,
+       0.02,
+       0.9
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "longhouse_21m"
+     }
+    }
+   }
+  }
+ },
+ "EBA-HOUSE-002": {
+  "source": "eba-batch1/EBA-HOUSE-002",
+  "rev": "r001",
+  "models": {
+   "shorthouse_8x5": {
+    "file": "EBA-HOUSE-002/r001/models/shorthouse_8x5.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       4.9,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     },
+     "entry_inside": {
+      "translation": [
+       3.25,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.85,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     },
+     "interior_center": {
+      "translation": [
+       0.25,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     },
+     "store_spot_1": {
+      "translation": [
+       -3.2,
+       0.02,
+       -1.95
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     },
+     "store_spot_2": {
+      "translation": [
+       -3.2,
+       0.02,
+       1.95
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "shorthouse_8x5"
+     }
+    }
+   }
+  }
+ },
+ "LT-HOUSE-002": {
+  "source": "latene-batch1/LT-HOUSE-002",
+  "rev": "r001",
+  "models": {
+   "house_12x6": {
+    "file": "LT-HOUSE-002/r001/models/house_12x6.glb",
+    "animations": {},
+    "anchors": {
+     "chain_hook": {
+      "translation": [
+       1.5,
+       2.238,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "entry": {
+      "translation": [
+       3.5,
+       0.0,
+       4.25
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "entry_inside": {
+      "translation": [
+       3.5,
+       0.02,
+       2.1
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "hearth_spot": {
+      "translation": [
+       1.5,
+       0.02,
+       1.05
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "house_12x6": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       0.02,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.3,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "loom_spot": {
+      "translation": [
+       1.95,
+       0.02,
+       2.45
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "quern_spot_inside": {
+      "translation": [
+       -1.15,
+       0.02,
+       -2.0
+      ],
+      "yaw_deg_about_plusY": 45.0,
+      "yaw_deg": 45.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -0.8,
+       3.79291,
+       1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -5.1,
+       0.02,
+       -1.8
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -4.1,
+       0.02,
+       -1.8
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -5.1,
+       0.02,
+       1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "sleep_spot_4": {
+      "translation": [
+       -4.1,
+       0.02,
+       1.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "store_spot_1": {
+      "translation": [
+       -2.6,
+       0.02,
+       -2.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "store_spot_2": {
+      "translation": [
+       0.4,
+       0.02,
+       -2.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.0,
+       0.02,
+       -2.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "store_spot_4": {
+      "translation": [
+       3.6,
+       0.02,
+       -2.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "store_spot_5": {
+      "translation": [
+       5.4,
+       0.02,
+       -1.6
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     },
+     "store_spot_6": {
+      "translation": [
+       5.4,
+       0.02,
+       0.2
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_12x6"
+     }
+    }
+   }
+  }
+ },
+ "HILL-HOUSE-001": {
+  "source": "hillfort-age-batch1/HILL-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "loghouse_450x400": {
+    "file": "HILL-HOUSE-001/r001/models/loghouse_450x400.glb",
+    "animations": {},
+    "anchors": {
+     "bench_sit_1": {
+      "translation": [
+       1.606,
+       0.42,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "bench_sit_2": {
+      "translation": [
+       1.606,
+       0.42,
+       0.75
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "door_inner": {
+      "translation": [
+       0.0,
+       0.012,
+       1.5
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "door_outer": {
+      "translation": [
+       0.0,
+       0.0,
+       2.8
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "door_sill": {
+      "translation": [
+       0.0,
+       0.2,
+       2.15
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "hearth_center": {
+      "translation": [
+       -0.5,
+       0.024,
+       0.38
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.55,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "loom_spot": {
+      "translation": [
+       1.15,
+       0.012,
+       1.326
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "oven_mouth": {
+      "translation": [
+       -1.246,
+       0.012,
+       -0.886
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "oven_tend": {
+      "translation": [
+       -1.246,
+       0.012,
+       -0.336
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "quern_spot": {
+      "translation": [
+       -1.226,
+       0.012,
+       1.526
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "roof_repair_1": {
+      "translation": [
+       1.25,
+       2.9036,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "roof_repair_2": {
+      "translation": [
+       -1.25,
+       2.9036,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "sleep_1": {
+      "translation": [
+       -0.18,
+       0.45,
+       -1.148
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "sleep_2": {
+      "translation": [
+       0.6,
+       0.45,
+       -1.148
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     },
+     "sleep_3": {
+      "translation": [
+       1.38,
+       0.45,
+       -1.148
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_loghouse_450x400"
+     }
+    }
+   },
+   "wattlehouse_450x400": {
+    "file": "HILL-HOUSE-001/r001/models/wattlehouse_450x400.glb",
+    "animations": {},
+    "anchors": {
+     "bench_sit_1": {
+      "translation": [
+       1.606,
+       0.42,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "bench_sit_2": {
+      "translation": [
+       1.606,
+       0.42,
+       0.75
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "door_inner": {
+      "translation": [
+       0.0,
+       0.012,
+       1.5
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "door_outer": {
+      "translation": [
+       0.0,
+       0.0,
+       2.8
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "door_sill": {
+      "translation": [
+       0.0,
+       0.2,
+       2.15
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "hearth_center": {
+      "translation": [
+       -0.5,
+       0.024,
+       0.38
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.55,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "loom_spot": {
+      "translation": [
+       1.15,
+       0.012,
+       1.326
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "oven_mouth": {
+      "translation": [
+       -1.246,
+       0.012,
+       -0.886
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "oven_tend": {
+      "translation": [
+       -1.246,
+       0.012,
+       -0.336
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "quern_spot": {
+      "translation": [
+       -1.226,
+       0.012,
+       1.526
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "roof_repair_1": {
+      "translation": [
+       1.25,
+       2.9036,
+       -0.8
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "roof_repair_2": {
+      "translation": [
+       -1.25,
+       2.9036,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "sleep_1": {
+      "translation": [
+       -0.18,
+       0.45,
+       -1.148
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "sleep_2": {
+      "translation": [
+       0.6,
+       0.45,
+       -1.148
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     },
+     "sleep_3": {
+      "translation": [
+       1.38,
+       0.45,
+       -1.148
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "HILL_wattlehouse_450x400"
+     }
+    }
+   }
+  }
+ },
+ "ROM-HOUSE-002": {
+  "source": "roman-period-batch1/ROM-HOUSE-002",
+  "rev": "r001",
+  "models": {
+   "house_560x500": {
+    "file": "ROM-HOUSE-002/r001/models/house_560x500.glb",
+    "animations": {},
+    "anchors": {
+     "bench_seat_1": {
+      "translation": [
+       -1.72,
+       0.48,
+       -1.715
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "bench_seat_2": {
+      "translation": [
+       0.0,
+       0.48,
+       -1.715
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "bench_seat_3": {
+      "translation": [
+       1.72,
+       0.48,
+       -1.715
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "cook_spot": {
+      "translation": [
+       -0.55,
+       0.02,
+       0.62
+      ],
+      "yaw_deg_about_plusY": 138.424,
+      "yaw_deg": 138.424,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "entry": {
+      "translation": [
+       -2.025,
+       0.0,
+       3.25
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "entry_inside": {
+      "translation": [
+       -2.025,
+       0.02,
+       1.65
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       0.035,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.85,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       0.02,
+       1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "loom_spot": {
+      "translation": [
+       0.55,
+       0.02,
+       2.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "quern_spot": {
+      "translation": [
+       -0.875,
+       0.02,
+       1.65
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "roof_repair_point": {
+      "translation": [
+       1.45,
+       3.10268,
+       1.63423
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.72,
+       0.48,
+       -1.895
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.0,
+       0.48,
+       -1.895
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       1.72,
+       0.48,
+       -1.895
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "store_spot_1": {
+      "translation": [
+       2.25,
+       0.02,
+       -0.55
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.25,
+       0.02,
+       0.55
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.25,
+       0.02,
+       1.45
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     },
+     "store_spot_4": {
+      "translation": [
+       1.7,
+       0.02,
+       1.95
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_560x500"
+     }
+    }
+   },
+   "house_600x500": {
+    "file": "ROM-HOUSE-002/r001/models/house_600x500.glb",
+    "animations": {},
+    "anchors": {
+     "bench_seat_1": {
+      "translation": [
+       -1.85333,
+       0.48,
+       -1.715
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "bench_seat_2": {
+      "translation": [
+       0.0,
+       0.48,
+       -1.715
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "bench_seat_3": {
+      "translation": [
+       1.85333,
+       0.48,
+       -1.715
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "cook_spot": {
+      "translation": [
+       0.55,
+       0.02,
+       0.62
+      ],
+      "yaw_deg_about_plusY": -138.424,
+      "yaw_deg": -138.424,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "entry": {
+      "translation": [
+       2.175,
+       0.0,
+       3.25
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "entry_inside": {
+      "translation": [
+       2.175,
+       0.02,
+       1.65
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       0.035,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "hearth_spot": {
+      "translation": [
+       -0.85,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       0.02,
+       1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.2,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "loom_spot": {
+      "translation": [
+       -0.55,
+       0.02,
+       2.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "quern_spot": {
+      "translation": [
+       1.025,
+       0.02,
+       1.65
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -1.45,
+       3.10268,
+       1.63423
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.85333,
+       0.48,
+       -1.895
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       0.0,
+       0.48,
+       -1.895
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       1.85333,
+       0.48,
+       -1.895
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "store_spot_1": {
+      "translation": [
+       -2.45,
+       0.02,
+       -0.55
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "store_spot_2": {
+      "translation": [
+       -2.45,
+       0.02,
+       0.55
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "store_spot_3": {
+      "translation": [
+       -2.45,
+       0.02,
+       1.45
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     },
+     "store_spot_4": {
+      "translation": [
+       -1.9,
+       0.02,
+       1.95
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_600x500"
+     }
+    }
+   }
+  }
+ },
+ "MBA-HOUSE-001": {
+  "source": "middle-bronze-batch1/MBA-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "trenchhouse_12x5": {
+    "file": "MBA-HOUSE-001/r001/models/trenchhouse_12x5.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       3.0,
+       0.0,
+       3.6
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "entry_inside": {
+      "translation": [
+       3.0,
+       0.02,
+       1.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.0,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "interior_center": {
+      "translation": [
+       -0.6,
+       0.02,
+       1.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       5.7,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "loom_spot": {
+      "translation": [
+       5.0,
+       0.02,
+       1.8
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "pitcluster_N": {
+      "translation": [
+       0.0,
+       0.0,
+       -6.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "pitcluster_S": {
+      "translation": [
+       0.0,
+       0.0,
+       6.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -2.0,
+       2.4062,
+       2.75
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -4.6,
+       0.02,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -4.6,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -4.6,
+       0.02,
+       1.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "store_spot_1": {
+      "translation": [
+       1.0,
+       0.02,
+       -2.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.6,
+       0.02,
+       -2.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "store_spot_3": {
+      "translation": [
+       4.0,
+       0.02,
+       -2.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     },
+     "store_spot_4": {
+      "translation": [
+       5.3,
+       0.02,
+       -2.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_12x5"
+     }
+    }
+   },
+   "trenchhouse_8x6": {
+    "file": "MBA-HOUSE-001/r001/models/trenchhouse_8x6.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       2.2,
+       0.0,
+       4.1
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "entry_inside": {
+      "translation": [
+       2.2,
+       0.02,
+       1.5
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.0,
+       0.02,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "interior_center": {
+      "translation": [
+       -0.6,
+       0.02,
+       1.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.1,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "loom_spot": {
+      "translation": [
+       3.3,
+       0.02,
+       2.2
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "pitcluster_N": {
+      "translation": [
+       0.0,
+       0.0,
+       -7.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "pitcluster_S": {
+      "translation": [
+       0.0,
+       0.0,
+       7.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "roof_repair_point": {
+      "translation": [
+       -1.5,
+       2.4541,
+       3.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -3.35,
+       0.02,
+       -1.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -3.35,
+       0.02,
+       1.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       -2.5,
+       0.02,
+       -1.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "store_spot_1": {
+      "translation": [
+       -0.2,
+       0.02,
+       -2.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.0,
+       0.02,
+       -2.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "store_spot_3": {
+      "translation": [
+       2.2,
+       0.02,
+       -2.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     },
+     "store_spot_4": {
+      "translation": [
+       3.3,
+       0.02,
+       -2.55
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "trenchhouse_8x6"
+     }
+    }
+   }
+  }
+ },
+ "LNE-HOUSE-001": {
+  "source": "late-neolithic-batch1/LNE-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "lnehouse_antae": {
+    "file": "LNE-HOUSE-001/r001/models/lnehouse_antae.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.75,
+       0.0,
+       8.5
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "entry_inside": {
+      "translation": [
+       0.75,
+       0.02,
+       6.3
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "hearth_spot": {
+      "translation": [
+       -0.8,
+       0.02,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "interior_center": {
+      "translation": [
+       0.8,
+       0.02,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.9,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "loom_spot": {
+      "translation": [
+       -2.48002,
+       0.02,
+       5.9
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "north_part_center": {
+      "translation": [
+       0.8,
+       0.02,
+       -7.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "offering_spot": {
+      "translation": [
+       -0.6,
+       -0.15,
+       -9.3
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "porch_center": {
+      "translation": [
+       0.0,
+       0.0,
+       9.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "roof_repair_point": {
+      "translation": [
+       3.8,
+       1.8056,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       2.3692,
+       0.02,
+       0.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -2.3692,
+       0.02,
+       0.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       2.4423,
+       0.02,
+       2.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_4": {
+      "translation": [
+       -2.4423,
+       0.02,
+       2.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "south_part_center": {
+      "translation": [
+       0.8,
+       0.02,
+       4.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_1": {
+      "translation": [
+       -2.6914,
+       0.02,
+       -3.1
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.6914,
+       0.02,
+       -3.1
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_3": {
+      "translation": [
+       -2.9392,
+       0.02,
+       2.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_4": {
+      "translation": [
+       2.9392,
+       0.02,
+       2.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_5": {
+      "translation": [
+       -2.2366,
+       0.02,
+       -8.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_6": {
+      "translation": [
+       2.2366,
+       0.02,
+       -8.5
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "yardfence_E": {
+      "translation": [
+       4.25,
+       0.0,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "yardfence_W": {
+      "translation": [
+       -4.25,
+       0.0,
+       -1.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   },
+   "lnehouse_apse": {
+    "file": "LNE-HOUSE-001/r001/models/lnehouse_apse.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.75,
+       0.0,
+       13.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "entry_inside": {
+      "translation": [
+       0.75,
+       0.02,
+       10.8
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "hearth_spot": {
+      "translation": [
+       -0.8,
+       0.02,
+       0.75
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "interior_center": {
+      "translation": [
+       0.8,
+       0.02,
+       0.75
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.9,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "loom_spot": {
+      "translation": [
+       -2.72589,
+       0.02,
+       10.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "north_part_center": {
+      "translation": [
+       0.0,
+       0.02,
+       -10.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "offering_spot": {
+      "translation": [
+       -0.6,
+       -0.15,
+       -8.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "roof_repair_point": {
+      "translation": [
+       3.9285,
+       1.8564,
+       0.75
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       2.5132,
+       0.02,
+       2.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       -2.5132,
+       0.02,
+       2.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_3": {
+      "translation": [
+       2.6078,
+       0.02,
+       4.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "sleep_spot_4": {
+      "translation": [
+       -2.6078,
+       0.02,
+       4.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "south_part_center": {
+      "translation": [
+       0.8,
+       0.02,
+       8.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_1": {
+      "translation": [
+       -2.8068,
+       0.02,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_2": {
+      "translation": [
+       2.8068,
+       0.02,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_3": {
+      "translation": [
+       -3.1825,
+       0.02,
+       6.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_4": {
+      "translation": [
+       3.1825,
+       0.02,
+       6.5
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_5": {
+      "translation": [
+       -2.1442,
+       0.02,
+       -8.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "store_spot_6": {
+      "translation": [
+       2.1442,
+       0.02,
+       -8.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "yardfence_E": {
+      "translation": [
+       4.425,
+       0.0,
+       1.5
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "position"
+     },
+     "yardfence_W": {
+      "translation": [
+       -4.425,
+       0.0,
+       1.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "position"
+     }
+    }
+   }
+  }
+ },
+ "FEN-HOUSE-001": {
+  "source": "final-eneolithic-batch1/FEN-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "house_log_built": {
+    "file": "FEN-HOUSE-001/r001/models/house_log_built.glb",
+    "animations": {},
+    "anchors": {
+     "bed_spot_1": {
+      "translation": [
+       -1.655,
+       0.4,
+       -1.1
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "bed_spot_2": {
+      "translation": [
+       -1.655,
+       0.4,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "bed_spot_3": {
+      "translation": [
+       -1.655,
+       0.4,
+       1.1
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "door": {
+      "translation": [
+       1.05,
+       0.0,
+       2.76
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "door_inside": {
+      "translation": [
+       1.05,
+       0.03,
+       1.26
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "hearth_center": {
+      "translation": [
+       0.4,
+       0.03,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.4,
+       0.03,
+       0.98
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.7634,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "roof_ridge_mid": {
+      "translation": [
+       0.0,
+       3.0914,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "store_slot_1": {
+      "translation": [
+       1.94,
+       0.03,
+       -1.45
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "store_slot_2": {
+      "translation": [
+       1.94,
+       0.03,
+       -0.85
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "store_slot_3": {
+      "translation": [
+       1.94,
+       0.03,
+       -0.25
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "store_slot_4": {
+      "translation": [
+       1.94,
+       0.03,
+       0.35
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "wall_repair_1": {
+      "translation": [
+       -1.0,
+       0.0,
+       -2.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     },
+     "wall_repair_2": {
+      "translation": [
+       -3.25,
+       0.0,
+       0.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_log_built"
+     }
+    }
+   },
+   "house_post_built": {
+    "file": "FEN-HOUSE-001/r001/models/house_post_built.glb",
+    "animations": {},
+    "anchors": {
+     "bed_spot_1": {
+      "translation": [
+       -2.45,
+       0.4,
+       -1.3
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "bed_spot_2": {
+      "translation": [
+       -2.45,
+       0.4,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "bed_spot_3": {
+      "translation": [
+       -2.45,
+       0.4,
+       1.3
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "door": {
+      "translation": [
+       1.2,
+       0.0,
+       3.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "door_inside": {
+      "translation": [
+       1.2,
+       0.03,
+       1.54
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "hearth_center": {
+      "translation": [
+       0.0,
+       0.03,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.0,
+       0.03,
+       1.0
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       4.6,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "roof_ridge_mid": {
+      "translation": [
+       0.0,
+       4.0,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "store_slot_1": {
+      "translation": [
+       2.96,
+       0.03,
+       -1.65
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "store_slot_2": {
+      "translation": [
+       2.96,
+       0.03,
+       -0.95
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "store_slot_3": {
+      "translation": [
+       2.96,
+       0.03,
+       -0.25
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "store_slot_4": {
+      "translation": [
+       2.96,
+       0.03,
+       0.45
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "wall_repair_1": {
+      "translation": [
+       -1.8,
+       0.0,
+       -3.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     },
+     "wall_repair_2": {
+      "translation": [
+       -4.15,
+       0.0,
+       0.6
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "house_post_built"
+     }
+    }
+   }
+  }
+ },
+ "MIG-HOUSE-001": {
+  "source": "migration-period-batch1/MIG-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "hut_l_threepost_460x360": {
+    "file": "MIG-HOUSE-001/r001/models/hut_l_threepost_460x360.glb",
+    "animations": {},
+    "anchors": {
+     "entry": {
+      "translation": [
+       0.3,
+       0.0,
+       2.775
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "entry_inside": {
+      "translation": [
+       0.3,
+       -0.6,
+       0.94
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "interior_center": {
+      "translation": [
+       0.25,
+       -0.6,
+       0.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.1,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "loom_spot": {
+      "translation": [
+       -0.75,
+       -0.6,
+       -0.214
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.0,
+       0.0,
+       -2.985
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -1.45,
+       -0.6,
+       1.05
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       1.5,
+       -0.6,
+       0.95
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "spin_spot": {
+      "translation": [
+       1.05,
+       -0.6,
+       0.25
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.98,
+       -0.6,
+       -1.48
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_2": {
+      "translation": [
+       -1.98,
+       -0.6,
+       1.48
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_3": {
+      "translation": [
+       1.98,
+       -0.6,
+       1.48
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   },
+   "hut_m_threepost_380x300": {
+    "file": "MIG-HOUSE-001/r001/models/hut_m_threepost_380x300.glb",
+    "animations": {},
+    "anchors": {
+     "cat_spot": {
+      "translation": [
+       1.45,
+       -0.55,
+       0.15
+      ],
+      "yaw_deg_about_plusY": -90.0,
+      "yaw_deg": -90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "entry": {
+      "translation": [
+       0.3,
+       0.0,
+       2.4144
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "entry_inside": {
+      "translation": [
+       0.3,
+       -0.55,
+       0.64
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "hearth_spot": {
+      "translation": [
+       0.28,
+       -0.55,
+       -0.4
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "interior_center": {
+      "translation": [
+       0.0,
+       -0.55,
+       0.2
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "loom_spot": {
+      "translation": [
+       -0.75,
+       -0.55,
+       0.056
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "roof_repair_point": {
+      "translation": [
+       0.0,
+       0.0,
+       -2.6244
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sleep_spot_1": {
+      "translation": [
+       -0.75,
+       -0.55,
+       -1.0
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "sleep_spot_2": {
+      "translation": [
+       1.25,
+       -0.55,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "spin_spot": {
+      "translation": [
+       -0.95,
+       -0.55,
+       0.8
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_1": {
+      "translation": [
+       -1.55,
+       -0.55,
+       -1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_2": {
+      "translation": [
+       1.55,
+       -0.55,
+       -1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     },
+     "store_spot_3": {
+      "translation": [
+       1.55,
+       -0.55,
+       1.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "pos"
+     }
+    }
+   }
+  }
+ },
+ "STATE-HOUSE-001": {
+  "source": "early-state-batch1/STATE-HOUSE-001",
+  "rev": "r001",
+  "models": {
+   "house_official": {
+    "file": "STATE-HOUSE-001/r001/models/house_official.glb",
+    "animations": {},
+    "anchors": {
+     "bench_seat": {
+      "translation": [
+       -2.5812,
+       0.43,
+       2.5
+      ],
+      "yaw_deg_about_plusY": 90.0,
+      "yaw_deg": 90.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "chest_front": {
+      "translation": [
+       1.65,
+       0.035,
+       -3.2212
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "door_front": {
+      "translation": [
+       0.0,
+       0.0,
+       5.45
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "door_inner": {
+      "translation": [
+       0.0,
+       0.012,
+       3.65
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "hearth_center": {
+      "translation": [
+       0.35,
+       0.025,
+       1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       6.75,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "ladder_foot": {
+      "translation": [
+       -1.9,
+       0.012,
+       0.0
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "loft_center": {
+      "translation": [
+       0.0,
+       2.57,
+       -2.75
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     },
+     "table_center": {
+      "translation": [
+       -1.825,
+       0.74,
+       2.5
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "STATE_house_official"
+     }
+    }
+   }
+  }
+ },
+ "LMED-RUIN-001": {
+  "source": "late-medieval-batch1/LMED-RUIN-001",
+  "rev": "r001",
+  "models": {
+   "ruin_farmhouse_platform": {
+    "file": "LMED-RUIN-001/r001/models/ruin_farmhouse_platform.glb",
+    "animations": {},
+    "anchors": {
+     "debris_scatter_1": {
+      "translation": [
+       4.75,
+       0.0,
+       2.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "debris_scatter_2": {
+      "translation": [
+       4.55,
+       0.0,
+       -6.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "debris_scatter_3": {
+      "translation": [
+       -4.65,
+       0.0,
+       1.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "debris_scatter_4": {
+      "translation": [
+       0.0,
+       0.0,
+       -9.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "door_slot": {
+      "translation": [
+       3.15,
+       0.0,
+       -0.15
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "footprint_corner_1": {
+      "translation": [
+       3.15,
+       0.367,
+       7.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "footprint_corner_2": {
+      "translation": [
+       -3.15,
+       0.365,
+       7.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "footprint_corner_3": {
+      "translation": [
+       -3.15,
+       0.351,
+       -7.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "footprint_corner_4": {
+      "translation": [
+       3.15,
+       0.352,
+       -7.6
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "hearth_slot": {
+      "translation": [
+       -2.33,
+       0.0,
+       3.22
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "veg_slot_1": {
+      "translation": [
+       -1.2,
+       0.0,
+       4.8
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "veg_slot_2": {
+      "translation": [
+       1.0,
+       0.0,
+       -1.35
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     },
+     "veg_slot_3": {
+      "translation": [
+       -3.95,
+       0.0,
+       -6.4
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "[x,y,z]"
+     }
+    }
+   }
+  }
  }
 }

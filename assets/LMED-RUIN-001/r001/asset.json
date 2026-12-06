@@ -1,0 +1,3843 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "LMED-RUIN-001",
+ "revision": "r001",
+ "status": "submitted_for_review",
+ "author": "GitHub Copilot CLI agent run (detached, autonomous; job LMED-RUIN-001)",
+ "actual_agent_model": "claude-opus-5.5",
+ "tools": [
+  "Python 3.9 + numpy (geometry builders, GLB parser, checks)",
+  "Pillow 11.3.0 (procedural atlas, pixel diffs, sequence GIF)",
+  "Blender 5.2.3 (--factory-startup: mesh assembly, glTF export, re-import check)",
+  "Godot 4.5.1.stable.official.f62fdbde1 (import check, GL Compatibility GPU renders on Apple M1 Pro / Metal via OpenGL 4.1)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "med_source_fit_m": {
+  "note": "Not historical measurements (no source measures building height or decay rate): the footprints the states were fitted to, measured from the unmerged MED r001 GLBs (labelled stand-in, see deviations).",
+  "farmhouse": {
+   "wall_faces_x": 6.3,
+   "wall_faces_z": 15.2,
+   "sill_contact": "x +-3.21, z +-7.67"
+  },
+  "farmhouse_small": {
+   "wall_faces_x": 5.5,
+   "wall_faces_z": 9.5,
+   "sill_contact": "x +-2.81, z +-4.82"
+  },
+  "barn": {
+   "wall_line_x": 14.0,
+   "wall_line_z": 8.0,
+   "sill_contact": "x +-7.07, z +-4.11"
+  },
+  "granary": {
+   "pier_line": "3.2 x 3.2 (outer faces +-1.6)",
+   "log_box": "3.0 x 3.0"
+  },
+  "tank": {
+   "cut_ellipse_semi": [
+    5.0,
+    3.0
+   ],
+   "bank_outer": "x +-7.1, z +-4.26"
+  },
+  "well": {
+   "cut_radius": 0.56
+  }
+ },
+ "models": [
+  {
+   "file": "models/ruin_barn_platform.glb",
+   "family": "barn",
+   "state": "platform",
+   "med_source": "MED-BARN-001 barn_through",
+   "triangles": 408,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 380,
+    "Veg": 28
+   },
+   "triangles_per_material": {
+    "LMR_kit": 380,
+    "LMR_cards": 28
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 16.8,
+    "height": 0.805,
+    "depth": 10.8,
+    "min": [
+     -8.4,
+     -0.03,
+     -5.4
+    ],
+    "max": [
+     8.4,
+     0.7755,
+     5.4
+    ]
+   },
+   "lowest_y_m": -0.03,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     8.6,
+     0.0,
+     2.0
+    ],
+    "debris_scatter_2": [
+     -8.6,
+     0.0,
+     -1.5
+    ],
+    "debris_scatter_3": [
+     3.5,
+     0.0,
+     -5.4
+    ],
+    "debris_scatter_4": [
+     -3.5,
+     0.0,
+     5.4
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_1": [
+     7.0,
+     0.3,
+     4.0
+    ],
+    "footprint_corner_2": [
+     -7.0,
+     0.3,
+     4.0
+    ],
+    "footprint_corner_3": [
+     -7.0,
+     0.322,
+     -4.0
+    ],
+    "footprint_corner_4": [
+     7.0,
+     0.311,
+     -4.0
+    ],
+    "label_anchor": [
+     0.0,
+     1.4,
+     0.0
+    ],
+    "veg_slot_1": [
+     -4.6,
+     0.0,
+     -2.0
+    ],
+    "veg_slot_2": [
+     4.6,
+     0.0,
+     2.0
+    ],
+    "veg_slot_3": [
+     7.9,
+     0.0,
+     -4.8
+    ]
+   },
+   "kept_med_anchors": [
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bay_L_stack",
+    "bay_R_stack",
+    "door_back",
+    "door_front",
+    "pitch_spot_L",
+    "pitch_spot_R",
+    "threshing_1",
+    "threshing_2",
+    "threshing_3",
+    "threshing_4",
+    "wagon_stop"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_barn_platform": {
+     "med_source": "barn_through.glb",
+     "med_contact_xz": [
+      -7.0772,
+      7.0836,
+      -4.1107,
+      4.1034
+     ],
+     "ruin_contact_xz": [
+      -8.4,
+      8.4,
+      -5.4,
+      5.4
+     ],
+     "max_drift_m": 1.3228,
+     "result": "LISTED (mound spreads beyond the footprint by design)",
+     "corner_anchor_drift_m": 0.0
+    }
+   },
+   "notes": [
+    "platform: grassed mound 0.3 m over the barn footprint, falloff 1.2 m beyond the sill",
+    "no hearth in the MED barn: hearth_slot omitted"
+   ]
+  },
+  {
+   "file": "models/ruin_barn_roof_fallen.glb",
+   "family": "barn",
+   "state": "roof_fallen",
+   "med_source": "MED-BARN-001 barn_through",
+   "triangles": 1055,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 252,
+    "Debris": 60,
+    "Roof": 307,
+    "Veg": 88,
+    "Walls": 348
+   },
+   "triangles_per_material": {
+    "LMR_kit": 967,
+    "LMR_cards": 88
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 15.485,
+    "height": 6.8,
+    "depth": 12.699,
+    "min": [
+     -7.7613,
+     -0.1561,
+     -4.8575
+    ],
+    "max": [
+     7.724,
+     6.6443,
+     7.8416
+    ]
+   },
+   "lowest_y_m": -0.1561,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     8.6,
+     0.0,
+     2.0
+    ],
+    "debris_scatter_2": [
+     -8.6,
+     0.0,
+     -1.5
+    ],
+    "debris_scatter_3": [
+     3.5,
+     0.0,
+     -5.4
+    ],
+    "debris_scatter_4": [
+     -3.5,
+     0.0,
+     5.4
+    ],
+    "door_back": [
+     0.0,
+     0.0,
+     -4.8
+    ],
+    "door_front": [
+     0.0,
+     0.0,
+     4.8
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_1": [
+     7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_2": [
+     -7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_3": [
+     -7.0,
+     0.0,
+     -4.0
+    ],
+    "footprint_corner_4": [
+     7.0,
+     0.0,
+     -4.0
+    ],
+    "label_anchor": [
+     0.0,
+     4.0,
+     0.0
+    ],
+    "veg_slot_1": [
+     -4.6,
+     0.0,
+     -2.0
+    ],
+    "veg_slot_2": [
+     4.6,
+     0.0,
+     2.0
+    ],
+    "veg_slot_3": [
+     7.9,
+     0.0,
+     -4.8
+    ]
+   },
+   "kept_med_anchors": [
+    "door_front",
+    "door_back",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bay_L_stack",
+    "bay_R_stack",
+    "pitch_spot_L",
+    "pitch_spot_R",
+    "threshing_1",
+    "threshing_2",
+    "threshing_3",
+    "threshing_4",
+    "wagon_stop"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_barn_roof_fallen": {
+     "med_source": "barn_through.glb",
+     "med_contact_xz": [
+      -7.0772,
+      7.0836,
+      -4.1107,
+      4.1034
+     ],
+     "ruin_contact_xz": [
+      -7.07,
+      7.07,
+      -4.11,
+      4.11
+     ],
+     "max_drift_m": 0.0136,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "hipped roof: no gables on the MED barn, so nothing stands above the wall plates",
+    "no hearth in the MED barn: hearth_slot omitted"
+   ]
+  },
+  {
+   "file": "models/ruin_barn_roof_sagging.glb",
+   "family": "barn",
+   "state": "roof_sagging",
+   "med_source": "MED-BARN-001 barn_through",
+   "triangles": 1348,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 252,
+    "Debris": 96,
+    "Roof": 736,
+    "Veg": 80,
+    "Walls": 184
+   },
+   "triangles_per_material": {
+    "LMR_kit": 1268,
+    "LMR_cards": 80
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 16.985,
+    "height": 7.912,
+    "depth": 11.894,
+    "min": [
+     -8.4351,
+     -0.0817,
+     -4.866
+    ],
+    "max": [
+     8.55,
+     7.8304,
+     7.0278
+    ]
+   },
+   "lowest_y_m": -0.0817,
+   "ground_hole": null,
+   "anchors": {
+    "bay_L_stack": [
+     -4.685,
+     0.02,
+     0.0
+    ],
+    "bay_R_stack": [
+     4.685,
+     0.02,
+     0.0
+    ],
+    "debris_scatter_1": [
+     8.6,
+     0.0,
+     2.0
+    ],
+    "debris_scatter_2": [
+     -8.6,
+     0.0,
+     -1.5
+    ],
+    "debris_scatter_3": [
+     3.5,
+     0.0,
+     -5.4
+    ],
+    "debris_scatter_4": [
+     -3.5,
+     0.0,
+     5.4
+    ],
+    "door_back": [
+     0.0,
+     0.0,
+     -4.8
+    ],
+    "door_front": [
+     0.0,
+     0.0,
+     4.8
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_1": [
+     7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_2": [
+     -7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_3": [
+     -7.0,
+     0.0,
+     -4.0
+    ],
+    "footprint_corner_4": [
+     7.0,
+     0.0,
+     -4.0
+    ],
+    "label_anchor": [
+     0.0,
+     8.6,
+     0.0
+    ],
+    "veg_slot_1": [
+     -4.6,
+     0.0,
+     -2.0
+    ],
+    "veg_slot_2": [
+     4.6,
+     0.0,
+     2.0
+    ],
+    "veg_slot_3": [
+     7.9,
+     0.0,
+     -4.8
+    ],
+    "wagon_stop": [
+     0.0,
+     0.06,
+     0.0
+    ]
+   },
+   "kept_med_anchors": [
+    "door_front",
+    "door_back",
+    "wagon_stop",
+    "bay_L_stack",
+    "bay_R_stack",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "pitch_spot_L",
+    "pitch_spot_R",
+    "threshing_1",
+    "threshing_2",
+    "threshing_3",
+    "threshing_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_barn_roof_sagging": {
+     "med_source": "barn_through.glb",
+     "med_contact_xz": [
+      -7.0772,
+      7.0836,
+      -4.1107,
+      4.1034
+     ],
+     "ruin_contact_xz": [
+      -7.07,
+      7.07,
+      -4.11,
+      4.11
+     ],
+     "max_drift_m": 0.0136,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "no hearth in the MED barn: hearth_slot omitted"
+   ]
+  },
+  {
+   "file": "models/ruin_barn_timber_salvaged.glb",
+   "family": "barn",
+   "state": "timber_salvaged",
+   "med_source": "MED-BARN-001 barn_through",
+   "triangles": 422,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 168,
+    "Debris": 118,
+    "Veg": 88,
+    "Walls": 48
+   },
+   "triangles_per_material": {
+    "LMR_kit": 334,
+    "LMR_cards": 88
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 15.702,
+    "height": 2.335,
+    "depth": 15.175,
+    "min": [
+     -7.9179,
+     -0.05,
+     -5.1751
+    ],
+    "max": [
+     7.7841,
+     2.2847,
+     10.0
+    ]
+   },
+   "lowest_y_m": -0.05,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     8.6,
+     0.0,
+     2.0
+    ],
+    "debris_scatter_2": [
+     -8.6,
+     0.0,
+     -1.5
+    ],
+    "debris_scatter_3": [
+     3.5,
+     0.0,
+     -5.4
+    ],
+    "debris_scatter_4": [
+     -3.5,
+     0.0,
+     5.4
+    ],
+    "door_front": [
+     0.0,
+     0.0,
+     4.8
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_1": [
+     7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_2": [
+     -7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_3": [
+     -7.0,
+     0.0,
+     -4.0
+    ],
+    "footprint_corner_4": [
+     7.0,
+     0.0,
+     -4.0
+    ],
+    "label_anchor": [
+     0.0,
+     1.6,
+     0.0
+    ],
+    "veg_slot_1": [
+     -4.6,
+     0.0,
+     -2.0
+    ],
+    "veg_slot_2": [
+     4.6,
+     0.0,
+     2.0
+    ],
+    "veg_slot_3": [
+     7.9,
+     0.0,
+     -4.8
+    ]
+   },
+   "kept_med_anchors": [
+    "door_front",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bay_L_stack",
+    "bay_R_stack",
+    "door_back",
+    "pitch_spot_L",
+    "pitch_spot_R",
+    "threshing_1",
+    "threshing_2",
+    "threshing_3",
+    "threshing_4",
+    "wagon_stop"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_barn_timber_salvaged": {
+     "med_source": "barn_through.glb",
+     "med_contact_xz": [
+      -7.0772,
+      7.0836,
+      -4.1107,
+      4.1034
+     ],
+     "ruin_contact_xz": [
+      -7.07,
+      7.07,
+      -4.11,
+      4.11
+     ],
+     "max_drift_m": 0.0136,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "cart ruts are ground decals at y=0.008 reaching 6 m out of the front (+Z) door",
+    "no hearth in the MED barn: hearth_slot omitted"
+   ]
+  },
+  {
+   "file": "models/ruin_barn_walls_down.glb",
+   "family": "barn",
+   "state": "walls_down",
+   "med_source": "MED-BARN-001 barn_through",
+   "triangles": 921,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 228,
+    "Debris": 257,
+    "Veg": 112,
+    "Walls": 324
+   },
+   "triangles_per_material": {
+    "LMR_kit": 809,
+    "LMR_cards": 112
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 16.804,
+    "height": 3.056,
+    "depth": 10.257,
+    "min": [
+     -8.3021,
+     -0.05,
+     -5.2621
+    ],
+    "max": [
+     8.5019,
+     3.0062,
+     4.9946
+    ]
+   },
+   "lowest_y_m": -0.05,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     8.6,
+     0.0,
+     2.0
+    ],
+    "debris_scatter_2": [
+     -8.6,
+     0.0,
+     -1.5
+    ],
+    "debris_scatter_3": [
+     3.5,
+     0.0,
+     -5.4
+    ],
+    "debris_scatter_4": [
+     -3.5,
+     0.0,
+     5.4
+    ],
+    "door_front": [
+     0.0,
+     0.0,
+     4.8
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_1": [
+     7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_2": [
+     -7.0,
+     0.0,
+     4.0
+    ],
+    "footprint_corner_3": [
+     -7.0,
+     0.0,
+     -4.0
+    ],
+    "footprint_corner_4": [
+     7.0,
+     0.0,
+     -4.0
+    ],
+    "label_anchor": [
+     0.0,
+     2.2,
+     0.0
+    ],
+    "veg_slot_1": [
+     -4.6,
+     0.0,
+     -2.0
+    ],
+    "veg_slot_2": [
+     4.6,
+     0.0,
+     2.0
+    ],
+    "veg_slot_3": [
+     7.9,
+     0.0,
+     -4.8
+    ]
+   },
+   "kept_med_anchors": [
+    "door_front",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bay_L_stack",
+    "bay_R_stack",
+    "door_back",
+    "pitch_spot_L",
+    "pitch_spot_R",
+    "threshing_1",
+    "threshing_2",
+    "threshing_3",
+    "threshing_4",
+    "wagon_stop"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_barn_walls_down": {
+     "med_source": "barn_through.glb",
+     "med_contact_xz": [
+      -7.0772,
+      7.0836,
+      -4.1107,
+      4.1034
+     ],
+     "ruin_contact_xz": [
+      -7.07,
+      7.07,
+      -4.11,
+      4.11
+     ],
+     "max_drift_m": 0.0136,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "no hearth in the MED barn: hearth_slot omitted"
+   ]
+  },
+  {
+   "file": "models/ruin_debris_set.glb",
+   "family": "debris",
+   "state": "set",
+   "med_source": "loose debris (no MED source)",
+   "triangles": 494,
+   "triangle_budget": 1500,
+   "triangles_per_node_group": {
+    "clay_lumps": 84,
+    "door_iron_hinge": 60,
+    "hearth_stones": 108,
+    "log_pile": 132,
+    "loose_rafters": 48,
+    "thatch_heap": 62
+   },
+   "triangles_per_material": {
+    "LMR_kit": 494
+   },
+   "materials": [
+    "LMR_kit"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 17.619,
+    "height": 0.783,
+    "depth": 2.642,
+    "min": [
+     -9.6158,
+     -0.0605,
+     -1.2212
+    ],
+    "max": [
+     8.003,
+     0.7227,
+     1.4212
+    ]
+   },
+   "lowest_y_m": -0.0605,
+   "ground_hole": null,
+   "anchors": {
+    "clay_lumps/clay_lumps_label_anchor": [
+     7.0,
+     0.8,
+     0.0
+    ],
+    "door_iron_hinge/door_iron_hinge_label_anchor": [
+     4.2,
+     0.8,
+     0.0
+    ],
+    "hearth_stones/hearth_stones_label_anchor": [
+     1.6,
+     0.9,
+     0.0
+    ],
+    "log_pile/log_pile_label_anchor": [
+     -1.4,
+     1.0,
+     0.0
+    ],
+    "loose_rafters/loose_rafters_label_anchor": [
+     -8.0,
+     1.0,
+     0.0
+    ],
+    "thatch_heap/thatch_heap_label_anchor": [
+     -4.6,
+     1.2,
+     0.0
+    ]
+   },
+   "kept_med_anchors": null,
+   "removed_med_anchors": [],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [],
+   "footprint_check": {},
+   "notes": [
+    "nodes spaced along X for preview; the host re-parents/scatters them (each node origin on the ground at its piece centre)",
+    "iron only as hinge straps and nails (brief boundary)"
+   ]
+  },
+  {
+   "file": "models/ruin_farmhouse_platform.glb",
+   "family": "farmhouse",
+   "state": "platform",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_three_part",
+   "triangles": 580,
+   "triangle_budget": 1200,
+   "triangles_per_node_group": {
+    "Base": 552,
+    "Veg": 28
+   },
+   "triangles_per_material": {
+    "LMR_kit": 552,
+    "LMR_cards": 28
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 9.3,
+    "height": 0.933,
+    "depth": 18.2,
+    "min": [
+     -4.65,
+     -0.03,
+     -9.1
+    ],
+    "max": [
+     4.65,
+     0.9029,
+     9.1
+    ]
+   },
+   "lowest_y_m": -0.03,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.75,
+     0.0,
+     2.35
+    ],
+    "debris_scatter_2": [
+     4.55,
+     0.0,
+     -6.1
+    ],
+    "debris_scatter_3": [
+     -4.65,
+     0.0,
+     1.0
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -9.0
+    ],
+    "door_slot": [
+     3.15,
+     0.0,
+     -0.15
+    ],
+    "footprint_corner_1": [
+     3.15,
+     0.367,
+     7.6
+    ],
+    "footprint_corner_2": [
+     -3.15,
+     0.365,
+     7.6
+    ],
+    "footprint_corner_3": [
+     -3.15,
+     0.351,
+     -7.6
+    ],
+    "footprint_corner_4": [
+     3.15,
+     0.352,
+     -7.6
+    ],
+    "hearth_slot": [
+     -2.33,
+     0.0,
+     3.22
+    ],
+    "label_anchor": [
+     0.0,
+     1.4,
+     0.0
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     4.8
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -1.35
+    ],
+    "veg_slot_3": [
+     -3.95,
+     0.0,
+     -6.4
+    ]
+   },
+   "kept_med_anchors": [
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "entry_yard",
+    "garden_door",
+    "living_center",
+    "oven_bench",
+    "oven_mouth",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4",
+    "store_spot_1",
+    "store_spot_2",
+    "store_spot_3",
+    "store_spot_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_platform": {
+     "med_source": "farmhouse_three_part.glb",
+     "med_contact_xz": [
+      -3.2103,
+      3.2102,
+      -7.6582,
+      7.6602
+     ],
+     "ruin_contact_xz": [
+      -4.65,
+      4.65,
+      -9.1,
+      9.1
+     ],
+     "max_drift_m": 1.4418,
+     "result": "LISTED (mound spreads beyond the footprint by design)",
+     "corner_anchor_drift_m": 0.0
+    }
+   },
+   "notes": [
+    "platform: grassed mound 0.35 m over the cut house platform, falloff 1.3 m beyond the sill line"
+   ]
+  },
+  {
+   "file": "models/ruin_farmhouse_roof_fallen.glb",
+   "family": "farmhouse",
+   "state": "roof_fallen",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_three_part",
+   "triangles": 1672,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 322,
+    "Debris": 24,
+    "Roof": 352,
+    "Veg": 80,
+    "Walls": 894
+   },
+   "triangles_per_material": {
+    "LMR_kit": 1592,
+    "LMR_cards": 80
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 8.886,
+    "height": 6.625,
+    "depth": 16.526,
+    "min": [
+     -4.0214,
+     -0.64,
+     -8.2851
+    ],
+    "max": [
+     4.8647,
+     5.9853,
+     8.241
+    ]
+   },
+   "lowest_y_m": -0.64,
+   "ground_hole": {
+    "shape": "rect",
+    "x": [
+     -2.92,
+     2.92
+    ],
+    "z": [
+     -7.37,
+     -2.5
+    ],
+    "floor_y": -0.6,
+    "note": "partly sunk store room kept open in this state"
+   },
+   "anchors": {
+    "debris_scatter_1": [
+     4.75,
+     0.0,
+     2.35
+    ],
+    "debris_scatter_2": [
+     4.55,
+     0.0,
+     -6.1
+    ],
+    "debris_scatter_3": [
+     -4.65,
+     0.0,
+     1.0
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -9.0
+    ],
+    "door_slot": [
+     3.15,
+     0.0,
+     -0.15
+    ],
+    "entry_yard": [
+     3.6,
+     0.04,
+     -0.15
+    ],
+    "footprint_corner_1": [
+     3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_2": [
+     -3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_3": [
+     -3.15,
+     0.0,
+     -7.6
+    ],
+    "footprint_corner_4": [
+     3.15,
+     0.0,
+     -7.6
+    ],
+    "garden_door": [
+     -3.6,
+     0.0,
+     -0.15
+    ],
+    "hearth_slot": [
+     -2.33,
+     0.0,
+     3.22
+    ],
+    "label_anchor": [
+     0.0,
+     6.074,
+     0.0
+    ],
+    "oven_mouth": [
+     -2.33,
+     0.0,
+     4.57
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     4.8
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -1.35
+    ],
+    "veg_slot_3": [
+     -3.95,
+     0.0,
+     -6.4
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "oven_mouth",
+    "garden_door",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "living_center",
+    "oven_bench",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4",
+    "store_spot_1",
+    "store_spot_2",
+    "store_spot_3",
+    "store_spot_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_roof_fallen": {
+     "med_source": "farmhouse_three_part.glb",
+     "med_contact_xz": [
+      -3.2103,
+      3.2102,
+      -7.6582,
+      7.6602
+     ],
+     "ruin_contact_xz": [
+      -3.21,
+      3.21,
+      -7.67,
+      7.67
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": []
+  },
+  {
+   "file": "models/ruin_farmhouse_roof_sagging.glb",
+   "family": "farmhouse",
+   "state": "roof_sagging",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_three_part",
+   "triangles": 2038,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 322,
+    "Debris": 60,
+    "Roof": 644,
+    "Veg": 72,
+    "Walls": 940
+   },
+   "triangles_per_material": {
+    "LMR_kit": 1966,
+    "LMR_cards": 72
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 9.104,
+    "height": 7.518,
+    "depth": 16.756,
+    "min": [
+     -4.4504,
+     -0.62,
+     -8.3794
+    ],
+    "max": [
+     4.6536,
+     6.8981,
+     8.3766
+    ]
+   },
+   "lowest_y_m": -0.62,
+   "ground_hole": {
+    "shape": "rect",
+    "x": [
+     -2.92,
+     2.92
+    ],
+    "z": [
+     -7.37,
+     -2.5
+    ],
+    "floor_y": -0.6,
+    "note": "partly sunk store room kept open in this state"
+   },
+   "anchors": {
+    "debris_scatter_1": [
+     4.75,
+     0.0,
+     2.35
+    ],
+    "debris_scatter_2": [
+     4.55,
+     0.0,
+     -6.1
+    ],
+    "debris_scatter_3": [
+     -4.65,
+     0.0,
+     1.0
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -9.0
+    ],
+    "door_slot": [
+     3.15,
+     0.0,
+     -0.15
+    ],
+    "entry_inside": [
+     2.45,
+     0.0,
+     -0.15
+    ],
+    "entry_yard": [
+     3.6,
+     0.04,
+     -0.15
+    ],
+    "footprint_corner_1": [
+     3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_2": [
+     -3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_3": [
+     -3.15,
+     0.0,
+     -7.6
+    ],
+    "footprint_corner_4": [
+     3.15,
+     0.0,
+     -7.6
+    ],
+    "garden_door": [
+     -3.6,
+     0.0,
+     -0.15
+    ],
+    "hearth_slot": [
+     -2.33,
+     0.0,
+     3.22
+    ],
+    "label_anchor": [
+     0.0,
+     7.419,
+     0.0
+    ],
+    "living_center": [
+     0.0,
+     0.0,
+     4.8
+    ],
+    "oven_mouth": [
+     -2.33,
+     0.0,
+     4.57
+    ],
+    "smoke_gap": [
+     0.0,
+     5.974,
+     -7.55
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     4.8
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -1.35
+    ],
+    "veg_slot_3": [
+     -3.95,
+     0.0,
+     -6.4
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "entry_inside",
+    "living_center",
+    "oven_mouth",
+    "garden_door",
+    "smoke_gap",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "oven_bench",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4",
+    "store_spot_1",
+    "store_spot_2",
+    "store_spot_3",
+    "store_spot_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_roof_sagging": {
+     "med_source": "farmhouse_three_part.glb",
+     "med_contact_xz": [
+      -3.2103,
+      3.2102,
+      -7.6582,
+      7.6602
+     ],
+     "ruin_contact_xz": [
+      -3.21,
+      3.21,
+      -7.67,
+      7.67
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": []
+  },
+  {
+   "file": "models/ruin_farmhouse_small_platform.glb",
+   "family": "farmhouse_small",
+   "state": "platform",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_small",
+   "triangles": 436,
+   "triangle_budget": 2200,
+   "triangles_per_node_group": {
+    "Base": 408,
+    "Veg": 28
+   },
+   "triangles_per_material": {
+    "LMR_kit": 408,
+    "LMR_cards": 28
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 8.5,
+    "height": 0.822,
+    "depth": 12.5,
+    "min": [
+     -4.25,
+     -0.03,
+     -6.25
+    ],
+    "max": [
+     4.25,
+     0.7922,
+     6.25
+    ]
+   },
+   "lowest_y_m": -0.03,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "debris_scatter_2": [
+     4.15,
+     0.0,
+     -3.25
+    ],
+    "debris_scatter_3": [
+     -4.25,
+     0.0,
+     0.5
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -6.15
+    ],
+    "door_slot": [
+     2.75,
+     0.0,
+     -2.5
+    ],
+    "footprint_corner_1": [
+     2.75,
+     0.356,
+     4.75
+    ],
+    "footprint_corner_2": [
+     -2.75,
+     0.347,
+     4.75
+    ],
+    "footprint_corner_3": [
+     -2.75,
+     0.346,
+     -4.75
+    ],
+    "footprint_corner_4": [
+     2.75,
+     0.358,
+     -4.75
+    ],
+    "hearth_slot": [
+     -1.93,
+     0.0,
+     0.77
+    ],
+    "label_anchor": [
+     0.0,
+     1.4,
+     0.0
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     2.15
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -3.7
+    ],
+    "veg_slot_3": [
+     -3.55,
+     0.0,
+     -3.55
+    ]
+   },
+   "kept_med_anchors": [
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "entry_yard",
+    "garden_door",
+    "living_center",
+    "oven_bench",
+    "oven_mouth",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_small_platform": {
+     "med_source": "farmhouse_small.glb",
+     "med_contact_xz": [
+      -2.8083,
+      2.8102,
+      -4.8082,
+      4.8102
+     ],
+     "ruin_contact_xz": [
+      -4.25,
+      4.25,
+      -6.25,
+      6.25
+     ],
+     "max_drift_m": 1.4418,
+     "result": "LISTED (mound spreads beyond the footprint by design)",
+     "corner_anchor_drift_m": 0.0
+    }
+   },
+   "notes": [
+    "platform: grassed mound 0.35 m over the cut house platform, falloff 1.3 m beyond the sill line"
+   ]
+  },
+  {
+   "file": "models/ruin_farmhouse_small_roof_fallen.glb",
+   "family": "farmhouse_small",
+   "state": "roof_fallen",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_small",
+   "triangles": 1239,
+   "triangle_budget": 2200,
+   "triangles_per_node_group": {
+    "Base": 216,
+    "Debris": 24,
+    "Roof": 259,
+    "Veg": 80,
+    "Walls": 660
+   },
+   "triangles_per_material": {
+    "LMR_kit": 1159,
+    "LMR_cards": 80
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 8.523,
+    "height": 5.564,
+    "depth": 11.014,
+    "min": [
+     -4.0578,
+     -0.05,
+     -5.576
+    ],
+    "max": [
+     4.4647,
+     5.5145,
+     5.4384
+    ]
+   },
+   "lowest_y_m": -0.05,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "debris_scatter_2": [
+     4.15,
+     0.0,
+     -3.25
+    ],
+    "debris_scatter_3": [
+     -4.25,
+     0.0,
+     0.5
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -6.15
+    ],
+    "door_slot": [
+     2.75,
+     0.0,
+     -2.5
+    ],
+    "entry_yard": [
+     3.2,
+     0.04,
+     -2.5
+    ],
+    "footprint_corner_1": [
+     2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_2": [
+     -2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_3": [
+     -2.75,
+     0.0,
+     -4.75
+    ],
+    "footprint_corner_4": [
+     2.75,
+     0.0,
+     -4.75
+    ],
+    "garden_door": [
+     -3.2,
+     0.0,
+     -2.5
+    ],
+    "hearth_slot": [
+     -1.93,
+     0.0,
+     0.77
+    ],
+    "label_anchor": [
+     0.0,
+     5.597,
+     0.0
+    ],
+    "oven_mouth": [
+     -1.93,
+     0.0,
+     2.12
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     2.15
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -3.7
+    ],
+    "veg_slot_3": [
+     -3.55,
+     0.0,
+     -3.55
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "oven_mouth",
+    "garden_door",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "living_center",
+    "oven_bench",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_small_roof_fallen": {
+     "med_source": "farmhouse_small.glb",
+     "med_contact_xz": [
+      -2.8083,
+      2.8102,
+      -4.8082,
+      4.8102
+     ],
+     "ruin_contact_xz": [
+      -2.81,
+      2.81,
+      -4.82,
+      4.82
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": []
+  },
+  {
+   "file": "models/ruin_farmhouse_small_roof_sagging.glb",
+   "family": "farmhouse_small",
+   "state": "roof_sagging",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_small",
+   "triangles": 1440,
+   "triangle_budget": 2200,
+   "triangles_per_node_group": {
+    "Base": 216,
+    "Debris": 60,
+    "Roof": 448,
+    "Veg": 72,
+    "Walls": 644
+   },
+   "triangles_per_material": {
+    "LMR_kit": 1368,
+    "LMR_cards": 72
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 8.346,
+    "height": 6.502,
+    "depth": 10.831,
+    "min": [
+     -4.0262,
+     -0.0814,
+     -5.4397
+    ],
+    "max": [
+     4.3202,
+     6.4209,
+     5.391
+    ]
+   },
+   "lowest_y_m": -0.0814,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "debris_scatter_2": [
+     4.15,
+     0.0,
+     -3.25
+    ],
+    "debris_scatter_3": [
+     -4.25,
+     0.0,
+     0.5
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -6.15
+    ],
+    "door_slot": [
+     2.75,
+     0.0,
+     -2.5
+    ],
+    "entry_inside": [
+     2.05,
+     0.0,
+     -2.5
+    ],
+    "entry_yard": [
+     3.2,
+     0.04,
+     -2.5
+    ],
+    "footprint_corner_1": [
+     2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_2": [
+     -2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_3": [
+     -2.75,
+     0.0,
+     -4.75
+    ],
+    "footprint_corner_4": [
+     2.75,
+     0.0,
+     -4.75
+    ],
+    "garden_door": [
+     -3.2,
+     0.0,
+     -2.5
+    ],
+    "hearth_slot": [
+     -1.93,
+     0.0,
+     0.77
+    ],
+    "label_anchor": [
+     0.0,
+     6.942,
+     0.0
+    ],
+    "living_center": [
+     0.0,
+     0.0,
+     2.15
+    ],
+    "oven_mouth": [
+     -1.93,
+     0.0,
+     2.12
+    ],
+    "smoke_gap": [
+     0.0,
+     5.4973,
+     -4.7
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     2.15
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -3.7
+    ],
+    "veg_slot_3": [
+     -3.55,
+     0.0,
+     -3.55
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "entry_inside",
+    "living_center",
+    "oven_mouth",
+    "garden_door",
+    "smoke_gap",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "oven_bench",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_small_roof_sagging": {
+     "med_source": "farmhouse_small.glb",
+     "med_contact_xz": [
+      -2.8083,
+      2.8102,
+      -4.8082,
+      4.8102
+     ],
+     "ruin_contact_xz": [
+      -2.81,
+      2.81,
+      -4.82,
+      4.82
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": []
+  },
+  {
+   "file": "models/ruin_farmhouse_small_timber_salvaged.glb",
+   "family": "farmhouse_small",
+   "state": "timber_salvaged",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_small",
+   "triangles": 503,
+   "triangle_budget": 2200,
+   "triangles_per_node_group": {
+    "Base": 132,
+    "Debris": 235,
+    "Veg": 88,
+    "Walls": 48
+   },
+   "triangles_per_material": {
+    "LMR_kit": 415,
+    "LMR_cards": 88
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 13.125,
+    "height": 2.425,
+    "depth": 11.583,
+    "min": [
+     -4.0042,
+     -0.23,
+     -5.9963
+    ],
+    "max": [
+     9.1207,
+     2.1947,
+     5.5867
+    ]
+   },
+   "lowest_y_m": -0.23,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "debris_scatter_2": [
+     4.15,
+     0.0,
+     -3.25
+    ],
+    "debris_scatter_3": [
+     -4.25,
+     0.0,
+     0.5
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -6.15
+    ],
+    "door_slot": [
+     2.75,
+     0.0,
+     -2.5
+    ],
+    "entry_yard": [
+     3.2,
+     0.04,
+     -2.5
+    ],
+    "footprint_corner_1": [
+     2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_2": [
+     -2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_3": [
+     -2.75,
+     0.0,
+     -4.75
+    ],
+    "footprint_corner_4": [
+     2.75,
+     0.0,
+     -4.75
+    ],
+    "hearth_slot": [
+     -1.93,
+     0.0,
+     0.77
+    ],
+    "label_anchor": [
+     0.0,
+     1.6,
+     0.0
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     2.15
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -3.7
+    ],
+    "veg_slot_3": [
+     -3.55,
+     0.0,
+     -3.55
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "garden_door",
+    "living_center",
+    "oven_bench",
+    "oven_mouth",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_small_timber_salvaged": {
+     "med_source": "farmhouse_small.glb",
+     "med_contact_xz": [
+      -2.8083,
+      2.8102,
+      -4.8082,
+      4.8102
+     ],
+     "ruin_contact_xz": [
+      -2.81,
+      2.81,
+      -4.82,
+      4.82
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "cart ruts are ground decals at y=0.008 reaching 6 m into the yard (+X)"
+   ]
+  },
+  {
+   "file": "models/ruin_farmhouse_small_walls_down.glb",
+   "family": "farmhouse_small",
+   "state": "walls_down",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_small",
+   "triangles": 841,
+   "triangle_budget": 2200,
+   "triangles_per_node_group": {
+    "Base": 180,
+    "Debris": 273,
+    "Veg": 104,
+    "Walls": 284
+   },
+   "triangles_per_material": {
+    "LMR_kit": 737,
+    "LMR_cards": 104
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 7.989,
+    "height": 3.556,
+    "depth": 11.39,
+    "min": [
+     -4.1367,
+     -0.2,
+     -5.4858
+    ],
+    "max": [
+     3.8527,
+     3.3562,
+     5.9045
+    ]
+   },
+   "lowest_y_m": -0.2,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.35,
+     0.0,
+     0.0
+    ],
+    "debris_scatter_2": [
+     4.15,
+     0.0,
+     -3.25
+    ],
+    "debris_scatter_3": [
+     -4.25,
+     0.0,
+     0.5
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -6.15
+    ],
+    "door_slot": [
+     2.75,
+     0.0,
+     -2.5
+    ],
+    "entry_yard": [
+     3.2,
+     0.04,
+     -2.5
+    ],
+    "footprint_corner_1": [
+     2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_2": [
+     -2.75,
+     0.0,
+     4.75
+    ],
+    "footprint_corner_3": [
+     -2.75,
+     0.0,
+     -4.75
+    ],
+    "footprint_corner_4": [
+     2.75,
+     0.0,
+     -4.75
+    ],
+    "garden_door": [
+     -3.2,
+     0.0,
+     -2.5
+    ],
+    "hearth_slot": [
+     -1.93,
+     0.0,
+     0.77
+    ],
+    "label_anchor": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     2.15
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -3.7
+    ],
+    "veg_slot_3": [
+     -3.55,
+     0.0,
+     -3.55
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "garden_door",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "living_center",
+    "oven_bench",
+    "oven_mouth",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_small_walls_down": {
+     "med_source": "farmhouse_small.glb",
+     "med_contact_xz": [
+      -2.8083,
+      2.8102,
+      -4.8082,
+      4.8102
+     ],
+     "ruin_contact_xz": [
+      -2.81,
+      2.81,
+      -4.82,
+      4.82
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "store pit filled by collapsed walls and roof (R): no ground hole needed"
+   ]
+  },
+  {
+   "file": "models/ruin_farmhouse_timber_salvaged.glb",
+   "family": "farmhouse",
+   "state": "timber_salvaged",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_three_part",
+   "triangles": 575,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 204,
+    "Debris": 235,
+    "Veg": 88,
+    "Walls": 48
+   },
+   "triangles_per_material": {
+    "LMR_kit": 487,
+    "LMR_cards": 88
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 13.45,
+    "height": 2.404,
+    "depth": 16.953,
+    "min": [
+     -3.9295,
+     -0.23,
+     -8.3358
+    ],
+    "max": [
+     9.5207,
+     2.1739,
+     8.6171
+    ]
+   },
+   "lowest_y_m": -0.23,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.75,
+     0.0,
+     2.35
+    ],
+    "debris_scatter_2": [
+     4.55,
+     0.0,
+     -6.1
+    ],
+    "debris_scatter_3": [
+     -4.65,
+     0.0,
+     1.0
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -9.0
+    ],
+    "door_slot": [
+     3.15,
+     0.0,
+     -0.15
+    ],
+    "entry_yard": [
+     3.6,
+     0.04,
+     -0.15
+    ],
+    "footprint_corner_1": [
+     3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_2": [
+     -3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_3": [
+     -3.15,
+     0.0,
+     -7.6
+    ],
+    "footprint_corner_4": [
+     3.15,
+     0.0,
+     -7.6
+    ],
+    "hearth_slot": [
+     -2.33,
+     0.0,
+     3.22
+    ],
+    "label_anchor": [
+     0.0,
+     1.6,
+     0.0
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     4.8
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -1.35
+    ],
+    "veg_slot_3": [
+     -3.95,
+     0.0,
+     -6.4
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "garden_door",
+    "living_center",
+    "oven_bench",
+    "oven_mouth",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4",
+    "store_spot_1",
+    "store_spot_2",
+    "store_spot_3",
+    "store_spot_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_timber_salvaged": {
+     "med_source": "farmhouse_three_part.glb",
+     "med_contact_xz": [
+      -3.2103,
+      3.2102,
+      -7.6582,
+      7.6602
+     ],
+     "ruin_contact_xz": [
+      -3.21,
+      3.21,
+      -7.67,
+      7.67
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "cart ruts are ground decals at y=0.008 reaching 6 m into the yard (+X)"
+   ]
+  },
+  {
+   "file": "models/ruin_farmhouse_walls_down.glb",
+   "family": "farmhouse",
+   "state": "walls_down",
+   "med_source": "MED-FARMHOUSE-001 farmhouse_three_part",
+   "triangles": 1009,
+   "triangle_budget": 3000,
+   "triangles_per_node_group": {
+    "Base": 252,
+    "Debris": 321,
+    "Veg": 104,
+    "Walls": 332
+   },
+   "triangles_per_material": {
+    "LMR_kit": 905,
+    "LMR_cards": 104
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 8.792,
+    "height": 3.585,
+    "depth": 16.935,
+    "min": [
+     -4.5389,
+     -0.2,
+     -8.3324
+    ],
+    "max": [
+     4.2529,
+     3.3853,
+     8.603
+    ]
+   },
+   "lowest_y_m": -0.2,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     4.75,
+     0.0,
+     2.35
+    ],
+    "debris_scatter_2": [
+     4.55,
+     0.0,
+     -6.1
+    ],
+    "debris_scatter_3": [
+     -4.65,
+     0.0,
+     1.0
+    ],
+    "debris_scatter_4": [
+     0.0,
+     0.0,
+     -9.0
+    ],
+    "door_slot": [
+     3.15,
+     0.0,
+     -0.15
+    ],
+    "entry_yard": [
+     3.6,
+     0.04,
+     -0.15
+    ],
+    "footprint_corner_1": [
+     3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_2": [
+     -3.15,
+     0.0,
+     7.6
+    ],
+    "footprint_corner_3": [
+     -3.15,
+     0.0,
+     -7.6
+    ],
+    "footprint_corner_4": [
+     3.15,
+     0.0,
+     -7.6
+    ],
+    "garden_door": [
+     -3.6,
+     0.0,
+     -0.15
+    ],
+    "hearth_slot": [
+     -2.33,
+     0.0,
+     3.22
+    ],
+    "label_anchor": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "veg_slot_1": [
+     -1.2,
+     0.0,
+     4.8
+    ],
+    "veg_slot_2": [
+     1.0,
+     0.0,
+     -1.35
+    ],
+    "veg_slot_3": [
+     -3.95,
+     0.0,
+     -6.4
+    ]
+   },
+   "kept_med_anchors": [
+    "entry_yard",
+    "garden_door",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "bed_1",
+    "entry_inside",
+    "living_center",
+    "oven_bench",
+    "oven_mouth",
+    "roof_ladder_top",
+    "roof_repair_point",
+    "smoke_gap",
+    "table_seat_1",
+    "table_seat_2",
+    "table_seat_3",
+    "table_seat_4",
+    "store_spot_1",
+    "store_spot_2",
+    "store_spot_3",
+    "store_spot_4"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_farmhouse_walls_down": {
+     "med_source": "farmhouse_three_part.glb",
+     "med_contact_xz": [
+      -3.2103,
+      3.2102,
+      -7.6582,
+      7.6602
+     ],
+     "ruin_contact_xz": [
+      -3.21,
+      3.21,
+      -7.67,
+      7.67
+     ],
+     "max_drift_m": 0.0118,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "store pit filled by collapsed walls and roof (R): no ground hole needed"
+   ]
+  },
+  {
+   "file": "models/ruin_granary_platform.glb",
+   "family": "granary",
+   "state": "platform",
+   "med_source": "MED-BARN-001 granary_log",
+   "triangles": 176,
+   "triangle_budget": 1500,
+   "triangles_per_node_group": {
+    "Base": 164,
+    "Veg": 12
+   },
+   "triangles_per_material": {
+    "LMR_kit": 164,
+    "LMR_cards": 12
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 5.0,
+    "height": 0.775,
+    "depth": 5.0,
+    "min": [
+     -2.5,
+     -0.03,
+     -2.5
+    ],
+    "max": [
+     2.5,
+     0.7449,
+     2.5
+    ]
+   },
+   "lowest_y_m": -0.03,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     2.7,
+     0.0,
+     0.8
+    ],
+    "debris_scatter_2": [
+     -2.7,
+     0.0,
+     -0.8
+    ],
+    "debris_scatter_3": [
+     0.8,
+     0.0,
+     -2.7
+    ],
+    "debris_scatter_4": [
+     -0.9,
+     0.0,
+     2.8
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_1": [
+     1.5,
+     0.242,
+     1.5
+    ],
+    "footprint_corner_2": [
+     -1.5,
+     0.271,
+     1.5
+    ],
+    "footprint_corner_3": [
+     -1.5,
+     0.224,
+     -1.5
+    ],
+    "footprint_corner_4": [
+     1.5,
+     0.26,
+     -1.5
+    ],
+    "label_anchor": [
+     0.0,
+     1.2,
+     0.0
+    ],
+    "veg_slot_1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "veg_slot_2": [
+     2.2,
+     0.0,
+     -2.1
+    ],
+    "veg_slot_3": [
+     -2.2,
+     0.0,
+     2.1
+    ]
+   },
+   "kept_med_anchors": [
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "granary_door",
+    "granary_step",
+    "sack_spot_1",
+    "sack_spot_2",
+    "sack_spot_3"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_granary_platform": {
+     "med_source": "granary_log.glb",
+     "med_contact_xz": [
+      -1.6165,
+      1.6149,
+      -1.6,
+      1.593
+     ],
+     "ruin_contact_xz": [
+      -2.5,
+      2.5,
+      -2.5,
+      2.5
+     ],
+     "max_drift_m": 0.907,
+     "result": "LISTED (mound spreads beyond the footprint by design)",
+     "corner_anchor_drift_m": 0.0
+    }
+   },
+   "notes": [
+    "platform: low mound 0.25 m with three pier stones showing",
+    "no hearth in the MED granary: hearth_slot omitted; no timber_salvaged state (brief)"
+   ]
+  },
+  {
+   "file": "models/ruin_granary_roof_fallen.glb",
+   "family": "granary",
+   "state": "roof_fallen",
+   "med_source": "MED-BARN-001 granary_log",
+   "triangles": 446,
+   "triangle_budget": 1500,
+   "triangles_per_node_group": {
+    "Base": 108,
+    "Debris": 42,
+    "Roof": 72,
+    "Veg": 28,
+    "Walls": 196
+   },
+   "triangles_per_material": {
+    "LMR_kit": 418,
+    "LMR_cards": 28
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 5.649,
+    "height": 3.015,
+    "depth": 5.613,
+    "min": [
+     -3.3083,
+     -0.2396,
+     -2.3186
+    ],
+    "max": [
+     2.3407,
+     2.7753,
+     3.294
+    ]
+   },
+   "lowest_y_m": -0.2396,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     2.7,
+     0.0,
+     0.8
+    ],
+    "debris_scatter_2": [
+     -2.7,
+     0.0,
+     -0.8
+    ],
+    "debris_scatter_3": [
+     0.8,
+     0.0,
+     -2.7
+    ],
+    "debris_scatter_4": [
+     -0.9,
+     0.0,
+     2.8
+    ],
+    "door_slot": [
+     0.0,
+     0.5,
+     1.5
+    ],
+    "footprint_corner_1": [
+     1.5,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_2": [
+     -1.5,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_3": [
+     -1.5,
+     0.0,
+     -1.5
+    ],
+    "footprint_corner_4": [
+     1.5,
+     0.0,
+     -1.5
+    ],
+    "granary_step": [
+     0.0,
+     0.25,
+     2.05
+    ],
+    "label_anchor": [
+     0.0,
+     3.3,
+     0.0
+    ],
+    "veg_slot_1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "veg_slot_2": [
+     2.2,
+     0.0,
+     -2.1
+    ],
+    "veg_slot_3": [
+     -2.2,
+     0.0,
+     2.1
+    ]
+   },
+   "kept_med_anchors": [
+    "granary_step",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "granary_door",
+    "sack_spot_1",
+    "sack_spot_2",
+    "sack_spot_3"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_granary_roof_fallen": {
+     "med_source": "granary_log.glb",
+     "med_contact_xz": [
+      -1.6165,
+      1.6149,
+      -1.6,
+      1.593
+     ],
+     "ruin_contact_xz": [
+      -1.6,
+      1.6,
+      -1.6,
+      1.6
+     ],
+     "max_drift_m": 0.0165,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "no hearth in the MED granary: hearth_slot omitted; no timber_salvaged state (brief)"
+   ]
+  },
+  {
+   "file": "models/ruin_granary_roof_sagging.glb",
+   "family": "granary",
+   "state": "roof_sagging",
+   "med_source": "MED-BARN-001 granary_log",
+   "triangles": 540,
+   "triangle_budget": 1500,
+   "triangles_per_node_group": {
+    "Base": 108,
+    "Debris": 36,
+    "Roof": 212,
+    "Veg": 24,
+    "Walls": 160
+   },
+   "triangles_per_material": {
+    "LMR_kit": 516,
+    "LMR_cards": 24
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 4.435,
+    "height": 5.598,
+    "depth": 4.75,
+    "min": [
+     -2.2201,
+     -0.07,
+     -2.3059
+    ],
+    "max": [
+     2.2151,
+     5.5282,
+     2.444
+    ]
+   },
+   "lowest_y_m": -0.07,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     2.7,
+     0.0,
+     0.8
+    ],
+    "debris_scatter_2": [
+     -2.7,
+     0.0,
+     -0.8
+    ],
+    "debris_scatter_3": [
+     0.8,
+     0.0,
+     -2.7
+    ],
+    "debris_scatter_4": [
+     -0.9,
+     0.0,
+     2.8
+    ],
+    "door_slot": [
+     0.0,
+     0.5,
+     1.5
+    ],
+    "footprint_corner_1": [
+     1.5,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_2": [
+     -1.5,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_3": [
+     -1.5,
+     0.0,
+     -1.5
+    ],
+    "footprint_corner_4": [
+     1.5,
+     0.0,
+     -1.5
+    ],
+    "granary_door": [
+     0.0,
+     0.5,
+     1.7
+    ],
+    "granary_step": [
+     0.0,
+     0.25,
+     2.05
+    ],
+    "label_anchor": [
+     0.0,
+     5.8,
+     0.0
+    ],
+    "veg_slot_1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "veg_slot_2": [
+     2.2,
+     0.0,
+     -2.1
+    ],
+    "veg_slot_3": [
+     -2.2,
+     0.0,
+     2.1
+    ]
+   },
+   "kept_med_anchors": [
+    "granary_door",
+    "granary_step",
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "sack_spot_1",
+    "sack_spot_2",
+    "sack_spot_3"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_granary_roof_sagging": {
+     "med_source": "granary_log.glb",
+     "med_contact_xz": [
+      -1.6165,
+      1.6149,
+      -1.6,
+      1.593
+     ],
+     "ruin_contact_xz": [
+      -1.6,
+      1.6,
+      -1.6,
+      1.6
+     ],
+     "max_drift_m": 0.0165,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "no hearth in the MED granary: hearth_slot omitted; no timber_salvaged state (brief)"
+   ]
+  },
+  {
+   "file": "models/ruin_granary_walls_down.glb",
+   "family": "granary",
+   "state": "walls_down",
+   "med_source": "MED-BARN-001 granary_log",
+   "triangles": 368,
+   "triangle_budget": 1500,
+   "triangles_per_node_group": {
+    "Base": 72,
+    "Debris": 132,
+    "Veg": 36,
+    "Walls": 128
+   },
+   "triangles_per_material": {
+    "LMR_kit": 332,
+    "LMR_cards": 36
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 5.782,
+    "height": 2.068,
+    "depth": 4.897,
+    "min": [
+     -2.6928,
+     -0.05,
+     -2.3035
+    ],
+    "max": [
+     3.0889,
+     2.0184,
+     2.5938
+    ]
+   },
+   "lowest_y_m": -0.05,
+   "ground_hole": null,
+   "anchors": {
+    "debris_scatter_1": [
+     2.7,
+     0.0,
+     0.8
+    ],
+    "debris_scatter_2": [
+     -2.7,
+     0.0,
+     -0.8
+    ],
+    "debris_scatter_3": [
+     0.8,
+     0.0,
+     -2.7
+    ],
+    "debris_scatter_4": [
+     -0.9,
+     0.0,
+     2.8
+    ],
+    "door_slot": [
+     0.0,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_1": [
+     1.5,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_2": [
+     -1.5,
+     0.0,
+     1.5
+    ],
+    "footprint_corner_3": [
+     -1.5,
+     0.0,
+     -1.5
+    ],
+    "footprint_corner_4": [
+     1.5,
+     0.0,
+     -1.5
+    ],
+    "label_anchor": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "veg_slot_1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "veg_slot_2": [
+     2.2,
+     0.0,
+     -2.1
+    ],
+    "veg_slot_3": [
+     -2.2,
+     0.0,
+     2.1
+    ]
+   },
+   "kept_med_anchors": [
+    "label_anchor (re-heighted)"
+   ],
+   "removed_med_anchors": [
+    "granary_door",
+    "granary_step",
+    "sack_spot_1",
+    "sack_spot_2",
+    "sack_spot_3"
+   ],
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_granary_walls_down": {
+     "med_source": "granary_log.glb",
+     "med_contact_xz": [
+      -1.6165,
+      1.6149,
+      -1.6,
+      1.593
+     ],
+     "ruin_contact_xz": [
+      -1.6,
+      1.6,
+      -1.6,
+      1.6
+     ],
+     "max_drift_m": 0.0165,
+     "result": "PASS"
+    }
+   },
+   "notes": [
+    "no hearth in the MED granary: hearth_slot omitted; no timber_salvaged state (brief)"
+   ]
+  },
+  {
+   "file": "models/ruin_yard_set.glb",
+   "family": "yard",
+   "state": "set",
+   "med_source": "MED-FARMSTEAD-001 fence_wattle_5m / gate_yard / well_windlass / yard_tank",
+   "triangles": 2202,
+   "triangle_budget": 4000,
+   "triangles_per_node_group": {
+    "fence_down": 208,
+    "gate_fallen": 168,
+    "tank_breached": 760,
+    "tank_silting": 790,
+    "well_collapsed": 276
+   },
+   "triangles_per_material": {
+    "LMR_kit": 2058,
+    "LMR_cards": 144
+   },
+   "materials": [
+    "LMR_kit",
+    "LMR_cards"
+   ],
+   "textures": [
+    "lmr_atlas (embedded PNG 1024x1024, shared by both materials)"
+   ],
+   "export_bounds_m": {
+    "width": 14.2,
+    "height": 2.252,
+    "depth": 8.52,
+    "min": [
+     -7.1,
+     -0.632,
+     -4.26
+    ],
+    "max": [
+     7.1,
+     1.62,
+     4.26
+    ]
+   },
+   "lowest_y_m": -0.632,
+   "ground_hole": {
+    "well_collapsed": {
+     "shape": "circle",
+     "r": 0.56,
+     "floor_y": -0.55,
+     "note": "same cut as MED well_windlass"
+    },
+    "tank_silting": {
+     "shape": "ellipse",
+     "semi_x": 5.0,
+     "semi_z": 3.0,
+     "note": "same cut as MED yard_tank"
+    },
+    "tank_breached": {
+     "shape": "ellipse",
+     "semi_x": 5.0,
+     "semi_z": 3.0,
+     "note": "same cut as MED yard_tank"
+    }
+   },
+   "anchors": {
+    "fence_down/fence_down_label_anchor": [
+     0.0,
+     1.6,
+     0.0
+    ],
+    "gate_fallen/gate_fallen_gate_center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gate_fallen/gate_fallen_label_anchor": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "tank_breached/tank_breached_gully": [
+     -0.6824,
+     0.0,
+     3.42
+    ],
+    "tank_breached/tank_breached_label_anchor": [
+     0.0,
+     1.8,
+     0.0
+    ],
+    "tank_breached/tank_breached_tank_edge_1": [
+     0.0,
+     0.0,
+     -3.3
+    ],
+    "tank_breached/tank_breached_tank_edge_2": [
+     -5.3,
+     0.0,
+     0.0
+    ],
+    "tank_silting/tank_silting_label_anchor": [
+     0.0,
+     1.8,
+     0.0
+    ],
+    "tank_silting/tank_silting_tank_edge_1": [
+     0.0,
+     0.0,
+     -3.3
+    ],
+    "tank_silting/tank_silting_tank_edge_2": [
+     -5.3,
+     0.0,
+     0.0
+    ],
+    "tank_silting/tank_silting_water_level": [
+     0.0,
+     -0.45,
+     0.0
+    ],
+    "well_collapsed/well_collapsed_label_anchor": [
+     0.0,
+     2.2,
+     0.0
+    ],
+    "well_collapsed/well_collapsed_well_rim": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "kept_med_anchors": null,
+   "removed_med_anchors": {
+    "gate_fallen": [],
+    "well_collapsed": [
+     "well_draw"
+    ],
+    "fence_down": [],
+    "tank_silting": [],
+    "tank_breached": []
+   },
+   "animations": [],
+   "skins": 0,
+   "extensions_used": [],
+   "double_sided_exceptions": [
+    {
+     "material": "LMR_cards",
+     "alphaMode": "MASK",
+     "alphaCutoff": 0.5,
+     "doubleSided": true,
+     "why": "vegetation / thatch-tuft / reed / litter cards (README: cards may use MASK + doubleSided)"
+    }
+   ],
+   "footprint_check": {
+    "ruin_yard_set/tank_silting": {
+     "med_source": "yard_tank.glb (whole base mesh xz extent; the bank has no flat ground ring)",
+     "med_contact_xz": [
+      -7.1,
+      7.1,
+      -4.26,
+      4.26
+     ],
+     "ruin_contact_xz": [
+      -7.1,
+      7.1,
+      -4.26,
+      4.26
+     ],
+     "max_drift_m": 0.0,
+     "result": "PASS"
+    },
+    "ruin_yard_set/tank_breached": {
+     "med_source": "yard_tank.glb (whole base mesh xz extent; the bank has no flat ground ring)",
+     "med_contact_xz": [
+      -7.1,
+      7.1,
+      -4.26,
+      4.26
+     ],
+     "ruin_contact_xz": [
+      -7.1,
+      7.1,
+      -4.26,
+      4.26
+     ],
+     "max_drift_m": 0.0,
+     "result": "PASS"
+    },
+    "ruin_yard_set/fence_down": {
+     "med_source": "fence_wattle_5m.glb (all geometry)",
+     "med_bounds_xz": [
+      -2.5,
+      2.5,
+      -0.06,
+      0.06
+     ],
+     "ruin_bounds_xz": [
+      -2.35,
+      2.35,
+      -0.2793,
+      1.2616
+     ],
+     "result": "LISTED (collapsed pieces lie outside the standing outline)"
+    },
+    "ruin_yard_set/gate_fallen": {
+     "med_source": "gate_yard.glb (all geometry)",
+     "med_bounds_xz": [
+      -1.83,
+      1.83,
+      -0.11,
+      0.11
+     ],
+     "ruin_bounds_xz": [
+      -2.0619,
+      1.81,
+      -0.09,
+      1.9857
+     ],
+     "result": "LISTED (collapsed pieces lie outside the standing outline)"
+    },
+    "ruin_yard_set/well_collapsed": {
+     "med_source": "well_windlass.glb (all geometry)",
+     "med_bounds_xz": [
+      -1.75,
+      1.75,
+      -1.75,
+      1.75
+     ],
+     "ruin_bounds_xz": [
+      -1.6874,
+      1.4354,
+      -0.9782,
+      1.5363
+     ],
+     "result": "LISTED (collapsed pieces lie outside the standing outline)"
+    }
+   },
+   "notes": [
+    "nodes at identity: each keeps the MED source origin; place a node at the MED instance transform",
+    "well: windlass, rope and bucket gone (no draw point)"
+   ]
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_textures": [
+  "source/textures/lmr_atlas.png (1024x1024 RGBA, procedural, embedded in every GLB)"
+ ],
+ "budgets": {
+  "per_state": {
+   "models/ruin_barn_platform.glb": [
+    408,
+    3000
+   ],
+   "models/ruin_barn_roof_fallen.glb": [
+    1055,
+    3000
+   ],
+   "models/ruin_barn_roof_sagging.glb": [
+    1348,
+    3000
+   ],
+   "models/ruin_barn_timber_salvaged.glb": [
+    422,
+    3000
+   ],
+   "models/ruin_barn_walls_down.glb": [
+    921,
+    3000
+   ],
+   "models/ruin_debris_set.glb": [
+    494,
+    1500
+   ],
+   "models/ruin_farmhouse_platform.glb": [
+    580,
+    1200
+   ],
+   "models/ruin_farmhouse_roof_fallen.glb": [
+    1672,
+    3000
+   ],
+   "models/ruin_farmhouse_roof_sagging.glb": [
+    2038,
+    3000
+   ],
+   "models/ruin_farmhouse_small_platform.glb": [
+    436,
+    2200
+   ],
+   "models/ruin_farmhouse_small_roof_fallen.glb": [
+    1239,
+    2200
+   ],
+   "models/ruin_farmhouse_small_roof_sagging.glb": [
+    1440,
+    2200
+   ],
+   "models/ruin_farmhouse_small_timber_salvaged.glb": [
+    503,
+    2200
+   ],
+   "models/ruin_farmhouse_small_walls_down.glb": [
+    841,
+    2200
+   ],
+   "models/ruin_farmhouse_timber_salvaged.glb": [
+    575,
+    3000
+   ],
+   "models/ruin_farmhouse_walls_down.glb": [
+    1009,
+    3000
+   ],
+   "models/ruin_granary_platform.glb": [
+    176,
+    1500
+   ],
+   "models/ruin_granary_roof_fallen.glb": [
+    446,
+    1500
+   ],
+   "models/ruin_granary_roof_sagging.glb": [
+    540,
+    1500
+   ],
+   "models/ruin_granary_walls_down.glb": [
+    368,
+    1500
+   ],
+   "models/ruin_yard_set.glb": [
+    2202,
+    4000
+   ]
+  },
+  "all_states_total": 18713,
+  "repeated_instance_demo": {
+   "preview": "previews/village_12_plots.png",
+   "plots": 12,
+   "instances": 42,
+   "visible_triangles_godot": 41598,
+   "contents": "12 houses (big/small, 5 states mixed), 12 barns (5 states), 6 granaries, 12 yard-set instances (tank silting/breached, fence_down, well_collapsed visible)"
+  },
+  "full_plot_roof_fallen": {
+   "preview": "previews/village_ortho25.png",
+   "visible_triangles_godot": 4615
+  }
+ },
+ "roof_sag_check": {
+  "ruin_farmhouse_roof_sagging": 0.37,
+  "ruin_farmhouse_small_roof_sagging": 0.34,
+  "ruin_barn_roof_sagging": 0.353
+ },
+ "reference_ids": [
+  "LMED-S1 pp. 4, 8-9 (Horni Lhotka: platforms, timber, tanks)",
+  "LMED-S2 rp. 2, 4, 9, 13 (Brezova Lhota comparator)",
+  "LMED-S4 p. 163 (Regenholz comparator)",
+  "LM01-LM04 (present-day relic images, comparators only)",
+  "research s3.1, s3.2, s4",
+  "MED-FARMHOUSE-001 / MED-BARN-001 / MED-FARMSTEAD-001 r001 GLBs (geometry source, unmerged)"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "sha256:f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "MED-FARMHOUSE-001/r001/models/farmhouse_three_part.glb": "sha256:7b3727a2b1cedfacfd9f21b0c5bf1dbd373c28042b4bb95f48eab27afc1bfbf8",
+  "MED-FARMHOUSE-001/r001/models/farmhouse_small.glb": "sha256:7120d99619cf636b86ca1a88fc6e9112360e346f1ff5351f041eec02b42ed3a7",
+  "MED-BARN-001/r001/models/barn_through.glb": "sha256:15bd471b72104fe9d1b6dbf5becc6110fa34481ed05f53f6d7caa4e535acbc2a",
+  "MED-BARN-001/r001/models/granary_log.glb": "sha256:0c7af57e8e28a6ae739d46fdb881268fcac63f999e53386399b3a927825e0441",
+  "MED-FARMSTEAD-001/r001/models/fence_wattle_5m.glb": "sha256:8ccd8994adfaebc3e41cea6cbd71dbdc0485e184990ec4a8e5459e755cbaa105",
+  "MED-FARMSTEAD-001/r001/models/gate_yard.glb": "sha256:668c245fae63d0a7fe0b00d647cca20c5117f25eabd7aae2f9ca93e3e7460241",
+  "MED-FARMSTEAD-001/r001/models/yard_tank.glb": "sha256:95d80dcebc63344b1c9e98b4892bf0231dea8a9291960aadee8344955fa7552c",
+  "MED-FARMSTEAD-001/r001/models/well_windlass.glb": "sha256:49219ffe94105b74914037baa720ff789c38e8179911f0dc431674b970973793"
+ },
+ "med_sources_read": {
+  "MED-FARMHOUSE-001": {
+   "branch": "origin/art/med-farmhouse-001-r001",
+   "commit": "b4675acd",
+   "pr": 228
+  },
+  "MED-BARN-001": {
+   "branch": "origin/art/med-barn-001-r001",
+   "commit": "022cd0d0",
+   "pr": 233
+  },
+  "MED-FARMSTEAD-001": {
+   "branch": "origin/art/med-farmstead-001-r001",
+   "commit": "723e3b19",
+   "pr": 234
+  }
+ },
+ "parts_and_uncertainties": [
+  "All intermediate states, their order, timing, salvage pattern and mound shape are R (no source gives decay rates or salvage).",
+  "Who removed the timber (cart ruts in timber_salvaged) is F.",
+  "MED footprints are measured from unmerged MED r001 GLBs; if the MED PRs change before merge, re-run check_footprint.py.",
+  "PERSON in previews is PERSON r002 (appearance pending MED-PERSON-001)."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "MED returns are not on main (origin/main 5d11d9ac has no medieval-batch1 returns): geometry follows the MED r001 PR branches read-only (PR #228 b4675acd, #233 022cd0d0, #234 723e3b19) as a labelled stand-in.",
+  "Brief says barn 8 x 12 m; MED-BARN-001 barn_through measures 14 x 8 m (sill +-7.08 x +-4.11). The MED geometry is followed (brief figure treated as a typo).",
+  "Granary has 4 states (no timber_salvaged), per the brief's GLB table (the states table says 'the same five states').",
+  "hearth_slot is omitted on barn and granary states (the MED sources have no hearth).",
+  "platform states are mounds that spread 0.9-1.45 m beyond the sill line (falloff); their footprint_corner_1..4 anchors sit exactly on the MED wall-line corners (0.0 m drift).",
+  "Big farmhouse roof_sagging / roof_fallen keep the MED store-room cellar pit (ground cut x +-2.92, z -7.37..-2.5, floor -0.6): the host must cut terrain there as for the MED house.",
+  "Yard nodes sit at identity (each keeps its MED source origin); the host places them at the MED instance transforms. well_draw removed (no windlass left).",
+  "Preview reframing: wide rows and lineups rendered at 2560x800 (the five-house row at ortho 16 does not fit 1280 px); culling interiors use perspective cameras."
+ ]
+}

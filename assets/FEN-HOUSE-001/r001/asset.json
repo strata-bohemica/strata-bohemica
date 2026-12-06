@@ -1,0 +1,3564 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "FEN-HOUSE-001",
+  "revision": "r001",
+  "brief": "art/briefs/final-eneolithic-batch1/FEN-HOUSE-001.md + art/briefs/final-eneolithic-batch1/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (procedural generator written for this job)",
+  "actual_agent_model": "Dispatched as a GitHub Copilot CLI session reporting Claude Opus 5.5; the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Python 3 (pure-Python geometry source/fen_house_geom.py + gen_lib.py; numpy + Pillow for the atlas, GLB parser, previews)",
+    "Blender 5.2.3 LTS (bpy GLB export via the bundled Khronos glTF I/O; re-import, BVH contact checks, Workbench stills)",
+    "Godot 4.5.1-stable (official): headless import + probe; GPU captures with the Compatibility renderer over OpenGL on Apple M1 Pro",
+    "macOS, Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "houses: floor centre at ground level (y = 0 = surrounding surface); pits: pit centre at ground level; yard props: patch centre",
+  "ridge_axis": "X (house long axis)",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No house plan of this period is known from Bohemia; both variants are reconstruction (R) after FEN-S1 p. 159. Footprints follow the brief (7.0 x 4.5 m post, 5.0 x 4.0 m log); pit sizes are R; only the two pit types are E.",
+  "models": [
+    {
+      "file": "models/house_post_built.glb",
+      "role": "House A (default, R after FEN-S1 p.159 'shallow anchoring of a post construction'): 7.0 x 4.5 m, 12 shallow posts (0.35 m underground part modelled), wattle-and-daub walls 1.6 m, gabled thatch, ridge 4.0 m, door 0.8 x 1.6 m on +Z, central hearth slot (KILN-001 hearth_base), plank sleeping bench, 4 storage-pot slots; new, door leaf closed.",
+      "sha256": "eb541d4bb6c66b9714eb42ec6789b0c9e8924ae5b3f2c45fcb528da0b1f4dccd",
+      "bytes": 896920,
+      "triangles": 1792,
+      "triangle_budget": 3000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1792,
+      "godot_imported_triangles": 1792,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Bench",
+        "Door",
+        "Floor",
+        "Gables",
+        "Posts",
+        "PostsUpper",
+        "Roof",
+        "RoofFrame",
+        "Walls",
+        "WallsUpper"
+      ],
+      "root_node": "house_post_built",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.64,
+        "height": 4.35,
+        "depth": 5.34,
+        "min": [
+          -3.82,
+          -0.35,
+          -2.67
+        ],
+        "max": [
+          3.82,
+          4.0,
+          2.67
+        ]
+      },
+      "anchors": {
+        "bed_spot_1": {
+          "parent": "house_post_built",
+          "translation": [
+            -2.45,
+            0.4,
+            -1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_2": {
+          "parent": "house_post_built",
+          "translation": [
+            -2.45,
+            0.4,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_3": {
+          "parent": "house_post_built",
+          "translation": [
+            -2.45,
+            0.4,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door": {
+          "parent": "house_post_built",
+          "translation": [
+            1.2,
+            0.0,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_post_built",
+          "translation": [
+            1.2,
+            0.03,
+            1.54
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_post_built",
+          "translation": [
+            0.0,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "house_post_built",
+          "translation": [
+            0.0,
+            0.03,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "house_post_built",
+          "translation": [
+            0.0,
+            4.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_ridge_mid": {
+          "parent": "house_post_built",
+          "translation": [
+            0.0,
+            4.0,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_slot_1": {
+          "parent": "house_post_built",
+          "translation": [
+            2.96,
+            0.03,
+            -1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_2": {
+          "parent": "house_post_built",
+          "translation": [
+            2.96,
+            0.03,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_3": {
+          "parent": "house_post_built",
+          "translation": [
+            2.96,
+            0.03,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_4": {
+          "parent": "house_post_built",
+          "translation": [
+            2.96,
+            0.03,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "wall_repair_1": {
+          "parent": "house_post_built",
+          "translation": [
+            -1.8,
+            0.0,
+            -3.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_post_built",
+          "translation": [
+            -4.15,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_post_lived.glb",
+      "role": "House A (default, R after FEN-S1 p.159 'shallow anchoring of a post construction'): 7.0 x 4.5 m, 12 shallow posts (0.35 m underground part modelled), wattle-and-daub walls 1.6 m, gabled thatch, ridge 4.0 m, door 0.8 x 1.6 m on +Z, central hearth slot (KILN-001 hearth_base), plank sleeping bench, 4 storage-pot slots; lived-in: door ajar, trampled apron, hides on the bench, clutter, sooted thatch.",
+      "sha256": "e86570931433a3d4e0ff273c483c2b109d6cf61d0f82d94d06cebda7333d1f0d",
+      "bytes": 915644,
+      "triangles": 2086,
+      "triangle_budget": 3000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2086,
+      "godot_imported_triangles": 2086,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Apron",
+        "Bench",
+        "Clutter",
+        "Door",
+        "Floor",
+        "Gables",
+        "Posts",
+        "PostsUpper",
+        "Roof",
+        "RoofFrame",
+        "Walls",
+        "WallsUpper"
+      ],
+      "root_node": "house_post_lived",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.64,
+        "height": 4.35,
+        "depth": 6.54,
+        "min": [
+          -3.82,
+          -0.35,
+          -2.67
+        ],
+        "max": [
+          3.82,
+          4.0,
+          3.87
+        ]
+      },
+      "anchors": {
+        "bed_spot_1": {
+          "parent": "house_post_lived",
+          "translation": [
+            -2.45,
+            0.425,
+            -1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_2": {
+          "parent": "house_post_lived",
+          "translation": [
+            -2.45,
+            0.425,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_3": {
+          "parent": "house_post_lived",
+          "translation": [
+            -2.45,
+            0.425,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door": {
+          "parent": "house_post_lived",
+          "translation": [
+            1.2,
+            0.012,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_post_lived",
+          "translation": [
+            1.2,
+            0.0288,
+            1.54
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_post_lived",
+          "translation": [
+            0.0,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "house_post_lived",
+          "translation": [
+            0.0,
+            0.0294,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "house_post_lived",
+          "translation": [
+            0.0,
+            4.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_ridge_mid": {
+          "parent": "house_post_lived",
+          "translation": [
+            0.0,
+            4.0,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_slot_1": {
+          "parent": "house_post_lived",
+          "translation": [
+            2.96,
+            0.03,
+            -1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_2": {
+          "parent": "house_post_lived",
+          "translation": [
+            2.96,
+            0.03,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_3": {
+          "parent": "house_post_lived",
+          "translation": [
+            2.96,
+            0.03,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_4": {
+          "parent": "house_post_lived",
+          "translation": [
+            2.96,
+            0.03,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "wall_repair_1": {
+          "parent": "house_post_lived",
+          "translation": [
+            -1.8,
+            0.0,
+            -3.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_post_lived",
+          "translation": [
+            -4.15,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "bed_spot_1": 25.0,
+        "bed_spot_2": 25.0,
+        "bed_spot_3": 25.0,
+        "door": 12.0,
+        "door_inside": -1.2,
+        "hearth_spot": -0.6
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_post_roofoff.glb",
+      "role": "house_post_lived without Roof, RoofFrame, Gables, WallsUpper, PostsUpper and Door (roof and upper wall band hidden); same footprint, snaps exactly.",
+      "sha256": "2ef5db35dc5296257f84dcad193da76364d810ca4637ba0ab08d4a33c691ab58",
+      "bytes": 833088,
+      "triangles": 922,
+      "triangle_budget": 3000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 922,
+      "godot_imported_triangles": 922,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Apron",
+        "Bench",
+        "Clutter",
+        "Floor",
+        "Posts",
+        "Walls"
+      ],
+      "root_node": "house_post_roofoff",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.0132,
+        "height": 1.35,
+        "depth": 6.14,
+        "min": [
+          -3.5066,
+          -0.35,
+          -2.27
+        ],
+        "max": [
+          3.5066,
+          1.0,
+          3.87
+        ]
+      },
+      "anchors": {
+        "bed_spot_1": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            -2.45,
+            0.425,
+            -1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_2": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            -2.45,
+            0.425,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_3": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            -2.45,
+            0.425,
+            1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            1.2,
+            0.012,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            1.2,
+            0.0288,
+            1.54
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            0.0,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            0.0,
+            0.0294,
+            1.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            0.0,
+            4.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_slot_1": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            2.96,
+            0.03,
+            -1.65
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_2": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            2.96,
+            0.03,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_3": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            2.96,
+            0.03,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_4": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            2.96,
+            0.03,
+            0.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "wall_repair_1": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            -1.8,
+            0.0,
+            -3.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_post_roofoff",
+          "translation": [
+            -4.15,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "bed_spot_1": 25.0,
+        "bed_spot_2": 25.0,
+        "bed_spot_3": 25.0,
+        "door": 12.0,
+        "door_inside": -1.2,
+        "hearth_spot": -0.6
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_log_built.glb",
+      "role": "House B (variant, R after FEN-S1 p.159 'log constructions'): 5.0 x 4.0 m horizontal round logs saddle-notched at the corners on flat sill stones laid on the surface, low gabled bark-slab roof (ridge 3.0 m), door 0.8 x 1.4 m on +Z, central hearth slot, plank bench, 4 storage-pot slots; new, door leaf closed.",
+      "sha256": "e2b1f686761c25ea66fbf1e343c1a4cd7d7e3b915d3db02b422de5e717c38b1f",
+      "bytes": 915524,
+      "triangles": 2100,
+      "triangle_budget": 3000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2100,
+      "godot_imported_triangles": 2100,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Bench",
+        "Door",
+        "Floor",
+        "Gables",
+        "Logs",
+        "LogsUpper",
+        "Roof",
+        "RoofFrame",
+        "Sills"
+      ],
+      "root_node": "house_log_built",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 5.9,
+        "height": 3.1794,
+        "depth": 4.8,
+        "min": [
+          -2.95,
+          -0.088,
+          -2.4
+        ],
+        "max": [
+          2.95,
+          3.0914,
+          2.4
+        ]
+      },
+      "anchors": {
+        "bed_spot_1": {
+          "parent": "house_log_built",
+          "translation": [
+            -1.655,
+            0.4,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_2": {
+          "parent": "house_log_built",
+          "translation": [
+            -1.655,
+            0.4,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_3": {
+          "parent": "house_log_built",
+          "translation": [
+            -1.655,
+            0.4,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door": {
+          "parent": "house_log_built",
+          "translation": [
+            1.05,
+            0.0,
+            2.76
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_log_built",
+          "translation": [
+            1.05,
+            0.03,
+            1.26
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_log_built",
+          "translation": [
+            0.4,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "house_log_built",
+          "translation": [
+            0.4,
+            0.03,
+            0.98
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "house_log_built",
+          "translation": [
+            0.0,
+            3.7634,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_ridge_mid": {
+          "parent": "house_log_built",
+          "translation": [
+            0.0,
+            3.0914,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_slot_1": {
+          "parent": "house_log_built",
+          "translation": [
+            1.94,
+            0.03,
+            -1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_2": {
+          "parent": "house_log_built",
+          "translation": [
+            1.94,
+            0.03,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_3": {
+          "parent": "house_log_built",
+          "translation": [
+            1.94,
+            0.03,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_4": {
+          "parent": "house_log_built",
+          "translation": [
+            1.94,
+            0.03,
+            0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "wall_repair_1": {
+          "parent": "house_log_built",
+          "translation": [
+            -1.0,
+            0.0,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_log_built",
+          "translation": [
+            -3.25,
+            0.0,
+            0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_log_lived.glb",
+      "role": "House B (variant, R after FEN-S1 p.159 'log constructions'): 5.0 x 4.0 m horizontal round logs saddle-notched at the corners on flat sill stones laid on the surface, low gabled bark-slab roof (ridge 3.0 m), door 0.8 x 1.4 m on +Z, central hearth slot, plank bench, 4 storage-pot slots; lived-in: door ajar, apron, hides, clutter.",
+      "sha256": "daa94534732b92cda424aab69c5b35dfb9581be82ecfea709013e05242abfb7d",
+      "bytes": 934240,
+      "triangles": 2394,
+      "triangle_budget": 3000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2394,
+      "godot_imported_triangles": 2394,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Apron",
+        "Bench",
+        "Clutter",
+        "Door",
+        "Floor",
+        "Gables",
+        "Logs",
+        "LogsUpper",
+        "Roof",
+        "RoofFrame",
+        "Sills"
+      ],
+      "root_node": "house_log_lived",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 5.9,
+        "height": 3.1785,
+        "depth": 5.9,
+        "min": [
+          -2.95,
+          -0.0871,
+          -2.4
+        ],
+        "max": [
+          2.95,
+          3.0914,
+          3.5
+        ]
+      },
+      "anchors": {
+        "bed_spot_1": {
+          "parent": "house_log_lived",
+          "translation": [
+            -1.655,
+            0.425,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_2": {
+          "parent": "house_log_lived",
+          "translation": [
+            -1.655,
+            0.425,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_3": {
+          "parent": "house_log_lived",
+          "translation": [
+            -1.655,
+            0.425,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door": {
+          "parent": "house_log_lived",
+          "translation": [
+            1.05,
+            0.012,
+            2.76
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_log_lived",
+          "translation": [
+            1.05,
+            0.0319,
+            1.26
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_log_lived",
+          "translation": [
+            0.4,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "house_log_lived",
+          "translation": [
+            0.4,
+            0.03,
+            0.98
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "house_log_lived",
+          "translation": [
+            0.0,
+            3.7634,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_ridge_mid": {
+          "parent": "house_log_lived",
+          "translation": [
+            0.0,
+            3.0914,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_slot_1": {
+          "parent": "house_log_lived",
+          "translation": [
+            1.94,
+            0.03,
+            -1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_2": {
+          "parent": "house_log_lived",
+          "translation": [
+            1.94,
+            0.03,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_3": {
+          "parent": "house_log_lived",
+          "translation": [
+            1.94,
+            0.03,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_4": {
+          "parent": "house_log_lived",
+          "translation": [
+            1.94,
+            0.03,
+            0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "wall_repair_1": {
+          "parent": "house_log_lived",
+          "translation": [
+            -1.0,
+            0.0,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_log_lived",
+          "translation": [
+            -3.25,
+            0.0,
+            0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "bed_spot_1": 25.0,
+        "bed_spot_2": 25.0,
+        "bed_spot_3": 25.0,
+        "door": 12.0,
+        "door_inside": 1.9
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_log_roofoff.glb",
+      "role": "house_log_lived without Roof, RoofFrame, Gables, LogsUpper and Door; same footprint, snaps exactly.",
+      "sha256": "5dbbd1ff8cf0a3d40b436cab01ccfe7a99a27714eead6309f9a0f3c9f6c0d164",
+      "bytes": 857752,
+      "triangles": 1298,
+      "triangle_budget": 3000,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1298,
+      "godot_imported_triangles": 1298,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Apron",
+        "Bench",
+        "Clutter",
+        "Floor",
+        "Logs",
+        "Sills"
+      ],
+      "root_node": "house_log_roofoff",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 5.52,
+        "height": 1.6471,
+        "depth": 5.76,
+        "min": [
+          -2.76,
+          -0.0871,
+          -2.26
+        ],
+        "max": [
+          2.76,
+          1.56,
+          3.5
+        ]
+      },
+      "anchors": {
+        "bed_spot_1": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            -1.655,
+            0.425,
+            -1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_2": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            -1.655,
+            0.425,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "bed_spot_3": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            -1.655,
+            0.425,
+            1.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "door": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            1.05,
+            0.012,
+            2.76
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            1.05,
+            0.0319,
+            1.26
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            0.4,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_spot": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            0.4,
+            0.03,
+            0.98
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "label_anchor": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            0.0,
+            3.7634,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "store_slot_1": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            1.94,
+            0.03,
+            -1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_2": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            1.94,
+            0.03,
+            -0.85
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_3": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            1.94,
+            0.03,
+            -0.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "store_slot_4": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            1.94,
+            0.03,
+            0.35
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        },
+        "wall_repair_1": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            -1.0,
+            0.0,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_log_roofoff",
+          "translation": [
+            -3.25,
+            0.0,
+            0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "bed_spot_1": 25.0,
+        "bed_spot_2": 25.0,
+        "bed_spot_3": 25.0,
+        "door": 12.0,
+        "door_inside": 1.9
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_post_construction.glb",
+      "role": "House A being built: all posts standing, lower wall rods half-woven (no daub yet on most panels), no roof; a pile of rods and a daub heap beside the house.",
+      "sha256": "7ed42191d580c5178bed8c3c90f387c8b5d9dd7efd8811050f8819a0ccd84892",
+      "bytes": 905788,
+      "triangles": 1974,
+      "triangle_budget": 2500,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1974,
+      "godot_imported_triangles": 1974,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "DaubHeap",
+        "Floor",
+        "Posts",
+        "PostsUpper",
+        "RodPile",
+        "RoofFrame",
+        "Walls",
+        "Wattle"
+      ],
+      "root_node": "house_post_construction",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 10.442,
+        "height": 3.8404,
+        "depth": 5.1458,
+        "min": [
+          -3.65,
+          -0.35,
+          -2.5729
+        ],
+        "max": [
+          6.792,
+          3.4904,
+          2.5729
+        ]
+      },
+      "anchors": {
+        "daub_heap": {
+          "parent": "house_post_construction",
+          "translation": [
+            4.25,
+            0.0,
+            -0.75
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        },
+        "door": {
+          "parent": "house_post_construction",
+          "translation": [
+            1.2,
+            0.0,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center": {
+          "parent": "house_post_construction",
+          "translation": [
+            0.0,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "house_post_construction",
+          "translation": [
+            0.0,
+            4.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_1": {
+          "parent": "house_post_construction",
+          "translation": [
+            -1.8,
+            0.0,
+            -3.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_post_construction",
+          "translation": [
+            -4.15,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_post_abandoned.glb",
+      "role": "House A abandoned: door gone, roof sagging towards +X with two holes, upper wattle exposed in places, weeds along the walls.",
+      "sha256": "4dd8c191476537dce41e824d15659c16dccb7707ea78397c4e6c3e71b325d10a",
+      "bytes": 929960,
+      "triangles": 2160,
+      "triangle_budget": 2500,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2160,
+      "godot_imported_triangles": 2160,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Bench",
+        "Floor",
+        "Gables",
+        "Posts",
+        "PostsUpper",
+        "Roof",
+        "RoofFrame",
+        "Walls",
+        "WallsUpper",
+        "Weeds"
+      ],
+      "root_node": "house_post_abandoned",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.6604,
+        "height": 4.8449,
+        "depth": 5.7455,
+        "min": [
+          -3.8,
+          -0.8711,
+          -2.67
+        ],
+        "max": [
+          3.8604,
+          3.9738,
+          3.0755
+        ]
+      },
+      "anchors": {
+        "door": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            1.2,
+            0.0,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            1.2,
+            0.0286,
+            1.54
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            0.0,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            0.0,
+            4.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_ridge_mid": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            0.0,
+            3.5563,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_1": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            -1.8,
+            0.0,
+            -3.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_post_abandoned",
+          "translation": [
+            -4.15,
+            0.0,
+            0.6
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "door_inside": -1.4
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_log_abandoned.glb",
+      "role": "House B abandoned: door gone, bark roof sagging with a hole, top gable courses fallen on one side, weeds along the walls.",
+      "sha256": "c1e2926afc721846abfec16270511122f48aea1b390c9ea984cdcf8b4a0358a7",
+      "bytes": 941692,
+      "triangles": 2396,
+      "triangle_budget": 2500,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 2396,
+      "godot_imported_triangles": 2396,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Bench",
+        "Floor",
+        "Gables",
+        "Logs",
+        "LogsUpper",
+        "Roof",
+        "RoofFrame",
+        "Sills",
+        "Weeds"
+      ],
+      "root_node": "house_log_abandoned",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.0062,
+        "height": 4.5295,
+        "depth": 4.9098,
+        "min": [
+          -2.95,
+          -1.4453,
+          -2.4
+        ],
+        "max": [
+          3.0562,
+          3.0842,
+          2.5098
+        ]
+      },
+      "anchors": {
+        "door": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            1.05,
+            0.0,
+            2.76
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "door_inside": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            1.05,
+            0.0277,
+            1.26
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "hearth_center": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            0.4,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            0.0,
+            3.7634,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "roof_ridge_mid": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            0.0,
+            3.0842,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_1": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            -1.0,
+            0.0,
+            -2.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "wall_repair_2": {
+          "parent": "house_log_abandoned",
+          "translation": [
+            -3.25,
+            0.0,
+            0.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": 90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "door_inside": -2.3
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_post_collapsed.glb",
+      "role": "House A collapsed: roof fallen in as broken thatch slabs, posts leaning or lying, wall daub slumped into heaps.",
+      "sha256": "30817059b206dfe2605f15691823fc989a5dc1fc87e1c560ede1d007b17d7cf0",
+      "bytes": 869640,
+      "triangles": 1466,
+      "triangle_budget": 2200,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1466,
+      "godot_imported_triangles": 1466,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Debris",
+        "FallenRoof",
+        "Floor",
+        "Posts",
+        "Rubble",
+        "Walls",
+        "Weeds"
+      ],
+      "root_node": "house_post_collapsed",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 8.4821,
+        "height": 2.9486,
+        "depth": 5.9142,
+        "min": [
+          -4.126,
+          -1.5742,
+          -2.9235
+        ],
+        "max": [
+          4.3561,
+          1.3744,
+          2.9907
+        ]
+      },
+      "anchors": {
+        "door": {
+          "parent": "house_post_collapsed",
+          "translation": [
+            1.2,
+            0.0,
+            3.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center": {
+          "parent": "house_post_collapsed",
+          "translation": [
+            0.0,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "house_post_collapsed",
+          "translation": [
+            0.0,
+            2.2,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_log_collapsed.glb",
+      "role": "House B collapsed: roof fallen in, logs lying and leaning, sill stones exposed.",
+      "sha256": "207d5310b750b2aa5b1f6248bb4fe423f8453e56b9de0d45878bc4ac064880d5",
+      "bytes": 869728,
+      "triangles": 1380,
+      "triangle_budget": 2200,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 1380,
+      "godot_imported_triangles": 1380,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Debris",
+        "FallenRoof",
+        "Floor",
+        "Logs",
+        "Sills",
+        "Weeds"
+      ],
+      "root_node": "house_log_collapsed",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 7.5242,
+        "height": 2.1722,
+        "depth": 7.2562,
+        "min": [
+          -3.3895,
+          -1.0433,
+          -3.7027
+        ],
+        "max": [
+          4.1347,
+          1.1289,
+          3.5535
+        ]
+      },
+      "anchors": {
+        "door": {
+          "parent": "house_log_collapsed",
+          "translation": [
+            1.05,
+            0.0,
+            2.76
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "hearth_center": {
+          "parent": "house_log_collapsed",
+          "translation": [
+            0.4,
+            0.03,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "house_log_collapsed",
+          "translation": [
+            0.0,
+            1.8,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/house_trace.glb",
+      "role": "The lesson state, shared by both variants: 7.2 x 5.2 m patch of slightly darker soil, 14 daub lumps, 16 charcoal flecks, 8 sherds, 3 rotting post stumps at the surface; no post-holes, no pits. label_anchor extras label_text = 'All that is left: daub, charcoal, sherds'.",
+      "sha256": "e658f3b5db0dff9036fd857bc1456afc5964045629140f8b3e66734919ddfaf1",
+      "bytes": 815732,
+      "triangles": 648,
+      "triangle_budget": 800,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 648,
+      "godot_imported_triangles": 648,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Finds",
+        "Stumps",
+        "Trace"
+      ],
+      "root_node": "house_trace",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 8.4,
+        "height": 0.2013,
+        "depth": 6.2,
+        "min": [
+          -4.2,
+          -0.07,
+          -3.1
+        ],
+        "max": [
+          4.2,
+          0.1313,
+          3.1
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "parent": "house_trace",
+          "translation": [
+            0.0,
+            1.6,
+            -0.0
+          ],
+          "extras": {
+            "label_text": "All that is left: daub, charcoal, sherds"
+          },
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/pit_round_flat_open.glb",
+      "role": "Small circular flat-bottomed pit (E type, FEN-S1 p.158; size R) 1.2 m dia x 0.6 m, open, spoil ring with a flat stance crest towards +X/+Z.",
+      "sha256": "f87ab35d95c1525a111fd2ff589204b78f1c3ffd6f8788996c97b59e9ec158cc",
+      "bytes": 780860,
+      "triangles": 306,
+      "triangle_budget": 600,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 306,
+      "godot_imported_triangles": 306,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Pit"
+      ],
+      "root_node": "pit_round_flat_open",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 2.8,
+        "height": 1.312,
+        "depth": 2.7298,
+        "min": [
+          -1.4,
+          -1.05,
+          -1.3649
+        ],
+        "max": [
+          1.4,
+          0.262,
+          1.3649
+        ]
+      },
+      "anchors": {
+        "basket_drop": {
+          "parent": "pit_round_flat_open",
+          "translation": [
+            0.5,
+            0.012,
+            -0.866
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "pit_round_flat_open",
+          "translation": [
+            0.0,
+            1.4,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_edge_spot": {
+          "parent": "pit_round_flat_open",
+          "translation": [
+            -0.7621,
+            0.012,
+            -0.44
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.5,
+            0.0,
+            0.866025
+          ],
+          "yaw_deg_about_plusY": 60.0
+        },
+        "spoil_drop": {
+          "parent": "pit_round_flat_open",
+          "translation": [
+            0.8227,
+            0.262,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.866025,
+            0.0,
+            0.5
+          ],
+          "yaw_deg_about_plusY": -120.0
+        }
+      },
+      "anchor_snap_mm": {
+        "basket_drop": 12.0
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/pit_round_flat_half.glb",
+      "role": "Same pit half-filled (floor at -0.30 m) with dark refuse, sherds, stones and charcoal.",
+      "sha256": "9a88923a886029c599fdf6efccbda607f9ed6c74f1c9fb3e17317a5b451dbf35",
+      "bytes": 790056,
+      "triangles": 422,
+      "triangle_budget": 600,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 422,
+      "godot_imported_triangles": 422,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Finds",
+        "Pit"
+      ],
+      "root_node": "pit_round_flat_half",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 2.8,
+        "height": 1.312,
+        "depth": 2.7298,
+        "min": [
+          -1.4,
+          -1.05,
+          -1.3649
+        ],
+        "max": [
+          1.4,
+          0.262,
+          1.3649
+        ]
+      },
+      "anchors": {
+        "basket_drop": {
+          "parent": "pit_round_flat_half",
+          "translation": [
+            0.5,
+            0.012,
+            -0.866
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "pit_round_flat_half",
+          "translation": [
+            0.0,
+            1.4,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_edge_spot": {
+          "parent": "pit_round_flat_half",
+          "translation": [
+            -0.7621,
+            0.012,
+            -0.44
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.5,
+            0.0,
+            0.866025
+          ],
+          "yaw_deg_about_plusY": 60.0
+        },
+        "spoil_drop": {
+          "parent": "pit_round_flat_half",
+          "translation": [
+            0.8227,
+            0.262,
+            0.475
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.866025,
+            0.0,
+            0.5
+          ],
+          "yaw_deg_about_plusY": -120.0
+        }
+      },
+      "anchor_snap_mm": {
+        "basket_drop": 12.0
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/pit_round_flat_filled.glb",
+      "role": "Same pit filled to a faint dark disc flush with the ground.",
+      "sha256": "67a0b12da15e04938644856bfd87224e0a28c2529b1f43e655a91df8e5f9e2aa",
+      "bytes": 773856,
+      "triangles": 138,
+      "triangle_budget": 600,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 138,
+      "godot_imported_triangles": 138,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Fill"
+      ],
+      "root_node": "pit_round_flat_filled",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 1.72,
+        "height": 0.0864,
+        "depth": 1.7297,
+        "min": [
+          -0.8166,
+          -0.08,
+          -0.8861
+        ],
+        "max": [
+          0.9034,
+          0.0064,
+          0.8436
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "parent": "pit_round_flat_filled",
+          "translation": [
+            0.0,
+            1.2,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_edge_spot": {
+          "parent": "pit_round_flat_filled",
+          "translation": [
+            0.0,
+            0.0,
+            1.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/pit_complex_fresh.glb",
+      "role": "Large amorphous pit complex (E type, FEN-S1 pp.154, 158; size R) 4.3 x 2.8 m of 5 merged bowl-shaped hollows 0.35-0.9 m deep, uneven bottoms, stratified loess walls, flat-topped yellow loam spoil heap, wooden spade and basket at the edge.",
+      "sha256": "df5aa0a1079ea3a17d89a704b196f11700689f45780672d395af5b5360598e27",
+      "bytes": 808468,
+      "triangles": 898,
+      "triangle_budget": 900,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 898,
+      "godot_imported_triangles": 898,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Pit",
+        "Tools"
+      ],
+      "root_node": "pit_complex_fresh",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.4,
+        "height": 2.5117,
+        "depth": 4.0,
+        "min": [
+          -2.9,
+          -1.05,
+          -2.1
+        ],
+        "max": [
+          3.5,
+          1.4617,
+          1.9
+        ]
+      },
+      "anchors": {
+        "basket_drop": {
+          "parent": "pit_complex_fresh",
+          "translation": [
+            -0.5,
+            0.004,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "pit_complex_fresh",
+          "translation": [
+            0.0,
+            1.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_edge_spot": {
+          "parent": "pit_complex_fresh",
+          "translation": [
+            0.6,
+            0.004,
+            -1.72
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "spoil_drop": {
+          "parent": "pit_complex_fresh",
+          "translation": [
+            2.7,
+            0.454,
+            -0.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "basket_drop": 4.0
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/pit_complex_weathered.glb",
+      "role": "Same complex weathered: edges slumped and grassed, bowls silted (max depth 0.56 m), spoil heap lower, no tools.",
+      "sha256": "483eb5542da6fb662d1e21f8f03f681f44277447848b8ed34cee4d9715ef6ea5",
+      "bytes": 802988,
+      "triangles": 812,
+      "triangle_budget": 900,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 812,
+      "godot_imported_triangles": 812,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Pit"
+      ],
+      "root_node": "pit_complex_weathered",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.4,
+        "height": 1.3015,
+        "depth": 4.0,
+        "min": [
+          -2.9,
+          -1.05,
+          -2.1
+        ],
+        "max": [
+          3.5,
+          0.2515,
+          1.9
+        ]
+      },
+      "anchors": {
+        "basket_drop": {
+          "parent": "pit_complex_weathered",
+          "translation": [
+            -0.5,
+            0.004,
+            1.45
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "label_anchor": {
+          "parent": "pit_complex_weathered",
+          "translation": [
+            0.0,
+            1.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_edge_spot": {
+          "parent": "pit_complex_weathered",
+          "translation": [
+            0.6,
+            0.004,
+            -1.72
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "spoil_drop": {
+          "parent": "pit_complex_weathered",
+          "translation": [
+            2.7,
+            0.2515,
+            -0.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.707107,
+            0.0,
+            0.707107
+          ],
+          "yaw_deg_about_plusY": -90.0
+        }
+      },
+      "anchor_snap_mm": {
+        "basket_drop": 4.0
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/pit_complex_filled.glb",
+      "role": "Same complex filled: dark irregular patch flush with the ground.",
+      "sha256": "33e7c1f95e32ac930d78c0de86e0da45a2a693512b4845f3da91536ba5f3a35b",
+      "bytes": 803632,
+      "triangles": 812,
+      "triangle_budget": 900,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 812,
+      "godot_imported_triangles": 812,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "Fill"
+      ],
+      "root_node": "pit_complex_filled",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.4,
+        "height": 0.085,
+        "depth": 4.0,
+        "min": [
+          -2.9,
+          -0.08,
+          -2.1
+        ],
+        "max": [
+          3.5,
+          0.005,
+          1.9
+        ]
+      },
+      "anchors": {
+        "label_anchor": {
+          "parent": "pit_complex_filled",
+          "translation": [
+            0.0,
+            1.4,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "pit_edge_spot": {
+          "parent": "pit_complex_filled",
+          "translation": [
+            -0.3,
+            0.0,
+            1.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        }
+      },
+      "anchor_snap_mm": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/farmstead_yard_props.glb",
+      "role": "Yard props: clay/daub heap (clay_heap stance), log seat (seat_spot); empty slots dryrack_slot (DRYRACK-001), fence_slot (FENCE-001), quern_slot (QUERN-002) as anchors only.",
+      "sha256": "e7c9fb439cdd26db1301b0cda429fc400ee99302d0d00d93094839867cfed371",
+      "bytes": 794524,
+      "triangles": 402,
+      "triangle_budget": 1500,
+      "budget_basis": "brief",
+      "budget_ok": true,
+      "blender_reimport_triangles": 402,
+      "godot_imported_triangles": 402,
+      "materials": 1,
+      "material_names": [
+        "fen_house_atlas"
+      ],
+      "textures": [
+        {
+          "name": "fen_house_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e"
+        }
+      ],
+      "mesh_nodes": [
+        "ClayHeap",
+        "Seat",
+        "Yard"
+      ],
+      "root_node": "farmstead_yard_props",
+      "root_transform_identity": true,
+      "export_bounds_m": {
+        "width": 6.8,
+        "height": 0.5,
+        "depth": 5.4,
+        "min": [
+          -3.4,
+          -0.07,
+          -2.7
+        ],
+        "max": [
+          3.4,
+          0.43,
+          2.7
+        ]
+      },
+      "anchors": {
+        "clay_heap": {
+          "parent": "farmstead_yard_props",
+          "translation": [
+            -1.7,
+            0.006,
+            -0.05
+          ],
+          "rotation_xyzw": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": 180.0
+        },
+        "dryrack_slot": {
+          "parent": "farmstead_yard_props",
+          "translation": [
+            1.6,
+            0.0,
+            -1.3
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "fence_slot": {
+          "parent": "farmstead_yard_props",
+          "translation": [
+            -2.3,
+            0.0,
+            1.5
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.382683,
+            0.0,
+            0.92388
+          ],
+          "yaw_deg_about_plusY": 45.0
+        },
+        "label_anchor": {
+          "parent": "farmstead_yard_props",
+          "translation": [
+            0.0,
+            1.6,
+            -0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "quern_slot": {
+          "parent": "farmstead_yard_props",
+          "translation": [
+            0.2,
+            0.006,
+            -0.4
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        },
+        "seat_spot": {
+          "parent": "farmstead_yard_props",
+          "translation": [
+            0.9,
+            0.43,
+            1.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0
+        }
+      },
+      "anchor_snap_mm": {
+        "clay_heap": 6.0,
+        "quern_slot": 6.0
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "extensions_used": []
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "fen_house_atlas"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "fen_house_atlas",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "c851d3da512093b13ecea1219c8f185753c9ca2e1a9e567bdac0be531d7be09e",
+      "source": "source/make_atlas.py (procedural, original)"
+    }
+  ],
+  "kit_extensions_used": [],
+  "repeated_instance_demo": {
+    "layout": "Bell Beaker farmstead demo: house_post_lived + house_log_lived, 2 x pit_round_flat (open, filled), pit_complex_weathered, farmstead_yard_props, PERSON r002 stand-ins",
+    "godot_instantiated_triangles": 6138,
+    "godot_mesh_instances": 29,
+    "materials": [
+      "fen_house_atlas"
+    ]
+  },
+  "contact_verdicts": {
+    "farmstead_yard_props": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_log_abandoned": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": 0.0,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_log_built": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": true,
+      "kiln_clear_of_bench": true,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": 0.0,
+      "standing_headroom_ge_1_85": true
+    },
+    "house_log_collapsed": {
+      "anchor_gaps_within_15mm": null,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_log_lived": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": true,
+      "kiln_clear_of_bench": true,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": 0.0,
+      "standing_headroom_ge_1_85": true
+    },
+    "house_log_roofoff": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": true,
+      "kiln_clear_of_bench": true,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_post_abandoned": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": 0.0,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_post_built": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": true,
+      "kiln_clear_of_bench": true,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": 0.0,
+      "standing_headroom_ge_1_85": true
+    },
+    "house_post_collapsed": {
+      "anchor_gaps_within_15mm": null,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_post_construction": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_post_lived": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": true,
+      "kiln_clear_of_bench": true,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": 0.0,
+      "standing_headroom_ge_1_85": true
+    },
+    "house_post_roofoff": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": true,
+      "kiln_clear_of_bench": true,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "house_trace": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": null,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "pit_complex_filled": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "pit_complex_fresh": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "pit_complex_weathered": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "pit_round_flat_filled": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "pit_round_flat_half": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    },
+    "pit_round_flat_open": {
+      "anchor_gaps_within_15mm": true,
+      "feet_within_15mm": true,
+      "fixtures_contact_within_15mm": null,
+      "kiln_clear_of_bench": null,
+      "no_body_penetration": true,
+      "no_floating_pieces": true,
+      "roof_ridge_mid_on_roof_mm": null,
+      "standing_headroom_ge_1_85": null
+    }
+  },
+  "reference_ids": [
+    "FEN-S1 p.22",
+    "FEN-S1 pp.124-125, 130",
+    "FEN-S1 pp.149, 158",
+    "FEN-S1 p.154",
+    "FEN-S1 p.159",
+    "FEN-S1 p.162",
+    "content/research/final-eneolithic/README.md §3.2, §3.3"
+  ],
+  "fixture_hashes": {
+    "person_r002.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "pot_r001.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "house_r001.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "kiln_hearth_base.glb": "2e12bf68e61480642433a85b1d4c949f23b7207032adbb00fcef2cbcef631de2",
+    "kiln_hearth_open_top.glb": "c13b6fe99d3921707dc4856dbad489f5118e84c7ace8690d7911324455467420",
+    "kiln_fire_embers.glb": "c9dfda43f5390b5fb305fcf36ad167fa0cf2062000eeb3b21267fdb37b9a5a82"
+  },
+  "fixture_sources": {
+    "person_r002.glb": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb (labelled stand-in: FEN-PERSON-001 had no branch)",
+    "pot_r001.glb": "art/returns/bronze-bohemia-v1/POT-001/r001/model.glb",
+    "house_r001.glb": "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb",
+    "kiln_hearth_base.glb": "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_base.glb",
+    "kiln_hearth_open_top.glb": "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_open_top.glb",
+    "kiln_fire_embers.glb": "art/returns/bronze-bohemia-v3/KILN-001/r001/models/fire_embers.glb"
+  },
+  "scale_stand_in": "PERSON r002 (1.70 m) is a labelled stand-in in all previews; FEN-PERSON-001 had no branch on origin when this return was made",
+  "parts_and_uncertainties": [
+    {
+      "part": "surface-founded house (no sunken floor), log construction or shallowly anchored posts",
+      "class": "E (author's hypothesis)",
+      "source": "FEN-S1 p.159"
+    },
+    {
+      "part": "every dimension, wall and roof construction, door, hearth position, bench, pot slots, sill stones, corner notching",
+      "class": "R",
+      "source": "brief"
+    },
+    {
+      "part": "two pit types (large amorphous complex of bowl-shaped hollows; small circular flat-bottomed pit), 1-3 features per unit",
+      "class": "E",
+      "source": "FEN-S1 pp.154, 158"
+    },
+    {
+      "part": "pit dimensions, depths, spoil, functions (clay/loam extraction, storage/refuse), spade and basket",
+      "class": "R",
+      "source": "brief"
+    },
+    {
+      "part": "trace state contents (darker soil, daub, charcoal, sherds, rotting stumps; no post-holes)",
+      "class": "R",
+      "source": "brief; FEN-S1 p.22 (houses did not reach below ground)"
+    },
+    {
+      "part": "which household lives where, yard prop arrangement",
+      "class": "F",
+      "source": "brief"
+    }
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "deviations": [
+    "D1 extra anchors: door_inside, hearth_spot (stances), daub_heap (construction), clay_heap, seat_spot, dryrack_slot, fence_slot, quern_slot (yard), used for contact checks and the slot assets named in the brief.",
+    "D2 roof_ridge_mid is omitted in *_roofoff, *_construction, *_collapsed; bed/store/hearth_spot anchors omitted in abandoned/collapsed/construction (no usable furnishings); house_trace keeps only label_anchor.",
+    "D3 pits: the filled states keep only pit_edge_spot + label_anchor (no spoil heap, nothing to drop); open/half/fresh/weathered keep pit_edge_spot, spoil_drop (on the heap crest) and basket_drop.",
+    "D4 spoil heaps have a flat crest (stance pad) so a person at spoil_drop stands with both feet in contact (measured, checks/contact_check.json).",
+    "D5 House A door 0.8 x 1.6 m per brief; the eave/door frame limits clear height to 1.26 m, so the 1.70 m PERSON stoops to pass (documented, not changed).",
+    "D6 anchors snapped to the walk surface where a mesh lies under them (anchor_snap_mm per model)."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "hillfort_age",
+  "schema": 2,
+  "name": {
+    "cs": "Doba hradištní, ves pod hradištěm (kolem 880 n. l.)",
+    "en": "Hillfort period, village below a hillfort (around 880 CE)"
+  },
+  "label": {
+    "cs": "kolem 880 n. l.",
+    "en": "around 880 CE"
+  },
+  "year": 880,
+  "village": {
+    "layout": "villages/hillfort_age.json",
+    "furrows": "villages/t0-furrows.json",
+    "terrain": "villages/breznice-terrain.json"
+  },
+  "homesteads": [
+    "hs-01",
+    "hs-02",
+    "hs-03",
+    "hs-04",
+    "hs-05"
+  ],
+  "exhibits": [],
+  "class_note": {
+    "cs": "Hypotetický skanzen (F): složená ves pod hradištěm. Čtyři sruby a jeden pletený dům, terén muzea; hustota vsi není z pramene a hradba v tomto kroku chybí. Žádné tvrzení o osídlení konkrétní lokality.",
+    "en": "Hypothetical open-air museum (F): a composed village below a hillfort. Four log houses and one wattle house, museum terrain; the density of the village is not from a source and the rampart is not in this step. No claim of actual settlement at a specific site."
+  },
+  "day_length_s": 360,
+  "note": "Epocha HILL. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, 5 domů vesnice má neobsazenou usedlost (pending); obyvatelé, krajina a přechod přijdou v dalších krocích.",
+  "segments": [
+    {
+      "id": "sleep",
+      "from": 0.0,
+      "to": 0.185
+    },
+    {
+      "id": "wake",
+      "from": 0.185,
+      "to": 0.215
+    },
+    {
+      "id": "walk_out",
+      "from": 0.215,
+      "to": 0.29
+    },
+    {
+      "id": "work",
+      "from": 0.29,
+      "to": 0.5
+    },
+    {
+      "id": "meal",
+      "from": 0.5,
+      "to": 0.58
+    },
+    {
+      "id": "work",
+      "from": 0.58,
+      "to": 0.71
+    },
+    {
+      "id": "walk_home",
+      "from": 0.71,
+      "to": 0.785
+    },
+    {
+      "id": "settle",
+      "from": 0.785,
+      "to": 0.815
+    },
+    {
+      "id": "sleep",
+      "from": 0.815,
+      "to": 1.0
+    }
+  ]
+}

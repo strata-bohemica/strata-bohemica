@@ -1,0 +1,151 @@
+{
+  "id": "late_medieval",
+  "schema": 1,
+  "disc_radius_m": 70.0,
+  "note": "F: hypothetical epilogue 'today' on the museum terrain, T0 step: 3 farmstead platforms as pending homesteads, so the scene has something to stand on; how an epoch without households is shown for good is still open. Positions are our choice (F). No hollow ways, ponds, forest or survey yet (T1).",
+  "houses": [
+    {
+      "id": 1,
+      "cluster": "t0",
+      "label": "Plošina zaniklého statku",
+      "class": "F",
+      "pos": [
+        30.5,
+        18.0
+      ],
+      "y": 10.64,
+      "yaw_deg": 90.0,
+      "door": "E"
+    },
+    {
+      "id": 2,
+      "cluster": "t0",
+      "label": "Plošina statku",
+      "class": "F",
+      "pos": [
+        9.5,
+        16.5
+      ],
+      "y": 10.88,
+      "yaw_deg": 90.0,
+      "door": "E"
+    },
+    {
+      "id": 3,
+      "cluster": "t0",
+      "label": "Plošina zaniklého statku",
+      "class": "F",
+      "pos": [
+        -21.0,
+        18.0
+      ],
+      "y": 7.61,
+      "yaw_deg": 90.0,
+      "door": "E"
+    }
+  ],
+  "paths": [],
+  "fields": [],
+  "stream": {
+    "points": [
+      [
+        -52.09,
+        43.71
+      ],
+      [
+        -52.68,
+        40.0
+      ],
+      [
+        -53.82,
+        36.0
+      ],
+      [
+        -55.21,
+        32.0
+      ],
+      [
+        -56.39,
+        28.0
+      ],
+      [
+        -56.86,
+        24.0
+      ],
+      [
+        -56.23,
+        20.0
+      ],
+      [
+        -54.38,
+        16.0
+      ],
+      [
+        -51.52,
+        12.0
+      ],
+      [
+        -48.13,
+        8.0
+      ],
+      [
+        -44.84,
+        4.0
+      ],
+      [
+        -42.25,
+        -0.0
+      ],
+      [
+        -40.8,
+        -4.0
+      ],
+      [
+        -40.61,
+        -8.0
+      ],
+      [
+        -41.49,
+        -12.0
+      ],
+      [
+        -43.02,
+        -16.0
+      ],
+      [
+        -44.65,
+        -20.0
+      ],
+      [
+        -45.95,
+        -24.0
+      ],
+      [
+        -46.67,
+        -28.0
+      ],
+      [
+        -46.86,
+        -32.0
+      ],
+      [
+        -46.81,
+        -36.0
+      ],
+      [
+        -46.94,
+        -40.0
+      ],
+      [
+        -47.65,
+        -44.0
+      ],
+      [
+        -48.84,
+        -47.31
+      ]
+    ],
+    "width_m": 4.0
+  },
+  "trees": []
+}
