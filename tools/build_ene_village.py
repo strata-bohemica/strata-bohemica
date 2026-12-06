@@ -3,6 +3,9 @@
 
 usage: python3 tools/build_ene_village.py
 Outputs museum/data/villages/eneolithic.json and eneolithic-terrain.json (production data, F).
+
+HISTORICAL (SB-379): the village file has been edited by hand since (people, house 9 as a house instead of the
+abandoned platform below). Re-running this script would revert those edits; port them here first.
 """
 import json, math, os
 

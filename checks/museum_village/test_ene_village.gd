@@ -45,7 +45,7 @@ func _init() -> void:
 	# farmstead: 50-100 m from the nearest other structure (cluster)
 	var farm := Vector2.ZERO
 	var others := []
-	var ruin := Vector2.ZERO
+	var ruin := Vector2(INF, INF)
 	for h in v.houses:
 		var q := Vector2(float(h.pos[0]), float(h.pos[1]))
 		if str(h.cluster) == "farmstead":
@@ -58,7 +58,9 @@ func _init() -> void:
 	for q in others:
 		near = minf(near, farm.distance_to(q))
 	t.ok(near >= 50.0 and near <= 100.0, "the farmstead is %.1f m from the nearest cluster (50-100)" % near)
-	# the abandoned ninth house stands on the only level pad there (SB-202): 48.9 m, within the +-5 m the outer arc also allows
+	# RECORDED EXCEPTION (SB-379, owner to confirm): the abandoned ninth house stands on the only level pad there (SB-202),
+	# 48.9 m from the farmstead instead of 50; it was never counted while it was an undrawn platform. Tolerance 5 m is ours.
+	t.ok(ruin.is_finite(), "house 9 (the abandoned one) exists")
 	t.ok(farm.distance_to(ruin) >= 45.0 and farm.distance_to(ruin) <= 100.0, "the abandoned house is %.1f m from the farmstead (45-100)" % farm.distance_to(ruin))
 	# level pads and the house floor sits on the terrain
 	for h in v.houses:
