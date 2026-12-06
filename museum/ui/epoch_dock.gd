@@ -128,12 +128,12 @@ func _refresh() -> void:
 		b.set_pressed_no_signal(str(e.id) == _current)
 
 ## The years, and for an epoch still in progress (SB-364) a second line with the "in progress" label.
-## `compact` (a phone): a leading "around" becomes "≈", so all registered epochs fit above the time bar at 320 px.
+## `compact` (a phone): a leading "around" becomes "~", so all registered epochs fit above the time bar at 320 px.
 static func button_text(e: Dictionary, lang: String, compact: bool = false) -> String:
 	var text: String = I18n.pick(e.label, lang)
 	var around: String = I18n.tr_("ui.epoch_around", lang) + " "
 	if compact and text.begins_with(around):
-		text = "≈ " + text.substr(around.length())
+		text = "~ " + text.substr(around.length())
 	if e.get("draft", false):
 		text += "\n" + I18n.tr_("ui.epoch_draft", lang)
 	return text

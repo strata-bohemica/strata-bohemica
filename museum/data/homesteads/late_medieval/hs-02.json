@@ -2,15 +2,15 @@
   "id": "hs-02",
   "schema": 2,
   "name": {
-    "cs": "Rozpadlý statek",
-    "en": "Collapsed farmstead"
+    "cs": "Plošina statku",
+    "en": "Farmstead platform"
   },
   "house": {
-    "model": "LMED-RUIN-001/ruin_farmhouse_walls_down"
+    "model": "LMED-RUIN-001/ruin_farmhouse_platform"
   },
   "pending": {
     "cs": "Zatím neobsazeno: zaniklá usedlost, ve které už nikdo nebydlí; výklad místa a průzkum sem přijdou v dalších krocích epochy (připravujeme).",
     "en": "Not occupied yet: a deserted homestead where nobody lives any more; the story of the place and the survey come in later steps of the epoch (in preparation)."
   },
-  "note": "LMED epoch, T0. The house model per house is our choice (F), after the house types of the epoch plan; one pending homestead per house of the village. Nobody lives here: the ruin is a pending record only so the scene has its buildings (F)."
+  "note": "LMED epoch, T0. The house model per house is our choice (F), after the house types of the epoch plan; one pending homestead per house of the village. Nobody lives here: the platform (today only platforms and cuts remain, F: a walls-down ruin would belong to the 16th century) is a pending record only so the scene has its buildings (F)."
 }
