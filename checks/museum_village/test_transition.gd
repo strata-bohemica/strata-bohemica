@@ -4,6 +4,7 @@ extends SceneTree
 ## checks that on the real module and on deliberately broken copies (mutants), which it must fail. Then the UI around it:
 ## the epoch dock at phone widths, and the app's transition path.
 const T = preload("res://checks/museum_village/t.gd")
+const I18n = preload("res://museum/core/i18n.gd")
 const Epoch = preload("res://museum/core/epoch.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
 const Schema = preload("res://museum/core/schema.gd")
@@ -215,6 +216,26 @@ func _dock(t) -> void:
 				app.epoch_dock.sync("e0", {}, lang)
 				t.ok(not app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is enabled when no transition runs" % tag)
 				app.epoch_dock.sync("e0", state, lang)
+	# SB-364: an epoch in progress carries the label in both languages (a second line), a finished one does not.
+	epochs[1]["draft"] = true
+	for sz in [Vector2i(320, 640), Vector2i(400, 800), Vector2i(1280, 720)]:
+		root.size = sz
+		for lang in ["cs", "en"]:
+			app.lang = lang
+			app.epoch_dock.set_epochs(epochs.slice(0, 3), "e0")
+			app.epoch_dock.sync("e0", {}, lang)
+			await process_frame
+			await process_frame
+			var label: String = I18n.tr_("ui.epoch_draft", lang)
+			var tag := "draft label %dx%d %s" % [sz.x, sz.y, lang]
+			t.ok(label != "" and label != "ui.epoch_draft", "%s: the label is translated ('%s')" % [tag, label])
+			t.ok(app.epoch_dock.buttons["e1"].text.contains(label), "%s: the epoch in progress shows it" % tag)
+			t.ok(not app.epoch_dock.buttons["e0"].text.contains(label) and not app.epoch_dock.buttons["e2"].text.contains(label), "%s: the finished epochs do not" % tag)
+			var vp := Rect2(Vector2.ZERO, Vector2(sz))
+			for b in app.epoch_dock.buttons.values():
+				var r: Rect2 = b.get_global_rect()
+				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and vp.encloses(r), "%s: '%s' is at least 44 x 44 px and on screen %s" % [tag, b.text.replace("\n", " / "), r])
+			t.ok(vp.encloses(app.epoch_dock.get_global_rect()), "%s: the switch is on screen" % tag)
 	app.queue_free()
 	await process_frame
 

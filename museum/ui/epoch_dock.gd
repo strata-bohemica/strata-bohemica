@@ -80,9 +80,16 @@ func fit_height() -> void:
 func _refresh() -> void:
 	for e in _epochs:
 		var b: Button = buttons[str(e.id)]
-		b.text = I18n.pick(e.label, _lang)
+		b.text = button_text(e, _lang)
 		b.tooltip_text = I18n.tr_("ui.epoch", _lang)
 		b.set_pressed_no_signal(str(e.id) == _current)
+
+## The years, and for an epoch still in progress (SB-364) a second line with the "in progress" label.
+static func button_text(e: Dictionary, lang: String) -> String:
+	var text: String = I18n.pick(e.label, lang)
+	if e.get("draft", false):
+		text += "\n" + I18n.tr_("ui.epoch_draft", lang)
+	return text
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventMouseMotion \

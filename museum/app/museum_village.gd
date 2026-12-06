@@ -206,7 +206,7 @@ func _build_world() -> void:
 	for id in Loader.registry().get("epochs", []):       # only the labels are read here; an epoch's world is loaded when it is chosen
 		var manifest = Schema.load_json(Loader.epoch_path(str(id)))
 		if manifest is Dictionary and manifest.has("label"):
-			epochs.append({"id": str(id), "label": manifest.label})
+			epochs.append({"id": str(id), "label": manifest.label, "draft": Loader.registry().get("draft", []).has(str(id))})
 	epoch_dock.set_epochs(epochs, epoch_id)
 	observer.sync(lang)
 	hud.visible = false
