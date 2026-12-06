@@ -1,148 +1,245 @@
 extends PanelContainer
-## Top centre: the epoch switch (one segment per epoch, labelled with the years from its manifest). It owns no state;
-## it reports which epoch was asked for (SB-073). Only shown when the registry lists more than one epoch.
-## Pointer only (FOCUS_NONE); the keyboard drives the app's shortcuts.
+## Top centre: the epoch switch as a dropdown (SB-073, reworked from a row of one button per epoch). Closed it is one
+## button with the current epoch; open it lists every epoch in a panel below, finished epochs first, epochs in
+## progress (SB-364) after them with a one-line "in progress" tag. It owns no state; it reports which epoch was asked
+## for. Pointer only (FOCUS_NONE); the keyboard drives the app's shortcuts, Escape closes the list.
 
 signal epoch_chosen(epoch_id: String)
 
 const I18n = preload("res://museum/core/i18n.gd")
 const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const TOUCH := 44.0
+const LIST_MAX_SHARE := 0.6        # of the screen height; a longer list scrolls
+const WIDE_COLUMNS := 2            # list columns on a wide screen (one on a phone)
 
-var switch_row: HFlowContainer
-var scroll: ScrollContainer            # the rows scroll when the switch is capped to a share of a small screen (SB-358: 15 epochs)
-var buttons: Dictionary = {}
+var toggle: Button                 # the closed switch: the current epoch and an arrow
+var list_panel: PanelContainer     # the open list, top level so the layout never clips or moves it
+var scroll: ScrollContainer
+var grid: GridContainer
+var buttons: Dictionary = {}       # epoch id -> its row in the list, in list order
 var _epochs: Array = []
 var _current := ""
 var _lang := "en"
 var _narrow := false
+var _locked := false
+var _arrow: ImageTexture
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	add_theme_stylebox_override("panel", MuseumTheme.panel_style())
-	switch_row = HFlowContainer.new()
-	switch_row.add_theme_constant_override("h_separation", 4)
-	switch_row.add_theme_constant_override("v_separation", 4)
-	switch_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	switch_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_arrow = _arrow_texture()
+	toggle = Button.new()
+	toggle.focus_mode = Control.FOCUS_NONE
+	toggle.custom_minimum_size = Vector2(TOUCH, TOUCH)
+	toggle.icon = _arrow
+	toggle.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	toggle.expand_icon = false
+	toggle.clip_text = true
+	toggle.add_theme_font_size_override("font_size", 14)
+	toggle.add_theme_color_override("icon_normal_color", MuseumTheme.BONE)
+	toggle.add_theme_color_override("icon_hover_color", MuseumTheme.BONE)
+	toggle.add_theme_color_override("icon_pressed_color", MuseumTheme.BONE)
+	toggle.add_theme_color_override("icon_disabled_color", MuseumTheme.DISABLED)
+	toggle.pressed.connect(_toggle_list)
+	add_child(toggle)
+	list_panel = PanelContainer.new()
+	list_panel.top_level = true
+	list_panel.z_index = 60
+	list_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	list_panel.add_theme_stylebox_override("panel", MuseumTheme.panel_style())
+	list_panel.visible = false
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	scroll.add_child(switch_row)
-	add_child(scroll)
-	switch_row.sort_children.connect(_shrink_to_place)
+	grid = GridContainer.new()
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(grid)
+	list_panel.add_child(scroll)
+	add_child(list_panel)
+	visibility_changed.connect(func(): if not is_visible_in_tree(): close())
 
-## The app's layout rect. A Control never shrinks below its minimum, and the row's minimum is only updated when it
-## re-sorts, so a dock placed while it still held more buttons (or was narrower) would keep the old height; after
-## every re-sort the dock shrinks back to the placed rect (or its new minimum, whichever is taller).
+## The app's layout rect (the closed switch); the open list hangs below it.
 var _placed := Rect2()
 
 func place(rect: Rect2) -> void:
 	_placed = rect
 	position = rect.position
 	size = rect.size
+	_place_list()
 
-func _shrink_to_place() -> void:
-	if _placed.size == Vector2.ZERO:
-		return
-	var h := maxf(_placed.size.y, get_combined_minimum_size().y)
-	if size.y > h + 0.5:
-		size = Vector2(size.x, h)
+func is_open() -> bool:
+	return list_panel.visible
+
+func close() -> void:
+	list_panel.visible = false
 
 func set_epochs(epochs: Array, current: String) -> void:
 	for b in buttons.values():
-		switch_row.remove_child(b)      # at once: a queued button would still count in the row's size until the frame ends
+		grid.remove_child(b)            # at once: a queued button would still count in the grid's size until the frame ends
 		b.queue_free()
 	buttons.clear()
-	_epochs = epochs
+	_epochs = _listed(epochs)
 	_current = current
-	for e in epochs:
+	for e in _epochs:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(TOUCH, TOUCH)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 14)
 		var id: String = str(e.id)
-		b.pressed.connect(func(): epoch_chosen.emit(id))
-		switch_row.add_child(b)
+		b.pressed.connect(func(): _choose(id))
+		grid.add_child(b)
 		buttons[id] = b
 	visible = epochs.size() >= 2
-	fit_height()
+	close()
 	_refresh()
 
-## Width that keeps every epoch in one row (HFlowContainer alone reports only its widest child).
-func preferred_width() -> float:
-	var total := 0.0
-	var n := 0
-	for b in buttons.values():
-		if b.visible:
-			total += b.get_combined_minimum_size().x
-			n += 1
-	if n > 1:
-		total += switch_row.get_theme_constant("h_separation") * (n - 1)
-	var style := get_theme_stylebox("panel")
-	return total + style.get_minimum_size().x + 24.0
+## Finished epochs first, then those in progress; each group keeps the registry's order (which is chronological).
+static func _listed(epochs: Array) -> Array:
+	var done := []
+	var draft := []
+	for e in epochs:
+		(draft if e.get("draft", false) else done).append(e)
+	return done + draft
 
-## Height of the switch when it may use `avail_w` of width, at most `max_h` (the rows then scroll): the buttons wrap like the HFlowContainer's (greedy rows), so a row of
-## two-line buttons (an epoch in progress) or many epochs on a phone get the rows they need. Only the live buttons count.
-func preferred_height(avail_w: float, max_h: float = INF) -> float:
-	var style := get_theme_stylebox("panel")
-	var inner := maxf(avail_w - style.get_minimum_size().x, 1.0)
-	var sep_x := float(switch_row.get_theme_constant("h_separation"))
-	var sep_y := float(switch_row.get_theme_constant("v_separation"))
-	var rows := 0
-	var row_w := 0.0
-	var row_h := 0.0
-	var total_h := 0.0
-	for b in buttons.values():
-		var m: Vector2 = b.get_combined_minimum_size()
-		if rows > 0 and row_w + sep_x + m.x <= inner:
-			row_w += sep_x + m.x
-			row_h = maxf(row_h, m.y)
-		else:
-			total_h += row_h + (sep_y if rows > 1 else 0.0)
-			rows += 1
-			row_w = m.x
-			row_h = m.y
-	total_h += row_h + (sep_y if rows > 1 else 0.0)
-	return minf(total_h + style.get_minimum_size().y, maxf(max_h, TOUCH + style.get_minimum_size().y))
+## Width of the closed switch: the longest epoch label plus the arrow, so the width does not jump when the epoch changes.
+func preferred_width() -> float:
+	var font := toggle.get_theme_font("font")
+	var fs := toggle.get_theme_font_size("font_size")
+	var widest := 0.0
+	for e in _epochs:
+		widest = maxf(widest, font.get_string_size(toggle_text(e, _lang, _narrow), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	var button_pad := toggle.get_theme_stylebox("normal").get_minimum_size().x
+	return widest + button_pad + _arrow.get_width() + 12.0 + get_theme_stylebox("panel").get_minimum_size().x
+
+## Height of the closed switch: one touch row (the list is a popup, so it never makes the dock taller).
+func preferred_height(_avail_w: float = 0.0, _max_h: float = INF) -> float:
+	return TOUCH + get_theme_stylebox("panel").get_minimum_size().y
 
 func set_narrow(narrow: bool) -> void:
 	_narrow = narrow
+	var fs := 13 if narrow else 14
+	toggle.add_theme_font_size_override("font_size", fs)
 	for b in buttons.values():
-		b.add_theme_font_size_override("font_size", 13 if narrow else 14)
+		b.add_theme_font_size_override("font_size", fs)
 	_refresh()
 
-## `state` is core/epoch.gd's transition_state while a transition runs, {} otherwise. A running transition disables the switch.
+## `state` is core/epoch.gd's transition_state while a transition runs, {} otherwise. A running transition disables the
+## switch (and closes the list).
 func sync(current: String, state: Dictionary, lang: String) -> void:
 	_current = current
 	_lang = lang
+	_locked = not state.is_empty()
+	if _locked:
+		close()
+	toggle.disabled = _locked
 	for b in buttons.values():
-		b.disabled = not state.is_empty()
-	fit_height()
+		b.disabled = _locked
 	_refresh()
 
-## Kept for the app's old callers; the layout now sizes the dock from its minimum.
+## Kept for the app's old callers; the layout sizes the dock from its minimum.
 func fit_height() -> void:
 	pass
 
+func _toggle_list() -> void:
+	if list_panel.visible:
+		close()
+		return
+	if _locked or buttons.is_empty():
+		return
+	_place_list()
+	list_panel.visible = true
+
+func _choose(id: String) -> void:
+	close()
+	epoch_chosen.emit(id)
+
 func _refresh() -> void:
+	toggle.text = _toggle_label()
+	toggle.tooltip_text = I18n.tr_("ui.epoch", _lang)
 	for e in _epochs:
 		var b: Button = buttons[str(e.id)]
-		b.text = button_text(e, _lang, _narrow)
+		b.text = list_text(e, _lang, _narrow)
 		b.tooltip_text = I18n.tr_("ui.epoch", _lang)
 		b.set_pressed_no_signal(str(e.id) == _current)
+		b.modulate = Color(1, 1, 1, 0.72) if e.get("draft", false) else Color.WHITE
+	if list_panel.visible:
+		_place_list()
 
-## The years, and for an epoch still in progress (SB-364) a second line with the "in progress" label.
-## `compact` (a phone): a leading "around" becomes "~", so all registered epochs fit above the time bar at 320 px.
-static func button_text(e: Dictionary, lang: String, compact: bool = false) -> String:
+func _toggle_label() -> String:
+	for e in _epochs:
+		if str(e.id) == _current:
+			return toggle_text(e, _lang, _narrow)
+	return I18n.tr_("ui.epoch", _lang)
+
+## Columns, width and height of the open list for the screen it is on, then its position below the closed switch.
+func _place_list() -> void:
+	if grid == null or _epochs.is_empty():
+		return
+	var vp := get_viewport_rect().size if is_inside_tree() else Vector2(1280, 720)
+	var margin := 8.0
+	grid.columns = 1 if _narrow else mini(WIDE_COLUMNS, _epochs.size())
+	var col_w := 0.0
+	for b in buttons.values():
+		col_w = maxf(col_w, b.get_combined_minimum_size().x)
+	var style := list_panel.get_theme_stylebox("panel")
+	var pad := style.get_minimum_size()
+	var w := col_w * grid.columns + 4.0 * (grid.columns - 1) + pad.x
+	w = clampf(maxf(w, _placed.size.x), TOUCH, vp.x - 2.0 * margin)
+	var rows := ceili(float(_epochs.size()) / grid.columns)
+	var content_h := rows * TOUCH + 4.0 * (rows - 1) + pad.y
+	var top := _placed.end.y + 4.0
+	var h := minf(content_h, minf(vp.y * LIST_MAX_SHARE, vp.y - top - margin))
+	h = maxf(h, TOUCH + pad.y)
+	var x := clampf(_placed.position.x + (_placed.size.x - w) * 0.5, margin, vp.x - margin - w)
+	list_panel.position = Vector2(x, top)
+	list_panel.size = Vector2(w, h)
+
+func _input(event: InputEvent) -> void:
+	if not list_panel.visible:
+		return
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		close()
+		get_viewport().set_input_as_handled()
+	elif (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+		var at: Vector2 = event.position
+		if not list_panel.get_global_rect().has_point(at) and not get_global_rect().has_point(at):
+			close()          # a click elsewhere closes the list and still reaches what it hit
+
+## The years of the epoch, with the arrow added by the button's icon; for an epoch in progress the tag follows.
+## `compact` (a phone): a leading "around" becomes "~", so the switch stays narrow.
+static func toggle_text(e: Dictionary, lang: String, compact: bool = false) -> String:
+	return label_text(e, lang, compact)
+
+## A row of the list: the years, and for an epoch in progress (SB-364) the "in progress" label on the same line.
+static func list_text(e: Dictionary, lang: String, compact: bool = false) -> String:
+	var text := label_text(e, lang, compact)
+	if e.get("draft", false):
+		text += " · " + I18n.tr_("ui.epoch_draft", lang)
+	return text
+
+static func label_text(e: Dictionary, lang: String, compact: bool = false) -> String:
 	var text: String = I18n.pick(e.label, lang)
 	var around: String = I18n.tr_("ui.epoch_around", lang) + " "
 	if compact and text.begins_with(around):
 		text = "~ " + text.substr(around.length())
-	if e.get("draft", false):
-		text += "\n" + I18n.tr_("ui.epoch_draft", lang)
 	return text
+
+## A small downward triangle (the font has no reliable arrow glyph).
+static func _arrow_texture() -> ImageTexture:
+	var w := 12
+	var h := 7
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y in h:
+		var half := (w - 1) * 0.5 * (1.0 - float(y) / (h - 1))
+		for x in w:
+			if absf(x - (w - 1) * 0.5) <= half + 0.01:
+				img.set_pixel(x, y, Color.WHITE)
+	return ImageTexture.create_from_image(img)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventMouseMotion \

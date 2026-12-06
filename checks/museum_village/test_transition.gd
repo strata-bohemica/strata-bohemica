@@ -187,7 +187,7 @@ func _dock(t) -> void:
 		await process_frame
 	app.set_process(false)             # the dock is driven by sync() here; a running _process would hide the panel again
 	t.eq(app.epoch_id, "bronze_late", "the app starts in the default epoch")
-	t.eq(app.epoch_dock.switch_row.visible, Loader.registry().get("epochs", []).size() >= 2, "the switch row visibility matches the number of registered epochs")
+	t.eq(app.epoch_dock.toggle.visible, Loader.registry().get("epochs", []).size() >= 2, "the switch visibility matches the number of registered epochs")
 	var epochs := []
 	for i in 5:
 		epochs.append({"id": "e%d" % i, "label": {"cs": "kolem %d př. n. l." % (1100 - 300 * i), "en": "around %d BCE" % (1100 - 300 * i)}})
@@ -203,17 +203,56 @@ func _dock(t) -> void:
 				await process_frame
 				var tag := "%d epochs %dx%d %s" % [n, sz.x, sz.y, lang]
 				var vp := Rect2(Vector2.ZERO, Vector2(sz))
-				t.ok(app.epoch_dock.switch_row.visible and app.epoch_dock.buttons.size() == n, "%s: the switch is shown with one button per epoch" % tag)
-				for b in app.epoch_dock.buttons.values():
-					var r: Rect2 = b.get_global_rect()
-					t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and vp.encloses(r), "%s: '%s' is at least 44 x 44 px and on screen %s" % [tag, b.text, r])
+				t.ok(app.epoch_dock.toggle.visible and app.epoch_dock.buttons.size() == n, "%s: the switch is shown with one list row per epoch" % tag)
 				var dock_r: Rect2 = app.epoch_dock.get_global_rect()
 				var bar_r: Rect2 = app.time_bar.get_global_rect()
+				var tr: Rect2 = app.epoch_dock.toggle.get_global_rect()
+				t.ok(tr.size.x >= 44.0 and tr.size.y >= 44.0 and vp.encloses(tr), "%s: the closed switch is at least 44 x 44 px and on screen %s" % [tag, tr])
 				t.ok(vp.encloses(dock_r), "%s: the epoch switch is on screen %s" % [tag, dock_r])
 				t.ok(dock_r.end.y <= bar_r.position.y + 0.5, "%s: the switch is above the time bar (%.0f vs %.0f)" % [tag, dock_r.end.y, bar_r.position.y])
-				t.ok(app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is disabled during the transition" % tag)
+				t.ok(app.epoch_dock.toggle.disabled == true, "%s: the switch is disabled during the transition" % tag)
+				t.ok(not app.epoch_dock.is_open(), "%s: the list is closed while a transition runs" % tag)
 				app.epoch_dock.sync("e0", {}, lang)
-				t.ok(not app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is enabled when no transition runs" % tag)
+				t.ok(not app.epoch_dock.toggle.disabled and not app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is enabled when no transition runs" % tag)
+				app.epoch_dock.toggle.pressed.emit()
+				await process_frame
+				await process_frame
+				var lr: Rect2 = app.epoch_dock.list_panel.get_global_rect()
+				t.ok(app.epoch_dock.is_open() and vp.encloses(lr), "%s: the open list is on screen %s" % [tag, lr])
+				for b in app.epoch_dock.buttons.values():
+					var r: Rect2 = b.get_global_rect()
+					t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and lr.encloses(r), "%s: '%s' is at least 44 x 44 px and inside the list %s" % [tag, b.text, r])
+				var asked: Array = []
+				var rec := func(id): asked.append(id)
+				app.epoch_dock.epoch_chosen.connect(rec)
+				app.epoch_dock.buttons["e1"].pressed.emit()
+				app.epoch_dock.epoch_chosen.disconnect(rec)
+				t.eq(asked, ["e1"], "%s: choosing a row reports that epoch" % tag)
+				t.ok(not app.epoch_dock.is_open(), "%s: choosing a row closes the list" % tag)
+				app.epoch_dock.toggle.pressed.emit()
+				app.epoch_dock.toggle.pressed.emit()
+				t.ok(not app.epoch_dock.is_open(), "%s: the switch button closes the open list" % tag)
+				app.epoch_dock.toggle.pressed.emit()
+				var esc := InputEventKey.new()
+				esc.keycode = KEY_ESCAPE
+				esc.pressed = true
+				app.epoch_dock._input(esc)
+				t.ok(not app.epoch_dock.is_open(), "%s: Escape closes the list" % tag)
+				app.epoch_dock.toggle.pressed.emit()
+				var away := InputEventMouseButton.new()
+				away.button_index = MOUSE_BUTTON_LEFT
+				away.pressed = true
+				away.position = Vector2(sz) - Vector2(1, 1)
+				app.epoch_dock._input(away)
+				t.ok(not app.epoch_dock.is_open(), "%s: a click elsewhere closes the list" % tag)
+				app.epoch_dock.toggle.pressed.emit()
+				var inside := InputEventMouseButton.new()
+				inside.button_index = MOUSE_BUTTON_LEFT
+				inside.pressed = true
+				inside.position = app.epoch_dock.list_panel.get_global_rect().get_center()
+				app.epoch_dock._input(inside)
+				t.ok(app.epoch_dock.is_open(), "%s: a click inside the list keeps it open" % tag)
+				app.epoch_dock.close()
 				app.epoch_dock.sync("e0", state, lang)
 	# SB-364: the registry's draft list reaches the dock's epoch list (the real registry may have no draft yet).
 	var listed: Array = app.dock_epochs({"schema": 1, "epochs": ["hallstatt_c", "bronze_late"], "draft": ["hallstatt_c"]})
@@ -232,13 +271,19 @@ func _dock(t) -> void:
 			var label: String = I18n.tr_("ui.epoch_draft", lang)
 			var tag := "draft label %dx%d %s" % [sz.x, sz.y, lang]
 			t.ok(label != "" and label != "ui.epoch_draft", "%s: the label is translated ('%s')" % [tag, label])
-			t.ok(app.epoch_dock.buttons["e1"].text.contains(label), "%s: the epoch in progress shows it" % tag)
+			t.ok(app.epoch_dock.buttons["e1"].text.contains(label) and not app.epoch_dock.buttons["e1"].text.contains("\n"), "%s: the epoch in progress shows it on one line" % tag)
 			t.ok(not app.epoch_dock.buttons["e0"].text.contains(label) and not app.epoch_dock.buttons["e2"].text.contains(label), "%s: the finished epochs do not" % tag)
+			t.eq(app.epoch_dock.buttons.keys(), ["e0", "e2", "e1"], "%s: the epoch in progress is listed after the finished ones" % tag)
+			app.epoch_dock.toggle.pressed.emit()
+			await process_frame
+			await process_frame
 			var vp := Rect2(Vector2.ZERO, Vector2(sz))
+			var lr: Rect2 = app.epoch_dock.list_panel.get_global_rect()
 			for b in app.epoch_dock.buttons.values():
 				var r: Rect2 = b.get_global_rect()
-				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and vp.encloses(r), "%s: '%s' is at least 44 x 44 px and on screen %s" % [tag, b.text.replace("\n", " / "), r])
+				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and vp.encloses(r) and lr.encloses(r), "%s: '%s' is at least 44 x 44 px, on screen and inside the list %s" % [tag, b.text, r])
 			t.ok(vp.encloses(app.epoch_dock.get_global_rect()), "%s: the switch is on screen" % tag)
+			app.epoch_dock.close()
 	# SB-364: the real registry (drafts included) in the switch: on screen and above the time bar from 320 px up.
 	var real: Array = app.dock_epochs(Loader.registry())
 	for sz in [Vector2i(320, 640), Vector2i(360, 740), Vector2i(400, 800), Vector2i(1280, 720)]:
@@ -254,28 +299,36 @@ func _dock(t) -> void:
 			var dock_r: Rect2 = app.epoch_dock.get_global_rect()
 			t.ok(vp.encloses(dock_r), "%s: the switch is on screen %s" % [tag, dock_r])
 			t.ok(dock_r.end.y <= app.time_bar.get_global_rect().position.y + 0.5, "%s: the switch is above the time bar (%.0f vs %.0f)" % [tag, dock_r.end.y, app.time_bar.get_global_rect().position.y])
-			t.ok(dock_r.size.y <= sz.y * app.EPOCH_DOCK_MAX_SHARE + 1.0, "%s: the switch takes at most %d %% of the screen height (%.0f of %d px)" % [tag, int(app.EPOCH_DOCK_MAX_SHARE * 100), dock_r.size.y, sz.y])
+			t.ok(dock_r.size.y <= 44.0 + 24.0, "%s: the closed switch is one row high (%.0f px)" % [tag, dock_r.size.y])
+			app.epoch_dock.toggle.pressed.emit()
+			await process_frame
+			await process_frame
+			var lr: Rect2 = app.epoch_dock.list_panel.get_global_rect()
+			t.ok(vp.encloses(lr) and lr.position.y >= dock_r.end.y - 0.5, "%s: the open list is on screen, below the switch %s" % [tag, lr])
+			t.ok(lr.size.y <= sz.y * app.epoch_dock.LIST_MAX_SHARE + 1.0, "%s: the list takes at most %d %% of the screen height (%.0f of %d px)" % [tag, int(app.epoch_dock.LIST_MAX_SHARE * 100), lr.size.y, sz.y])
 			for b in app.epoch_dock.buttons.values():
-				t.ok(b.get_global_rect().size.x >= 44.0 and b.get_global_rect().size.y >= 44.0, "%s: '%s' is at least 44 x 44 px" % [tag, b.text.replace("\n", " / ")])
-			# whatever does not fit scrolls: the last (youngest) epoch can be brought into the switch
+				t.ok(b.get_combined_minimum_size().x >= 44.0 and b.get_combined_minimum_size().y >= 44.0, "%s: '%s' is at least 44 x 44 px" % [tag, b.text])
+			# whatever does not fit scrolls: the last row can be brought into the list
 			app.epoch_dock.scroll.scroll_vertical = 100000
 			await process_frame
-			var last: Rect2 = app.epoch_dock.buttons[real[real.size() - 1].id].get_global_rect()
-			t.ok(dock_r.encloses(last), "%s: scrolled down, the last epoch button is inside the switch %s in %s" % [tag, last, dock_r])
+			var last: Rect2 = app.epoch_dock.buttons[app.epoch_dock.buttons.keys()[app.epoch_dock.buttons.size() - 1]].get_global_rect()
+			t.ok(lr.encloses(last), "%s: scrolled down, the last row is inside the list %s in %s" % [tag, last, lr])
 			app.epoch_dock.scroll.scroll_vertical = 0
 			await process_frame
-			# a phone shows "~ 1900 ..." for "around 1900 ...", a wide screen the label as written
+			# a phone shows "~ 1900 ..." for "around 1900 ...", a wide screen the label as written (the closed switch shows the current one)
 			var around: String = I18n.tr_("ui.epoch_around", lang) + " "
 			for e in real:
 				var label: String = I18n.pick(e.label, lang)
-				var shown: String = app.epoch_dock.buttons[e.id].text.split("\n")[0]
+				var shown: String = app.epoch_dock.buttons[e.id].text.split(" · ")[0]
 				var want: String = ("~ " + label.substr(around.length())) if sz.x < 700 and label.begins_with(around) else label
 				t.eq(shown, want, "%s: %s shows its years as '%s'" % [tag, e.id, want])
+			t.ok(app.epoch_dock.toggle.text == app.epoch_dock.buttons["bronze_late"].text, "%s: the closed switch shows the current epoch" % tag)
+			app.epoch_dock.close()
 			# the web build has no system fonts: every character on a button must be in the UI font itself
 			var font: Font = load(MuseumTheme.BODY_FONT)
 			for b in app.epoch_dock.buttons.values():
 				for ch in b.text:
-					if ch != "\n" and ch != " ":
+					if ch != " ":
 						t.ok(font.has_char(ch.unicode_at(0)), "%s: '%s' (U+%04X) is in the UI font" % [tag, ch, ch.unicode_at(0)])
 	app.queue_free()
 	await process_frame
