@@ -18,15 +18,16 @@
   "homesteads": [
     "hs-01",
     "hs-02",
-    "hs-03"
+    "hs-03",
+    "hs-04"
   ],
   "exhibits": [],
   "class_note": {
-    "cs": "Hypotetický skanzen (F): složená hradská ves se dvěma usedlostmi a dvorcem úředníka; kostel, hřbitov a hrad v tomto kroku chybí. Terén muzea; žádné tvrzení o osídlení konkrétní lokality.",
-    "en": "Hypothetical open-air museum (F): a composed castle-district village with two homesteads and an official's house; the church, the cemetery and the castle are not in this step. Museum terrain; no claim of actual settlement at a specific site."
+    "cs": "Hypotetický skanzen (F): složená hradská ves se dvěma usedlostmi, dvorcem úředníka a kostelem; hřbitov a hrad v tomto kroku chybí. Terén muzea; žádné tvrzení o osídlení konkrétní lokality.",
+    "en": "Hypothetical open-air museum (F): a composed castle-district village with two homesteads, an official's house and a church; the cemetery and the castle are not in this step. Museum terrain; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha STATE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, 3 domy vesnice mají neobsazenou usedlost (pending); obyvatelé, krajina a přechod přijdou v dalších krocích.",
+  "note": "Epocha STATE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, 4 stavby vesnice (2 srubové usedlosti, dvorec úředníka, kostel) mají neobsazenou usedlost (pending); obyvatelé, krajina a přechod přijdou v dalších krocích.",
   "segments": [
     {
       "id": "sleep",

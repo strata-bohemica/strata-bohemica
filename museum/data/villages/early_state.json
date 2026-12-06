@@ -2,7 +2,7 @@
   "id": "early_state",
   "schema": 1,
   "disc_radius_m": 70.0,
-  "note": "F: hypothetical early-state village on the museum terrain, T0 step: 2 log houses on the terrace and the official's house on higher ground; every position is our choice (F). No church, cemetery, fields or trees yet (T1).",
+  "note": "F: hypothetical early-state village on the museum terrain, T0 step: 2 log houses on the terrace, the official's house on higher ground and the church on the flat spur east of it; every position is our choice (F). No cemetery, fields or trees yet (T1).",
   "houses": [
     {
       "id": 1,
@@ -40,6 +40,19 @@
         -25.0
       ],
       "y": 15.22,
+      "yaw_deg": 0.0,
+      "door": "S"
+    },
+    {
+      "id": 4,
+      "cluster": "t0",
+      "label": "Kostel",
+      "class": "F",
+      "pos": [
+        43.0,
+        -11.0
+      ],
+      "y": 14.29,
       "yaw_deg": 0.0,
       "door": "S"
     }

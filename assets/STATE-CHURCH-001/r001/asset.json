@@ -1,0 +1,1099 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "STATE-CHURCH-001",
+  "revision": "r001",
+  "brief": "art/briefs/early-state-batch1/STATE-CHURCH-001.md with art/briefs/early-state-batch1/README.md; research content/research/early-state/README.md (sections 3.15, 2.2, 6); contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generator written for this job)",
+  "actual_agent_model": "Dispatched as a detached GitHub Copilot CLI run reporting itself as Claude Opus 5.5 (claude-opus-5.5); identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 (bpy generator, Workbench stills, re-import, reopen/re-export and BVH contact checks)",
+    "Khronos glTF Blender I/O bundled with Blender 5.2.3 (GLB export/import)",
+    "Godot 4.5.1-stable (official) (headless import probe; GPU captures with the Compatibility renderer over OpenGL on Apple M1 Pro)",
+    "Python 3 + numpy (atlas generator, independent GLB parser source/inspect_glb.py), Pillow (GIF), ffmpeg (MP4)",
+    "macOS, Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "front_note": "Kit front is +Z = the blank NORTH wall of the church. The door is in the south (-Z) wall, apse on +X (east), west gable on -X. previews/front.png therefore shows the north wall; previews/south_door_elevation.png and back.png show the door side. Rotunda door on -X.",
+  "origin": "Nave centre on the terrain line (y=0) for every church; fence segment centre on the fence line; LODs share their full-detail origins. Walls run to y=-0.15 to hide terrain unevenness; footings apron/trench to y=-0.75.",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No plan or size of a local church was read (brief: every dimension R). Design values follow the brief: nave 9.0 x 6.5 m outer, walls 0.9 m thick and 5.5 m high, apse dia 4.0 m; rotunda dia 7.0 m, walls 5.0 m; timber church c. 7 x 5 m.",
+  "models": [
+    {
+      "file": "models/church_aisleless.glb",
+      "role": "Default. Aisleless Romanesque nave 9.0 x 6.5 m outer (walls 0.9 m, eaves 5.5 m) with a semicircular apse (outer dia 4.0 m) on +X; gabled oak-shingle roof; 3 round-headed windows high in the south (-Z) wall, 1 in the apse, 1 in the west gable; south door near -X with a plain round arch and a closed plank leaf; lime-washed rubble with dressed quoins. No tower. No interior floor (host ground shows inside).",
+      "sha256": "a2d15f50727eb705f19c8e0872fae77ddc3964521af8c46ec15c9135f93f0b8c",
+      "bytes": 740508,
+      "triangles": 1882,
+      "triangles_per_node": {
+        "church_aisleless": 1882
+      },
+      "budget_checks": {
+        "church_aisleless": {
+          "budget": 4500,
+          "pass": true,
+          "triangles": 1882
+        }
+      },
+      "budget_rule": "<= 4500",
+      "godot_imported_triangles": 1882,
+      "vertices_exported": 3208,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 11.64,
+        "height": 9.2363,
+        "depth": 7.4,
+        "min": [
+          -4.89,
+          -0.15,
+          -3.7
+        ],
+        "max": [
+          6.75,
+          9.0863,
+          3.7
+        ]
+      },
+      "anchors": {
+        "door_front": {
+          "parent": null,
+          "translation": [
+            -2.6,
+            0.0,
+            -4.1
+          ],
+          "world_translation": [
+            -2.6,
+            0.0,
+            -4.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "PERSON root just outside the door, facing the door (local +Z points at the door)"
+        },
+        "label_anchor": {
+          "parent": null,
+          "translation": [
+            0.0,
+            10.05,
+            0.0
+          ],
+          "world_translation": [
+            0.0,
+            10.05,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "UI label point above the roof ridge"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "models/church_aisleless_roofoff.glb",
+      "role": "Same shell (gables kept) with the nave and apse roofs removed; beaten-earth/lime floor (top y=0.03), raised chancel/apse platform (top y=0.18) with a stone altar block and mensa, one timber bench on the north side. Wall tops are closed caps so no back faces show from above.",
+      "sha256": "f31f7f701e191ec6736786f1876563946a5688d8fd4ad3a2a5d2a15d2a4bc6ca",
+      "bytes": 741568,
+      "triangles": 1914,
+      "triangles_per_node": {
+        "church_aisleless_roofoff": 1914
+      },
+      "budget_checks": {
+        "church_aisleless_roofoff": {
+          "budget": 4500,
+          "pass": true,
+          "triangles": 1914
+        }
+      },
+      "budget_rule": "<= 4500",
+      "godot_imported_triangles": 1914,
+      "vertices_exported": 3230,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 11.1,
+        "height": 8.88,
+        "depth": 7.0,
+        "min": [
+          -4.55,
+          -0.15,
+          -3.7
+        ],
+        "max": [
+          6.55,
+          8.73,
+          3.3
+        ]
+      },
+      "anchors": {
+        "altar_front": {
+          "parent": null,
+          "translation": [
+            4.2,
+            0.18,
+            0.0
+          ],
+          "world_translation": [
+            4.2,
+            0.18,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0,
+          "note": "PERSON root on the floor west of the altar, facing it (+X)"
+        },
+        "door_front": {
+          "parent": null,
+          "translation": [
+            -2.6,
+            0.0,
+            -4.1
+          ],
+          "world_translation": [
+            -2.6,
+            0.0,
+            -4.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "PERSON root just outside the door, facing the door (local +Z points at the door)"
+        },
+        "label_anchor": {
+          "parent": null,
+          "translation": [
+            0.0,
+            10.05,
+            0.0
+          ],
+          "world_translation": [
+            0.0,
+            10.05,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "UI label point above the roof ridge"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "models/church_rotunda.glb",
+      "role": "Variant continuing HILL-CHURCH-001: round nave outer dia 7.0 m, walls 5.0 m high, conical shingle roof, apse on +X, door on -X, no tower; same atlas/material.",
+      "sha256": "82a31f8a84bd7b216518ee355fa7e491601316f0b3258897ef85098309085dba",
+      "bytes": 717824,
+      "triangles": 1608,
+      "triangles_per_node": {
+        "church_rotunda": 1608
+      },
+      "budget_checks": {
+        "church_rotunda": {
+          "budget": 3500,
+          "pass": true,
+          "triangles": 1608
+        }
+      },
+      "budget_rule": "<= 3500",
+      "godot_imported_triangles": 1608,
+      "vertices_exported": 2550,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 9.25,
+        "height": 7.3863,
+        "depth": 7.7,
+        "min": [
+          -4.0,
+          -0.15,
+          -3.85
+        ],
+        "max": [
+          5.25,
+          7.2363,
+          3.85
+        ]
+      },
+      "anchors": {
+        "door_front": {
+          "parent": null,
+          "translation": [
+            -4.35,
+            0.0,
+            0.0
+          ],
+          "world_translation": [
+            -4.35,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": 90.0,
+          "note": "PERSON root just outside the door, facing the door (local +Z points at the door)"
+        },
+        "label_anchor": {
+          "parent": null,
+          "translation": [
+            0.0,
+            8.6,
+            0.0
+          ],
+          "world_translation": [
+            0.0,
+            8.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "UI label point above the roof ridge"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "models/church_timber.glb",
+      "role": "Optional earlier state (R from STATE-S8): log church c. 7 x 5 m with narrower log chancel on +X, shingle roof, plank door in the south wall near -X.",
+      "sha256": "8d61484d6b4d4880816334fc7db2dce4c4782202a459f9441f94d15532e91b27",
+      "bytes": 703132,
+      "triangles": 1108,
+      "triangles_per_node": {
+        "church_timber": 1108
+      },
+      "budget_checks": {
+        "church_timber": {
+          "budget": 2500,
+          "pass": true,
+          "triangles": 1108
+        }
+      },
+      "budget_rule": "<= 2500",
+      "godot_imported_triangles": 1108,
+      "vertices_exported": 2186,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 10.58,
+        "height": 6.1863,
+        "depth": 5.9,
+        "min": [
+          -3.89,
+          -0.15,
+          -2.95
+        ],
+        "max": [
+          6.69,
+          6.0363,
+          2.95
+        ]
+      },
+      "anchors": {
+        "door_front": {
+          "parent": null,
+          "translation": [
+            -2.0,
+            0.0,
+            -3.25
+          ],
+          "world_translation": [
+            -2.0,
+            0.0,
+            -3.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "PERSON root just outside the door, facing the door (local +Z points at the door)"
+        },
+        "label_anchor": {
+          "parent": null,
+          "translation": [
+            0.0,
+            7.1,
+            0.0
+          ],
+          "world_translation": [
+            0.0,
+            7.1,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "UI label point above the roof ridge"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "models/church_build_states.glb",
+      "role": "Four mutually exclusive state nodes for the default, show exactly one: State_Footings (apron, trench, first course, lime heap, mortar trough, stone pile), State_Walls (walls at half height, timber scaffold with putlogs, ladder), State_Roofing (full walls, rafters, half shingled, scaffold), State_Done (= church_aisleless geometry).",
+      "sha256": "943d94724354ad75776713aa1c24489d26c69b6942cf7ac97dc96da73c07c843",
+      "bytes": 1063020,
+      "triangles": 6812,
+      "triangles_per_node": {
+        "Done": 1882,
+        "Footings": 586,
+        "Roofing": 2622,
+        "Walls": 1722
+      },
+      "budget_checks": {
+        "State_Done": {
+          "budget": 4500,
+          "pass": true,
+          "triangles": 1882
+        },
+        "State_Footings": {
+          "budget": 4500,
+          "pass": true,
+          "triangles": 586
+        },
+        "State_Roofing": {
+          "budget": 4500,
+          "pass": true,
+          "triangles": 2622
+        },
+        "State_Walls": {
+          "budget": 4500,
+          "pass": true,
+          "triangles": 1722
+        }
+      },
+      "budget_rule": "<= 4500 per state",
+      "godot_imported_triangles": 6812,
+      "vertices_exported": 12256,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 15.9,
+        "height": 9.8363,
+        "depth": 12.2759,
+        "min": [
+          -7.1,
+          -0.75,
+          -5.5959
+        ],
+        "max": [
+          8.8,
+          9.0863,
+          6.68
+        ]
+      },
+      "anchors": {
+        "door_front": {
+          "parent": "State_Done",
+          "translation": [
+            -2.6,
+            0.0,
+            -4.1
+          ],
+          "world_translation": [
+            -2.6,
+            0.0,
+            -4.1
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "PERSON root just outside the door, facing the door (local +Z points at the door)"
+        },
+        "footings_work_01": {
+          "parent": "State_Footings",
+          "translation": [
+            -1.0,
+            0.003,
+            -4.25
+          ],
+          "world_translation": [
+            -1.0,
+            0.003,
+            -4.25
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "on the apron beside the south trench (extra, not required)"
+        },
+        "footings_work_02": {
+          "parent": "State_Footings",
+          "translation": [
+            -5.6,
+            0.003,
+            -3.55
+          ],
+          "world_translation": [
+            -5.6,
+            0.003,
+            -3.55
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -180.0,
+          "note": "beside the mortar trough (extra, not required)"
+        },
+        "label_anchor": {
+          "parent": null,
+          "translation": [
+            0.0,
+            10.05,
+            0.0
+          ],
+          "world_translation": [
+            0.0,
+            10.05,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "UI label point above the roof ridge"
+        },
+        "roofing_work_01": {
+          "parent": "State_Roofing",
+          "translation": [
+            1.5,
+            3.37,
+            -3.8
+          ],
+          "world_translation": [
+            1.5,
+            3.37,
+            -3.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "on the south scaffold at y 3.37 below the eaves (extra, not required)"
+        },
+        "roofing_work_02": {
+          "parent": "State_Roofing",
+          "translation": [
+            -6.0,
+            0.0,
+            0.2
+          ],
+          "world_translation": [
+            -6.0,
+            0.0,
+            0.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -180.0,
+          "note": "ground at the west gable by the shingle stack (extra, not required)"
+        },
+        "scaffold_work_01": {
+          "parent": "State_Walls",
+          "translation": [
+            -2.0,
+            2.07,
+            -3.8
+          ],
+          "world_translation": [
+            -2.0,
+            2.07,
+            -3.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "on the south scaffold boards (y 2.07), facing the wall"
+        },
+        "scaffold_work_02": {
+          "parent": "State_Walls",
+          "translation": [
+            2.2,
+            2.07,
+            -3.8
+          ],
+          "world_translation": [
+            2.2,
+            2.07,
+            -3.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "on the south scaffold boards (y 2.07), facing the wall"
+        },
+        "scaffold_work_03": {
+          "parent": "State_Walls",
+          "translation": [
+            0.7,
+            2.07,
+            3.8
+          ],
+          "world_translation": [
+            0.7,
+            2.07,
+            3.8
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg_about_plusY": -180.0,
+          "note": "on the north scaffold boards (y 2.07), facing the wall"
+        },
+        "scaffold_work_04": {
+          "parent": "State_Walls",
+          "translation": [
+            -5.35,
+            0.0,
+            -1.2
+          ],
+          "world_translation": [
+            -5.35,
+            0.0,
+            -1.2
+          ],
+          "rotation_xyzw": [
+            0.0,
+            -0.70711,
+            0.0,
+            0.70711
+          ],
+          "yaw_deg_about_plusY": -90.0,
+          "note": "on the ground at the west gable, facing the wall"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "models/churchyard_fence.glb",
+      "role": "Wattle-on-posts churchyard fence: Fence_10m (one 10 m run), Fence_gate_10m (10 m run with a 2-leaf gate under a roofed lych frame; gate_churchyard anchor), Fence_post_end (closing post for the end of a run). Segments tile along X at 10 m pitch.",
+      "sha256": "4069eebc600af9046b940fbd30929e4757e3e27087f708be0d77d0fdd76c1490",
+      "bytes": 666568,
+      "triangles": 580,
+      "triangles_per_node": {
+        "Fence_10m": 200,
+        "Fence_gate_10m": 360,
+        "Fence_post_end": 20
+      },
+      "budget_checks": {
+        "Fence_10m": {
+          "budget": 900,
+          "pass": true,
+          "per": "10 m",
+          "triangles": 200
+        },
+        "Fence_gate_10m": {
+          "budget": 900,
+          "pass": true,
+          "per": "10 m",
+          "triangles": 360
+        }
+      },
+      "budget_rule": "<= 900 per 10 m",
+      "godot_imported_triangles": 580,
+      "vertices_exported": 1092,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 9.9963,
+        "height": 3.353,
+        "depth": 1.56,
+        "min": [
+          -5.0563,
+          -0.25,
+          -0.78
+        ],
+        "max": [
+          4.94,
+          3.103,
+          0.78
+        ]
+      },
+      "anchors": {
+        "gate_churchyard": {
+          "parent": "Fence_gate_10m",
+          "translation": [
+            0.0,
+            0.0,
+            -0.95
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            -0.95
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "PERSON root 0.95 m outside the closed gate (-Z side = outside), facing it; child of Fence_gate_10m"
+        },
+        "label_anchor": {
+          "parent": null,
+          "translation": [
+            0.0,
+            3.6,
+            0.0
+          ],
+          "world_translation": [
+            0.0,
+            3.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_deg_about_plusY": 0.0,
+          "note": "UI label point above the roof ridge"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    },
+    {
+      "file": "models/church_lod.glb",
+      "role": "Low LODs: LOD_aisleless and LOD_rotunda, closed silhouette shells open only below ground; same atlas.",
+      "sha256": "e3590a6fcfa1529d6ace38521a8098dd2a21fe4c249b016c016aba602fdbbb9e",
+      "bytes": 658700,
+      "triangles": 504,
+      "triangles_per_node": {
+        "LOD_aisleless": 188,
+        "LOD_rotunda": 316
+      },
+      "budget_checks": {
+        "LOD_aisleless": {
+          "budget": 600,
+          "pass": true,
+          "triangles": 188
+        },
+        "LOD_rotunda": {
+          "budget": 600,
+          "pass": true,
+          "triangles": 316
+        }
+      },
+      "budget_rule": "<= 600 each",
+      "godot_imported_triangles": 504,
+      "vertices_exported": 890,
+      "materials": 1,
+      "material_names": [
+        "state_church_atlas"
+      ],
+      "textures": [
+        {
+          "name": "state_church_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 11.6,
+        "height": 9.1263,
+        "depth": 7.7,
+        "min": [
+          -4.85,
+          -0.15,
+          -3.85
+        ],
+        "max": [
+          6.75,
+          8.9763,
+          3.85
+        ]
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ]
+    }
+  ],
+  "states": {
+    "description": "church_build_states.glb: State_Footings / State_Walls / State_Roofing / State_Done are mutually exclusive; show exactly one. Work anchors are children of their state node.",
+    "godot_states_one_at_a_time": {
+      "State_Done": {
+        "aabb_max": [
+          6.75,
+          9.0863,
+          3.7
+        ],
+        "aabb_min": [
+          -4.89,
+          -0.15,
+          -3.7
+        ],
+        "anchors": [
+          "label_anchor",
+          "door_front"
+        ],
+        "materials": [
+          "state_church_atlas"
+        ],
+        "triangles": 1882,
+        "visible_meshes": 1
+      },
+      "State_Footings": {
+        "aabb_max": [
+          8.8,
+          0.7,
+          5.5
+        ],
+        "aabb_min": [
+          -6.8,
+          -0.75,
+          -5.5
+        ],
+        "anchors": [
+          "label_anchor",
+          "footings_work_01",
+          "footings_work_02"
+        ],
+        "materials": [
+          "state_church_atlas"
+        ],
+        "triangles": 586,
+        "visible_meshes": 1
+      },
+      "State_Roofing": {
+        "aabb_max": [
+          6.75,
+          8.75,
+          6.68
+        ],
+        "aabb_min": [
+          -7.0,
+          -0.15,
+          -5.5959
+        ],
+        "anchors": [
+          "label_anchor",
+          "roofing_work_01",
+          "roofing_work_02"
+        ],
+        "materials": [
+          "state_church_atlas"
+        ],
+        "triangles": 2622,
+        "visible_meshes": 1
+      },
+      "State_Walls": {
+        "aabb_max": [
+          8.4745,
+          4.2,
+          6.68
+        ],
+        "aabb_min": [
+          -7.1,
+          -0.15,
+          -5.1279
+        ],
+        "anchors": [
+          "label_anchor",
+          "scaffold_work_01",
+          "scaffold_work_02",
+          "scaffold_work_03",
+          "scaffold_work_04"
+        ],
+        "materials": [
+          "state_church_atlas"
+        ],
+        "triangles": 1722,
+        "visible_meshes": 1
+      }
+    },
+    "all_seven_glbs_instantiated_once": {
+      "triangles": 14408,
+      "visible_meshes": 13
+    },
+    "host_ground_cut_xz": "State_Footings needs a host ground hole over x -6.8..8.8, z -5.5..5.5 (apron) to show the 0.6 m trench; the Godot shots cut one."
+  },
+  "kit_unique_materials": 1,
+  "kit_unique_material_names": [
+    "state_church_atlas"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "state_church_atlas",
+      "width": 1024,
+      "height": 1024,
+      "format": "image/png",
+      "sha256": "b88aca9baefc5ce072b8f6ad744f461a5e86dd8f606f1360bc5cc2a8972dbe1b",
+      "note": "same embedded atlas in every GLB; procedural (numpy) original work, source/textures/state_church_atlas.png"
+    }
+  ],
+  "gltf_extensions_used": [],
+  "double_sided_inventory": [],
+  "alpha_mode_inventory": [
+    "OPAQUE"
+  ],
+  "godot_material_inventory": "all surfaces CULL_BACK, transparency DISABLED (checks/godot_check.json materials_all_cull_back_opaque=True)",
+  "measured_contact": {
+    "summary": {
+      "checks": 80,
+      "failed": 0,
+      "pass": 80
+    },
+    "tolerance_m": 0.002,
+    "source": "checks/contact_check.json"
+  },
+  "fixture_collisions": {
+    "summary": {
+      "checks": 15,
+      "failed": 0,
+      "pass": 15
+    },
+    "method": "PERSON r002 rest pose on every PERSON anchor; body triangles above a 0.05 m foot band must not overlap the model",
+    "source": "checks/fixture_clearance.json"
+  },
+  "reference_ids": [
+    "STATE-S1",
+    "STATE-S2",
+    "STATE-S5",
+    "STATE-S6",
+    "STATE-S7",
+    "STATE-S8",
+    "ST04 (proportion only)",
+    "ST05/ST06 (apse/window type only, plainer)",
+    "ST07/ST08 (rotunda silhouette)",
+    "ST09 (stone colour only)"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+  },
+  "parts_and_uncertainties": [
+    "E (STATE-S7, signage, weak): a small church of elongated aisleless plan (Kourim sv. Vojtech, 12th c.) in a 12th-13th-c. cemetery -> plan type of the default.",
+    "E (STATE-S5): local aisleless Romanesque church at Zabonosy, tower added later -> no tower in any state.",
+    "E (STATE-S2 p.167): mortar and stone fragments at Kourim churches -> mortared rubble, lime heap and mortar trough in State_Footings.",
+    "E comparator (STATE-S8): possible older timber church under a 13th-c. village church -> church_timber is labelled optional earlier state, R.",
+    "L: rotunda as a common Bohemian type (ST07/ST08) -> church_rotunda is a variant only.",
+    "R: every dimension, roof form and shingle covering, window/door positions, lime render, quoins, interior floor/altar/bench, fence type, lych gate, scaffold design.",
+    "F: that the spur had a church; the dedication (not shown)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [],
+  "consulted_resources": [
+    {
+      "id": "ST04",
+      "use": "viewed only; no pixels, shapes or measurements copied",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "ST05",
+      "use": "viewed only; no pixels, shapes or measurements copied",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "ST06",
+      "use": "viewed only; no pixels, shapes or measurements copied",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "ST07",
+      "use": "viewed only; no pixels, shapes or measurements copied",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "ST08",
+      "use": "viewed only; no pixels, shapes or measurements copied",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "id": "ST09",
+      "use": "viewed only; no pixels, shapes or measurements copied",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "deviations": [
+    "D1 Front convention: door is in the south (-Z) wall per brief, so the contract front (+Z) view shows the blank north wall; extra previews/south_door_elevation.png added.",
+    "D2 Extra anchors footings_work_01/02 and roofing_work_01/02 beyond the required scaffold_work_01..04.",
+    "D3 Bank proxy: wall_10m_eroded (HILL-RAMPART-001) is not on main, so the Godot village shots use a labelled 1.5 m mound proxy.",
+    "D4 MED-CHURCH-001 not merged: comparison uses a Godot-only proxy built from its brief footprint (nave 12x8, chancel 6x6, west tower 5x5 to 16 m); wall heights 7 m/6 m are assumptions. Not a returned model.",
+    "D5 PERSON r002 is a labelled stand-in (appearance pending HILL-PERSON-001).",
+    "D6 church_aisleless has no interior floor; the roof-off model carries the floor.",
+    "D7 Fence segments carry their -X end post only; Fence_post_end closes a run.",
+    "D8 Gate leaves hang 0.10 m above ground for swing clearance (R)."
+  ]
+}
