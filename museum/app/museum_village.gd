@@ -65,7 +65,6 @@ var card_panel
 var time_bar
 var epoch_dock                     # ui/epoch_dock.gd: the epoch switch and the transition panel (SB-073)
 var night_sky                      # view/night_sky.gd: stars and the moon when it is dark
-const EPOCH_DOCK_MAX_SHARE := 0.32   # of the screen height; with more epochs than fit, the switch scrolls (SB-358)
 var epoch_id := ""                 # "" = the oldest epoch that is not a draft; the checks preset another to see the refusal
 var transition: Dictionary = {}    # while the village changes: {from, to, world, view, p, duration_s}; {} otherwise
 var sound
@@ -233,9 +232,10 @@ func apply_layout(size: Vector2) -> void:
 		time_bar.set_mode(mode)
 	observer.set_narrow(narrow)
 	observer.sync(lang)
+	epoch_dock.set_lang(lang)
 	epoch_dock.set_narrow(narrow)
 	var epoch_pref: float = epoch_dock.preferred_width()
-	var epoch_min := Vector2(epoch_pref, epoch_dock.preferred_height(minf(epoch_pref, size.x - 2.0 * margin), size.y * EPOCH_DOCK_MAX_SHARE))
+	var epoch_min := Vector2(epoch_pref, epoch_dock.preferred_height())
 	var minima := {
 		"identity": observer.identity.get_combined_minimum_size(),
 		"settings": observer.settings_button.get_combined_minimum_size(),

@@ -358,8 +358,6 @@ func _initialize() -> void:
 		var settings_r: Rect2 = app.observer.settings_button.get_global_rect()
 		var epoch_r: Rect2 = app.epoch_dock.get_global_rect()
 		var shown := {"identity": app.observer.identity.visible, "settings": app.observer.settings_button.visible, "epoch": app.epoch_dock.visible}
-		if sz.x < 700 and app.epoch_dock.size.y > 140.0:
-			shown.epoch = false   # a two-row epoch switch sits under the top corners by design
 		for pair in [["identity", ident], ["settings", settings_r], ["epoch", epoch_r]]:
 			var r: Rect2 = pair[1]
 			if shown[pair[0]]:

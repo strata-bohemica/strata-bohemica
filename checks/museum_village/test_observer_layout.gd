@@ -70,7 +70,7 @@ func _initialize() -> void:
 			else:
 				t.ok(app.time_bar.speed_buttons[0].visible, "%s: desktop keeps x1/x10/x40" % tag)
 
-	# a card at 780 leaves no room for the epoch switch: it must hide, not jump to (0, 0), also after a language change
+	# a card at 780: the one-button epoch switch still fits under the header, clear of the card and not pinned to (0, 0), also after a language change
 	root.size = Vector2i(780, 488)
 	await process_frame
 	app.apply_layout(Vector2(780, 488))
@@ -80,7 +80,8 @@ func _initialize() -> void:
 	app.toggle_language()
 	await process_frame
 	await process_frame
-	t.ok(not app.epoch_dock.visible, "observer_layout 780 card: the epoch switch hides instead of being pinned to the corner (%s)" % epoch_before)
+	var epoch_after: Rect2 = app.epoch_dock.get_global_rect()
+	t.ok(app.epoch_dock.visible and (epoch_after.position.x >= 8.0 and epoch_after.position.y >= 8.0 and not epoch_after.intersects(app.card_panel.get_global_rect()) and Rect2(Vector2.ZERO, Vector2(780, 488)).encloses(epoch_after)), "observer_layout 780 card: the epoch switch stays visible, in place, clear of the card, not pinned to the corner (%s -> %s)" % [epoch_before, epoch_after])
 	app.select(0)
 	app.apply_layout(Vector2(780, 488))
 	await process_frame
