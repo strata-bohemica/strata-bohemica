@@ -1,0 +1,85 @@
+{
+  "id": "milking",
+  "schema": 2,
+  "name": {
+    "cs": "Dojení",
+    "en": "Milking"
+  },
+  "skin": "MILK-001/person_herding",
+  "block": {
+    "enter": "milk_enter",
+    "cycle": [
+      [
+        "milk",
+        null
+      ]
+    ],
+    "exit": "milk_exit"
+  },
+  "props": [
+    {
+      "id": "stool",
+      "asset": "MILK-001/milking_stool",
+      "place": {
+        "station": "worker_origin"
+      }
+    },
+    {
+      "id": "pail",
+      "asset": "MILK-001/milk_pail",
+      "place": {
+        "on": "prop:stool",
+        "node": "pail_place"
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Kosti zvířat jsou v souborech ze Suchomast vzácné; inventář z roku 1456 uvádí chov dobytka a drůbeže. Je to pozdější komparátor, ne doklad pro Březnici.",
+          "en": "Animal bones are rare in the Suchomasty assemblages; a 1456 inventory lists cattle and poultry. This is a later comparator, not evidence for Březnice."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Slepice byly součástí renty v Březové Lhotě (1320); husy a drůbež jsou v kostních souborech vzácné a spojované spíš s hrady.",
+          "en": "Hens were part of the rent at Březová Lhota (1320); geese and poultry are rare in bone assemblages and are associated more with castles."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Dojení krávy a podoba dřevěného vědra a stolice jsou rekonstrukce (R); mléčné výrobky se v archeologických pramenech přímo nedochovávají.",
+          "en": "Milking a cow and the form of the wooden pail and stool are reconstructions (R); dairy products do not survive directly in the archaeological record."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Kráva, vědro a stolice jsou naše rekonstrukce podle obecných středověkých představ; konkrétní podoba dojení v české vsi kolem 1320 doložena není.",
+      "en": "The cow, pail and stool are our reconstruction after general medieval images; the specific form of milking in a Bohemian village around 1320 is not attested."
+    },
+    "unknown": [
+      {
+        "cs": "Kdo dojil a v kterou denní dobu.",
+        "en": "Who milked and at what time of day."
+      },
+      {
+        "cs": "Jak se mléko zpracovávalo (máslo, sýr, podmáslí).",
+        "en": "How the milk was processed (butter, cheese, buttermilk)."
+      },
+      {
+        "cs": "Plemeno a velikost krav.",
+        "en": "The breed and size of the cows."
+      }
+    ],
+    "sources": [
+      "Štefan et al. 2020, Archeologické rozhledy 72, p. 131",
+      "Šulista–Preusz 2022, Březová Lhota 1320/1338, rp. 2–3",
+      "Drtikolová Kaupová et al. 2026, Archaeological and Anthropological Sciences 18:17, p. 8"
+    ]
+  }
+}

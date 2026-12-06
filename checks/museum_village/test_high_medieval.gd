@@ -1,5 +1,5 @@
 extends SceneTree
-## SB-167: the MED village layout on its own (not in the registry yet). Eight parcels in two rows
+## SB-167: the MED village layout on its own (registered; the craft cards are in data/crafts/high_medieval, SB-169). Eight parcels in two rows
 ## around a common, a pond and three field strips, all of it inside the shared 70 m disc.
 const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")

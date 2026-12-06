@@ -5,13 +5,13 @@
   "label": {"cs": "kolem 1320", "en": "around 1320"},
   "village": {"layout": "villages/high_medieval.json", "furrows": "villages/breznice-furrows.json", "terrain": "villages/high_medieval-terrain.json"},
   "homesteads": ["hs-01", "hs-02", "hs-03", "hs-04", "hs-05", "hs-06", "hs-07", "hs-08"],
-  "exhibits": [],
+  "exhibits": ["med-iron-axe"],
   "class_note": {
     "cs": "Štítek „kolem 1320“ je naše volba (R); scéna je složená hypotetická vesnice (F): kolonizační vesnice složená z existujících modelů, bez tvrzení o skutečném osídlení konkrétní lokality.",
     "en": "The label \"around 1320\" is our choice (R); the scene is a composed, hypothetical village (F): a colonisation village assembled from existing models, with no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha MED. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Pravidlo F: neděle bez polních prací. Terén a vegetace jsou z SB-177; usedlosti přijdou v SB-168.",
+  "note": "Epocha MED. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Pravidlo F: neděle bez polních prací. Terén a vegetace jsou z SB-177; usedlosti z SB-168; karty řemesel z SB-169.",
   "transition": {
     "class": "F",
     "from": {

@@ -360,7 +360,9 @@ Epochs (SB-072): `data/periods/index.json` is the registry (order, default); `da
 `name`, `label`, `village` files, `homesteads` ids, `exhibits` ids, day length and segments). Homesteads and crafts live in
 `data/homesteads/<epoch>/` and `data/crafts/<epoch>/`. `VillageLoader.load_all(epoch_id)` builds one epoch (no id: the default);
 an unknown or unreadable epoch gives `loaded = false` and one clear error, not a crash. Schema versions are per file type
-(`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late` and `hallstatt_c`;
+(`Schema.REGISTRY_SCHEMA`, `PERIOD_SCHEMA`, `CRAFT_SCHEMA`, `HOMESTEAD_SCHEMA`). The registry now has `bronze_late`, `hallstatt_c` and
+`high_medieval`; its eight craft cards are in `data/crafts/high_medieval/` (SB-169) and reuse the epoch-1 craft
+skins and props where no MED version is imported yet (a documented fallback until SB-174).
 `test_epoch.gd` compares every epoch-1 homestead's state over a day with `checks/museum_village/fixtures/bronze_late_states.json`,
 captured before the refactor.
 

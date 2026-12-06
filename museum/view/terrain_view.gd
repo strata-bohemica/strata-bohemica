@@ -39,7 +39,9 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	_add_surface(_skirt_mesh(), false)
 	_add_furrows()
 	for path in village.paths:
-		_add_surface(_ribbon_mesh(path, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true)
+		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
+		var points: Array = path.points if path is Dictionary else path
+		_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true)
 	var water := []
 	for p in village.stream.points:
 		water.append(p)

@@ -1,8 +1,8 @@
 extends SceneTree
-## SB-168: the eight MED homesteads on their own (the epoch is not registered yet; the craft cards come in
-## SB-169). Every homestead is checked structurally against the house adapter: the models exist, the bed stands
+## SB-168: the eight MED homesteads on their own (the epoch is registered; the craft cards are in data/crafts/high_medieval, SB-169).
+## Every homestead is checked structurally against the house adapter: the models exist, the bed stands
 ## inside the living room and the sleeper walks to the door without crossing it, and every animal cycle divides
-## the day. The full VillageLoader path is deliberately not used here, because it would need the SB-169 crafts.
+## the day. The full VillageLoader path is covered by test_high_medieval_crafts.gd.
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Schema = preload("res://museum/core/schema.gd")
@@ -12,7 +12,7 @@ const VILLAGE := "res://museum/data/villages/high_medieval.json"
 const DIR := "res://museum/data/homesteads/high_medieval/"
 const HOUSE := "MED-FARMHOUSE-001/farmhouse_three_part"
 const BED := "SLEEP-001/bed_straw"
-## The eight crafts SB-164 keeps for MED and SB-169 will write as cards (one per homestead).
+## The eight crafts SB-164 keeps for MED, written as cards in SB-169 (one per homestead).
 const CRAFTS := ["ploughing", "threshing", "milking", "spinning", "weaving", "woodworking", "cooking", "hide"]
 ## Inner half-extents of the house envelope, a little inside the export bounds (x 4.16, z 8.05), so a prop or a
 ## walk that touches the wall fails. R: the export bounds include the roof overhang.
