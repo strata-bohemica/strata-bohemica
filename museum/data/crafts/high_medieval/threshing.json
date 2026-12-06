@@ -5,77 +5,54 @@
     "cs": "Mlácení obilí",
     "en": "Threshing grain"
   },
-  "skin": "THRESH-001/person_threshing",
+  "skin": "MED-HARVEST-001/person_harvest",
   "block": {
-    "enter": "thresh_enter",
+    "enter": "thresh_flail_enter",
     "cycle": [
       [
-        "thresh",
+        "thresh_flail",
         null
       ]
     ],
-    "exit": "thresh_exit"
+    "exit": "thresh_flail_exit"
   },
   "props": [
     {
       "id": "floor",
-      "asset": "THRESH-001/threshing_floor_strewn",
+      "asset": "MED-HARVEST-001/threshing_floor_props",
       "place": {
-        "station": "worker_origin"
+        "at": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
       }
     },
     {
       "id": "sheaf",
-      "asset": "THRESH-001/sheaf_bundle",
+      "asset": "MED-HARVEST-001/sheaves",
       "place": {
         "on": "prop:floor",
-        "node": "sheaf_drop"
+        "node": "straw_spread"
       }
     },
     {
-      "id": "grain",
-      "asset": "THRESH-001/grain_heap_small",
-      "place": {
-        "on": "prop:floor",
-        "node": "heap_grain"
-      }
-    },
-    {
-      "id": "chaff",
-      "asset": "THRESH-001/chaff_heap_small",
-      "place": {
-        "on": "prop:floor",
-        "node": "heap_chaff"
-      }
-    },
-    {
-      "id": "tray",
-      "asset": "THRESH-001/winnowing_tray",
-      "place": {
-        "on": "prop:floor",
-        "node": "tray_rest"
-      }
-    },
-    {
-      "id": "stick",
-      "asset": "THRESH-001/beating_stick",
-      "grip": "grip",
-      "rest": {
-        "on": "prop:floor",
-        "node": "stick_rest"
-      },
+      "id": "flail",
+      "asset": "MED-IRONKIT-001/flail",
+      "grip": "grip_R",
       "held": [
         {
-          "node": "stick_hold",
-          "clip": "thresh_enter"
+          "node": "flail_grip_R",
+          "clip": "thresh_flail_enter"
         },
         {
-          "node": "stick_hold",
-          "clip": "thresh"
+          "node": "flail_grip_R",
+          "clip": "thresh_flail"
         },
         {
-          "node": "stick_hold",
-          "clip": "thresh_exit"
+          "node": "flail_grip_R",
+          "clip": "thresh_flail_exit"
         }
       ]
     }

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "epoch": "high_medieval",
+  "source": "art/returns medieval-batch1|2 r001 CHECKS.md (Blender/GLB-parser measurements by the asset authors); the used clips and models are the ones the eight SB-169 craft cards now name",
+  "crafts": {
+    "ploughing": {
+      "skin": "MED-PLOUGH-001/person_plough",
+      "clip": "plough_walk",
+      "checks": [
+        {
+          "row": "yoke sits on the necks without intersecting (ox team)",
+          "value": "yoke and bows vs both oxen >= +3.9 mm in every ox clip, 0 vertices inside",
+          "verdict": "PASS"
+        },
+        {
+          "row": "hands on the handles",
+          "value": "hand verts vs grip band -1.0 mm; handle_hold vs team handle <= 3 um; Godot configuration B <= 0.0029 mm",
+          "verdict": "PASS"
+        },
+        {
+          "row": "size check with PERSON and ANIMAL-001",
+          "value": "grips at 0.9135 m vs the hip joint at 0.884 m (+3.0 cm) on the 1.70 m person",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "threshing": {
+      "skin": "MED-HARVEST-001/person_harvest",
+      "clip": "thresh_flail",
+      "checks": [
+        {
+          "row": "no hand-prop separation (loops)",
+          "value": "right grips 0.0 mm; flail left grip max perpendicular / along-shaft 3.55 / 3.21 mm",
+          "verdict": "PASS"
+        },
+        {
+          "row": "swingle touches the floor on the downbeat",
+          "value": "at t = 0.117 s the swingle lies flat: mesh minimum y = 2.1 mm",
+          "verdict": "PASS"
+        },
+        {
+          "row": "tools do not pass through the body",
+          "value": "flail handle 7.4 mm, swingle 152 mm minimum clearance",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "spinning": {
+      "skin": "MED-TEXTILE-001/person_spin",
+      "clip": "spin_stand",
+      "checks": [
+        {
+          "row": "spindle hangs and turns without passing through the body or gown",
+          "value": "0 crossings in all 9 spin clips; spin_stand clearance 4.6 mm; lowest spindle point >= 320 mm above the floor",
+          "verdict": "PASS"
+        },
+        {
+          "row": "distaff vs body",
+          "value": "0 staff edges outside the tuck zone crossing the body; butt under the girdle by design",
+          "verdict": "PASS"
+        },
+        {
+          "row": "bench seat (spin_sit)",
+          "value": "hem_hitched = 0: lowest body vertex 2.1-5.9 mm into the plank top, 0 vertices > 10 mm inside",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "weaving": {
+      "skin": "MED-LOOM-001/person_weave",
+      "clip": "weave_vertical",
+      "checks": [
+        {
+          "row": "vertical sword beat reaches the fell",
+          "value": "lowest sword edge is 1 mm above the fell at t 1.1 s",
+          "verdict": "PASS"
+        },
+        {
+          "row": "hands on tools (vertical)",
+          "value": "hand <= 36 mm, tool <= 24.7 mm (nearest-vertex distances)",
+          "verdict": "PASS"
+        },
+        {
+          "row": "body vs vertical loom",
+          "value": "trunk to heddle rod 48.9 mm, arms to rod 2.6 mm, trunk to front warp 20.6 mm, body to beams 6.5 mm",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "woodworking": {
+      "skin": "BRONZE-001/person_chopping",
+      "clip": "chop",
+      "checks": [
+        {
+          "row": "axe in the hand, no penetration (MED-IRONKIT-001)",
+          "value": "idle t = 1.5 s, both MED persons: 0 crossings, handle-to-hand gap 0.53 mm; the craft keeps the shared chopping skin until a MED chopping clip exists",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "cooking": {
+      "skin": "COOK-002/person_cooking",
+      "clip": "tend_fire",
+      "checks": [
+        {
+          "row": "cauldron on the hearth (MED-HOUSEWARE-001)",
+          "value": "cauldron_cast_tripod 380 tri, floor minimum y = 0.000, anchors fire_hook/label_anchor present",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "milking": {
+      "skin": "MILK-001/person_herding",
+      "clip": "milk",
+      "checks": [
+        {
+          "row": "bucket on the stool (MED-HOUSEWARE-001)",
+          "value": "bucket_coopered 300 tri, floor minimum y = 0.000, anchors bail/carry_point/grip present",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "hide": {
+      "skin": "HIDE-001/person_hide",
+      "clip": "scrape_hide",
+      "checks": [
+        {
+          "row": "iron knife at the scraper hold (MED-IRONKIT-001)",
+          "value": "knife_med 0.255 x 0.031 x 0.224 m, grip_R/hang/belt_hook present; the knife replaces the bone scraper on the shared hide skin",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  "unused_failed": [
+    {
+      "asset": "MED-PLOUGH-001/harness_collar",
+      "row": "collar padding sinks up to 2.65 cm into the horse stand-in in turns",
+      "reason": "the horse team is not used by any MED homestead craft; the ox team passes"
+    },
+    {
+      "asset": "MED-WAGON-001",
+      "row": "hoof contact in the walk",
+      "reason": "the wagon is not used in the eight MED homesteads"
+    },
+    {
+      "asset": "MED-LOOM-001/loom_horizontal_treadle",
+      "row": "shuttle 7.3 mm below the lower warp; body vs bench 9.9 mm / 50 mm",
+      "reason": "only the vertical two-beam loom is used; the horizontal loom and its shuttle are not"
+    },
+    {
+      "asset": "MED-HOUSEWARE-001/basket_back",
+      "row": "strap 3-7 mm into the armpit on the r002 fixture",
+      "reason": "the back basket is not used; the cauldron and bucket are static and pass"
+    }
+  ]
+}
