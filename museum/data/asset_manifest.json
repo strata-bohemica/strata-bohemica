@@ -352,7 +352,8 @@
       "id": "medieval-batch1/MED-PLOUGH-001",
       "models": [
         "plough_wheeled",
-        "team_ox_plough"
+        "team_ox_plough",
+        "yoke_withers"
       ]
     },
     {
@@ -364,7 +365,9 @@
     {
       "id": "medieval-batch1/MED-HARVEST-001",
       "models": [
-        "sheaves"
+        "sheaves",
+        "person_harvest",
+        "threshing_floor_props"
       ]
     },
     {
@@ -420,19 +423,24 @@
     {
       "id": "medieval-batch2/MED-IRONKIT-001",
       "models": [
-        "axe_felling"
+        "axe_felling",
+        "flail",
+        "knife_med"
       ]
     },
     {
       "id": "medieval-batch2/MED-HOUSEWARE-001",
       "models": [
-        "barrel_small"
+        "barrel_small",
+        "cauldron_cast_tripod",
+        "bucket_coopered"
       ]
     },
     {
       "id": "medieval-batch2/MED-LOOM-001",
       "models": [
-        "loom_vertical_twobeam"
+        "loom_vertical_twobeam",
+        "person_weave"
       ]
     },
     {

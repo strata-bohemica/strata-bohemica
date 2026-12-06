@@ -53,8 +53,9 @@ Test měří a vypisuje tyto hodnoty při každém běhu a hlídá strop 2 s na 
   dnes žádá text pro každou registrovanou epochu kromě sebe) — do té doby ho test registru odmítá a to
   je záměr, ne opomenutí. Test registru (`test_epoch.gd`) u každé
   registrované epochy žádá, aby každá karta řemesel z `museum/data/crafts/<epocha>/` byla použita
-  obydlenou usedlostí. Epocha SLAV má pět karet a obydlené tři usedlosti: `oven.json` není připojený
-  k žádné a `building.json` patří `pending` hs-04. Registrace by navíc vyžadovala text přechodu
+  obydlenou usedlostí. Epocha SLAV má po SB-146 follow-up čtyři karty a obydlené tři usedlosti:
+  `building.json` patří `pending` hs-04 (karta `oven` zanikla, pec je součástí hs-01 a její zařízení je
+  nálezová karta `slav-corner-oven`). Registrace by navíc vyžadovala text přechodu
   ze SLAV v manifestu MED (MED by pak měl nového předchůdce). Do té doby `Loader.load_all("early_slavic")`
   epochu odmítne jedinou jasnou chybou (test to hlídá) a `switch_epoch("early_slavic")` není dostupný —
   přechod je tedy hotový jako data a funkce, ne jako cesta v aplikaci. Rozhodnutí je na manažerovi.

@@ -125,6 +125,33 @@ func _init() -> void:
 					t.ok(gap < 0.0005, "the belt_hook anchor lands on sheath_hold (gap %.4f mm)" % (gap * 1000.0))
 					t.ok(adapter.origin.length() > 0.1, "control: the adapter is not at the model origin")
 			person.free()
+	# SB-146 follow-up: the studio's adapters (source/adapters.json) now reach the catalogue, so a craft can place
+	# a prop through the measured transform instead of rebuilding it. The GLBs stay untouched.
+	for adapter_name in ["belt", "knife_hold"]:
+		var adapter := Catalogue.attachment("SLAV-IRONKIT-001/knife_convex", adapter_name)
+		t.ok(not adapter.is_empty(), "the catalogue carries the '%s' adapter" % adapter_name)
+		if adapter.is_empty():
+			continue
+		t.eq(str(adapter.parent_node), "belt_side_R" if adapter_name == "belt" else "hand_R",
+			"the '%s' adapter names the person node it hangs on" % adapter_name)
+		var xf: Transform3D = adapter.transform
+		t.ok(xf.origin.length() > 0.01, "the '%s' adapter has a translation away from the origin (%s)" % [adapter_name, xf.origin])
+		t.ok(absf(xf.basis.determinant() - 1.0) < 1e-3, "the '%s' adapter's basis is a rotation (det %.4f)" % [adapter_name, xf.basis.determinant()])
+		t.ok(absf(xf.basis.x.length() - 1.0) < 1e-3 and absf(xf.basis.y.length() - 1.0) < 1e-3, "and is orthonormal")
+	var belt := Catalogue.attachment("SLAV-IRONKIT-001/knife_convex", "belt")
+	if not belt.is_empty():
+		t.eq(str(belt.node_name), "sheath_hold", "the belt adapter's node is sheath_hold")
+		t.ok((belt.transform as Transform3D).origin.distance_to(Vector3(0.03559, 0.0, -0.07524)) < 1e-6,
+			"its translation is the one the studio measured")
+		var person := Catalogue.instantiate("SLAV-PERSON-001/person_slav_a")
+		root.add_child(person)
+		await process_frame
+		t.ok(person.find_child(str(belt.parent_node), true, false) != null,
+			"the person skin carries the node the adapter hangs on (%s)" % belt.parent_node)
+		person.free()
+	t.ok(Catalogue.attachment("SLAV-IRONKIT-001/knife_convex", "no_such_adapter").is_empty(), "control: an unknown adapter is refused")
+	t.ok(Catalogue.attachment("SLAV-PERSON-001/person_slav_a", "belt").is_empty(), "control: an asset without adapters gives none")
+
 	var ev = Schema.load_json(SHEATH_EVIDENCE)
 	t.ok(ev is Dictionary, "the sheath_hold measurement is recorded")
 	if ev is Dictionary:

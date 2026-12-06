@@ -11,10 +11,13 @@ extends RefCounted
 ##
 ## The weather (core/weather.gd, SB-015) only multiplies what `base` gives: sun and ambient energy, sky colour.
 ##
-## Every fire cycle is a whole number of cycles per day, so the flicker repeats every day like the rest of the day's
-## cycles (the fire of a time is the fire of the same time a day later).
+## SB-016 adds the year: `season` is 0 winter .. 1 summer (core/season.gd). It changes the sun's noon altitude and the
+## day length; the fires and the hearth still repeat every day, because their cycles are whole numbers per day.
 
-const SUN_MAX_DEG := 65.0           # sun altitude at noon (as before SB-017; SB-016 will make it seasonal)
+const Season = preload("res://museum/core/season.gd")
+
+const SUN_MAX_DEG := 64.0           # sun altitude at noon in summer (SB-016: 64 degrees at about 49 N)
+const SUN_MIN_DEG := 18.0           # sun altitude at noon in winter (SB-016: 18 degrees at about 49 N)
 const SUN_YAW_DEG := 100.0          # turn about Y at sunrise and sunset (east and west of the noon direction); before SB-017
                                     # it ran linearly over the day and jumped back at midnight, now it swings smoothly
 
@@ -77,9 +80,21 @@ const QUALITY := {"low": {"live": 4, "shadows": 0}, "high": {"live": 8, "shadows
 static func fraction(t: float, day_length: float = 360.0) -> float:
 	return fposmod(t / day_length, 1.0)
 
-## Sun elevation -1 (midnight) .. 1 (noon), as core/day_clock.gd.
-static func elevation(t: float, day_length: float = 360.0) -> float:
-	return cos(TAU * (fraction(t, day_length) - 0.5))
+## Sun elevation -1 (midnight) .. 1 (noon), with the season's sunrise and sunset.
+## season -1 (the default) keeps the one summer climate of the checks; the app passes core/season.gd's value.
+static func _season_value(season: float) -> float:
+	return 1.0 if season < 0.0 else clampf(season, 0.0, 1.0)
+
+static func elevation(t: float, day_length: float = 360.0, season: float = -1.0) -> float:
+	return Season.elevation_for_value(t, day_length, _season_value(season))
+
+## 0 at night, 1 by day, smooth in between (twilight).
+static func daylight(t: float, day_length: float = 360.0, season: float = -1.0) -> float:
+	return Season.daylight_for_value(t, day_length, _season_value(season))
+
+## The day fraction with elevation `e` (for tests): morning by default, evening when `evening` is true.
+static func fraction_at_elevation(e: float, season: float = -1.0, evening: bool = false) -> float:
+	return Season.fraction_at_elevation(e, _season_value(season), evening)
 
 ## 0 in the morning, 1 in the evening, smooth through noon and midnight.
 static func _dusk_weight(f: float) -> float:
@@ -98,27 +113,34 @@ static func _keyed(keys: Array, e: float, dusk: float) -> Color:
 
 ## The light of the day at time t, before the weather: what the app hands to view/weather_view.gd.
 ## {sun_energy, sun_color, sun_pitch_deg, sun_yaw_deg, background, ambient_color, ambient_energy}.
-static func base(t: float, day_length: float = 360.0) -> Dictionary:
+## season: 0 winter .. 1 summer (core/season.gd); the default -1 is the one summer climate before SB-016.
+static func base(t: float, day_length: float = 360.0, season: float = -1.0) -> Dictionary:
 	var f := fraction(t, day_length)
-	var e := elevation(t, day_length)
+	var e := elevation(t, day_length, season)
 	var dusk := _dusk_weight(f)
+	var season_id := "summer"
+	if season >= 0.0:
+		season_id = "winter" if season <= 0.01 else ("summer" if season >= 0.99 else Season.season(t, day_length))
+	var noon := lerpf(SUN_MIN_DEG, SUN_MAX_DEG, _season_value(season))
+	var sky := _keyed(SKY_KEYS, e, dusk)
+	var ambient := _keyed(AMBIENT_KEYS, e, dusk)
 	return {
 		"sun_energy": SUN_ENERGY * smoothstep(-0.04, 0.14, e),
 		"sun_color": _keyed(SUN_KEYS, e, dusk),
-		"sun_pitch_deg": -e * SUN_MAX_DEG,
+		"sun_pitch_deg": -e * noon,
 		"sun_yaw_deg": -SUN_YAW_DEG * sin(TAU * (f - 0.5)),     # +100 at sunrise, 0 at noon, -100 at sunset; no jump at midnight
-		"background": _keyed(SKY_KEYS, e, dusk),
-		"ambient_color": _keyed(AMBIENT_KEYS, e, dusk),
+		"background": sky.lerp(Season.sky_tint(season_id), Season.sky_amount(season_id)),
+		"ambient_color": ambient.lerp(Season.ambient_tint(season_id), Season.ambient_amount(season_id)),
 		"ambient_energy": lerpf(AMBIENT_NIGHT, AMBIENT_DAY, smoothstep(-0.3, 0.35, e)),
 	}
 
 ## How strongly a house hearth burns at time t, 0..1 (1 = fed and bright, HEARTH_EMBERS = smouldering). By day it is
 ## out of sight (the light would not show against the sun), so it fades with the daylight.
-static func hearth(t: float, day_length: float = 360.0) -> float:
+static func hearth(t: float, day_length: float = 360.0, season: float = -1.0) -> float:
 	var f := fraction(t, day_length)
 	var ev := smoothstep(HEARTH_EVENING[0], HEARTH_EVENING[1], f) * (1.0 - smoothstep(HEARTH_EVENING[2], HEARTH_EVENING[3], f))
 	var mo := smoothstep(HEARTH_MORNING[0], HEARTH_MORNING[1], f) * (1.0 - smoothstep(HEARTH_MORNING[2], HEARTH_MORNING[3], f))
-	var dark := 1.0 - smoothstep(-0.15, 0.3, elevation(t, day_length))
+	var dark := 1.0 - smoothstep(-0.15, 0.3, elevation(t, day_length, season))
 	return (HEARTH_EMBERS + (1.0 - HEARTH_EMBERS) * maxf(ev, mo)) * dark
 
 ## One fire at time t: {"energy": factor around 0.8 (0.4..1.2), "offset": Vector3 m, "warmth": 0..1}.

@@ -8,6 +8,7 @@ const Card = preload("res://museum/core/card.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const VillageView = preload("res://museum/view/village_view.gd")
 const DIR := "res://museum/data/crafts/high_medieval/"
+const CONTACT_EVIDENCE := "res://checks/museum_village/med_craft_contacts.json"
 const CRAFTS := ["ploughing", "threshing", "milking", "spinning", "weaving", "woodworking", "cooking", "hide"]
 
 func _initialize() -> void:
@@ -35,6 +36,13 @@ func _initialize() -> void:
 	# the exhibited model exists in the catalogue (an existing model, not a new one)
 	t.ok(Catalogue.has_model("MED-IRONKIT-001/axe_felling"), "the exhibited axe model is in the catalogue")
 	t.ok(ResourceLoader.exists(Catalogue.path("MED-IRONKIT-001/axe_felling")), "the exhibited axe model imports")
+	# SB-174: the used models and clips are the measured ones; the four FAILED rows are on unused variants
+	var ce = Schema.load_json(CONTACT_EVIDENCE)
+	t.ok(ce is Dictionary and not (ce as Dictionary).is_empty(), "the MED craft contact evidence loads")
+	if ce is Dictionary:
+		t.eq(str(ce.get("epoch", "")), "high_medieval", "the contact evidence names the epoch")
+		t.eq((ce.get("crafts", {}) as Dictionary).size(), CRAFTS.size(), "the contact evidence covers the eight crafts")
+		t.eq((ce.get("unused_failed", []) as Array).size(), 4, "the evidence lists the four unused FAILED rows")
 	for name in CRAFTS:
 		var path: String = DIR + str(name) + ".json"
 		var d = Schema.load_json(path)
@@ -71,6 +79,14 @@ func _initialize() -> void:
 		for p in d.props:
 			t.ok(Catalogue.has_model(str(p.asset)), "%s: prop %s is in the catalogue" % [name, p.get("id", "?")])
 			t.ok(ResourceLoader.exists(Catalogue.path(str(p.asset))), "%s: prop %s imports" % [name, p.get("id", "?")])
+		var ce_row: Dictionary = (ce.get("crafts", {}) as Dictionary).get(name, {}) if ce is Dictionary else {}
+		t.ok(not ce_row.is_empty(), "%s: the contact evidence has a row" % name)
+		if not ce_row.is_empty():
+			t.eq(str(ce_row.get("skin", "")), str(d.skin), "%s: the evidence names the used skin" % name)
+			var cycle_clips: Array = []
+			for e in d.block.cycle:
+				cycle_clips.append(str(e[0]))
+			t.ok(cycle_clips.has(str(ce_row.get("clip", ""))), "%s: the evidence clip is in the card cycle" % name)
 	# the woodworking card shows the imported iron axe, not the Bronze Age one
 	var wood = Schema.load_json(DIR + "woodworking.json")
 	var axe := ""

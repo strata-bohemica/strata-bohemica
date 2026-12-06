@@ -260,6 +260,25 @@ func _initialize() -> void:
 	t.eq(sun.light_energy, 0.0, "no sun at night whatever the weather")
 	wv.apply(FOGGY, base)
 	t.ok(env.fog_enabled and env.fog_density > 0.012 and env.fog_light_color.is_equal_approx(env.background_color), "mist: dense fog in the sky's colour")
+	# SB-016: in the cold the same precipitation is snow, and the view draws soft flakes
+	var snowy := 0.0
+	for k in 2000:
+		var x := float(k) * 13.7
+		if float(Weather.weather(x, 0.0).snow) > 0.7:
+			snowy = x
+			break
+	t.ok(snowy > 0.0, "a snowy time exists in the cold")
+	wv.season = 0.0
+	wv.apply(snowy, base, Vector3(0, 20, 60))
+	t.ok(wv.snow.visible and float(wv.snow_material.get_shader_parameter("amount")) > 0.7, "snow: the flakes are shown (amount %.2f)" % float(wv.snow_material.get_shader_parameter("amount")))
+	t.eq((wv.snow.mesh as ArrayMesh).surface_get_array_len(0), 4 * WeatherView.SNOW_FLAKES.high, "high quality: %d flakes" % WeatherView.SNOW_FLAKES.high)
+	var sd0: Vector3 = WeatherView.snow_drift(snowy, WeatherView.RAIN_BOX)
+	var sd1: Vector3 = WeatherView.snow_drift(snowy + 0.2, WeatherView.RAIN_BOX)
+	var sdd := sd1 - sd0
+	t.ok(sdd.y < 0.0 and Vector3(sdd.x, 0.0, sdd.z).dot(Weather.WIND_DIR) > 0.0, "snow falls and drifts with the wind (%s)" % sdd)
+	wv.season = 1.0
+	wv.apply(CLEAR, base)
+	t.ok(not wv.snow.visible, "clear weather hides the snow")
 
 	# scrubbing back and forth: the view shows the same for the same t, whatever came before
 	wv.apply(RAINY, base, Vector3(0, 20, 60))

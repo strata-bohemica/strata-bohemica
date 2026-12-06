@@ -7,10 +7,13 @@ extends SceneTree
 ## byte-identical. Every number is in checks/museum_village/slav_contacts.json; the suite fails when one moves.
 ##
 ## It is deliberately not a renderer test: it reads the imported meshes and the skeleton's posed bones, so it runs
-## headless. The measurement method is in the evidence file's `method` block.
+## headless. The measurement method is in the evidence file's `method` block. The corner oven is measured where the
+## scene now places it: as a prop of hs-01's craft, on the house's oven_corner anchor with the +24 mm lift.
 const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
+const HomesteadView = preload("res://museum/view/homestead_view.gd")
+const CraftProps = preload("res://museum/core/craft_props.gd")
 const CONTACTS := "res://checks/museum_village/slav_contacts.json"
 const HOMESTEADS := "res://museum/data/homesteads/early_slavic/"
 const CRAFTS := "res://museum/data/crafts/early_slavic/"
@@ -208,6 +211,65 @@ static func garment_penetration(mi: MeshInstance3D, skel: Skeleton3D) -> Diction
 			deep = maxf(deep, best)
 	return {"vertices": checked, "inside": inside, "deepest_mm": deep * 1000.0}
 
+## The triangles of the named nodes of a model, in the model's frame.
+static func triangles_of(root: Node3D, names: Array) -> Array:
+	var tris: Array = []
+	for name_ in names:
+		var node := root.find_child(str(name_), true, false)
+		if node == null:
+			continue
+		var parts: Array = []
+		if node is MeshInstance3D:
+			parts.append(node)
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			parts.append(mi)
+		for mi in parts:
+			var arr := (mi.mesh as ArrayMesh).surface_get_arrays(0)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+			for i in range(0, idx.size(), 3):
+				tris.append([(mi as Node3D).transform * v[idx[i]], (mi as Node3D).transform * v[idx[i + 1]], (mi as Node3D).transform * v[idx[i + 2]]])
+	return tris
+
+## The lowest surface above `y0` at (x, z) in the given triangles, or INF (a point under the open sky).
+static func surface_above(tris: Array, x: float, z: float, y0: float) -> float:
+	var best := INF
+	for t in tris:
+		var a: Vector3 = t[0]
+		var b: Vector3 = t[1]
+		var c: Vector3 = t[2]
+		var d := (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z)
+		if absf(d) < 1e-9:
+			continue
+		var l1 := ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / d
+		var l2 := ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / d
+		var l3 := 1.0 - l1 - l2
+		if l1 < -1e-6 or l2 < -1e-6 or l3 < -1e-6:
+			continue
+		var y := l1 * a.y + l2 * b.y + l3 * c.y
+		if y > y0:
+			best = minf(best, y)
+	return best
+
+## The vertices of the named nodes of a model, in the model's frame.
+static func vertices_of(root: Node3D, names: Array) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for name_ in names:
+		var node := root.find_child(str(name_), true, false)
+		if node == null:
+			continue
+		var parts: Array = []
+		if node is MeshInstance3D:
+			parts.append(node)
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			parts.append(mi)
+		for mi in parts:
+			var arr := (mi.mesh as ArrayMesh).surface_get_arrays(0)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			for p in v:
+				out.append((mi as Node3D).transform * p)
+	return out
+
 ## A number in the evidence file, compared with the measured one.
 func _near(t, measured: float, recorded: Variant, what: String) -> void:
 	var want := float(recorded)
@@ -266,51 +328,114 @@ func _bodies(t, ev: Dictionary) -> void:
 		var digest := FileAccess.get_sha256("res://assets/" + file)
 		t.eq(digest, str(recorded[ref]), "%s: the body is byte-identical to the recorded one" % ref)
 
-## The corner oven against the house: how much room the model has when it is placed the way its craft places it.
+## The corner oven against the house, where the scene places it: the craft data puts the model on the house's
+## oven_corner anchor with a lift, so the pass reads that placement instead of inventing one.
 func _oven(t, defects: Dictionary) -> void:
 	var d: Dictionary = defects.get("oven-corner", {})
 	t.ok(not d.is_empty(), "the evidence records the oven defect")
 	if d.is_empty():
 		return
 	var m: Dictionary = d.get("measurement", {})
-	var house_ref := str(d.get("house", ""))
-	var house := Catalogue.instantiate(house_ref)
+	var craft = Schema.load_json("res://museum/data/crafts/early_slavic/grinding.json")
+	t.ok(craft is Dictionary, "the miller's craft reads (the oven is one of its props)")
+	if not craft is Dictionary:
+		return
+	var prop := {}
+	for p in craft.get("props", []):
+		if str(p.get("id", "")) == "oven":
+			prop = p
+	t.ok(not prop.is_empty(), "the craft carries the oven prop")
+	if prop.is_empty():
+		return
+	var place: Dictionary = prop.get("place", {})
+	t.eq(str(place.get("anchor", "")), "oven_corner", "the oven is placed on the house's oven_corner anchor")
+	var offset: Array = place.get("offset_m", [0.0, 0.0, 0.0])
+	t.eq(offset.size(), 3, "the placement carries a three-number offset_m")
+	var house := Catalogue.instantiate(str(d.get("house", "")))
 	root.add_child(house)
 	await process_frame
-	var oven := Catalogue.instantiate(str(d.get("asset", OVEN)))
+	var oven := Catalogue.instantiate(str(prop.get("asset", OVEN)))
 	root.add_child(oven)
 	await process_frame
-	var floor_box := box_of(house, ["Floor"])
-	var rafter_box := box_of(house, ["Rafters"])
-	var house_box := box_of(house, ["Floor", "Bench", "PitWalls_planks", "Sills", "Rafters", "Posts_corner"])
-	var oven_box := box_of(oven, ["Slabs", "Clay", "Vault", "Lintel", "Firebox_floor"])
-	var kneel := oven.find_child("kneel_spot", true, false) as Node3D
-	var corner := house.find_child("oven_corner", true, false) as Node3D
-	t.ok(kneel != null and corner != null, "the oven carries kneel_spot and the house carries oven_corner")
-	t.ok(oven_box.size.length() > 1.0 and house_box.size.length() > 1.0, "control: both boxes have geometry (%s, %s)" % [oven_box.size, house_box.size])
-	if kneel == null or corner == null or oven_box.size.length() < 1.0:
+	var anchor := house.find_child(str(place.get("anchor", "oven_corner")), true, false) as Node3D
+	t.ok(anchor != null, "the house carries the oven_corner anchor")
+	if anchor == null:
 		house.free()
 		oven.free()
 		return
-	oven.global_transform = corner.global_transform * kneel.global_transform.affine_inverse()
-	var placed := AABB(oven.global_transform * oven_box.position, oven_box.size)
-	var floor_mm := (placed.position.y - floor_box.end.y) * 1000.0
-	var ceiling_mm := (rafter_box.position.y - placed.end.y) * 1000.0
-	var wall_z_mm := minf(placed.position.z - house_box.position.z, house_box.end.z - placed.end.z) * 1000.0
-	var wall_x_mm := minf(placed.position.x - house_box.position.x, house_box.end.x - placed.end.x) * 1000.0
-	_near(t, floor_mm, m.get("floor_mm", 0.0), "oven: the slabs against the pit floor (negative is into it)")
-	_near(t, ceiling_mm, m.get("ceiling_mm", 0.0), "oven: the top against the rafters")
-	_near(t, wall_z_mm, m.get("wall_z_mm", 0.0), "oven: the nearer side wall (z)")
-	_near(t, wall_x_mm, m.get("wall_x_mm", 0.0), "oven: the far wall (x)")
-	t.ok(floor_mm < 0.0, "the measured placement sinks the oven into the floor: %.2f mm" % floor_mm)
-	# the adapter the evidence records lifts the model out of the floor
-	var adapter: Dictionary = m.get("adapter", {})
-	var lift_mm := float(adapter.get("lift_m", 0.0)) * 1000.0
-	_near(t, floor_mm + lift_mm, adapter.get("floor_after_mm", 0.0), "oven: the recorded lift clears the floor")
-	t.ok(floor_mm + lift_mm >= 0.0, "with the recorded lift the oven stands on the pit floor (%.2f mm)" % (floor_mm + lift_mm))
-	t.ok(ceiling_mm > 0.0 and wall_z_mm > 0.0, "and keeps its room at the ceiling and the nearer wall")
+	var in_house := Transform3D.IDENTITY
+	var walk: Node = anchor
+	while walk != house and walk != null:
+		in_house = (walk as Node3D).transform * in_house
+		walk = walk.get_parent()
+	oven.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(place.get("yaw_deg", 0.0)))), in_house.origin + _v3(offset))
+	var verts := vertices_of(oven, ["Slabs", "Clay", "Vault", "Lintel", "Firebox_floor"])
+	t.ok(verts.size() > 100, "control: the oven's own geometry is readable (%d vertices)" % verts.size())
+	if verts.size() < 100:
+		house.free()
+		oven.free()
+		return
+	var floor_box := box_of(house, ["Floor"])
+	var pit_box := box_of(house, ["PitWalls_planks"])
+	var roof := triangles_of(house, ["Rafters", "Roof", "Gables"])
+	var base_y := INF
+	var top_y := -INF
+	var min_x := INF
+	var min_z := INF
+	for p in verts:
+		var w: Vector3 = oven.transform * p
+		base_y = minf(base_y, w.y)
+		top_y = maxf(top_y, w.y)
+		min_x = minf(min_x, w.x)
+		min_z = minf(min_z, w.z)
+	var floor_mm := (base_y - floor_box.end.y) * 1000.0
+	var wall_x_mm := (min_x - pit_box.position.x) * 1000.0
+	var wall_z_mm := (min_z - pit_box.position.z) * 1000.0
+	var roof_mm := INF
+	var open := 0
+	for p in verts:
+		var w: Vector3 = oven.transform * p
+		var above := surface_above(roof, w.x, w.z, w.y)
+		if above == INF:
+			open += 1
+		else:
+			roof_mm = minf(roof_mm, (above - w.y) * 1000.0)
+	t.eq(open, 0, "every oven vertex stands under the roof")
+	_near(t, floor_mm, m.get("floor_mm", 0.0), "oven: the slabs against the pit floor")
+	_near(t, roof_mm, m.get("roof_mm", 0.0), "oven: the top against the roof above it")
+	_near(t, wall_x_mm, m.get("wall_x_mm", 0.0), "oven: the corner against the pit wall (x)")
+	_near(t, wall_z_mm, m.get("wall_z_mm", 0.0), "oven: the corner against the pit wall (z)")
+	t.ok(floor_mm >= 0.0, "the oven stands on the pit floor, not in it (%.2f mm)" % floor_mm)
+	t.ok(roof_mm > 100.0, "and has room under the roof (%.1f mm)" % roof_mm)
+	t.ok(wall_x_mm > 0.0 and wall_z_mm > 0.0, "and does not cross the pit walls (%.1f / %.1f mm)" % [wall_x_mm, wall_z_mm])
+	# the lift in the data is what keeps it out of the floor: without it the slabs sink 23.55 mm
+	var sunk := (base_y - float(offset[1]) - floor_box.end.y) * 1000.0
+	t.ok(sunk < 0.0, "control: without the recorded lift the oven would sink %.2f mm into the floor" % sunk)
+	# and the scene really builds it: the homestead view of hs-01 carries the oven prop at the same place
+	var homestead = Schema.load_json("res://museum/data/homesteads/early_slavic/hs-01.json")
+	t.ok(homestead is Dictionary, "hs-01 reads")
+	if homestead is Dictionary:
+		var view := HomesteadView.new()
+		root.add_child(view)
+		await process_frame
+		view.build(homestead, craft, func(_x: float, _z: float) -> float: return 0.0)
+		await process_frame
+		t.ok(view.props.has("oven"), "the built homestead view carries the oven prop")
+		if view.props.has("oven"):
+			var node: Node3D = view.props["oven"].nodes[0]
+			var want: Vector3 = in_house.origin + _v3(offset)
+			t.ok(node.position.distance_to(want) < 1e-4,
+				"the oven stands on the house's oven_corner anchor plus the measured lift (%s vs %s)" % [node.position, want])
+			var state := CraftProps.state(craft, "grind_rotary_kneel_floor", 0.0, true)
+			t.eq(str(state.get("oven", {}).get("mode", "")), "static",
+				"the oven is static scenery while the miller grinds, so it is on show all day")
+		view.free()
 	house.free()
 	oven.free()
+
+## A three-number array as a Vector3.
+static func _v3(a: Array) -> Vector3:
+	return Vector3(float(a[0]), float(a[1]), float(a[2]))
 
 ## The interior bench dressing against the house bench: it is authored in house coordinates, so it has to sit on the
 ## bench without floating and without cutting into the floor.
@@ -423,17 +548,24 @@ func _exclusions(t, ev: Dictionary, defects: Dictionary) -> void:
 		t.ok(str(d.get("status", "")) in ["measured", "excluded"], "'%s' is measured or excluded (%s)" % [id, d.get("status")])
 		t.ok(str(d.get("reason", "")).strip_edges() != "", "'%s' gives its reason" % id)
 	# the excluded ones are out of the assembled scene for a reason the data still shows
-	var groups := {"oven-corner": "SLAV-OVEN-001/", "interior-bench": "SLAV-INTERIOR-001/", "sheath-hold": "SLAV-IRONKIT-001/", "build-pole": "SLAV-BUILD-001/"}
+	var groups := {"interior-bench": "SLAV-INTERIOR-001/", "sheath-hold": "SLAV-IRONKIT-001/", "build-pole": "SLAV-BUILD-001/"}
 	for id in groups:
 		var used := []
 		for model in now.models:
 			if str(model).begins_with(str(groups[id])):
 				used.append(model)
 		t.eq(used, [], "'%s': no model of %s is in the assembled v1 scene" % [id, groups[id]])
-	# the knife's adapter is not even available to the museum's data: the import drops the studio's person_attachment
-	for body in ["SLAV-PERSON-001/person_slav_a", "SLAV-POTTERY-002/person_potting"]:
-		t.ok(not Catalogue.model(body).has("person_attachment"),
-			"%s: the imported catalogue carries no person_attachment (so no sheath adapter can be applied yet)" % body)
+	# The sheath_hold adapter now reaches the catalogue (tools/sync_assets.py carries the studio's adapters), so a
+	# craft *can* place the knife through it; none does yet, which is why the defect still has no v1 contact.
+	var adapter := Catalogue.attachment("SLAV-IRONKIT-001/knife_convex", "belt")
+	t.ok(not adapter.is_empty(), "the catalogue carries the sheath_hold adapter (the measured transform, not a copy in the data)")
+	if not adapter.is_empty():
+		t.eq(str(adapter.parent_node), "belt_side_R", "the adapter hangs on the belt node of the SLAV person")
+	var knife_placed := false
+	for model in now.models:
+		if str(model).begins_with("SLAV-IRONKIT-001/"):
+			knife_placed = true
+	t.ok(not knife_placed, "no v1 craft places the knife, so the sheath has no contact in the assembled scene")
 	# the pole clips are not in any v1 block, so the BUILD interpenetration cannot show
 	for clip in ["post_raise_a", "post_raise_b", "post_ram_b", "basket_carry_walk", "basket_lift", "basket_tip", "tamp"]:
 		t.ok(not now.clips.has(clip), "the pole clip '%s' is not in the v1 inventory" % clip)

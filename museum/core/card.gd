@@ -13,15 +13,30 @@ const FIGURE_KEYS := ["image", "caption", "alt", "source"]     # each a {cs, en}
 
 static func build(craft: Dictionary, homestead: Dictionary, lang: String, phase: String = "") -> Dictionary:
 	var card: Dictionary = craft.card
+	var now := I18n.tr_("phase.%s" % phase, lang) if phase != "" else ""
+	var season := _season_text(craft, lang)
+	if season != "":
+		now += (" · " if now != "" else "") + season
 	return {
 		"title": I18n.pick(homestead.name, lang),
 		"craft": I18n.pick(craft.name, lang),
 		"status": str(card.status),
 		"status_label": I18n.tr_("ui.status.%s" % card.status, lang),
-		"now": I18n.tr_("phase.%s" % phase, lang) if phase != "" else "",
+		"now": now,
 		"sections": _sections(card, lang),
 		"footer": I18n.tr_("ui.provisional", lang),
 		"detail": I18n.pick(card.detail.button, lang) if card.has("detail") else ""}
+
+## The craft's season (SB-016) as one line: "spring (R)" or "year-round".
+static func _season_text(craft: Dictionary, lang: String) -> String:
+	if craft.has("season"):
+		var names: Array[String] = []
+		for s in craft.season.get("seasons", []):
+			names.append(I18n.tr_("season.%s" % s, lang))
+		return "%s (%s)" % [", ".join(names), str(craft.season.get("class", ""))]
+	if bool(craft.get("year_round", false)):
+		return I18n.tr_("ui.year_round", lang)
+	return ""
 
 ## The card of one exhibited object (a find shown on its own, not a craft at a homestead).
 ##   exhibit: {id, name: {cs, en}, kind: {cs, en}, card: {status, evidence, reconstruction, unknown, sources, figures, detail}}

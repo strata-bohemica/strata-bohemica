@@ -143,16 +143,72 @@
    "alpha_modes": [
     "OPAQUE"
    ],
-   "anchors": [
-    "coulter_tip",
-    "forecarriage_center",
-    "handle_L",
-    "handle_R",
-    "hitch",
-    "label_anchor",
-    "share_tip",
-    "staff_hang"
-   ],
+   "anchors": {
+    "coulter_tip": {
+     "translation": [
+      0.01,
+      -0.01,
+      0.11
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "forecarriage_center": {
+     "translation": [
+      0.0,
+      0.275,
+      1.3
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "handle_L": {
+     "translation": [
+      0.2545,
+      0.9135,
+      -1.405
+     ],
+     "yaw_deg_about_plusY": 180.0
+    },
+    "handle_R": {
+     "translation": [
+      -0.2545,
+      0.9135,
+      -1.405
+     ],
+     "yaw_deg_about_plusY": -180.0
+    },
+    "hitch": {
+     "translation": [
+      0.0,
+      0.3,
+      1.72
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      1.35,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "share_tip": {
+     "translation": [
+      0.0,
+      -0.012,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "staff_hang": {
+     "translation": [
+      -0.335,
+      0.66,
+      -1.11
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
    "required_nodes_missing": [],
    "required_anchors_missing": []
   },
@@ -310,14 +366,56 @@
    "alpha_modes": [
     "OPAQUE"
    ],
-   "anchors": [
-    "draught_ring",
-    "label_anchor",
-    "team_root",
-    "yoke_center",
-    "yoke_seat_L",
-    "yoke_seat_R"
-   ],
+   "anchors": {
+    "draught_ring": {
+     "translation": [
+      0.0,
+      1.017435,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "label_anchor": {
+     "translation": [
+      0.0,
+      1.6,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "team_root": {
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "yoke_center": {
+     "translation": [
+      0.0,
+      1.125431,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "yoke_seat_L": {
+     "translation": [
+      0.52,
+      1.103426,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "yoke_seat_R": {
+     "translation": [
+      -0.52,
+      1.103426,
+      0.6
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
    "required_nodes_missing": [],
    "required_anchors_missing": []
   },
@@ -915,20 +1013,104 @@
    "alpha_modes": [
     "OPAQUE"
    ],
-   "anchors": [
-    "belt_front",
-    "belt_side.L",
-    "belt_side.R",
-    "carry_anchor",
-    "goad_hold",
-    "goad_tip",
-    "handle_hold_L",
-    "handle_hold_R",
-    "head_wear",
-    "shoulder_cape",
-    "staff_tip",
-    "waist_tuck"
-   ],
+   "anchors": {
+    "belt_front": {
+     "translation": [
+      0.0,
+      0.998,
+      0.126
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "belt_side.L": {
+     "translation": [
+      0.164,
+      0.998,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "belt_side.R": {
+     "translation": [
+      -0.164,
+      0.998,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "carry_anchor": {
+     "translation": [
+      -0.008899,
+      0.948357,
+      0.027894
+     ],
+     "yaw_deg_about_plusY": 179.5731
+    },
+    "goad_hold": {
+     "translation": [
+      -0.244007,
+      0.771763,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -17.36
+    },
+    "goad_tip": {
+     "translation": [
+      -0.244007,
+      0.771763,
+      1.15
+     ],
+     "yaw_deg_about_plusY": -17.36
+    },
+    "handle_hold_L": {
+     "translation": [
+      0.187251,
+      0.77394,
+      0.0
+     ],
+     "yaw_deg_about_plusY": -90.0
+    },
+    "handle_hold_R": {
+     "translation": [
+      -0.187251,
+      0.77394,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 90.0
+    },
+    "head_wear": {
+     "translation": [
+      0.0,
+      1.7,
+      -0.004
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "shoulder_cape": {
+     "translation": [
+      0.0,
+      1.44,
+      0.0
+     ],
+     "yaw_deg_about_plusY": 0.0
+    },
+    "staff_tip": {
+     "translation": [
+      -0.243023,
+      0.771589,
+      0.92
+     ],
+     "yaw_deg_about_plusY": -44.7183
+    },
+    "waist_tuck": {
+     "translation": [
+      0.0,
+      0.986,
+      0.126
+     ],
+     "yaw_deg_about_plusY": 0.0
+    }
+   },
    "required_nodes_missing": [],
    "required_anchors_missing": [],
    "triangle_budget_source": "README character rules (2 500 tris)",

@@ -8,14 +8,23 @@ const STRATA := [   # [bottom y, colour] from the base upwards; the top band run
 	[-4.0, Color("#3b2f27")], [-3.0, Color("#8a6a2f")], [-2.4, Color("#4f7a6b")], [-2.2, Color("#a5532f")], [-0.8, Color("#6b5238")], [0.5, Color("#8a6b4b")]]
 
 const FurrowField = preload("res://museum/core/furrow_field.gd")
+const Season = preload("res://museum/core/season.gd")
 
 var terrain
 var village: Dictionary
 var radius := 70.0
+var season_id := "summer"
+var year_phase := Season.SUMMER_PHASE
+var snow := 0.0
 var _stream_pts: Array[Vector2] = []
 var _field_polys: Array[PackedVector2Array] = []
 var _field_boxes: Array[Rect2] = []
 var _yards: Array[Vector2] = []
+var _ground_inst: MeshInstance3D
+var _furrow_insts: Array[MeshInstance3D] = []
+var _path_insts: Array[MeshInstance3D] = []
+var _water_inst: MeshInstance3D
+var _field_key := ""
 
 func build(p_terrain, p_village: Dictionary) -> void:
 	terrain = p_terrain
@@ -35,19 +44,42 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	for h in village.houses:
 		var th := deg_to_rad(float(h.yaw_deg))
 		_yards.append(Vector2(h.pos[0] + sin(th) * 6.0, h.pos[1] + cos(th) * 6.0))
-	_add_surface(_ground_mesh(), true)
+	_ground_inst = _add_surface(_ground_mesh(year_phase, snow), true)
 	_add_surface(_skirt_mesh(), false)
 	_add_furrows()
 	for path in village.paths:
 		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
 		var points: Array = path.points if path is Dictionary else path
-		_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true)
+		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true))
 	var water := []
 	for p in village.stream.points:
 		water.append(p)
-	_add_surface(_ribbon_mesh(water, float(village.stream.width_m), Color(0.28, 0.5, 0.45), 0.7, 0.85, 0.14), false, true)
+	_water_inst = _add_surface(_ribbon_mesh(water, float(village.stream.width_m), Color(0.28, 0.5, 0.45), 0.7, 0.85, 0.14), false, true)
 
-func _add_surface(mesh: ArrayMesh, shadows: bool, transparent: bool = false) -> void:
+## Apply a season to the ground and the fields: the mesh colours are rebuilt (the geometry is unchanged), so the same
+## scene shows spring, summer, autumn and winter. Fields carry their state's colour; snow whitens the ground in winter.
+func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> void:
+	# Rebuild only when the visible state changes: the season, a field's state, or a step of snow. The annual phase
+	# moves every frame, but the ground looks the same until one of these changes.
+	var states := ""
+	for k in range(_field_polys.size()):
+		states += Season.field_state_at_phase(p_year_phase, k) + ","
+	var snow_step := roundf(clampf(p_snow, 0.0, 1.0) * 20.0) / 20.0
+	var key := p_season_id + "|" + states
+	if key == _field_key and absf(snow_step - snow) < 1e-6:
+		return
+	_field_key = key
+	season_id = p_season_id
+	year_phase = p_year_phase
+	snow = snow_step
+	if _ground_inst != null:
+		_ground_inst.mesh = _ground_mesh(year_phase, snow)
+	for k in range(_furrow_insts.size()):
+		_furrow_insts[k].mesh = _field_patch(k, year_phase, snow)
+	for inst in _path_insts:
+		inst.visible = snow < 0.5                 # the snow covers the paths
+
+func _add_surface(mesh: ArrayMesh, shadows: bool, transparent: bool = false) -> MeshInstance3D:
 	var inst := MeshInstance3D.new()
 	inst.mesh = mesh
 	var mat := StandardMaterial3D.new()
@@ -59,6 +91,7 @@ func _add_surface(mesh: ArrayMesh, shadows: bool, transparent: bool = false) -> 
 	inst.material_override = mat
 	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(inst)
+	return inst
 
 ## Triangle with the winding Godot treats as front-facing when its normal should point along `want`.
 func _tri(idx: PackedInt32Array, verts: PackedVector3Array, a: int, b: int, c: int, want: Vector3) -> void:
@@ -68,12 +101,13 @@ func _tri(idx: PackedInt32Array, verts: PackedVector3Array, a: int, b: int, c: i
 	else:
 		idx.append_array([a, b, c])
 
-func _ground_color(x: float, z: float, h: float, n: Vector3) -> Color:
+func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String = "summer", p_year_phase: float = Season.SUMMER_PHASE, p_snow: float = 0.0) -> Color:
 	var dry := Color("#7a6c47")
-	var grass := Color("#626c3d")
+	var grass := Season.grass_color(p_season_id)
 	var earth := Color("#6b5236")
 	var c := grass.lerp(dry, smoothstep(1.5, 9.0, h))
 	c = c.lerp(earth, clampf((1.0 - n.y) * 7.0, 0.0, 0.85))
+	c = c.lerp(grass, 0.30)                         # the season shows even on the dry slopes
 	var wobble := 0.035 * sin(x * 0.17 + 1.7) * cos(z * 0.13) + 0.02 * sin(x * 0.41 + z * 0.37)
 	c = c.lightened(wobble) if wobble > 0.0 else c.darkened(-wobble)
 	var p := Vector2(x, z)
@@ -81,7 +115,8 @@ func _ground_color(x: float, z: float, h: float, n: Vector3) -> Color:
 		if not _field_boxes[k].has_point(p):
 			continue
 		var signed := _field_signed(k, p)
-		c = c.lerp(Color("#a8935a"), 0.55 * smoothstep(-1.5, 1.5, signed))
+		var state := Season.field_state_at_phase(p_year_phase, k)
+		c = c.lerp(Season.field_color(state), 0.70 * smoothstep(-1.5, 1.5, signed))
 	var d2 := INF
 	for y in _yards:
 		d2 = minf(d2, p.distance_squared_to(y))
@@ -93,6 +128,8 @@ func _ground_color(x: float, z: float, h: float, n: Vector3) -> Color:
 		sd = minf(sd, p.distance_squared_to(q))
 	if sd < 196.0:
 		c = c.lerp(Color("#5e9c8a"), 0.22 * (1.0 - smoothstep(25.0, 196.0, sd)))
+	if p_snow > 0.0:
+		c = c.lerp(Color("#eef3f8"), 0.90 * clampf(p_snow, 0.0, 1.0))
 	return c
 
 ## Distance from p to the border of field k: positive inside, negative outside.
@@ -126,15 +163,16 @@ func _add_furrows() -> void:
 			mat.set_shader_parameter(key, info[key])
 		mat.set_shader_parameter("clod", Vector2(float(f.clods.cover) / 0.283, float(f.clods.size_m)))   # a bump covers about 0.28 of its cell's candidate share
 		var inst := MeshInstance3D.new()
-		inst.mesh = _field_patch(k)
+		inst.mesh = _field_patch(k, year_phase, snow)
 		inst.material_override = mat
 		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(inst)
+		_furrow_insts.append(inst)
 
 const FURROW_CELL := 1.0
 const FURROW_LIFT := 0.05
 
-func _field_patch(k: int) -> ArrayMesh:
+func _field_patch(k: int, p_year_phase: float = Season.SUMMER_PHASE, p_snow: float = 0.0) -> ArrayMesh:
 	var box := _field_boxes[k]
 	var nx := int(ceil(box.size.x / FURROW_CELL)) + 1
 	var nz := int(ceil(box.size.y / FURROW_CELL)) + 1
@@ -150,7 +188,7 @@ func _field_patch(k: int) -> ArrayMesh:
 			verts.append(Vector3(p.x, h + FURROW_LIFT, p.y))
 			norms.append(n)
 			# rgb = the ground's own colour here, so a field looks as before where the pattern has faded; alpha = field mask
-			var g := _ground_color(p.x, p.y, h, n)
+			var g := _ground_color(p.x, p.y, h, n, season_id, p_year_phase, p_snow)
 			cols.append(Color(g.r, g.g, g.b, smoothstep(-0.5, 1.5, _field_signed(k, p))))
 	var stride := nx + 1
 	for j in range(nz):
@@ -165,7 +203,7 @@ func _field_patch(k: int) -> ArrayMesh:
 			_tri(idx, verts, b, c, d, Vector3.UP)
 	return _mesh(verts, norms, cols, idx)
 
-func _ground_mesh() -> ArrayMesh:
+func _ground_mesh(p_year_phase: float = Season.SUMMER_PHASE, p_snow: float = 0.0) -> ArrayMesh:
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
@@ -180,7 +218,7 @@ func _ground_mesh() -> ArrayMesh:
 			var n: Vector3 = terrain.normal_at(x, z)
 			verts.append(Vector3(x, h, z))
 			norms.append(n)
-			cols.append(_ground_color(x, z, h, n))
+			cols.append(_ground_color(x, z, h, n, season_id, p_year_phase, p_snow))
 	var stride := SEGMENTS + 1
 	for i in range(RINGS):
 		for j in range(SEGMENTS):

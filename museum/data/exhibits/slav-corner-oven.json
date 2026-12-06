@@ -1,70 +1,13 @@
 {
-  "id": "oven",
-  "schema": 2,
+  "id": "slav-corner-oven",
   "name": {
-    "cs": "Pec a otopné zařízení",
-    "en": "The oven and heating"
+    "cs": "Rohová pec a otopné zařízení",
+    "en": "The corner oven and heating"
   },
-  "skin": "SLAV-OVEN-001/person_oven",
-  "block": {
-    "enter": "oven_kneel_enter",
-    "cycle": [
-      [
-        "oven_stoke_kneel",
-        null
-      ],
-      [
-        "oven_sweep_out",
-        null
-      ],
-      [
-        "oven_blow",
-        null
-      ]
-    ],
-    "exit": "oven_kneel_exit"
+  "kind": {
+    "cs": "Nálezová karta: otopné zařízení",
+    "en": "Find card: heating device"
   },
-  "props": [
-    {
-      "id": "oven",
-      "asset": "SLAV-OVEN-001/oven_stone_nw",
-      "place": {
-        "station": "kneel_spot"
-      }
-    },
-    {
-      "id": "fire",
-      "asset": "SLAV-OVEN-001/oven_fire_states",
-      "place": {
-        "on": "prop:oven",
-        "node": "firebox_center"
-      }
-    },
-    {
-      "id": "rack",
-      "asset": "SLAV-OVEN-001/drying_rack",
-      "place": {
-        "on": "prop:oven",
-        "node": "rack_center"
-      }
-    },
-    {
-      "id": "fuel",
-      "asset": "SLAV-HAMLET-001/woodpile_oven",
-      "place": {
-        "on": "prop:oven",
-        "node": "fuel_spot"
-      }
-    },
-    {
-      "id": "sunk_pot",
-      "asset": "SLAV-POTTERY-001/pot_sunk_floor",
-      "place": {
-        "on": "prop:oven",
-        "node": "sunk_pot"
-      }
-    }
-  ],
   "card": {
     "status": "R",
     "evidence": [

@@ -117,6 +117,24 @@ static func validate_craft(d: Dictionary) -> PackedStringArray:
 				errors.append("%s: card.unknown entries need both cs and en" % where)
 	if d.card.has("status") and not (str(d.card.status) in ["E", "R", "F"]):
 		errors.append("%s: card.status must be E, R or F" % where)
+	# SB-016: a craft is either year-round or assigned to seasons with an E/R/F label and a source.
+	if d.get("year_round", false) == true and d.has("season"):
+		errors.append("%s: a craft cannot be both year_round and seasonal" % where)
+	if d.has("season"):
+		if not (d.season is Dictionary):
+			errors.append("%s: season must be an object" % where)
+		else:
+			var seasons: Variant = d.season.get("seasons", [])
+			if not (seasons is Array) or (seasons as Array).is_empty():
+				errors.append("%s: season.seasons must be a non-empty list" % where)
+			else:
+				for s in seasons:
+					if not (str(s) in ["spring", "summer", "autumn", "winter"]):
+						errors.append("%s: unknown season '%s'" % [where, s])
+			if not (str(d.season.get("class", "")) in ["E", "R", "F"]):
+				errors.append("%s: season.class must be E, R or F" % where)
+			if str(d.season.get("source", "")).strip_edges() == "":
+				errors.append("%s: season.source must not be empty" % where)
 	return errors
 
 static func validate_homestead(d: Dictionary) -> PackedStringArray:

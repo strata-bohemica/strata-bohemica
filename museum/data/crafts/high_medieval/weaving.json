@@ -5,78 +5,29 @@
     "cs": "Tkaní",
     "en": "Weaving"
   },
-  "skin": "WEAVE-001/person_weaving",
+  "skin": "MED-LOOM-001/person_weave",
   "block": {
-    "enter": "weave_enter",
+    "enter": "weave_vertical_enter",
     "cycle": [
       [
-        "weave_pass",
-        null
-      ],
-      [
-        "weave_beat",
-        null
-      ],
-      [
-        "weave_shed_change",
-        null
-      ],
-      [
-        "weave_pass",
-        null
-      ],
-      [
-        "weave_beat",
-        null
-      ],
-      [
-        "weave_shed_change",
+        "weave_vertical",
         null
       ]
     ],
-    "exit": "weave_exit"
+    "exit": "weave_vertical_exit"
   },
   "props": [
     {
       "id": "loom",
-      "asset": "LOOM-001/loom_weaving_base_up",
+      "asset": "MED-LOOM-001/loom_vertical_twobeam",
       "place": {
-        "station": "weaver_origin"
+        "at": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
       }
-    },
-    {
-      "id": "bobbin",
-      "asset": "WEAVE-001/weft_bobbin",
-      "grip": "grip",
-      "held": [
-        {
-          "node": "bobbin_hold_L",
-          "clip": "weave_pass",
-          "to": 1.5
-        },
-        {
-          "node": "bobbin_hold_R",
-          "clip": "weave_pass",
-          "from": 1.5,
-          "to": 2.7
-        },
-        {
-          "node": "bobbin_hold_L",
-          "clip": "weave_pass",
-          "from": 2.7
-        }
-      ]
-    },
-    {
-      "id": "beater",
-      "asset": "WEAVE-001/sword_beater",
-      "grip": "grip",
-      "held": [
-        {
-          "node": "beater_hold",
-          "clip": "weave_beat"
-        }
-      ]
     }
   ],
   "card": {
@@ -105,8 +56,8 @@
       }
     ],
     "reconstruction": {
-      "cs": "Scéna ukazuje svislý stav jako výchozí (R); vodorovný stav je volitelná varianta. Tkaní útku a přirážení mečem jsou převzaty z rekonstrukce doby bronzové v tomto muzeu.",
-      "en": "The scene shows the vertical loom as the default (R); the horizontal loom is an optional variant. Passing the weft and beating it with a sword beater are taken from this museum's Bronze Age reconstruction."
+      "cs": "Scéna ukazuje svislý stav jako výchozí (R); vodorovný stav je volitelná varianta. Tkaní útku a přirážení jsou z importované sady MED-LOOM-001 (svislý dvounosný stav).",
+      "en": "The scene shows the vertical loom as the default (R); the horizontal loom is an optional variant. Passing the weft and beating it come from the imported MED-LOOM-001 set (the vertical two-beam loom)."
     },
     "unknown": [
       {

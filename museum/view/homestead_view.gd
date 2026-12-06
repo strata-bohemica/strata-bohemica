@@ -36,6 +36,7 @@ var motion := 1.0                   # liveliness of the fires (view/light_view.g
 var speed := 1.0                    # how fast the game runs (view/light_view.gd): fast flicker fades at x10/x40
 var home_id := 0                    # the house id: gives each fire its own flicker phase
 var day_length := 360.0
+var season := 1.0                   # 0 winter .. 1 summer (core/season.gd): the hearth follows the darker winter
 var _hearth_pos := Vector3.ZERO
 var workplace := Transform3D.IDENTITY
 var travels := false                # the worker moves while working (the plough): their transform follows the schedule
@@ -346,6 +347,19 @@ func _build_prop(def: Dictionary) -> void:
 		elif place.has("station"):
 			var n := root.find_child(str(place.station), true, false) as Node3D
 			root.transform = workplace * n.transform.affine_inverse()
+		elif place.has("anchor"):
+			# An anchor on the house model, not the work place: a prop that belongs to the house (the corner oven).
+			# The prop's own origin lands on the anchor, turned by yaw_deg and lifted by offset_m (an adapter the
+			# contact pass measured: the oven's slabs sit 23.55 mm below its origin).
+			var anchor_node := house.find_child(str(place.anchor), true, false) as Node3D
+			assert(anchor_node != null, "anchor %s not found on the house" % place.anchor)
+			var in_house := Transform3D.IDENTITY
+			var walk: Node = anchor_node
+			while walk != house and walk != null:
+				in_house = (walk as Node3D).transform * in_house
+				walk = walk.get_parent()
+			var offset := _v(place.get("offset_m", [0.0, 0.0, 0.0]))
+			root.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(place.get("yaw_deg", 0.0)))), in_house.origin + offset)
 		else:
 			var anchor := _anchor_transform(str(place.on), str(place.node))
 			if place.has("instances"):
@@ -378,7 +392,7 @@ func apply(state: Dictionary, night: float = 0.0, cutaway: bool = false, time: f
 	house.visible = not cutaway
 	# the house hearth (SB-017): fed in the evening and before work, smouldering at night; the doorway shows it
 	var hf := Lighting.fire(time, Lighting.phase_of(home_id, 9), motion, day_length, speed)
-	var h := Lighting.hearth(time, day_length) * float(hf.energy)
+	var h := Lighting.hearth(time, day_length, season) * float(hf.energy)
 	var hc := Lighting.fire_color(HEARTH_COLOR, float(hf.warmth))
 	glow.light_energy = DOOR_ENERGY * h
 	glow.light_color = Color("#FFB070").lerp(hc, 0.5)

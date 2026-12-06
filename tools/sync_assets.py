@@ -10,6 +10,7 @@ usage: tools/sync_assets.py FACTORY_RETURNS_DIR [--dry-run | --check-anchors] [-
 Reads museum/data/asset_manifest.json. For each "pack/ID" the newest revision is copied to assets/<ID>/<rev>/
 (models, asset.json, PROVENANCE.md, Godot .import files with paths rewritten); a manifest entry may list the models to copy. The generated assets.json holds,
 per model, the GLB path, animation names with durations and the anchors listed in the asset's own asset.json,
+per asset the adapters of its source/adapters.json (a prop's transform in a named parent node of a person),
 normalised by tools/anchors.py to translation + yaw_deg_about_plusY. Animation names end in _loop when the GLB does:
 Godot 4.5.1 trims that suffix on import, so the catalogue stores the trimmed name (godot_clip_name). Every anchor that is not converted (or only
 partly: attached to a bone, borrowed, guessed key, world position on an anchor with a parent, no heading) is logged as
@@ -92,6 +93,44 @@ def clip_lengths(j):
     return out
 
 
+def adapters_of(src_rev_dir):
+    """The asset's own preview/demo adapters (source/adapters.json), normalised for the catalogue.
+
+    An adapter is a transform of a prop in a named parent node of a person (the knife's sheath_hold under
+    belt_side_R): the GLBs are never modified, so a craft places the prop through it. Each entry keeps the
+    parent node's Godot name, the adapter node's name, its translation and its basis as three columns; an entry
+    with an axis pair instead of a basis gets one built from it (Y towards the tip, Z towards the edge).
+    """
+    path = os.path.join(src_rev_dir, 'source', 'adapters.json')
+    if not os.path.exists(path):
+        return {}
+    raw = json.load(open(path))
+    out = {}
+    for name, a in raw.items():
+        if not isinstance(a, dict) or not isinstance(a.get('translation'), list) or len(a['translation']) != 3:
+            continue
+        if not isinstance(a.get('node_name'), str) or not a.get('node_name'):
+            continue
+        parent = str(a.get('parent', '')).split(' ')[0].strip()
+        basis = a.get('basis_columns')
+        if not (isinstance(basis, list) and len(basis) == 3):
+            y = a.get('axis_y_towards_tip')
+            z = a.get('axis_z_towards_edge')
+            if not (isinstance(y, list) and isinstance(z, list) and len(y) == 3 and len(z) == 3):
+                continue
+            x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]]
+            n = sum(v * v for v in x) ** 0.5
+            if n == 0.0:
+                continue
+            x = [v / n for v in x]
+            y = [y[i] / (sum(v * v for v in y) ** 0.5) for i in range(3)]
+            basis = [x, y, z]
+        out[name] = dict(parent_node=parent.replace('.', '_'), node_name=a['node_name'],
+                         translation=[float(v) for v in a['translation']],
+                         basis_columns=[[float(v) for v in col] for col in basis])
+    return out
+
+
 def newest(d):
     revs = sorted(x for x in os.listdir(d) if re.fullmatch(r'r\d+', x))
     return revs[-1]
@@ -135,7 +174,10 @@ for entry in manifest['assets']:
                 j = glb_json(p)
                 models[f[:-4]] = dict(file='%s/%s/%s' % (aid, rev, r.replace(os.sep, '/')), animations=clip_lengths(j),
                                       anchors=anchors_by_stem.get(f[:-4], {}))
-    catalogue[aid] = dict(source=rel, rev=rev, models=models)
+    adapters = adapters_of(src_rev_dir)
+    catalogue[aid] = dict(source=rel, rev=rev, models=models, adapters=adapters) if adapters else dict(source=rel, rev=rev, models=models)
+    if adapters:
+        print('%-12s %s  %d adapter(s): %s' % (aid, rev, len(adapters), ', '.join(sorted(adapters))))
     print('%-12s %s  %2d models' % (aid, rev, len(models)))
 if ERRORS and not DRY and not ALLOW_ERRORS:
     sys.exit("%d anchors with neither position nor parent (see \"anchor error\" lines): museum/data/assets.json not written" % len(ERRORS))

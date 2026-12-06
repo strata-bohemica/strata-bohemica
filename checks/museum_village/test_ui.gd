@@ -9,6 +9,7 @@ const Schema = preload("res://museum/core/schema.gd")
 const CardPanel = preload("res://museum/ui/card_panel.gd")
 const DayClock = preload("res://museum/core/day_clock.gd")
 const TimeBar = preload("res://museum/ui/time_bar.gd")
+const Season = preload("res://museum/core/season.gd")
 
 func _wheel(button: int) -> InputEventMouseButton:
 	var e := InputEventMouseButton.new()
@@ -76,6 +77,8 @@ func _initialize() -> void:
 		var cs := Card.build(info.craft, info.homestead, "cs", "work")
 		var en := Card.build(info.craft, info.homestead, "en", "work")
 		t.ok(cs.title != en.title or cs.craft != en.craft, "hs-%02d: Czech and English differ" % id)
+		var season_line := "celoročně" if info.craft.get("year_round", false) else "(%s)" % info.craft.get("season", {}).get("class", "")
+		t.ok(cs.now.contains(season_line) and en.now.contains("year-round" if info.craft.get("year_round", false) else season_line), "hs-%02d: the card names when the craft happens (%s)" % [id, cs.now])
 		t.ok(Card.to_text(cs).contains(cs.sections[1].items[0]), "hs-%02d: the flat text holds the reconstruction" % id)
 	# every house is staffed since SB-058 (the potter); the card of a house not staffed yet still states its reason
 	t.eq(all.pending.keys().size(), 0, "no house waits for research any more")
@@ -462,6 +465,25 @@ func _initialize() -> void:
 	t.ok(wide_bar.sound_button.text == "Muted" and wide_bar.sound_button.icon == null and wide_bar.volume_slider.visible, "desktop keeps the worded button and the volume slider")
 	t.ok(not wide_bar.speed_cycle_button.visible and wide_bar.speed_buttons.all(func(b): return b.visible), "desktop keeps x1/x10/x40 and no cycling speed button")
 	wide_bar.free()
+
+	# SB-016: the season indicator, the day/year switch and the year slider
+	for phase in [0.0, 0.25, 0.5, 0.75]:
+		app.t = phase * Season.year_length(360.0)
+		app._refresh(0.0)
+		for lang in I18n.LANGS:
+			app.lang = lang
+			app._refresh(0.0)
+			var want := I18n.tr_("season.%s" % Season.season(app.t, 360.0), lang)
+			t.eq(app.time_bar.season_button.text, want, "%s: the time bar names the season (%s)" % [lang, want])
+	app.time_bar.span = "year"
+	app.time_bar.dragging = true
+	app.time_bar.slider.value = 0.25
+	app._refresh(0.0)
+	t.ok(absf(Season.phase(app.t, 360.0) - 0.25) < 1e-9 and app.season_id == "summer", "the year slider scrubs the year (%.3f, %s)" % [Season.phase(app.t, 360.0), app.season_id])
+	app.time_bar.dragging = false
+	app.time_bar.span = "day"
+	app.lang = "cs"
+	app._refresh(0.0)
 
 	# time controls
 	app.select(0)
