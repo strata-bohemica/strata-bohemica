@@ -29,9 +29,9 @@ var day_length := 360.0
 var _players: Dictionary = {}          # source index -> AudioStreamPlayer3D (loop sources)
 var _animal_players: Dictionary = {}   # animal index -> AudioStreamPlayer3D
 var _animal_calls: Array = []          # [{"source", "end"}] calls still sounding (for the shared budget)
-var _streams: Dictionary = {}          # "stream"/"fire" -> AudioStreamWAV when rendered
+var _streams: Dictionary = {}          # "stream"/"fire" -> Array[AudioStreamWAV], one variant per player slot
 var _call_streams: Dictionary = {}     # "animal index/species" -> its call, made once
-var _jobs: Dictionary = {}             # "stream"/"fire" -> AmbientSynth while rendering
+var _jobs: Dictionary = {}             # "kind#variant" -> AmbientSynth while rendering
 var _job_order: Array = []
 var _active: Array[int] = []
 var _last_t := NAN
@@ -59,50 +59,57 @@ func build(world: Dictionary, p_village) -> void:
 	for i in animals.size():
 		_make_animal_player(i)
 	# The stream is the continuous bed; the hearths follow it so a close fire is never left without its crackle.
-	_start_job("stream")
-	_start_job("fire")
+	# One variant per possible player slot: two sources never play the same loop content at the same time.
+	var variants := maxi(int(cfg.get("max_players", 6)), 1)
+	for kind in ["stream", "fire"]:
+		for v in variants:
+			_start_job(kind, v)
 
 ## Tests and the first frames: make both loops now instead of a little each frame.
 func finish_rendering() -> void:
-	for kind in _job_order.duplicate():
-		var job: Variant = _jobs.get(kind)
+	for key in _job_order.duplicate():
+		var job: Variant = _jobs.get(key)
 		if job != null:
 			job.run()
-			_finish_job(kind)
-		_job_order.erase(kind)
+			_finish_job(key)
+		_job_order.erase(key)
 
-func _start_job(kind: String) -> void:
+func _start_job(kind: String, variant: int) -> void:
 	var spec: Dictionary = cfg.get(kind, {})
 	if spec.is_empty():
 		return
 	var rate := int(data.get("ambient", {}).get("rate", 22050))
-	var seed_value := int(data.get("ambient", {}).get("seed", 1150)) + Synth.kind_hash(kind)
-	_jobs[kind] = Synth.new(str(spec.get("recipe", kind)), seed_value, rate, float(spec.get("length_s", 4.0)), false)
-	_job_order.append(kind)
+	var seed_value := int(data.get("ambient", {}).get("seed", 1150)) + Synth.kind_hash(kind) + variant * 7919
+	var key := "%s#%d" % [kind, variant]
+	_jobs[key] = Synth.new(str(spec.get("recipe", kind)), seed_value, rate, float(spec.get("length_s", 4.0)), false)
+	_job_order.append(key)
 
-func _finish_job(kind: String) -> void:
-	var job: Variant = _jobs.get(kind)
+func _finish_job(key: String) -> void:
+	var job: Variant = _jobs.get(key)
 	if job == null:
 		return
-	_streams[kind] = Synth.stream_from_bytes(job.bytes, int(job.rate))
-	_jobs.erase(kind)
-	for i in _players:
-		if str(sources[i].kind) == kind:
-			_players[i].stream = _streams[kind]
+	var kind := key.get_slice("#", 0)
+	var variant := int(key.get_slice("#", 1))
+	var list: Array = _streams.get(kind, [])
+	while list.size() <= variant:
+		list.append(null)
+	list[variant] = Synth.stream_from_bytes(job.bytes, int(job.rate))
+	_streams[kind] = list
+	_jobs.erase(key)
 
 func _process(_delta: float) -> void:
 	if _job_order.is_empty():
 		return
 	var t0 := Time.get_ticks_usec()
 	while not _job_order.is_empty():
-		var kind: String = _job_order[0]
-		var job: Variant = _jobs.get(kind)
+		var key: String = _job_order[0]
+		var job: Variant = _jobs.get(key)
 		if job == null:
 			_job_order.pop_front()
 			continue
 		job.step(4000)
 		if job.is_done():
-			_finish_job(kind)
+			_finish_job(key)
 			_job_order.pop_front()
 		if Time.get_ticks_usec() - t0 >= RENDER_BUDGET_US:
 			break
@@ -146,16 +153,24 @@ func apply(t: float, camera: Vector3, night: float = 0.0, cutaway: bool = false,
 	var loop_budget := maxi(max_players - _animal_calls.size(), 0)
 	_active = Spatial.audible(sources, camera, t, day_length, loop_budget, max_distance, speed)
 	for i in sources.size():
+		if not _active.has(i) and _players[i].playing:
+			_players[i].stop()
+	for rank in _active.size():
+		var i: int = _active[rank]
+		var kind := str(sources[i].kind)
+		var variants: Array = _streams.get(kind, [])
+		if variants.is_empty():
+			continue
 		var p: AudioStreamPlayer3D = _players[i]
-		var want := _active.has(i) and _streams.has(str(sources[i].kind))
-		if want:
-			if p.stream == null:
-				p.stream = _streams[str(sources[i].kind)]
-			p.volume_db = float(sources[i].base_db) + _gain_db(Spatial.level(sources[i], t, day_length, speed))
-			if not p.playing:
-				p.play()
-		elif p.playing:
+		var stream: AudioStreamWAV = variants[rank % variants.size()]
+		if stream == null:
+			continue
+		if p.stream != stream:
 			p.stop()
+			p.stream = stream
+		p.volume_db = float(sources[i].base_db) + _gain_db(Spatial.level(sources[i], t, day_length, speed))
+		if not p.playing:
+			p.play()
 	# Animal calls: deterministic from the same time plan as the tests. They share the player budget with the loops.
 	if not paused and not is_nan(_last_t) and speed <= MAX_ONE_SHOT_SPEED and t > _last_t and t - _last_t <= MAX_ONE_SHOT_WINDOW_S:
 		var bucket := float(cfg.get("animals", {}).get("bucket_s", Spatial.ANIMAL_BUCKET_S))
