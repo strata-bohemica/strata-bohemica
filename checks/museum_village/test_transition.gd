@@ -122,8 +122,6 @@ func _pure_core(t, src: String) -> void:
 				hi = maxf(hi, u)
 	t.ok(lo >= 0.0 and hi < 1.0 and hi - lo > 0.9, "unit() stays in [0, 1) and spreads (%.3f .. %.3f)" % [lo, hi])
 	t.ok(Epoch.step(0.0, 3.0, 30.0) == 0.1 and Epoch.step(0.95, 9.0, 30.0) == 1.0 and Epoch.step(0.5, -4.0, 30.0) == 0.5 and Epoch.step(0.2, 0.0, 0.0) == 1.0, "step: progress grows with time, never backwards, never past 1")
-	var reg := {"default": "x", "epochs": ["x", "y"]}
-	t.eq([Epoch.choose(reg, "y"), Epoch.choose(reg, "gone"), Epoch.choose(reg, null), Epoch.choose(reg, 7)], ["y", "x", "x", "x"], "the saved epoch is used only while the registry lists it")
 	# mutants: each breaks one property and the judge must say which
 	var cases := [
 		["decay that rises and falls again", "var decay := smooth((p - start) / DECAY_SPAN)", "var decay := 0.5 - 0.5 * cos(p * 12.0)", "monotone houses"],
@@ -218,9 +216,9 @@ func _dock(t) -> void:
 				t.ok(not app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is enabled when no transition runs" % tag)
 				app.epoch_dock.sync("e0", state, lang)
 	# SB-364: the registry's draft list reaches the dock's epoch list (the real registry may have no draft yet).
-	var listed: Array = app.dock_epochs({"schema": 1, "default": "bronze_late", "epochs": ["bronze_late", "hallstatt_c"], "draft": ["hallstatt_c"]})
-	t.eq(listed.map(func(e): return [e.id, e.draft]), [["bronze_late", false], ["hallstatt_c", true]], "dock_epochs: the draft flag follows the registry")
-	t.eq(app.dock_epochs({"schema": 1, "default": "bronze_late", "epochs": ["bronze_late"]}).map(func(e): return e.draft), [false], "dock_epochs: no draft list means no draft")
+	var listed: Array = app.dock_epochs({"schema": 1, "epochs": ["hallstatt_c", "bronze_late"], "draft": ["hallstatt_c"]})
+	t.eq(listed.map(func(e): return [e.id, e.draft]), [["bronze_late", false], ["hallstatt_c", true]], "dock_epochs: oldest first whatever the registry order, and the draft flag follows the registry")
+	t.eq(app.dock_epochs({"schema": 1, "epochs": ["bronze_late"]}).map(func(e): return e.draft), [false], "dock_epochs: no draft list means no draft")
 	# SB-364: an epoch in progress carries the label in both languages (a second line), a finished one does not.
 	epochs[1]["draft"] = true
 	for sz in [Vector2i(320, 640), Vector2i(400, 800), Vector2i(1280, 720)]:
@@ -256,9 +254,16 @@ func _dock(t) -> void:
 			var dock_r: Rect2 = app.epoch_dock.get_global_rect()
 			t.ok(vp.encloses(dock_r), "%s: the switch is on screen %s" % [tag, dock_r])
 			t.ok(dock_r.end.y <= app.time_bar.get_global_rect().position.y + 0.5, "%s: the switch is above the time bar (%.0f vs %.0f)" % [tag, dock_r.end.y, app.time_bar.get_global_rect().position.y])
+			t.ok(dock_r.size.y <= sz.y * app.EPOCH_DOCK_MAX_SHARE + 1.0, "%s: the switch takes at most %d %% of the screen height (%.0f of %d px)" % [tag, int(app.EPOCH_DOCK_MAX_SHARE * 100), dock_r.size.y, sz.y])
 			for b in app.epoch_dock.buttons.values():
-				var r: Rect2 = b.get_global_rect()
-				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and dock_r.encloses(r), "%s: '%s' is 44 x 44 px and inside the switch" % [tag, b.text.replace("\n", " / ")])
+				t.ok(b.get_global_rect().size.x >= 44.0 and b.get_global_rect().size.y >= 44.0, "%s: '%s' is at least 44 x 44 px" % [tag, b.text.replace("\n", " / ")])
+			# whatever does not fit scrolls: the last (youngest) epoch can be brought into the switch
+			app.epoch_dock.scroll.scroll_vertical = 100000
+			await process_frame
+			var last: Rect2 = app.epoch_dock.buttons[real[real.size() - 1].id].get_global_rect()
+			t.ok(dock_r.encloses(last), "%s: scrolled down, the last epoch button is inside the switch %s in %s" % [tag, last, dock_r])
+			app.epoch_dock.scroll.scroll_vertical = 0
+			await process_frame
 			# a phone shows "~ 1900 ..." for "around 1900 ...", a wide screen the label as written
 			var around: String = I18n.tr_("ui.epoch_around", lang) + " "
 			for e in real:
@@ -325,12 +330,9 @@ func _app(t) -> void:
 	t.ok(view.terrain_view.visible and (view.trees.is_empty() or view.trees[0].visible), "p = 1: the incoming landscape is shown")
 	for id in view.house_roots:
 		t.ok(view.house_roots[id].visible and view.house_roots[id].scale.y == 1.0, "p = 1: house %d of the new village stands whole" % id)
-	var cfg := ConfigFile.new()
-	var saved: Variant = cfg.get_value("museum", "epoch", "") if cfg.load(app.EPOCH_PREFS_PATH) == OK else ""
-	t.eq(saved, "bronze_late", "the epoch on show is saved")
+	t.ok(not FileAccess.file_exists("user://epoch.cfg"), "switching epochs saves nothing: the next start is the oldest epoch again (SB-358)")
 	await process_frame
 	await process_frame
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(app.EPOCH_PREFS_PATH))   # do not leak the saved epoch into later suites
 	app.queue_free()
 	await process_frame
 

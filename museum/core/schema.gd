@@ -21,15 +21,15 @@ static func _need(d: Dictionary, keys: Array, where: String, errors: PackedStrin
 ## The registry of epochs: the order of the epochs and the one shown first.
 static func validate_registry(d: Dictionary) -> PackedStringArray:
 	var errors := PackedStringArray()
-	_need(d, ["schema", "default", "epochs"], "epoch registry", errors)
+	_need(d, ["schema", "epochs"], "epoch registry", errors)
 	if not errors.is_empty():
 		return errors
 	if int(d.schema) != REGISTRY_SCHEMA:
 		errors.append("epoch registry: unsupported schema %s" % d.schema)
 	if not (d.epochs is Array) or d.epochs.is_empty():
 		errors.append("epoch registry: epochs must be a non-empty list")
-	elif not d.epochs.has(d.default):
-		errors.append("epoch registry: the default '%s' is not in the list" % d.default)
+	if d.has("default"):        # SB-358: the start epoch is the oldest finished one, computed from `year`
+		errors.append("epoch registry: the default is computed (the oldest epoch that is not a draft); remove \"default\"")
 	if d.has("draft") and d.epochs is Array and not d.epochs.is_empty():          # SB-364: epochs shown with an "in progress" label; finishing an epoch = removing its id here
 		if not (d.draft is Array):
 			errors.append("epoch registry: draft must be a list of epoch ids")
@@ -37,19 +37,43 @@ static func validate_registry(d: Dictionary) -> PackedStringArray:
 			for id in d.draft:
 				if not (id is String) or not (d.epochs is Array) or not d.epochs.has(id):
 					errors.append("epoch registry: draft '%s' is not a listed epoch" % str(id))
-			if d.draft.has(d.default):
-				errors.append("epoch registry: the default '%s' is a draft epoch" % d.default)
 	return errors
+
+## The epochs of a registry as Loader.epoch_entries gives them (id, year or null, draft): every epoch has an integer `year`,
+## no two share one, and at least one is finished, so there is an epoch to start in (SB-358).
+static func validate_epoch_entries(entries: Array) -> PackedStringArray:
+	var errors := PackedStringArray()
+	var seen := {}
+	var finished := 0
+	for e in entries:
+		if not _is_year(e.get("year")):
+			errors.append("epoch '%s': the manifest needs an integer year (negative before our era)" % e.id)
+		else:
+			var y := int(e.year)
+			if seen.has(y):
+				errors.append("epochs '%s' and '%s' have the same year %d" % [seen[y], e.id, y])
+			else:
+				seen[y] = e.id
+		if not e.get("draft", false):
+			finished += 1
+	if finished == 0:
+		errors.append("epochs: at least one epoch must not be a draft, or there is none to start in")
+	return errors
+
+static func _is_year(v: Variant) -> bool:
+	return (v is int) or ((v is float) and is_equal_approx(v, roundf(v)))
 
 ## The manifest of one epoch: its names, its village files, its homesteads and exhibits, and its day.
 static func validate_period(d: Dictionary) -> PackedStringArray:
 	var errors := PackedStringArray()
-	_need(d, ["id", "schema", "name", "label", "village", "homesteads", "exhibits", "day_length_s", "segments"], "period", errors)
+	_need(d, ["id", "schema", "name", "label", "year", "village", "homesteads", "exhibits", "day_length_s", "segments"], "period", errors)
 	if not errors.is_empty():
 		return errors
 	if int(d.schema) != PERIOD_SCHEMA:
 		errors.append("period: unsupported schema %s" % d.schema)
 		return errors
+	if not _is_year(d.year):
+		errors.append("period: year must be an integer")
 	for key in ["name", "label"]:
 		if not (d[key] is Dictionary) or not d[key].has("cs") or not d[key].has("en"):
 			errors.append("period: %s needs both cs and en" % key)

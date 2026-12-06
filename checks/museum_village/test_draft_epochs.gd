@@ -5,6 +5,7 @@ extends SceneTree
 const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
+const Epoch = preload("res://museum/core/epoch.gd")
 const App = preload("res://museum/app/museum_village.gd")
 ## epoch id -> [houses in the village, of them staffed]; a new T0 epoch adds its row here.
 const EXPECTED := {
@@ -27,7 +28,8 @@ func _initialize() -> void:
 	var reg: Dictionary = Loader.registry()
 	t.eq(Schema.validate_registry(reg).size(), 0, "the registry validates %s" % [Schema.validate_registry(reg)])
 	var drafts: Array = reg.get("draft", [])
-	t.ok(not drafts.has(str(reg.default)), "the default epoch '%s' is not a draft" % reg.default)
+	var default_id := Epoch.default_id(Loader.epoch_entries(reg))
+	t.ok(default_id != "" and not drafts.has(default_id), "the start epoch '%s' is not a draft" % default_id)
 	for id in EXPECTED:
 		t.ok(drafts.has(id), "%s is listed as a draft" % id)
 	for id in drafts:
@@ -45,15 +47,33 @@ func _initialize() -> void:
 	for e in listed:
 		t.eq(e.draft, drafts.has(e.id), "the switch flags %s as %s" % [e.id, "draft" if e.draft else "finished"])
 	t.eq(listed.size(), reg.epochs.size(), "every registered epoch has a manifest label")
+	await _start_ignores_saved_choice(t)
 	await _app_runs_in_drafts(t, drafts)
 	quit(t.finish("draft_epochs"))
+
+## SB-358: the app starts in the oldest finished epoch even when an older build saved another one (nothing reads or writes it).
+func _start_ignores_saved_choice(t) -> void:
+	var pref := "user://epoch.cfg"
+	var had := FileAccess.file_exists(pref)
+	var before: PackedByteArray = FileAccess.get_file_as_bytes(pref) if had else PackedByteArray()
+	var cfg := ConfigFile.new()
+	cfg.set_value("museum", "epoch", "hallstatt_c")
+	cfg.save(pref)
+	var app = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
+	root.add_child(app)
+	for i in 3:
+		await process_frame
+	t.eq(app.epoch_id, Epoch.default_id(Loader.epoch_entries()), "the start epoch is the oldest finished one, not the saved hallstatt_c")
+	app.queue_free()
+	await process_frame
+	if had:
+		FileAccess.open(pref, FileAccess.WRITE).store_buffer(before)
+	else:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(pref))
 
 ## Switch the real app into each draft (an instant transition) and run a frame: _refresh reaches its end (the switch
 ## shows the draft as current) and scrubbing the day moves the clock, although no house is staffed.
 func _app_runs_in_drafts(t, drafts: Array) -> void:
-	# switching saves the epoch for the next start; the later tests of this run must still start in the default
-	var pref: String = App.EPOCH_PREFS_PATH
-	var saved: Variant = FileAccess.get_file_as_bytes(pref) if FileAccess.file_exists(pref) else null
 	var app = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	for i in 3:
@@ -73,8 +93,3 @@ func _app_runs_in_drafts(t, drafts: Array) -> void:
 		t.ok(absf(app.DayClock.new(float(app.period.day_length_s)).fraction(app.t) - 0.75) < 1e-6, "%s: scrubbing the day works without a staffed house" % id)
 	app.queue_free()
 	await process_frame
-	if saved == null:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(pref))
-	else:
-		FileAccess.open(pref, FileAccess.WRITE).store_buffer(saved)
-	t.eq(FileAccess.file_exists(pref), saved != null, "the saved epoch is as before this test")

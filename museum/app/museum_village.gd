@@ -38,7 +38,6 @@ const MIN_OVERVIEW_DIST := 30.0
 const MIN_FOCUS_DIST := 4.0
 const MAX_DIST := 300.0
 const PAN_LIMIT := 70.0             # metres from the centre; the terrain is 161 m across
-const EPOCH_PREFS_PATH := "user://epoch.cfg"
 const EPOCH_SEED := 11              # the transition scene is the same every time (a pure function of p and this seed)
 const HOUSE_DIST := 32.0           # an unstaffed house is looked at from further away (there is no person to see)
 
@@ -66,7 +65,8 @@ var card_panel
 var time_bar
 var epoch_dock                     # ui/epoch_dock.gd: the epoch switch and the transition panel (SB-073)
 var night_sky                      # view/night_sky.gd: stars and the moon when it is dark
-var epoch_id := ""                 # "" = the saved choice, else the registry's default; the checks preset another to see the refusal
+const EPOCH_DOCK_MAX_SHARE := 0.32   # of the screen height; with more epochs than fit, the switch scrolls (SB-358)
+var epoch_id := ""                 # "" = the oldest epoch that is not a draft; the checks preset another to see the refusal
 var transition: Dictionary = {}    # while the village changes: {from, to, world, view, p, duration_s}; {} otherwise
 var sound
 var sound_sources                  # view/sound_sources_view.gd: the stream, hearth and animal sources (SB-020)
@@ -97,18 +97,9 @@ var narrow := false                # a phone-sized screen: card as a bottom shee
 var _card_shift := 0.0            # 0..1: how far the view is pushed aside for the open card
 
 func _ready() -> void:
-	var from_pref := false
-	if epoch_id == "":          # a preset (the checks) wins; otherwise the saved choice, else the registry's default
-		epoch_id = Epoch.choose(Loader.registry(), _load_epoch_pref())
-		from_pref = true
-	world = Loader.load_all(epoch_id)
-	var default_id := str(Loader.registry().get("default", ""))
-	if from_pref and not world.loaded and epoch_id != default_id:   # a saved epoch that no longer loads must not brick the scene
-		for e in world.errors:
-			push_error(e)               # why the saved epoch no longer loads
-		epoch_id = default_id
-		world = Loader.load_all(epoch_id)
-		_save_epoch_pref()              # replace the stale saved choice
+	world = Loader.load_all(epoch_id)           # a preset (the checks) wins; "" = the oldest epoch that is not a draft (SB-358)
+	if epoch_id == "" and world.loaded:
+		epoch_id = str(world.period.id)
 	for e in world.errors:
 		push_error(e)
 	if not world.loaded:       # an epoch that cannot be loaded leaves the empty scene and its error in the log
@@ -244,7 +235,7 @@ func apply_layout(size: Vector2) -> void:
 	observer.sync(lang)
 	epoch_dock.set_narrow(narrow)
 	var epoch_pref: float = epoch_dock.preferred_width()
-	var epoch_min := Vector2(epoch_pref, epoch_dock.preferred_height(minf(epoch_pref, size.x - 2.0 * margin)))
+	var epoch_min := Vector2(epoch_pref, epoch_dock.preferred_height(minf(epoch_pref, size.x - 2.0 * margin), size.y * EPOCH_DOCK_MAX_SHARE))
 	var minima := {
 		"identity": observer.identity.get_combined_minimum_size(),
 		"settings": observer.settings_button.get_combined_minimum_size(),
@@ -407,24 +398,13 @@ func _show_detail() -> void:
 ## What the epoch switch needs of a registry: id, label and whether the epoch is still a draft (SB-364). Only the labels are
 ## read here; an epoch's world is loaded when it is chosen.
 static func dock_epochs(registry: Dictionary) -> Array:
-	var drafts: Array = registry.get("draft", [])
 	var epochs: Array = []
-	for id in registry.get("epochs", []):
-		var manifest = Schema.load_json(Loader.epoch_path(str(id)))
-		if manifest is Dictionary and manifest.has("label"):
-			epochs.append({"id": str(id), "label": manifest.label, "draft": drafts.has(str(id))})
+	for e in Epoch.sorted_entries(Loader.epoch_entries(registry).filter(func(e): return e.year != null)):
+		if e.label is Dictionary:
+			epochs.append({"id": e.id, "label": e.label, "draft": e.draft})
 	return epochs
 
 # ---- epochs (SB-073): the choice, and the transition scene between two of them ------------------------------------
-
-func _load_epoch_pref() -> Variant:
-	var cfg := ConfigFile.new()
-	return cfg.get_value("museum", "epoch", null) if cfg.load(EPOCH_PREFS_PATH) == OK else null
-
-func _save_epoch_pref() -> void:
-	var cfg := ConfigFile.new()
-	cfg.set_value("museum", "epoch", epoch_id)
-	cfg.save(EPOCH_PREFS_PATH)           # a failed save only means the next start uses the default
 
 ## Go to another epoch: its data is loaded now (not before), then the old village decays and the new one is built, as a
 ## function of the progress p (core/epoch.gd) over `duration_s` seconds. Returns false (and changes nothing) if the epoch is
@@ -483,7 +463,6 @@ func _finish_transition() -> void:
 	weather.set_quality(quality)
 	transition = {}
 	select(0)
-	_save_epoch_pref()
 
 ## Jump to a time of day (0..1), keeping the day number.
 func scrub(fraction: float) -> void:
