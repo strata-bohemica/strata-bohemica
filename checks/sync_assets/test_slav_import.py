@@ -1,6 +1,8 @@
 """SLAV import (SB-142): the manifest and the catalogue hold exactly the v1 selection from the plan, the
 house anchors reached the catalogue, the `_loop` clips are named as Godot imports them, the museum licence
-is stamped on every imported asset, and the IRONKIT `sheath_hold` adapter matches the asset's own evidence.
+is stamped on every imported asset, and the IRONKIT `sheath_hold` adapter matches the asset's own evidence. The
+studio's adapters (source/adapters.json) reach the catalogue, so a craft can place a prop through the measured
+transform instead of rebuilding it.
 
 Run: python3 -m unittest discover -s checks/sync_assets   (or checks/museum_village/run.sh sync_assets)
 
@@ -8,7 +10,7 @@ EXPECTED is typed by hand from content/research/epochs/plan/early-slavic-plan.md
 The byte total is the plan's own figure (65 638 124 B) and the size of the imported files is checked against it,
 so a missing or extra file cannot pass.
 """
-import json, os, struct, unittest
+import json, os, struct, tempfile, unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 MANIFEST = json.load(open(os.path.join(ROOT, 'museum/data/asset_manifest.json')))
@@ -142,6 +144,61 @@ class SlavImport(unittest.TestCase):
         self.assertAlmostEqual(ev['before']['worst_crossing_mm'], 51.03, places=2)
         self.assertEqual(ev['after']['worst_crossing_mm'], 0.0)
         self.assertLessEqual(ev['after']['min_vertex_clearance_mm'], 2.70)
+
+
+    def test_catalogue_carries_the_studio_adapters(self):
+        """The catalogue's adapters are the asset's own person_attachment, normalised: parent node, node name,
+        translation and basis. The imported asset.json keeps the studio's prose parent; the catalogue's
+        parent_node is the Godot node name (belt_side.R -> belt_side_R)."""
+        aj = json.load(open(os.path.join(ROOT, 'assets/SLAV-IRONKIT-001/r001/asset.json')))
+        adapters = CATALOGUE['SLAV-IRONKIT-001'].get('adapters', {})
+        self.assertEqual(sorted(adapters), ['belt', 'knife_hold'])
+        belt = adapters['belt']
+        src = aj['person_attachment']['knife_at_belt']
+        self.assertEqual(belt['parent_node'], 'belt_side_R')
+        self.assertEqual(belt['node_name'], 'sheath_hold')
+        self.assertEqual(belt['translation'], [round(float(v), 5) for v in src['translation']])
+        for got, want in zip(belt['basis_columns'], src['basis_columns']):
+            for g, w in zip(got, want):
+                self.assertAlmostEqual(g, w, places=5)
+        hand = adapters['knife_hold']
+        src_hand = aj['person_attachment']['knife_in_hand']
+        self.assertEqual(hand['parent_node'], 'hand_R')
+        self.assertEqual(hand['node_name'], 'knife_hold')
+        self.assertEqual(hand['translation'], [round(float(v), 5) for v in src_hand['translation']])
+        # the axis pair became an orthonormal basis whose Y is the tip axis
+        y = hand['basis_columns'][1]
+        tip = src_hand['axis_y_towards_tip']
+        n = sum(v * v for v in tip) ** 0.5        # the studio's axis is written rounded, not unit length
+        for g, w in zip(y, tip):
+            self.assertAlmostEqual(g, w / n, places=6)
+
+    def test_adapters_of_normalises_a_fixture(self):
+        """The tool's own reader: a basis is taken as given, an axis pair becomes one, and an entry without a
+        translation or a node name is skipped."""
+        import importlib.util
+        src = open(os.path.join(ROOT, 'tools/sync_assets.py')).read()
+        start = src.index('def adapters_of(')
+        end = src.index('def newest(')
+        ns = {'json': json, 'os': os}
+        exec(src[start:end], ns)
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, 'source'))
+            json.dump({
+                'note': 'ignored',
+                'belt': {'parent': 'belt_side.R (SLAV-PERSON-001 node)', 'node_name': 'sheath_hold',
+                         'translation': [0.5, 0.0, -0.25], 'basis_columns': [[1, 0, 0], [0, 1, 0], [0, 0, 1]]},
+                'hand': {'parent': 'hand.R (bone)', 'node_name': 'knife_hold', 'translation': [0.0, 0.1, 0.0],
+                         'axis_y_towards_tip': [0.0, 0.0, -1.0], 'axis_z_towards_edge': [1.0, 0.0, 0.0]},
+                'broken': {'parent': 'x', 'node_name': 'y'},
+            }, open(os.path.join(tmp, 'source', 'adapters.json'), 'w'))
+            got = ns['adapters_of'](tmp)
+        self.assertEqual(sorted(got), ['belt', 'hand'])
+        self.assertEqual(got['belt']['parent_node'], 'belt_side_R')
+        self.assertEqual(got['belt']['translation'], [0.5, 0.0, -0.25])
+        self.assertEqual(got['hand']['parent_node'], 'hand_R')
+        self.assertEqual([round(v, 6) for v in got['hand']['basis_columns'][1]], [0.0, 0.0, -1.0])
+        self.assertEqual(ns['adapters_of'](os.path.join(ROOT, 'museum/data')), {})
 
 
 if __name__ == '__main__':

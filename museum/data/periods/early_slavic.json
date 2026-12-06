@@ -25,32 +25,83 @@
     "slav-skramniky-oven-6",
     "slav-stitary-house-520",
     "slav-stitary-oven-520",
-    "slav-house-fill-section"
+    "slav-house-fill-section",
+    "slav-corner-oven"
   ],
   "class_note": {
     "cs": "Štítek „kolem 600 n. l.“ je naše volba (R); scéna je složený hypotetický skanzen (F): stavby podle Kolínska, terén muzea. Název je archeologické označení, ne tvrzení o etnicitě; žádné tvrzení o skutečném osídlení konkrétní lokality.",
     "en": "The label \"around 600 CE\" is our choice (R); the scene is a composed, hypothetical open-air museum (F): buildings after the Kolín region, museum terrain. The name is an archaeological label, not a claim about ethnicity; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha SLAV. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Vesnice (SB-144), usedlosti (SB-145), řemesla (SB-146), exponáty (SB-153) a přechod (SB-148) existují. Manifest zůstává mimo periods/index.json, dokud nebude moct projít kontrolou registru (test_epoch.gd): karta `oven` není připojená k žádné usedlosti a `building` patří `pending` hs-04; registrace by navíc vyžadovala text přechodu z SLAV v manifestu MED. Číslování usedlostí hs-01..hs-04 je tvar, který loader očekává (plán píše hs-s1..s4).",
+  "note": "Epocha SLAV. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Vesnice (SB-144), usedlosti (SB-145), řemesla (SB-146), exponáty (SB-153) a přechod (SB-148) existují. Manifest zůstává mimo periods/index.json, dokud nebude moct projít kontrolou registru (test_epoch.gd): `building` patří `pending` hs-04 (pec je od SB-146 follow-up součástí hs-01 a její zařízení je nálezová karta `slav-corner-oven`); registrace by navíc vyžadovala text přechodu z SLAV v manifestu MED. Číslování usedlostí hs-01..hs-04 je tvar, který loader očekává (plán píše hs-s1..s4).",
   "transition": {
     "class": "F",
     "from": {
-      "bronze_late": {"text": {"cs": "Naše rekonstrukce (F): mezi vsí doby bronzové kolem 1100 př. n. l. a touto vsí kolem 600 n. l. leží zhruba 1700 let. Kontinuita osídlení zde není doložena. O tehdejších rodinách nic nevíme. Vesnice je naše složená rekonstrukce podle Kolínska, terén je z muzea a jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.", "en": "Our reconstruction (F): roughly 1700 years lie between the Bronze Age village of around 1100 BCE and this village of around 600 CE. No continuity of settlement is attested here. We know nothing about the families of that time. The village is our composed reconstruction after the Kolín region and the terrain is the museum's: this is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."}},
-      "hallstatt_c": {"text": {"cs": "Naše rekonstrukce (F): mezi halštatskou vsí kolem 650 př. n. l. a touto vsí kolem 600 n. l. leží zhruba 1300 let. Kontinuita osídlení zde není doložena. O tehdejších rodinách nic nevíme. Vesnice je naše složená rekonstrukce podle Kolínska, terén je z muzea a jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.", "en": "Our reconstruction (F): roughly 1300 years lie between the Hallstatt village of around 650 BCE and this village of around 600 CE. No continuity of settlement is attested here. We know nothing about the families of that time. The village is our composed reconstruction after the Kolín region and the terrain is the museum's: this is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."}}
-,
-      "high_medieval": {"text": {"cs": "Naše rekonstrukce (F): mezi touto vsí kolem 600 n. l. a vsí vrcholného středověku kolem 1320 leží zhruba 700 let; cesta zpět v čase je naše volba, ne nález. Kontinuita osídlení zde není doložena. O tehdejších rodinách nic nevíme. Vesnice je naše složená rekonstrukce podle Kolínska, terén je z muzea a jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.", "en": "Our reconstruction (F): roughly 700 years lie between this village of around 600 CE and the high medieval village of around 1320; going back in time is our choice, not a find. No continuity of settlement is attested here. We know nothing about the families of that time. The village is our composed reconstruction after the Kolín region and the terrain is the museum's: this is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."}}
+      "bronze_late": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): mezi vsí doby bronzové kolem 1100 př. n. l. a touto vsí kolem 600 n. l. leží zhruba 1700 let. Kontinuita osídlení zde není doložena. O tehdejších rodinách nic nevíme. Vesnice je naše složená rekonstrukce podle Kolínska, terén je z muzea a jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.",
+          "en": "Our reconstruction (F): roughly 1700 years lie between the Bronze Age village of around 1100 BCE and this village of around 600 CE. No continuity of settlement is attested here. We know nothing about the families of that time. The village is our composed reconstruction after the Kolín region and the terrain is the museum's: this is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+        }
+      },
+      "hallstatt_c": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): mezi halštatskou vsí kolem 650 př. n. l. a touto vsí kolem 600 n. l. leží zhruba 1300 let. Kontinuita osídlení zde není doložena. O tehdejších rodinách nic nevíme. Vesnice je naše složená rekonstrukce podle Kolínska, terén je z muzea a jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.",
+          "en": "Our reconstruction (F): roughly 1300 years lie between the Hallstatt village of around 650 BCE and this village of around 600 CE. No continuity of settlement is attested here. We know nothing about the families of that time. The village is our composed reconstruction after the Kolín region and the terrain is the museum's: this is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+        }
+      },
+      "high_medieval": {
+        "text": {
+          "cs": "Naše rekonstrukce (F): mezi touto vsí kolem 600 n. l. a vsí vrcholného středověku kolem 1320 leží zhruba 700 let; cesta zpět v čase je naše volba, ne nález. Kontinuita osídlení zde není doložena. O tehdejších rodinách nic nevíme. Vesnice je naše složená rekonstrukce podle Kolínska, terén je z muzea a jde o hypotetický skanzen složený z existujících modelů (F), ne o tvrzení o skutečném osídlení Březnice.",
+          "en": "Our reconstruction (F): roughly 700 years lie between this village of around 600 CE and the high medieval village of around 1320; going back in time is our choice, not a find. No continuity of settlement is attested here. We know nothing about the families of that time. The village is our composed reconstruction after the Kolín region and the terrain is the museum's: this is a hypothetical open-air museum assembled from existing models (F), not a claim of actual settlement at Březnice."
+        }
+      }
     }
   },
   "segments": [
-    {"id": "sleep",     "from": 0.000, "to": 0.185},
-    {"id": "wake",      "from": 0.185, "to": 0.215},
-    {"id": "walk_out",  "from": 0.215, "to": 0.290},
-    {"id": "work",      "from": 0.290, "to": 0.500},
-    {"id": "meal",      "from": 0.500, "to": 0.580},
-    {"id": "work",      "from": 0.580, "to": 0.710},
-    {"id": "walk_home", "from": 0.710, "to": 0.785},
-    {"id": "settle",    "from": 0.785, "to": 0.815},
-    {"id": "sleep",     "from": 0.815, "to": 1.000}
+    {
+      "id": "sleep",
+      "from": 0.0,
+      "to": 0.185
+    },
+    {
+      "id": "wake",
+      "from": 0.185,
+      "to": 0.215
+    },
+    {
+      "id": "walk_out",
+      "from": 0.215,
+      "to": 0.29
+    },
+    {
+      "id": "work",
+      "from": 0.29,
+      "to": 0.5
+    },
+    {
+      "id": "meal",
+      "from": 0.5,
+      "to": 0.58
+    },
+    {
+      "id": "work",
+      "from": 0.58,
+      "to": 0.71
+    },
+    {
+      "id": "walk_home",
+      "from": 0.71,
+      "to": 0.785
+    },
+    {
+      "id": "settle",
+      "from": 0.785,
+      "to": 0.815
+    },
+    {
+      "id": "sleep",
+      "from": 0.815,
+      "to": 1.0
+    }
   ]
 }

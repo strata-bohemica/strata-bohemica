@@ -1,7 +1,8 @@
 extends SceneTree
-## SB-146: the five SLAV craft cards. The three lived homesteads use grinding, pottery and pig herding;
-## the unfinished house names building; oven is written as the fifth card and is not attached to a homestead
-## in this version (the same arrangement as water in the ENE epoch, SB-207).
+## SB-146: the four SLAV craft cards. The three lived homesteads use grinding, pottery and pig herding; the
+## unfinished house names building. The corner oven is not a fifth craft: its model and its props belong to the
+## miller's homestead (hs-01, "milling and the corner oven" in the plan) and its device card is the find card
+## `slav-corner-oven` (SB-146 follow-up: the card is not a craft, so no homestead can be without one).
 ## Every card: schema, cs/en parity, E claims with a page, the G1 dress note, no digging/plough claim, and the
 ## props/anchors the scene will bind to.
 const T = preload("res://checks/museum_village/t.gd")
@@ -10,8 +11,9 @@ const Catalogue = preload("res://museum/assets/catalogue.gd")
 
 const DIR := "res://museum/data/crafts/early_slavic/"
 const HOMESTEADS := "res://museum/data/homesteads/early_slavic/"
-const EXPECTED := ["building", "grinding", "oven", "pig_herding", "pottery"]
+const EXPECTED := ["building", "grinding", "pig_herding", "pottery"]
 const STAFFED := ["building", "grinding", "pig_herding", "pottery"]
+const OVEN_PROPS := ["drying_rack", "oven", "oven_fire", "oven_fuel", "sunk_pot"]
 const PAGE := "(?:s|p)\\.\\s*\\d+"
 const FORBIDDEN := ["byl ustájen", "byli ustájeni", "stáj stála", "vůz jel", "jeli na koni", "orba byla", "pluh byl", "srp byl", "was stabled", "wagon was used", "rode a horse", "was ploughed", "plough was", "sickle was"]
 
@@ -47,7 +49,7 @@ func _init() -> void:
 		if file.ends_with(".json"):
 			seen.append(file.get_basename())
 	seen.sort()
-	t.eq(seen, EXPECTED, "five SLAV craft cards: building, grinding, oven, pig_herding, pottery")
+	t.eq(seen, EXPECTED, "four SLAV craft cards: building, grinding, pig_herding, pottery")
 
 	# The epoch is deliberately not in the registry yet (SB-148 adds the transition and registration).
 	var registry: Dictionary = Schema.load_json("res://museum/data/periods/index.json")
@@ -114,6 +116,8 @@ func _init() -> void:
 					t.eq(place["at"].size(), 4, "%s: %s 'at' is [x, y, z, yaw]" % [id, prop.id])
 				elif place.has("station"):
 					t.ok(node.find_child(str(place.station), true, false) != null, "%s: %s has station node %s" % [id, prop.id, place.station])
+				elif place.has("anchor"):
+					t.eq(place.get("offset_m", []).size(), 3, "%s: %s on a house anchor carries an offset_m of three numbers" % [id, prop.id])
 				else:
 					t.ok(prop_ids.has(str(place.on).trim_prefix("prop:")) or place.on == "skin", "%s: %s is placed on something defined earlier" % [id, prop.id])
 			if prop.has("grip"):
@@ -125,14 +129,38 @@ func _init() -> void:
 			node.free()
 		skin_scene.free()
 
-	# The four staffed/planned homesteads use the four attached cards; oven is the fifth, unattached for now.
+	# The corner oven is part of the miller's homestead: its model stands at the house's oven_corner with the
+	# measured +24 mm lift, and its device card is the find card slav-corner-oven (not a craft).
+	var grinding: Dictionary = Schema.load_json(DIR + "grinding.json")
+	var oven_props := []
+	for prop in grinding.get("props", []):
+		if str(prop.id) in OVEN_PROPS:
+			oven_props.append(str(prop.id))
+	oven_props.sort()
+	t.eq(oven_props, OVEN_PROPS, "the miller's craft carries the corner oven's five props")
+	var oven := {}
+	for prop in grinding.get("props", []):
+		if str(prop.id) == "oven":
+			oven = prop
+	t.eq(str(oven.get("asset", "")), "SLAV-OVEN-001/oven_stone_nw", "the oven prop is the corner-oven model")
+	t.eq(str(oven.get("place", {}).get("anchor", "")), "oven_corner", "the oven stands on the house's oven_corner anchor")
+	t.ok(absf(float(oven.get("place", {}).get("offset_m", [0, 0, 0])[1]) - 0.024) < 1e-9,
+		"and is lifted by the 24 mm the contact pass measured (its slabs sit 23.55 mm below its origin)")
+	var exhibits: Dictionary = Schema.load_json("res://museum/data/exhibits/slav-corner-oven.json")
+	t.ok(exhibits is Dictionary and not (exhibits as Dictionary).is_empty(), "the oven's device card is the find card slav-corner-oven")
+	if exhibits is Dictionary:
+		t.eq(str(exhibits.get("id", "")), "slav-corner-oven", "the find card names itself")
+		t.ok(exhibits.get("card", {}).get("evidence", []).size() >= 4, "the find card carries the oven's evidence")
+	var period: Dictionary = Schema.load_json("res://museum/data/periods/early_slavic.json")
+	t.ok((period.get("exhibits", []) as Array).has("slav-corner-oven"), "the epoch lists the find card")
+
+	# The four staffed/planned homesteads use the four cards.
 	var used := []
 	for i in range(1, 5):
 		var hs: Dictionary = Schema.load_json(HOMESTEADS + "hs-%02d.json" % i)
 		t.ok(STAFFED.has(str(hs.get("craft", ""))), "hs-%02d: its craft is one of the attached cards (%s)" % [i, hs.get("craft")])
 		used.append(str(hs.get("craft", "")))
 	used.sort()
-	t.eq(used, STAFFED, "the four homesteads use four different attached cards")
-	t.ok(not used.has("oven"), "oven is the fifth card, not attached to a homestead")
+	t.eq(used, STAFFED, "the four homesteads use the four craft cards")
 
 	quit(t.finish("slav_crafts"))

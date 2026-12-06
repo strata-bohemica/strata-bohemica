@@ -332,6 +332,19 @@ func _build_prop(def: Dictionary) -> void:
 		elif place.has("station"):
 			var n := root.find_child(str(place.station), true, false) as Node3D
 			root.transform = workplace * n.transform.affine_inverse()
+		elif place.has("anchor"):
+			# An anchor on the house model, not the work place: a prop that belongs to the house (the corner oven).
+			# The prop's own origin lands on the anchor, turned by yaw_deg and lifted by offset_m (an adapter the
+			# contact pass measured: the oven's slabs sit 23.55 mm below its origin).
+			var anchor_node := house.find_child(str(place.anchor), true, false) as Node3D
+			assert(anchor_node != null, "anchor %s not found on the house" % place.anchor)
+			var in_house := Transform3D.IDENTITY
+			var walk: Node = anchor_node
+			while walk != house and walk != null:
+				in_house = (walk as Node3D).transform * in_house
+				walk = walk.get_parent()
+			var offset := _v(place.get("offset_m", [0.0, 0.0, 0.0]))
+			root.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(place.get("yaw_deg", 0.0)))), in_house.origin + offset)
 		else:
 			var anchor := _anchor_transform(str(place.on), str(place.node))
 			if place.has("instances"):
