@@ -116,6 +116,13 @@ func _init() -> void:
 			if m != null:
 				t.ok(FileAccess.file_exists("res://" + m.get_string()), "%s: cited note %s is in the repo" % [tag, m.get_string()])
 		t.ok(craft.card.reconstruction.has("cs") and craft.card.reconstruction.has("en"), "%s: card separates the reconstruction (both languages)" % tag)
+		# SB-016: every craft is either year-round or assigned to seasons with an E/R/F label and a source
+		var seasonal := craft.has("season")
+		t.ok(seasonal != bool(craft.get("year_round", false)), "%s: year_round or a season assignment, not both" % tag)
+		if seasonal:
+			t.ok(craft.season.seasons is Array and not craft.season.seasons.is_empty(), "%s: season assignment names its seasons" % tag)
+			t.ok(str(craft.season.get("class", "")) in ["E", "R", "F"], "%s: season assignment has an E/R/F label" % tag)
+			t.ok(str(craft.season.get("source", "")).strip_edges() != "", "%s: season assignment cites a source" % tag)
 		for ev in craft.card.evidence:
 			t.ok(ev["class"] in ["E", "R", "F"], "%s: evidence entry has a class" % tag)
 			t.ok(ev.text.has("cs") and ev.text.has("en"), "%s: evidence entry has both languages" % tag)

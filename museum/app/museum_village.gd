@@ -26,6 +26,7 @@ const WeatherToggle = preload("res://museum/ui/weather_toggle.gd")
 const Weather = preload("res://museum/core/weather.gd")
 const Lighting = preload("res://museum/core/lighting.gd")
 const LightView = preload("res://museum/view/light_view.gd")
+const Season = preload("res://museum/core/season.gd")
 
 const START_FRACTION := 0.30    # a bright morning, the households already at work
 const OVERVIEW_DIST := 175.0
@@ -48,6 +49,10 @@ var follow := true                 # the camera follows the person, not the work
 var lang := "cs"
 var t := 0.0
 var speed := 1.0
+var season_id := "summer"          # SB-016: what the year is at t
+var season_value := 1.0
+var year_phase := Season.SUMMER_PHASE
+var snow := 0.0
 var paused := false
 var cutaway := false
 var hover_id := 0
@@ -173,6 +178,7 @@ func _build_world() -> void:
 	time_bar.pause_toggled.connect(func(): paused = not paused)
 	time_bar.speed_chosen.connect(func(s): speed = s)
 	time_bar.scrubbed.connect(scrub)
+	time_bar.year_scrubbed.connect(scrub_year)
 	time_bar.follow_toggled.connect(func(): follow = not follow)
 	time_bar.cutaway_toggled.connect(func(): cutaway = not cutaway)
 	time_bar.sound_toggled.connect(toggle_mute)
@@ -465,6 +471,10 @@ func _finish_transition() -> void:
 func scrub(fraction: float) -> void:
 	t = world.occupied[focus_ids[0]].schedule.clock.time_at(t, fraction)
 
+## Jump to an annual phase (0..1), keeping the time of day.
+func scrub_year(phase: float) -> void:
+	t = Season.time_at_year(t, phase, float(period.day_length_s))
+
 ## The index (1-9) of the selected homestead in the sorted list, 0 for overview or an unstaffed house.
 func focus_index() -> int:
 	return focus_ids.find(selected) + 1 if selected != 0 and focus_ids.has(selected) else 0
@@ -510,7 +520,7 @@ func _process(delta: float) -> void:
 		t += delta * speed
 	_pan_keys(delta)
 	_refresh(delta)
-	sound.apply(t, paused, speed, delta, 1.0, Weather.storm(weather.current), cam_dist)
+	sound.apply(t, paused, speed, delta, Season.value(t, float(period.day_length_s)), Weather.storm(weather.current), cam_dist)
 	_hover()
 
 ## Arrow keys move the overview, always at the same speed on screen.
@@ -530,14 +540,21 @@ func _focus_target() -> Vector3:
 
 func _refresh(delta: float) -> void:
 	var clock = world.occupied[focus_ids[0]].schedule.clock
-	var daylight: float = clock.daylight(t)
+	var day_length := float(period.day_length_s)
+	year_phase = Season.phase(t, day_length)
+	season_id = Season.season(t, day_length)
+	season_value = Season.value(t, day_length)
+	snow = Season.snow_cover(t, day_length)
+	var daylight: float = Season.daylight(t, day_length)
 	light.set_speed(speed)                       # before the fires are set: what flickers depends on the speed
-	village.apply(t, 1.0 - daylight, cutaway)
+	village.apply(t, 1.0 - daylight, cutaway, season_value)
+	village.apply_season(season_id, year_phase, snow)
 	if not transition.is_empty():
-		transition.view.apply(t, 1.0 - daylight, cutaway)    # frozen at this moment: the people stand still while the village changes
+		transition.view.apply(t, 1.0 - daylight, cutaway, season_value)    # frozen at this moment: the people stand still while the village changes
+		transition.view.apply_season(season_id, year_phase, snow)
 	var f: float = clock.fraction(t)
 	# the light of the day (core/lighting.gd, SB-017); the weather only multiplies it (view/weather_view.gd)
-	var base_light := Lighting.base(t, float(period.day_length_s))
+	var base_light := Lighting.base(t, day_length, season_value)
 	sun.rotation_degrees = Vector3(float(base_light.sun_pitch_deg), float(base_light.sun_yaw_deg), 0.0)
 	sun.light_color = base_light.sun_color
 	var k := 1.0 - exp(-4.0 * delta) if delta > 0.0 else 1.0
@@ -548,6 +565,7 @@ func _refresh(delta: float) -> void:
 	camera.look_at(cam_target)
 	night_sky.global_position = camera.global_position
 	night_sky.apply(1.0 - daylight)
+	weather.season = season_value
 	weather.apply(t, base_light, camera.position)
 	sun.visible = sun.light_energy > 1e-3        # below the horizon: no light, and no shadow map to draw
 	light.apply(camera.position, cutaway, weather.quality, 1.0 - daylight)
@@ -578,7 +596,7 @@ func _refresh(delta: float) -> void:
 	observer.settings_button.visible = not detail_state.open and (narrow or not card_panel.visible)
 	if card_panel.visible and observer.has_open_popover():
 		observer.close_popover()
-	time_bar.sync(f, paused, speed, follow, cutaway, lang, sound.muted, sound.volume)
+	time_bar.sync(f, paused, speed, follow, cutaway, lang, sound.muted, sound.volume, I18n.tr_("season.%s" % season_id, lang), year_phase)
 	time_bar.speed_cycle_button.visible = narrow and not detail_state.open
 	weather_toggle.sync(weather.enabled, weather.quality, lang)
 	observer.refresh_popover()
