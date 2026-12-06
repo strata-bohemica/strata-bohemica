@@ -18,7 +18,7 @@ cd "$here"
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # first pass extracts the model textures
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # second pass: scenes pick them up
 tests=("$@")
-if (( ${#tests[@]} == 0 )); then tests=(sync_assets core epoch transition data data_epoch2 ene_village high_medieval high_medieval_assets high_medieval_crafts high_medieval_hearth high_medieval_homesteads high_medieval_transition slav_import slav_village slav_homesteads slav_crafts slav_exhibits people budget terrain boundary view plough_team observer_layout ui guards sound ambient camera object_view weather lighting sky); fi
+if (( ${#tests[@]} == 0 )); then tests=(sync_assets core epoch transition data data_epoch2 ene_village high_medieval high_medieval_assets high_medieval_crafts high_medieval_hearth high_medieval_homesteads high_medieval_transition slav_import slav_village slav_homesteads slav_crafts slav_exhibits slav_transition slav_contacts people budget terrain boundary view plough_team observer_layout ui guards sound ambient camera object_view weather lighting sky); fi
 status=0
 for name in "${tests[@]}"; do
   if [[ "$name" == "sync_assets" ]]; then
