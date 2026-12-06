@@ -142,104 +142,6 @@
       "occupied": false
     }
   ],
-  "palisade": [
-    {
-      "x": 25.39,
-      "z": 20.66,
-      "yaw_deg": 105.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": 20.73,
-      "z": 28.73,
-      "yaw_deg": 135.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": 12.66,
-      "z": 33.39,
-      "yaw_deg": 165.0,
-      "length_m": 9.4,
-      "kind": "postern",
-      "label": "postern"
-    },
-    {
-      "x": 3.34,
-      "z": 33.39,
-      "yaw_deg": 195.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": -4.73,
-      "z": 28.73,
-      "yaw_deg": 225.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": -9.39,
-      "z": 20.66,
-      "yaw_deg": 255.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": -9.39,
-      "z": 11.34,
-      "yaw_deg": 285.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": -4.73,
-      "z": 3.27,
-      "yaw_deg": 315.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": 3.34,
-      "z": -1.39,
-      "yaw_deg": 345.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": 12.66,
-      "z": -1.39,
-      "yaw_deg": 375.0,
-      "length_m": 9.4,
-      "kind": "gate_corridor_12m",
-      "label": "gate"
-    },
-    {
-      "x": 20.73,
-      "z": 3.27,
-      "yaw_deg": 405.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    },
-    {
-      "x": 25.39,
-      "z": 11.34,
-      "yaw_deg": 435.0,
-      "length_m": 9.4,
-      "kind": "palisade_10m",
-      "label": ""
-    }
-  ],
   "paths": [
     {
       "points": [
@@ -266,7 +168,7 @@
       "points": [
         [
           28.0,
-          16.0
+          14.0
         ],
         [
           32.0,
@@ -726,8 +628,8 @@
     {
       "asset": "PERSON-VAR-001/person_child",
       "pos": [
-        8.0,
-        6.0
+        13.0,
+        2.0
       ],
       "yaw_deg": 0.0,
       "cycle": [
@@ -751,8 +653,8 @@
     {
       "asset": "PERSON-VAR-001/person_elder",
       "pos": [
-        10.0,
-        6.0
+        15.0,
+        2.0
       ],
       "yaw_deg": 0.0,
       "cycle": [
@@ -776,8 +678,8 @@
     {
       "asset": "CHILDPLAY-001/person_childplay",
       "pos": [
-        12.0,
-        6.0
+        17.0,
+        3.0
       ],
       "yaw_deg": 0.0,
       "cycle": [
@@ -802,6 +704,164 @@
         "en": "Child at play"
       },
       "note": "F: play is a class-F scene; the child crouches over the pebble row (CHILDPLAY-001)."
+    }
+  ],
+  "structures": [
+    {
+      "model": "ENE-PALISADE-001/gate_corridor_12m",
+      "pos": [
+        8.0,
+        -2.4
+      ],
+      "yaw_deg": -0.0,
+      "name": {
+        "cs": "Brána",
+        "en": "Gate"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        15.51,
+        0.37
+      ],
+      "yaw_deg": -25.7,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        22.68,
+        6.77
+      ],
+      "yaw_deg": -57.8,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/postern",
+      "pos": [
+        25.68,
+        13.98
+      ],
+      "yaw_deg": -83.5,
+      "name": {
+        "cs": "Branka k vodě",
+        "en": "Postern to the water"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        24.38,
+        21.68
+      ],
+      "yaw_deg": -109.1,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        18.84,
+        29.53
+      ],
+      "yaw_deg": -141.3,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        9.97,
+        33.23
+      ],
+      "yaw_deg": -173.5,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        0.49,
+        31.63
+      ],
+      "yaw_deg": 154.3,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        -6.68,
+        25.23
+      ],
+      "yaw_deg": 122.2,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        -9.34,
+        16.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        -6.68,
+        6.77
+      ],
+      "yaw_deg": 57.8,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
+    },
+    {
+      "model": "ENE-PALISADE-001/palisade_10m",
+      "pos": [
+        0.49,
+        0.37
+      ],
+      "yaw_deg": 25.7,
+      "name": {
+        "cs": "Palisáda",
+        "en": "Palisade"
+      },
+      "class": "F"
     }
   ]
 }

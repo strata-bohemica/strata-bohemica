@@ -70,6 +70,14 @@ The patch carries the ground's own colour, so a field looks the same as before w
 A craft lists its props in data: placed on a station anchor, on a node of the worker or of another prop, held in a hand
 node during named clips, or resting where it is put down (`core/craft_props.gd`).
 
+### Village objects: `structures` (SB-380)
+
+What is not a house but stands in the village (palisade, gate, ditch, rondel, fence, ...) is a `structures` list in `villages/<epoch>.json`; a village without it is drawn as before.
+Each entry: `model` (`ASSET-001/model`, must be in the catalogue), `pos` `[x, z]` inside the disc, `yaw_deg`, `name` `{cs, en}`, `class` E/R/F, optional `scale`. The height is the terrain's at `pos`, so there is no `y` to keep in step.
+`yaw_deg` turns the model about +Y like a house's (`rotation.y`); a model's own axes decide the rest: the ENE `palisade_10m` runs along local x, the gate corridor and postern have the outside at local -z.
+`Schema.validate_structures` checks shape, names, class and disc; `VillageLoader.structure_errors` checks the models; `VillageView.structures` holds one node per entry in data order. Their models count in the budget like any other model the data names.
+Example: the ENE palisade (ten segments, gate corridor, postern). Not done yet: ditch, rondel, fence, cemetery and the other epochs' ramparts (T1 of each epoch), the MED mill and vegetation (SB-360).
+
 ## Object viewer (SB-056)
 
 A craft card can offer a close look at one object: `card.detail` in the craft's JSON names the model (asset ID), the views

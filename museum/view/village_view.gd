@@ -20,6 +20,7 @@ var trees: Array[Node3D] = []
 var barrows: Array[Node3D] = []      # burial landscape, a memory layer (SB-079)
 var traces: Array[Node3D] = []       # decayed/overgrown LBA house states on abandoned platforms (SB-079)
 var people: Array = []              # optional villagers who are not a homestead worker (SB-099): child, elder, child at play
+var structures: Array[Node3D] = []     # palisade, gate, ditch, rondel, fence... one node per `structures` entry, in data order (SB-380)
 var crop_patches: Array[Node3D] = [] # SLAV/ENE field patches: a crop model standing in its field (SB-144)
 var tree_entries: Array = []          # per tree: {"node", "kind", "surfaces": [{"mesh", "index", "base", "leaf"}]}
 var _tree_season := ""
@@ -43,6 +44,13 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		add_child(tree)
 		trees.append(tree)
 		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
+	for s in village.get("structures", []):
+		var node := Catalogue.instantiate(str(s.model))
+		node.position = Vector3(float(s.pos[0]), terrain.height_at(float(s.pos[0]), float(s.pos[1])), float(s.pos[1]))
+		node.rotation.y = deg_to_rad(float(s.yaw_deg))
+		node.scale = Vector3.ONE * float(s.get("scale", 1.0))
+		add_child(node)
+		structures.append(node)
 	for crop in village.get("crop_patches", []):
 		var patch := Catalogue.instantiate(str(crop.asset))
 		patch.position = Vector3(float(crop.pos[0]), terrain.height_at(float(crop.pos[0]), float(crop.pos[1])), float(crop.pos[1]))
@@ -180,6 +188,8 @@ func set_landscape_visible(on: bool) -> void:
 		barrow.visible = on
 	for trace in traces:
 		trace.visible = on
+	for s in structures:
+		s.visible = on
 
 ## How much of a house stands, 0..1 (SB-073 transition): 1 whole, less sinks it into the ground, 0 gone. Not part of the day's function of time.
 func show_house(id: int, amount: float) -> void:
