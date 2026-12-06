@@ -76,7 +76,8 @@ What is not a house but stands in the village (palisade, gate, ditch, rondel, fe
 Each entry: `model` (`ASSET-001/model`, must be in the catalogue), `pos` `[x, z]` inside the disc, `yaw_deg`, `name` `{cs, en}`, `class` E/R/F, optional `scale`. The height is the terrain's at `pos`, so there is no `y` to keep in step.
 `yaw_deg` turns the model about +Y like a house's (`rotation.y`); a model's own axes decide the rest: the ENE `palisade_10m` runs along local x, the gate corridor and postern have the outside at local -z.
 `Schema.validate_structures` checks shape, names, class and disc; `VillageLoader.structure_errors` checks the models; `VillageView.structures` holds one node per entry in data order. Their models count in the budget like any other model the data names.
-Example: the ENE palisade (ten segments, gate corridor, postern). Not done yet: ditch, rondel, fence, cemetery and the other epochs' ramparts (T1 of each epoch), the MED mill and vegetation (SB-360).
+Optional `parcel` (a parcel's house id) marks an object that belongs to a parcel; the MED data test checks such an object stays inside it and clear of the house, the workplace and the walk to it. Optional `note` carries the class text.
+Users: the ENE palisade (ten segments, gate corridor, postern) and the whole MED village: mill, 14 vegetation items and 4 memory-layer items (folded in from the old `mill`, `vegetation` and `memory_objects` keys), the church of the neighbouring parish as a backdrop, and per parcel a granary, fences, a wicket gate, wells and dung heaps; the cart stands on the common beside a mare (an entry of `people`). The through barn (15 x 9 m) is not placed: it does not fit a 22.5 x 28 m parcel with the house. The cart does not move because the wagon's hoof contact is FAILED in the asset checks. Not done yet: ditch, rondel, cemetery and the other epochs' ramparts (T1 of each epoch).
 
 ## Object viewer (SB-056)
 

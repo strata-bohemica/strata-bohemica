@@ -125,14 +125,24 @@ func _init() -> void:
 	t.ok(cut_kinds.has("pond") and cut_kinds.has("millrace") and cut_kinds.has("hollow_way"), "terrain cuts cover pond, millrace and hollow way")
 
 	# Vegetation and memory objects are recorded and stay inside the disc; their refs are known.
-	for item in v.get("vegetation", []):
+	# SB-360: the mill, the vegetation and the memory objects are entries of `structures` (the view draws them; test_med_objects)
+	t.ok(not v.has("mill") and not v.has("vegetation") and not v.has("memory_objects"), "the old mill, vegetation and memory_objects keys are folded into structures")
+	var veg := 0
+	var memory := 0
+	for item in v.get("structures", []):
+		var model := str(item.model)
+		if model.begins_with("MED-WOODLAND-001/") or model.begins_with("LT-HAY-001/"):
+			veg += 1
+		elif model.begins_with("LAND-003/"):
+			memory += 1
+		else:
+			continue
 		var vp := Vector2(float(item.pos[0]), float(item.pos[1]))
-		t.ok(vp.length() <= radius + 1e-6, "vegetation %s stays inside the disc" % item.ref)
-		t.ok(Catalogue.has_model(str(item.ref)), "vegetation ref %s is known" % item.ref)
-	for item in v.get("memory_objects", []):
-		var mp := Vector2(float(item.pos[0]), float(item.pos[1]))
-		t.ok(mp.length() <= radius + 1e-6, "memory object %s stays inside the disc" % item.ref)
-		t.ok(str(item.get("class", "")) in ["E", "R", "F"], "memory object %s carries a class" % item.ref)
+		t.ok(vp.length() <= radius + 1e-6, "%s stays inside the disc" % model)
+		t.ok(Catalogue.has_model(model), "%s is known" % model)
+		t.ok(str(item.get("class", "")) in ["E", "R", "F"], "%s carries a class" % model)
+	t.eq(veg, 14, "14 vegetation items")
+	t.eq(memory, 4, "4 memory-layer items")
 	for b in v.get("barrows", []):
 		t.ok(str(b.note).contains("(R)") and str(b.note).contains("(F)"), "barrow note carries R and F classes")
 

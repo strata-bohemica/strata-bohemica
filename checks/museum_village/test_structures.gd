@@ -42,6 +42,9 @@ func _schema(t) -> void:
 	t.ok(Schema.validate_structures([_with("scale", "big")], 70.0).size() > 0, "a scale that is not a number is refused")
 	t.eq(Schema.validate_structures([_with("scale", 1.5)], 70.0).size(), 0, "a positive scale is fine")
 	t.ok(Schema.validate_structures(null, 70.0).size() > 0, "structures that are not a list are refused")
+	t.eq(Schema.validate_structures([_with("parcel", 3)], 70.0).size(), 0, "a parcel id is fine")
+	t.ok(Schema.validate_structures([_with("parcel", 1.5)], 70.0).size() > 0, "a parcel id that is not whole is refused")
+	t.ok(Schema.validate_structures([_with("parcel", 0)], 70.0).size() > 0, "a parcel id below 1 is refused")
 	var village := {"id": "x", "schema": 1, "disc_radius_m": 70.0, "houses": [], "paths": [], "fields": [], "stream": {}, "trees": [], "structures": [_with("class", "X")]}
 	t.ok(Schema.validate_village(village).size() > 0, "validate_village checks the structures too")
 

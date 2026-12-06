@@ -1,0 +1,1609 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "MED-WAGON-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Opus 5.5 3D modeller agent (GitHub Copilot CLI, detached run)",
+  "actual_agent_model": "claude-opus-5.5",
+  "tools": [
+    "Python 3.9.6 + numpy 1.26.4 (own glTF writer source/glb_lib.py, inspector source/inspect_glb.py)",
+    "Pillow 11.3.0",
+    "Blender 5.2.3 LTS (person clips; re-import check)",
+    "Godot 4.5.1-stable, Compatibility/OpenGL3 (import + GPU renders)",
+    "ffmpeg 9.0.2 (GIF/MP4)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "label": "Farm wagon — form is reconstruction; wagons and carting duties appear in later village records",
+  "models": [
+    {
+      "file": "models/cart_two_wheel.glb",
+      "sha256": "227f9e1379cadc631477f73288383f6149c6660bdccd6e9f6c15ce94e524be46",
+      "triangles": 812,
+      "triangles_default_state": 812,
+      "budget_triangles": 1600,
+      "within_budget": true,
+      "materials": 1,
+      "material_inventory": [
+        {
+          "name": "wagon_kit",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "name": "wagon_atlas.png",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        }
+      ],
+      "mesh_nodes": 3,
+      "skins": [],
+      "export_bounds_m": {
+        "width": 1.57,
+        "height": 0.97,
+        "depth": 2.9608
+      },
+      "export_bounds_minmax_m": {
+        "min": [
+          -0.785,
+          -0.0,
+          -0.8
+        ],
+        "max": [
+          0.785,
+          0.97,
+          2.1608
+        ],
+        "size": [
+          1.57,
+          0.97,
+          2.9608
+        ]
+      },
+      "default_state_bounds_m": {
+        "width": 1.57,
+        "height": 0.97,
+        "depth": 2.9608
+      },
+      "root": {
+        "node": "cart_root",
+        "transform_identity": true
+      },
+      "anchors": {
+        "wheel_L": {
+          "pos_m": [
+            0.62,
+            0.0,
+            -0.05
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        },
+        "wheel_R": {
+          "pos_m": [
+            -0.62,
+            0.0,
+            -0.05
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        },
+        "shaft_grip_L": {
+          "pos_m": [
+            0.24,
+            0.9,
+            2.02
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        },
+        "shaft_grip_R": {
+          "pos_m": [
+            -0.24,
+            0.9,
+            2.02
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        },
+        "handler_spot": {
+          "pos_m": [
+            0.0,
+            0.0,
+            1.58
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        },
+        "load_root": {
+          "pos_m": [
+            0.0,
+            0.595,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        },
+        "tail_board": {
+          "pos_m": [
+            0.0,
+            0.62,
+            -0.76
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "parent": "cart_root"
+        },
+        "label_anchor": {
+          "pos_m": [
+            0.0,
+            1.9,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "cart_root"
+        }
+      },
+      "animations": [
+        {
+          "name": "wheels_roll",
+          "duration_s": 1.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "in place; all wheels roll exactly 1 m of forward travel per cycle (whole spoke periods, seamless loop)"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/person_wagon.glb",
+      "sha256": "cdfd0b5982d11007b1e3b743f7f8697c4b462add3ddde0e527626e6e68b9eb79",
+      "triangles": 2532,
+      "triangles_default_state": 2532,
+      "budget_triangles": null,
+      "within_budget": "see person rules: same rig/mesh as MED-PERSON-001 person_med_a + 4 props (2532 tris)",
+      "materials": 3,
+      "material_inventory": [
+        {
+          "name": "body",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "garment",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "wagon_atlas_props",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "name": "palette_a",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        },
+        {
+          "name": "wagon_atlas.png",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        }
+      ],
+      "mesh_nodes": 5,
+      "skins": [
+        23
+      ],
+      "export_bounds_m": {
+        "width": 0.6069,
+        "height": 1.7,
+        "depth": 0.414
+      },
+      "export_bounds_minmax_m": {
+        "min": [
+          -0.3035,
+          -0.0,
+          -0.201
+        ],
+        "max": [
+          0.3035,
+          1.7,
+          0.213
+        ],
+        "size": [
+          0.6069,
+          1.7,
+          0.414
+        ]
+      },
+      "default_state_bounds_m": {
+        "width": 0.6069,
+        "height": 1.7,
+        "depth": 0.414
+      },
+      "root": {
+        "node": "PERSON_rig",
+        "transform_identity": true
+      },
+      "anchors": {
+        "carry_anchor": {
+          "pos_m": [
+            -0.0089,
+            0.9484,
+            0.0279
+          ],
+          "forward": [
+            0.0074,
+            0.1023,
+            -0.9947
+          ],
+          "parent": "hand.R"
+        },
+        "head_wear": {
+          "pos_m": [
+            0.0,
+            1.7,
+            -0.004
+          ],
+          "forward": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "parent": "head"
+        },
+        "shoulder_cape": {
+          "pos_m": [
+            0.0,
+            1.44,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "parent": "chest"
+        },
+        "belt_front": {
+          "pos_m": [
+            0.0,
+            0.998,
+            0.126
+          ],
+          "forward": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "parent": "pelvis"
+        },
+        "belt_side.L": {
+          "pos_m": [
+            0.164,
+            0.998,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "parent": "pelvis"
+        },
+        "belt_side.R": {
+          "pos_m": [
+            -0.164,
+            0.998,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "parent": "pelvis"
+        },
+        "waist_tuck": {
+          "pos_m": [
+            0.0,
+            0.986,
+            0.126
+          ],
+          "forward": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "parent": "pelvis"
+        }
+      },
+      "animations": [
+        {
+          "name": "climb_on_load",
+          "duration_s": 3.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "from climb_spot (tail) onto the bed; ends standing on the floor at root offset (0, 0.815, 0.45); host re-parents to load_root"
+        },
+        {
+          "name": "drive_walk",
+          "duration_s": 1.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "walks beside the near (left) horse at driver_spot_L with a whip; host speed 1.2 m/s"
+        },
+        {
+          "name": "drive_walk_ox",
+          "duration_s": 1.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "walks beside the near ox with a goad; host speed 0.78 m/s"
+        },
+        {
+          "name": "idle",
+          "duration_s": 2.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "standing; fork/whip hidden"
+        },
+        {
+          "name": "load_pitch",
+          "duration_s": 3.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "at pitch_spot_L/R: fork a sheaf from the ground up to the load top (3 s loop)"
+        },
+        {
+          "name": "push_cart",
+          "duration_s": 1.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "between the shafts at cart handler_spot, hands on shaft_grip_L/R; host speed 1.0 m/s (cart drawn forward)"
+        },
+        {
+          "name": "unload_pitch",
+          "duration_s": 3.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "at pitch_spot_L/R: fork a sheaf off the load down to the ground (3 s loop)"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "extensions_used": []
+    },
+    {
+      "file": "models/team_wagon_horses.glb",
+      "sha256": "52b456f17e049cd5783e9b2da54e53e6ff55d5ab08d7dc196af983ba6e87c7af",
+      "triangles": 6400,
+      "triangles_default_state": 5704,
+      "budget_triangles": 12000,
+      "within_budget": true,
+      "materials": 2,
+      "material_inventory": [
+        {
+          "name": "wagon_kit",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "HORSE_LT_kit",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "name": "wagon_atlas.png",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        },
+        {
+          "name": "horse_lt_atlas",
+          "size_px": [
+            512,
+            256
+          ],
+          "mime": "image/png"
+        }
+      ],
+      "mesh_nodes": 31,
+      "skins": [
+        20,
+        20
+      ],
+      "export_bounds_m": {
+        "width": 1.6909,
+        "height": 1.8817,
+        "depth": 6.9591
+      },
+      "export_bounds_minmax_m": {
+        "min": [
+          -0.8454,
+          -0.0225,
+          -2.25
+        ],
+        "max": [
+          0.8454,
+          1.8592,
+          4.7091
+        ],
+        "size": [
+          1.6909,
+          1.8817,
+          6.9591
+        ]
+      },
+      "default_state_bounds_m": {
+        "width": 1.6909,
+        "height": 1.8817,
+        "depth": 6.9591
+      },
+      "root": {
+        "node": "wagon_root",
+        "transform_identity": true
+      },
+      "anchors": {
+        "load_root": {
+          "pos_m": [
+            0.0,
+            0.815,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "pole_end": {
+          "pos_m": [
+            0.0,
+            1.0,
+            4.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "driver_spot_L": {
+          "pos_m": [
+            1.15,
+            0.0,
+            3.75
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "pitch_spot_L": {
+          "pos_m": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wagon_root"
+        },
+        "pitch_spot_R": {
+          "pos_m": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wagon_root"
+        },
+        "climb_spot": {
+          "pos_m": [
+            0.0,
+            0.0,
+            -2.1
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "wheel_FL": {
+          "pos_m": [
+            0.625,
+            0.0,
+            1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "wheel_FR": {
+          "pos_m": [
+            -0.625,
+            0.0,
+            1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "wheel_RL": {
+          "pos_m": [
+            0.625,
+            0.0,
+            -1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "wheel_RR": {
+          "pos_m": [
+            -0.625,
+            0.0,
+            -1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "tail_board": {
+          "pos_m": [
+            0.0,
+            0.83,
+            -2.01
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "label_anchor": {
+          "pos_m": [
+            0.0,
+            2.9,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        }
+      },
+      "animations": [
+        {
+          "name": "front_axle_turn_L",
+          "duration_s": 1.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "front_pivot yaw 0 -> +25 deg (left), hold the last frame"
+        },
+        {
+          "name": "front_axle_turn_R",
+          "duration_s": 1.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "front_pivot yaw 0 -> -25 deg (right), hold the last frame"
+        },
+        {
+          "name": "team_walk",
+          "duration_s": 5.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "host moves the root along +Z at the stated speed; animal gait + wheel roll match that travel"
+        },
+        {
+          "name": "team_turn_L",
+          "duration_s": 5.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "front axle held at +22 deg; host moves/yaws root per checks/glb_inspect.json teams + source/build/team_report.json"
+        },
+        {
+          "name": "team_turn_R",
+          "duration_s": 5.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "front axle held at -22 deg; mirror of team_turn_L"
+        },
+        {
+          "name": "team_stop",
+          "duration_s": 2.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "starts at team_walk t=0 pose at full speed, ends on team_idle t=0 pose; host decelerates root to 0 over 2 s (1.2 m horses / 0.78 m oxen)"
+        },
+        {
+          "name": "team_idle",
+          "duration_s": 2.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "standing team; wheels still"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "team": {
+        "team_walk_speed_m_s": 1.2,
+        "distance_per_team_walk_loop_m": 6.0,
+        "variants": "same wagon variant nodes as wagon_four_wheel.glb (default wagon_ladders; tyres hidden)"
+      }
+    },
+    {
+      "file": "models/team_wagon_oxen.glb",
+      "sha256": "222fa30a7304e98afa45b107641fadc3449b894711761f13bf804e4ca2df8ef6",
+      "triangles": 6128,
+      "triangles_default_state": 5432,
+      "budget_triangles": 11500,
+      "within_budget": true,
+      "materials": 2,
+      "material_inventory": [
+        {
+          "name": "wagon_kit",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "LT_CATTLE_coat",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "name": "wagon_atlas.png",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        },
+        {
+          "name": "lt_cattle_atlas",
+          "size_px": [
+            512,
+            256
+          ],
+          "mime": "image/png"
+        }
+      ],
+      "mesh_nodes": 15,
+      "skins": [
+        20,
+        20
+      ],
+      "export_bounds_m": {
+        "width": 1.72,
+        "height": 1.6945,
+        "depth": 6.7433
+      },
+      "export_bounds_minmax_m": {
+        "min": [
+          -0.86,
+          -0.004,
+          -2.25
+        ],
+        "max": [
+          0.86,
+          1.6905,
+          4.4933
+        ],
+        "size": [
+          1.72,
+          1.6945,
+          6.7433
+        ]
+      },
+      "default_state_bounds_m": {
+        "width": 1.72,
+        "height": 1.6905,
+        "depth": 6.7433
+      },
+      "root": {
+        "node": "wagon_root",
+        "transform_identity": true
+      },
+      "anchors": {
+        "load_root": {
+          "pos_m": [
+            0.0,
+            0.815,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "pole_end": {
+          "pos_m": [
+            0.0,
+            1.0,
+            4.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "driver_spot_L": {
+          "pos_m": [
+            1.15,
+            0.0,
+            3.75
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "pitch_spot_L": {
+          "pos_m": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wagon_root"
+        },
+        "pitch_spot_R": {
+          "pos_m": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wagon_root"
+        },
+        "climb_spot": {
+          "pos_m": [
+            0.0,
+            0.0,
+            -2.1
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "wheel_FL": {
+          "pos_m": [
+            0.625,
+            0.0,
+            1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "wheel_FR": {
+          "pos_m": [
+            -0.625,
+            0.0,
+            1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "wheel_RL": {
+          "pos_m": [
+            0.625,
+            0.0,
+            -1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "wheel_RR": {
+          "pos_m": [
+            -0.625,
+            0.0,
+            -1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "tail_board": {
+          "pos_m": [
+            0.0,
+            0.83,
+            -2.01
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "label_anchor": {
+          "pos_m": [
+            0.0,
+            2.9,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        }
+      },
+      "animations": [
+        {
+          "name": "front_axle_turn_L",
+          "duration_s": 1.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "front_pivot yaw 0 -> +25 deg (left), hold the last frame"
+        },
+        {
+          "name": "front_axle_turn_R",
+          "duration_s": 1.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "front_pivot yaw 0 -> -25 deg (right), hold the last frame"
+        },
+        {
+          "name": "team_walk",
+          "duration_s": 9.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "host moves the root along +Z at the stated speed; animal gait + wheel roll match that travel"
+        },
+        {
+          "name": "team_turn_L",
+          "duration_s": 9.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "front axle held at +22 deg; host moves/yaws root per checks/glb_inspect.json teams + source/build/team_report.json"
+        },
+        {
+          "name": "team_turn_R",
+          "duration_s": 9.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "front axle held at -22 deg; mirror of team_turn_L"
+        },
+        {
+          "name": "team_stop",
+          "duration_s": 2.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "starts at team_walk t=0 pose at full speed, ends on team_idle t=0 pose; host decelerates root to 0 over 2 s (1.2 m horses / 0.78 m oxen)"
+        },
+        {
+          "name": "team_idle",
+          "duration_s": 2.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "standing team; wheels still"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "team": {
+        "team_walk_speed_m_s": 0.7778,
+        "distance_per_team_walk_loop_m": 7.0,
+        "variants": "same wagon variant nodes as wagon_four_wheel.glb (default wagon_ladders; tyres hidden)"
+      }
+    },
+    {
+      "file": "models/wagon_four_wheel.glb",
+      "sha256": "bb07195f7dc6ba750edbcdd523f41cbc36f5c335c4db770f0aa2b294f6c876dc",
+      "triangles": 2884,
+      "triangles_default_state": 2188,
+      "budget_triangles": 3500,
+      "within_budget": true,
+      "materials": 1,
+      "material_inventory": [
+        {
+          "name": "wagon_kit",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "name": "wagon_atlas.png",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        }
+      ],
+      "mesh_nodes": 12,
+      "skins": [],
+      "export_bounds_m": {
+        "width": 1.6909,
+        "height": 1.6945,
+        "depth": 6.4066
+      },
+      "export_bounds_minmax_m": {
+        "min": [
+          -0.8454,
+          -0.004,
+          -2.25
+        ],
+        "max": [
+          0.8454,
+          1.6905,
+          4.1566
+        ],
+        "size": [
+          1.6909,
+          1.6945,
+          6.4066
+        ]
+      },
+      "default_state_bounds_m": {
+        "width": 1.6909,
+        "height": 1.6905,
+        "depth": 6.4066
+      },
+      "root": {
+        "node": "wagon_root",
+        "transform_identity": true
+      },
+      "anchors": {
+        "load_root": {
+          "pos_m": [
+            0.0,
+            0.815,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "pole_end": {
+          "pos_m": [
+            0.0,
+            1.0,
+            4.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "driver_spot_L": {
+          "pos_m": [
+            1.15,
+            0.0,
+            3.75
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "pitch_spot_L": {
+          "pos_m": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wagon_root"
+        },
+        "pitch_spot_R": {
+          "pos_m": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "forward": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "parent": "wagon_root"
+        },
+        "climb_spot": {
+          "pos_m": [
+            0.0,
+            0.0,
+            -2.1
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "wheel_FL": {
+          "pos_m": [
+            0.625,
+            0.0,
+            1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "wheel_FR": {
+          "pos_m": [
+            -0.625,
+            0.0,
+            1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "front_pivot"
+        },
+        "wheel_RL": {
+          "pos_m": [
+            0.625,
+            0.0,
+            -1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "wheel_RR": {
+          "pos_m": [
+            -0.625,
+            0.0,
+            -1.15
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "tail_board": {
+          "pos_m": [
+            0.0,
+            0.83,
+            -2.01
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "parent": "wagon_root"
+        },
+        "label_anchor": {
+          "pos_m": [
+            0.0,
+            2.9,
+            0.0
+          ],
+          "forward": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": "wagon_root"
+        }
+      },
+      "animations": [
+        {
+          "name": "wheels_roll",
+          "duration_s": 1.0,
+          "godot_loop_mode": "loop_linear",
+          "in_place": true,
+          "note": "in place; all wheels roll exactly 1 m of forward travel per cycle (whole spoke periods, seamless loop)"
+        },
+        {
+          "name": "front_axle_turn_L",
+          "duration_s": 1.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "front_pivot yaw 0 -> +25 deg (left), hold the last frame"
+        },
+        {
+          "name": "front_axle_turn_R",
+          "duration_s": 1.0,
+          "godot_loop_mode": "once",
+          "in_place": true,
+          "note": "front_pivot yaw 0 -> -25 deg (right), hold the last frame"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "variants": {
+        "wagon_bare": {
+          "show": [
+            "wagon_frame",
+            "front_gear",
+            "wheels"
+          ],
+          "hide": [
+            "body_ladders",
+            "body_box"
+          ],
+          "triangles": 1924,
+          "note": "frame only = 'wagon without a body'"
+        },
+        "wagon_ladders": {
+          "hide": [
+            "body_box"
+          ],
+          "triangles": 2188,
+          "note": "default state"
+        },
+        "wagon_box": {
+          "hide": [
+            "body_ladders"
+          ],
+          "triangles": 2092
+        },
+        "variant_iron_tyres": {
+          "show": [
+            "iron_tyre_FL",
+            "iron_tyre_FR",
+            "iron_tyre_RL",
+            "iron_tyre_RR"
+          ],
+          "extra_triangles": 528,
+          "note": "hidden by default"
+        },
+        "max_state_triangles": 2716,
+        "host_note": "glTF has no visibility flag: all variant nodes export visible; wagon_root extras.variants lists what the host hides"
+      }
+    },
+    {
+      "file": "models/wagon_loads.glb",
+      "sha256": "fd31460bc4eafce3f5919c450f7d78e15c08987a9f89509df4304a1c160a8f12",
+      "triangles": 2092,
+      "triangles_default_state": 2092,
+      "budget_triangles": 3000,
+      "within_budget": true,
+      "materials": 1,
+      "material_inventory": [
+        {
+          "name": "wagon_kit",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "name": "wagon_atlas.png",
+          "size_px": [
+            256,
+            256
+          ],
+          "mime": "image/png"
+        }
+      ],
+      "mesh_nodes": 6,
+      "skins": [],
+      "export_bounds_m": {
+        "width": 2.0048,
+        "height": 2.0733,
+        "depth": 4.4
+      },
+      "export_bounds_minmax_m": {
+        "min": [
+          -1.0136,
+          0.0,
+          -2.25
+        ],
+        "max": [
+          0.9912,
+          2.0733,
+          2.15
+        ],
+        "size": [
+          2.0048,
+          2.0733,
+          4.4
+        ]
+      },
+      "default_state_bounds_m": {
+        "width": 2.0048,
+        "height": 2.0733,
+        "depth": 4.4
+      },
+      "root": {
+        "node": "wagon_loads_root",
+        "transform_identity": true
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "extensions_used": [],
+      "loads": {
+        "load_sheaves": {
+          "triangles": 470,
+          "budget": 1200,
+          "within_budget": true,
+          "bounds_on_load_root_m": {
+            "min": [
+              -0.93,
+              0.0,
+              -2.25
+            ],
+            "max": [
+              0.93,
+              1.9633,
+              2.15
+            ],
+            "top_world_y": 2.778
+          }
+        },
+        "load_hay": {
+          "triangles": 240,
+          "budget": 1200,
+          "within_budget": true,
+          "bounds_on_load_root_m": {
+            "min": [
+              -1.0136,
+              0.0,
+              -2.25
+            ],
+            "max": [
+              0.9912,
+              2.0733,
+              2.15
+            ],
+            "top_world_y": 2.888
+          }
+        },
+        "load_manure": {
+          "triangles": 122,
+          "budget": 1200,
+          "within_budget": true,
+          "bounds_on_load_root_m": {
+            "min": [
+              -0.45,
+              0.0,
+              -1.94
+            ],
+            "max": [
+              0.45,
+              0.6872,
+              1.94
+            ],
+            "top_world_y": 1.502
+          }
+        },
+        "load_firewood": {
+          "triangles": 640,
+          "budget": 1200,
+          "within_budget": true,
+          "bounds_on_load_root_m": {
+            "min": [
+              -0.4367,
+              0.0002,
+              -1.9238
+            ],
+            "max": [
+              0.4495,
+              0.544,
+              1.9239
+            ],
+            "top_world_y": 1.359
+          }
+        },
+        "load_sacks": {
+          "triangles": 534,
+          "budget": 1200,
+          "within_budget": true,
+          "bounds_on_load_root_m": {
+            "min": [
+              -0.435,
+              0.0,
+              -1.6575
+            ],
+            "max": [
+              0.435,
+              0.2985,
+              1.6573
+            ],
+            "top_world_y": 1.113
+          }
+        },
+        "load_manure_cart": {
+          "triangles": 86,
+          "budget": 1200,
+          "within_budget": true,
+          "bounds_on_load_root_m": {
+            "min": [
+              -0.41,
+              0.0,
+              -0.7
+            ],
+            "max": [
+              0.41,
+              0.5326,
+              0.7
+            ]
+          }
+        }
+      },
+      "loads_note": "each load node's origin = wagon load_root (parent it there, identity transform); load_manure_cart is an extra sized for cart_two_wheel load_root"
+    }
+  ],
+  "kit_unique_materials": 6,
+  "kit_unique_material_names": [
+    "HORSE_LT_kit",
+    "LT_CATTLE_coat",
+    "body",
+    "garment",
+    "wagon_atlas_props",
+    "wagon_kit"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "wagon_atlas.png",
+      "size_px": [
+        256,
+        256
+      ],
+      "owner": "this job (source/textures/wagon_atlas.png)"
+    },
+    {
+      "name": "horse_lt_atlas",
+      "size_px": [
+        512,
+        256
+      ],
+      "owner": "LT-HORSE-001 r001 (embedded unchanged)"
+    },
+    {
+      "name": "lt_cattle_atlas",
+      "size_px": [
+        512,
+        256
+      ],
+      "owner": "LT-CATTLE-001 r001 (embedded unchanged)"
+    },
+    {
+      "name": "palette_a",
+      "size_px": [
+        256,
+        256
+      ],
+      "owner": "MED-PERSON-001 r001 (embedded unchanged)"
+    }
+  ],
+  "kit_unique_texture_hashes": [
+    "3c4e8015e9c8d306",
+    "4e4f1b955c5cd5c3",
+    "ad895cc31dd9ee93",
+    "b3b6ac7ca14c98c0"
+  ],
+  "repeated_instance_demo": {
+    "village_horses_ortho16.png": {
+      "kit_triangles_instantiated": 8706,
+      "instances": [
+        "h:team_wagon_horses.glb=5704",
+        "hl:wagon_loads.glb=470",
+        "d:person_wagon.glb=2532"
+      ]
+    },
+    "village_cart_ortho16.png": {
+      "kit_triangles_instantiated": 11420,
+      "instances": [
+        "c:cart_two_wheel.glb=812",
+        "cl:wagon_loads.glb=86",
+        "p:person_wagon.glb=2532",
+        "o:team_wagon_oxen.glb=5336",
+        "ol:wagon_loads.glb=122",
+        "e:person_wagon.glb=2532"
+      ]
+    }
+  },
+  "reference_ids": [
+    "MED-S1",
+    "MED-S3",
+    "MED-S5",
+    "MED-S6"
+  ],
+  "fixture_hashes": {
+    "art/returns/latene-batch1/LT-CATTLE-001/r001/models/ox_lt.glb": "439b905654816a893ed8f7caa9fbf06c5908c5d744053aabd17ea4ec2d797ec3",
+    "art/returns/latene-batch1/LT-HORSE-001/r001/models/horse_lt_tall.glb": "27e77004322ce174e9535e43e3ff1b39891c73f23b2e1496825aa71e27a52687",
+    "art/returns/medieval-batch1/MED-BARN-001/r001/models/barn_through.glb": "15bd471b72104fe9d1b6dbf5becc6110fa34481ed05f53f6d7caa4e535acbc2a",
+    "art/returns/medieval-batch1/MED-FARMSTEAD-001/r001/models/dung_heap.glb": "4fc3163a72442856f05e36f83dc847905a103b7fe5515cf3fb7f64231498892e",
+    "art/returns/medieval-batch1/MED-FARMSTEAD-001/r001/models/fence_wattle_5m.glb": "8ccd8994adfaebc3e41cea6cbd71dbdc0485e184990ec4a8e5459e755cbaa105",
+    "art/returns/medieval-batch1/MED-FARMSTEAD-001/r001/models/gate_yard.glb": "668c245fae63d0a7fe0b00d647cca20c5117f25eabd7aae2f9ca93e3e7460241",
+    "art/returns/medieval-batch2/MED-PERSON-001/r001/models/person_med_a.glb": "656bfb05e5eade2aa90c0099605f36dd186b2b6f723dd98e3b4acefd10ce4072",
+    "art/returns/medieval-batch2/MED-PERSON-001/r001/source/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+    "art/returns/medieval-batch2/MED-PERSON-001/r001/source/person_med_a.blend": "fab6ad689de11cb53b35c70e20370d99cb3b3da74525143ae3291399719dc916",
+    "art/returns/medieval-batch1/MED-VILLAGE-001/r001/models/hollow_way_segment.glb": "85a12531bea9db37ed83bdc0118b8f03de5348f46847870887934a53792dbdd3",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "fixture_commits": {
+    "art/lt-cattle-001-r001": "e4ef4d19573cb1e1f0210ebb74cd0eb1565c02fb",
+    "art/lt-horse-001-r001": "2473f87bb8d95ea4bc72818a10615e3505d7c4f8",
+    "art/med-barn-001-r001": "022cd0d0961cbd0b9212ea11ed79c5d934d3fb7e",
+    "art/med-farmstead-001-r001": "723e3b192c71c9e4da0e212148f8d7e1c2a83e30",
+    "art/med-person-001-r001": "5beb904c2a145c44c39bee2a62e7a7eb581e2d9d",
+    "art/med-village-001-r001": "050edd4b35c3ffa1d1e0d5953ed5ad2d50fb9f4a"
+  },
+  "parts_and_uncertainties": [
+    "All wagon/cart forms are R: no 1320 source for wagon construction, wheel type, tyres or steering (brief).",
+    "Ladder wagon (žebřiňák type) with pivoting front axle, coupling pole and removable ladder sides: R after later Central-European farm wagons.",
+    "Wheel diameters front 0.796 / rear 0.955 / cart 0.849 m (brief 0.8 / 1.0 / 0.9): R, tuned so 1 m of roll is a whole number of spoke periods.",
+    "No iron tyres by default; variant_iron_tyres optional (R). Iron limited to hub bands and linchpins.",
+    "Loads (sheaves, hay, manure, firewood, 6 sacks): R shapes; sheaf binding pole + ropes on load_sheaves.",
+    "Horses: LT-HORSE-001 horse_lt_tall stand-in with collar/trace harness (R) — pending MED-HORSE-001.",
+    "Oxen: LT-CATTLE-001 ox_lt (open PR #184) with a horn-yoke stand-in (R) — pending MED-PLOUGH-001 yoke.",
+    "Driver/pitcher appearance: MED-PERSON-001 person_med_a (open PR #229); people and actions are F/R.",
+    "Carting duties, wagon 'without a body', firewood haulage: later comparators only (MED-S3 rp. 3, 16th–17th c.)."
+  ],
+  "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+  "incorporated_resources": [
+    {
+      "resource": "LT-HORSE-001 r001 horse_lt_tall.glb",
+      "author": "project (Opus agent, LT-HORSE-001)",
+      "licence": "private project material, licence unselected",
+      "modification": "two instances re-parented into the team rig; collar/traces added; clips resampled to the team timeline"
+    },
+    {
+      "resource": "LT-CATTLE-001 r001 ox_lt.glb",
+      "author": "project (Opus agent, LT-CATTLE-001)",
+      "licence": "private project material, licence unselected",
+      "modification": "two instances re-parented into the team rig; horn-yoke stand-in added; clips resampled"
+    },
+    {
+      "resource": "MED-PERSON-001 r001 person_med_a.blend / gen_person_r002.py",
+      "author": "project (Opus agent, MED-PERSON-001)",
+      "licence": "private project material, licence unselected",
+      "modification": "copy opened read-only; new clips authored; props (fork, whip, goad, sheaf) grafted"
+    },
+    {
+      "resource": "preview-only fixtures: PERSON-001 r002, MED-VILLAGE-001 hollow_way_segment, MED-BARN-001 barn_through, MED-FARMSTEAD-001 gate_yard/fence/dung_heap",
+      "author": "project",
+      "licence": "private project material",
+      "modification": "none (not part of models/)"
+    }
+  ],
+  "deviations": [
+    "Wheel diameters 0.796/0.955/0.849 m instead of 0.8/1.0/0.9 m (whole-spoke rolling, no visible slip at loop seams).",
+    "Optional brake_pole anchor not provided (no brake gear modelled; brief bans brake shoes).",
+    "Extra load node load_manure_cart (86 tris) for the cart demo; extra anchors climb_spot (wagon) and handler_spot/shaft_grip_L/R (cart).",
+    "Extra person clips idle and drive_walk_ox (goad for oxen); drive_walk uses a whip, no reins modelled.",
+    "Team rigs reuse LT stand-ins (MED-HORSE-001 / MED-PLOUGH-001 not merged).",
+    "Animal hoof slip on the resampled stand-in gaits 7–18 % (horses) / 11–25 % (oxen) of travel while planted — stand-in limitation.",
+    "team_stop rounds each wheel's roll to whole spoke periods: ≈4 % wheel slip over the 2 s stop.",
+    "climb_on_load is not in place: it ends 0.815 m up on the bed (host re-parents to load_root).",
+    "Barn doors: a walking driver at driver_spot_L clears the jamb by only 0.041 m; the driver should lead the near horse or fall in behind at doors."
+  ]
+}

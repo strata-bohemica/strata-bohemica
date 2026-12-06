@@ -14707,6 +14707,81 @@
       "parent": "well_sweep"
      }
     }
+   },
+   "gate_wicket": {
+    "file": "MED-FARMSTEAD-001/r001/models/gate_wicket.glb",
+    "animations": {
+     "wicket_close": 1,
+     "wicket_open": 1
+    },
+    "anchors": {
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.7,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "gate_wicket"
+     },
+     "wicket_center": {
+      "translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "gate_wicket"
+     }
+    }
+   },
+   "dung_heap": {
+    "file": "MED-FARMSTEAD-001/r001/models/dung_heap.glb",
+    "animations": {},
+    "anchors": {
+     "heap_cart_spot": {
+      "translation": [
+       4.1,
+       0.0,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "dung_heap"
+     },
+     "heap_fork_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       2.15
+      ],
+      "yaw_deg_about_plusY": -180.0,
+      "yaw_deg": -180.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "dung_heap"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.6,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "dung_heap"
+     }
+    }
    }
   }
  },
@@ -15749,6 +15824,116 @@
       "frame": "world",
       "source_key": "rest_world_position_m",
       "parent": "mare_rig"
+     }
+    }
+   }
+  }
+ },
+ "MED-WAGON-001": {
+  "source": "medieval-batch1/MED-WAGON-001",
+  "rev": "r001",
+  "models": {
+   "cart_two_wheel": {
+    "file": "MED-WAGON-001/r001/models/cart_two_wheel.glb",
+    "animations": {
+     "wheels_roll": 1.0
+    },
+    "anchors": {
+     "wheel_L": {
+      "translation": [
+       0.62,
+       0.0,
+       -0.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "wheel_R": {
+      "translation": [
+       -0.62,
+       0.0,
+       -0.05
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "shaft_grip_L": {
+      "translation": [
+       0.24,
+       0.9,
+       2.02
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "shaft_grip_R": {
+      "translation": [
+       -0.24,
+       0.9,
+       2.02
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "handler_spot": {
+      "translation": [
+       0.0,
+       0.0,
+       1.58
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "load_root": {
+      "translation": [
+       0.0,
+       0.595,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "tail_board": {
+      "translation": [
+       0.0,
+       0.62,
+       -0.76
+      ],
+      "yaw_deg_about_plusY": 180.0,
+      "yaw_deg": 180.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       1.9,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "pos_m",
+      "parent": "cart_root"
      }
     }
    }
