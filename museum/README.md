@@ -145,6 +145,36 @@ app/museum_village.gd   base light -> weather.apply (the weather multiplies it) 
   Single runs of the same state differed by up to 40 % (heat), so these are rough: no slowdown against main can be seen; at night the switched-off sun's shadow pays for the hearth's shadow. A second fire shadow was not measured. Not measured on a phone or on a reference device (SB-009 lists none), so the minimum frame rate of the web build on a weak device is not established.
 - Checked in `checks/museum_village/test_lighting.gd`: purity (same t, any order, negative times), the day's period (and across midnight), continuity of the light of the day and of the hearth, noon white and high, night dark, dusk warmer than dawn and low with long shadows, a lively fire calmer with reduced motion, no frame-to-frame jitter at x10/x40 while x1 is unchanged and the fast flicker fades smoothly with the speed, the app's speed reaching the fires, the hearth's windows against the period's segments, the budget (at most 8 whatever is asked, shadows a subset, a hearth inside only with its shadow or cut away, nearest first, no energy no place), over a day from near and far at most 4/8 lights and 0/1 shadows, no visible light keeping a shadow after higher -> lower quality, night -> day or a cutaway (read from the lights themselves), no shadow by day, night dark away from the fires and lit by a door, the same lights for the same time and camera after scrubbing, the app's light with the weather off and multiplied by cloud with it on, the quality button and its saved choice, no new control on screen; mutants that must fail: a counter between calls, a random generator, a remembered last value, a flicker that does not fit the day, a jump at dawn, a flicker not scaled by the speed, no cap at 8 lights, a light view that keeps the lights it had, a light view that never switches a shadow off.
 
+## Data and performance budget (SB-098)
+
+One provisional budget covers every epoch, registered or planned. `museum/data/budget.json` holds the thresholds
+(class **F**, our choice; the owner has not confirmed the numbers yet) and `checks/museum_village/test_budget.gd`
+reads every `museum/data/periods/*.json`, resolves every `ASSET/model` reference in its village, homesteads, crafts
+and exhibits, and sums the unique GLB files and their triangles. A new period manifest without a budget row fails the
+test, so no epoch can skip the measurement.
+
+```sh
+checks/museum_village/run.sh budget
+```
+
+Measured on 2026-12-05 (data files as shipped; triangles from the GLB index buffers):
+
+| Epoch | GLB data | Triangles | Budget |
+|---|---:|---:|---:|
+| `bronze_late` (reference) | 21.36 MB | 93 963 | 30 MB / 120 000 |
+| `hallstatt_c` | 10.55 MB | 62 322 | 18 MB / 90 000 |
+| `eneolithic` (village only; homesteads planned) | 1.64 MB | 6 028 | 35 MB / 140 000 |
+| `high_medieval` | 17.19 MB | 51 301 | 28 MB / 90 000 |
+| `early_slavic` (village, homesteads, crafts and find cards) | 39.73 MB | 75 838 | 42 MB / 120 000 |
+| global cap | 45 MB | 180 000 | — |
+
+The table sums the source GLBs an epoch references, which a headless test can measure; it is not the compressed
+`.pck` or the first-load transfer, which the web export adds separately (the engine alone is about 30 MB). The frame
+rate on the Intel UHD 620 and in the web build is a separate, manual measurement on the same build (the weather and
+light sections record the method: interleaved 300-frame runs, overview, vsync off, three runs per state, because the
+same build differed by up to 40 % between runs). Compare a web export by its `.pck` and first-load bytes, not by the
+source GLBs alone.
+
 ## Web build
 
 `export_presets.cfg` has a single-threaded Web preset (no special server headers needed). `.github/workflows/pages.yml` exports it in a
@@ -338,7 +368,7 @@ when the source names one:
 
 Log levels, one line per anchor and finding: `error`, `bone_attached`, `borrowed`, `heuristic`, `degenerate_yaw`, and
 `world_with_parent`: the position is a world/rest-pose value although the anchor hangs on a parent (881 anchors in the returns, e.g.
-SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor that hangs on a parent with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
+SLAV-BUILD-001 `belt_side.L`, MED-HORSE-001 `bridle`). `catalogue.gd` (`Catalogue.anchor`) reads `translation` as a point in the model's space; an anchor on the model root is accepted even when the export calls its frame `local`, while an anchor that hangs on a bone with a `frame` other than `model` is refused with an error and an empty result (SB-224). Use `frame` before placing something on a bone anchor; do not use `.pos` for it.
 
 Not converted (state of the returns, `--check-anchors`): HAL-FIRING-001 `firing_props`/`firing_states_extra` lists of child node names
 (ash_rake, daub_basket, daub_lump, pole_stoke, pot_green_tray, sherd_basket, State_CoverHalf, State_Unloading: positions only in the GLB
@@ -353,6 +383,21 @@ models needed), prints one `anchor <level> ...` line per finding and a count, an
 **before** it writes `data/assets.json` (the assets it already copied stay); `--allow-anchor-errors` writes it anyway, leaving the bad
 anchors out, and exits 0; `--dry-run` writes nothing and exits 0 even when anchors are in error (read the log). Test:
 `checks/museum_village/run.sh sync_assets` (Python, `checks/sync_assets/`; real anchors from the returns as fixtures).
+
+### Clip names and `Helpers` (SB-142)
+
+Godot 4.5.1 trims a trailing `_loop` (or `-loop`) from a GLB animation name and turns the clip's loop on. `sync_assets.py`
+stores the trimmed name in `data/assets.json` (`dig_spade_loop` -> `dig_spade`), or `PoseDriver.apply` would silently skip the
+clip. The four older clips stored with the raw suffix were renamed together with their data references.
+
+`Catalogue.instantiate` hides a node named `Helpers` (a preview outline; Godot ignores `KHR_node_visibility`), so the
+reference-only `hamlet_markers.glb` cannot draw its 40 m square if another epoch imports it. No model of the SLAV v1
+selection has such a node.
+
+### Licence on the imported copies (SB-097, SB-142)
+
+`LICENSE-ASSETS.md` covers every model in `assets/`. The studio returns still say "unselected"; each imported asset's
+`asset.json` (`own_work_license`) and `PROVENANCE.md` (`## Museum use`) carry the museum licence instead.
 
 ## Evidence
 

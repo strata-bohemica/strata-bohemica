@@ -1,0 +1,113 @@
+{
+  "id": "pottery",
+  "schema": 2,
+  "name": {
+    "cs": "Hrnčířství a výpal",
+    "en": "Pottery and firing"
+  },
+  "skin": "SLAV-POTTERY-002/person_potting",
+  "block": {
+    "enter": "pot_kneel_enter",
+    "cycle": [
+      [
+        "pot_coil_build",
+        null
+      ],
+      [
+        "pot_smooth",
+        null
+      ]
+    ],
+    "exit": "pot_kneel_exit"
+  },
+  "props": [
+    {
+      "id": "board",
+      "asset": "SLAV-POTTERY-002/potting_board",
+      "place": {
+        "station": "work_anchor"
+      }
+    },
+    {
+      "id": "clay",
+      "asset": "SLAV-POTTERY-002/clay_lump_set",
+      "place": {
+        "on": "prop:board",
+        "node": "pot_base"
+      }
+    },
+    {
+      "id": "firing_hollow",
+      "asset": "SLAV-POTTERY-002/firing_hollow",
+      "place": {
+        "at": [3.03, 0.6, -2.22, 0.0]
+      }
+    },
+    {
+      "id": "drying_row",
+      "asset": "SLAV-POTTERY-002/drying_row",
+      "place": {
+        "at": [2.2, 0.6, -2.22, 90.0]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Keramika pražského typu je ručně dělaná, z hrubého písčitého materiálu a nezdobená; v souboru z Roztok 2001 nebylo použití hrnčířského kruhu prokázáno, ojedinělé obtáčení se objevuje až v mladší fázi (SLAV-B3 s. 161–162).",
+          "en": "Prague-type pottery is hand-made, of coarse sandy material and undecorated; the 2001 Roztoky assemblage showed no use of the potter's wheel, and occasional wheel-shaping appears only in a later phase (SLAV-B3 pp. 161–162)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Nádoby z Libice mají štíhlý vázovitý a vydutě zploštělý tvar; naměřené výšky jsou 25,8–25,9, 19,6–20,1 a 14,9–15,3 cm, hmota hrubá písčitá a nádoby nezdobené (SLAV-B2 s. 165, 172, 181).",
+          "en": "The Libice vessels have a slender vase-like and a bulging flattened form; the measured heights are 25.8–25.9, 19.6–20.1 and 14.9–15.3 cm, the fabric coarse and sandy, and the vessels undecorated (SLAV-B2 pp. 165, 172, 181)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Výpal vzorků z Roztok 2001 se pohyboval těsně pod 800 °C; jediný vzorek z objektu 1100 přesáhl 900 °C, pravděpodobně do 950 °C (SLAV-B3 s. 162).",
+          "en": "The firing of the 2001 Roztoky samples stayed just below 800 °C; a single sample from feature 1100 exceeded 900 °C, probably up to 950 °C (SLAV-B3 p. 162)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Výpal v otevřené jámě a jeho podoba jsou rekonstrukce; žádnou hrnčířskou pec v přečtených pramenech nemáme doloženu (SLAV-S3 s. 376).",
+          "en": "Firing in an open hollow and its form are reconstructed; no pottery kiln is attested in the sources read (SLAV-S3 p. 376)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Stavba z hliněných válečků, hlazení prsty, hrnčířská deska, sušení a výpal v jámě jsou R; tvary nádob se opírají o Libici a o model SLAV-POTTERY-001. Oděv je rekonstrukce, doklad není: oděv se nedochoval (ojedinělý len na nášivce z Roztok), střih, barva i obuv jsou R (SLAV-B1 s. 149–152).",
+      "en": "Coil-building, finger smoothing, the potting board, drying and firing in a hollow are R; the vessel forms follow Libice and the SLAV-POTTERY-001 model. The dress is a reconstruction, not evidence: the dress has not survived (a single linen scrap on a Roztoky appliqué); cut, colour and footwear are R (SLAV-B1 pp. 149–152)."
+    },
+    "unknown": [
+      {
+        "cs": "Kdo a kdy hrnčířil a zda to bylo řemeslo.",
+        "en": "Who potted, when, and whether it was a craft specialism."
+      },
+      {
+        "cs": "Podoba výpalu a velikost vsázky.",
+        "en": "The form of the firing and the size of the batch."
+      },
+      {
+        "cs": "Přesné složení hlíny a podíl příměsí.",
+        "en": "The exact clay composition and the share of temper."
+      }
+    ],
+    "sources": [
+      "Profantová 2005, Památky archeologické 96, pp. 161–162 (SLAV-B3)",
+      "Princová-Justová 2003, Památky archeologické 94, pp. 165, 172, 181 (SLAV-B2)",
+      "Malyková – Lutovský 2016, Archeologie ve středních Čechách 20, p. 376 (SLAV-S3)",
+      "Profantová 2013, Památky archeologické 104, pp. 149–152 (SLAV-B1)",
+      "SLAV-POTTERY-001 r001 PROVENANCE.md",
+      "SLAV-POTTERY-002 r001 PROVENANCE.md"
+    ]
+  }
+}

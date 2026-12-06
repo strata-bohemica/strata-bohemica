@@ -1,0 +1,86 @@
+{
+  "id": "grinding",
+  "schema": 2,
+  "name": {
+    "cs": "Mletí obilí na rotačním žernovu",
+    "en": "Milling grain on a rotary quern"
+  },
+  "skin": "SLAV-QUERN-001/person_grind_floor",
+  "block": {
+    "enter": "grind_kneel_enter",
+    "cycle": [
+      [
+        "grind_rotary_kneel_floor",
+        null
+      ]
+    ],
+    "exit": "grind_kneel_exit"
+  },
+  "props": [
+    {
+      "id": "quern",
+      "asset": "SLAV-QUERN-001/quern_floor_set",
+      "place": {
+        "station": "grind_spot"
+      }
+    },
+    {
+      "id": "grain_pot",
+      "asset": "SLAV-POTTERY-001/pot_squat_s",
+      "place": {
+        "on": "prop:quern",
+        "node": "grain_pot_spot"
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Štítarech jsou součásti žernovů v pěti zásobních jamách: kruhové kameny o průměru 41–44 cm, čtyři rozbité a tři celé, z místní ortoruly; většina jam je mladší než kultura pražského typu (SLAV-S3 s. 379–380).",
+          "en": "At Štítary, quern parts occur in five storage pits: round stones 41–44 cm across, four broken and three whole, of local orthogneiss; most of the pits are later than the Prague-type culture (SLAV-S3 pp. 379–380)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "V Roztokách popisek fotografie uvádí pár rotačních žernovů v jámě (SLAV-S10 s. 9).",
+          "en": "At Roztoky a photograph caption mentions a pair of rotary querns in a pit (SLAV-S10 p. 9)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Dřevěné vřeteno, rukojeť, klečení a otáčení jednou rukou jsou rekonstrukce; zrno se přisypávalo lžící a mouka smetala proutěným věchtem (SLAV-QUERN-001).",
+          "en": "The wooden spindle, handle, kneeling pose and one-handed turning are reconstructions; grain was fed with a scoop and flour swept with a twig whisk (SLAV-QUERN-001)."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Žernov je náš model SLAV-QUERN-001 (R); kruhový tvar kamene vychází ze Štítar, ale dřevěné součásti ani postoj doloženy nejsou. Oděv je rekonstrukce, doklad není: oděv se nedochoval (ojedinělý len na nášivce z Roztok), střih, barva i obuv jsou R (SLAV-B1 s. 149–152).",
+      "en": "The quern is our SLAV-QUERN-001 model (R); the round stone follows Štítary, but the wooden parts and the posture are not attested. The dress is a reconstruction, not evidence: the dress has not survived (a single linen scrap on a Roztoky appliqué); cut, colour and footwear are R (SLAV-B1 pp. 149–152)."
+    },
+    "unknown": [
+      {
+        "cs": "Jaké obilí se mlelo a kdo v domácnosti mlel.",
+        "en": "Which grain was ground and who in the household ground it."
+      },
+      {
+        "cs": "Přesný tvar dřevěného vřetene a rukojeti.",
+        "en": "The exact form of the wooden spindle and handle."
+      },
+      {
+        "cs": "Zda měla žernov každá domácnost.",
+        "en": "Whether every household had a quern."
+      }
+    ],
+    "sources": [
+      "Malyková – Lutovský 2016, Archeologie ve středních Čechách 20, pp. 375, 379–380 (SLAV-S3)",
+      "Archeologický atlas Čech: Roztoky u Prahy, p. 9 (SLAV-S10)",
+      "Profantová 2013, Památky archeologické 104, pp. 149–152 (SLAV-B1)",
+      "SLAV-QUERN-001 r001 PROVENANCE.md"
+    ]
+  }
+}

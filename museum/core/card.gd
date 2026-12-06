@@ -24,7 +24,7 @@ static func build(craft: Dictionary, homestead: Dictionary, lang: String, phase:
 		"detail": I18n.pick(card.detail.button, lang) if card.has("detail") else ""}
 
 ## The card of one exhibited object (a find shown on its own, not a craft at a homestead).
-##   exhibit: {id, name: {cs, en}, kind: {cs, en}, card: {status, evidence, reconstruction, unknown, sources, figures}}
+##   exhibit: {id, name: {cs, en}, kind: {cs, en}, card: {status, evidence, reconstruction, unknown, sources, figures, detail}}
 static func build_exhibit(exhibit: Dictionary, lang: String) -> Dictionary:
 	var card: Dictionary = exhibit.card
 	return {
@@ -35,7 +35,7 @@ static func build_exhibit(exhibit: Dictionary, lang: String) -> Dictionary:
 		"now": "",
 		"sections": _sections(card, lang),
 		"footer": I18n.tr_("ui.provisional", lang),
-		"detail": ""}
+		"detail": I18n.pick(card.detail.button, lang) if card.has("detail") else ""}
 
 ## What is wrong with one figure entry of the card data; empty when it can be shown in both languages.
 static func figure_problems(fig: Dictionary) -> Array[String]:

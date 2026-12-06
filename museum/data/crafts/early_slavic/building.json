@@ -1,0 +1,87 @@
+{
+  "id": "building",
+  "schema": 2,
+  "name": {
+    "cs": "Stavba domu",
+    "en": "House building"
+  },
+  "skin": "SLAV-BUILD-001/person_build_dig",
+  "block": {
+    "cycle": [
+      [
+        "dig_spade",
+        null
+      ],
+      [
+        "fill_basket",
+        null
+      ]
+    ]
+  },
+  "props": [
+    {
+      "id": "build_kit",
+      "asset": "SLAV-BUILD-001/build_props",
+      "place": {
+        "at": [0.0, 0.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Domy jsou jednoprostorové polozemnice s poměrem stran asi 1,1 a plochou 4–17 m², nejčastěji 9–12 m²; hlavní sloup stál vždy na delší straně (SLAV-S1 s. 419).",
+          "en": "The houses are single-room sunken dwellings with a side ratio of about 1.1 and a floor of 4–17 m², most often 9–12 m²; the main post always stood on the longer side (SLAV-S1 p. 419)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Dochované zahloubení je 10–100 cm a původní hloubku nelze určit. Stěny tvořila svislá prkna držená rámem rohových sloupů; proplétaná stěna je nepravděpodobná a stavební dřevo bylo předběžně hlavně jedle (SLAV-S1 s. 419–420).",
+          "en": "The preserved sunken depth is 10–100 cm and the original depth cannot be determined. The walls were vertical planks held by a frame of corner posts; a wattle wall is unlikely, and the building timber was preliminarily mainly fir (SLAV-S1 pp. 419–420)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Výplň zaniklého domu má sled vrstev P–G–C–B; vrstva C je zarovnávací vrstva z materiálu vykopaného u nového domu poblíž a vrstva B souvisí s pozdějším odpadním prostorem (SLAV-S1 s. 425–426).",
+          "en": "The fill of an abandoned house follows the layer sequence P–G–C–B; layer C is a levelling layer of material dug from a new house nearby, and layer B relates to a later refuse area (SLAV-S1 pp. 425–426)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Výklad sledu jako životního cyklu domu a podoba výplně jsou R; dům v této scéně staví model SLAV-HOUSE-002 a zůstává ve stavu rámu.",
+          "en": "The reading of the sequence as a house life cycle and the form of the fill are R; the house in this scene is the SLAV-HOUSE-002 model and remains in its frame state."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Postup stavby, rám, střecha, vchod a výběr dřeva jsou rekonstrukce; půdorys vychází ze tří změřených kolínských domů. Oděv je rekonstrukce, doklad není: oděv se nedochoval (ojedinělý len na nášivce z Roztok), střih, barva i obuv jsou R (SLAV-B1 s. 149–152).",
+      "en": "The building sequence, frame, roof, entrance and choice of timber are reconstructed; the plan follows three measured Kolín houses. The dress is a reconstruction, not evidence: the dress has not survived (a single linen scrap on a Roztoky appliqué); cut, colour and footwear are R (SLAV-B1 pp. 149–152)."
+    },
+    "unknown": [
+      {
+        "cs": "Původní hloubka zahloubení a výška stěny.",
+        "en": "The original sunken depth and the wall height."
+      },
+      {
+        "cs": "Krytina střechy a přesná podoba vchodu.",
+        "en": "The roof covering and the exact form of the entrance."
+      },
+      {
+        "cs": "Kdo dům stavěl a jak dlouho stavba trvala.",
+        "en": "Who built the house and how long the building took."
+      }
+    ],
+    "sources": [
+      "Kuna – Profantová 2011, Histria Antiqua 20, pp. 419–420, 425–426 (SLAV-S1)",
+      "Profantová 2013, Památky archeologické 104, pp. 149–152 (SLAV-B1)",
+      "SLAV-HOUSE-002 r001 PROVENANCE.md",
+      "SLAV-BUILD-001 r001 PROVENANCE.md"
+    ]
+  }
+}

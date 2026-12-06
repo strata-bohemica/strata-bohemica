@@ -1,0 +1,144 @@
+{
+  "id": "hs-03",
+  "schema": 2,
+  "craft": "pig_herding",
+  "name": {
+    "cs": "Pasačka prasat",
+    "en": "The pig herder"
+  },
+  "house": {
+    "model": "SLAV-HOUSE-001/house_394x366",
+    "door_inside_anchor": "entry_inside",
+    "entry_anchor": "entry",
+    "hearth_anchor": "oven_corner",
+    "note": "F: the sunken 3.94 x 3.66 m house (SLAV-S3 p. 373, class E for the plan) stands on our chosen terrace; its orientation and the use of the oven corner are F."
+  },
+  "workplace": {
+    "pos": [
+      6.2,
+      0.0,
+      5.4
+    ],
+    "yaw_deg": 0.0,
+    "note": "F: pig herding happens in the yard beyond the door side of the house; the exact spot is our choice."
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -0.55,
+      0.1,
+      -2.28
+    ],
+    "yaw_deg": 90.0,
+    "note": "F: no sleeping place is known for this house. The straw bed lies on the built bench at the model's bench_1 anchor, its head to the east; the way to the door leaves the bed on its long side."
+  },
+  "walker": "SLAV-PERSON-001/person_slav_c",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.027,
+  "animals": [
+    {
+      "asset": "SLAV-PIG-001/pig_sow",
+      "pos": [
+        4.8,
+        0.0,
+        5.0
+      ],
+      "yaw_deg": 18.0,
+      "cycle": [
+        [
+          "graze",
+          2.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "root",
+          2.0,
+          "loop"
+        ],
+        [
+          "lie_down",
+          1.0,
+          "once"
+        ],
+        [
+          "lie_idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "stand_up",
+          1.0,
+          "once"
+        ]
+      ]
+    },
+    {
+      "asset": "SLAV-PIG-001/pig_young",
+      "pos": [
+        5.6,
+        0.0,
+        4.2
+      ],
+      "yaw_deg": -131.0,
+      "cycle": [
+        [
+          "graze",
+          2.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "root",
+          2.0,
+          "loop"
+        ],
+        [
+          "walk",
+          2.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "SLAV-PIG-001/pig_piglet",
+      "pos": [
+        4.2,
+        0.0,
+        6.0
+      ],
+      "yaw_deg": 82.0,
+      "cycle": [
+        [
+          "idle",
+          1.0,
+          "loop"
+        ],
+        [
+          "root",
+          1.0,
+          "loop"
+        ],
+        [
+          "run",
+          1.0,
+          "loop"
+        ],
+        [
+          "idle",
+          1.0,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "SLAV epoch. Homestead hs-03 (pig herding in the wood pasture), craft `pig_herding` (the card comes in SB-146). The house is SLAV-HOUSE-001 (R); the layout, the bed, the pigs and their places are our choice (F). No claim of actual settlement at Březnice."
+}

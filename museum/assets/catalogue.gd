@@ -31,12 +31,15 @@ static func clip_lengths(ref: String) -> Dictionary:
 	return model(ref).get("animations", {})
 
 ## Anchor from the asset's own asset.json: {"pos": Vector3, "yaw": float (radians)}, a point in the model's space.
-## An anchor that hangs on a parent node (a bone) with a frame other than "model" is not such a point: refused with an error and {}.
+## An anchor on the model root (its parent is the model itself) is such a point even when the export calls its frame "local".
+## An anchor that hangs on a bone with a frame other than "model" is not: refused with an error and {}.
 static func anchor(ref: String, anchor_name: String) -> Dictionary:
 	var a: Dictionary = model(ref).get("anchors", {}).get(anchor_name, {})
 	if a.is_empty():
 		return {}
-	if str(a.get("frame", "model")) != "model" and str(a.get("parent", "")) != "":
+	var parent := str(a.get("parent", ""))
+	var root := ref.split("/")[1] if ref.split("/").size() == 2 else ""
+	if str(a.get("frame", "model")) != "model" and parent != "" and parent != root:
 		push_error("Catalogue.anchor(%s, %s): the anchor hangs on node '%s' (frame %s), not a point in the model's space" % [ref, anchor_name, a.parent, a.frame])
 		return {}
 	var t: Array = a.translation
@@ -44,4 +47,16 @@ static func anchor(ref: String, anchor_name: String) -> Dictionary:
 
 static func instantiate(ref: String) -> Node3D:
 	var scene := load(path(ref)) as PackedScene
-	return null if scene == null else scene.instantiate() as Node3D
+	if scene == null:
+		return null
+	var root := scene.instantiate() as Node3D
+	if root != null:
+		hide_helpers(root)
+	return root
+
+## Godot 4.5.1 ignores KHR_node_visibility, so a GLB "Helpers" node (a preview outline, e.g. in the
+## reference-only hamlet_markers.glb) would be drawn. Hide it, and its subtree, on every instantiation.
+static func hide_helpers(root: Node) -> void:
+	for n in root.find_children("Helpers", "", true, false):
+		if n is Node3D:
+			(n as Node3D).visible = false

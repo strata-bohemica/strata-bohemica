@@ -1,0 +1,60 @@
+{
+  "id": "slav-skramniky-oven-6",
+  "name": {
+    "cs": "Pec domu 6 ze Skramníků",
+    "en": "Oven of house 6 at Skramníky"
+  },
+  "kind": {
+    "cs": "Nálezová karta: otopné zařízení",
+    "en": "Find card: heating device"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pec domu 6 ze Skramníků stojí v severovýchodním rohu na malém stupni, je otevřená k jihu a je z místní kouřimské ortoruly; topeniště má 60 × 60 cm (SLAV-S2 s. 339).",
+          "en": "The oven of house 6 at Skramníky stands in the north-east corner on a low step, is open to the south and is of local Kouřim orthogneiss; its firebox is 60 × 60 cm (SLAV-S2 p. 339)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "V peci bylo málo kamene, což autoři vykládají jako možné záměrné rozebrání před opuštěním domu (SLAV-S1 s. 421; SLAV-S2 s. 343).",
+          "en": "Little stone remained in the oven, which the authors interpret as possible deliberate dismantling before the house was abandoned (SLAV-S1 p. 421; SLAV-S2 p. 343)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Výška pece, klenba, přesah a sled topení jsou rekonstrukce; karta nepopisuje kresbu řezu výzkumu.",
+          "en": "The oven height, vault, projection and firing sequence are reconstructed; the card does not describe an excavation section drawing."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Model pece je SLAV-OVEN-001/oven_stone_ne_step, tedy obecná rekonstrukce rohové pece, ne přesná kopie pece domu 6. Kámen, orientace a rozměr topeniště vycházejí z pramene (R pro nadzemní podobu).",
+      "en": "The oven model is SLAV-OVEN-001/oven_stone_ne_step, a general reconstruction of a corner oven, not an exact copy of the oven of house 6. The stone, orientation and firebox size follow the source (R for the above-ground form)."
+    },
+    "unknown": [
+      {
+        "cs": "Výška pece a podoba klenby.",
+        "en": "The oven height and the form of the vault."
+      },
+      {
+        "cs": "Zda byla pec úmyslně rozebrána, nebo jen vybrána.",
+        "en": "Whether the oven was deliberately dismantled or merely robbed."
+      },
+      {
+        "cs": "Co se v peci peklo nebo sušilo.",
+        "en": "What was baked or dried in the oven."
+      }
+    ],
+    "sources": [
+      "Baloun – Zemanová 2010, Archeologie ve středních Čechách 14, pp. 339, 343 (SLAV-S2)",
+      "Kuna – Profantová 2011, Histria Antiqua 20, p. 421 (SLAV-S1)",
+      "SLAV-OVEN-001 r001 PROVENANCE.md"
+    ]
+  }
+}

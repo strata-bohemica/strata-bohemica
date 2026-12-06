@@ -1,0 +1,1112 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-HAMLET-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Opus 5.5 modeller (GitHub Copilot agent) for the bronze-age-village project",
+ "actual_agent_model": "claude-opus-5.5",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generator, glTF exporter/importer)",
+  "Godot 4.5.1-stable (official) (Compatibility / OpenGL3, GPU captures on Apple M1 Pro)",
+  "Python 3 + numpy + Pillow (atlas, layout, GLB inspection)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "orientation_note": "+Z = south (front), +X = east; hamlet_layout.json is in the LAND-001 zone B frame",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "measured_source_dimensions_used": {
+  "H1 pit": "3.94 x 3.66 m (Kolin-Stitary house 520, SLAV-S3 p. 373)",
+  "H2 pit": "3.12 x 2.98 m (Skramniky house 6, SLAV-S2 pp. 339, 341)",
+  "H3 pit": "2.97 x 2.88 m (Kolin-Stitary house 640, SLAV-S3 p. 374)",
+  "note": "used only as footprints in hamlet_layout.json; no returned model claims a measured dimension"
+ },
+ "models": [
+  {
+   "file": "models/hamlet_markers.glb",
+   "description": "Layout empties (houses H0-H4, pits, refuse hollow, heaps, stone stack, woodpiles, gathering spot, path ends, pig/hen spots, entries, spoil drop, label) and one node per path piece; a 48-triangle 40 m outline under `Helpers` (preview only, see CHECKS for visibility).",
+   "triangles": 48,
+   "triangles_per_piece": null,
+   "triangle_budget": "<= 50 (helper geometry)",
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "SLAVHAM_helper_marker"
+   ],
+   "textures": [],
+   "export_bounds_m": {
+    "width": 40.0,
+    "height": 0.05,
+    "depth": 40.0,
+    "min": [
+     -20.0,
+     0.0,
+     -20.0
+    ],
+    "max": [
+     20.0,
+     0.05,
+     20.0
+    ],
+    "note": "only geometry is the Helpers outline (40 x 40 m square)"
+   },
+   "mesh_nodes": 1,
+   "anchors": {
+    "clay_pit": {
+     "pos": [
+      13.0,
+      0.0,
+      9.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "entry_H1": {
+     "pos": [
+      -9.015,
+      0.0,
+      -6.42
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "entry_H2": {
+     "pos": [
+      7.78,
+      0.0,
+      -5.76
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "entry_H3": {
+     "pos": [
+      -3.2575,
+      0.0,
+      9.19
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "gathering_spot": {
+     "pos": [
+      -1.6,
+      0.0,
+      1.4
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "grain_pit": {
+     "pos": [
+      -5.5,
+      0.0,
+      -1.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "hen_spot_1": {
+     "pos": [
+      -7.6,
+      0.0,
+      -5.8
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "hen_spot_2": {
+     "pos": [
+      9.2,
+      0.0,
+      -5.6
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "house_H0": {
+     "pos": [
+      1.0516,
+      0.0,
+      -13.8084
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "house_H1": {
+     "pos": [
+      -10.0,
+      0.0,
+      -9.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "house_H2": {
+     "pos": [
+      7.0,
+      0.0,
+      -8.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "house_H3": {
+     "pos": [
+      -4.0,
+      0.0,
+      7.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "house_H4": {
+     "pos": [
+      7.1716,
+      0.0,
+      -13.8084
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "label_anchor": {
+     "pos": [
+      -20.0,
+      0.0,
+      -20.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "path_brook_start": {
+     "pos": [
+      3.0,
+      0.0,
+      20.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "path_piece_00_straight": {
+     "pos": [
+      3.0,
+      0.0,
+      20.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_01_straight": {
+     "pos": [
+      3.0,
+      0.0,
+      16.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_02_curve": {
+     "pos": [
+      3.0,
+      0.0,
+      12.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_03_curve": {
+     "pos": [
+      1.3923,
+      0.0,
+      6.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_04_straight": {
+     "pos": [
+      1.3923,
+      0.0,
+      6.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_05_fork": {
+     "pos": [
+      1.3923,
+      0.0,
+      2.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_06_straight": {
+     "pos": [
+      1.3923,
+      0.0,
+      -2.0
+     ],
+     "yaw_deg": 180.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_07_curve": {
+     "pos": [
+      2.1961,
+      0.0,
+      -9.0
+     ],
+     "yaw_deg": 330.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_08_curve": {
+     "pos": [
+      2.1961,
+      0.0,
+      -9.0
+     ],
+     "yaw_deg": 150.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_09_curve": {
+     "pos": [
+      -2.4233,
+      0.0,
+      -4.5524
+     ],
+     "yaw_deg": 15.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_10_straight": {
+     "pos": [
+      -2.4233,
+      0.0,
+      -4.5524
+     ],
+     "yaw_deg": 195.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_11_straight": {
+     "pos": [
+      -3.4586,
+      0.0,
+      -8.4161
+     ],
+     "yaw_deg": 195.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_12_straight": {
+     "pos": [
+      -4.4939,
+      0.0,
+      -12.2798
+     ],
+     "yaw_deg": 195.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_13_straight": {
+     "pos": [
+      -5.5291,
+      0.0,
+      -16.1435
+     ],
+     "yaw_deg": 195.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_14_straight": {
+     "pos": [
+      3.0,
+      0.0,
+      20.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_15_straight": {
+     "pos": [
+      3.0,
+      0.0,
+      24.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_pieces"
+    },
+    "path_piece_16_straight": {
+     "pos": [
+      3.0,
+      0.0,
+      28.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_pieces"
+    },
+    "path_plateau_start": {
+     "pos": [
+      -6.5644,
+      0.0,
+      -20.0072
+     ],
+     "yaw_deg": 195.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "pig_rest": {
+     "pos": [
+      -16.0,
+      0.0,
+      16.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "refuse_hollow_1": {
+     "pos": [
+      -14.0,
+      0.0,
+      2.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "spoil_drop_H0": {
+     "pos": [
+      2.65,
+      0.0,
+      -13.0
+     ],
+     "yaw_deg": 270.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "spoil_heap_fresh": {
+     "pos": [
+      4.11,
+      0.0,
+      -17.6
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "spoil_heap_weathered": {
+     "pos": [
+      -10.0,
+      0.0,
+      13.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "stone_stack": {
+     "pos": [
+      4.11,
+      0.0,
+      -13.7
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "woodpile_1": {
+     "pos": [
+      -11.4,
+      0.0,
+      -5.85
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "woodpile_2": {
+     "pos": [
+      10.65,
+      0.0,
+      -8.0
+     ],
+     "yaw_deg": 90.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    },
+    "woodpile_3": {
+     "pos": [
+      -5.6,
+      0.0,
+      9.75
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_hamlet_markers"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "SLAVHAM_helper_marker": "OPAQUE"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  },
+  {
+   "file": "models/path_segments.glb",
+   "description": "Three mutually exclusive beaten-earth path pieces sharing one origin (joint_in, travel +Z): path_straight_4m, path_curve_30deg (R = 6 m, turns towards +X; place reversed to turn the other way), path_fork (4 m trunk + branch at 45 deg to +X). 0.8 m tread with low verge lips, 1.0 m overall, slightly worn in; skirt to y = -0.06. The host shows one child node per instance.",
+   "triangles": 477,
+   "triangles_per_piece": {
+    "path_curve_30deg": 128,
+    "path_fork": 221,
+    "path_straight_4m": 128
+   },
+   "triangle_budget": "<= 300 each piece",
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "SLAVHAM_atlas_opaque"
+   ],
+   "textures": [
+    {
+     "name": "hamlet_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.1163,
+    "height": 0.086,
+    "depth": 4.2163,
+    "min": [
+     -0.5,
+     -0.06,
+     0.0
+    ],
+    "max": [
+     2.6163,
+     0.026,
+     4.2163
+    ],
+    "note": "world bounds of all meshes"
+   },
+   "mesh_nodes": 3,
+   "anchors": {
+    "curve_joint_in": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_curve_30deg"
+    },
+    "curve_joint_out": {
+     "pos": [
+      0.8038,
+      0.0,
+      3.0
+     ],
+     "yaw_deg": 30.0,
+     "parent": "path_curve_30deg"
+    },
+    "fork_joint_branch": {
+     "pos": [
+      2.2627,
+      0.0,
+      3.8627
+     ],
+     "yaw_deg": 45.0,
+     "parent": "path_fork"
+    },
+    "fork_joint_in": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_fork"
+    },
+    "fork_joint_out": {
+     "pos": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_fork"
+    },
+    "straight_joint_in": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_straight_4m"
+    },
+    "straight_joint_out": {
+     "pos": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "path_straight_4m"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "SLAVHAM_atlas_opaque": "OPAQUE"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  },
+  {
+   "file": "models/refuse_hollow.glb",
+   "description": "Old house pit filled to a 0.15 m dip: dark layer-B fill, light layer-C patches at the edge, grassed margin; 9 flat paving stones, 7 generic plain sherds, 4 animal long-bone pieces; nettle and goosefoot cut-out cards (MASK). Needs a ground hole of exactly 3.2 x 3.0 m (rim at y = 0, skirt to -0.22).",
+   "triangles": 888,
+   "triangles_per_piece": null,
+   "triangle_budget": "<= 1200",
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "SLAVHAM_atlas_opaque",
+    "SLAVHAM_cards_mask"
+   ],
+   "textures": [
+    {
+     "name": "hamlet_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 3.2,
+    "height": 1.0893,
+    "depth": 3.0,
+    "min": [
+     -1.6,
+     -0.22,
+     -1.5
+    ],
+    "max": [
+     1.6,
+     0.8693,
+     1.5
+    ],
+    "note": "world bounds of all meshes"
+   },
+   "mesh_nodes": 2,
+   "anchors": {
+    "dump_spot": {
+     "pos": [
+      2.05,
+      0.0,
+      -0.4
+     ],
+     "yaw_deg": 270.0,
+     "parent": "SLAVHAM_refuse_hollow"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_refuse_hollow"
+    },
+    "stand_spot": {
+     "pos": [
+      -0.12,
+      -0.1055,
+      0.82
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_refuse_hollow"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [
+    {
+     "material": "SLAVHAM_cards_mask",
+     "reason": "vegetation cut-out cards, alphaMode MASK (COMMON.md exception)"
+    }
+   ],
+   "alpha_modes": {
+    "SLAVHAM_atlas_opaque": "OPAQUE",
+    "SLAVHAM_cards_mask": "MASK"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  },
+  {
+   "file": "models/spoil_heap_fresh.glb",
+   "description": "Fresh loess spoil heap from a 3 x 3 x 0.6 m house pit (H4), dark topsoil clods on the slopes; foot ring at y = 0, skirt to y = -0.08.",
+   "triangles": 416,
+   "triangles_per_piece": null,
+   "triangle_budget": "<= 500",
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "SLAVHAM_atlas_opaque"
+   ],
+   "textures": [
+    {
+     "name": "hamlet_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 4.2298,
+    "height": 1.0559,
+    "depth": 3.5951,
+    "min": [
+     -2.1411,
+     -0.08,
+     -1.6034
+    ],
+    "max": [
+     2.0887,
+     0.9759,
+     1.9917
+    ],
+    "note": "world bounds of all meshes"
+   },
+   "mesh_nodes": 1,
+   "anchors": {
+    "dig_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      2.24
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_spoil_heap_fresh"
+    },
+    "dump_spot": {
+     "pos": [
+      -2.5025,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "parent": "SLAVHAM_spoil_heap_fresh"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.52,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_spoil_heap_fresh"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "SLAVHAM_atlas_opaque": "OPAQUE"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  },
+  {
+   "file": "models/spoil_heap_weathered.glb",
+   "description": "Weathered, grassed spoil heap (lower, slumped), tussocks and two stones.",
+   "triangles": 320,
+   "triangles_per_piece": null,
+   "triangle_budget": "<= 500",
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "SLAVHAM_atlas_opaque"
+   ],
+   "textures": [
+    {
+     "name": "hamlet_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 5.1722,
+    "height": 0.8414,
+    "depth": 3.9775,
+    "min": [
+     -2.4082,
+     -0.08,
+     -2.121
+    ],
+    "max": [
+     2.764,
+     0.7614,
+     1.8566
+    ],
+    "note": "world bounds of all meshes"
+   },
+   "mesh_nodes": 1,
+   "anchors": {
+    "dig_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      2.456
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_spoil_heap_weathered"
+    },
+    "dump_spot": {
+     "pos": [
+      -2.8175,
+      0.0,
+      0.0
+     ],
+     "yaw_deg": 90.0,
+     "parent": "SLAVHAM_spoil_heap_weathered"
+    },
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.28,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_spoil_heap_weathered"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "SLAVHAM_atlas_opaque": "OPAQUE"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  },
+  {
+   "file": "models/stone_stack.glb",
+   "description": "14 reclaimed oven stones (grey orthogneiss-type with mica glints; some faces fire-reddened/sooted), waiting for the new oven.",
+   "triangles": 336,
+   "triangles_per_piece": null,
+   "triangle_budget": "<= 500",
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "SLAVHAM_atlas_opaque"
+   ],
+   "textures": [
+    {
+     "name": "hamlet_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.6384,
+    "height": 0.3679,
+    "depth": 1.1111,
+    "min": [
+     -0.8287,
+     -0.0401,
+     -0.5543
+    ],
+    "max": [
+     0.8097,
+     0.3278,
+     0.5568
+    ],
+    "note": "world bounds of all meshes"
+   },
+   "mesh_nodes": 1,
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      0.9,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_stone_stack"
+    },
+    "pick_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      0.95
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_stone_stack"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "SLAVHAM_atlas_opaque": "OPAQUE"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  },
+  {
+   "file": "models/woodpile_oven.glb",
+   "description": "Stack of 38 quarter-split oak billets 1.2 m long on two bearer poles, four end stakes; front (+Z) shows the split ends.",
+   "triangles": 536,
+   "triangles_per_piece": null,
+   "triangle_budget": "<= 600",
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "SLAVHAM_atlas_opaque"
+   ],
+   "textures": [
+    {
+     "name": "hamlet_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "embedded": true
+    }
+   ],
+   "export_bounds_m": {
+    "width": 1.81,
+    "height": 0.9473,
+    "depth": 1.2543,
+    "min": [
+     -0.905,
+     -0.12,
+     -0.6249
+    ],
+    "max": [
+     0.905,
+     0.8273,
+     0.6294
+    ],
+    "note": "world bounds of all meshes"
+   },
+   "mesh_nodes": 1,
+   "anchors": {
+    "label_anchor": {
+     "pos": [
+      0.0,
+      1.2673,
+      0.0
+     ],
+     "yaw_deg": 0.0,
+     "parent": "SLAVHAM_woodpile_oven"
+    },
+    "take_spot": {
+     "pos": [
+      0.0,
+      0.0,
+      1.05
+     ],
+     "yaw_deg": 180.0,
+     "parent": "SLAVHAM_woodpile_oven"
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": {
+    "SLAVHAM_atlas_opaque": "OPAQUE"
+   },
+   "extensions_used": [],
+   "root_identity": true
+  }
+ ],
+ "layout_data": {
+  "file": "models/hamlet_layout.json",
+  "frame": "LAND-001 zone B (origin = LAND-001 anchor zone_B_center)",
+  "anchors": 25,
+  "path_pieces": 17,
+  "layout_checks_pass": true,
+  "checks": "checks/layout_check.json"
+ },
+ "demo_scene": {
+  "file": "source/hamlet_demo.tscn",
+  "generator": "source/make_demo_tscn.py",
+  "ground_script": "source/godot/demo_ground.gd",
+  "houses": "SLAV-HOUSE-001/002 and SLAV-PIT-001 not yet returned: labelled placeholder primitives of the exact pit footprints"
+ },
+ "kit_unique_materials": 3,
+ "kit_unique_material_names": [
+  "SLAVHAM_atlas_opaque",
+  "SLAVHAM_cards_mask",
+  "SLAVHAM_helper_marker"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "hamlet_atlas",
+   "size_px": [
+    1024,
+    1024
+   ]
+  }
+ ],
+ "texture_note": "one shared 1024 x 1024 RGBA atlas (source/textures/hamlet_atlas.png) embedded in every textured GLB; hamlet_markers has no texture",
+ "budgets": {
+  "per_model": {
+   "models/hamlet_markers.glb": {
+    "triangles": 48,
+    "per_piece": null,
+    "budget": "<= 50 (helper geometry)",
+    "pass": true
+   },
+   "models/path_segments.glb": {
+    "triangles": 477,
+    "per_piece": {
+     "path_curve_30deg": 128,
+     "path_fork": 221,
+     "path_straight_4m": 128
+    },
+    "budget": "<= 300 each piece",
+    "pass": true
+   },
+   "models/refuse_hollow.glb": {
+    "triangles": 888,
+    "per_piece": null,
+    "budget": "<= 1200",
+    "pass": true
+   },
+   "models/spoil_heap_fresh.glb": {
+    "triangles": 416,
+    "per_piece": null,
+    "budget": "<= 500",
+    "pass": true
+   },
+   "models/spoil_heap_weathered.glb": {
+    "triangles": 320,
+    "per_piece": null,
+    "budget": "<= 500",
+    "pass": true
+   },
+   "models/stone_stack.glb": {
+    "triangles": 336,
+    "per_piece": null,
+    "budget": "<= 500",
+    "pass": true
+   },
+   "models/woodpile_oven.glb": {
+    "triangles": 536,
+    "per_piece": null,
+    "budget": "<= 600",
+    "pass": true
+   }
+  },
+  "all_kit_models_once": 2973,
+  "hamlet_demo_instantiated": {
+   "kit_triangles": 5837,
+   "kit_instances": {
+    "path_segments": 17,
+    "refuse_hollow.glb": 1,
+    "spoil_heap_fresh.glb": 1,
+    "spoil_heap_weathered.glb": 1,
+    "stone_stack.glb": 1,
+    "woodpile_oven.glb": 3
+   },
+   "kit_visible_meshes": 25,
+   "placeholder_triangles": 156,
+   "people_triangles": 6840,
+   "house001_fixture_triangles": 1464,
+   "whole_scene_visible_triangles": 14343,
+   "evidence": "checks/godot_shot_log.json (village_ortho25_clean.stats)"
+  },
+  "estimate_with_all_houses_present": {
+   "kit_triangles_measured": 5837,
+   "house_and_pit_budget_ceilings": {
+    "H1 SLAV-HOUSE-001 house_394x366": 3600,
+    "H2 SLAV-HOUSE-001 house_312x298": 3200,
+    "H3 SLAV-HOUSE-001 (2.97 x 2.88 m, budget assumed as 312)": 3200,
+    "H0 SLAV-HOUSE-002 house_state_levelled": 800,
+    "H4 SLAV-HOUSE-002 house_state_dig": 1200,
+    "grain pit SLAV-PIT-001": 900,
+    "clay pit SLAV-PIT-001": 900
+   },
+   "total_ceiling": 19637,
+   "note": "houses and pits are not returned yet: their numbers are brief budget ceilings, not measurements"
+  }
+ },
+ "reference_ids": [
+  "SLAV-S1 pp. 415-426",
+  "SLAV-S2 pp. 337-349",
+  "SLAV-S3 pp. 343-344, 371-376",
+  "SA07",
+  "SA08",
+  "SA01 (comparator only)"
+ ],
+ "fixture_hashes": {
+  "person_slav_a.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "person_slav_b.glb": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+  "person_slav_c.glb": "405daa511c7129ac5154d53ab666273c219022417110b51967e1d7673c99a20f",
+  "person_slav_d.glb": "27f884d9f2f9d3b93de5b6604d7fe398d0e07b9db3ab69b56d4d9a0cb5dea2a2",
+  "terrain_base.glb": "87220061a226d449eeb249b98dba940b0193747ab867ca909e6dc7e237260f34",
+  "lt_farm_layout_reference.glb": "09b99e2e3ef1a5f689dde982a9489ff63cb0ad9e0c5daff5919001b72a3e9450",
+  "person_r002.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "house_r001.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+ },
+ "input_hashes": "checks/input_hashes.json",
+ "parts_and_uncertainties": [
+  {
+   "part": "hamlet size (2-3 houses) and spacing (<= 40 m)",
+   "status": "E (SLAV-S1 p. 419; SLAV-S2 pp. 339, 341)"
+  },
+  {
+   "part": "houses square to the cardinal grid",
+   "status": "E pattern (SLAV-S1 p. 423)"
+  },
+  {
+   "part": "pit footprints of H1-H3",
+   "status": "E (SLAV-S3 pp. 373-374; SLAV-S2 pp. 339, 341)"
+  },
+  {
+   "part": "H0 being levelled with the spoil of H4 (layer C); refuse hollow with paving stones (layer B)",
+   "status": "E for the layers (SLAV-S1 pp. 425-426); R for the scene"
+  },
+  {
+   "part": "positions, distances 12-20 m, path lines, H0 4 m NW of H2, H4 3 m beside H0, heap sizes, woodpile and stone stack",
+   "status": "R/F"
+  },
+  {
+   "part": "fuel mostly oak",
+   "status": "E (SLAV-S1 p. 424); billet size, splitting and stacking R"
+  },
+  {
+   "part": "oven stones reused; 300-500 kg per oven, blocks up to 100 kg",
+   "status": "E (SLAV-S1 p. 421); stack form R; stone type after Kourim orthogneiss (SLAV-S2 p. 343) R"
+  },
+  {
+   "part": "sherds, bones, weeds in the refuse hollow",
+   "status": "R (generic; no specific find)"
+  },
+  {
+   "part": "spoil volume 5.4 m3 loose",
+   "status": "R (brief); measured 5.41 m3 above ground"
+  },
+  {
+   "part": "brook distance",
+   "status": "E 180 m at Skramniky; the shared LAND-001 terrain puts its brook about 90 m south of zone B (R, shared design)"
+  },
+  {
+   "part": "hamlet itself, people, hens and pigs",
+   "status": "F"
+  }
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "adapted_project_code": "source/hamletlib.py adapts helpers from the project-internal LT-FARM-001 r001 farmlib.py (same project, original work)",
+ "deviations": [
+  "Houses (SLAV-HOUSE-001/002) and pits (SLAV-PIT-001) are not returned yet: the demo uses labelled placeholder primitives of the exact pit footprints.",
+  "glTF has no core node-visibility flag and Godot 4.5.1 ignores KHR_node_visibility (checks/godot_khr_node_visibility_probe.txt): the markers' Helpers outline is hidden in the Blender source and by an override in hamlet_demo.tscn, not inside the GLB.",
+  "path_segments.glb holds the three pieces as mutually exclusive siblings at one origin (host hides two), so that one file serves every piece as the brief names a single file.",
+  "Village views: ortho 25 and 16 cannot frame the whole 40 m square from (18,18,18); targets are reframed and an extra ortho 40 view shows the whole hamlet.",
+  "The LT-FARM-001 comparison uses its r001 layout_reference.glb from the unmerged PR #173 branch, read-only."
+ ]
+}

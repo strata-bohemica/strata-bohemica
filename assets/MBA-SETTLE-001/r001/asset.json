@@ -1,0 +1,1645 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "MBA-SETTLE-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/middle-bronze-batch1/MBA-SETTLE-001.md (+ README.md shared rules), Middle Bronze Age batch 1",
+ "author": "GitHub Copilot CLI (AI 3D modelling agent, detached run) for the Bronze Bohemia project",
+ "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5; self-reported)",
+ "tools": [
+  "Blender 5.2.3 LTS",
+  "4.5.1.stable.official.f62fdbde1",
+  "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "Python 3 + numpy + Pillow (atlas, checks, preview composition)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "frame": "glTF +X east, +Z south (downslope towards the brook), +Y up; yaw positive turns +X towards -Z",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Tumulus-culture hamlet — grouping after Čáslav-Na Skále; layout is a design",
+ "label_anchor": "hamlet_layout_reference.glb label_anchor",
+ "terrain_contract": {
+  "type": "ground-cut models: feature centre at the origin, ground surface y = 0, cut features extend to negative y",
+  "host_cut_radius_m": {
+   "conical_family (4 pit_conical_* states)": 0.8,
+   "firing_family (4 firingpit_* states + pit_bowl_refuse)": 1.15
+  },
+  "apron_radius_m": {
+   "conical_family": 1.2,
+   "firing_family": 1.6
+  },
+  "note": "The host cuts (or masks) one circular terrain hole per cut spot. Every ground-cut model covers that disc with surfaces above y = 0 on the cut circle and tucks its apron edge to y = -0.03 m at the apron radius under the terrain. States of one family share the cut, so a spot swaps GLBs without re-cutting. Hearth, oven, layout markers and dressing sit on the ground (no cut; feet tucked to y >= -0.12 m)."
+ },
+ "state_groups": {
+  "pit_conical": [
+   "pit_conical_open",
+   "pit_conical_sealed",
+   "pit_conical_emptied",
+   "pit_conical_refuse"
+  ],
+  "firingpit": {
+   "main": [
+    "firingpit_loaded",
+    "firingpit_burning",
+    "firingpit_fired"
+   ],
+   "alternative": [
+    "firingpit_loaded",
+    "firingpit_burning",
+    "firingpit_failed",
+    "pit_bowl_refuse"
+   ],
+   "swap_note": "failed batch left in place, the pit then filled as a refuse pit (E reading MBA-S1 pp. 96-97): the host replaces firingpit_failed by pit_bowl_refuse at the same origin (shared cut 1.15 m / apron 1.60 m)"
+  },
+  "rule": "states are mutually exclusive per spot"
+ },
+ "layout": {
+  "file": "models/layout.json",
+  "schema": "mba-settle-layout/1",
+  "anchors_required_by_brief": [
+   "house_plot_1",
+   "house_plot_2",
+   "house_plot_3",
+   "ruin_plot",
+   "pitcluster_1",
+   "pitcluster_2",
+   "pitcluster_3",
+   "firing_spot",
+   "hearth_spot_outdoor",
+   "oven_spot",
+   "pen_1",
+   "pen_2",
+   "to_brook",
+   "to_fields",
+   "to_spur",
+   "to_barrows",
+   "label_anchor"
+  ],
+  "houses": [
+   {
+    "anchor": "house_plot_1",
+    "center_xz": [
+     -9.0,
+     -2.5
+    ],
+    "yaw_deg": -45.0,
+    "length_m": 12.0,
+    "width_m": 5.0
+   },
+   {
+    "anchor": "house_plot_2",
+    "center_xz": [
+     7.5,
+     -11.0
+    ],
+    "yaw_deg": -42.0,
+    "length_m": 12.0,
+    "width_m": 5.0
+   },
+   {
+    "anchor": "house_plot_3",
+    "center_xz": [
+     11.0,
+     8.0
+    ],
+    "yaw_deg": -48.0,
+    "length_m": 8.0,
+    "width_m": 6.0
+   }
+  ],
+  "ruin": {
+   "anchor": "ruin_plot",
+   "center_xz": [
+    -62.0,
+    -6.0
+   ],
+   "length_m": 25.0,
+   "width_m": 8.0,
+   "for": "MBA-HOUSE-001 trenchhouse_25x8_ruin"
+  },
+  "path_lengths_m": {
+   "to_brook": 56.09,
+   "to_fields": 69.1,
+   "to_spur": 65.59,
+   "to_barrows": 42.85
+  },
+  "brook_contract": {
+   "evidence": "settlements within 300 m of water (E: MBA-S1 p. 91)",
+   "host_brook_limit_m": 300.0,
+   "to_brook_end_from_layout_origin_m": 62.03,
+   "to_brook_end_from_farthest_house_m": 73.21,
+   "remaining_for_host_terrain_m": 237.97,
+   "host_rule": "the host level must place the brook within the remaining distance beyond the to_brook stub, downslope (+Z of the layout frame)"
+  }
+ },
+ "models": [
+  {
+   "file": "models/pit_conical_open.glb",
+   "role": "conical storage pit, state 1 — freshly dug/open: spoil crescent (north), lid lying beside the mouth (R)",
+   "triangles": 455,
+   "budget_triangles": 700,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 527200,
+   "export_bounds_m": {
+    "width": 3.38,
+    "height": 1.4482,
+    "depth": 2.3635,
+    "min": [
+     -1.2,
+     -1.2,
+     -1.1818
+    ],
+    "max": [
+     2.18,
+     0.2482,
+     1.1818
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "cover_rest": {
+     "position_m": [
+      1.48,
+      0.0674,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "cover_spot": {
+     "position_m": [
+      0.0,
+      0.0611,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0154,
+      0.95
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 455,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 0.8,
+    "apron_radius_m": 1.2,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0202,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/pit_conical_sealed.glb",
+   "role": "state 2 — filled with grain and closed: lid on the rim sealed with a clay smear (R)",
+   "triangles": 386,
+   "budget_triangles": 700,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 527568,
+   "export_bounds_m": {
+    "width": 2.4,
+    "height": 0.4743,
+    "depth": 2.3635,
+    "min": [
+     -1.2,
+     -0.3097,
+     -1.1818
+    ],
+    "max": [
+     1.2,
+     0.1646,
+     1.1818
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "cover_spot": {
+     "position_m": [
+      0.0,
+      0.0506,
+      0.0
+     ],
+     "yaw_deg": 15.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0322,
+      0.95
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 386,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 0.8,
+    "apron_radius_m": 1.2,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0406,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/pit_conical_emptied.glb",
+   "role": "state 3 — emptied: soot-darkened walls from airing by fire, lid leaning on a stake (R)",
+   "triangles": 466,
+   "budget_triangles": 700,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 528064,
+   "export_bounds_m": {
+    "width": 2.7337,
+    "height": 2.5212,
+    "depth": 2.3635,
+    "min": [
+     -1.5337,
+     -1.2,
+     -1.1818
+    ],
+    "max": [
+     1.2,
+     1.3212,
+     1.1818
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "cover_rest": {
+     "position_m": [
+      -1.2269,
+      0.6723,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "cover_spot": {
+     "position_m": [
+      0.0,
+      0.0327,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0224,
+      0.95
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 466,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 0.8,
+    "apron_radius_m": 1.2,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0226,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/pit_conical_refuse.glb",
+   "role": "state 4 — reused as a refuse pit, fill ~0.4 m below the rim: sherds, bone fragments, daub, ash (E fill types)",
+   "triangles": 505,
+   "budget_triangles": 700,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 535268,
+   "export_bounds_m": {
+    "width": 2.4,
+    "height": 0.4335,
+    "depth": 2.3635,
+    "min": [
+     -1.2,
+     -0.4028,
+     -1.1818
+    ],
+    "max": [
+     1.2,
+     0.0307,
+     1.1818
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "dump_spot": {
+     "position_m": [
+      0.0,
+      -0.3428,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0121,
+      0.95
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 505,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 0.8,
+    "apron_radius_m": 1.2,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0201,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/pit_bowl_refuse.glb",
+   "role": "bowl-shaped refuse pit (E form), Ø 1.8 m, 0.45 m deep; also the later infill of a failed firing pit (same cut)",
+   "triangles": 424,
+   "budget_triangles": 500,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 532208,
+   "export_bounds_m": {
+    "width": 3.2,
+    "height": 0.2537,
+    "depth": 3.2,
+    "min": [
+     -1.6,
+     -0.2284,
+     -1.6
+    ],
+    "max": [
+     1.6,
+     0.0253,
+     1.6
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "dump_spot": {
+     "position_m": [
+      0.0,
+      -0.1734,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0069,
+      1.35
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 424,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 1.15,
+    "apron_radius_m": 1.6,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0155,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/firingpit_loaded.glb",
+   "role": "pottery firing in a reused pit, state 1 — green pots stacked mouth-down on brushwood (R set-up)",
+   "triangles": 1106,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 554992,
+   "export_bounds_m": {
+    "width": 3.2,
+    "height": 0.8474,
+    "depth": 3.2,
+    "min": [
+     -1.6,
+     -0.6,
+     -1.6
+    ],
+    "max": [
+     1.6,
+     0.2474,
+     1.6
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "fuel_spot": {
+     "position_m": [
+      1.05,
+      0.0216,
+      -0.62
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_rest": {
+     "position_m": [
+      -1.28,
+      0.0205,
+      -0.09
+     ],
+     "yaw_deg": 90.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0104,
+      1.35
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 1106,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 1.15,
+    "apron_radius_m": 1.6,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0192,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/firingpit_burning.glb",
+   "role": "state 2 — covered fire: brushwood/turf smoke-cap mound with ember glints (emissive), no flame card (R)",
+   "triangles": 522,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MBASETTLE_kit",
+    "MBASETTLE_ember"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 540452,
+   "export_bounds_m": {
+    "width": 3.2,
+    "height": 0.5282,
+    "depth": 3.2,
+    "min": [
+     -1.6,
+     -0.03,
+     -1.6
+    ],
+    "max": [
+     1.6,
+     0.4982,
+     1.6
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "fuel_spot": {
+     "position_m": [
+      1.05,
+      0.0194,
+      -0.72
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0104,
+      1.35
+     ],
+     "yaw_deg": -180.0
+    },
+    "stoke_spot": {
+     "position_m": [
+      1.42,
+      -0.0022,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [
+    "MBASETTLE_ember"
+   ],
+   "godot_import": {
+    "triangles": 522,
+    "surfaces": 2,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 1.15,
+    "apron_radius_m": 1.6,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0192,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/firingpit_fired.glb",
+   "role": "state 3 — ash bed, fired pots lifted out with a pole and set on the rim (R)",
+   "triangles": 1000,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 551168,
+   "export_bounds_m": {
+    "width": 3.2032,
+    "height": 1.3723,
+    "depth": 3.2,
+    "min": [
+     -1.6032,
+     -0.6094,
+     -1.6
+    ],
+    "max": [
+     1.6,
+     0.7629,
+     1.6
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "floor_stand": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.26
+     ],
+     "yaw_deg": -180.0
+    },
+    "lift_spot": {
+     "position_m": [
+      0.0,
+      0.0104,
+      1.35
+     ],
+     "yaw_deg": -180.0
+    },
+    "pot_rest": {
+     "position_m": [
+      -1.3,
+      0.0151,
+      -0.15
+     ],
+     "yaw_deg": 90.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0104,
+      1.35
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 1000,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 1.15,
+    "apron_radius_m": 1.6,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0189,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/firingpit_failed.glb",
+   "role": "alternative state 3 — failed batch left in place: cracked, blackened vessels and sherds (E: MBA-S1 pp. 96-97, 125-126)",
+   "triangles": 967,
+   "budget_triangles": 1200,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 554484,
+   "export_bounds_m": {
+    "width": 3.2,
+    "height": 0.7798,
+    "depth": 3.2,
+    "min": [
+     -1.6,
+     -0.6688,
+     -1.6
+    ],
+    "max": [
+     1.6,
+     0.111,
+     1.6
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "position_m": [
+      0.0,
+      -0.6,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "dump_spot": {
+     "position_m": [
+      0.0,
+      -0.588,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_access": {
+     "position_m": [
+      0.0,
+      0.0104,
+      1.35
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 967,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "radius_m": 1.15,
+    "apron_radius_m": 1.6,
+    "cut_disc_fully_covered": true,
+    "min_surface_y_on_cut_circle_m": 0.0183,
+    "apron_edge_y_m": -0.03
+   }
+  },
+  {
+   "file": "models/hearth_outdoor_cauldron.glb",
+   "role": "open-air basin hearth, raised daub rim with 5 lobes, faded red/white painted band, small fire bed, cauldron-type pot (E interpretation Kutná Hora; form and colours R)",
+   "triangles": 632,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "MBASETTLE_kit",
+    "MBASETTLE_ember"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 538524,
+   "export_bounds_m": {
+    "width": 2.9,
+    "height": 0.3445,
+    "depth": 2.8841,
+    "min": [
+     -1.45,
+     -0.03,
+     -1.4421
+    ],
+    "max": [
+     1.45,
+     0.3145,
+     1.4421
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "fire_bed": {
+     "position_m": [
+      0.0,
+      0.06,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pot_seat": {
+     "position_m": [
+      0.0,
+      0.34,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "tend_spot": {
+     "position_m": [
+      0.0,
+      0.0095,
+      1.05
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [
+    "MBASETTLE_ember"
+   ],
+   "godot_import": {
+    "triangles": 632,
+    "surfaces": 2,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  },
+  {
+   "file": "models/oven_dome_small.glb",
+   "role": "small domed daub oven for parching barley, charred barley heap at the mouth (West Bohemian comparator Meclov-Březí; flagged)",
+   "triangles": 702,
+   "budget_triangles": 900,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 536236,
+   "export_bounds_m": {
+    "width": 2.5,
+    "height": 0.71,
+    "depth": 2.8125,
+    "min": [
+     -1.25,
+     -0.03,
+     -1.25
+    ],
+    "max": [
+     1.25,
+     0.68,
+     1.5625
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "fire_bed": {
+     "position_m": [
+      0.0,
+      0.02,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "mouth": {
+     "position_m": [
+      0.0,
+      0.02,
+      0.58
+     ],
+     "yaw_deg": 0.0
+    },
+    "tend_spot": {
+     "position_m": [
+      0.0,
+      0.0079,
+      1.1
+     ],
+     "yaw_deg": -180.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 702,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  },
+  {
+   "file": "models/hamlet_layout_reference.glb",
+   "role": "flat ground markers in the layout frame: 3 house plots, ruin plot, 3 pit clusters, firing/hearth/oven plots, 2 pen outlines, 4 path strips, label anchor (F/R layout)",
+   "triangles": 504,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 543880,
+   "export_bounds_m": {
+    "width": 136.0839,
+    "height": 0.3,
+    "depth": 127.1596,
+    "min": [
+     -74.5,
+     -0.02,
+     -63.5839
+    ],
+    "max": [
+     61.5839,
+     0.28,
+     63.5757
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "firing_spot": {
+     "position_m": [
+      -8.5,
+      0.0,
+      14.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "hearth_spot_outdoor": {
+     "position_m": [
+      3.5,
+      0.0,
+      0.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "house_plot_1": {
+     "position_m": [
+      -9.0,
+      0.0,
+      -2.5
+     ],
+     "yaw_deg": -45.0
+    },
+    "house_plot_2": {
+     "position_m": [
+      7.5,
+      0.0,
+      -11.0
+     ],
+     "yaw_deg": -42.0
+    },
+    "house_plot_3": {
+     "position_m": [
+      11,
+      0,
+      8
+     ],
+     "yaw_deg": -48.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0,
+      7,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "oven_spot": {
+     "position_m": [
+      -8.5,
+      0.0,
+      -13.0
+     ],
+     "yaw_deg": 160.0
+    },
+    "pen_1": {
+     "position_m": [
+      25,
+      0,
+      -9
+     ],
+     "yaw_deg": -45.0
+    },
+    "pen_2": {
+     "position_m": [
+      -22,
+      0,
+      6
+     ],
+     "yaw_deg": 20.0
+    },
+    "pitcluster_1": {
+     "position_m": [
+      -17.0,
+      0.0,
+      -9.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "pitcluster_2": {
+     "position_m": [
+      1.5,
+      0.0,
+      -20.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "pitcluster_3": {
+     "position_m": [
+      22.0,
+      0.0,
+      2.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "ruin_plot": {
+     "position_m": [
+      -62,
+      0,
+      -6
+     ],
+     "yaw_deg": 0.0
+    },
+    "to_barrows": {
+     "position_m": [
+      -38,
+      0,
+      -58
+     ],
+     "yaw_deg": -129.81
+    },
+    "to_brook": {
+     "position_m": [
+      2,
+      0,
+      62
+     ],
+     "yaw_deg": 10.01
+    },
+    "to_fields": {
+     "position_m": [
+      0,
+      0,
+      -62
+     ],
+     "yaw_deg": 171.87
+    },
+    "to_spur": {
+     "position_m": [
+      60,
+      0,
+      8
+     ],
+     "yaw_deg": 98.13
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 504,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  },
+  {
+   "file": "models/ground_dressing_mba.glb",
+   "role": "layout-frame dressing: trodden patches, 2 daub heaps, sherd scatter around the firing spot, woodpile (R)",
+   "triangles": 1220,
+   "budget_triangles": 1500,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "MBASETTLE_kit"
+   ],
+   "textures": [
+    {
+     "name": "mbasettle_atlas",
+     "size_px": [
+      1024,
+      1024
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "file_bytes": 590040,
+   "export_bounds_m": {
+    "width": 31.5245,
+    "height": 0.8224,
+    "depth": 30.7819,
+    "min": [
+     -15.095,
+     -0.1012,
+     -13.482
+    ],
+    "max": [
+     16.4295,
+     0.7212,
+     17.2998
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "center": {
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0
+    },
+    "daub_heap_1": {
+     "position_m": [
+      15.5,
+      0.0,
+      -6.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "daub_heap_2": {
+     "position_m": [
+      -14,
+      0,
+      -4
+     ],
+     "yaw_deg": 0.0
+    },
+    "woodpile": {
+     "position_m": [
+      -4.6,
+      0.0,
+      16.6
+     ],
+     "yaw_deg": 25.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "emissive_materials": [],
+   "godot_import": {
+    "triangles": 1220,
+    "surfaces": 1,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  }
+ ],
+ "kit_unique_materials": 2,
+ "kit_unique_material_names": [
+  "MBASETTLE_ember",
+  "MBASETTLE_kit"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "mbasettle_atlas",
+   "size_px": [
+    1024,
+    1024
+   ],
+   "format": "PNG, embedded in every GLB",
+   "source": "source/textures/mbasettle_atlas.png (procedural, source/gen_atlas.py)"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_exceptions": [],
+ "alpha_modes": [
+  "OPAQUE"
+ ],
+ "budgets": {
+  "per_model": {
+   "models/pit_conical_open.glb": [
+    455,
+    700
+   ],
+   "models/pit_conical_sealed.glb": [
+    386,
+    700
+   ],
+   "models/pit_conical_emptied.glb": [
+    466,
+    700
+   ],
+   "models/pit_conical_refuse.glb": [
+    505,
+    700
+   ],
+   "models/pit_bowl_refuse.glb": [
+    424,
+    500
+   ],
+   "models/firingpit_loaded.glb": [
+    1106,
+    1200
+   ],
+   "models/firingpit_burning.glb": [
+    522,
+    1200
+   ],
+   "models/firingpit_fired.glb": [
+    1000,
+    1200
+   ],
+   "models/firingpit_failed.glb": [
+    967,
+    1200
+   ],
+   "models/hearth_outdoor_cauldron.glb": [
+    632,
+    900
+   ],
+   "models/oven_dome_small.glb": [
+    702,
+    900
+   ],
+   "models/hamlet_layout_reference.glb": [
+    504,
+    1500
+   ],
+   "models/ground_dressing_mba.glb": [
+    1220,
+    1500
+   ]
+  },
+  "all_models_together_triangles": 8889,
+  "demo_hamlet_kit_instances": 13,
+  "demo_hamlet_kit_triangles": 7016,
+  "models_over_budget": []
+ },
+ "measured_sections": {
+  "conical": {
+   "model": "pit_conical_emptied",
+   "depth_m": 1.2,
+   "mouth_width_at_y_0_m": 1.16,
+   "width_at_y_-0.05_m (just under the lip)": 1.14,
+   "width_at_mid_depth_m": 0.83,
+   "floor_flat_width_m (within 1 cm of the lowest point)": 0.46,
+   "note": "widths in the plane z = -0.10 (slightly off-axis), so a little under the true diameters"
+  },
+  "firing": {
+   "model": "firingpit_fired",
+   "depth_m": 0.6,
+   "mouth_width_at_y_0_m": 1.78,
+   "width_at_y_-0.05_m (just under the lip)": 1.76,
+   "width_at_mid_depth_m": 1.58,
+   "floor_flat_width_m (within 1 cm of the lowest point)": 1.12,
+   "note": "widths in the plane z = -0.10 (slightly off-axis), so a little under the true diameters"
+  }
+ },
+ "person_contact": {
+  "fixture": "PERSON r002 model.glb (read-only)",
+  "max_penetration_m_by_config": {
+   "pit_conical_open@rim_access/work": 0.0049,
+   "pit_conical_sealed@rim_access/work": 0.0087,
+   "pit_conical_emptied@rim_access/work": 0.0005,
+   "pit_conical_emptied@base_center/idle": 0.0037,
+   "pit_conical_refuse@rim_access/work": 0.0081,
+   "pit_bowl_refuse@rim_access/work": 0.0099,
+   "firingpit_loaded@rim_access/work": 0.0092,
+   "firingpit_burning@stoke_spot/work": 0.0218,
+   "firingpit_fired@floor_stand/idle": 0.003,
+   "firingpit_failed@rim_access/work": 0.0093,
+   "hearth_outdoor_cauldron@tend_spot/work": 0.0008,
+   "oven_dome_small@tend_spot/work": 0.0007
+  }
+ },
+ "anchor_semantics": {
+  "center": "feature axis at ground level (0,0,0)",
+  "base_center": "centre of the pit floor (a PERSON can stand here in the emptied conical pit)",
+  "rim_access": "PERSON root on the rim (+Z side) facing the pit axis (yaw 180)",
+  "cover_spot": "lid seat on the rim (lid underside centre); on pit_conical_sealed it is the seated lid",
+  "cover_rest": "frame of the lid leaning on its stake in pit_conical_emptied",
+  "dump_spot": "drop TARGET at the refuse/fill surface centre (where loads are tipped); not a stand point — the person works from rim_access",
+  "fuel_spot": "where brushwood is fed / laid on the apron",
+  "pot_rest": "where pots are set down on the rim",
+  "stoke_spot": "PERSON root east of the burning mound, facing it (yaw -90)",
+  "floor_stand": "PERSON root on the floor of firingpit_fired (lifting pots)",
+  "lift_spot": "pot lifted on the pole in firingpit_fired",
+  "tend_spot": "PERSON root tending the hearth / oven (facing the fire or the mouth)",
+  "pot_seat": "seat of the cauldron-type pot on the hearth rim lobes",
+  "fire_bed": "centre of the fire bed (hearth basin / oven floor)",
+  "mouth": "oven mouth centre (sill level)",
+  "woodpile / daub_heap_1 / daub_heap_2": "dressing items in the layout frame",
+  "layout anchors": "see layout.anchors_required_by_brief; plot anchors are centres with yaw, path anchors are path ends (stubs for the host)"
+ },
+ "godot_import_settings": "Kit GLBs: Godot 4.5.1 default scene import (no animations, no adapter). PERSON r002 fixture copy only: all clips loop_mode=1 and AnimationPlayer optimizer disabled (its documented adapter).",
+ "reference_ids": [
+  "MBA-S1 p. 94 (Čáslav-Na Skále: older houses up to 60 m apart, younger houses grouped, NW-SE axes; Radčice conical pit; Meclov-Březí oven; Písek-north outdoor hearths)",
+  "MBA-S1 p. 81 (terrace above a stream)",
+  "MBA-S1 p. 89 (scattered features, extensive settlement area)",
+  "MBA-S1 p. 91 (within 300 m of water, S/SE slopes)",
+  "MBA-S1 p. 93 (sparse settlement around Velim)",
+  "MBA-S1 pp. 96-97, 125-126 (firing in refuse pits, failed batch left in place)",
+  "MBA-S1 pp. 94, 108 (Kutná Hora painted cauldron-shaped hearth, citing Beneš 1981)",
+  "MBA-S1 p. 126 (grain in conical pits)",
+  "content/research/middle-bronze/README.md §3.1, §3.3"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/bronze-bohemia-v1/HOUSE-001/r001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "origin/art/land-002-r001:art/returns/eba-batch1/LAND-002/r001/models/ruin_postframe_low.glb": "137d802823ebd8f277c5b94837432756a0ca9dadfc173340129eb3486ceb4edb"
+ },
+ "input_hashes_file": "checks/input_hashes.json",
+ "parts_and_uncertainties": [
+  "E: grouped younger houses with NW-SE axes and an older house ~60 m away (Čáslav-Na Skále); conical storage pits; bowl-shaped pits; firing in refuse pits with a failed batch left in place; a painted cauldron-shaped hearth with a lobed ledge in the open air; a domed daub oven with charred barley (West Bohemian comparator).",
+  "R: all distances, pit sizes (conical mouth 1.2 / base 0.5 / depth 1.2 m; firing pit 1.8 x 0.6 m), lids, clay sealing, firing set-up (stack, brushwood, smoke-cap mound), hearth form, lobe count and band colours, oven size, path widths, pens.",
+  "F: which house is which, who lives where, the exact number of pits per cluster in the demo.",
+  "The painted hearth is a single local interpretation and appears once.",
+  "No wells, no fences around the hamlet, no sunken huts as dwellings, no pottery dome kiln."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [],
+ "deviations": [
+  "MBA-HOUSE-001 is not on origin: previews use HOUSE-001 r001 stretched to each plot as labelled scale stand-ins, and LAND-002 r001 ruin_postframe_low (unmerged branch, read-only) scaled to 25 x 8 m as the ruin stand-in.",
+  "MBA-ADORN-001 is not on origin: PERSON r002 is the person fixture (existing clips only).",
+  "House plots: long axes NW-SE (E, MBA-S1 p. 94), so the front long wall (+Z local, entrance per MBA-HOUSE-001) faces SW, downslope. Research README §(house) 'entrance in a long wall facing SE' (R) cannot hold with NW-SE long axes; the E axis wins, the SW long wall is the nearest downslope choice.",
+  "Conical pits narrow downwards as the brief asks; Czech storage pits often widen downwards (EBA bell form) — the conical form follows MBA-S1 p. 126 'special conical shape'.",
+  "Lids are built into the pit GLBs (R 0.70 m) rather than reusing EBA-PIT-001 covers (R 0.65 m, too small for the 1.2 m mouth with its lip).",
+  "ground_dressing_mba is authored in the layout frame (place it at the layout origin), not around its own origin.",
+  "Pens are outline markers in the layout reference only (no fence models: no fences around the hamlet).",
+  "Hearth basin sits on the ground (no terrain cut); the oven also sits on the ground.",
+  "EBA-SETTLE-001 is not merged: the comparison still uses its r001 top map read-only from origin/art/eba-settle-001-r001 and is labelled as an unmerged reference.",
+  "Extra anchors beyond the brief list (per-model work anchors) are documented in anchor_semantics."
+ ]
+}

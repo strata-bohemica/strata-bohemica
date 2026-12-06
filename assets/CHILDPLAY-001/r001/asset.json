@@ -1,0 +1,517 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "CHILDPLAY-001",
+  "revision": "r001",
+  "brief": "art/briefs/economy-batch8/CHILDPLAY-001.md + art/briefs/economy-batch8/README.md; shared rules art/briefs/economy-batch4/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md (kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generators written for this job; child rig code executed unchanged from PERSON-VAR-001 r001)",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generators, Workbench stills, re-import checks)",
+    "Khronos glTF Blender I/O (GLB export/import, version in each GLB 'generator')",
+    "Godot Engine 4.5.1-stable (official) (headless import/state checks; GPU captures, Compatibility renderer, OpenGL 4.1 Metal on Apple M1 Pro)",
+    "Python 3 + numpy (independent GLB parser/evaluator) + Pillow (sheets)",
+    "ffmpeg (MP4/GIF)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/person_childplay.glb",
+      "role": "child helper/play motions on the PERSON-VAR-001 r001 child rig (mesh/skin/bind pose/palette byte-identical); 6 in-place clips + 3 anchors",
+      "triangles": 1988,
+      "triangle_budget": 2500,
+      "budget_ok": true,
+      "triangles_per_material": {
+        "body": 952,
+        "garment": 1036
+      },
+      "vertices_exported": 1409,
+      "materials": 2,
+      "material_names": [
+        "body",
+        "garment"
+      ],
+      "textures": [
+        {
+          "name": "person_var_palette",
+          "width": 256,
+          "height": 256,
+          "format": "image/png",
+          "embedded": true,
+          "bytes": 2008
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.4126,
+        "height": 1.1448,
+        "depth": 0.2703,
+        "min": [
+          -0.2063,
+          0.0,
+          -0.1352
+        ],
+        "max": [
+          0.2063,
+          1.1448,
+          0.1352
+        ]
+      },
+      "root_nodes": [
+        "PERSON_rig"
+      ],
+      "root_transform": [
+        {
+          "translation": null,
+          "rotation": null,
+          "scale": null,
+          "matrix": null
+        }
+      ],
+      "anchors": {
+        "toy_hold": {
+          "parent": "hand.L",
+          "translation": [
+            0.03757502883672714,
+            0.10032343119382858,
+            -0.008507641032338142
+          ],
+          "rotation_xyzw": [
+            0.6328067779541016,
+            -0.046728670597076416,
+            0.7612956166267395,
+            0.1334206610918045
+          ],
+          "scale": [
+            0.9999998211860657,
+            1,
+            1
+          ],
+          "use": "toy_clay_animal.glb root, identity, during crouch_* (may stay attached)"
+        },
+        "bundle_hold": {
+          "parent": "hand.R",
+          "translation": [
+            0.03697947412729263,
+            0.07425741851329803,
+            0.10809427499771118
+          ],
+          "rotation_xyzw": [
+            -0.5796616673469543,
+            -0.5489407777786255,
+            -0.3377196788787842,
+            0.49859994649887085
+          ],
+          "scale": [
+            0.9999998807907104,
+            1.0000001192092896,
+            1.0000001192092896
+          ],
+          "use": "small_bundle.glb root, identity, during help_carry_small"
+        },
+        "play_spot": {
+          "parent": "PERSON_rig",
+          "translation": [
+            0,
+            0,
+            0.26499998569488525
+          ],
+          "rotation_xyzw": null,
+          "scale": null,
+          "use": "pebbles.glb root, identity, during crouch_* (floor point 0.265 m in front)"
+        }
+      },
+      "animations": [
+        {
+          "name": "chase_run",
+          "duration_s": 0.6,
+          "keys": 37,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR \u2014 set in the Godot import (glTF has no loop flag)",
+          "godot_loop_mode_after_adapter": "LOOP_LINEAR",
+          "first_last_pose": "periodic: first key = last key (max 0.0514 deg, 0.000000 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.000334,
+          "min_skinned_vertex_y_m_godot": -0.000334,
+          "note": "run 0.6 s / 1.08 m per cycle = 1.8 m/s, duty 1/3 per foot, two flight phases per cycle",
+          "in_place_ground_speed_m_per_s": 1.8,
+          "stance_contact_slip_max_m_per_sample": 0.000159,
+          "flight_samples_both_shoes_above_3mm": "46 of 145 (glb_eval)"
+        },
+        {
+          "name": "crouch_enter",
+          "duration_s": 1,
+          "keys": 61,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_NONE (play once) \u2014 set in the Godot import (glTF has no loop flag)",
+          "godot_loop_mode_after_adapter": "LOOP_NONE",
+          "first_last_pose": "transition (see transition_end_poses)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -3.6e-05,
+          "min_skinned_vertex_y_m_godot": -3.5e-05,
+          "note": "PERSON-VAR child idle t=0 -> crouch_play t=0, feet planted"
+        },
+        {
+          "name": "crouch_exit",
+          "duration_s": 1,
+          "keys": 61,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_NONE (play once) \u2014 set in the Godot import (glTF has no loop flag)",
+          "godot_loop_mode_after_adapter": "LOOP_NONE",
+          "first_last_pose": "transition (see transition_end_poses)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -3.6e-05,
+          "min_skinned_vertex_y_m_godot": -3.5e-05,
+          "note": "crouch_play t=0 -> PERSON-VAR child idle t=0, feet planted"
+        },
+        {
+          "name": "crouch_play",
+          "duration_s": 4,
+          "keys": 241,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR \u2014 set in the Godot import (glTF has no loop flag)",
+          "godot_loop_mode_after_adapter": "LOOP_LINEAR",
+          "first_last_pose": "periodic: first key = last key (max 0.0385 deg, 0.000000 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.0,
+          "min_skinned_vertex_y_m_godot": 0.0,
+          "note": "stooped squat: right fingertips pick at the pebble pile and set/tap the row; left hand hops the clay toy (4 ground contacts)"
+        },
+        {
+          "name": "follow_walk",
+          "duration_s": 0.8,
+          "keys": 49,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR \u2014 set in the Godot import (glTF has no loop flag)",
+          "godot_loop_mode_after_adapter": "LOOP_LINEAR",
+          "first_last_pose": "periodic: first key = last key (max 0.0327 deg, 0.000000 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -0.000223,
+          "min_skinned_vertex_y_m_godot": -0.000223,
+          "note": "walk 0.8 s / 0.72 m per cycle = 0.9 m/s, natural arm swing, head tilted up towards a leading adult (this file's follow_walk differs from PERSON-VAR's 1.0 m/s hand-reach follow_walk)",
+          "in_place_ground_speed_m_per_s": 0.9,
+          "stance_contact_slip_max_m_per_sample": 4.7e-05
+        },
+        {
+          "name": "help_carry_small",
+          "duration_s": 0.8,
+          "keys": 49,
+          "key_rate_fps": 60,
+          "intended_loop": "LOOP_LINEAR \u2014 set in the Godot import (glTF has no loop flag)",
+          "godot_loop_mode_after_adapter": "LOOP_LINEAR",
+          "first_last_pose": "periodic: first key = last key (max 0.0355 deg, 0.000000 m)",
+          "in_place": true,
+          "root_animated": false,
+          "min_skinned_vertex_y_m_glb_eval": -9.2e-05,
+          "min_skinned_vertex_y_m_godot": -9.2e-05,
+          "note": "walk 0.8 s / 0.52 m per cycle = 0.65 m/s carrying small_bundle at the lower chest, both hands solved to grips fixed in the bundle frame",
+          "in_place_ground_speed_m_per_s": 0.65,
+          "stance_contact_slip_max_m_per_sample": 1.9e-05
+        }
+      ],
+      "double_sided_exceptions": [],
+      "material_flags": [
+        {
+          "name": "body",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        {
+          "name": "garment",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "gltf_extensions_used": [],
+      "bytes": 648556,
+      "skin_joints": 23,
+      "max_influences_per_vertex": 3,
+      "export_bounds_note": "bind pose; root PERSON_rig at the floor origin, identity transform; +Z front",
+      "rig_parity_with_person_var_child": {
+        "mesh_attribute_and_index_bytes_identical": true,
+        "joint_names_and_order_identical": true,
+        "inverse_bind_matrices_bytes_identical": true,
+        "joint_rest_trs_identical": true,
+        "joint_parents_identical": true,
+        "embedded_image_bytes_identical": true,
+        "materials_json_identical": true,
+        "root_node_name_and_transform_identical": true
+      },
+      "transition_end_poses": {
+        "crouch_enter_first_vs_person_var_child_idle_first": {
+          "max_rotation_deg": 0.0367,
+          "max_translation_m": 0.0
+        },
+        "crouch_enter_last_vs_crouch_play_first": {
+          "max_rotation_deg": 0.0365,
+          "max_translation_m": 0.0
+        },
+        "crouch_exit_first_vs_crouch_play_first": {
+          "max_rotation_deg": 0.0365,
+          "max_translation_m": 0.0
+        },
+        "crouch_exit_last_vs_person_var_child_idle_first": {
+          "max_rotation_deg": 0.0367,
+          "max_translation_m": 0.0
+        }
+      }
+    },
+    {
+      "file": "models/toy_clay_animal.glb",
+      "role": "small fired-clay quadruped figurine (generic horned animal), ~0.11 m long incl. horns/tail; R, no claim of a local find; attach under toy_hold with identity",
+      "triangles": 354,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "triangles_per_material": {
+        "childplay_props": 354
+      },
+      "vertices_exported": 519,
+      "materials": 1,
+      "material_names": [
+        "childplay_props"
+      ],
+      "textures": [
+        {
+          "name": "childplay_props_palette",
+          "width": 64,
+          "height": 64,
+          "format": "image/png",
+          "embedded": true,
+          "bytes": 515
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.032,
+        "height": 0.066,
+        "depth": 0.105,
+        "min": [
+          -0.016,
+          0,
+          -0.043
+        ],
+        "max": [
+          0.016,
+          0.066,
+          0.062
+        ]
+      },
+      "root_nodes": [
+        "toy_clay_animal"
+      ],
+      "root_transform": [
+        {
+          "translation": null,
+          "rotation": null,
+          "scale": null,
+          "matrix": null
+        }
+      ],
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "material_flags": [
+        {
+          "name": "childplay_props",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "gltf_extensions_used": [],
+      "bytes": 20652
+    },
+    {
+      "file": "models/pebbles.glb",
+      "role": "9 river pebbles (pile of 4, row of 3, 2 loose), sunk 2 mm into the floor; place at play_spot with identity",
+      "triangles": 720,
+      "triangle_budget": 800,
+      "budget_ok": true,
+      "triangles_per_material": {
+        "childplay_props": 720
+      },
+      "vertices_exported": 456,
+      "materials": 1,
+      "material_names": [
+        "childplay_props"
+      ],
+      "textures": [
+        {
+          "name": "childplay_props_palette",
+          "width": 64,
+          "height": 64,
+          "format": "image/png",
+          "embedded": true,
+          "bytes": 515
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.1982,
+        "height": 0.038,
+        "depth": 0.1715,
+        "min": [
+          -0.1181,
+          -0.002,
+          -0.0575
+        ],
+        "max": [
+          0.0802,
+          0.036,
+          0.1141
+        ]
+      },
+      "root_nodes": [
+        "pebbles"
+      ],
+      "root_transform": [
+        {
+          "translation": null,
+          "rotation": null,
+          "scale": null,
+          "matrix": null
+        }
+      ],
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "material_flags": [
+        {
+          "name": "childplay_props",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "gltf_extensions_used": [],
+      "bytes": 20832
+    },
+    {
+      "file": "models/small_bundle.glb",
+      "role": "small tied bundle of 13 twigs with two bast bands, 0.40 m long; attach under bundle_hold with identity",
+      "triangles": 576,
+      "triangle_budget": 700,
+      "budget_ok": true,
+      "triangles_per_material": {
+        "childplay_props": 576
+      },
+      "vertices_exported": 784,
+      "materials": 1,
+      "material_names": [
+        "childplay_props"
+      ],
+      "textures": [
+        {
+          "name": "childplay_props_palette",
+          "width": 64,
+          "height": 64,
+          "format": "image/png",
+          "embedded": true,
+          "bytes": 515
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.3997,
+        "height": 0.112,
+        "depth": 0.1178,
+        "min": [
+          -0.1998,
+          0,
+          -0.0589
+        ],
+        "max": [
+          0.2,
+          0.112,
+          0.0589
+        ]
+      },
+      "root_nodes": [
+        "small_bundle"
+      ],
+      "root_transform": [
+        {
+          "translation": null,
+          "rotation": null,
+          "scale": null,
+          "matrix": null
+        }
+      ],
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "material_flags": [
+        {
+          "name": "childplay_props",
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      ],
+      "gltf_extensions_used": [],
+      "bytes": 30456
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_unique_material_names": [
+    "body",
+    "childplay_props",
+    "garment"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "childplay_props_palette",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "person_var_palette",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "budget_note": "Self-set budgets (the brief gives none): child = PERSON-VAR child budget 2500; props 400/800/700. Repeated-instance demo: village view with 6 childplay instances + props, see CHECKS.md.",
+  "reference_ids": [
+    "subsistence.md \u00a72.11 (age/labour roles: nothing inspected, R/F)",
+    "subsistence.md F7 (children as gatherers in a fictional household, F)",
+    "subsistence.md F13 (capacity weights F)"
+  ],
+  "fixture_hashes": {
+    "brief": "4a55325dfb7790546aeef4197c1e7f2c4678690f572e05f15dccff8fee82416c",
+    "batch8_readme": "7e848b0a64b926b10516daabfa2ec32b1ea5417eb678e3551313e67f5eace596",
+    "contract_common": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "contract_return": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "kit_template": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+    "PERSON-001_r002_model_glb (1.70 m adult fixture, previews only)": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "PERSON-001_r002_gen_person_py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+    "POT-001_fixture_model_glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "HOUSE-001_fixture_model_glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "PERSON-VAR-001_r001_gen_variants_py (copied unchanged, executed by gen_childplay.py)": "0e721e2cc40df58f69042413f7a9e5aeff831941b5167954985cbaa4ac1cf9f2",
+    "PERSON-VAR-001_r001_person_child_glb (copied unchanged, parity reference)": "0c3477f9fb558fba91c67dfa078682c4d642a61487ce54ea9eccbceb4f6e0a20"
+  },
+  "parts_and_uncertainties": [
+    "All motions, timings, speeds, poses, prop shapes and colours are R/F game-fit choices; no source inspected on Bronze Age children's play, toys or child labour.",
+    "toy_clay_animal is a generic small clay quadruped (R); it does not claim any local find, type or date.",
+    "Pebble play and twig-bundle carrying are F illustrations of light child tasks/play (subsistence.md F7/F13 are F).",
+    "Child body is PERSON-VAR-001 r001 (unmerged branch art/person-var-001-r001 at 6d956b1); if that rig changes, regenerate this kit.",
+    "crouch_play skirt deformation: inherited PERSON-VAR skin weights (not editable here) leave a stretched front skirt panel and a lifted back hem in the squat; visible only in close-ups."
+  ],
+  "own_work_license": "Unselected original project work; manager/owner decision",
+  "incorporated_resources": [],
+  "deviations": [
+    "Child rig: PERSON-VAR-001 r001 child (branch, not yet merged) instead of a 1.15 m root-scaled r002, as the brief prefers.",
+    "Clip starts/ends: transitions crouch_enter/crouch_exit start/end on the PERSON-VAR child idle t=0 pose (no r002 idle for a child); locomotion clips are periodic gait loops entered by crossfade, as with the PERSON-VAR walk clips.",
+    "Extra clips crouch_enter / crouch_exit (not named in the brief) so crouch_play can be entered and left without foot slide.",
+    "Extra prop small_bundle.glb (the brief names the carried bundle but lists only toy_clay_animal.glb and pebbles.glb).",
+    "follow_walk in this file is 0.9 m/s with natural arm swing; PERSON-VAR person_child.glb also has a follow_walk (1.0 m/s, hand reach). Same name, different files.",
+    "Godot adapter needs animation/fps=60 (60 fps keys) in addition to loop modes and optimizer off."
+  ]
+}

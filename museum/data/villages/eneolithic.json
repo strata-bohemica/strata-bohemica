@@ -718,5 +718,87 @@
       "height_m": 0.9,
       "note": "F: round barrow memory, grassed (F)."
     }
+  ],
+  "people": [
+    {
+      "asset": "PERSON-VAR-001/person_child",
+      "pos": [
+        8.0,
+        6.0
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "rest",
+          2.0,
+          "loop"
+        ]
+      ],
+      "name": {
+        "cs": "Dítě",
+        "en": "Child"
+      },
+      "note": "F: a class-F child in the shared PERSON-VAR-001 body."
+    },
+    {
+      "asset": "PERSON-VAR-001/person_elder",
+      "pos": [
+        10.0,
+        6.0
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "rest",
+          2.0,
+          "loop"
+        ]
+      ],
+      "name": {
+        "cs": "Stařec",
+        "en": "Elder"
+      },
+      "note": "F: a class-F elder in the shared PERSON-VAR-001 body."
+    },
+    {
+      "asset": "CHILDPLAY-001/person_childplay",
+      "pos": [
+        12.0,
+        6.0
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "crouch_enter",
+          1.0,
+          "once"
+        ],
+        [
+          "crouch_play",
+          4.0,
+          "loop"
+        ],
+        [
+          "crouch_exit",
+          1.0,
+          "once"
+        ]
+      ],
+      "name": {
+        "cs": "Dítě při hře",
+        "en": "Child at play"
+      },
+      "note": "F: play is a class-F scene; the child crouches over the pebble row (CHILDPLAY-001)."
+    }
   ]
 }

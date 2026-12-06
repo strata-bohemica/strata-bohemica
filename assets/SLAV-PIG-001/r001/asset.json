@@ -1,0 +1,2317 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-PIG-001",
+ "revision": "r001",
+ "brief": "art/briefs/slavic-batch1/SLAV-PIG-001.md (Early Slavic batch 1 proposal, not a frozen pack) + README.md; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md; character-motion rules art/briefs/economy-batch4/README.md (origin/docs/economy-batch4-briefs)",
+ "status": "draft",
+ "author": "GitHub Copilot autonomous modelling agent (generators written for this job)",
+ "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be verified from inside the session",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF I/O, re-import, Workbench wireframe)",
+  "Godot Engine 4.5.1.stable.official (headless import checks; GPU captures, Compatibility renderer over OpenGL: Apple M1 Pro)",
+  "Python 3 + numpy + Pillow (independent GLB parser/skinning, sheets)",
+  "ffmpeg (MP4/GIF)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "pigs and herder: floor point between the feet (0,0,0), root identity; acorn_ground: patch centre on the floor",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "No measured source gives Early Slavic pig sizes; all sizes are R design values (brief: sow shoulder about 0.65 m, young about 0.5 m).",
+ "models": [
+  {
+   "file": "models/acorn_ground.glb",
+   "role": "4 x 4 m acorn and oak leaf-litter patch (irregular outline inside the square), states Litter_full / Litter_rooted",
+   "triangles": 576,
+   "triangle_budget": 600,
+   "budget_ok": true,
+   "vertices_exported": 1320,
+   "materials": 1,
+   "material_details": [
+    {
+     "name": "PIG_ground",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.9700000286102295
+    }
+   ],
+   "textures": [
+    {
+     "name": "ground_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "f64e46b8aa6678ff9a0dc4dc2516daea182492b428258845fad374c5fe154aa3"
+    }
+   ],
+   "glb_bytes": 343812,
+   "glb_sha256": "9aa2e0e55576adebf3b5a12ee68c8ed482241ed907b4c7ec8293c4e19d59864c",
+   "export_bounds_m": {
+    "width": 3.6953,
+    "height": 0.1051,
+    "depth": 3.7461,
+    "min": [
+     -1.7534,
+     -0.004,
+     -1.9523
+    ],
+    "max": [
+     1.9419,
+     0.1011,
+     1.7938
+    ]
+   },
+   "export_bounds_note": "rest/bind pose, measured by source/inspect_glb.py from the exported data (skinned meshes skinned at rest)",
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "anchors": {
+    "root_spot_1": {
+     "parent": "acorn_ground",
+     "rest_world_position": [
+      -0.9,
+      0.0155,
+      0.85
+     ],
+     "local_translation": [
+      -0.9,
+      0.0155,
+      0.85
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.92388,
+      0.0,
+      0.38268
+     ]
+    },
+    "root_spot_2": {
+     "parent": "acorn_ground",
+     "rest_world_position": [
+      0.95,
+      0.0163,
+      0.75
+     ],
+     "local_translation": [
+      0.95,
+      0.0163,
+      0.75
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.96593,
+      0.0,
+      0.25882
+     ]
+    },
+    "root_spot_3": {
+     "parent": "acorn_ground",
+     "rest_world_position": [
+      -0.75,
+      0.0158,
+      -0.9
+     ],
+     "local_translation": [
+      -0.75,
+      0.0158,
+      -0.9
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.25882,
+      0.0,
+      0.96593
+     ]
+    },
+    "root_spot_4": {
+     "parent": "acorn_ground",
+     "rest_world_position": [
+      0.85,
+      0.0122,
+      -0.95
+     ],
+     "local_translation": [
+      0.85,
+      0.0122,
+      -0.95
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.38268,
+      0.0,
+      0.92388
+     ]
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "godot_import": {
+    "triangles": 576,
+    "mesh_instances": [
+     "Litter_full",
+     "Litter_rooted"
+    ],
+    "anchor_paths": {
+     "Litter_full": "acorn_ground/Litter_full",
+     "Litter_rooted": "acorn_ground/Litter_rooted",
+     "root_spot_1": "acorn_ground/root_spot_1",
+     "root_spot_2": "acorn_ground/root_spot_2",
+     "root_spot_3": "acorn_ground/root_spot_3",
+     "root_spot_4": "acorn_ground/root_spot_4"
+    }
+   },
+   "blender_reimport_triangles": 576,
+   "states": {
+    "Litter_full": {
+     "triangles": 282,
+     "triangles_facing_down_by_winding": 28,
+     "min_y": 0.0,
+     "max_y": 0.0345,
+     "x_range": [
+      -1.753,
+      1.942
+     ],
+     "z_range": [
+      -1.952,
+      1.776
+     ]
+    },
+    "Litter_rooted": {
+     "triangles": 294,
+     "triangles_facing_down_by_winding": 14,
+     "min_y": -0.004,
+     "max_y": 0.1011,
+     "x_range": [
+      -1.753,
+      1.942
+     ],
+     "z_range": [
+      -1.931,
+      1.794
+     ]
+    }
+   },
+   "animations": [],
+   "state_budget_note": "states are mutually exclusive mesh nodes; per-state triangles listed in states, all states together = triangles"
+  },
+  {
+   "file": "models/person_herd_pigs.glb",
+   "role": "SLAV-PERSON-001 r001 person_slav_a (mesh, skin, bind pose, palette byte-identical) with four pig-herding clips + the unchanged idle; props herding_stick (1.55 m) and acorn_pole (3.4 m) under hand.R",
+   "triangles": 2320,
+   "triangle_budget": 2500,
+   "budget_ok": true,
+   "vertices_exported": 1826,
+   "materials": 3,
+   "material_details": [
+    {
+     "name": "body",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.8500000238418579
+    },
+    {
+     "name": "garment",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.8999999761581421
+    },
+    {
+     "name": "PIG_ground",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.9700000286102295
+    }
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "width": 256,
+     "height": 256,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "3cc93390e968c6d1bbe85e77bd2509e3c8762f0444b4bfd3109300155e9684ce"
+    },
+    {
+     "name": "ground_atlas",
+     "width": 512,
+     "height": 512,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "f64e46b8aa6678ff9a0dc4dc2516daea182492b428258845fad374c5fe154aa3"
+    }
+   ],
+   "glb_bytes": 811272,
+   "glb_sha256": "e2b0882de1bae42a4fa2ef22bb06ec1d5db423471d384d84b20dcefc4030af08",
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 3.4,
+    "min": [
+     -0.3023,
+     -0.0,
+     -1.1
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     2.3
+    ]
+   },
+   "export_bounds_note": "rest/bind pose, measured by source/inspect_glb.py from the exported data (skinned meshes skinned at rest)",
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "anchors": {
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "rest_world_position": [
+      0.2568,
+      0.8776,
+      0.0
+     ],
+     "local_translation": [
+      -0.0,
+      0.21,
+      -0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.99619,
+      0.0,
+      0.08716
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "rest_world_position": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "local_translation": [
+      0.2235,
+      -0.1527,
+      -0.0677
+     ],
+     "local_rotation_xyzw": [
+      0.04663,
+      0.08431,
+      -0.05528,
+      0.99381
+     ]
+    },
+    "pole_grip_L": {
+     "parent": "acorn_pole",
+     "rest_world_position": [
+      -0.2408,
+      0.761,
+      0.4
+     ],
+     "local_translation": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "pole_tip": {
+     "parent": "acorn_pole",
+     "rest_world_position": [
+      -0.2408,
+      0.761,
+      2.3
+     ],
+     "local_translation": [
+      0.0,
+      -2.3,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "pole_hold": {
+     "parent": "hand.R",
+     "rest_world_position": [
+      -0.2408,
+      0.761,
+      0.0
+     ],
+     "local_translation": [
+      0.0355,
+      0.072,
+      -0.0063
+     ],
+     "local_rotation_xyzw": [
+      0.70577,
+      0.16539,
+      0.0435,
+      0.68749
+     ]
+    },
+    "stick_tip": {
+     "parent": "herding_stick",
+     "rest_world_position": [
+      -0.2408,
+      0.761,
+      1.13
+     ],
+     "local_translation": [
+      0.0,
+      -1.13,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "stick_hold": {
+     "parent": "hand.R",
+     "rest_world_position": [
+      -0.2408,
+      0.761,
+      0.0
+     ],
+     "local_translation": [
+      0.0355,
+      0.072,
+      -0.0063
+     ],
+     "local_rotation_xyzw": [
+      -0.01052,
+      -0.69811,
+      -0.70703,
+      0.11242
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "rest_world_position": [
+      -0.2568,
+      0.8776,
+      0.0
+     ],
+     "local_translation": [
+      0.0,
+      0.21,
+      -0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.99619,
+      -0.0,
+      0.08716
+     ]
+    },
+    "ear_ornament.L": {
+     "parent": "head",
+     "rest_world_position": [
+      0.078,
+      1.542,
+      -0.004
+     ],
+     "local_translation": [
+      0.078,
+      0.042,
+      -0.009
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ear_ornament.R": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.078,
+      1.542,
+      -0.004
+     ],
+     "local_translation": [
+      -0.078,
+      0.042,
+      -0.009
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "hair_ornament.L": {
+     "parent": "head",
+     "rest_world_position": [
+      0.0754,
+      1.6,
+      0.0698
+     ],
+     "local_translation": [
+      0.0754,
+      0.1,
+      0.0648
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "hair_ornament.R": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.0754,
+      1.6,
+      0.0698
+     ],
+     "local_translation": [
+      -0.0754,
+      0.1,
+      0.0648
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "rest_world_position": [
+      0.0,
+      1.452,
+      0.006
+     ],
+     "local_translation": [
+      0.0,
+      0.0522,
+      0.0034
+     ],
+     "local_rotation_xyzw": [
+      -0.02498,
+      0.0,
+      0.0,
+      0.99969
+     ]
+    },
+    "chest_appliqué": {
+     "parent": "chest",
+     "rest_world_position": [
+      0.0,
+      1.32,
+      0.12
+     ],
+     "local_translation": [
+      0.0,
+      0.15,
+      0.12
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "belt_side.L": {
+     "parent": "pelvis",
+     "rest_world_position": [
+      0.172,
+      1.016,
+      0.0
+     ],
+     "local_translation": [
+      0.172,
+      0.116,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "belt_side.R": {
+     "parent": "pelvis",
+     "rest_world_position": [
+      -0.172,
+      1.016,
+      0.0
+     ],
+     "local_translation": [
+      -0.172,
+      0.116,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "godot_import": {
+    "triangles": 2320,
+    "mesh_instances": [
+     "acorn_pole",
+     "herding_stick",
+     "PERSON_body"
+    ],
+    "anchor_paths": {
+     "acorn_pole": "PERSON_rig/Skeleton3D/hand_R/pole_hold/acorn_pole",
+     "carry_anchor": "PERSON_rig/Skeleton3D/hand_R/carry_anchor",
+     "head": "PERSON_rig/Skeleton3D/head",
+     "herding_stick": "PERSON_rig/Skeleton3D/hand_R/stick_hold/herding_stick",
+     "pole_grip_L": "PERSON_rig/Skeleton3D/hand_R/pole_hold/acorn_pole/pole_grip_L",
+     "pole_hold": "PERSON_rig/Skeleton3D/hand_R/pole_hold",
+     "pole_tip": "PERSON_rig/Skeleton3D/hand_R/pole_hold/acorn_pole/pole_tip",
+     "stick_hold": "PERSON_rig/Skeleton3D/hand_R/stick_hold",
+     "stick_tip": "PERSON_rig/Skeleton3D/hand_R/stick_hold/herding_stick/stick_tip"
+    }
+   },
+   "blender_reimport_triangles": 2320,
+   "animations": [
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "note": "standing breathing loop, head sway, tail flicks",
+     "visible_props": [
+      "herding_stick"
+     ],
+     "sole_min_y_mm": -0.002,
+     "stick_tip": {
+      "min_y_m": 0.9482,
+      "max_y_m": 1.0437,
+      "max_forward_z_m": 1.1924
+     },
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "herd_walk_stick",
+     "duration_s": 1.0,
+     "keys": 31,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot, starts and ends on idle frame 0)",
+     "godot_loop_mode": 1,
+     "note": "r002 walk at 0.85 m/s; staff tip planted for half a cycle",
+     "visible_props": [
+      "herding_stick"
+     ],
+     "sole_min_y_mm": -0.385,
+     "stick_tip": {
+      "min_y_m": -0.0002,
+      "max_y_m": 0.0995,
+      "max_forward_z_m": 0.64,
+      "planted_key_fraction": 0.548,
+      "planted_tip_y_mm_max": 0.0,
+      "planted_velocity_z_median_m_per_s": -0.85,
+      "planted_velocity_z_spread": 0.0
+     },
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "herd_tap",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot, starts and ends on idle frame 0)",
+     "godot_loop_mode": 0,
+     "note": "one-shot: two light taps of the stick tip on a pig's flank (right front, tip height 0.47 m)",
+     "visible_props": [
+      "herding_stick"
+     ],
+     "sole_min_y_mm": -0.002,
+     "stick_tip": {
+      "min_y_m": 0.4658,
+      "max_y_m": 1.6241,
+      "max_forward_z_m": 1.2524
+     },
+     "first_pose_vs_idle_t0_max_vertex_mm": 0.0,
+     "last_pose_vs_idle_t0_max_vertex_mm": 0.0
+    },
+    {
+     "name": "call_pigs",
+     "duration_s": 2.6,
+     "keys": 79,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot, starts and ends on idle frame 0)",
+     "godot_loop_mode": 0,
+     "note": "one-shot: left hand cupped at the mouth, two calls, staff knocked on the ground twice",
+     "visible_props": [
+      "herding_stick"
+     ],
+     "sole_min_y_mm": -0.001,
+     "stick_tip": {
+      "min_y_m": 0.0016,
+      "max_y_m": 1.0407,
+      "max_forward_z_m": 1.194
+     },
+     "first_pose_vs_idle_t0_max_vertex_mm": 0.0,
+     "last_pose_vs_idle_t0_max_vertex_mm": 0.0
+    },
+    {
+     "name": "shake_branch",
+     "duration_s": 3.6,
+     "keys": 109,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot, starts and ends on idle frame 0)",
+     "godot_loop_mode": 0,
+     "note": "one-shot: two-handed pole raised, three strikes at a branch (pole tip up to 3.32 m), lowered",
+     "visible_props": [
+      "acorn_pole"
+     ],
+     "sole_min_y_mm": -0.003,
+     "pole_tip": {
+      "min_y_m": 1.2549,
+      "max_y_m": 3.3215,
+      "max_forward_z_m": 2.3331
+     },
+     "first_pose_vs_idle_t0_max_vertex_mm": 0.0,
+     "last_pose_vs_idle_t0_max_vertex_mm": 0.0
+    }
+   ],
+   "parity_with_SLAV_PERSON_001": {
+    "meshes": {
+     "PERSON_body": [
+      {
+       "JOINTS_0": true,
+       "NORMAL": true,
+       "POSITION": true,
+       "TEXCOORD_0": true,
+       "WEIGHTS_0": true,
+       "indices": true,
+       "material_fields_equal": true
+      },
+      {
+       "JOINTS_0": true,
+       "NORMAL": true,
+       "POSITION": true,
+       "TEXCOORD_0": true,
+       "WEIGHTS_0": true,
+       "indices": true,
+       "material_fields_equal": true
+      }
+     ]
+    },
+    "skin_joint_names_equal": true,
+    "inverse_bind_matrices_bytes_equal": true,
+    "joint_rest_trs_equal": true,
+    "fixture_images_equal": {
+     "palette_a": true
+    },
+    "fixture_empties_equal": {
+     "wrist_ornament.L": true,
+     "carry_anchor": true,
+     "wrist_ornament.R": true,
+     "ear_ornament.L": true,
+     "ear_ornament.R": true,
+     "hair_ornament.L": true,
+     "hair_ornament.R": true,
+     "neck_ornament": true,
+     "chest_appliqué": true,
+     "belt_side.L": true,
+     "belt_side.R": true
+    },
+    "idle_bone_tracks_bytes_equal_to_fixture": true
+   },
+   "character_triangles": 2232,
+   "prop_triangles": 88,
+   "material_budget_note": "character keeps its 2 materials (body, garment; palette_a) unchanged; the two rigid props add the kit material PIG_ground",
+   "prop_visibility": "constant STEP scale tracks on herding_stick / acorn_pole in every clip (1 shown, 0 hidden): stick in idle, herd_walk_stick, herd_tap, call_pigs; pole in shake_branch"
+  },
+  {
+   "file": "models/pig_boar.glb",
+   "role": "boar, shoulder about 0.7 m (R); heavier fore-quarters, bristle mane, short tusks",
+   "triangles": 1764,
+   "triangle_budget": 3500,
+   "budget_ok": true,
+   "vertices_exported": 1362,
+   "materials": 1,
+   "material_details": [
+    {
+     "name": "PIG_coat",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.9300000071525574
+    }
+   ],
+   "textures": [
+    {
+     "name": "pig_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "517afc4c653217b59ea0814fb571b74260e26508f0197e75fd3b4c442beff4f9"
+    }
+   ],
+   "glb_bytes": 953928,
+   "glb_sha256": "b5a8d73c0e1ccab8d08e853f856d4d3b760be5847e077030775637b90da866a5",
+   "export_bounds_m": {
+    "width": 0.4229,
+    "height": 0.7483,
+    "depth": 1.7163,
+    "min": [
+     -0.2115,
+     -0.0,
+     -0.7241
+    ],
+    "max": [
+     0.2115,
+     0.7483,
+     0.9921
+    ]
+   },
+   "export_bounds_note": "rest/bind pose, measured by source/inspect_glb.py from the exported data (skinned meshes skinned at rest)",
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "anchors": {
+    "base_center": {
+     "parent": "pig_boar_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "head": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.0,
+      0.4213,
+      0.7326
+     ],
+     "local_translation": [
+      0.0,
+      0.1388,
+      -0.023
+     ],
+     "local_rotation_xyzw": [
+      -0.87904,
+      0.0,
+      0.0,
+      0.47675
+     ]
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "godot_import": {
+    "triangles": 1764,
+    "mesh_instances": [
+     "pig_boar_body"
+    ],
+    "anchor_paths": {
+     "base_center": "pig_boar_rig/base_center",
+     "head": "pig_boar_rig/Skeleton3D/head_2/head"
+    }
+   },
+   "blender_reimport_triangles": 1764,
+   "skeleton": {
+    "joints": 20,
+    "bones": [
+     "root",
+     "pelvis",
+     "leg_HL_1",
+     "leg_HL_2",
+     "leg_HL_3",
+     "leg_HR_1",
+     "leg_HR_2",
+     "leg_HR_3",
+     "spine1",
+     "spine2",
+     "leg_FL_1",
+     "leg_FL_2",
+     "leg_FL_3",
+     "leg_FR_1",
+     "leg_FR_2",
+     "leg_FR_3",
+     "neck",
+     "head",
+     "tail1",
+     "tail2"
+    ],
+    "max_weights_per_vertex": 3,
+    "naming": "shared quadruped scheme of ANIMAL-001 r001: root (non-deforming), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}"
+   },
+   "coat_variants": {
+    "mechanism": "one PIG_coat material + shared pig_atlas.png; select a column with StandardMaterial3D.uv1_offset = (0.25 * column, 0, 0) on the imported material",
+    "columns": {
+     "coat_dark": 0,
+     "coat_spotted": 1,
+     "coat_grey": 2,
+     "coat_dark_copy": 3
+    },
+    "default_column": 0,
+    "note": "coat_dark_copy (adults, column 3) duplicates coat_dark so every offset stays inside the atlas"
+   },
+   "design_dimensions_R": {
+    "scale_factor_vs_sow": 1.05,
+    "measured_height_incl_crest_ears_m": 0.7483
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "standing breathing loop, head sway, tail flicks",
+     "min_vertex_y_mm": -0.012,
+     "hoof_min_y_mm": {
+      "FL": -0.012,
+      "FR": -0.012,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 162.82,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "walk",
+     "duration_s": 0.8,
+     "keys": 25,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "in-place lateral-sequence walk",
+     "min_vertex_y_mm": -0.257,
+     "hoof_min_y_mm": {
+      "FL": -0.249,
+      "FR": -0.249,
+      "HL": -0.257,
+      "HR": -0.257
+     },
+     "snout_min_y_mm": 164.056,
+     "loop_seam_max_vertex_mm": 0.0,
+     "stance": {
+      "FL": {
+       "contact_key_fraction": 0.6,
+       "stance_velocity_z_m_per_s_median": -0.7299,
+       "stance_velocity_z_spread": 0.0025,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.804
+      },
+      "FR": {
+       "contact_key_fraction": 0.64,
+       "stance_velocity_z_m_per_s_median": -0.73,
+       "stance_velocity_z_spread": 0.0025,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.804
+      },
+      "HL": {
+       "contact_key_fraction": 0.68,
+       "stance_velocity_z_m_per_s_median": -0.7313,
+       "stance_velocity_z_spread": 0.101,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.753
+      },
+      "HR": {
+       "contact_key_fraction": 0.68,
+       "stance_velocity_z_m_per_s_median": -0.7313,
+       "stance_velocity_z_spread": 0.101,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.753
+      }
+     },
+     "authored_ground_speed_m_per_s": 0.75
+    },
+    {
+     "name": "root",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "snout digging: two push-and-flick strokes per loop, snout disk at the soil",
+     "min_vertex_y_mm": -0.017,
+     "hoof_min_y_mm": {
+      "FL": -0.017,
+      "FR": -0.017,
+      "HL": -0.011,
+      "HR": -0.012
+     },
+     "snout_min_y_mm": 3.0,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0,
+     "snout_centre_at_deepest_local_m": [
+      -0.0248,
+      0.0077,
+      0.6429
+     ],
+     "deepest_key_time_s": 1.5
+    },
+    {
+     "name": "alert",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "head and tail up, scanning, sniffing",
+     "min_vertex_y_mm": -0.002,
+     "hoof_min_y_mm": {
+      "FL": -0.002,
+      "FR": -0.002,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 475.962,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    }
+   ]
+  },
+  {
+   "file": "models/pig_piglet.glb",
+   "role": "piglet, shoulder about 0.23 m (R); striped juvenile coat by default; carry_anchor for CARRYLOAD-001",
+   "triangles": 1126,
+   "triangle_budget": 1500,
+   "budget_ok": true,
+   "vertices_exported": 851,
+   "materials": 1,
+   "material_details": [
+    {
+     "name": "PIG_coat",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.9300000071525574
+    }
+   ],
+   "textures": [
+    {
+     "name": "pig_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "517afc4c653217b59ea0814fb571b74260e26508f0197e75fd3b4c442beff4f9"
+    }
+   ],
+   "glb_bytes": 920740,
+   "glb_sha256": "d829c69c6094394ed752d0d0ab09d9556c1bdf25cb1ae3bbd66f9905dac78c03",
+   "export_bounds_m": {
+    "width": 0.1431,
+    "height": 0.2365,
+    "depth": 0.5581,
+    "min": [
+     -0.0716,
+     -0.0,
+     -0.2379
+    ],
+    "max": [
+     0.0716,
+     0.2365,
+     0.3202
+    ]
+   },
+   "export_bounds_note": "rest/bind pose, measured by source/inspect_glb.py from the exported data (skinned meshes skinned at rest)",
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "anchors": {
+    "base_center": {
+     "parent": "pig_piglet_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "head": {
+     "parent": "head",
+     "rest_world_position": [
+      0.0,
+      0.1478,
+      0.2385
+     ],
+     "local_translation": [
+      -0.0,
+      0.04,
+      -0.0097
+     ],
+     "local_rotation_xyzw": [
+      -0.85009,
+      0.0,
+      0.0,
+      0.52664
+     ]
+    },
+    "carry_anchor": {
+     "parent": "spine1",
+     "rest_world_position": [
+      0.0,
+      0.1517,
+      -0.0103
+     ],
+     "local_translation": [
+      0.0,
+      0.0455,
+      0.0462
+     ],
+     "local_rotation_xyzw": [
+      -0.6847,
+      0.0,
+      0.0,
+      0.72883
+     ]
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "godot_import": {
+    "triangles": 1126,
+    "mesh_instances": [
+     "pig_piglet_body"
+    ],
+    "anchor_paths": {
+     "base_center": "pig_piglet_rig/base_center",
+     "carry_anchor": "pig_piglet_rig/Skeleton3D/spine1/carry_anchor",
+     "head": "pig_piglet_rig/Skeleton3D/head_2/head"
+    }
+   },
+   "blender_reimport_triangles": 1126,
+   "skeleton": {
+    "joints": 20,
+    "bones": [
+     "root",
+     "pelvis",
+     "leg_HL_1",
+     "leg_HL_2",
+     "leg_HL_3",
+     "leg_HR_1",
+     "leg_HR_2",
+     "leg_HR_3",
+     "spine1",
+     "spine2",
+     "leg_FL_1",
+     "leg_FL_2",
+     "leg_FL_3",
+     "leg_FR_1",
+     "leg_FR_2",
+     "leg_FR_3",
+     "neck",
+     "head",
+     "tail1",
+     "tail2"
+    ],
+    "max_weights_per_vertex": 2,
+    "naming": "shared quadruped scheme of ANIMAL-001 r001: root (non-deforming), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}"
+   },
+   "coat_variants": {
+    "mechanism": "one PIG_coat material + shared pig_atlas.png; select a column with StandardMaterial3D.uv1_offset = (0.25 * column, 0, 0) on the imported material",
+    "columns": {
+     "coat_striped": 0,
+     "coat_spotted": 1,
+     "coat_dark": 2,
+     "coat_grey": 3
+    },
+    "default_column": 0,
+    "note": "piglet default is coat_striped"
+   },
+   "design_dimensions_R": {
+    "scale_factor_vs_sow": 0.345,
+    "measured_height_incl_crest_ears_m": 0.2365
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "standing breathing loop, head sway, tail flicks",
+     "min_vertex_y_mm": -0.004,
+     "hoof_min_y_mm": {
+      "FL": -0.004,
+      "FR": -0.004,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 68.167,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "run",
+     "duration_s": 0.6,
+     "keys": 19,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "in-place trot (diagonal pairs)",
+     "min_vertex_y_mm": 0.361,
+     "hoof_min_y_mm": {
+      "FL": 0.361,
+      "FR": 0.361,
+      "HL": 0.839,
+      "HR": 0.839
+     },
+     "snout_min_y_mm": 78.072,
+     "loop_seam_max_vertex_mm": 0.0,
+     "stance": {
+      "FL": {
+       "contact_key_fraction": 0.158,
+       "stance_velocity_z_m_per_s_median": null,
+       "stance_velocity_z_spread": null,
+       "stance_velocity_x_max_abs": null,
+       "fraction_samples_within_15mm": 0.918
+      },
+      "FR": {
+       "contact_key_fraction": 0.158,
+       "stance_velocity_z_m_per_s_median": null,
+       "stance_velocity_z_spread": null,
+       "stance_velocity_x_max_abs": null,
+       "fraction_samples_within_15mm": 0.918
+      },
+      "HL": {
+       "contact_key_fraction": 0.316,
+       "stance_velocity_z_m_per_s_median": null,
+       "stance_velocity_z_spread": null,
+       "stance_velocity_x_max_abs": null,
+       "fraction_samples_within_15mm": 0.795
+      },
+      "HR": {
+       "contact_key_fraction": 0.368,
+       "stance_velocity_z_m_per_s_median": null,
+       "stance_velocity_z_spread": null,
+       "stance_velocity_x_max_abs": null,
+       "fraction_samples_within_15mm": 0.795
+      }
+     },
+     "authored_ground_speed_m_per_s": 1.0
+    },
+    {
+     "name": "suckle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "standing, snout at a lower-row teat, bunting; same 2.0 s clock as suckle_lie",
+     "min_vertex_y_mm": -0.0,
+     "hoof_min_y_mm": {
+      "FL": -0.0,
+      "FR": -0.0,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 82.389,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "root",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "snout digging: two push-and-flick strokes per loop, snout disk at the soil",
+     "min_vertex_y_mm": -0.005,
+     "hoof_min_y_mm": {
+      "FL": -0.005,
+      "FR": -0.005,
+      "HL": -0.004,
+      "HR": -0.004
+     },
+     "snout_min_y_mm": 3.0,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0,
+     "snout_centre_at_deepest_local_m": [
+      -0.0107,
+      0.0054,
+      0.2105
+     ],
+     "deepest_key_time_s": 1.5
+    }
+   ]
+  },
+  {
+   "file": "models/pig_sow.glb",
+   "role": "sow, shoulder about 0.65 m (R); long bristly coat, long snout, half-lop ears; 12 teats; lies on its right side to suckle (suckle_slot_1..6 at the lower teat row)",
+   "triangles": 1720,
+   "triangle_budget": 3500,
+   "budget_ok": true,
+   "vertices_exported": 1416,
+   "materials": 1,
+   "material_details": [
+    {
+     "name": "PIG_coat",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.9300000071525574
+    }
+   ],
+   "textures": [
+    {
+     "name": "pig_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "517afc4c653217b59ea0814fb571b74260e26508f0197e75fd3b4c442beff4f9"
+    }
+   ],
+   "glb_bytes": 1193348,
+   "glb_sha256": "b6ca8d28c9dae5e64587b5e63f2985bf7fbdb08495033a4ca6931a376966c318",
+   "export_bounds_m": {
+    "width": 0.392,
+    "height": 0.6668,
+    "depth": 1.6009,
+    "min": [
+     -0.196,
+     -0.0,
+     -0.6896
+    ],
+    "max": [
+     0.196,
+     0.6668,
+     0.9113
+    ]
+   },
+   "export_bounds_note": "rest/bind pose, measured by source/inspect_glb.py from the exported data (skinned meshes skinned at rest)",
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "anchors": {
+    "base_center": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "head": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.0,
+      0.4066,
+      0.6866
+     ],
+     "local_translation": [
+      -0.0,
+      0.12,
+      -0.0203
+     ],
+     "local_rotation_xyzw": [
+      -0.87904,
+      -0.0,
+      0.0,
+      0.47675
+     ]
+    },
+    "suckle_slot_1": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.3521,
+      0.0,
+      0.3454
+     ],
+     "local_translation": [
+      0.3521,
+      0.0,
+      0.3454
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.82904,
+      0.0,
+      0.55919
+     ]
+    },
+    "suckle_slot_2": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.3958,
+      0.0,
+      0.1789
+     ],
+     "local_translation": [
+      0.3958,
+      0.0,
+      0.1789
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.78261,
+      0.0,
+      0.62251
+     ]
+    },
+    "suckle_slot_3": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.4125,
+      0.0,
+      0.0089
+     ],
+     "local_translation": [
+      0.4125,
+      0.0,
+      0.0089
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.73135,
+      0.0,
+      0.682
+     ]
+    },
+    "suckle_slot_4": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.4156,
+      0.0,
+      -0.1519
+     ],
+     "local_translation": [
+      0.4156,
+      0.0,
+      -0.1519
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.682,
+      0.0,
+      0.73135
+     ]
+    },
+    "suckle_slot_5": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.4072,
+      0.0,
+      -0.316
+     ],
+     "local_translation": [
+      0.4072,
+      0.0,
+      -0.316
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.62251,
+      0.0,
+      0.78261
+     ]
+    },
+    "suckle_slot_6": {
+     "parent": "pig_sow_rig",
+     "rest_world_position": [
+      0.383,
+      0.0,
+      -0.4785
+     ],
+     "local_translation": [
+      0.383,
+      0.0,
+      -0.4785
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      -0.55919,
+      0.0,
+      0.82904
+     ]
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "godot_import": {
+    "triangles": 1720,
+    "mesh_instances": [
+     "pig_sow_body"
+    ],
+    "anchor_paths": {
+     "base_center": "pig_sow_rig/base_center",
+     "head": "pig_sow_rig/Skeleton3D/head_2/head",
+     "suckle_slot_1": "pig_sow_rig/suckle_slot_1",
+     "suckle_slot_2": "pig_sow_rig/suckle_slot_2",
+     "suckle_slot_3": "pig_sow_rig/suckle_slot_3",
+     "suckle_slot_4": "pig_sow_rig/suckle_slot_4",
+     "suckle_slot_5": "pig_sow_rig/suckle_slot_5",
+     "suckle_slot_6": "pig_sow_rig/suckle_slot_6"
+    }
+   },
+   "blender_reimport_triangles": 1720,
+   "skeleton": {
+    "joints": 20,
+    "bones": [
+     "root",
+     "pelvis",
+     "leg_HL_1",
+     "leg_HL_2",
+     "leg_HL_3",
+     "leg_HR_1",
+     "leg_HR_2",
+     "leg_HR_3",
+     "spine1",
+     "spine2",
+     "leg_FL_1",
+     "leg_FL_2",
+     "leg_FL_3",
+     "leg_FR_1",
+     "leg_FR_2",
+     "leg_FR_3",
+     "neck",
+     "head",
+     "tail1",
+     "tail2"
+    ],
+    "max_weights_per_vertex": 3,
+    "naming": "shared quadruped scheme of ANIMAL-001 r001: root (non-deforming), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}"
+   },
+   "coat_variants": {
+    "mechanism": "one PIG_coat material + shared pig_atlas.png; select a column with StandardMaterial3D.uv1_offset = (0.25 * column, 0, 0) on the imported material",
+    "columns": {
+     "coat_dark": 0,
+     "coat_spotted": 1,
+     "coat_grey": 2,
+     "coat_dark_copy": 3
+    },
+    "default_column": 0,
+    "note": "coat_dark_copy (adults, column 3) duplicates coat_dark so every offset stays inside the atlas"
+   },
+   "design_dimensions_R": {
+    "scale_factor_vs_sow": 1.0,
+    "measured_height_incl_crest_ears_m": 0.6668
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "standing breathing loop, head sway, tail flicks",
+     "min_vertex_y_mm": -0.011,
+     "hoof_min_y_mm": {
+      "FL": -0.011,
+      "FR": -0.011,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 181.858,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "walk",
+     "duration_s": 0.8,
+     "keys": 25,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "in-place lateral-sequence walk",
+     "min_vertex_y_mm": -0.236,
+     "hoof_min_y_mm": {
+      "FL": -0.224,
+      "FR": -0.224,
+      "HL": -0.236,
+      "HR": -0.236
+     },
+     "snout_min_y_mm": 181.037,
+     "loop_seam_max_vertex_mm": 0.0,
+     "stance": {
+      "FL": {
+       "contact_key_fraction": 0.64,
+       "stance_velocity_z_m_per_s_median": -0.6812,
+       "stance_velocity_z_spread": 0.0978,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.804
+      },
+      "FR": {
+       "contact_key_fraction": 0.68,
+       "stance_velocity_z_m_per_s_median": -0.6812,
+       "stance_velocity_z_spread": 0.0978,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.804
+      },
+      "HL": {
+       "contact_key_fraction": 0.68,
+       "stance_velocity_z_m_per_s_median": -0.6825,
+       "stance_velocity_z_spread": 0.0944,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.753
+      },
+      "HR": {
+       "contact_key_fraction": 0.68,
+       "stance_velocity_z_m_per_s_median": -0.6825,
+       "stance_velocity_z_spread": 0.0944,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.753
+      }
+     },
+     "authored_ground_speed_m_per_s": 0.7
+    },
+    {
+     "name": "root",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "snout digging: two push-and-flick strokes per loop, snout disk at the soil",
+     "min_vertex_y_mm": -0.016,
+     "hoof_min_y_mm": {
+      "FL": -0.016,
+      "FR": -0.016,
+      "HL": -0.011,
+      "HR": -0.011
+     },
+     "snout_min_y_mm": 3.0,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0,
+     "snout_centre_at_deepest_local_m": [
+      -0.0294,
+      0.0073,
+      0.6114
+     ],
+     "deepest_key_time_s": 1.5
+    },
+    {
+     "name": "graze",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "head down, gentle nibbling",
+     "min_vertex_y_mm": -0.0,
+     "hoof_min_y_mm": {
+      "FL": 0.0,
+      "FR": 0.0,
+      "HL": 0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 10.0,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "lie_down",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot)",
+     "godot_loop_mode": 0,
+     "addition_not_in_brief": false,
+     "note": "stand -> front knees -> sternal lying (one-shot, ends on lie_idle frame 0)",
+     "min_vertex_y_mm": -0.252,
+     "hoof_min_y_mm": {
+      "FL": -0.252,
+      "FR": -0.252,
+      "HL": -0.012,
+      "HR": -0.001
+     },
+     "snout_min_y_mm": 1.0
+    },
+    {
+     "name": "lie_idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "sternal lying, breathing",
+     "min_vertex_y_mm": 0.5,
+     "hoof_min_y_mm": {
+      "FL": 74.216,
+      "FR": 85.209,
+      "HL": 84.963,
+      "HR": 95.353
+     },
+     "snout_min_y_mm": 0.5,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "stand_up",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot)",
+     "godot_loop_mode": 0,
+     "addition_not_in_brief": true,
+     "note": "ADDITION (not in the brief list): sternal lying -> standing, ends on idle frame 0",
+     "min_vertex_y_mm": -0.252,
+     "hoof_min_y_mm": {
+      "FL": -0.252,
+      "FR": -0.252,
+      "HL": -0.001,
+      "HR": -0.001
+     },
+     "snout_min_y_mm": 0.5
+    },
+    {
+     "name": "suckle_lie",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "lying flat on the right side, udder to +X, breathing",
+     "min_vertex_y_mm": 0.937,
+     "hoof_min_y_mm": {
+      "FL": 277.878,
+      "FR": 32.565,
+      "HL": 276.243,
+      "HR": 27.061
+     },
+     "snout_min_y_mm": 64.456,
+     "loop_seam_max_vertex_mm": 0.0
+    }
+   ]
+  },
+  {
+   "file": "models/pig_young.glb",
+   "role": "half-grown pig, shoulder about 0.5 m (R); sow clips minus suckle_lie",
+   "triangles": 1572,
+   "triangle_budget": 2800,
+   "budget_ok": true,
+   "vertices_exported": 1187,
+   "materials": 1,
+   "material_details": [
+    {
+     "name": "PIG_coat",
+     "doubleSided": false,
+     "alphaMode": "OPAQUE",
+     "baseColorTexture": true,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.9300000071525574
+    }
+   ],
+   "textures": [
+    {
+     "name": "pig_atlas",
+     "width": 1024,
+     "height": 1024,
+     "format": "image/png",
+     "embedded": true,
+     "sha256": "517afc4c653217b59ea0814fb571b74260e26508f0197e75fd3b4c442beff4f9"
+    }
+   ],
+   "glb_bytes": 1118940,
+   "glb_sha256": "695ac4cf481d2106c4e8f21b6b1b7ce0d6db59fe4948b1abf7984a40c7c72f69",
+   "export_bounds_m": {
+    "width": 0.3038,
+    "height": 0.5129,
+    "depth": 1.2407,
+    "min": [
+     -0.1519,
+     -0.0,
+     -0.5345
+    ],
+    "max": [
+     0.1519,
+     0.5129,
+     0.7062
+    ]
+   },
+   "export_bounds_note": "rest/bind pose, measured by source/inspect_glb.py from the exported data (skinned meshes skinned at rest)",
+   "root_transform_identity": true,
+   "gltf_extensions": [],
+   "anchors": {
+    "base_center": {
+     "parent": "pig_young_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "head": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.0,
+      0.3162,
+      0.5324
+     ],
+     "local_translation": [
+      0.0,
+      0.0925,
+      -0.0168
+     ],
+     "local_rotation_xyzw": [
+      -0.87904,
+      0.0,
+      0.0,
+      0.47675
+     ]
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode_exceptions": [],
+   "godot_import": {
+    "triangles": 1572,
+    "mesh_instances": [
+     "pig_young_body"
+    ],
+    "anchor_paths": {
+     "base_center": "pig_young_rig/base_center",
+     "head": "pig_young_rig/Skeleton3D/head_2/head"
+    }
+   },
+   "blender_reimport_triangles": 1572,
+   "skeleton": {
+    "joints": 20,
+    "bones": [
+     "root",
+     "pelvis",
+     "leg_HL_1",
+     "leg_HL_2",
+     "leg_HL_3",
+     "leg_HR_1",
+     "leg_HR_2",
+     "leg_HR_3",
+     "spine1",
+     "spine2",
+     "leg_FL_1",
+     "leg_FL_2",
+     "leg_FL_3",
+     "leg_FR_1",
+     "leg_FR_2",
+     "leg_FR_3",
+     "neck",
+     "head",
+     "tail1",
+     "tail2"
+    ],
+    "max_weights_per_vertex": 3,
+    "naming": "shared quadruped scheme of ANIMAL-001 r001: root (non-deforming), pelvis, spine1, spine2, neck, head, tail1, tail2, leg_{FL,FR,HL,HR}_{1,2,3}"
+   },
+   "coat_variants": {
+    "mechanism": "one PIG_coat material + shared pig_atlas.png; select a column with StandardMaterial3D.uv1_offset = (0.25 * column, 0, 0) on the imported material",
+    "columns": {
+     "coat_dark": 0,
+     "coat_spotted": 1,
+     "coat_grey": 2,
+     "coat_dark_copy": 3
+    },
+    "default_column": 0,
+    "note": "coat_dark_copy (adults, column 3) duplicates coat_dark so every offset stays inside the atlas"
+   },
+   "design_dimensions_R": {
+    "scale_factor_vs_sow": 0.775,
+    "measured_height_incl_crest_ears_m": 0.5129
+   },
+   "animations": [
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "standing breathing loop, head sway, tail flicks",
+     "min_vertex_y_mm": -0.008,
+     "hoof_min_y_mm": {
+      "FL": -0.008,
+      "FR": -0.008,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 140.208,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "walk",
+     "duration_s": 0.7,
+     "keys": 22,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "in-place lateral-sequence walk",
+     "min_vertex_y_mm": -0.265,
+     "hoof_min_y_mm": {
+      "FL": -0.235,
+      "FR": -0.239,
+      "HL": -0.264,
+      "HR": -0.265
+     },
+     "snout_min_y_mm": 139.169,
+     "loop_seam_max_vertex_mm": 0.0,
+     "stance": {
+      "FL": {
+       "contact_key_fraction": 0.591,
+       "stance_velocity_z_m_per_s_median": -0.6324,
+       "stance_velocity_z_spread": 0.1819,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.824
+      },
+      "FR": {
+       "contact_key_fraction": 0.636,
+       "stance_velocity_z_m_per_s_median": -0.6326,
+       "stance_velocity_z_spread": 0.0022,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.824
+      },
+      "HL": {
+       "contact_key_fraction": 0.682,
+       "stance_velocity_z_m_per_s_median": -0.634,
+       "stance_velocity_z_spread": 0.0021,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.776
+      },
+      "HR": {
+       "contact_key_fraction": 0.682,
+       "stance_velocity_z_m_per_s_median": -0.6338,
+       "stance_velocity_z_spread": 0.4454,
+       "stance_velocity_x_max_abs": 0.0,
+       "fraction_samples_within_15mm": 0.788
+      }
+     },
+     "authored_ground_speed_m_per_s": 0.65
+    },
+    {
+     "name": "root",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "snout digging: two push-and-flick strokes per loop, snout disk at the soil",
+     "min_vertex_y_mm": -0.012,
+     "hoof_min_y_mm": {
+      "FL": -0.012,
+      "FR": -0.012,
+      "HL": -0.008,
+      "HR": -0.008
+     },
+     "snout_min_y_mm": 3.0,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0,
+     "snout_centre_at_deepest_local_m": [
+      0.0228,
+      0.0066,
+      0.4737
+     ],
+     "deepest_key_time_s": 0.5
+    },
+    {
+     "name": "graze",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "head down, gentle nibbling",
+     "min_vertex_y_mm": -0.0,
+     "hoof_min_y_mm": {
+      "FL": -0.0,
+      "FR": -0.0,
+      "HL": -0.0,
+      "HR": -0.0
+     },
+     "snout_min_y_mm": 7.75,
+     "all_hooves_planted_max_gap_mm": 0.0,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "lie_down",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot)",
+     "godot_loop_mode": 0,
+     "addition_not_in_brief": false,
+     "note": "stand -> front knees -> sternal lying (one-shot, ends on lie_idle frame 0)",
+     "min_vertex_y_mm": -0.251,
+     "hoof_min_y_mm": {
+      "FL": -0.251,
+      "FR": -0.251,
+      "HL": -0.001,
+      "HR": -0.001
+     },
+     "snout_min_y_mm": 1.0
+    },
+    {
+     "name": "lie_idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "LOOP_LINEAR",
+     "godot_loop_mode": 1,
+     "addition_not_in_brief": false,
+     "note": "sternal lying, breathing",
+     "min_vertex_y_mm": 0.5,
+     "hoof_min_y_mm": {
+      "FL": 58.843,
+      "FR": 67.362,
+      "HL": 67.172,
+      "HR": 75.224
+     },
+     "snout_min_y_mm": 0.5,
+     "loop_seam_max_vertex_mm": 0.0
+    },
+    {
+     "name": "stand_up",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "intended_loop": "NONE (one-shot)",
+     "godot_loop_mode": 0,
+     "addition_not_in_brief": true,
+     "note": "ADDITION (not in the brief list): sternal lying -> standing, ends on idle frame 0",
+     "min_vertex_y_mm": -0.251,
+     "hoof_min_y_mm": {
+      "FL": -0.251,
+      "FR": -0.251,
+      "HL": -0.001,
+      "HR": -0.001
+     },
+     "snout_min_y_mm": 0.5
+    }
+   ]
+  }
+ ],
+ "kit_unique_materials": [
+  "PIG_coat",
+  "PIG_ground",
+  "body",
+  "garment"
+ ],
+ "kit_unique_materials_note": "PIG_coat (4 pigs), PIG_ground (acorn_ground + herder props); body/garment are the unchanged SLAV-PERSON-001 materials",
+ "kit_unique_textures": [
+  {
+   "name": "ground_atlas",
+   "sha256_prefix": "f64e46b8aa6678ff",
+   "width": 512,
+   "height": 512
+  },
+  {
+   "name": "palette_a",
+   "sha256_prefix": "3cc93390e968c6d1",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "name": "pig_atlas",
+   "sha256_prefix": "517afc4c653217b5",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_or_non_opaque_materials": [],
+ "repeated_instance_demo": {
+  "content": "1 sow, 6 piglets, 4 young, 1 boar + herder + PERSON r002 fixture",
+  "instantiated_triangles_pigs_herder_fixture": 20900,
+  "visible_mesh_instances": 16,
+  "godot_render_total_primitives_in_frame": 16488.0,
+  "godot_draw_calls_in_frame": 51.0,
+  "evidence": "previews/godot_instances_ortho16.png, checks/godot_shot_log_stills.json (godot_instances_count_only.png entry)",
+  "pigs_only_triangles_from_glb_counts": 16528
+ },
+ "suckling": {
+  "sow_clip": "suckle_lie",
+  "piglet_clip": "suckle",
+  "period_s": 2.0,
+  "sync": "start both at the same time (same 2.0 s length)",
+  "placement": "piglet root transform = sow suckle_slot_N global transform",
+  "fit": {
+   "suckle_slot_1": {
+    "nearest_teat_index": 0,
+    "snout_centre_to_teat_tip_mm_min": 1.3,
+    "snout_centre_to_teat_tip_mm_max": 20.85,
+    "piglet_min_y_mm": -0.0
+   },
+   "suckle_slot_2": {
+    "nearest_teat_index": 1,
+    "snout_centre_to_teat_tip_mm_min": 1.72,
+    "snout_centre_to_teat_tip_mm_max": 21.3,
+    "piglet_min_y_mm": -0.0
+   },
+   "suckle_slot_3": {
+    "nearest_teat_index": 2,
+    "snout_centre_to_teat_tip_mm_min": 0.68,
+    "snout_centre_to_teat_tip_mm_max": 22.42,
+    "piglet_min_y_mm": -0.0
+   },
+   "suckle_slot_4": {
+    "nearest_teat_index": 3,
+    "snout_centre_to_teat_tip_mm_min": 0.33,
+    "snout_centre_to_teat_tip_mm_max": 22.55,
+    "piglet_min_y_mm": -0.0
+   },
+   "suckle_slot_5": {
+    "nearest_teat_index": 4,
+    "snout_centre_to_teat_tip_mm_min": 0.37,
+    "snout_centre_to_teat_tip_mm_max": 20.82,
+    "piglet_min_y_mm": -0.0
+   },
+   "suckle_slot_6": {
+    "nearest_teat_index": 5,
+    "snout_centre_to_teat_tip_mm_min": 1.26,
+    "snout_centre_to_teat_tip_mm_max": 18.91,
+    "piglet_min_y_mm": -0.0
+   }
+  },
+  "footprint_overlap_cm2": {
+   "piglet_vs_piglet": [
+    [
+     "suckle_slot_1",
+     "suckle_slot_2",
+     0.0
+    ],
+    [
+     "suckle_slot_1",
+     "suckle_slot_3",
+     0.0
+    ],
+    [
+     "suckle_slot_1",
+     "suckle_slot_4",
+     0.0
+    ],
+    [
+     "suckle_slot_1",
+     "suckle_slot_5",
+     0.0
+    ],
+    [
+     "suckle_slot_1",
+     "suckle_slot_6",
+     0.0
+    ],
+    [
+     "suckle_slot_2",
+     "suckle_slot_3",
+     0.0
+    ],
+    [
+     "suckle_slot_2",
+     "suckle_slot_4",
+     0.0
+    ],
+    [
+     "suckle_slot_2",
+     "suckle_slot_5",
+     0.0
+    ],
+    [
+     "suckle_slot_2",
+     "suckle_slot_6",
+     0.0
+    ],
+    [
+     "suckle_slot_3",
+     "suckle_slot_4",
+     0.0
+    ],
+    [
+     "suckle_slot_3",
+     "suckle_slot_5",
+     0.0
+    ],
+    [
+     "suckle_slot_3",
+     "suckle_slot_6",
+     0.0
+    ],
+    [
+     "suckle_slot_4",
+     "suckle_slot_5",
+     0.0
+    ],
+    [
+     "suckle_slot_4",
+     "suckle_slot_6",
+     0.0
+    ],
+    [
+     "suckle_slot_5",
+     "suckle_slot_6",
+     0.0
+    ]
+   ],
+   "piglet_vs_sow_torso": {
+    "suckle_slot_1": 0.0,
+    "suckle_slot_2": 0.0,
+    "suckle_slot_3": 0.0,
+    "suckle_slot_4": 0.0,
+    "suckle_slot_5": 0.0,
+    "suckle_slot_6": 0.0
+   }
+  }
+ },
+ "root_spot_usage": {
+  "meaning": "root_spot_N = the soil point the snout digs; its +Z = the pig's facing",
+  "pig_root_position": "spot.position - spot.basis.z * reach (y = 0)",
+  "reach_m": {
+   "sow": 0.6114,
+   "young": 0.4737,
+   "boar": 0.6429,
+   "piglet": 0.2105
+  }
+ },
+ "godot_import_settings": "per-clip settings/loop_mode (1 for loops, 0 for one-shots) + AnimationPlayer optimizer/enabled=false (configuration B, recommended); checks/godot_*.glb.import.txt",
+ "reference_ids": [
+  "SLAV-S2 pp. 347-348",
+  "SLAV-S4 p. 59",
+  "SLAV-S6 abstract",
+  "SLAV-S8 p. 179",
+  "SA16 (comparator image)"
+ ],
+ "fixture_hashes": {
+  "art/briefs/slavic-batch1/SLAV-PIG-001.md": "5c85a2158a20ab40f43593361d0d80557949dceccf7a76527c6ff4a173dba11c",
+  "art/briefs/slavic-batch1/README.md": "4aad79b45318cc4d576da2b390b962500a53bb97f1193128631c3207d705e5b7",
+  "art/handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+  "art/handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+  "art/handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c",
+  "content/research/slavic/settlement-subsistence.md": "3e706b8656c7f3145414f1792aa6b9b12cb18f8e295636e248af4ee6bc0e702b",
+  "content/research/slavic/people-crafts.md": "90e8962d388822066b0e2cf49929c2ad2220816136423f3bbe1042eb036bbedf",
+  "content/research/slavic/references/SA16-turopolje-sow-piglets.jpg": "5f022c2f108cec568badc0fc1474bd1223600597cd5c7b82dfdffc57a56494e7",
+  "content/research/slavic/references/CREDITS-A.md": "cc0aa07360f7fe99dba583530c776c85dde1a72e7113f6f9b6c6a16bf1cf6872",
+  "content/research/slavic/references/SLAVregistry-A.json": "4d338f401bcb98d254271851dc441671065d3f11326aa7696d919bbdc6832802",
+  "content/research/epochs/README.md": "4a0b0da2defbf0c9eda87979ef50b024db97ee07d0322bf8360a1fd8778be83b",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/cattle.glb": "f4e8ea48ec44c823f0cc7130f4cbea6737814505df61ba0adb3b72feca63f67c",
+  "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/source/gen_animals.py": "b5f6b5f236cdb6c40b25b3475be0645cffa6a743896c69121abfe910a82f6d84",
+  "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_autumn.glb": "f51ad37a5d79c9ceee2c8a52db4e17cae4d9b090936e6510bec03a49d3bb1822",
+  "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/hazel_leafed.glb": "03f7640274b5a18eb0990036183d488946ff158f4e15cb0661bec31756585045",
+  "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/source/gen_grinding.py": "dc620c02ffd1f04c7329ed58c8b4708115ce7bc914abc313d66ad3eee01a52e5",
+  "git-econ:content/research/economy/subsistence.md": "abc5b0d656dc8cdd62717e94d383f9d585fdcc3fec2ba9c0483a8b2b95232c6d",
+  "git-econ:art/briefs/economy-batch4/README.md": "fe88072c86fc805aa2cdc925cfc6453544d2addea0f8c3003cba8163829f40ec",
+  "git-oven:SLAV-OVEN-001 r001 source/gen_person_oven.py (structure adapted)": "7b81565ff91dde1c1602ab612579f0dcd99b254a62892f0a0c7ed6ffbe834bb7",
+  "SLAV-PERSON-001 r001 models/person_slav_a.glb (from the branch, read-only)": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "source/fixture_SLAV-PERSON-001/gen_person_r002.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+  "source/fixture_SLAV-PERSON-001/palette_a.png": "3cc93390e968c6d1bbe85e77bd2509e3c8762f0444b4bfd3109300155e9684ce",
+  "source/fixture_SLAV-PERSON-001/person_slav_a.blend": "c2f746ba6749ed8b39ff96db19e426bf184caa0e3e512ff77ec16b702e1a1ab5",
+  "branch copy check: person_slav_a.blend": {
+   "branch_sha256": "c2f746ba6749ed8b39ff96db19e426bf184caa0e3e512ff77ec16b702e1a1ab5",
+   "identical_to_fixture_copy": true
+  },
+  "branch copy check: palette_a.png": {
+   "branch_sha256": "3cc93390e968c6d1bbe85e77bd2509e3c8762f0444b4bfd3109300155e9684ce",
+   "identical_to_fixture_copy": true
+  },
+  "branch copy check: gen_person_r002.py": {
+   "branch_sha256": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+   "identical_to_fixture_copy": true
+  }
+ },
+ "parts_and_uncertainties": [
+  "Size, coat colours and patterns, ear carriage, bristle crest/mane, tusk length, teat count and herd composition are R (no measured Early Slavic pig data read).",
+  "Coat patterns are painted procedurally; SA16 (modern Turopolje sow with piglets) informed silhouette and the spotted variant only; no pixels copied.",
+  "Juvenile stripes on piglets are an R choice (unimproved / wild-type-like); the spotted piglet column is the alternative.",
+  "Herding with a stick and knocking acorns down with a pole are R activities; no pig rings, bells, pigsty or slaughter scene.",
+  "acorn_ground acorns/leaves are game-fit litter; season (autumn pannage) is R.",
+  "Label: 'Pigs - the main meat animals at Roztoky and Skramniky; appearance is reconstruction'."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "ANIMAL-002 is not merged: the pigs follow ANIMAL-001 r001 conventions and rig naming; the size line-up has no ANIMAL-002 pig.",
+  "Additional clip stand_up on pig_sow and pig_young (inverse of lie_down) so lying animals can stand again.",
+  "Material variants are atlas columns selected by uv1_offset (ANIMAL-001 method), not KHR_materials_variants (core glTF only).",
+  "person_herd_pigs.glb has 3 materials: the 2 unchanged SLAV-PERSON-001 materials + PIG_ground for the props.",
+  "previews/wireframe.png is a Blender Workbench render of the exported GLBs: Godot 4.5.1 Compatibility gave no wireframe debug draw.",
+  "Brief demo 1 asks for five suckling piglets: the demo shows five on slots 1-5 and a sixth running; the close-ups use all six slots."
+ ]
+}
