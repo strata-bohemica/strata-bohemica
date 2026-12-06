@@ -311,6 +311,20 @@ func _roll_amount(state: Dictionary) -> float:
 			return 1.0 - smoothstep(0.0, 1.0, k)
 	return 1.0
 
+## Blend-shape props (POTTERY-001 r002: one bowl whose wall changes from the coil-raised to the smoothed form).
+## The meshes are cached: looking them up again for every homestead every frame would be waste.
+func _apply_morph(entry: Dictionary, weight: float) -> void:
+	if not entry.has("morph_meshes"):
+		var meshes: Array[MeshInstance3D] = []
+		for n in entry.nodes:
+			for child in (n as Node).find_children("*", "MeshInstance3D", true, false):
+				var mesh := child as MeshInstance3D
+				if mesh.mesh != null and mesh.mesh.get_blend_shape_count() > 0:
+					meshes.append(mesh)
+		entry["morph_meshes"] = meshes
+	for mesh in entry["morph_meshes"]:
+		mesh.set_blend_shape_value(0, weight)
+
 func _anchor_transform(on: String, node_name: String) -> Transform3D:
 	var holder: Node3D = skins.worker.root if on == "skin" else props[on.trim_prefix("prop:")].nodes[0]
 	var n := holder.find_child(node_name, true, false) as Node3D
@@ -405,6 +419,8 @@ func apply(state: Dictionary, night: float = 0.0, cutaway: bool = false, time: f
 			"held":
 				main.visible = true
 				main.global_transform = _worker_node(s.node).global_transform * entry.grip_inverse
+				if s.has("morph"):
+					_apply_morph(entry, float(s.morph))
 			"rest":
 				main.visible = true
 				var holder: Node3D = skins.worker.root if entry.rest_on == "skin" else props[str(entry.rest_on).trim_prefix("prop:")].nodes[0]
