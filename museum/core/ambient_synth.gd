@@ -52,13 +52,23 @@ const RECIPES := {
 		"birds": {"phrases": 14, "syllables": [3, 7], "f_lo": 1500.0, "f_hi": 3000.0, "f_max": 3500.0, "dur": [0.07, 0.16], "h": 0.0},
 		"rms": 0.08,
 	},
+	# SB-020 spatial sources: the brook is a soft, high-passed burble; the hearth is a low bed with short crackles.
+	"stream": {
+		"bed": {"lp": [2300.0, 3400.0], "hp": 280.0, "floor": 0.72, "gust": [[2, 0.12, 0.3], [5, 0.07, 1.8], [11, 0.04, 4.1]]},
+		"rms": 0.10,
+	},
+	"fire": {
+		"bed": {"lp": [480.0, 900.0], "hp": 45.0, "floor": 0.55, "gust": [[2, 0.25, 0.7], [7, 0.15, 2.3], [13, 0.1, 5.1]]},
+		"crackles": {"count": 38, "dur": [0.002, 0.012], "f": [700.0, 2600.0], "amp": [0.15, 0.7]},
+		"rms": 0.08,
+	},
 }
 
 const BLOCK := 210                 # samples per control step (about 105 Hz at 22.05 kHz)
 const XFADE_BLOCKS := 80           # cross-fade length of the noise bed, in blocks (0.76 s at 22.05 kHz)
 const PEAK := 0.9                  # limit after the loudness is set
 
-enum Stage { BED, FOLD, VOICES, BIRDS, SCAN, APPLY, DONE }
+enum Stage { BED, FOLD, VOICES, BIRDS, CRACKLES, SCAN, APPLY, DONE }
 
 var recipe: String
 var rate: int
@@ -78,6 +88,7 @@ var _c1 := 0.0
 var _c2 := 0.0
 var _ch := 0.0
 var _chirps: Array = []
+var _crackles: Array = []
 var _sum_sq := 0.0
 var _peak := 0.0
 var _scale := 1.0
@@ -125,6 +136,8 @@ func _init(p_recipe: String, p_seed: int, p_rate: int = 22050, seconds: float = 
 		_stage = Stage.VOICES
 	if _spec.has("birds"):
 		_plan_birds()
+	if _spec.has("crackles"):
+		_plan_crackles()
 
 static func kind_hash(id: String) -> int:
 	var h := 17
@@ -165,6 +178,8 @@ func total_work() -> int:
 		t += n * _spec.voices.size()
 	for c in _chirps:
 		t += int(c.dur)
+	for c in _crackles:
+		t += int(c.dur)
 	return t
 
 func is_done() -> bool:
@@ -179,6 +194,7 @@ func step(budget: int) -> bool:
 			Stage.FOLD: used = _run_fold(budget)
 			Stage.VOICES: used = _run_voices(budget)
 			Stage.BIRDS: used = _run_birds(budget)
+			Stage.CRACKLES: used = _run_crackles(budget)
 			Stage.SCAN: used = _run_scan(budget)
 			Stage.APPLY: used = _run_apply(budget)
 		budget -= maxi(used, 1)
@@ -230,7 +246,7 @@ func _run_fold(budget: int) -> int:
 	_pos = to
 	if to >= n:
 		_bed = PackedFloat32Array()
-		_next(Stage.VOICES if _spec.has("voices") else (Stage.BIRDS if _spec.has("birds") else Stage.SCAN))
+		_next(Stage.VOICES if _spec.has("voices") else _after_voices())
 	return to - from
 
 ## Pulse voices: a sine carrier with a whole number of cycles per loop, shaped into pulses (a cricket's chirp train) and
@@ -249,8 +265,16 @@ func _run_voices(budget: int) -> int:
 		used += i1 - i0
 		_pos += i1 - i0
 	if _pos >= voices.size() * per:
-		_next(Stage.BIRDS if _spec.has("birds") else Stage.SCAN)
+		_next(_after_voices())
 	return used
+
+## The stage after the pulse voices: the next kind this recipe has, else the loudness scan.
+func _after_voices() -> Stage:
+	if _spec.has("birds"):
+		return Stage.BIRDS
+	if _spec.has("crackles"):
+		return Stage.CRACKLES
+	return Stage.SCAN
 
 ## Samples i0..i1-1 of voice `vi`. The indices may run past the end of the loop: the voice is periodic with the loop
 ## (whole carrier, pulse and gate cycles per loop), so sample n + i equals sample i (a test relies on it).
@@ -348,6 +372,37 @@ func _run_birds(budget: int) -> int:
 		used += len
 		_pos += 1
 	if _pos >= _chirps.size():
+		_next(Stage.CRACKLES if _spec.has("crackles") else Stage.SCAN)
+	return used
+
+## Short bursts for a hearth (SB-020). Each crackle is a decaying high tone placed at a hashed point of the loop;
+## indices wrap, so the loop end runs into its start with no cut in the transient.
+func _plan_crackles() -> void:
+	var c: Dictionary = _spec.crackles
+	_crackles.clear()
+	for i in int(c.count):
+		var dur := maxi(2, int(round(lerpf(float(c.dur[0]), float(c.dur[1]), _rand()) * float(rate))))
+		_crackles.append({"start": int(_rand() * float(n)), "dur": dur,
+			"f": lerpf(float(c.f[0]), float(c.f[1]), _rand()),
+			"amp": lerpf(float(c.amp[0]), float(c.amp[1]), _rand())})
+
+func _run_crackles(budget: int) -> int:
+	var used := 0
+	while _pos < _crackles.size():
+		var c: Dictionary = _crackles[_pos]
+		var len: int = c.dur
+		if used > 0 and used + len > budget:
+			break
+		var k: int = int(c.start) % n
+		for j in len:
+			var env := exp(-6.0 * float(j) / float(len))
+			out[k] += sin(TAU * float(c.f) * float(j) / float(rate)) * env * float(c.amp)
+			k += 1
+			if k == n:
+				k = 0
+		used += len
+		_pos += 1
+	if _pos >= _crackles.size():
 		_next(Stage.SCAN)
 	return used
 
