@@ -1,0 +1,16 @@
+{
+  "id": "hs-06",
+  "schema": 2,
+  "name": {
+    "cs": "Pole (vnější dům)",
+    "en": "Field house (outer)"
+  },
+  "house": {
+    "model": "ENE-HOUSE-001/sunken_4x4"
+  },
+  "pending": {
+    "cs": "Zatím neobsazeno: dům stojí, ale lidé a řemeslo sem přijdou v dalších krocích epochy (připravujeme).",
+    "en": "Not occupied yet: the house stands, but the people and their craft come in later steps of the epoch (in preparation)."
+  },
+  "note": "ENE epoch, T0. The house model per house is our choice (F), after the plan's house types; the village has 8 houses, so there are 8 pending homesteads (the manifest listed 4 before T0). The sunken houses stand on the surface until the terrain cut-out (class F)."
+}

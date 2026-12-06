@@ -240,6 +240,24 @@ func _dock(t) -> void:
 				var r: Rect2 = b.get_global_rect()
 				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and vp.encloses(r), "%s: '%s' is at least 44 x 44 px and on screen %s" % [tag, b.text.replace("\n", " / "), r])
 			t.ok(vp.encloses(app.epoch_dock.get_global_rect()), "%s: the switch is on screen" % tag)
+	# SB-364: the real registry (drafts included) in the switch: on screen and above the time bar from 320 px up.
+	var real: Array = app.dock_epochs(Loader.registry())
+	for sz in [Vector2i(320, 640), Vector2i(360, 740), Vector2i(400, 800), Vector2i(1280, 720)]:
+		root.size = sz
+		for lang in ["cs", "en"]:
+			app.lang = lang
+			app.epoch_dock.set_epochs(real, "bronze_late")
+			app.epoch_dock.sync("bronze_late", {}, lang)
+			await process_frame
+			await process_frame
+			var tag := "real registry %dx%d %s" % [sz.x, sz.y, lang]
+			var vp := Rect2(Vector2.ZERO, Vector2(sz))
+			var dock_r: Rect2 = app.epoch_dock.get_global_rect()
+			t.ok(vp.encloses(dock_r), "%s: the switch is on screen %s" % [tag, dock_r])
+			t.ok(dock_r.end.y <= app.time_bar.get_global_rect().position.y + 0.5, "%s: the switch is above the time bar (%.0f vs %.0f)" % [tag, dock_r.end.y, app.time_bar.get_global_rect().position.y])
+			for b in app.epoch_dock.buttons.values():
+				var r: Rect2 = b.get_global_rect()
+				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and dock_r.encloses(r), "%s: '%s' is 44 x 44 px and inside the switch" % [tag, b.text.replace("\n", " / ")])
 	app.queue_free()
 	await process_frame
 

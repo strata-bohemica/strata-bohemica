@@ -9,6 +9,7 @@
     "cs": "kolem 2900 př. n. l.",
     "en": "around 2900 BCE"
   },
+  "year": -2900,
   "village": {
     "layout": "villages/eneolithic.json",
     "furrows": "villages/eneolithic-furrows.json",
@@ -18,7 +19,11 @@
     "hs-01",
     "hs-02",
     "hs-03",
-    "hs-04"
+    "hs-04",
+    "hs-05",
+    "hs-06",
+    "hs-07",
+    "hs-08"
   ],
   "exhibits": [],
   "class_note": {
@@ -26,7 +31,7 @@
     "en": "Hypothetical open-air museum (F): a composed reconstruction of a Řivnáč fortified spur settlement. Buildings after Denmark and the Kolín region, museum terrain; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. Manifest je zatím mimo registr (SB-204); vesnice a usedlosti přijdou v ENE-06/ENE-07.",
+  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, všech 8 domů vesnice má neobsazenou usedlost (pending); obyvatelé přijdou v dalších krocích.",
   "segments": [
     {
       "id": "sleep",
