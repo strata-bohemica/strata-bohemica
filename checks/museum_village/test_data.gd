@@ -545,47 +545,54 @@ func _furrow_irregularity(t, d: Dictionary, n: int, all: Dictionary) -> void:
 				diff += absf(firsts[a][k] - firsts[c][k])
 			t.ok(diff / firsts[a].size() > 0.005, "fields %d and %d differ (mean path difference %.1f cm)" % [a, c, diff / firsts[a].size() * 100.0])
 
-# SB-058: the potter of hs-11 forms a bowl (POTTERY-001 r001, experimental variant; owner decision 2026-11-23, SB-057).
-# The clips are split (enter / cycle / exit, no walking). CraftProps can only show or hide a bowl, so the raised bowl is held in
-# form_enter and form and the smoothed one only in form_exit (studio CHECKS.md, "Bowl choreography (decided)").
-const POTTERY_CLIPS := {"form_enter": 3.45, "form": 9.1, "form_exit": 3.45}
-# The museum's work segments are the same for every homestead (period bronze_late: 75.6 s and 46.8 s); CraftTimeline starts
-# form_exit at segment end - 3.45 s wherever the cycle is. Neither length is 3.45 + n x 9.1 + 3.45 s, so form_exit cuts in at these
-# cycle times (body jump about 10.6 cm at both, measured in the PR); a change of the period must revisit this (studio CHECKS.md, Wiring note).
-const POTTERY_EXIT_CUTS := [5.0, 3.5]
+# SB-058 + BREZ-009: the potter of hs-11 forms a bowl (POTTERY-001 r002, experimental variant; owner decision 2026-11-23,
+# SB-057; the smoothing shown under the hands decided 2026-12-06, BREZ-009 variant B).
+# The clips are split (enter / cycle / exit, no walking) and the bowl is one morphing prop: the wall is the coil-raised one
+# through the cycle, and form_exit starts with the take's 2 s smoothing window, in which the hands travel with the wall.
+const POTTERY_CLIPS := {"form_enter": 3.45, "form": 9.1, "form_exit": 9.0}
+const POTTERY_SMOOTH := {"clip": "form_exit", "from": 0.0, "to": 2.0}
+# CraftTimeline starts form_exit at segment end - 9.0 s wherever the cycle is (period bronze_late: 75.6 s and 46.8 s). Neither
+# length is 3.45 + n x 9.1 + 9.0 s, so form_exit cuts in mid-cycle: the body jumps 128-132 mm, the same class r001 had
+# (studio CHECKS.md, Wiring note). A change of the period must revisit this.
+const POTTERY_EXIT_CUTS := [8.55, 7.05]
 
-## Every 0.01 s of each work segment through CraftTimeline and CraftProps: exactly one bowl in the hand, the raised one before
-## form_exit and the smoothed one in it, one change per block; at rest no bowl. -> list of problems (empty = right).
-static func pottery_bowl_problems(craft: Dictionary, durations: Dictionary, seg_lens: Array) -> Array[String]:
+## Every 0.01 s of each work segment through CraftTimeline and CraftProps: exactly one bowl while working, its morph weight
+## 0 outside the smoothing window and rising smoothly, never back, to 1 inside it; nothing at rest. -> problems (empty = right).
+static func pottery_morph_problems(craft: Dictionary, durations: Dictionary, seg_lens: Array) -> Array[String]:
 	const CraftTimeline = preload("res://museum/core/craft_timeline.gd")
 	const CraftProps = preload("res://museum/core/craft_props.gd")
 	var out: Array[String] = []
 	for seg_len in seg_lens:
-		var changes := 0
-		var last := ""
 		var steps := int(roundf(float(seg_len) / 0.01))
+		var last := 0.0
+		var moving := 0
+		var reached := false
 		for i in steps:
 			var pose: Dictionary = CraftTimeline.pose_at(craft, i * 0.01, float(seg_len), durations)
 			var st: Dictionary = CraftProps.state(craft, pose.clip, pose.clip_time, true)
 			var shown := []
-			for id in ["bowl_raised", "bowl_smoothed"]:
+			for id in st:
 				if st[id].mode == "held":
 					shown.append(id)
-				elif st[id].mode != "hidden":
-					out.append("%s is %s at %.2f s" % [id, st[id].mode, i * 0.01])
-			var want := "bowl_smoothed" if pose.clip == "form_exit" else "bowl_raised"
-			if shown != [want] and out.size() < 5:      # the first few are enough to read
-				out.append("%.1f s block, %.2f s (%s): shown %s, want %s" % [seg_len, i * 0.01, pose.clip, shown, want])
-			var now := ",".join(shown)
-			if last != "" and now != last:
-				changes += 1
-			last = now
-		if changes != 1:
-			out.append("%.1f s block: %d bowl changes, want 1" % [seg_len, changes])
+				elif st[id].mode != "hidden" and id == "bowl":
+					out.append("%.1f s block: bowl is %s at %.2f s" % [seg_len, st[id].mode, i * 0.01])
+			if shown != ["bowl"] and out.size() < 5:
+				out.append("%.1f s block, %.2f s (%s): shown %s, want [bowl]" % [seg_len, i * 0.01, pose.clip, shown])
+			var weight := float(st.get("bowl", {}).get("morph", 0.0))
+			if weight < last - 1e-9 and out.size() < 5:
+				out.append("%.1f s block, %.2f s: morph weight went back (%.3f -> %.3f)" % [seg_len, i * 0.01, last, weight])
+			if weight > 0.0 and weight < 1.0:
+				moving += 1
+			if weight >= 1.0:
+				reached = true
+			last = weight
+		if moving == 0:
+			out.append("%.1f s block: the wall never moves" % seg_len)
+		if not reached:
+			out.append("%.1f s block: the wall never finishes smoothing" % seg_len)
 	var idle: Dictionary = CraftProps.state(craft, "", 0.0, false)
-	for id in ["bowl_raised", "bowl_smoothed"]:
-		if idle[id].mode != "hidden":
-			out.append("%s is %s at rest" % [id, idle[id].mode])
+	if idle["bowl"].mode != "hidden":
+		out.append("bowl is %s at rest" % idle["bowl"].mode)
 	return out
 
 func _pottery(t, all: Dictionary) -> void:
@@ -606,9 +613,11 @@ func _pottery(t, all: Dictionary) -> void:
 	var props := {}
 	for p in craft.props:
 		props[p.id] = p
-	t.eq(props.bowl_raised.held, [{"node": "vessel_hold", "clip": "form_enter"}, {"node": "vessel_hold", "clip": "form"}], "pottery: the raised bowl is held in form_enter and form")
-	t.eq(props.bowl_smoothed.held, [{"node": "vessel_hold", "clip": "form_exit"}], "pottery: the smoothed bowl is held only in form_exit")
-	t.ok(not props.bowl_raised.has("rest") and not props.bowl_smoothed.has("rest"), "pottery: neither bowl has a rest place (it would overlap the other)")
+	t.eq(props.bowl.asset, "POTTERY-001/bowl_transition", "pottery: one morphing bowl prop (BREZ-009 variant B)")
+	t.eq(props.bowl.held, [{"node": "vessel_hold", "clip": "form_enter"}, {"node": "vessel_hold", "clip": "form"},
+		{"node": "vessel_hold", "clip": "form_exit"}], "pottery: the bowl is held in all three clips")
+	t.eq(props.bowl.morph, POTTERY_SMOOTH, "pottery: the wall smooths over form_exit's first 2 s")
+	t.ok(not props.bowl.has("rest"), "pottery: the bowl has no rest place (it would float on the block)")
 	for id in ["block", "stock", "coil"]:
 		t.ok(not props[id].has("held"), "pottery: %s is static" % id)
 	# the work segments of the period, and where form_exit cuts the cycle in each
@@ -622,13 +631,13 @@ func _pottery(t, all: Dictionary) -> void:
 		t.eq(pose.clip, "form", "pottery: the %.1f s block is still in the cycle just before form_exit" % seg_len)
 		cuts.append(snappedf(float(pose.clip_time) + 0.001, 0.01))
 	t.eq(cuts, POTTERY_EXIT_CUTS, "pottery: form_exit cuts the cycle at the recorded times (%s s)" % [cuts])
-	t.eq(pottery_bowl_problems(craft, lens, segs), [] as Array[String], "pottery: one bowl at a time, raised then smoothed once at form_exit, none at rest")
-	# positive control: the bowl check fails for the earlier choreography (smoothed bowl shown in the cycle, too)
+	t.eq(pottery_morph_problems(craft, lens, segs), [] as Array[String], "pottery: one bowl, the wall smooths once per block under the hands")
+	# positive control: a smoothing window inside the cycle (the bowl would rebuild itself every 9.1 s) must be caught
 	var broken: Dictionary = craft.duplicate(true)
 	for p in broken.props:
-		if p.id == "bowl_smoothed":
-			p.held.append({"node": "vessel_hold", "clip": "form", "from": 4.55})
-	t.ok(not pottery_bowl_problems(broken, lens, segs).is_empty(), "pottery: a smoothed bowl in the cycle is caught, so the check can fail")
+		if p.id == "bowl":
+			p.morph = {"clip": "form", "from": 3.0, "to": 5.0}
+	t.ok(not pottery_morph_problems(broken, lens, segs).is_empty(), "pottery: a wall that smooths inside the cycle is caught, so the check can fail")
 	# the card: what is local (E), what is analogy or project value (R); no claim beyond the approved scope
 	var card: Dictionary = craft.card
 	t.eq(str(card.status), "R", "pottery: the card is a reconstruction")
@@ -637,10 +646,12 @@ func _pottery(t, all: Dictionary) -> void:
 		classes[ev["class"]] = true
 	t.ok(classes.has("E") and classes.has("R"), "pottery: the card separates local evidence (E) from analogy and project values (R)")
 	var text := JSON.stringify(card)
-	for needle in ["46 ze 133 mís v datech (37 z nich bez určeného typu)", "46 of the 133 bowls in the data (37 of them with no type determined)", "2–11", "214 × 91", "projektová hodnota", "project value", "11 objektů", "11 features", "Chvojka a kol. 2021", "Chvojka et al. 2021", "nevypálená", "unfired"]:
+	for needle in ["46 ze 133 mís v datech (37 z nich bez určeného typu)", "46 of the 133 bowls in the data (37 of them with no type determined)", "2–11", "214 × 91", "projektová hodnota", "project value", "11 objektů", "11 features", "Chvojka a kol. 2021", "Chvojka et al. 2021", "nevypálená", "unfired", "zhladí", "smoothed under the potter"]:
 		t.ok(text.contains(needle), "pottery: the card says '%s'" % needle)
 	for needle in ["typově určených", "typed bowls"]:      # 133 = all bowls in DTB1; only 96 have a determined type (37 are M0)
 		t.ok(not text.contains(needle), "pottery: the card does not call the 133 bowls typed ('%s')" % needle)
+	for needle in ["Samotné zhlazování se neukazuje", "smoothing itself is not shown"]:      # the r001 text; BREZ-009 shows it
+		t.ok(not text.contains(needle), "pottery: the card no longer says the smoothing is not shown ('%s')" % needle)
 	for needle in ["\\bkruh", "\\bwheel", "hněvotín", "hnevotin"]:      # no potter's wheel, no Hněvotín (scope of SB-057); "okruh" (sphere) is fine
 		t.ok(RegEx.create_from_string(needle).search(text.to_lower()) == null, "pottery: the card says nothing about '%s'" % needle)
 	t.eq(card.unknown.size(), 4, "pottery: technique, firing, local profile and size are unknown")

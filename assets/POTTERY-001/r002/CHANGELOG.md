@@ -1,4 +1,38 @@
-# POTTERY-001 r001 — changelog
+# POTTERY-001 r002 — changelog
+
+## r002 (2026-12-06) — BREZ-009 variant B: the wall smooths under the hands
+
+- **Cards:** `team/museum-kanban/tasks/BREZ-009.md` (measured, then decided by the owner: variant B). Basis: `team/evidence/breznice/BREZ-009/README.md`; continues `SB-058`/`SB-057`, whose owner decisions on the artefact, technique and scope are unchanged.
+- **Why:** r001 could only swap two whole bowls at the start of `form_exit` (`CraftProps` showed or hid a prop), so the exhibit never showed the wall changing while the hands were on it — the acceptance criterion BREZ-009 exists for. r002 adds one morphing prop and one `CraftProps` rule.
+
+### Delivered
+
+- `models/bowl_transition.glb` — MUSEUM-019's `FormingTransition` blend-shape mesh as a standalone prop: 2 882 vertices, 5 760 triangles, one morph target (`Smooth`), weight 0 = `bowl_coil_raised`, 1 = `bowl_smoothed`, both endpoints 0.000 mm from the shipped kit surfaces.
+- `models/person_forming.glb` — `form_enter` 3.45 s and `form` 9.1 s unchanged from r001 (0.000 mm per key); `form_exit` 9.0 s, starting at take 7.0 s: 2 s of smoothing with the hands on the changing wall, then the sweep on the smoothed wall and the withdrawal.
+- `source/build_transition.py` (new), `source/build.py` (cut points and `formed_at`), `source/verify_morph.py` (new check), `source/craft_example.json` (one `bowl` prop with a `morph` rule), `source/write_asset_json_r002.py` (new).
+
+### Measured (checks/morph.json, source/verify_morph.py)
+
+| | Value |
+|---|---|
+| keys of `form_exit` where the wall moves | 77 of 361 (clip 0.0-2.0 s) |
+| fingertip gap to the changing wall, that window | min 1.32 mm (L) / 0.46 mm (R); max 2.92 / 3.66 mm |
+| fingertip gap over the whole exit | min 1.32 / 0.01 mm; no vertex inside the wall |
+| keys with a hand on the wall in `form_exit` | 208 of 361 |
+| `form_enter` / `form` against r001 | 0.000 mm per key |
+| seams | enter end -> form start 0.0 mm, form loop 0.0 mm, exit end -> enter start 0.0 mm |
+| cut jump (museum starts `form_exit` mid-cycle) | 128.3 mm from the cycle end, 131.7 mm worst (r001: up to 134 mm) |
+| max vertex step per key | enter 16.1 mm, form 9.0 mm, exit 29.9 mm (r001: 29.5 mm at the same take moment) |
+| rebuild determinism | two scratch builds + `models/`, all seven GLBs identical |
+
+### Museum side (separate repository, branch `brez-009-pottery-smoothing`)
+
+- `museum/core/craft_props.gd`: optional `morph` rule on a held prop, weight = smoothstep over the rule's window, rounded to 1e-4 so the state stays comparable across days.
+- `museum/view/homestead_view.gd`: applies the weight to the prop's blend shape (mesh list cached per prop).
+- `museum/core/schema.gd`: validates the rule; `museum/data/crafts/bronze_late/pottery.json`: one `bowl` prop with `morph {clip: form_exit, from 0, to 2}` and the card text now saying the wall is smoothed under the hands.
+- `checks/museum_village/test_data.gd`: `pottery_morph_problems` (one bowl, weight never goes back, moving only inside the window, finished at the end, hidden at rest) with a positive control; `POTTERY_EXIT_CUTS` [8.55, 7.05] for the 9.0 s exit.
+- Full headless suite: 34 test groups pass (`checks/museum_village/run.sh`).
+
 
 ## r001 (2026-11-23) — SB-058 part 1: museum pottery package
 
