@@ -1,0 +1,748 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "SLAV-HEN-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/slavic-batch1/SLAV-HEN-001.md (Early Slavic batch 1 proposal, not a frozen pack); contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md, kit spec 2.0",
+ "author": "GitHub Copilot (autonomous AI modelling agent dispatched as the Opus 5.5 modeller) for the Bronze Bohemia project",
+ "actual_agent_model": "Opus 5.5 as stated by the dispatching harness (not independently verifiable by the agent)",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF exporter/importer, re-import, wireframe)",
+  "Godot 4.5.1-stable official (headless import + probe; windowed GPU captures, gl_compatibility / opengl3)",
+  "Python 3 + NumPy + Pillow (atlas, independent GLB parser and skinning), ffmpeg (MP4/GIF)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "birds: root on the floor between the feet (in-place clips, root never animated); hen_roost: base centre on the ground, pole along X, basket in front (+Z)",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "physical_dimensions_note": "No measured source. Heights (hen about 0.36 m, cock about 0.46 m, chick about 0.11 m to the top) follow the brief's R values; roost and basket sizes are R.",
+ "label": "Hens - a few bones at Skramniky and Roztoky; appearance is reconstruction",
+ "models": [
+  {
+   "file": "models/hen.glb",
+   "role": "small landrace hen (R), about 0.36 m to the comb; rigged, six in-place clips; root at the feet centre, +Z = beak",
+   "sha256": "1df76d1982c9dbca480406305eec7704af4bada2943ddb751f4ee7ee2e9212ba",
+   "bytes": 354700,
+   "triangles": 834,
+   "triangle_budget": 1200,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 834,
+    "blender_reimport": 834,
+    "godot_import_get_faces": 834
+   },
+   "materials": 1,
+   "material_names": [
+    "HEN_kit"
+   ],
+   "textures": [
+    {
+     "name": "hen_atlas",
+     "mime": "image/png",
+     "width": 512,
+     "height": 512,
+     "embedded": true,
+     "sha256": "512c7ad494adbf6b16fe25177060bb893440d3e4bf84ae787bb2600f0daf4de0",
+     "role": "base colour only (sRGB), shared kit atlas"
+    }
+   ],
+   "mesh_nodes": [
+    "hen_mesh"
+   ],
+   "visible_mesh_instances_in_godot": 1,
+   "export_bounds_m": {
+    "min": [
+     -0.093,
+     0.0,
+     -0.2029
+    ],
+    "max": [
+     0.093,
+     0.358,
+     0.183
+    ],
+    "width": 0.1859,
+    "height": 0.358,
+    "depth": 0.3859,
+    "note": "bind/rest pose from the POSITION accessor; animated envelopes per clip are in checks/glb_inspect.json"
+   },
+   "root": {
+    "name": "hen_rig",
+    "transform_identity": true
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "hen_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "exported node on the root (identity), floor point between the feet"
+    },
+    "beak_tip": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.0,
+      0.3,
+      0.183
+     ],
+     "extras": null,
+     "purpose": "exported node on bone 'head' at the beak tip (peck target / food point); Godot path <kind>_rig/Skeleton3D/head/beak_tip"
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "animations": [
+    {
+     "name": "flutter",
+     "duration_s": 1.4,
+     "keys": 43,
+     "fps": 30,
+     "loop": false,
+     "godot_loop_mode": 0,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "crouch, wings open and flap 5 Hz, settle; feet stay planted"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "breathing, quick head turns; starts/ends on the idle pose"
+    },
+    {
+     "name": "peck",
+     "duration_s": 1.2,
+     "keys": 37,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "lean, beak to the ground (two strikes for hen/cock, one for the chick)"
+    },
+    {
+     "name": "roost",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 99.414,
+     "last_pose_vs_idle_t0_mm": 99.414,
+     "loop_seam_mm": 0.0,
+     "note": "sitting / perching state loop (body lowered, belly 6 mm above the root); use on the ground, on roost_N or on nest"
+    },
+    {
+     "name": "scratch",
+     "duration_s": 1.6,
+     "keys": 49,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "right foot scratches, left foot scratches, then a peck at the scratched spot"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.0,
+     "keys": 31,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 55.579,
+     "last_pose_vs_idle_t0_mm": 55.579,
+     "loop_seam_mm": 0.0,
+     "note": "in-place treadmill walk, head-bob (hold and thrust), two steps per cycle"
+    }
+   ],
+   "skeleton": {
+    "joints": 14,
+    "bones": [
+     "root",
+     "body",
+     "leg_L_1",
+     "leg_L_2",
+     "leg_L_3",
+     "leg_R_1",
+     "leg_R_2",
+     "leg_R_3",
+     "neck1",
+     "neck2",
+     "head",
+     "tail",
+     "wing_L",
+     "wing_R"
+    ],
+    "max_influences_used": 2,
+    "naming": "root (non-deforming, never animated), body, neck1, neck2 (not chick), head, tail (not chick), wing_L/R, leg_{L,R}_{1,2,3}; L = bird's left (+X); 1 = drumstick hip->hock, 2 = shank hock->ankle, 3 = foot/toes"
+   },
+   "plumage_variants": {
+    "method": "atlas column; duplicate the imported HEN_kit material and set uv1_offset = Vector3(0.25 * column, 0, 0)",
+    "columns": {
+     "brindle": 0,
+     "brown": 1,
+     "grey": 2,
+     "dark": 3
+    }
+   },
+   "design_gait_R": {
+    "clip": "walk",
+    "cycle_s": 1.0,
+    "stance_travel_m": 0.11,
+    "duty": 0.6,
+    "authored_ground_speed_m_s": 0.183
+   }
+  },
+  {
+   "file": "models/cock.glb",
+   "role": "cock (R), about 0.46 m to the comb; single comb, golden hackle, dark arched sickle tail; seven in-place clips",
+   "sha256": "1ad645f2422fdc5c97fb6d6c5e85ab53d2649830bb40735b6ebc886ce92183cc",
+   "bytes": 417224,
+   "triangles": 1010,
+   "triangle_budget": 1400,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 1010,
+    "blender_reimport": 1010,
+    "godot_import_get_faces": 1010
+   },
+   "materials": 1,
+   "material_names": [
+    "HEN_kit"
+   ],
+   "textures": [
+    {
+     "name": "hen_atlas",
+     "mime": "image/png",
+     "width": 512,
+     "height": 512,
+     "embedded": true,
+     "sha256": "512c7ad494adbf6b16fe25177060bb893440d3e4bf84ae787bb2600f0daf4de0",
+     "role": "base colour only (sRGB), shared kit atlas"
+    }
+   ],
+   "mesh_nodes": [
+    "cock_mesh"
+   ],
+   "visible_mesh_instances_in_godot": 1,
+   "export_bounds_m": {
+    "min": [
+     -0.1009,
+     0.0,
+     -0.3335
+    ],
+    "max": [
+     0.1009,
+     0.462,
+     0.2
+    ],
+    "width": 0.2018,
+    "height": 0.462,
+    "depth": 0.5335,
+    "note": "bind/rest pose from the POSITION accessor; animated envelopes per clip are in checks/glb_inspect.json"
+   },
+   "root": {
+    "name": "cock_rig",
+    "transform_identity": true
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "cock_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "exported node on the root (identity), floor point between the feet"
+    },
+    "beak_tip": {
+     "parent": "head",
+     "rest_world_position": [
+      0.0,
+      0.381,
+      0.2
+     ],
+     "extras": null,
+     "purpose": "exported node on bone 'head' at the beak tip (peck target / food point); Godot path <kind>_rig/Skeleton3D/head/beak_tip"
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "animations": [
+    {
+     "name": "crow",
+     "duration_s": 2.6,
+     "keys": 79,
+     "fps": 30,
+     "loop": false,
+     "godot_loop_mode": 0,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "two wing claps, stretch up, crow hold, return to idle"
+    },
+    {
+     "name": "flutter",
+     "duration_s": 1.4,
+     "keys": 43,
+     "fps": 30,
+     "loop": false,
+     "godot_loop_mode": 0,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "crouch, wings open and flap 5 Hz, settle; feet stay planted"
+    },
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "breathing, quick head turns; starts/ends on the idle pose"
+    },
+    {
+     "name": "peck",
+     "duration_s": 1.2,
+     "keys": 37,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "lean, beak to the ground (two strikes for hen/cock, one for the chick)"
+    },
+    {
+     "name": "roost",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 136.223,
+     "last_pose_vs_idle_t0_mm": 136.223,
+     "loop_seam_mm": 0.0,
+     "note": "sitting / perching state loop (body lowered, belly 6 mm above the root); use on the ground, on roost_N or on nest"
+    },
+    {
+     "name": "scratch",
+     "duration_s": 1.6,
+     "keys": 49,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "right foot scratches, left foot scratches, then a peck at the scratched spot"
+    },
+    {
+     "name": "walk",
+     "duration_s": 1.1,
+     "keys": 34,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 70.542,
+     "last_pose_vs_idle_t0_mm": 70.542,
+     "loop_seam_mm": 0.0,
+     "note": "in-place treadmill walk, head-bob (hold and thrust), two steps per cycle"
+    }
+   ],
+   "skeleton": {
+    "joints": 14,
+    "bones": [
+     "root",
+     "body",
+     "leg_L_1",
+     "leg_L_2",
+     "leg_L_3",
+     "leg_R_1",
+     "leg_R_2",
+     "leg_R_3",
+     "neck1",
+     "neck2",
+     "head",
+     "tail",
+     "wing_L",
+     "wing_R"
+    ],
+    "max_influences_used": 2,
+    "naming": "root (non-deforming, never animated), body, neck1, neck2 (not chick), head, tail (not chick), wing_L/R, leg_{L,R}_{1,2,3}; L = bird's left (+X); 1 = drumstick hip->hock, 2 = shank hock->ankle, 3 = foot/toes"
+   },
+   "plumage_variants": {
+    "method": "atlas column; duplicate the imported HEN_kit material and set uv1_offset = Vector3(0.25 * column, 0, 0)",
+    "columns": {
+     "brindle": 0,
+     "brown": 1,
+     "grey": 2,
+     "dark": 3
+    }
+   },
+   "design_gait_R": {
+    "clip": "walk",
+    "cycle_s": 1.1,
+    "stance_travel_m": 0.14,
+    "duty": 0.6,
+    "authored_ground_speed_m_s": 0.212
+   }
+  },
+  {
+   "file": "models/chick.glb",
+   "role": "chick (R), about 0.11 m; idle, run and peck",
+   "sha256": "bb3b4eb36994df15e810a8f3c84794a3d0518ee230980974dc4973478df76226",
+   "bytes": 206628,
+   "triangles": 346,
+   "triangle_budget": 400,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 346,
+    "blender_reimport": 346,
+    "godot_import_get_faces": 346
+   },
+   "materials": 1,
+   "material_names": [
+    "HEN_kit"
+   ],
+   "textures": [
+    {
+     "name": "hen_atlas",
+     "mime": "image/png",
+     "width": 512,
+     "height": 512,
+     "embedded": true,
+     "sha256": "512c7ad494adbf6b16fe25177060bb893440d3e4bf84ae787bb2600f0daf4de0",
+     "role": "base colour only (sRGB), shared kit atlas"
+    }
+   ],
+   "mesh_nodes": [
+    "chick_mesh"
+   ],
+   "visible_mesh_instances_in_godot": 1,
+   "export_bounds_m": {
+    "min": [
+     -0.0346,
+     0.0,
+     -0.0469
+    ],
+    "max": [
+     0.0359,
+     0.1145,
+     0.063
+    ],
+    "width": 0.0705,
+    "height": 0.1145,
+    "depth": 0.1099,
+    "note": "bind/rest pose from the POSITION accessor; animated envelopes per clip are in checks/glb_inspect.json"
+   },
+   "root": {
+    "name": "chick_rig",
+    "transform_identity": true
+   },
+   "anchors": {
+    "base_center": {
+     "parent": "chick_rig",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "exported node on the root (identity), floor point between the feet"
+    },
+    "beak_tip": {
+     "parent": "head",
+     "rest_world_position": [
+      -0.0,
+      0.087,
+      0.063
+     ],
+     "extras": null,
+     "purpose": "exported node on bone 'head' at the beak tip (peck target / food point); Godot path <kind>_rig/Skeleton3D/head/beak_tip"
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "animations": [
+    {
+     "name": "idle",
+     "duration_s": 2.0,
+     "keys": 61,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "breathing, quick head turns; starts/ends on the idle pose"
+    },
+    {
+     "name": "peck",
+     "duration_s": 0.8,
+     "keys": 25,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 0.0,
+     "last_pose_vs_idle_t0_mm": 0.0,
+     "loop_seam_mm": 0.0,
+     "note": "lean, beak to the ground (two strikes for hen/cock, one for the chick)"
+    },
+    {
+     "name": "run",
+     "duration_s": 0.4,
+     "keys": 13,
+     "fps": 30,
+     "loop": true,
+     "godot_loop_mode": 1,
+     "first_pose_vs_idle_t0_mm": 20.438,
+     "last_pose_vs_idle_t0_mm": 20.438,
+     "loop_seam_mm": 0.0,
+     "note": "chick in-place run, two steps per cycle"
+    }
+   ],
+   "skeleton": {
+    "joints": 12,
+    "bones": [
+     "root",
+     "body",
+     "leg_L_1",
+     "leg_L_2",
+     "leg_L_3",
+     "leg_R_1",
+     "leg_R_2",
+     "leg_R_3",
+     "neck1",
+     "head",
+     "wing_L",
+     "wing_R"
+    ],
+    "max_influences_used": 1,
+    "naming": "root (non-deforming, never animated), body, neck1, neck2 (not chick), head, tail (not chick), wing_L/R, leg_{L,R}_{1,2,3}; L = bird's left (+X); 1 = drumstick hip->hock, 2 = shank hock->ankle, 3 = foot/toes"
+   },
+   "plumage_variants": {
+    "method": "atlas column; duplicate the imported HEN_kit material and set uv1_offset = Vector3(0.25 * column, 0, 0)",
+    "columns": {
+     "brindle": 0,
+     "brown": 1,
+     "grey": 2,
+     "dark": 3
+    }
+   },
+   "design_gait_R": {
+    "clip": "run",
+    "cycle_s": 0.4,
+    "stance_travel_m": 0.04,
+    "duty": 0.5,
+    "authored_ground_speed_m_s": 0.2
+   }
+  },
+  {
+   "file": "models/hen_roost.glb",
+   "role": "roost pole lying in two forked sticks driven into the ground, and a low wicker basket with a straw nest (R); static",
+   "sha256": "8daf14b03501a3228df0a2f4a7e063bf7225759d49ddbefe57adf3de8d934c13",
+   "bytes": 139892,
+   "triangles": 348,
+   "triangle_budget": 500,
+   "within_budget": true,
+   "triangles_cross_check": {
+    "glb_json_parse": 348,
+    "blender_reimport": 348,
+    "godot_import_get_faces": 348
+   },
+   "materials": 1,
+   "material_names": [
+    "HEN_kit"
+   ],
+   "textures": [
+    {
+     "name": "hen_atlas",
+     "mime": "image/png",
+     "width": 512,
+     "height": 512,
+     "embedded": true,
+     "sha256": "512c7ad494adbf6b16fe25177060bb893440d3e4bf84ae787bb2600f0daf4de0",
+     "role": "base colour only (sRGB), shared kit atlas"
+    }
+   ],
+   "mesh_nodes": [
+    "hen_roost_mesh"
+   ],
+   "visible_mesh_instances_in_godot": 1,
+   "export_bounds_m": {
+    "min": [
+     -0.8,
+     -0.15,
+     -0.1024
+    ],
+    "max": [
+     0.8,
+     0.7217,
+     0.5912
+    ],
+    "width": 1.6,
+    "height": 0.8717,
+    "depth": 0.6936,
+    "note": "bind/rest pose from the POSITION accessor; animated envelopes per clip are in checks/glb_inspect.json"
+   },
+   "root": {
+    "name": "hen_roost_root",
+    "transform_identity": true
+   },
+   "anchors": {
+    "nest": {
+     "parent": "hen_roost_root",
+     "rest_world_position": [
+      -0.22,
+      0.078,
+      0.42
+     ],
+     "extras": null,
+     "purpose": "floor of the straw hollow in the basket (flat within r = 0.088 m); play `roost` on a hen placed here"
+    },
+    "roost_1": {
+     "parent": "hen_roost_root",
+     "rest_world_position": [
+      -0.48,
+      0.70453,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "pole top (flat face of the hexagonal pole); a bird's root goes here, +Z = facing direction"
+    },
+    "roost_2": {
+     "parent": "hen_roost_root",
+     "rest_world_position": [
+      -0.16,
+      0.70144,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "pole top, see roost_1"
+    },
+    "roost_3": {
+     "parent": "hen_roost_root",
+     "rest_world_position": [
+      0.16,
+      0.70144,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "pole top, see roost_1"
+    },
+    "roost_4": {
+     "parent": "hen_roost_root",
+     "rest_world_position": [
+      0.48,
+      0.70453,
+      0.0
+     ],
+     "extras": null,
+     "purpose": "pole top, see roost_1"
+    },
+    "scratch_area": {
+     "parent": "hen_roost_root",
+     "rest_world_position": [
+      0.0,
+      0.0,
+      1.1
+     ],
+     "extras": {
+      "radius_m": 0.9
+     },
+     "purpose": "radius anchor: ground point 1.1 m in front of the pole; glTF extras {radius_m: 0.9} = radius of the scratching patch (Godot imports it as node metadata 'extras')"
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_mode": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "animations": []
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "HEN_kit"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "hen_atlas",
+   "width": 512,
+   "height": 512,
+   "sha256": "512c7ad494adbf6b16fe25177060bb893440d3e4bf84ae787bb2600f0daf4de0",
+   "layout": "4 plumage columns (brindle, brown, grey, dark) x rows for hen/cock/chick plumage, legs, beak, comb, eye, face; bottom rows bark, wood, straw, wicker identical in all columns"
+  }
+ ],
+ "kit_totals": {
+  "triangles_all_models": 2538,
+  "brief_demo_flock": {
+   "composition": "4 hens + 1 cock + 3 chicks",
+   "bird_triangles_instantiated": 5384,
+   "godot_measured_bird_triangles_village": 5384,
+   "with_hen_roost": 5732
+  },
+  "visible_mesh_instances_per_bird": 1,
+  "skinned_meshes_per_bird": 1
+ },
+ "reference_ids": [
+  "SLAV-S2 pp. 347-348 (Skramniky: fowl 20 % of 30 fragments, house 9; Roztoky fowl about 1 %, second-hand)",
+  "SLAV-S8 p. 179 (previous epoch: dog and fowl among domestic animals)",
+  "SA18 Czech Gold Brindled hen with chicks (Wikimedia Commons, Martin Paclik, CC BY-SA 4.0) - size/posture comparator only, no pixels used"
+ ],
+ "fixture_hashes": {
+  "person_slav_a.glb": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+  "house_312x298.glb": "82dd9b4464756ce61ca479f56f0aeca0dbd8bf8e057504b8c1e97a50a398136a",
+  "house_312x298_roofoff.glb": "21a225c3637a83fae0d2490a2357900ed72d2c2f42ee26d9c7c68f8e4726a8d7",
+  "person_r002.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+ },
+ "parts_and_uncertainties": [
+  "Presence of domestic fowl is E (tiny samples). Breed, colours, size, flock size, behaviour, roost and nest are R.",
+  "Plumage variants are generic landrace colours (R); SA18 is a modern reconstituted breed used only for size and posture.",
+  "Roost pole, forked sticks and basket nest are R (no evidence for a hen roost or basket at the sites read); no hen house.",
+  "Roost clip toes stay flat: on the 0.06 m pole the toe tips overhang the pole's curve (hidden under the body); contact is at the ankles (<= 5 mm).",
+  "Clip timings and gaits are R, chosen for readability at village zoom."
+ ],
+ "own_work_license": "CC BY 4.0 under the museum LICENSE-ASSETS.md (original project work; the studio 'unselected' note is superseded).",
+ "incorporated_resources": [],
+ "deviations": [
+  "Material variants are atlas columns selected with uv1_offset (no KHR_materials_variants extension). A fourth column `dark` was added to the brief's brindle/brown/grey.",
+  "Extra anchors on the birds: base_center and beak_tip (ANIMAL-001 convention plus a peck target).",
+  "roost is a state loop and does not start on the idle pose (like ANIMAL-001 lie_idle); there is no sit-down transition clip, use a short cross-fade.",
+  "SLAV-HOUSE-001 eaves reach the ground on the long sides, so the demo places the roost at the south gable's drip line west of the door (roof edge z = 1.89, pole z = 2.0), not under a side eave.",
+  "The scratch drag runs 1.5 mm above the ground to absorb the ~1 mm dip of 30 fps linear/slerp playback at 0.7 m/s foot speed.",
+  "Brief demo uses SLAV-HOUSE-001 r001 (origin/art/slav-house-001-r001) and both PERSON r002 and SLAV-PERSON-001 r001 `a` (origin/art/slav-person-001-r001) for scale."
+ ]
+}

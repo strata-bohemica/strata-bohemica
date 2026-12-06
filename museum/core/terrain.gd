@@ -23,23 +23,50 @@ static func from_dict(d: Dictionary) -> RefCounted:
 			t._cut(c)
 	return t
 
-## Lower the height field under one object (SB-096): flat at `depth_m` inside `radius_m`, a smooth bank over `edge_m`, nothing beyond.
+## Lower the height field under one object (SB-096): flat at `depth_m` inside the cut, a smooth bank over `edge_m`,
+## nothing beyond. A cut is a circle (`radius_m`, the default) or a rectangle (`shape: "rect"`, `half_extents_m`,
+## optional `yaw_deg`); both take world (x, z). A rectangle is what a sunken store room or a half-dug house pit needs.
 func _cut(c: Dictionary) -> void:
 	var cx := float(c.get("x", 0.0))
 	var cz := float(c.get("z", 0.0))
-	var r := maxf(0.0, float(c.get("radius_m", 0.0)))
 	var edge := maxf(0.0, float(c.get("edge_m", 0.0)))
 	var depth := float(c.get("depth_m", 0.0))
-	if depth == 0.0 or (r == 0.0 and edge == 0.0):
+	var shape := str(c.get("shape", "circle"))
+	if depth == 0.0:
 		return
+	if shape == "circle" and float(c.get("radius_m", 0.0)) <= 0.0 and edge == 0.0:
+		return
+	if shape == "rect" and not (c.get("half_extents_m") is Array):
+		return
+	var yaw := deg_to_rad(float(c.get("yaw_deg", 0.0)))
+	var cos_y := cos(yaw)
+	var sin_y := sin(yaw)
+	var r := maxf(0.0, float(c.get("radius_m", 0.0)))
+	var half := Vector2.ZERO
+	if c.get("half_extents_m") is Array and (c.half_extents_m as Array).size() >= 2:
+		half = Vector2(maxf(0.0, float(c.half_extents_m[0])), maxf(0.0, float(c.half_extents_m[1])))
 	for row in range(size):
 		var z := z0 - row * step
 		for col in range(size):
 			var x := x0 + col * step
-			var dist := Vector2(x - cx, z - cz).length()
-			if dist >= r + edge:
+			var dx := x - cx
+			var dz := z - cz
+			var outside := 0.0
+			if shape == "rect":
+				var lx := dx * cos_y + dz * sin_y
+				var lz := -dx * sin_y + dz * cos_y
+				var ox := maxf(absf(lx) - half.x, 0.0)
+				var oz := maxf(absf(lz) - half.y, 0.0)
+				outside = sqrt(ox * ox + oz * oz)
+			else:
+				outside = maxf(Vector2(dx, dz).length() - r, 0.0)
+			var factor := 0.0
+			if outside <= 1e-6:                       # inside, including a vertex exactly on the cut outline
+				factor = 1.0
+			elif edge <= 0.0 or outside >= edge:      # a sharp cut, or beyond the bank
 				continue
-			var factor := 1.0 if dist <= r else 1.0 - smoothstep(r, r + edge, dist)
+			else:
+				factor = 1.0 - smoothstep(0.0, edge, outside)
 			heights[row * size + col] -= depth * factor
 
 func _h(col: int, row: int) -> float:

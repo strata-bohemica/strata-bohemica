@@ -10,7 +10,8 @@ usage: tools/sync_assets.py FACTORY_RETURNS_DIR [--dry-run | --check-anchors] [-
 Reads museum/data/asset_manifest.json. For each "pack/ID" the newest revision is copied to assets/<ID>/<rev>/
 (models, asset.json, PROVENANCE.md, Godot .import files with paths rewritten); a manifest entry may list the models to copy. The generated assets.json holds,
 per model, the GLB path, animation names with durations and the anchors listed in the asset's own asset.json,
-normalised by tools/anchors.py to translation + yaw_deg_about_plusY. Every anchor that is not converted (or only
+normalised by tools/anchors.py to translation + yaw_deg_about_plusY. Animation names end in _loop when the GLB does:
+Godot 4.5.1 trims that suffix on import, so the catalogue stores the trimmed name (godot_clip_name). Every anchor that is not converted (or only
 partly: attached to a bone, borrowed, guessed key, world position on an anchor with a parent, no heading) is logged as
 "anchor <level> ASSET/rev/model/anchor: text"; an anchor with neither position nor parent is an error: it is left out,
 assets.json is NOT written and the exit status is 1 (the assets already copied stay; see --allow-anchor-errors, --dry-run).
@@ -75,10 +76,19 @@ def glb_json(path):
     return json.loads(b[20:20 + n])
 
 
+def godot_clip_name(name):
+    """Godot 4.5.1 trims a trailing _loop (or -loop) from the GLB animation name and turns its loop on.
+    The catalogue must spell the clip the way the imported AnimationPlayer does, or PoseDriver.apply skips it."""
+    for suffix in ('_loop', '-loop'):
+        if name.endswith(suffix):
+            return name[:-len(suffix)]
+    return name
+
+
 def clip_lengths(j):
     out = {}
     for a in j.get('animations', []):
-        out[a['name']] = round(max(j['accessors'][s['input']]['max'][0] for s in a['samplers']), 4)
+        out[godot_clip_name(a['name'])] = round(max(j['accessors'][s['input']]['max'][0] for s in a['samplers']), 4)
     return out
 
 

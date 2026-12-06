@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "note": "SB-142: the IRONKIT sheath_hold adapter on knife_convex, measured by the asset's own contact check. The adapter transform is part of the imported asset.json (person_attachment.knife_at_belt, node_name sheath_hold); this file records the penetration it removes. Re-measuring the assembled scene (garment vs. knife at every clip) belongs to SB-147.",
+  "asset": "SLAV-IRONKIT-001/knife_convex",
+  "person": "SLAV-PERSON-001/person_slav_b",
+  "adapter": "sheath_hold",
+  "rule": "knife_convex (Sheathed) = belt_side.R * sheath_hold * inverse(belt_hook local transform)",
+  "before": {
+    "placement": "belt_side.R with no offset",
+    "worst_crossing_mm": 51.03,
+    "with_tilt_but_no_offset_mm": 45.04,
+    "samples_per_clip": 8,
+    "clips": ["rest", "idle", "walk", "carry_walk", "work"],
+    "persons": ["person_slav_b", "person_slav_a", "person_r002"]
+  },
+  "after": {
+    "placement": "belt_side.R * sheath_hold",
+    "worst_crossing_mm": 0.0,
+    "min_vertex_clearance_mm": 2.70,
+    "min_vertex_clearance_person_r002_mm": 0.23,
+    "rate_hz": 60,
+    "clips": ["rest", "idle", "walk", "carry_walk", "work"]
+  },
+  "source": "studio art/returns/slavic-batch2/SLAV-IRONKIT-001/r001/checks/belt_adapter_search.log (rows s=0 and FIRST_CLEAR) and checks/contact_check.json (sheathed_at_belt_side_R_via_sheath_hold); reproduced on the imported GLBs with source/belt_adapter_search.py and source/contact_check.py."
+}

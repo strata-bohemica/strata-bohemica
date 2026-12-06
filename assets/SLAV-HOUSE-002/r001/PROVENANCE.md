@@ -43,3 +43,8 @@ Reference images viewed as comparators only (no pixels copied, no measurements t
 
 - No burnt-down house, no human remains, no ritual deposit, no metal, no fantasy décor.
 - Technical completion and historical acceptance are separate manager decisions; status `provisional_reconstruction`, `scale_basis = project_fit`.
+
+## Museum use (SB-142)
+
+- **Licence of the imported copy:** CC BY 4.0 under the museum `LICENSE-ASSETS.md` (the studio licence note above is superseded by this file: the owner decided on 2026-11-24, SB-097, that the museum licence covers the models of all further epochs).
+- **Third-party material:** none incorporated. Material listed above as taken from other studio branches is the project's own work from the same project, not a third-party resource.

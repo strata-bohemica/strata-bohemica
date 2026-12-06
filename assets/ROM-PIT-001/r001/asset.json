@@ -1,0 +1,1761 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "ROM-PIT-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/roman-period-batch1/ROM-PIT-001.md (+ README.md shared rules), Roman-period batch 1 proposal; contract art/handoffs/bronze-bohemia-opus-v2 COMMON.md / RETURN.md",
+ "author": "GitHub Copilot CLI (autonomous AI 3D modelling agent) for the Bronze Bohemia project",
+ "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5, self-reported)",
+ "tools": [
+  "Blender 5.2.3 LTS",
+  "Godot 4.5.1.stable.official.f62fdbde1",
+  "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "Python 3 + numpy + Pillow (atlas, independent GLB checks, preview composition)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "scale_basis": "evidence_ranges",
+ "scale_note": "Pit sizes are the brief's R values inside the E ranges (Plaňany 'U silnice' diameters mostly <= 2 m; Branč comparator > 1 m wide and >= 0.5 m deep); loam pit 1.2 x 0.9 x 0.5 m (R); everything else is project-fit reconstruction.",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "label": "Storage pit — reconstruction after Plaňany 'U silnice' (Kolín district)",
+ "terrain_contract": {
+  "type": "ground-cut models: origin at ground level at the pit centre, ground surface y = 0, pits extend to negative y",
+  "note": "The host cuts (or masks) one circular hole of host_hole_radius_m (loam pit: a rectangle of host_hole_half_extents_m) per spot; each ground-cut model covers it with an apron at y = +0.004 whose skirt tucks under the host terrain. All states of one pit share the cut, so a spot can change state without re-cutting. Lids, basket, jar and person need no cut."
+ },
+ "models": [
+  {
+   "file": "models/pit_storage_s.glb",
+   "bytes": 1933708,
+   "role": "cylindrical storage pit, mouth Ø 1.20 m, depth 0.80 m, steep slightly curved walls, flat base; 8 mutually exclusive life-cycle state nodes; wicker lid with clay seal in Full_Sealed",
+   "triangles": 3724,
+   "triangles_note": "sum over all state / variant nodes (the host shows one at a time)",
+   "triangles_per_state": {
+    "Dig": 546,
+    "Empty": 462,
+    "Filled_Daub": 520,
+    "Filled_Refuse": 572,
+    "Full_Sealed": 516,
+    "Grassed": 208,
+    "Lined": 368,
+    "Open_InUse": 532
+   },
+   "materials": 1,
+   "material_names": [
+    "ROMPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "rompit_atlas",
+     "size_px": [
+      2048,
+      2048
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 13,
+   "export_bounds_m": {
+    "width": 2.9603,
+    "height": 1.3272,
+    "depth": 2.9064,
+    "min": [
+     -1.6903,
+     -0.89,
+     -1.27
+    ],
+    "max": [
+     1.27,
+     0.4372,
+     1.6364
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "basket_drop_spot": {
+     "position_m": [
+      0.52,
+      0.004,
+      0.75
+     ],
+     "yaw_deg": 0.0
+    },
+    "floor_center": {
+     "position_m": [
+      0.0,
+      -0.8,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "jar_spot": {
+     "position_m": [
+      0.32,
+      0.004,
+      0.73
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "lid_aside_spot": {
+     "position_m": [
+      -0.9798,
+      0.005,
+      1.0118
+     ],
+     "yaw_deg": 87.61
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.005,
+      0.0
+     ],
+     "yaw_deg": -42.11
+    },
+    "rim_front": {
+     "position_m": [
+      0.0,
+      0.004,
+      1.15
+     ],
+     "yaw_deg": -180.0
+    },
+    "scoop_spot": {
+     "position_m": [
+      0.06,
+      -0.06,
+      0.5
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_spot": {
+     "position_m": [
+      -0.7536,
+      0.004,
+      -0.5277
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "states": [
+    "Dig",
+    "Lined",
+    "Full_Sealed",
+    "Open_InUse",
+    "Empty",
+    "Filled_Refuse",
+    "Filled_Daub",
+    "Grassed"
+   ],
+   "default_state": "Full_Sealed",
+   "worst_state_triangles": 572,
+   "budget_triangles": 600,
+   "budget_basis": "per state (brief: <= 600 tris per state set)",
+   "within_budget": true,
+   "godot_import": {
+    "triangles_all_nodes": 3724,
+    "mesh_instances": 13,
+    "scene_root_transform_identity": true,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "host_hole_radius_m": 1.2,
+    "apron_y_m": 0.004,
+    "skirt": "apron extends to r_cut + 0.07 m and tucks to y = -0.04 m under the host terrain"
+   },
+   "profile": {
+    "mouth_d_m": 1.2,
+    "base_d_m": 1.032,
+    "max_wall_r_below_rim_m": 0.5976,
+    "depth_m": 0.8,
+    "no_undercut_generator": true,
+    "measured_undercut_any_state": false,
+    "measured_mouth_ge_base_minus_10pct_all_states": true,
+    "measured_states": {
+     "Empty": {
+      "z0": {
+       "rows_1cm": 80,
+       "mouth_width_m_at_y_-0.015": 1.1996,
+       "base_width_m_at_y_-0.795": 1.0351,
+       "widest_m": 1.2002,
+       "narrowest_m": 1.0351,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1589
+      },
+      "x0": {
+       "rows_1cm": 79,
+       "mouth_width_m_at_y_-0.015": 1.269,
+       "base_width_m_at_y_-0.795": 1.0401,
+       "widest_m": 1.269,
+       "narrowest_m": 1.0401,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.22
+      },
+      "undercut": false,
+      "mouth_ge_base_minus_10pct": true,
+      "floor_y_m": -0.89
+     },
+     "Lined": {
+      "z0": {
+       "rows_1cm": 80,
+       "mouth_width_m_at_y_-0.015": 1.197,
+       "base_width_m_at_y_-0.795": 1.0351,
+       "widest_m": 1.1976,
+       "narrowest_m": 1.0351,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1564
+      },
+      "x0": {
+       "rows_1cm": 80,
+       "mouth_width_m_at_y_-0.015": 1.2028,
+       "base_width_m_at_y_-0.795": 1.0401,
+       "widest_m": 1.2033,
+       "narrowest_m": 1.0401,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1564
+      },
+      "undercut": false,
+      "mouth_ge_base_minus_10pct": true,
+      "floor_y_m": -0.8
+     },
+     "Dig": {
+      "z0": {
+       "rows_1cm": 80,
+       "mouth_width_m_at_y_-0.015": 1.197,
+       "base_width_m_at_y_-0.795": 1.0351,
+       "widest_m": 1.1976,
+       "narrowest_m": 1.0351,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1564
+      },
+      "x0": {
+       "rows_1cm": 80,
+       "mouth_width_m_at_y_-0.015": 1.2028,
+       "base_width_m_at_y_-0.795": 1.0401,
+       "widest_m": 1.2033,
+       "narrowest_m": 1.0401,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1564
+      },
+      "undercut": false,
+      "mouth_ge_base_minus_10pct": true,
+      "floor_y_m": -0.8
+     },
+     "pit_radius_param_m": 0.6,
+     "floor_center_y_m": -0.8
+    }
+   },
+   "lid_gap_mm": {
+    "lid_seat_Full_Sealed": [
+     1.91,
+     2.9
+    ],
+    "lid_aside_Open_InUse": [
+     1.0,
+     5.0
+    ],
+    "lid_aside_Empty": [
+     1.0,
+     5.0
+    ]
+   },
+   "lid_flush_le_10mm": true,
+   "z_fighting_same_facing_coplanar_overlaps": {
+    "Dig": 0,
+    "Lined": 0,
+    "Empty": 0,
+    "Open_InUse": 0,
+    "Full_Sealed": 0,
+    "Filled_Refuse": 0,
+    "Filled_Daub": 0,
+    "Grassed": 0
+   }
+  },
+  {
+   "file": "models/pit_storage_l.glb",
+   "bytes": 1948936,
+   "role": "cylindrical storage pit, mouth Ø 1.90 m, depth 1.10 m; same 8 state nodes; plank lid with clay seal in Full_Sealed",
+   "triangles": 3708,
+   "triangles_note": "sum over all state / variant nodes (the host shows one at a time)",
+   "triangles_per_state": {
+    "Dig": 546,
+    "Empty": 478,
+    "Filled_Daub": 520,
+    "Filled_Refuse": 572,
+    "Full_Sealed": 500,
+    "Grassed": 208,
+    "Lined": 368,
+    "Open_InUse": 516
+   },
+   "materials": 1,
+   "material_names": [
+    "ROMPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "rompit_atlas",
+     "size_px": [
+      2048,
+      2048
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 13,
+   "export_bounds_m": {
+    "width": 4.6905,
+    "height": 1.6179,
+    "depth": 3.402,
+    "min": [
+     -3.0205,
+     -1.19,
+     -1.732
+    ],
+    "max": [
+     1.67,
+     0.4279,
+     1.67
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "basket_drop_spot": {
+     "position_m": [
+      0.52,
+      0.004,
+      1.1
+     ],
+     "yaw_deg": 0.0
+    },
+    "floor_center": {
+     "position_m": [
+      0.0,
+      -1.1,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "jar_spot": {
+     "position_m": [
+      0.32,
+      0.004,
+      1.08
+     ],
+     "yaw_deg": -180.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "lid_aside_spot": {
+     "position_m": [
+      -1.9734,
+      0.005,
+      -0.7182
+     ],
+     "yaw_deg": 15.0
+    },
+    "lid_spot": {
+     "position_m": [
+      0.0,
+      0.005,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_front": {
+     "position_m": [
+      0.0,
+      0.004,
+      1.5
+     ],
+     "yaw_deg": -180.0
+    },
+    "scoop_spot": {
+     "position_m": [
+      0.06,
+      -0.06,
+      0.85
+     ],
+     "yaw_deg": 0.0
+    },
+    "spoil_spot": {
+     "position_m": [
+      -1.0403,
+      0.004,
+      -0.7284
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "states": [
+    "Dig",
+    "Lined",
+    "Full_Sealed",
+    "Open_InUse",
+    "Empty",
+    "Filled_Refuse",
+    "Filled_Daub",
+    "Grassed"
+   ],
+   "default_state": "Full_Sealed",
+   "worst_state_triangles": 572,
+   "budget_triangles": 700,
+   "budget_basis": "per state (brief: <= 700)",
+   "within_budget": true,
+   "godot_import": {
+    "triangles_all_nodes": 3708,
+    "mesh_instances": 13,
+    "scene_root_transform_identity": true,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "host_hole_radius_m": 1.6,
+    "apron_y_m": 0.004,
+    "skirt": "apron extends to r_cut + 0.07 m and tucks to y = -0.04 m under the host terrain"
+   },
+   "profile": {
+    "mouth_d_m": 1.9,
+    "base_d_m": 1.634,
+    "max_wall_r_below_rim_m": 0.9462,
+    "depth_m": 1.1,
+    "no_undercut_generator": true,
+    "measured_undercut_any_state": false,
+    "measured_mouth_ge_base_minus_10pct_all_states": true,
+    "measured_states": {
+     "Empty": {
+      "z0": {
+       "rows_1cm": 110,
+       "mouth_width_m_at_y_-0.015": 1.9015,
+       "base_width_m_at_y_-1.095": 1.6396,
+       "widest_m": 1.9022,
+       "narrowest_m": 1.6396,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1597
+      },
+      "x0": {
+       "rows_1cm": 109,
+       "mouth_width_m_at_y_-0.015": 1.9683,
+       "base_width_m_at_y_-1.095": 1.6425,
+       "widest_m": 1.9683,
+       "narrowest_m": 1.6425,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1983
+      },
+      "undercut": false,
+      "mouth_ge_base_minus_10pct": true,
+      "floor_y_m": -1.19
+     },
+     "Lined": {
+      "z0": {
+       "rows_1cm": 110,
+       "mouth_width_m_at_y_-0.015": 1.8989,
+       "base_width_m_at_y_-1.095": 1.6396,
+       "widest_m": 1.8995,
+       "narrowest_m": 1.6396,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1581
+      },
+      "x0": {
+       "rows_1cm": 110,
+       "mouth_width_m_at_y_-0.015": 1.9023,
+       "base_width_m_at_y_-1.095": 1.6425,
+       "widest_m": 1.9029,
+       "narrowest_m": 1.6425,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1581
+      },
+      "undercut": false,
+      "mouth_ge_base_minus_10pct": true,
+      "floor_y_m": -1.1
+     },
+     "Dig": {
+      "z0": {
+       "rows_1cm": 110,
+       "mouth_width_m_at_y_-0.015": 1.8989,
+       "base_width_m_at_y_-1.095": 1.6396,
+       "widest_m": 1.8995,
+       "narrowest_m": 1.6396,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1581
+      },
+      "x0": {
+       "rows_1cm": 110,
+       "mouth_width_m_at_y_-0.015": 1.9023,
+       "base_width_m_at_y_-1.095": 1.6425,
+       "widest_m": 1.9029,
+       "narrowest_m": 1.6425,
+       "max_wall_outside_narrowest_above_mm": 0.0,
+       "mouth_over_base": 1.1581
+      },
+      "undercut": false,
+      "mouth_ge_base_minus_10pct": true,
+      "floor_y_m": -1.1
+     },
+     "pit_radius_param_m": 0.95,
+     "floor_center_y_m": -1.1
+    }
+   },
+   "lid_gap_mm": {
+    "lid_seat_Full_Sealed": [
+     1.0,
+     1.77
+    ],
+    "lid_aside_Open_InUse": [
+     1.0,
+     5.0
+    ],
+    "lid_aside_Empty": [
+     1.0,
+     5.0
+    ]
+   },
+   "lid_flush_le_10mm": true,
+   "z_fighting_same_facing_coplanar_overlaps": {
+    "Dig": 0,
+    "Lined": 0,
+    "Empty": 0,
+    "Open_InUse": 0,
+    "Full_Sealed": 0,
+    "Filled_Refuse": 0,
+    "Filled_Daub": 0,
+    "Grassed": 0
+   }
+  },
+  {
+   "file": "models/pit_lid.glb",
+   "bytes": 1769680,
+   "role": "separate lids (variants): wicker disc on two sticks (fits pit_storage_s) and plank lid with battens (fits pit_storage_l)",
+   "triangles": 152,
+   "triangles_note": "sum over all state / variant nodes (the host shows one at a time)",
+   "triangles_per_state": {
+    "lid_plank": 84,
+    "lid_wicker": 68
+   },
+   "materials": 1,
+   "material_names": [
+    "ROMPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "rompit_atlas",
+     "size_px": [
+      2048,
+      2048
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 2,
+   "export_bounds_m": {
+    "width": 2.06,
+    "height": 0.075,
+    "depth": 2.052,
+    "min": [
+     -1.03,
+     0.0,
+     -1.026
+    ],
+    "max": [
+     1.03,
+     0.075,
+     1.026
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "lift_grip": {
+     "position_m": [
+      0.25,
+      0.041,
+      0.67
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "states": [
+    "lid_wicker",
+    "lid_plank"
+   ],
+   "default_state": null,
+   "worst_state_triangles": 152,
+   "budget_triangles": 200,
+   "budget_basis": "whole GLB, both variants (brief: <= 200)",
+   "within_budget": true,
+   "godot_import": {
+    "triangles_all_nodes": 152,
+    "mesh_instances": 2,
+    "scene_root_transform_identity": true,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  },
+  {
+   "file": "models/loampit_small.glb",
+   "bytes": 1787532,
+   "role": "small irregular loam extraction pit 1.2 x 0.9 m, 0.5 m deep, loess-yellow walls; states Fresh, Slumped",
+   "triangles": 716,
+   "triangles_note": "sum over all state / variant nodes (the host shows one at a time)",
+   "triangles_per_state": {
+    "Fresh": 376,
+    "Slumped": 340
+   },
+   "materials": 1,
+   "material_names": [
+    "ROMPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "rompit_atlas",
+     "size_px": [
+      2048,
+      2048
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 2,
+   "export_bounds_m": {
+    "width": 2.04,
+    "height": 0.564,
+    "depth": 1.74,
+    "min": [
+     -1.02,
+     -0.5,
+     -0.87
+    ],
+    "max": [
+     1.02,
+     0.064,
+     0.87
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "dig_spot": {
+     "position_m": [
+      0.0,
+      -0.5,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "label_anchor": {
+     "position_m": [
+      0.0,
+      1.2,
+      0.0
+     ],
+     "yaw_deg": 0.0
+    },
+    "rim_front": {
+     "position_m": [
+      0.0,
+      0.004,
+      0.75
+     ],
+     "yaw_deg": -180.0
+    },
+    "spoil_spot": {
+     "position_m": [
+      0.0,
+      0.004,
+      0.65
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "states": [
+    "Fresh",
+    "Slumped"
+   ],
+   "default_state": "Fresh",
+   "worst_state_triangles": 376,
+   "budget_triangles": 500,
+   "budget_basis": "per state (brief: <= 500)",
+   "within_budget": true,
+   "godot_import": {
+    "triangles_all_nodes": 716,
+    "mesh_instances": 2,
+    "scene_root_transform_identity": true,
+    "cull_mode": [
+     "BACK"
+    ]
+   },
+   "terrain_cut": {
+    "host_hole_half_extents_m": [
+     0.95,
+     0.8
+    ],
+    "apron_y_m": 0.004
+   }
+  },
+  {
+   "file": "models/grain_basket.glb",
+   "bytes": 1764552,
+   "role": "wicker basket with hulled barley (prop of person_pit_fill)",
+   "triangles": 142,
+   "triangles_note": "all nodes",
+   "triangles_per_state": {
+    "basket": 142
+   },
+   "materials": 1,
+   "material_names": [
+    "ROMPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "rompit_atlas",
+     "size_px": [
+      2048,
+      2048
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 0.42,
+    "height": 0.272,
+    "depth": 0.42,
+    "min": [
+     -0.21,
+     0.0,
+     -0.21
+    ],
+    "max": [
+     0.21,
+     0.272,
+     0.21
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "carry_grip": {
+     "position_m": [
+      -0.204,
+      0.264,
+      0.0
+     ],
+     "yaw_deg": -90.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "states": null,
+   "default_state": null,
+   "worst_state_triangles": 142,
+   "budget_triangles": 250,
+   "budget_basis": "whole GLB (brief: <= 250)",
+   "within_budget": true,
+   "godot_import": {
+    "triangles_all_nodes": 142,
+    "mesh_instances": 1,
+    "scene_root_transform_identity": true,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  },
+  {
+   "file": "models/scoop_jar.glb",
+   "bytes": 1764940,
+   "role": "small hand-made jar used to scoop grain (prop of person_pit_scoop; same pose as the Open_InUse_jar node)",
+   "triangles": 144,
+   "triangles_note": "all nodes",
+   "triangles_per_state": {
+    "jar": 144
+   },
+   "materials": 1,
+   "material_names": [
+    "ROMPIT_kit"
+   ],
+   "textures": [
+    {
+     "name": "rompit_atlas",
+     "size_px": [
+      2048,
+      2048
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 0.1649,
+    "height": 0.194,
+    "depth": 0.1674,
+    "min": [
+     -0.0799,
+     0.0,
+     -0.0837
+    ],
+    "max": [
+     0.085,
+     0.194,
+     0.0837
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "jar_grip": {
+     "position_m": [
+      0.0,
+      0.1634,
+      -0.06
+     ],
+     "yaw_deg": 0.0
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "states": null,
+   "default_state": null,
+   "worst_state_triangles": 144,
+   "budget_triangles": 150,
+   "budget_basis": "whole GLB (own budget; not in the brief)",
+   "within_budget": true,
+   "godot_import": {
+    "triangles_all_nodes": 144,
+    "mesh_instances": 1,
+    "scene_root_transform_identity": true,
+    "cull_mode": [
+     "BACK"
+    ]
+   }
+  },
+  {
+   "file": "models/person_pit_fill.glb",
+   "bytes": 207232,
+   "role": "ROM-PERSON-001 man (cloak laid aside) on the exact PERSON r002 rig: tips a grain basket into the pit from the rim",
+   "triangles": 2124,
+   "triangles_note": "all nodes",
+   "triangles_per_state": null,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "size_px": [
+      256,
+      256
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.3753,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.1833
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.192
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "basket_hold": {
+     "position_m": [
+      -0.1128,
+      0.4773,
+      0.003
+     ],
+     "yaw_deg": 179.78
+    },
+    "carry_anchor": {
+     "position_m": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "yaw_deg": 179.57
+    }
+   },
+   "animations": {
+    "pit_fill": {
+     "length_s": 3,
+     "keys_per_channel": 91,
+     "channels": 69,
+     "interpolation": [
+      "LINEAR"
+     ],
+     "target_nodes": 23
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "skeleton": {
+    "bones": 23,
+    "identical_to_PERSON_r002": true,
+    "identical_to_ROM_PERSON_001_person_rom_m": true
+   },
+   "appearance": "ROM-PERSON-001 r001 person_rom_m (origin/art/rom-person-001-r001 @ 39f4b2b92bf705320521b4ca9979190ed1d76ac2, PR #320, unmerged) with the cloak and fringe removed (= its person_rom_m_nocloak geometry); palette_a unchanged",
+   "bone_attached_nodes": {
+    "basket_hold": "hand.R",
+    "carry_anchor": "hand.R"
+   },
+   "clip": {
+    "name": "pit_fill",
+    "duration_s": 3.0,
+    "fps": 30,
+    "frames": 90,
+    "godot_loop_mode": 0,
+    "godot_loop_mode_name": "NONE",
+    "godot_loop_mode_after_import": 0,
+    "root_anchor": {
+     "kit": "pit_storage_s or pit_storage_l",
+     "anchor": "rim_front"
+    },
+    "valid_pits": [
+     "pit_storage_s",
+     "pit_storage_l"
+    ],
+    "host_protocol": {
+     "start_state": "Lined",
+     "end_state": "Lined",
+     "hidden_nodes": [],
+     "note": "the basket is a separate grain_basket prop; Lined has none of its own"
+    },
+    "key_times_s": {
+     "lift": 0.75,
+     "carry_end": 1.25,
+     "tip_start": 1.25,
+     "tip_hold": 1.72,
+     "untip": 1.85,
+     "set_down": 2.4
+    },
+    "kneeling_s": [
+     0.8,
+     2.4
+    ],
+    "max_ik_reach_error_m": 0.0,
+    "max_trunk_lean_deg": 82.38,
+    "knee_to_ground_gap_while_kneeling_m": {
+     "min": 0.00491,
+     "max": 0.00491,
+     "frames": 49
+    },
+    "hand_contacts": {},
+    "seams_vs_fixture_idle_t0": {
+     "first": {
+      "max_bone_rotation_diff_deg": 0.0,
+      "max_bone_head_diff_m": 0.0
+     },
+     "last": {
+      "max_bone_rotation_diff_deg": 0.0,
+      "max_bone_head_diff_m": 0.0
+     }
+    }
+   },
+   "prop": {
+    "model": "grain_basket",
+    "variant": "basket",
+    "hold_node": "basket_hold",
+    "hand_bone": "hand.R",
+    "attach_s": 0.7333,
+    "release_s": 2.4,
+    "hold_vs_designed_path_max_pos_m": 0.00307,
+    "hold_vs_designed_path_max_rot_deg": 0.28
+   }
+  },
+  {
+   "file": "models/person_pit_scoop.glb",
+   "bytes": 221180,
+   "role": "ROM-PERSON-001 man: kneels at the rim and scoops grain with the jar",
+   "triangles": 2124,
+   "triangles_note": "all nodes",
+   "triangles_per_state": null,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "size_px": [
+      256,
+      256
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.3753,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.1833
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.192
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "carry_anchor": {
+     "position_m": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "yaw_deg": 179.57
+    },
+    "jar_hold": {
+     "position_m": [
+      -0.1934,
+      0.7498,
+      0.1634
+     ],
+     "yaw_deg": 90.0
+    }
+   },
+   "animations": {
+    "pit_scoop": {
+     "length_s": 3.5,
+     "keys_per_channel": 106,
+     "channels": 69,
+     "interpolation": [
+      "LINEAR"
+     ],
+     "target_nodes": 23
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "skeleton": {
+    "bones": 23,
+    "identical_to_PERSON_r002": true,
+    "identical_to_ROM_PERSON_001_person_rom_m": true
+   },
+   "appearance": "ROM-PERSON-001 r001 person_rom_m (origin/art/rom-person-001-r001 @ 39f4b2b92bf705320521b4ca9979190ed1d76ac2, PR #320, unmerged) with the cloak and fringe removed (= its person_rom_m_nocloak geometry); palette_a unchanged",
+   "bone_attached_nodes": {
+    "carry_anchor": "hand.R",
+    "jar_hold": "hand.R"
+   },
+   "clip": {
+    "name": "pit_scoop",
+    "duration_s": 3.5,
+    "fps": 30,
+    "frames": 105,
+    "godot_loop_mode": 1,
+    "godot_loop_mode_name": "LINEAR",
+    "godot_loop_mode_after_import": 1,
+    "root_anchor": {
+     "kit": "pit_storage_s or pit_storage_l",
+     "anchor": "rim_front"
+    },
+    "valid_pits": [
+     "pit_storage_s",
+     "pit_storage_l"
+    ],
+    "host_protocol": {
+     "start_state": "Open_InUse",
+     "end_state": "Open_InUse",
+     "hidden_nodes": [
+      "Open_InUse_jar"
+     ],
+     "note": "the scoop_jar prop replaces Open_InUse_jar (same pose at jar_spot) while the clip plays"
+    },
+    "key_times_s": {
+     "lift": 0.9,
+     "over_grain": 1.38,
+     "dip": 1.72,
+     "scoop_end": 2.05,
+     "set_down": 2.5
+    },
+    "kneeling_s": [
+     0.8,
+     2.7
+    ],
+    "max_ik_reach_error_m": 0.0,
+    "max_trunk_lean_deg": 122.46,
+    "knee_to_ground_gap_while_kneeling_m": {
+     "min": 0.00491,
+     "max": 0.00491,
+     "frames": 58
+    },
+    "hand_contacts": {
+     "left_palm_braced_on_rim": {
+      "hand": "L",
+      "t_s": [
+       1.0,
+       2.4
+      ],
+      "target_gltf": [
+       0.17,
+       0.004,
+       0.52
+      ],
+      "surface": "ground",
+      "hand_mesh_lowest_minus_target_y_m": {
+       "min": 0.00253,
+       "max": 0.00253
+      },
+      "palm_point_to_target_max_m": 0.0,
+      "frames": 43
+     }
+    },
+    "seams_vs_fixture_idle_t0": {
+     "first": {
+      "max_bone_rotation_diff_deg": 0.0,
+      "max_bone_head_diff_m": 0.0
+     },
+     "last": {
+      "max_bone_rotation_diff_deg": 0.0,
+      "max_bone_head_diff_m": 0.0
+     }
+    }
+   },
+   "prop": {
+    "model": "scoop_jar",
+    "variant": "jar",
+    "hold_node": "jar_hold",
+    "hand_bone": "hand.R",
+    "attach_s": 0.9,
+    "release_s": 2.5,
+    "hold_vs_designed_path_max_pos_m": 3.9e-07,
+    "hold_vs_designed_path_max_rot_deg": 1.73e-05
+   }
+  },
+  {
+   "file": "models/person_pit_seal.glb",
+   "bytes": 235040,
+   "role": "ROM-PERSON-001 man: places the wicker lid on pit_storage_s and presses the clay seal along the seam",
+   "triangles": 2124,
+   "triangles_note": "all nodes",
+   "triangles_per_state": null,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "size_px": [
+      256,
+      256
+     ],
+     "mime": "image/png",
+     "embedded": true
+    }
+   ],
+   "mesh_nodes": 1,
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.3753,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.1833
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.192
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "carry_anchor": {
+     "position_m": [
+      -0.0089,
+      0.9484,
+      0.0279
+     ],
+     "yaw_deg": 179.57
+    },
+    "lid_hold": {
+     "position_m": [
+      0.2579,
+      0.439,
+      -0.6323
+     ],
+     "yaw_deg": -11.08
+    }
+   },
+   "animations": {
+    "pit_seal": {
+     "length_s": 4,
+     "keys_per_channel": 121,
+     "channels": 69,
+     "interpolation": [
+      "LINEAR"
+     ],
+     "target_nodes": 23
+    }
+   },
+   "double_sided_exceptions": [],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "gltf_extensions": [],
+   "skeleton": {
+    "bones": 23,
+    "identical_to_PERSON_r002": true,
+    "identical_to_ROM_PERSON_001_person_rom_m": true
+   },
+   "appearance": "ROM-PERSON-001 r001 person_rom_m (origin/art/rom-person-001-r001 @ 39f4b2b92bf705320521b4ca9979190ed1d76ac2, PR #320, unmerged) with the cloak and fringe removed (= its person_rom_m_nocloak geometry); palette_a unchanged",
+   "bone_attached_nodes": {
+    "lid_hold": "hand.L",
+    "carry_anchor": "hand.R"
+   },
+   "clip": {
+    "name": "pit_seal",
+    "duration_s": 4.0,
+    "fps": 30,
+    "frames": 120,
+    "godot_loop_mode": 0,
+    "godot_loop_mode_name": "NONE",
+    "godot_loop_mode_after_import": 0,
+    "root_anchor": {
+     "kit": "pit_storage_s or pit_storage_l",
+     "anchor": "rim_front"
+    },
+    "valid_pits": [
+     "pit_storage_s"
+    ],
+    "host_protocol": {
+     "start_state": "Open_InUse",
+     "end_state": "Full_Sealed",
+     "switch_s": 1.95,
+     "hidden_nodes": [
+      "Open_InUse_jar"
+     ],
+     "hide_while_held": "Open_InUse_lid",
+     "seal_node": "Full_Sealed_seal",
+     "seal_visible_from_s": 2.15,
+     "note": "the host takes the jar away before the clip; Open_InUse_lid is hidden from attach_s (the pit_lid prop takes over); at switch_s (= release_s) the prop pose equals Full_Sealed_lid, so the state switches and the prop is hidden; Full_Sealed_seal appears from the first press"
+    },
+    "key_times_s": {
+     "grab": 0.95,
+     "carry_mid": 1.45,
+     "seat": 1.95,
+     "press_1": 2.15,
+     "press_2": 2.4,
+     "press_3": 2.65,
+     "press_4": 2.9
+    },
+    "kneeling_s": [
+     0.8,
+     3.15
+    ],
+    "max_ik_reach_error_m": 0.0,
+    "max_trunk_lean_deg": 101.58,
+    "knee_to_ground_gap_while_kneeling_m": {
+     "min": 0.00491,
+     "max": 0.00491,
+     "frames": 71
+    },
+    "hand_contacts": {
+     "right_palm_braced_on_rim": {
+      "hand": "R",
+      "t_s": [
+       1.0,
+       1.85
+      ],
+      "target_gltf": [
+       -0.2,
+       0.004,
+       0.52
+      ],
+      "surface": "ground",
+      "hand_mesh_lowest_minus_target_y_m": {
+       "min": 0.00253,
+       "max": 0.00253
+      },
+      "palm_point_to_target_max_m": 0.0,
+      "frames": 26
+     },
+     "press_1_R_on_clay_seal": {
+      "hand": "R",
+      "t_s": [
+       2.12,
+       2.18
+      ],
+      "target_gltf": [
+       -0.3,
+       0.052,
+       0.5779
+      ],
+      "surface": "seal",
+      "hand_mesh_lowest_minus_target_y_m": {
+       "min": -0.00089,
+       "max": -0.00089
+      },
+      "palm_point_to_target_max_m": 0.0,
+      "frames": 2
+     },
+     "press_2_L_on_clay_seal": {
+      "hand": "L",
+      "t_s": [
+       2.37,
+       2.43
+      ],
+      "target_gltf": [
+       0.3,
+       0.052,
+       0.5779
+      ],
+      "surface": "seal",
+      "hand_mesh_lowest_minus_target_y_m": {
+       "min": -0.00089,
+       "max": -0.00089
+      },
+      "palm_point_to_target_max_m": 0.0,
+      "frames": 1
+     },
+     "press_3_R_on_clay_seal": {
+      "hand": "R",
+      "t_s": [
+       2.62,
+       2.68
+      ],
+      "target_gltf": [
+       -0.1,
+       0.052,
+       0.5118
+      ],
+      "surface": "seal",
+      "hand_mesh_lowest_minus_target_y_m": {
+       "min": -0.00089,
+       "max": -0.00089
+      },
+      "palm_point_to_target_max_m": 0.0,
+      "frames": 2
+     },
+     "press_4_L_on_clay_seal": {
+      "hand": "L",
+      "t_s": [
+       2.87,
+       2.93
+      ],
+      "target_gltf": [
+       0.1,
+       0.052,
+       0.5118
+      ],
+      "surface": "seal",
+      "hand_mesh_lowest_minus_target_y_m": {
+       "min": -0.00089,
+       "max": -0.00089
+      },
+      "palm_point_to_target_max_m": 0.0,
+      "frames": 1
+     }
+    },
+    "seams_vs_fixture_idle_t0": {
+     "first": {
+      "max_bone_rotation_diff_deg": 0.0,
+      "max_bone_head_diff_m": 0.0
+     },
+     "last": {
+      "max_bone_rotation_diff_deg": 0.0,
+      "max_bone_head_diff_m": 0.0
+     }
+    }
+   },
+   "prop": {
+    "model": "pit_lid",
+    "variant": "lid_wicker",
+    "hold_node": "lid_hold",
+    "hand_bone": "hand.L",
+    "attach_s": 0.9333,
+    "release_s": 1.9333,
+    "hold_vs_designed_path_max_pos_m": 0.00278,
+    "hold_vs_designed_path_max_rot_deg": 0.329
+   }
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_material_names": [
+  "ROMPIT_kit"
+ ],
+ "kit_unique_textures": [
+  {
+   "name": "rompit_atlas",
+   "size_px": [
+    2048,
+    2048
+   ],
+   "format": "PNG, embedded in every kit GLB",
+   "source": "source/textures/rompit_atlas.png (procedural, source/gen_atlas.py)"
+  },
+  {
+   "name": "palette_a",
+   "size_px": [
+    256,
+    256
+   ],
+   "format": "PNG, embedded in each person_pit_*.glb",
+   "source": "ROM-PERSON-001 r001 (unchanged)"
+  }
+ ],
+ "gltf_extensions_used": [],
+ "double_sided_exceptions": [],
+ "alpha_modes": [
+  "OPAQUE"
+ ],
+ "budgets": {
+  "per_model_worst_state_vs_budget": {
+   "models/pit_storage_s.glb": [
+    572,
+    600
+   ],
+   "models/pit_storage_l.glb": [
+    572,
+    700
+   ],
+   "models/pit_lid.glb": [
+    152,
+    200
+   ],
+   "models/loampit_small.glb": [
+    376,
+    500
+   ],
+   "models/grain_basket.glb": [
+    142,
+    250
+   ],
+   "models/scoop_jar.glb": [
+    144,
+    150
+   ]
+  },
+  "all_kit_models_all_states_triangles": 8586,
+  "village_demo_visible_kit_triangles": 2588,
+  "village_demo_kit_draw_surfaces": 12,
+  "village_demo_note": "4 storage pits (S Open_InUse w/o jar node counted in full, S Full_Sealed, L Full_Sealed, L Filled_Daub) + loampit Fresh + scoop jar carried by the scooping actor; the two person_pit actors, HOUSE-001 stand-in and ROM-PERSON-001 idle fixture are not counted",
+  "repeated_instance_demo": {
+   "draw_surfaces_each": 3,
+   "instances": 24,
+   "materials_shared": [
+    "ROMPIT_kit"
+   ],
+   "model": "pit_storage_s",
+   "note": "one shared atlas material per kit: all instances batch on one material / texture",
+   "state": "Full_Sealed",
+   "triangles_each": 516,
+   "triangles_total": 12384
+  }
+ },
+ "anchor_semantics": {
+  "rim_front": "kneel spot: PERSON root outside the rim facing the pit axis (yaw 180 = facing -Z of the anchor frame, i.e. the pit); root anchor of all three person_pit clips",
+  "scoop_spot": "point on the Open_InUse grain surface where the jar dips (scoop hollow)",
+  "lid_spot": "seated lid frame (centre of the lid underside at the mouth, Full_Sealed)",
+  "lid_aside_spot": "lid frame while lying aside on the yard (Open_InUse / Empty), = person_pit_seal lid start",
+  "basket_drop_spot": "where the grain basket stands before/after person_pit_fill",
+  "jar_spot": "scoop jar on the apron (= Open_InUse_jar node and scoop_jar rest pose of person_pit_scoop)",
+  "spoil_spot": "spoil heap of Dig (pits) / Fresh (loam pit)",
+  "floor_center": "centre of the flat pit floor",
+  "label_anchor": "1.2 m above the pit centre for UI labels",
+  "dig_spot": "loampit_small: PERSON root for digging at the edge",
+  "lift_grip": "pit_lid: hand grip on the stick (wicker) / batten (plank)",
+  "carry_grip": "grain_basket: right-hand grip on the rim",
+  "jar_grip": "scoop_jar: right-hand grip at the neck",
+  "person_pit_* nodes": "carry_anchor (PERSON r002) and the clip's hold node (basket_hold / jar_hold / lid_hold) are children of hand.R (Godot BoneAttachment3D); the prop GLB is parented there at attach_s and returned to its rest anchor at release_s"
+ },
+ "acceptance": {
+  "cylindrical_profile_no_undercut": true,
+  "states_swap_without_z_fighting": true,
+  "lid_flush_le_10mm": true,
+  "knees_on_ground_within_15mm": true,
+  "hand_contacts_within_15mm": true,
+  "note": "knees: vertical gap of the lowest knee-region vertex above the apron while kneeling; hands: lowest hand vertex vs. the designed brace / press target (pit_fill holds the basket with both hands, so it has no rim hand contact)."
+ },
+ "person_contact": {
+  "tool": "source/contact_check.py (Blender evaluated skinned mesh vs. the exported kit state meshes, every frame)",
+  "clips": {
+   "pit_fill@pit_storage_s": {
+    "frames_checked": 91,
+    "host_node_sets": [
+     "Lined_mesh"
+    ],
+    "body_into_host_max_mm": {
+     "feet": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "hands": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "legs": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "other": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     }
+    },
+    "prop_into_host_mm": 0.0,
+    "body_into_prop_mm": 26.44
+   },
+   "pit_fill@pit_storage_l": {
+    "frames_checked": 91,
+    "host_node_sets": [
+     "Lined_mesh"
+    ],
+    "body_into_host_max_mm": {
+     "feet": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "hands": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "legs": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "other": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     }
+    },
+    "prop_into_host_mm": 0.0,
+    "body_into_prop_mm": 26.44
+   },
+   "pit_scoop@pit_storage_s": {
+    "frames_checked": 106,
+    "host_node_sets": [
+     "Open_InUse_lid + Open_InUse_mesh"
+    ],
+    "body_into_host_max_mm": {
+     "feet": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "hands": {
+      "depth_mm": 47.7,
+      "frame": 55,
+      "bone": "fingers.R"
+     },
+     "legs": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "other": {
+      "depth_mm": 23.91,
+      "frame": 50,
+      "bone": "forearm.R"
+     }
+    },
+    "prop_into_host_mm": 50.22,
+    "body_into_prop_mm": 26.39
+   },
+   "pit_scoop@pit_storage_l": {
+    "frames_checked": 106,
+    "host_node_sets": [
+     "Open_InUse_lid + Open_InUse_mesh"
+    ],
+    "body_into_host_max_mm": {
+     "feet": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "hands": {
+      "depth_mm": 47.7,
+      "frame": 55,
+      "bone": "fingers.R"
+     },
+     "legs": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "other": {
+      "depth_mm": 18.78,
+      "frame": 51,
+      "bone": "forearm.R"
+     }
+    },
+    "prop_into_host_mm": 50.22,
+    "body_into_prop_mm": 26.39
+   },
+   "pit_seal@pit_storage_s": {
+    "frames_checked": 121,
+    "host_node_sets": [
+     "Full_Sealed_lid + Full_Sealed_mesh",
+     "Full_Sealed_lid + Full_Sealed_mesh + Full_Sealed_seal",
+     "Open_InUse_lid + Open_InUse_mesh",
+     "Open_InUse_mesh"
+    ],
+    "body_into_host_max_mm": {
+     "feet": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "hands": {
+      "depth_mm": 14.82,
+      "frame": 26,
+      "bone": "fingers.L"
+     },
+     "legs": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     },
+     "other": {
+      "depth_mm": 0.0,
+      "frame": 0,
+      "bone": null
+     }
+    },
+    "prop_into_host_mm": 0.0,
+    "body_into_prop_mm": 14.86
+   }
+  }
+ },
+ "culling_probes": {
+  "godot_culling_iso_into_s_open_ortho3": {
+   "pixels_diff_gt_8": 2,
+   "max_diff": 62
+  },
+  "godot_culling_iso_into_l_empty_ortho4": {
+   "pixels_diff_gt_8": 0,
+   "max_diff": 1
+  }
+ },
+ "godot_import_settings": "Kit GLBs: Godot 4.5.1 default scene import. person_pit_scoop.glb: loop_mode 1 (linear); person_pit_fill / person_pit_seal: loop_mode 0 (one-shot); animation optimizer disabled on all three (source/godot/set_import.py). ROM-PERSON-001 / PERSON r002 fixture copy: its documented adapter (idle loops, optimizer off).",
+ "reference_ids": [
+  "ROM-S2 pp. 61-62 (Plaňany 'U silnice' storage pits: circular mouth, steep curved walls, flat base, mostly <= 200 cm)",
+  "ROM-S2 pp. 17-18 (charred grain: hulled barley in pits 18 and 32; emmer, oats, bread wheat in pit 13)",
+  "ROM-S2 pp. 62-67, 79-80, 82 (loam pit complex 23; refuse and daub fills; quick backfilling)",
+  "ROM-S1 pp. 48-50 (no pear-shaped silos, no Early Roman granary in Bohemia)",
+  "content/research/roman-period/README.md §3.3",
+  "content/research/epochs/README.md (terrain zones)"
+ ],
+ "fixture_hashes": {
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "origin/art/rom-person-001-r001:art/returns/roman-period-batch1/ROM-PERSON-001/r001/models/person_rom_m.glb": "e2cd23c1fc3e51ff8f0df0d43f96432cb190c67611294a4631f4e54c282ebbcb",
+  "source/fixture_ROM-PERSON-001-r001/palette_a.png": "7c669e775615a0275cb73d89da11af04e5358a057cd2ecb7c00f7c889a6296b3",
+  "source/fixture_ROM-PERSON-001-r001/person_rom_m.blend": "727dae08bb3dab96d433f0335d0e6f72d47565080ff2f0b93e8030423d8c42ae",
+  "source/fixture_ROM-PERSON-001-r001/person_rom_m.glb": "e2cd23c1fc3e51ff8f0df0d43f96432cb190c67611294a4631f4e54c282ebbcb"
+ },
+ "input_hashes_file": "checks/input_hashes.json",
+ "parts_and_uncertainties": [
+  "E: cylindrical storage pits with a circular mouth, steep slightly curved walls and a flat base, mostly <= 2 m wide; charred hulled barley; secondary fills of refuse (sherds, bones, ash, dark soil, large sherds near the base) and daub; a loam extraction complex; no pear-shaped silos and no granary in Early Roman Bohemia (ROM-S2 pp. 17-18, 61-67, 79-82; ROM-S1 pp. 48-50).",
+  "R: exact diameters and depths (brief values), wall curvature, straw lining, grain level, wicker / plank lids and the clay seal, the digging stick and basket of Dig, slumped edges, the grassed depression, the jar, the basket, all motions and timing.",
+  "F: which household owns which pit, how many pits per farmstead, the farmstead layout in the demos.",
+  "Bones in Filled_Refuse are small food-bone fragments only; no human or animal skeletons (the dog from pit 25 is not shown)."
+ ],
+ "own_work_license": "Unselected original project work; manager/owner decision",
+ "incorporated_resources": [
+  {
+   "what": "PERSON-001 r002 rig, bind pose and carry_anchor (via ROM-PERSON-001, which keeps them unchanged)",
+   "license": "project work"
+  },
+  {
+   "what": "ROM-PERSON-001 r001 person_rom_m mesh, weights and palette_a (PR #320, unmerged), cloak removed",
+   "license": "project work (owner decides)"
+  }
+ ],
+ "deviations": [
+  "person_pit_* wear ROM-PERSON-001 r001 person_rom_m from the open, unmerged PR #320 with the cloak laid aside for kneeling work (exact PERSON r002 skeleton, verified in checks/rig_compat.json). If ROM-PERSON-001 changes before merge, copy the new files to source/fixture_ROM-PERSON-001-r001/ and rerun source/build_all.sh. The village scale figure is the ROM-PERSON-001 man with cloak (1.70 m).",
+  "ROM-HOUSE-002 is not merged: the village demo uses the HOUSE-001 r001 fixture, labelled as a scale stand-in.",
+  "Extra GLB scoop_jar.glb (the jar prop of person_pit_scoop) and extra anchors jar_spot, lid_aside_spot, floor_center, dig_spot, lift_grip / carry_grip / jar_grip.",
+  "person_pit_seal is authored for pit_storage_s (wicker lid); the plank lid of pit_storage_l is not handled by a clip.",
+  "Open_InUse grain lies at the sealed level (6 cm below the rim) with a shallow scoop hollow at scoop_spot.",
+  "Known contact tolerances (contact_check): pit_scoop - fingers.R 48 mm and the jar 50 mm into the loose grain at the dip (designed scooping), forearm.R grazes the rim lip <= 24 mm (S) / 19 mm (L) at full reach; pit_fill - fingers.R 26 mm into the basket's grain while gripping the rim; pit_seal - fingers.L 15 mm into the wicker lid edge while lifting it.",
+  "Trunk lean reaches 122 deg in pit_scoop (reaching the grain 6 cm below the rim from the kneel spot) - stylised."
+ ]
+}

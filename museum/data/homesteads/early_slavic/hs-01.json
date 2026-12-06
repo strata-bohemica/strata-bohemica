@@ -1,0 +1,144 @@
+{
+  "id": "hs-01",
+  "schema": 2,
+  "craft": "grinding",
+  "name": {
+    "cs": "Mlynářka",
+    "en": "The miller"
+  },
+  "house": {
+    "model": "SLAV-HOUSE-001/house_297x288",
+    "door_inside_anchor": "entry_inside",
+    "entry_anchor": "entry",
+    "hearth_anchor": "oven_corner",
+    "note": "F: the sunken 2.97 x 2.88 m house (SLAV-S3 p. 374, class E for the plan) stands on our chosen terrace; its orientation and the use of the oven corner are F."
+  },
+  "workplace": {
+    "pos": [
+      0.5491,
+      -0.6,
+      -0.63
+    ],
+    "yaw_deg": -90.0,
+    "note": "F: the quern stands at the model's work_spot_1 on the pit floor; the oven corner is the hearth anchor."
+  },
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -0.475,
+      0.1,
+      -1.89
+    ],
+    "yaw_deg": 90.0,
+    "note": "F: no sleeping place is known for this house. The straw bed lies on the built bench at the model's bench_1 anchor, its head to the east; the way to the door leaves the bed on its long side."
+  },
+  "walker": "SLAV-PERSON-001/person_slav_a",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.0,
+  "animals": [
+    {
+      "asset": "SLAV-HEN-001/hen",
+      "pos": [
+        3.6,
+        0.0,
+        4.3
+      ],
+      "yaw_deg": 28.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "peck",
+          1.2,
+          "loop"
+        ],
+        [
+          "scratch",
+          1.6,
+          "loop"
+        ],
+        [
+          "walk",
+          0.9,
+          "loop"
+        ],
+        [
+          "idle",
+          2.3,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "SLAV-HEN-001/cock",
+      "pos": [
+        4.2,
+        0.0,
+        3.4
+      ],
+      "yaw_deg": -142.0,
+      "cycle": [
+        [
+          "crow",
+          2.0,
+          "loop"
+        ],
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "peck",
+          1.0,
+          "loop"
+        ],
+        [
+          "scratch",
+          1.0,
+          "loop"
+        ],
+        [
+          "walk",
+          1.0,
+          "loop"
+        ],
+        [
+          "flutter",
+          1.0,
+          "loop"
+        ]
+      ]
+    },
+    {
+      "asset": "SLAV-HEN-001/chick",
+      "pos": [
+        3.2,
+        0.0,
+        3.1
+      ],
+      "yaw_deg": 74.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "peck",
+          1.0,
+          "loop"
+        ],
+        [
+          "run",
+          1.0,
+          "loop"
+        ]
+      ]
+    }
+  ],
+  "note": "SLAV epoch. Homestead hs-01 (milling and the corner oven), craft `grinding` (the card comes in SB-146). The house is SLAV-HOUSE-001 (R); the layout, the bed, the hens and the animals' places are our choice (F). No claim of actual settlement at Březnice."
+}

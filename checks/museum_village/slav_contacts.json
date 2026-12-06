@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "note": "SB-147: the contact pass of the assembled SLAV scene. Measured by checks/museum_village/test_slav_contacts.gd on the imported GLBs; the suite re-measures every number below and fails when one moves, so a change to the v1 crafts, the models or the bodies forces this pass again. The measurements are our own (class F as a method): they say what the geometry does, not what the past was.",
+  "method": {
+    "boxes": "AABB of the model's own mesh nodes, taken from the imported GLB (MeshInstance3D.get_aabb in the node's transform)",
+    "person": "CPU skinning of the imported mesh with the skeleton's posed bones (Skeleton3D.get_bone_global_pose * Skin.get_bind_pose, binds mapped by bone name), sampled over the clip",
+    "penetration": "a garment vertex is inside the body when it lies within 30 mm of a body triangle and behind that triangle's outward normal; the depth is the distance to the closest point",
+    "units": "mm, as the card asks"
+  },
+  "v1": {
+    "staffed": {
+      "hs-01": "grinding",
+      "hs-02": "pottery",
+      "hs-03": "pig_herding"
+    },
+    "pending": {
+      "hs-04": "building"
+    },
+    "models": [
+      "ANIMAL-001/sheep",
+      "CHILDPLAY-001/person_childplay",
+      "PERSON-VAR-001/person_child",
+      "PERSON-VAR-001/person_elder",
+      "SLAV-FIELD-001/fallow_long_young",
+      "SLAV-FIELD-001/mixed_plot_mature",
+      "SLAV-FIELD-001/oats_mature",
+      "SLAV-FIELD-001/rye_mature",
+      "SLAV-FIELD-001/spelt_mature",
+      "SLAV-HEN-001/chick",
+      "SLAV-HEN-001/cock",
+      "SLAV-HEN-001/hen",
+      "SLAV-HOUSE-002/house_state_frame",
+      "SLAV-PERSON-001/person_slav_a",
+      "SLAV-PERSON-001/person_slav_b",
+      "SLAV-PERSON-001/person_slav_c",
+      "SLAV-PIG-001/acorn_ground",
+      "SLAV-PIG-001/person_herd_pigs",
+      "SLAV-PIG-001/pig_piglet",
+      "SLAV-PIG-001/pig_sow",
+      "SLAV-PIG-001/pig_young",
+      "SLAV-POTTERY-001/pot_squat_s",
+      "SLAV-POTTERY-002/clay_lump_set",
+      "SLAV-POTTERY-002/drying_row",
+      "SLAV-POTTERY-002/firing_hollow",
+      "SLAV-POTTERY-002/person_potting",
+      "SLAV-POTTERY-002/potting_board",
+      "SLAV-QUERN-001/person_grind_floor",
+      "SLAV-QUERN-001/quern_floor_set",
+      "SLAV-WOODLAND-001/scrub_birch_hazel",
+      "SLAV-WOODLAND-001/tree_aspen_young",
+      "SLAV-WOODLAND-001/tree_birch_mature",
+      "SLAV-WOODLAND-001/tree_pine_mature",
+      "SLEEP-001/person_sleep",
+      "VEG-001/oak_summer"
+    ],
+    "clips": [
+      "call_pigs",
+      "crow",
+      "flutter",
+      "graze",
+      "grind_kneel_enter",
+      "grind_kneel_exit",
+      "grind_rotary_kneel_floor",
+      "herd_tap",
+      "herd_walk_stick",
+      "idle",
+      "lie_down",
+      "lie_idle",
+      "peck",
+      "pot_coil_build",
+      "pot_kneel_enter",
+      "pot_kneel_exit",
+      "pot_smooth",
+      "root",
+      "run",
+      "scratch",
+      "stand_up",
+      "walk"
+    ]
+  },
+  "bodies": {
+    "SLAV-PERSON-001/person_slav_a": "c525090a4be054f4bb0e039594d206d45faa631a1fcb0620a2530a616cbcf9ee",
+    "SLAV-PERSON-001/person_slav_b": "5f1b636fefbd0a54bfe6910b1e16de2301b1f2036354b80a9f70917009e79481",
+    "SLAV-PERSON-001/person_slav_c": "405daa511c7129ac5154d53ab666273c219022417110b51967e1d7673c99a20f",
+    "SLAV-PERSON-001/person_slav_d": "27f884d9f2f9d3b93de5b6604d7fe398d0e07b9db3ab69b56d4d9a0cb5dea2a2",
+    "SLAV-POTTERY-002/person_potting": "bdedd056e9581e274b9f08d052fe609868d57732bc30acbc25f26311a4cd33bf",
+    "SLAV-QUERN-001/person_grind_floor": "a299e25cd1d317edb8d91f1f9923ddf129c45a4fcc461f73a16c2d5433bb66b1",
+    "SLAV-PIG-001/person_herd_pigs": "e2b0882de1bae42a4fa2ef22bb06ec1d5db423471d384d84b20dcefc4030af08"
+  },
+  "defects": [
+    {
+      "id": "oven-corner",
+      "source": "C: SLAV-OVEN-001; HOUSE-001 CHECKS fitted the oven only with a 1.2 x 1.2 x 0.7 m placeholder",
+      "asset": "SLAV-OVEN-001/oven_stone_nw",
+      "house": "SLAV-HOUSE-001/house_297x288",
+      "status": "excluded",
+      "reason": "the `oven` craft card is not attached to a staffed homestead in v1 (hs-01 uses the corner as its hearth light only, hs-04 is pending), so no oven model is placed in the assembled scene and no v1 clip shows it",
+      "measurement": {
+        "placement": "kneel_spot at the house's oven_corner anchor (the craft's own `place.station` rule)",
+        "floor_mm": -23.55,
+        "ceiling_mm": 11.92,
+        "wall_z_mm": 36.69,
+        "wall_x_mm": 849.38,
+        "adapter": {
+          "lift_m": 0.024,
+          "floor_after_mm": 0.45,
+          "note": "the lift that clears the pit floor; the ceiling keeps 11.92 mm and the nearer wall 36.69 mm"
+        }
+      }
+    },
+    {
+      "id": "interior-bench",
+      "source": "C: SLAV-INTERIOR-001 anchors differ from bench_1 in SLAV-HOUSE-001",
+      "asset": "SLAV-INTERIOR-001/interior_bench_dressing",
+      "house": "SLAV-HOUSE-001/house_297x288",
+      "status": "excluded",
+      "reason": "no v1 homestead uses the interior kit (no homestead data names SLAV-INTERIOR-001), so the kit is not in the assembled scene; the measurement records what a homestead that attaches it inherits",
+      "measurement": {
+        "bench_top_overlap_mm": 50.0,
+        "bench_side_overhang_mm": 55.0,
+        "anchor_from_bench_1_mm": {
+          "sit_1": 1172.79,
+          "sleep_1": 206.52
+        },
+        "note": "the dressing is authored in house coordinates and sits on the house's Bench node; its own sit/sleep anchors, not bench_1, are what a person would be placed by",
+        "floor_clearance_mm": 669.99
+      }
+    },
+    {
+      "id": "pottery-kneel",
+      "source": "C: SLAV-POTTERY-002, dark patches on the skirt in the kneel",
+      "asset": "SLAV-POTTERY-002/person_potting",
+      "status": "measured",
+      "reason": "the clip is v1 (hs-02 forms pottery); it is not a contact and not a fixable defect of the shared body",
+      "measurement": {
+        "clips": [
+          "pot_kneel_enter",
+          "pot_coil_build",
+          "pot_smooth",
+          "pot_kneel_exit"
+        ],
+        "samples": 12,
+        "garment_vertices": 992,
+        "penetrating_vertices_before": 0,
+        "deepest_mm_before": 0.0,
+        "penetrating_vertices_after": 0,
+        "deepest_mm_after": 0.0,
+        "note": "the garment does not enter the body anywhere in the kneel, so the dark patches are a shading limit of the unchanged skinned body (the asset's own CHECKS.md records it as a visual limit), not a contact; the body must stay byte-identical (the card's own criterion), so no adapter applies and the clip stays as the epoch's pottery demonstration",
+        "garment_vertices_note": "the most vertices below 1.0 m over the sampled poses (the standing ends of the enter/exit clips show fewer)"
+      }
+    },
+    {
+      "id": "sheath-hold",
+      "source": "C: SLAV-IRONKIT-001 knife_convex sheath crosses the sleeve/skirt by 51 mm; the adapter is sheath_hold",
+      "asset": "SLAV-IRONKIT-001/knife_convex",
+      "status": "excluded",
+      "reason": "no v1 person carries the knife: no SLAV-IRONKIT-001 model is in the v1 inventory, and the imported catalogue carries no person_attachment for any SLAV body, so even a later placement needs tools/sync_assets.py to carry the studio's `person_attachment` first",
+      "measurement": {
+        "before_mm": 51.03,
+        "after_mm": 0.0,
+        "source": "the studio's checks/contact_check.json, recorded in checks/museum_village/slav_sheath_hold.json (SB-142)"
+      }
+    },
+    {
+      "id": "build-pole",
+      "source": "C: SLAV-BUILD-001, the body enters the carrying pole by 2-8 cm",
+      "asset": "SLAV-BUILD-001",
+      "status": "excluded",
+      "reason": "the builder's homestead hs-04 is pending, so no BUILD model is placed in the assembled scene; when the card is staffed, the craft's block (dig_spade, fill_basket) still does not use the pole clips (post_raise_a/b, post_ram_b, basket_carry_walk, basket_lift, basket_tip, tamp), so the defect would stay out of the scene",
+      "measurement": {
+        "before_mm": "20-80",
+        "after_mm": "not applicable: the clip is not used",
+        "source": "the studio's SLAV-BUILD-001 CHECKS (SB-080 C)"
+      }
+    }
+  ]
+}

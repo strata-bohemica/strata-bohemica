@@ -1,0 +1,84 @@
+{
+  "id": "pig_herding",
+  "schema": 2,
+  "name": {
+    "cs": "Pasení prasat",
+    "en": "Herding pigs"
+  },
+  "skin": "SLAV-PIG-001/person_herd_pigs",
+  "block": {
+    "cycle": [
+      [
+        "herd_walk_stick",
+        null
+      ],
+      [
+        "herd_tap",
+        null
+      ],
+      [
+        "call_pigs",
+        null
+      ]
+    ]
+  },
+  "props": [
+    {
+      "id": "acorns",
+      "asset": "SLAV-PIG-001/acorn_ground",
+      "place": {
+        "at": [0.6, 0.0, 0.8, 0.0]
+      }
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Ve Skramníkách tvoří prase 46,67 % určitelných kostí, ovce nebo koza 20 %, kur 20 % a tur není zastoupen; jde jen o 30 kostí, takže je to malý vzorek (SLAV-S2 s. 348).",
+          "en": "At Skramníky, pig makes up 46.67% of identifiable bones, sheep or goat 20%, chicken 20%, and cattle is absent; this rests on only 30 bones, so the sample is small (SLAV-S2 p. 348)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Na Roztokách je prase podle kostí a zubů nejčastější a skot druhý (36,2 %); psi jsou doloženi nejméně dvanácti jedinci a kočka jednou kostí (SLAV-B4 s. 104).",
+          "en": "At Roztoky, pig is the most frequent species by bones and teeth and cattle is second (36.2%); dogs are attested by at least twelve individuals and cat by a single bone (SLAV-B4 p. 104)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Žaludová pastva v otevřeném lese a podoba stáda jsou rekonstrukce.",
+          "en": "Acorn pasture in open woodland and the shape of the herd are reconstructed."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Prasata se v této scéně pasou v lese (R); počet kusů, jejich věk a podoba pastevecké hole jsou naše volba. Oděv je rekonstrukce, doklad není: oděv se nedochoval (ojedinělý len na nášivce z Roztok), střih, barva i obuv jsou R (SLAV-B1 s. 149–152).",
+      "en": "The pigs graze in woodland in this scene (R); the number, their ages and the form of the herding stick are our choice. The dress is a reconstruction, not evidence: the dress has not survived (a single linen scrap on a Roztoky appliqué); cut, colour and footwear are R (SLAV-B1 pp. 149–152)."
+    },
+    "unknown": [
+      {
+        "cs": "Jak se prasata pásla a čím se krmila.",
+        "en": "How the pigs were herded and what they were fed."
+      },
+      {
+        "cs": "Zda byla ustájena a kde.",
+        "en": "Whether they were stabled, and where."
+      },
+      {
+        "cs": "Kolik prasat jedna domácnost chovala.",
+        "en": "How many pigs one household kept."
+      }
+    ],
+    "sources": [
+      "Baloun – Zemanová 2010, Archeologie ve středních Čechách 14, pp. 341, 348 (SLAV-S2)",
+      "Kuna et al. 2013, Památky archeologické 104, p. 104 (SLAV-B4)",
+      "Profantová 2013, Památky archeologické 104, pp. 149–152 (SLAV-B1)",
+      "SLAV-PIG-001 r001 PROVENANCE.md"
+    ]
+  }
+}

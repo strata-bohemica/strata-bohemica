@@ -1,0 +1,60 @@
+{
+  "id": "slav-stitary-oven-520",
+  "name": {
+    "cs": "Pec domu 520 ze Štítar",
+    "en": "Oven of house 520 at Štítary"
+  },
+  "kind": {
+    "cs": "Nálezová karta: otopné zařízení",
+    "en": "Find card: heating device"
+  },
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Pec domu 520 ze Štítar leží v severozápadním rohu a je otevřená k jihu; předpecní jamka má průměr asi 30 cm, vpravo od ústí je zapuštěna spodní část nádoby a prostor vymezený kameny měří asi 1,3 × 1,1 m (SLAV-S3 s. 373).",
+          "en": "The oven of house 520 at Štítary lies in the north-west corner and is open to the south; its ash pit is about 30 cm across, the lower part of a vessel is sunk to the right of the mouth, and the stone-defined space is about 1.3 × 1.1 m (SLAV-S3 p. 373)."
+        }
+      },
+      {
+        "class": "E",
+        "text": {
+          "cs": "Obecně platí, že pec stála vždy v rohu; v Roztokách je 80 % pecí v severozápadním rohu, 15 % v jihozápadním a kolem 5 % v severovýchodním, strana pece měří 100–150 cm a topeniště 60 × 40 cm (SLAV-S1 s. 420–421, 423).",
+          "en": "In general the oven always stood in a corner; at Roztoky 80% are in the north-west corner, 15% in the south-west and about 5% in the north-east, an oven side is 100–150 cm and the firebox 60 × 40 cm (SLAV-S1 pp. 420–421, 423)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Výška pece, klenba, překlad a podoba ústí jsou rekonstrukce; karta popisuje nález, ne kresbu výzkumu.",
+          "en": "The oven height, vault, lintel and form of the mouth are reconstructed; the card describes the find, not an excavation drawing."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Model pece je SLAV-OVEN-001/oven_stone_nw, obecná rekonstrukce rohové pece. Poloha v rohu, orientace ústí, předpecní jamka, zapuštěná nádoba a kamenný prostor vycházejí z pramene; nadzemní podoba je R.",
+      "en": "The oven model is SLAV-OVEN-001/oven_stone_nw, a general reconstruction of a corner oven. The corner position, the mouth orientation, the ash pit, the sunk vessel and the stone-defined space follow the source; the above-ground form is R."
+    },
+    "unknown": [
+      {
+        "cs": "Výška pece a podoba klenby.",
+        "en": "The oven height and the form of the vault."
+      },
+      {
+        "cs": "K čemu sloužila zapuštěná nádoba.",
+        "en": "What the sunk vessel was used for."
+      },
+      {
+        "cs": "Jak dlouho byla pec v provozu.",
+        "en": "How long the oven was in use."
+      }
+    ],
+    "sources": [
+      "Malyková – Lutovský 2016, Archeologie ve středních Čechách 20, p. 373 (SLAV-S3)",
+      "Kuna – Profantová 2011, Histria Antiqua 20, pp. 420–423 (SLAV-S1)",
+      "SLAV-OVEN-001 r001 PROVENANCE.md"
+    ]
+  }
+}
