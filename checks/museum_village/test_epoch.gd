@@ -142,6 +142,7 @@ func _refusals(t) -> void:
 	t.eq(Schema.validate_registry(reg.merged({"draft": ["a"]})).size(), 1, "a registry whose default is a draft is one clear error")
 	t.eq(Schema.validate_registry(reg.merged({"draft": ["zz"]})).size(), 1, "a draft that is not listed is one clear error")
 	t.eq(Schema.validate_registry(reg.merged({"draft": "b"})).size(), 1, "a draft that is not a list is one clear error")
+	t.eq(Schema.validate_registry({"schema": 1, "default": "a", "epochs": 5, "draft": ["a"]}).size(), 1, "a broken epochs list with a draft list is still one error")
 	t.eq(Schema.validate_registry(reg.merged({"draft": [3]})).size(), 1, "a draft id that is not a string is one clear error, not a crash")
 	var manifest: Dictionary = Loader.load_all("bronze_late").period.duplicate(true)
 	manifest.erase("homesteads")

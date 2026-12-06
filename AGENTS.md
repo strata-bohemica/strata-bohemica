@@ -1,6 +1,6 @@
 # Strata Bohemica: agent guide
 
-Godot 4.5.1 (GL Compatibility) digital open-air museum of Bohemian prehistory and history: in each epoch, craftspeople work at their own homesteads through the day. Epochs are listed in `museum/data/periods/index.json` (the switch and default); other manifests in `museum/data/periods/` are epochs still being built. Planning and backlog live in a private studio repo; this repo holds results only. No private paths, tokens or internal task text here.
+Godot 4.5.1 (GL Compatibility) digital open-air museum of Bohemian prehistory and history: in each epoch, craftspeople work at their own homesteads through the day. Epochs are listed in `museum/data/periods/index.json` (the switch and default); epochs still being built are listed in its `draft` list (shown with an "in progress" label, never the default); manifests not listed at all are not shown. Planning and backlog live in a private studio repo; this repo holds results only. No private paths, tokens or internal task text here.
 
 ## Layout
 - `museum/`: Godot code (`core/` time and state, `view/` 3D scene, `ui/`, `app/` entry); JSON in `data/` (periods, crafts and homesteads per epoch, villages, i18n, assets). See `museum/README.md`.

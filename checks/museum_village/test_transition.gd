@@ -216,6 +216,10 @@ func _dock(t) -> void:
 				app.epoch_dock.sync("e0", {}, lang)
 				t.ok(not app.epoch_dock.buttons.values()[0].disabled, "%s: the switch is enabled when no transition runs" % tag)
 				app.epoch_dock.sync("e0", state, lang)
+	# SB-364: the registry's draft list reaches the dock's epoch list (the real registry may have no draft yet).
+	var listed: Array = app.dock_epochs({"schema": 1, "default": "bronze_late", "epochs": ["bronze_late", "hallstatt_c"], "draft": ["hallstatt_c"]})
+	t.eq(listed.map(func(e): return [e.id, e.draft]), [["bronze_late", false], ["hallstatt_c", true]], "dock_epochs: the draft flag follows the registry")
+	t.eq(app.dock_epochs({"schema": 1, "default": "bronze_late", "epochs": ["bronze_late"]}).map(func(e): return e.draft), [false], "dock_epochs: no draft list means no draft")
 	# SB-364: an epoch in progress carries the label in both languages (a second line), a finished one does not.
 	epochs[1]["draft"] = true
 	for sz in [Vector2i(320, 640), Vector2i(400, 800), Vector2i(1280, 720)]:

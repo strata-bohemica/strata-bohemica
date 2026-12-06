@@ -30,7 +30,7 @@ static func validate_registry(d: Dictionary) -> PackedStringArray:
 		errors.append("epoch registry: epochs must be a non-empty list")
 	elif not d.epochs.has(d.default):
 		errors.append("epoch registry: the default '%s' is not in the list" % d.default)
-	if d.has("draft"):          # SB-364: epochs shown with an "in progress" label; finishing an epoch = removing its id here
+	if d.has("draft") and d.epochs is Array and not d.epochs.is_empty():          # SB-364: epochs shown with an "in progress" label; finishing an epoch = removing its id here
 		if not (d.draft is Array):
 			errors.append("epoch registry: draft must be a list of epoch ids")
 		else:
