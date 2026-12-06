@@ -332,7 +332,9 @@
       "id": "medieval-batch1/MED-FARMSTEAD-001",
       "models": [
         "well_sweep",
-        "fence_wattle_5m"
+        "fence_wattle_5m",
+        "gate_wicket",
+        "dung_heap"
       ]
     },
     {
@@ -361,6 +363,12 @@
       "id": "medieval-batch1/MED-HORSE-001",
       "models": [
         "horse_mare"
+      ]
+    },
+    {
+      "id": "medieval-batch1/MED-WAGON-001",
+      "models": [
+        "cart_two_wheel"
       ]
     },
     {

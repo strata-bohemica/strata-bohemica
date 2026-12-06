@@ -683,16 +683,6 @@
     }
   ],
   "memory_class": "F",
-  "mill": {
-    "pos": [
-      -45.0,
-      32.0
-    ],
-    "yaw_deg": 90.0,
-    "model": "MED-MILL-001/mill_house",
-    "class": "R",
-    "note": "R: water mill by the brook; the plan places MED-MILL-001 near the stream (R)."
-  },
   "barrows": [
     {
       "pos": [
@@ -717,208 +707,6 @@
       "seed": 47,
       "stones": 12,
       "note": "R: a prehistoric barrow surviving as a grassed mound in the landscape (R). (F)"
-    }
-  ],
-  "memory_objects": [
-    {
-      "ref": "LAND-003/rampart_remnant_overgrown",
-      "pos": [
-        -12.0,
-        54.0
-      ],
-      "yaw_deg": -10.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: prehistoric rampart remnant overgrown as landscape memory (F)."
-    },
-    {
-      "ref": "LAND-003/hollow_way_old",
-      "pos": [
-        54.0,
-        18.0
-      ],
-      "yaw_deg": -70.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: old hollow way preserved as a landscape mark (F)."
-    },
-    {
-      "ref": "LAND-003/field_balk",
-      "pos": [
-        53.0,
-        -34.5
-      ],
-      "yaw_deg": 90.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: field balk between strips (F)."
-    },
-    {
-      "ref": "LAND-003/field_balk",
-      "pos": [
-        53.0,
-        34.5
-      ],
-      "yaw_deg": 90.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: field balk between strips (F)."
-    }
-  ],
-  "vegetation": [
-    {
-      "ref": "LT-HAY-001/meadow_tile",
-      "pos": [
-        -15.0,
-        -37.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: mown meadow / louka behind the north row (LT-HAY-001)."
-    },
-    {
-      "ref": "LT-HAY-001/meadow_tile",
-      "pos": [
-        20.0,
-        -37.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: mown meadow / louka behind the north row (LT-HAY-001)."
-    },
-    {
-      "ref": "LT-HAY-001/meadow_tile",
-      "pos": [
-        -15.0,
-        37.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: mown meadow / louka behind the south row (LT-HAY-001)."
-    },
-    {
-      "ref": "LT-HAY-001/meadow_tile",
-      "pos": [
-        20.0,
-        37.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: mown meadow / louka behind the south row (LT-HAY-001)."
-    },
-    {
-      "ref": "LT-HAY-001/haycock",
-      "pos": [
-        -5.0,
-        -38.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: haycock (LT-HAY-001)."
-    },
-    {
-      "ref": "LT-HAY-001/haycock",
-      "pos": [
-        10.0,
-        38.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: haycock (LT-HAY-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/oak_pollard",
-      "pos": [
-        -55.0,
-        -20.0
-      ],
-      "yaw_deg": 30.0,
-      "scale": 0.9,
-      "class": "R",
-      "note": "R: pollarded oak at the woodland edge (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/oak_pollard",
-      "pos": [
-        58.0,
-        -25.0
-      ],
-      "yaw_deg": 120.0,
-      "scale": 0.85,
-      "class": "R",
-      "note": "R: pollarded oak at the woodland edge (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/hornbeam_pollard",
-      "pos": [
-        -58.0,
-        25.0
-      ],
-      "yaw_deg": 200.0,
-      "scale": 0.95,
-      "class": "R",
-      "note": "R: pollarded hornbeam (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/hornbeam_pollard",
-      "pos": [
-        60.0,
-        15.0
-      ],
-      "yaw_deg": 45.0,
-      "scale": 0.9,
-      "class": "R",
-      "note": "R: pollarded hornbeam (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/coppice_stool",
-      "pos": [
-        -50.0,
-        -40.0
-      ],
-      "yaw_deg": 80.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: coppice stool (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/coppice_stool",
-      "pos": [
-        55.0,
-        40.0
-      ],
-      "yaw_deg": 160.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: coppice stool (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/stumps_set",
-      "pos": [
-        -45.0,
-        -48.0
-      ],
-      "yaw_deg": 0.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
-    },
-    {
-      "ref": "MED-WOODLAND-001/stumps_set",
-      "pos": [
-        48.0,
-        48.0
-      ],
-      "yaw_deg": 90.0,
-      "scale": 1.0,
-      "class": "R",
-      "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
     }
   ],
   "people": [
@@ -1001,6 +789,2163 @@
         "en": "Child at play"
       },
       "note": "F: play is a class-F scene; the child crouches over the pebble row (CHILDPLAY-001)."
+    },
+    {
+      "asset": "MED-HORSE-001/horse_mare",
+      "pos": [
+        -22.5,
+        2.6
+      ],
+      "yaw_deg": 90.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "stand_rest",
+          4.0,
+          "loop"
+        ]
+      ],
+      "name": {
+        "cs": "Klisna",
+        "en": "Mare"
+      },
+      "note": "R: a mare standing by the cart, without bridle (the imported horse_mare has none; the bridle clips through the head, PARTIAL in the asset checks)."
+    }
+  ],
+  "structures": [
+    {
+      "model": "MED-MILL-001/mill_house",
+      "pos": [
+        -45.0,
+        32.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Mlýn",
+        "en": "Water mill"
+      },
+      "class": "R",
+      "note": "R: water mill by the brook; the plan places MED-MILL-001 near the stream (R)."
+    },
+    {
+      "model": "MED-CHURCH-001/church_parish",
+      "pos": [
+        2.0,
+        -56.0
+      ],
+      "yaw_deg": 45.0,
+      "name": {
+        "cs": "Kostel sousední farnosti",
+        "en": "Church of the neighbouring parish"
+      },
+      "class": "F",
+      "note": "F: church of the neighbouring parish, a backdrop outside the parcels and the common (owner decision O3, 2026-12-06; Březová Lhota belonged under Loděnice, plan M22, E). Door faces the village."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        -33.2,
+        -26.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 1,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/dung_heap",
+      "pos": [
+        -33.2,
+        -31.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Hnojiště",
+        "en": "Dung heap"
+      },
+      "class": "R",
+      "parcel": 1,
+      "note": "R: dung heap beside the granary (plan M14 yard props)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -29.19,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 1,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -34.4,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 1,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -22.31,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 1,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -17.1,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 1,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        -25.93,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 1,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        -37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 1,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        -33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 1,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        -28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 1,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        -23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 1,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        -19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 1,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        -14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 1,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/well_sweep",
+      "pos": [
+        -19.0,
+        -14.8
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Studna se zdviží",
+        "en": "Sweep well"
+      },
+      "class": "R",
+      "parcel": 1,
+      "note": "R: sweep well in the front yard, shared by two neighbours (plan M14; count is ours, F)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        -10.7,
+        -26.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 2,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -6.69,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 2,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -11.9,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 2,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        0.19,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 2,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        5.4,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 2,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        -3.44,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 2,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        -37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 2,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        -33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 2,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        -28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 2,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        -23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 2,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        -19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 2,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        -14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 2,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        11.8,
+        -26.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 3,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/dung_heap",
+      "pos": [
+        11.8,
+        -31.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Hnojiště",
+        "en": "Dung heap"
+      },
+      "class": "R",
+      "parcel": 3,
+      "note": "R: dung heap beside the granary (plan M14 yard props)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        15.81,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 3,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        10.6,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 3,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        22.69,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 3,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        27.9,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 3,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        19.07,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 3,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        -37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 3,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        -33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 3,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        -28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 3,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        -23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 3,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        -19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 3,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        -14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 3,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/well_sweep",
+      "pos": [
+        26.0,
+        -14.8
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Studna se zdviží",
+        "en": "Sweep well"
+      },
+      "class": "R",
+      "parcel": 3,
+      "note": "R: sweep well in the front yard, shared by two neighbours (plan M14; count is ours, F)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        34.3,
+        -26.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 4,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        38.31,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 4,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        33.1,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 4,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        45.19,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 4,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        50.4,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 4,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        41.56,
+        -40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 4,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        -37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        -33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        -28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        -23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        -19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        -14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        -37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        -33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        -28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        -23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        -19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        -14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 4,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        -18.3,
+        26.0
+      ],
+      "yaw_deg": 180.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 5,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -29.19,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 5,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -34.4,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 5,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -22.31,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 5,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -17.1,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 5,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        -25.93,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 5,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 5,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 5,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 5,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 5,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 5,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -37.0,
+        37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 5,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/well_sweep",
+      "pos": [
+        -19.0,
+        14.8
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Studna se zdviží",
+        "en": "Sweep well"
+      },
+      "class": "R",
+      "parcel": 5,
+      "note": "R: sweep well in the front yard, shared by two neighbours (plan M14; count is ours, F)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        4.2,
+        26.0
+      ],
+      "yaw_deg": 180.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 6,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/dung_heap",
+      "pos": [
+        4.2,
+        31.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Hnojiště",
+        "en": "Dung heap"
+      },
+      "class": "R",
+      "parcel": 6,
+      "note": "R: dung heap beside the granary (plan M14 yard props)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -6.69,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 6,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -11.9,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 6,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        0.19,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 6,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        5.4,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 6,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        -3.44,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 6,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 6,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 6,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 6,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 6,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 6,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        -14.5,
+        37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 6,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        26.7,
+        26.0
+      ],
+      "yaw_deg": 180.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 7,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        15.81,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 7,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        10.6,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 7,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        22.69,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 7,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        27.9,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 7,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        19.07,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 7,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 7,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 7,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 7,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 7,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 7,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        8.0,
+        37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 7,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/well_sweep",
+      "pos": [
+        26.0,
+        14.8
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Studna se zdviží",
+        "en": "Sweep well"
+      },
+      "class": "R",
+      "parcel": 7,
+      "note": "R: sweep well in the front yard, shared by two neighbours (plan M14; count is ours, F)."
+    },
+    {
+      "model": "MED-BARN-001/granary_log",
+      "pos": [
+        49.2,
+        26.0
+      ],
+      "yaw_deg": 180.0,
+      "name": {
+        "cs": "Sýpka",
+        "en": "Granary"
+      },
+      "class": "R",
+      "parcel": 8,
+      "note": "R: log granary at the side of the house (relic E, function R, plan M14); the through barn (15 x 9 m) does not fit a 22.5 x 28 m parcel with the house."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/dung_heap",
+      "pos": [
+        49.2,
+        31.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Hnojiště",
+        "en": "Dung heap"
+      },
+      "class": "R",
+      "parcel": 8,
+      "note": "R: dung heap beside the granary (plan M14 yard props)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        38.31,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 8,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        33.1,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 8,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        45.19,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 8,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        50.4,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 1.0415,
+      "parcel": 8,
+      "note": "R: wattle fence at the back of the parcel (scaled to the parcel width, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/gate_wicket",
+      "pos": [
+        41.56,
+        40.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Branka",
+        "en": "Wicket gate"
+      },
+      "class": "R",
+      "parcel": 8,
+      "note": "R: wicket gate in the back fence to the strip behind the parcel."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        30.5,
+        37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        14.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        19.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        23.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        28.33
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        33.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-FARMSTEAD-001/fence_wattle_5m",
+      "pos": [
+        53.0,
+        37.67
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pletený plot",
+        "en": "Wattle fence"
+      },
+      "class": "R",
+      "scale": 0.9333,
+      "parcel": 8,
+      "note": "R: wattle fence on the boundary between parcels (scaled to the parcel depth, class F for the scale)."
+    },
+    {
+      "model": "MED-WAGON-001/cart_two_wheel",
+      "pos": [
+        -25.0,
+        2.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Dvoukolý vozík",
+        "en": "Two-wheel cart"
+      },
+      "class": "R",
+      "note": "R: two-wheel cart standing on the common, with the mare (SB-360). It does not move: the hoof contact of the wagon clips is FAILED in the asset checks."
+    },
+    {
+      "model": "LAND-003/rampart_remnant_overgrown",
+      "pos": [
+        -12.0,
+        54.0
+      ],
+      "yaw_deg": -10.0,
+      "name": {
+        "cs": "Zarostlý zbytek valu",
+        "en": "Overgrown rampart remnant"
+      },
+      "class": "R",
+      "note": "R: prehistoric rampart remnant overgrown as landscape memory (F)."
+    },
+    {
+      "model": "LAND-003/hollow_way_old",
+      "pos": [
+        54.0,
+        18.0
+      ],
+      "yaw_deg": -70.0,
+      "name": {
+        "cs": "Starý úvoz",
+        "en": "Old hollow way"
+      },
+      "class": "R",
+      "note": "R: old hollow way preserved as a landscape mark (F)."
+    },
+    {
+      "model": "LAND-003/field_balk",
+      "pos": [
+        53.0,
+        -34.5
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Mez",
+        "en": "Field balk"
+      },
+      "class": "R",
+      "note": "R: field balk between strips (F)."
+    },
+    {
+      "model": "LAND-003/field_balk",
+      "pos": [
+        53.0,
+        34.5
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Mez",
+        "en": "Field balk"
+      },
+      "class": "R",
+      "note": "R: field balk between strips (F)."
+    },
+    {
+      "model": "LT-HAY-001/meadow_tile",
+      "pos": [
+        -15.0,
+        -37.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Louka",
+        "en": "Meadow"
+      },
+      "class": "R",
+      "note": "R: mown meadow / louka behind the north row (LT-HAY-001)."
+    },
+    {
+      "model": "LT-HAY-001/meadow_tile",
+      "pos": [
+        20.0,
+        -37.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Louka",
+        "en": "Meadow"
+      },
+      "class": "R",
+      "note": "R: mown meadow / louka behind the north row (LT-HAY-001)."
+    },
+    {
+      "model": "LT-HAY-001/meadow_tile",
+      "pos": [
+        -15.0,
+        37.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Louka",
+        "en": "Meadow"
+      },
+      "class": "R",
+      "note": "R: mown meadow / louka behind the south row (LT-HAY-001)."
+    },
+    {
+      "model": "LT-HAY-001/meadow_tile",
+      "pos": [
+        20.0,
+        37.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Louka",
+        "en": "Meadow"
+      },
+      "class": "R",
+      "note": "R: mown meadow / louka behind the south row (LT-HAY-001)."
+    },
+    {
+      "model": "LT-HAY-001/haycock",
+      "pos": [
+        -5.0,
+        -38.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Kopka sena",
+        "en": "Haycock"
+      },
+      "class": "R",
+      "note": "R: haycock (LT-HAY-001)."
+    },
+    {
+      "model": "LT-HAY-001/haycock",
+      "pos": [
+        10.0,
+        38.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Kopka sena",
+        "en": "Haycock"
+      },
+      "class": "R",
+      "note": "R: haycock (LT-HAY-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/oak_pollard",
+      "pos": [
+        -55.0,
+        -20.0
+      ],
+      "yaw_deg": 30.0,
+      "name": {
+        "cs": "Dub hlavatý",
+        "en": "Pollarded oak"
+      },
+      "class": "R",
+      "scale": 0.9,
+      "note": "R: pollarded oak at the woodland edge (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/oak_pollard",
+      "pos": [
+        58.0,
+        -25.0
+      ],
+      "yaw_deg": 120.0,
+      "name": {
+        "cs": "Dub hlavatý",
+        "en": "Pollarded oak"
+      },
+      "class": "R",
+      "scale": 0.85,
+      "note": "R: pollarded oak at the woodland edge (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/hornbeam_pollard",
+      "pos": [
+        -58.0,
+        25.0
+      ],
+      "yaw_deg": 200.0,
+      "name": {
+        "cs": "Habr hlavatý",
+        "en": "Pollarded hornbeam"
+      },
+      "class": "R",
+      "scale": 0.95,
+      "note": "R: pollarded hornbeam (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/hornbeam_pollard",
+      "pos": [
+        60.0,
+        15.0
+      ],
+      "yaw_deg": 45.0,
+      "name": {
+        "cs": "Habr hlavatý",
+        "en": "Pollarded hornbeam"
+      },
+      "class": "R",
+      "scale": 0.9,
+      "note": "R: pollarded hornbeam (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/coppice_stool",
+      "pos": [
+        -50.0,
+        -40.0
+      ],
+      "yaw_deg": 80.0,
+      "name": {
+        "cs": "Výmladkový pařez",
+        "en": "Coppice stool"
+      },
+      "class": "R",
+      "note": "R: coppice stool (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/coppice_stool",
+      "pos": [
+        55.0,
+        40.0
+      ],
+      "yaw_deg": 160.0,
+      "name": {
+        "cs": "Výmladkový pařez",
+        "en": "Coppice stool"
+      },
+      "class": "R",
+      "note": "R: coppice stool (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/stumps_set",
+      "pos": [
+        -45.0,
+        -48.0
+      ],
+      "yaw_deg": 0.0,
+      "name": {
+        "cs": "Pařezy",
+        "en": "Stumps"
+      },
+      "class": "R",
+      "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
+    },
+    {
+      "model": "MED-WOODLAND-001/stumps_set",
+      "pos": [
+        48.0,
+        48.0
+      ],
+      "yaw_deg": 90.0,
+      "name": {
+        "cs": "Pařezy",
+        "en": "Stumps"
+      },
+      "class": "R",
+      "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
     }
   ]
 }
