@@ -178,18 +178,26 @@ func _initialize() -> void:
 	t.eq(view.players().size(), view.sources.size(), "a player for every loop source")
 	t.eq(view.animal_players().size(), view.animals.size(), "a player for every animal source")
 	view.finish_rendering()
-	t.eq(view.streams().size(), 2, "both source loops rendered")
+	t.eq(view.streams().size(), 2, "both source loop kinds rendered")
+	for kind in view.streams():
+		t.eq(view.streams()[kind].size(), int(cfg.max_players), "%s has one loop variant per player slot" % kind)
 	for i in view.players():
 		var p: AudioStreamPlayer3D = view.players()[i]
 		t.eq(p.bus, &"Sources", "source %d plays on the Sources bus" % i)
 		t.eq(p.attenuation_model, AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE, "source %d attenuates with distance" % i)
 		t.eq(p.unit_size, float(cfg.unit_size_m), "source %d uses the unit distance from data" % i)
 		t.eq(p.max_distance, float(cfg.max_distance_m), "source %d uses the max distance from data" % i)
-		t.ok(p.stream != null and not p.stream.stereo, "source %d has a mono stream" % i)
 	var first: Vector3 = view.sources[0].pos + Vector3(0, 2, 0)
 	view.apply(200.0, first, 0.0, false, false, 1.0)
 	t.ok(view.active_count() <= int(cfg.max_players), "the view never sounds more than N sources (%d <= %s)" % [view.active_count(), cfg.max_players])
 	t.ok(view.active_count() >= 1, "a camera at a source hears something")
+	var used := {}
+	for i in view.players():
+		var p: AudioStreamPlayer3D = view.players()[i]
+		if p.playing:
+			t.ok(p.stream != null and not p.stream.stereo, "active source %d has a mono stream" % i)
+			used[p.stream] = true
+	t.eq(used.size(), view.loop_count(), "no two active loop sources play the same stream")
 	var fire_i := -1
 	for i in view.sources.size():
 		if str(view.sources[i].kind) == "fire":
@@ -200,6 +208,11 @@ func _initialize() -> void:
 	view.apply(0.0, fpos, 1.0, false, false, 1.0)
 	t.ok(view.players()[fire_i].playing, "the hearth is heard at night")
 	t.ok(view.active_count() <= int(cfg.max_players), "at night too, no more than N sources")
+	used.clear()
+	for i in view.players():
+		if view.players()[i].playing:
+			used[view.players()[i].stream] = true
+	t.eq(used.size(), view.loop_count(), "at night no two active loop sources play the same stream either")
 	view.apply(0.0, fpos, 1.0, true, false, 1.0)
 	t.ok(view.active_count() <= int(cfg.max_players), "cutaway keeps the same player budget")
 

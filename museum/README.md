@@ -288,10 +288,12 @@ distance order, the player budget, night fire, deterministic calls, mono loops, 
   A hearth source is the same local point as the light of SB-017, so crackle and flicker start and stop together.
   Only stationary animals are sources: the plough team follows work and remains part of the scene's one-shots.
 - **Budget N = 6.** `sources.max_players` is the number of loop sources that may have a player at once (6); the rest are
-  stopped, and animal calls share the same budget by taking the farthest loop's place. This keeps the simultaneous
-  source sample memory within the 4 MB sound budget of SB-018 on the web (six mono 3-4 s loops; the generated loops
-  themselves add nothing to the pck). Measured on a device: not yet. The value is data, so a lower-quality setting can
-  be added later without touching the view.
+  stopped, and animal calls share the same budget by taking the farthest loop's place. Each active loop slot gets its
+  own rendering of its kind (six stream variants, six fire variants, different seeds), so two sources never play the
+  same buffer twice; the web output check counts loop content to catch that. This keeps the simultaneous source sample
+  memory within the 4 MB sound budget of SB-018 on the web (six mono 3-4 s loops; the generated loops themselves add
+  nothing to the pck). Measured on a device: not yet. The value is data, so a lower-quality setting can be added later
+  without touching the view.
 - **Distance and direction.** Every player uses inverse-distance attenuation with `unit_size_m` 8 m and
   `max_distance_m` 300 m so the overview still hears the nearest sources faintly (animals 60 m), and is positioned at its source, so a near camera hears only the near sources.
   The pure `Spatial.attenuation` is monotonic; the checks sample it and the player properties.
