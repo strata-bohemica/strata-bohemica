@@ -117,8 +117,13 @@ func preferred_width() -> float:
 	return widest + button_pad + _arrow.get_width() + 12.0 + get_theme_stylebox("panel").get_minimum_size().x
 
 ## Height of the closed switch: one touch row (the list is a popup, so it never makes the dock taller).
-func preferred_height(_avail_w: float = 0.0, _max_h: float = INF) -> float:
+func preferred_height() -> float:
 	return TOUCH + get_theme_stylebox("panel").get_minimum_size().y
+
+## The language the switch measures and labels itself in; the app sets it before it lays the screen out.
+func set_lang(lang: String) -> void:
+	_lang = lang
+	_refresh()
 
 func set_narrow(narrow: bool) -> void:
 	_narrow = narrow
@@ -140,10 +145,6 @@ func sync(current: String, state: Dictionary, lang: String) -> void:
 	for b in buttons.values():
 		b.disabled = _locked
 	_refresh()
-
-## Kept for the app's old callers; the layout sizes the dock from its minimum.
-func fit_height() -> void:
-	pass
 
 func _toggle_list() -> void:
 	if list_panel.visible:
@@ -205,7 +206,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		close()
 		get_viewport().set_input_as_handled()
-	elif (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
 		var at: Vector2 = event.position
 		if not list_panel.get_global_rect().has_point(at) and not get_global_rect().has_point(at):
 			close()          # a click elsewhere closes the list and still reaches what it hit

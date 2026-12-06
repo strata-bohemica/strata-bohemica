@@ -254,6 +254,20 @@ func _dock(t) -> void:
 				t.ok(app.epoch_dock.is_open(), "%s: a click inside the list keeps it open" % tag)
 				app.epoch_dock.close()
 				app.epoch_dock.sync("e0", state, lang)
+	# a language switch re-measures the closed switch: the label is never cut (clip_text hides what does not fit)
+	app.epoch_dock.set_epochs(app.dock_epochs(Loader.registry()), "bronze_late")
+	for sz in [Vector2i(320, 568), Vector2i(1280, 720)]:
+		root.size = sz
+		for lang in ["cs", "en", "cs"]:
+			if app.lang != lang:
+				app.toggle_language()
+			app._refresh(0.0)               # what a running app does each frame: layout, then the dock's sync
+			for i in 5:
+				await process_frame
+			var tg: Button = app.epoch_dock.toggle
+			var font := tg.get_theme_font("font")
+			var need: float = font.get_string_size(tg.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tg.get_theme_font_size("font_size")).x + tg.get_theme_stylebox("normal").get_minimum_size().x + tg.icon.get_width()
+			t.ok(need <= tg.size.x + 0.5, "language switch %dx%d %s: the closed switch shows '%s' uncut (%.0f needed, %.0f px)" % [sz.x, sz.y, lang, tg.text, need, tg.size.x])
 	# SB-364: the registry's draft list reaches the dock's epoch list (the real registry may have no draft yet).
 	var listed: Array = app.dock_epochs({"schema": 1, "epochs": ["hallstatt_c", "bronze_late"], "draft": ["hallstatt_c"]})
 	t.eq(listed.map(func(e): return [e.id, e.draft]), [["bronze_late", false], ["hallstatt_c", true]], "dock_epochs: oldest first whatever the registry order, and the draft flag follows the registry")

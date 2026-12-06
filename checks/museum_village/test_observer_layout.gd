@@ -81,7 +81,7 @@ func _initialize() -> void:
 	await process_frame
 	await process_frame
 	var epoch_after: Rect2 = app.epoch_dock.get_global_rect()
-	t.ok(not app.epoch_dock.visible or (epoch_after.position.x >= 8.0 and epoch_after.position.y >= 8.0 and not epoch_after.intersects(app.card_panel.get_global_rect()) and Rect2(Vector2.ZERO, Vector2(780, 488)).encloses(epoch_after)), "observer_layout 780 card: the epoch switch is hidden or in place, clear of the card, not pinned to the corner (%s -> %s)" % [epoch_before, epoch_after])
+	t.ok(app.epoch_dock.visible and (epoch_after.position.x >= 8.0 and epoch_after.position.y >= 8.0 and not epoch_after.intersects(app.card_panel.get_global_rect()) and Rect2(Vector2.ZERO, Vector2(780, 488)).encloses(epoch_after)), "observer_layout 780 card: the epoch switch stays visible, in place, clear of the card, not pinned to the corner (%s -> %s)" % [epoch_before, epoch_after])
 	app.select(0)
 	app.apply_layout(Vector2(780, 488))
 	await process_frame
