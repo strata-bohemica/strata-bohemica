@@ -18,7 +18,7 @@ const EXPECTED := {
 	"late_neolithic": [4, 0],
 	"final_eneolithic": [2, 0],
 	"migration_period": [2, 0],
-	"early_state": [3, 0],
+	"early_state": [4, 0],
 	"late_medieval": [3, 0],
 }
 
@@ -43,6 +43,7 @@ func _initialize() -> void:
 		t.eq(w.occupied.size() + w.pending.size(), houses, "%s: every house is drawn, staffed or pending" % id)
 		for h in w.pending.values():
 			t.ok(h.pending.has("cs") and h.pending.has("en"), "%s %s: the pending reason is in cs and en" % [id, h.id])
+	_state_has_a_church(t)
 	var listed: Array = App.dock_epochs(reg)
 	for e in listed:
 		t.eq(e.draft, drafts.has(e.id), "the switch flags %s as %s" % [e.id, "draft" if e.draft else "finished"])
@@ -50,6 +51,15 @@ func _initialize() -> void:
 	await _start_ignores_saved_choice(t)
 	await _app_runs_in_drafts(t, drafts)
 	quit(t.finish("draft_epochs"))
+
+## STATE T0: the church stands in the empty village, as a pending homestead (a house without a homestead file is not drawn).
+func _state_has_a_church(t) -> void:
+	var w := Loader.load_all("early_state")
+	var models := []
+	for h in w.pending.values():
+		models.append(h.house.get("model", ""))
+	t.ok(models.has("STATE-CHURCH-001/church_aisleless"), "early_state draws the church (pending homesteads: %s)" % [models])
+	t.ok(models.has("STATE-HOUSE-001/house_official"), "early_state still draws the official's house")
 
 ## SB-358: the app starts in the oldest finished epoch even when an older build saved another one (nothing reads or writes it).
 func _start_ignores_saved_choice(t) -> void:

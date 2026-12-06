@@ -29035,6 +29035,40 @@
    }
   }
  },
+ "STATE-CHURCH-001": {
+  "source": "early-state-batch1/STATE-CHURCH-001",
+  "rev": "r001",
+  "models": {
+   "church_aisleless": {
+    "file": "STATE-CHURCH-001/r001/models/church_aisleless.glb",
+    "animations": {},
+    "anchors": {
+     "door_front": {
+      "translation": [
+       -2.6,
+       0.0,
+       -4.1
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     },
+     "label_anchor": {
+      "translation": [
+       0.0,
+       10.05,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "model",
+      "source_key": "translation"
+     }
+    }
+   }
+  }
+ },
  "LMED-RUIN-001": {
   "source": "late-medieval-batch1/LMED-RUIN-001",
   "rev": "r001",
