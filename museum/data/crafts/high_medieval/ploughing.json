@@ -16,32 +16,24 @@
   },
   "props": [
     {
-      "id": "ard",
-      "asset": "ARD-001/ard",
-      "grip": "grip",
+      "id": "plough",
+      "asset": "MED-PLOUGH-001/plough_wheeled",
+      "grip": "handle_R",
       "held": [
         {
           "node": "stilt_hold",
-          "clip": "plough_enter"
-        },
-        {
-          "node": "stilt_hold",
           "clip": "plough_walk"
-        },
-        {
-          "node": "stilt_hold",
-          "clip": "plough_exit"
         }
       ]
     },
     {
       "id": "yoke",
-      "asset": "ARD-001/yoke_pair",
+      "asset": "MED-PLOUGH-001/yoke_withers",
       "place": {
         "hitch": {
-          "on": "prop:ard",
-          "node": "yoke_hitch",
-          "own": "beam_hitch"
+          "on": "prop:plough",
+          "node": "hitch",
+          "own": "draught_ring"
         }
       }
     }
@@ -66,14 +58,14 @@
       {
         "class": "R",
         "text": {
-          "cs": "Typ pluhu (kolový s radlicí a odkrojkem, nebo rádlo) a spřežení (kůň, nebo vůl) pro vesnici kolem 1320 v přečtených pramenech doloženy nejsou. Scéna proto ukazuje rádlo z doby bronzové jako chudší náhradu; kolový pluh je naše rekonstrukce (R).",
-          "en": "The type of plough (wheeled with share and coulter, or ard) and the team (horse or ox) are not attested for a village around 1320 in the sources read. The scene therefore shows the Bronze Age ard as a poorer substitute; the wheeled plough is our reconstruction (R)."
+          "cs": "Typ pluhu (kolový s radlicí a odkrojkem, nebo rádlo) a spřežení (kůň, nebo vůl) pro vesnici kolem 1320 v přečtených pramenech doloženy nejsou. Scéna ukazuje kolový pluh z importované sady MED-PLOUGH-001 jako naši rekonstrukci (R).",
+          "en": "The type of plough (wheeled with share and coulter, or ard) and the team (horse or ox) are not attested for a village around 1320 in the sources read. The scene shows the wheeled plough from the imported MED-PLOUGH-001 set as our reconstruction (R)."
         }
       }
     ],
     "reconstruction": {
-      "cs": "Kolový pluh s železnou radlicí a odkrojkem a spřežení koně nebo vola jsou naše volba (R) podle obrazových komparátorů (Velislavova bible, fol. 185r; datace L) a podle pozdějšího inventáře. Pohyb po pásu a obracení na souvrati jsou rekonstrukce. V této scéně oráč stojí na dvoře a animace šlape na místě; pás pole a spřežení se do dat MED vsi ještě nepřipojily (SB-174).",
-      "en": "The wheeled plough with an iron share and coulter, and a horse or ox team, are our choice (R) after image comparators (Velislavova Bible, fol. 185r; dating L) and a later inventory. The movement along the strip and the turn at the headland are reconstructions. In this scene the plougher stands in the yard and the animation walks in place; the field strip and the team are not yet wired into the MED village data (SB-174)."
+      "cs": "Kolový pluh s železnou radlicí a odkrojkem a spřežení koně nebo vola jsou naše volba (R) podle obrazových komparátorů (Velislavova bible, fol. 185r; datace L) a podle pozdějšího inventáře. Pohyb po pásu a obracení na souvrati jsou rekonstrukce. V této scéně oráč stojí na dvoře a animace šlape na místě; kolový pluh, jho a oráč jsou z importované sady MED-PLOUGH-001, pás pole se do dat MED vsi zatím nepřipojil.",
+      "en": "The wheeled plough with an iron share and coulter, and a horse or ox team, are our choice (R) after image comparators (Velislavova Bible, fol. 185r; dating L) and a later inventory. The movement along the strip and the turn at the headland are reconstructions. In this scene the plougher stands in the yard and the animation walks in place; the wheeled plough, yoke and ploughman come from the imported MED-PLOUGH-001 set, while the field strip is not yet wired into the MED village data."
     },
     "unknown": [
       {
