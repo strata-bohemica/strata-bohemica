@@ -58,6 +58,30 @@ func preferred_width() -> float:
 	var style := get_theme_stylebox("panel")
 	return total + style.get_minimum_size().x + 24.0
 
+## Height of the switch when it may use `avail_w` of width: the buttons wrap like the HFlowContainer's (greedy rows), so a row of
+## two-line buttons (an epoch in progress) or many epochs on a phone get the rows they need. Only the live buttons count.
+func preferred_height(avail_w: float) -> float:
+	var style := get_theme_stylebox("panel")
+	var inner := maxf(avail_w - style.get_minimum_size().x, 1.0)
+	var sep_x := float(switch_row.get_theme_constant("h_separation"))
+	var sep_y := float(switch_row.get_theme_constant("v_separation"))
+	var rows := 0
+	var row_w := 0.0
+	var row_h := 0.0
+	var total_h := 0.0
+	for b in buttons.values():
+		var m: Vector2 = b.get_combined_minimum_size()
+		if rows > 0 and row_w + sep_x + m.x <= inner:
+			row_w += sep_x + m.x
+			row_h = maxf(row_h, m.y)
+		else:
+			total_h += row_h + (sep_y if rows > 1 else 0.0)
+			rows += 1
+			row_w = m.x
+			row_h = m.y
+	total_h += row_h + (sep_y if rows > 1 else 0.0)
+	return total_h + style.get_minimum_size().y
+
 func set_narrow(narrow: bool) -> void:
 	_narrow = narrow
 	for b in buttons.values():

@@ -338,8 +338,9 @@ func _data(t) -> void:
 	var from: Dictionary = tr.from
 	# exactly the epochs a visitor can arrive from: the registered ones, MED itself removed (it is the destination)
 	var expected: Array = []
+	var drafts: Array = registry.get("draft", [])      # a draft epoch has no transition yet (T3)
 	for epoch_id in registry.get("epochs", []):
-		if str(epoch_id) != MED:
+		if str(epoch_id) != MED and not drafts.has(str(epoch_id)):
 			expected.append(str(epoch_id))
 	expected.sort()
 	var keys: Array = from.keys()

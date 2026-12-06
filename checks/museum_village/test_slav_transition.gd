@@ -313,8 +313,9 @@ static func shipped_transition() -> Dictionary:
 ## The epochs a visitor can arrive from: the registry, without SLAV itself.
 static func predecessors() -> Array:
 	var out: Array = []
+	var drafts: Array = Loader.registry().get("draft", [])      # a draft has no transition yet (T3)
 	for epoch_id in Loader.registry().get("epochs", []):
-		if str(epoch_id) != SLAV:
+		if str(epoch_id) != SLAV and not drafts.has(str(epoch_id)):
 			out.append(str(epoch_id))
 	out.sort()
 	return out

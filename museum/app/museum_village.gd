@@ -243,8 +243,7 @@ func apply_layout(size: Vector2) -> void:
 	observer.sync(lang)
 	epoch_dock.set_narrow(narrow)
 	var epoch_pref: float = epoch_dock.preferred_width()
-	var epoch_row: Vector2 = epoch_dock.get_combined_minimum_size()
-	var epoch_min := Vector2(epoch_pref, epoch_row.y * (2.0 if epoch_pref > size.x - 2.0 * margin else 1.0))
+	var epoch_min := Vector2(epoch_pref, epoch_dock.preferred_height(minf(epoch_pref, size.x - 2.0 * margin)))
 	var minima := {
 		"identity": observer.identity.get_combined_minimum_size(),
 		"settings": observer.settings_button.get_combined_minimum_size(),
