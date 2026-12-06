@@ -159,10 +159,10 @@ func apply(t: float, camera: Vector3, night: float = 0.0, cutaway: bool = false,
 		var i: int = _active[rank]
 		var kind := str(sources[i].kind)
 		var variants: Array = _streams.get(kind, [])
-		if variants.is_empty():
-			continue
+		if rank >= variants.size():
+			continue                                  # this slot's unique variant is still rendering: stay silent, never share a buffer
 		var p: AudioStreamPlayer3D = _players[i]
-		var stream: AudioStreamWAV = variants[rank % variants.size()]
+		var stream: AudioStreamWAV = variants[rank]
 		if stream == null:
 			continue
 		if p.stream != stream:
