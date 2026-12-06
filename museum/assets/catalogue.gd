@@ -27,6 +27,31 @@ static func has_model(ref: String) -> bool:
 static func path(ref: String) -> String:
 	return "res://assets/" + str(model(ref).get("file", ""))
 
+## An adapter of the asset, as tools/sync_assets.py carries it from the studio's source/adapters.json: a prop's
+## transform in a named parent node of a person (the knife's sheath_hold under belt_side_R). The GLB is not modified;
+## a craft that places the prop through the adapter gets the measured clearance. -> {parent_node, node_name,
+## transform: Transform3D}, or {} when the asset has no such adapter.
+static func attachment(ref: String, adapter_name: String) -> Dictionary:
+	_ensure()
+	var parts := ref.split("/")
+	if parts.size() != 2:
+		return {}
+	var a: Dictionary = _data.get(parts[0], {}).get("adapters", {}).get(adapter_name, {})
+	if a.is_empty():
+		return {}
+	var cols: Array = a.get("basis_columns", [])
+	var tr: Array = a.get("translation", [])
+	if cols.size() != 3 or tr.size() != 3:
+		return {}
+	var axes: Array[Vector3] = []
+	for col in cols:
+		if not (col is Array) or (col as Array).size() != 3:
+			return {}
+		axes.append(Vector3(float(col[0]), float(col[1]), float(col[2])))
+	var basis := Basis(axes[0], axes[1], axes[2])
+	return {"parent_node": str(a.get("parent_node", "")), "node_name": str(a.get("node_name", "")),
+		"transform": Transform3D(basis, Vector3(float(tr[0]), float(tr[1]), float(tr[2])))}
+
 static func clip_lengths(ref: String) -> Dictionary:
 	return model(ref).get("animations", {})
 

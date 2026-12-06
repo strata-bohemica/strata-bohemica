@@ -23,10 +23,10 @@ netýkají proto, že se jejich klip v sestavené scéně nepřehrává.
 
 | Vada (C) | Stav | Číslo před | Číslo po | Důvod |
 |---|---|---|---|---|
-| pec × `oven_corner` (SLAV-OVEN-001) | vyloučeno | −23,55 mm do podlahy jámy; strop +11,92 mm; bližší stěna +36,69 mm | adaptér +24 mm zdvihu → +0,45 mm nad podlahou | karta `oven` není připojená k obydlené usedlosti (hs-01 má v rohu jen světlo ohniště), takže se pec ve scéně nestaví. Číslo je předpoklad pro toho, kdo kartu připojí. |
+| pec × `oven_corner` (SLAV-OVEN-001) | **měřeno** | bez zdvihu −23,55 mm do podlahy jámy | +0,45 mm nad podlahou, +462,41 mm pod střechou, 40,00 / 38,35 mm od stěn jámy | pec je od SB-146 follow-up součástí hs-01: její model stojí na kotvě `oven_corner` se zdvihem +24 mm v datech řemesla; karta zařízení je nálezová karta `slav-corner-oven` |
 | interiér × `bench_1` (SLAV-INTERIOR-001) | vyloučeno | sedací souprava leží na lavici (překryv 50 mm, přesah 55 mm), 669,99 mm nad podlahou jámy; její `sit_1` je 1 172,79 mm a `sleep_1` 206,52 mm od `bench_1` | beze změny | žádná usedlost interiér nepoužívá; souprava je kreslená v souřadnicích domu a kotvy má vlastní, takže `bench_1` nepotřebuje. |
 | kleknutí SLAV-POTTERY-002 (tmavé skvrny) | měřeno | 0 pronikajících vrcholů, 0,00 mm (12 vzorků přes 4 klekové klipy) | 0 / 0,00 mm | není to styk: sukně do těla nevstupuje. Tmavé skvrny jsou stínový limit nezměněného skinovaného těla (jeho vlastní `CHECKS.md` to vede jako vizuální limit); tělo musí zůstat bajtově shodné, takže adaptér nepřipadá v úvahu a klip zůstává — je to hlavní ukázka epochy. |
-| pochva × rukáv (SLAV-IRONKIT-001) | vyloučeno | 51,03 mm | 0,00 mm (adaptér `sheath_hold` v assetu) | nůž ve v1 nikdo nenosí a **import `person_attachment` nepřenáší** — v `museum/data/assets.json` není u žádného SLAV těla, takže adaptér zatím muzeum vůbec nemá k dispozici. |
+| pochva × rukáv (SLAV-IRONKIT-001) | vyloučeno | 51,03 mm | 0,00 mm (adaptér `sheath_hold`) | nůž ve v1 nikdo nenosí. Adaptér už katalog má: `tools/sync_assets.py` přenáší `source/adapters.json` do `assets.json` a `Catalogue.attachment("SLAV-IRONKIT-001/knife_convex", "belt")` vrací měřený transform (`belt_side_R` / `sheath_hold`), takže karta, která nůž umístí, ho nemusí počítat znovu. |
 | tělo × kůl (SLAV-BUILD-001) | vyloučeno | 20–80 mm (2–8 cm) | — | hs-04 je `pending`; i po připojení karty by klip s kůlem (`post_raise_a/b`, `post_ram_b`, `basket_*`, `tamp`) zůstal mimo blok `building` (ten používá `dig_spade`, `fill_basket`). |
 
 Čísla jsou v `checks/museum_village/slav_contacts.json`; test je přeměří a spadne, když se jedno z nich
@@ -49,9 +49,9 @@ Test porovnává SHA-256 sedmi sdílených těl (`person_slav_a–d`, `person_po
 
 ## Co zbývá (mimo tuto kartu)
 
-- Připojit kartu `oven` k obydlené usedlosti (SB-146) a použít při tom změřený zdvih +24 mm.
-- Přenést `person_attachment` (adaptér `sheath_hold`) do `tools/sync_assets.py`, až se nůž objeví ve scéně.
+- Umístit nůž do scény (adaptér je v katalogu, ale žádné řemeslo ho zatím nepoužívá).
 - Vizuální posouzení tmavých skvrn na kleku (review, ne test).
+- Interiér (SLAV-INTERIOR-001) a klipy s kůlem (SLAV-BUILD-001) zůstávají vyloučené, dokud je nějaká usedlost nepoužije.
 
 ## Jak znovu spustit
 

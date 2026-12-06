@@ -1,6 +1,6 @@
 extends SceneTree
-## SB-153: five SLAV find cards (Skramníky house 6 and its oven, Štítary house 520 and its oven, and the fill
-## section). No 3D pit and no new model: the section card uses the existing SLAV-HOUSE-002/house_fill_section.
+## SB-153: the SLAV find cards (Skramníky house 6 and its oven, Štítary house 520 and its oven, the fill
+## section, and the corner oven that stands in hs-01). No 3D pit and no new model: the section card uses the existing SLAV-HOUSE-002/house_fill_section.
 ## Each card has E/R/F, a page for every E claim and cs/en parity; the fill and the house cycle are marked as an
 ## interpretation (R).
 const T = preload("res://checks/museum_village/t.gd")
@@ -11,7 +11,7 @@ const ObjectView = preload("res://museum/core/object_view.gd")
 
 const DIR := "res://museum/data/exhibits/"
 const PERIOD := "res://museum/data/periods/early_slavic.json"
-const EXPECTED := ["slav-house-fill-section", "slav-skramniky-house-6", "slav-skramniky-oven-6", "slav-stitary-house-520", "slav-stitary-oven-520"]
+const EXPECTED := ["slav-corner-oven", "slav-house-fill-section", "slav-skramniky-house-6", "slav-skramniky-oven-6", "slav-stitary-house-520", "slav-stitary-oven-520"]
 const PAGE := "(?:s|p)\\.\\s*\\d+"
 const SECTION_MODEL := "SLAV-HOUSE-002/house_fill_section"
 
@@ -33,7 +33,7 @@ func _init() -> void:
 	var period: Dictionary = Schema.load_json(PERIOD)
 	var listed: Array = period.exhibits.duplicate()
 	listed.sort()
-	t.eq(listed, EXPECTED, "the SLAV manifest lists the five find cards")
+	t.eq(listed, EXPECTED, "the SLAV manifest lists the six find cards")
 
 	var seen := []
 	for file in DirAccess.get_files_at(DIR):
@@ -93,6 +93,17 @@ func _init() -> void:
 				var c := Card.build_exhibit(ex, lang)
 				t.ok(str(c.detail) != "", "%s (%s): the card offers the object viewer" % [id, lang])
 				t.eq(c.detail, str(detail.button[lang]), "%s (%s): the button text comes from the detail" % [id, lang])
+
+	# The corner oven that stands in hs-01 keeps the device card of the former `oven` craft (SB-146 follow-up).
+	var corner: Dictionary = Schema.load_json(DIR + "slav-corner-oven.json")
+	t.ok(corner is Dictionary and not (corner as Dictionary).is_empty(), "corner oven: the card reads")
+	if corner is Dictionary:
+		t.eq(str(corner.get("id", "")), "slav-corner-oven", "corner oven: the card names itself")
+		t.eq(_missing_bilingual(corner.card.unknown), [], "corner oven: every unknown is cs and en")
+		t.ok(corner.card.evidence.size() >= 4, "corner oven: it carries the oven's evidence")
+		var corner_text := JSON.stringify(corner.card).to_lower()
+		for needle in ["roztok", "skramn", "60 × 40", "100–150"]:
+			t.ok(corner_text.contains(needle), "corner oven: carries %s" % needle)
 
 	# The four find cards carry the measured rows H3-H5 and H11; the section card carries H15.
 	var h3: Dictionary = Schema.load_json(DIR + "slav-skramniky-house-6.json")

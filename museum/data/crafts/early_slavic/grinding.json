@@ -31,6 +31,50 @@
         "on": "prop:quern",
         "node": "grain_pot_spot"
       }
+    },
+    {
+      "id": "oven",
+      "asset": "SLAV-OVEN-001/oven_stone_nw",
+      "place": {
+        "anchor": "oven_corner",
+        "offset_m": [
+          0.0,
+          0.024,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "oven_fire",
+      "asset": "SLAV-OVEN-001/oven_fire_states",
+      "place": {
+        "on": "prop:oven",
+        "node": "firebox_center"
+      }
+    },
+    {
+      "id": "drying_rack",
+      "asset": "SLAV-OVEN-001/drying_rack",
+      "place": {
+        "on": "prop:oven",
+        "node": "rack_center"
+      }
+    },
+    {
+      "id": "oven_fuel",
+      "asset": "SLAV-HAMLET-001/woodpile_oven",
+      "place": {
+        "on": "prop:oven",
+        "node": "fuel_spot"
+      }
+    },
+    {
+      "id": "sunk_pot",
+      "asset": "SLAV-POTTERY-001/pot_sunk_floor",
+      "place": {
+        "on": "prop:oven",
+        "node": "sunk_pot"
+      }
     }
   ],
   "card": {

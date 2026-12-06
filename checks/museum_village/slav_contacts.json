@@ -26,10 +26,14 @@
       "SLAV-FIELD-001/oats_mature",
       "SLAV-FIELD-001/rye_mature",
       "SLAV-FIELD-001/spelt_mature",
+      "SLAV-HAMLET-001/woodpile_oven",
       "SLAV-HEN-001/chick",
       "SLAV-HEN-001/cock",
       "SLAV-HEN-001/hen",
       "SLAV-HOUSE-002/house_state_frame",
+      "SLAV-OVEN-001/drying_rack",
+      "SLAV-OVEN-001/oven_fire_states",
+      "SLAV-OVEN-001/oven_stone_nw",
       "SLAV-PERSON-001/person_slav_a",
       "SLAV-PERSON-001/person_slav_b",
       "SLAV-PERSON-001/person_slav_c",
@@ -39,6 +43,7 @@
       "SLAV-PIG-001/pig_sow",
       "SLAV-PIG-001/pig_young",
       "SLAV-POTTERY-001/pot_squat_s",
+      "SLAV-POTTERY-001/pot_sunk_floor",
       "SLAV-POTTERY-002/clay_lump_set",
       "SLAV-POTTERY-002/drying_row",
       "SLAV-POTTERY-002/firing_hollow",
@@ -93,19 +98,16 @@
       "source": "C: SLAV-OVEN-001; HOUSE-001 CHECKS fitted the oven only with a 1.2 x 1.2 x 0.7 m placeholder",
       "asset": "SLAV-OVEN-001/oven_stone_nw",
       "house": "SLAV-HOUSE-001/house_297x288",
-      "status": "excluded",
-      "reason": "the `oven` craft card is not attached to a staffed homestead in v1 (hs-01 uses the corner as its hearth light only, hs-04 is pending), so no oven model is placed in the assembled scene and no v1 clip shows it",
+      "status": "measured",
+      "reason": "the corner oven is part of hs-01: its five props are in the miller's craft and the model stands in the assembled scene, so the pass measures the placement the scene uses",
       "measurement": {
-        "placement": "kneel_spot at the house's oven_corner anchor (the craft's own `place.station` rule)",
-        "floor_mm": -23.55,
-        "ceiling_mm": 11.92,
-        "wall_z_mm": 36.69,
-        "wall_x_mm": 849.38,
-        "adapter": {
-          "lift_m": 0.024,
-          "floor_after_mm": 0.45,
-          "note": "the lift that clears the pit floor; the ceiling keeps 11.92 mm and the nearer wall 36.69 mm"
-        }
+        "placement": "the craft places oven_stone_nw on the house's oven_corner anchor with offset_m [0, 0.024, 0]",
+        "floor_mm": 0.45,
+        "roof_mm": 462.41,
+        "wall_x_mm": 40.0,
+        "wall_z_mm": 38.35,
+        "without_lift_mm": -23.55,
+        "adapter": "the +24 mm lift in the craft data; without it the slabs sink 23.55 mm into the pit floor"
       }
     },
     {
@@ -154,7 +156,7 @@
       "source": "C: SLAV-IRONKIT-001 knife_convex sheath crosses the sleeve/skirt by 51 mm; the adapter is sheath_hold",
       "asset": "SLAV-IRONKIT-001/knife_convex",
       "status": "excluded",
-      "reason": "no v1 person carries the knife: no SLAV-IRONKIT-001 model is in the v1 inventory, and the imported catalogue carries no person_attachment for any SLAV body, so even a later placement needs tools/sync_assets.py to carry the studio's `person_attachment` first",
+      "reason": "no v1 craft places the knife: no SLAV-IRONKIT-001 model is in the v1 inventory, so the sheath crossing has no placement in the assembled scene. The adapter is now in the catalogue (tools/sync_assets.py carries the studio's source/adapters.json; Catalogue.attachment reads it), so the card that places the knife gets the measured transform instead of rebuilding it.",
       "measurement": {
         "before_mm": 51.03,
         "after_mm": 0.0,
