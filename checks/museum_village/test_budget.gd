@@ -79,6 +79,8 @@ func _init() -> void:
 		t.ok(mb <= max_mb, "%s: data %.2f MB within %.1f MB" % [epoch, mb, max_mb])
 		t.ok(triangles <= max_tris, "%s: %d triangles within %d" % [epoch, triangles, max_tris])
 		t.ok(mb <= global_mb and triangles <= global_tris, "%s: within the global budget too" % epoch)
+		if epoch == "eneolithic":    # SB-380: a village's `structures` count in the budget like every other model it names
+			t.ok(files.has(Catalogue.path("ENE-PALISADE-001/palisade_10m")), "eneolithic: the palisade segment of `structures` is in the budget")
 		rows.append("%-14s %7.2f MB %8d tris %7.1f ms %3d models" % [epoch, mb, triangles, elapsed, files.size()])
 	for row in rows:
 		print("budget ", row)

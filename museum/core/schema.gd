@@ -237,6 +237,31 @@ static func validate_people(people: Array, day_length_s: float, where: String) -
 			errors.append("%s: person cycle of %s s does not divide the %s s day" % [where, total, day_length_s])
 	return errors
 
+## SB-380: the village's objects that are not houses (palisade, gate, ditch, rondel, fence...). Shape, a name in both
+## languages, a class E/R/F and a position inside the disc; the model is the loader's check (the catalogue is not core).
+static func validate_structures(list: Variant, disc_radius_m: float) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not list is Array:
+		errors.append("village: structures must be a list")
+		return errors
+	for i in range(list.size()):
+		var s = list[i]
+		var where := "village structure %d" % i
+		if not s is Dictionary:
+			errors.append("%s: must be an object" % where)
+			continue
+		_need(s, ["model", "pos", "yaw_deg", "name", "class"], where, errors)
+		if s.has("pos"):
+			if not (s.pos is Array and s.pos.size() == 2 and (s.pos[0] is float or s.pos[0] is int) and (s.pos[1] is float or s.pos[1] is int)):
+				errors.append("%s: pos is [x, z]" % where)
+			elif Vector2(float(s.pos[0]), float(s.pos[1])).length() > disc_radius_m:
+				errors.append("%s: pos %s is outside the %s m disc" % [where, s.pos, disc_radius_m])
+		if s.has("name") and not (s.name is Dictionary and s.name.has("cs") and s.name.has("en")):
+			errors.append("%s: name needs cs and en" % where)
+		if s.has("class") and not str(s["class"]) in ["E", "R", "F"]:
+			errors.append("%s: class '%s' is not E, R or F" % [where, s["class"]])
+	return errors
+
 static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> PackedStringArray:
 	var errors := PackedStringArray()
 	_need(d, ["id", "schema", "disc_radius_m", "houses", "paths", "fields", "stream", "trees"], "village", errors)
@@ -250,6 +275,7 @@ static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> Pack
 		_need(p, ["pos", "orig_house_id", "note"], "abandoned platform", errors)
 		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed", "dig", "frame", "abandoned", "refuse", "levelled"]:
 			errors.append("abandoned platform: unknown state '%s'" % p.state)
+	errors.append_array(validate_structures(d.get("structures", []), float(d.disc_radius_m)))
 	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
 		errors.append("village: a memory layer needs memory_class \"F\"")
 	for b in d.get("barrows", []):

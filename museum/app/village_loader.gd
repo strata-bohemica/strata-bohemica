@@ -12,6 +12,15 @@ const Epoch = preload("res://museum/core/epoch.gd")
 const DATA := "res://museum/data/"
 const REGISTRY_PATH := DATA + "periods/index.json"
 
+## SB-380: every structure's model is in the catalogue (the schema checks the shape; the catalogue is not core).
+static func structure_errors(structures: Array) -> PackedStringArray:
+	var errors := PackedStringArray()
+	for i in range(structures.size()):
+		var ref := str(structures[i].get("model", ""))
+		if not Catalogue.has_model(ref):
+			errors.append("village structure %d: model '%s' is not in the catalogue" % [i, ref])
+	return errors
+
 static func epoch_path(epoch_id: String) -> String:
 	return DATA + "periods/%s.json" % epoch_id
 
@@ -79,6 +88,8 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		furrows = {}
 	errors.append_array(Schema.validate_village(village, float(period.day_length_s)))
 	errors.append_array(Schema.validate_terrain(terrain_data))
+	if errors.is_empty():
+		errors.append_array(structure_errors(village.get("structures", [])))
 	if not errors.is_empty():
 		return _refused(errors)
 	village["furrows"] = furrows
