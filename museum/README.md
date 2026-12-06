@@ -4,11 +4,11 @@ A digital open-air museum of Bohemian prehistory. M6: the plougher walks a real 
 Everything the scene does is a pure function of time; the view only applies it.
 
 ```
-core/    day clock, season, soundscape, weather, lighting, craft timeline, craft props, animals, travel, schedule, terrain, card, i18n, picking, schema,
+core/    day clock, season, soundscape, spatial sound, weather, lighting, craft timeline, craft props, animals, travel, schedule, terrain, card, i18n, picking, schema,
          object view   (no nodes, testable headless)
 data/    epoch registry + manifests, crafts, homesteads (per epoch), village + terrain, asset catalogue  (JSON, shared with the web page)
 assets/  catalogue: "WORK-001/person_grinding" -> path, clips, anchors
-view/    thin Godot adapters: sound, pose driver, homestead view, terrain view, village view, object stage, weather (rain, snow), light
+view/    thin Godot adapters: sound (ambient and 3D sources), pose driver, homestead view, terrain view, village view, object stage, weather (rain, snow), light
 ui/      card panel, time bar, object viewer and weather switch (they draw what core/card.gd, core/object_view.gd and the app give them)
 app/     the main scene and the loader that assembles the village
 ```
@@ -273,6 +273,38 @@ All five layers are provisional until recordings replace them (SB-022). Nobody h
   | `createBuffer` calls in 100 s (copies made at play and loop restart) | 123, 360 MB allocated | 98, 215 MB allocated |
 
   The formula behind it: a layer that has been heard costs 2 stored buffers (one per copy); one that is playing costs 2 more, plus a transient one at each restart; so two sounding layers after a whole day are 10 stored + 4 playing. Before it was 5 stored + 10 playing. Not changed by this: stereo float at 48 kHz in the browser, whatever the source (16 kHz would not help the browser buffers). Native desktop: rendering the ten loops (five layers, two copies) takes about 1.3 to 1.9 s of work, spread over about 450 frames at 3 ms per frame; in the web build 2.2 s of work in about 15 s of wall time (the wind, then the layer of the current time of day, first), against 2.6 s in 18 s for the build before (same machine, run one after the other); no console error, 6 starts of players at the beginning and about 0.9 loop restarts per second afterwards. `sound.apply` costs a few tens of microseconds per frame natively; sample mixing runs in the browser. Restart gaps were measured on the build before, from `AudioContext.currentTime`: 0 to 32 ms (0 to 53 ms in the independent review), hidden by the baked fade; this build keeps the design and was not measured again. Not measured: phone, Firefox, Safari, battery, and anything heard (the hidden tab: see below, SB-034).
+
+### Spatial sources (SB-020): stream, hearths and animals
+
+The village now has real positions for its sounds (class F, synthetic like the ambient): the brook runs along
+`stream.points`, every occupied homestead has its hearth at the house model's `hearth_spot`, and the animals stand
+where their homestead `animals` put them. `core/spatial_sound.gd` only reads those data; nothing is placed by hand.
+`view/sound_sources_view.gd` owns one `AudioStreamPlayer3D` per source on the `Sources` bus and hands the plan to the
+engine. Checked in `checks/museum_village/test_spatial_sound.gd` (placements inside the disc and beside their data,
+distance order, the player budget, night fire, deterministic calls, mono loops, cutaway).
+
+- **Placement.** Stream sources every `sources.stream.spacing_m` metres along the polyline (16 m); all keep
+  `DISC_MARGIN_M` (1.5 m) inside the village disc, so none lies off the board at the repaired stream edge (SB-014).
+  A hearth source is the same local point as the light of SB-017, so crackle and flicker start and stop together.
+  Only stationary animals are sources: the plough team follows work and remains part of the scene's one-shots.
+- **Budget N = 6.** `sources.max_players` is the number of loop sources that may have a player at once (6); the rest are
+  stopped, and animal calls share the same budget by taking the farthest loop's place. This keeps the simultaneous
+  source sample memory within the 4 MB sound budget of SB-018 on the web (six mono 3-4 s loops; the generated loops
+  themselves add nothing to the pck). Measured on a device: not yet. The value is data, so a lower-quality setting can
+  be added later without touching the view.
+- **Distance and direction.** Every player uses inverse-distance attenuation with `unit_size_m` 8 m and
+  `max_distance_m` 300 m so the overview still hears the nearest sources faintly (animals 60 m), and is positioned at its source, so a near camera hears only the near sources.
+  The pure `Spatial.attenuation` is monotonic; the checks sample it and the player properties.
+- **Fire.** The source gain is `Lighting.hearth(t) * Lighting.fire(t, phase).energy`: silent by day, embers at night,
+  fed in the evening and before work, with the same flicker and speed rules as the light (SB-017). No second flicker model.
+- **Animals.** Calls are planned from time buckets (`animals.bucket_s`, 9 s; 40 buckets in the 360 s day) with a
+  stateless hash per source and bucket, likelier by day. The same window gives the same calls, cutting it changes
+  nothing, and the plan repeats every day; scrubbing or x40 emits no burst. In cutaway the houses are open, so animal
+  calls are silenced rather than attached to a scene they do not match.
+- **Mono fallback.** Every generated loop and call is a mono `AudioStreamWAV` (22.05 kHz, 16-bit) and the players use
+  `panning_strength` 0.7, so a mono phone speaker gets the middle of the scene without phase cancellation; headphones
+  still get the direction from the 3D players. Checked in code and in the test; listening on a physical phone and
+  headphones is a manual step that this headless environment cannot do.
 
 ### Unlocking audio on the web
 

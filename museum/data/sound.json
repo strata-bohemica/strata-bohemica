@@ -1,5 +1,5 @@
 {
-  "_comment": "Sound (SB-018, SB-019). Bus offsets are dB relative to Master. Layers and one-shot kinds are mixed by core/soundscape.gd as pure functions of time. The ambient loops are rendered by script at start (core/ambient_synth.gd); an entry with source file plays that recording instead and falls back to its generator recipe, with a warning, when the file is missing. SB-040: the generator recipes are soft (no carrier above about 3 kHz, no bird chirp above 3.5 kHz); one_shots only emit events, they play no sound yet.",
+  "_comment": "Sound (SB-018, SB-019). Bus offsets are dB relative to Master. Layers and one-shot kinds are mixed by core/soundscape.gd as pure functions of time. The ambient loops are rendered by script at start (core/ambient_synth.gd); an entry with source file plays that recording instead and falls back to its generator recipe, with a warning, when the file is missing. SB-040: the generator recipes are soft (no carrier above about 3 kHz, no bird chirp above 3.5 kHz); one_shots only emit events, they play no sound yet. SB-020 places and mixes the 3D sources (stream, hearths, animals) from the same data.",
   "default_volume": 0.5,
   "buses": [
     {
@@ -83,6 +83,28 @@
         "provisional": true
       }
     ]
+  },
+  "sources": {
+    "max_players": 6,
+    "max_distance_m": 300.0,
+    "unit_size_m": 8.0,
+    "panning_strength": 0.7,
+    "stream": {
+      "spacing_m": 16.0,
+      "gain_db": -7.0,
+      "length_s": 4.0,
+      "recipe": "stream"
+    },
+    "fire": {
+      "gain_db": -4.0,
+      "length_s": 3.0,
+      "recipe": "fire"
+    },
+    "animals": {
+      "bucket_s": 9.0,
+      "range_m": 60.0,
+      "gain_db": -5.0
+    }
   },
   "one_shots": [
     {
