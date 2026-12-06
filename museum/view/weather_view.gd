@@ -5,23 +5,30 @@ extends Node3D
 ## The light of the day comes in as `base` (from the app: core/lighting.gd, SB-017) and the weather only multiplies it:
 ##   sun energy x shading.sun, ambient energy x shading.ambient, sky colour turned towards overcast grey and dimmed,
 ##   fog density from shading.fog_density (Environment.fog, exponential; the fog takes the sky colour).
-## Rain: one mesh of streaks around the camera (view/rain.gdshader), driven by the museum clock. Wind: pushes the hearth
-## smoke and leans the trees (node rotation only, the village data are untouched). Snow has no picture yet (SB-016).
+## Rain: one mesh of streaks around the camera (view/rain.gdshader), driven by the museum clock. Snow (SB-016): one
+## mesh of soft flakes (view/snow.gdshader), also driven by the clock. Wind: pushes the hearth smoke and leans the trees
+## (node rotation only, the village data are untouched).
 
 const Weather = preload("res://museum/core/weather.gd")
 const RAIN_SHADER = preload("res://museum/view/rain.gdshader")
+const SNOW_SHADER = preload("res://museum/view/snow.gdshader")
 const PREFS_PATH := "user://weather.cfg"
 ## Streaks in the rain box per quality; the box is 48 x 28 x 48 m around the camera.
 const RAIN_STREAKS := {"low": 1200, "high": 4000}
+const SNOW_FLAKES := {"low": 700, "high": 2200}
 const RAIN_BOX := Vector3(48, 28, 48)
 const FALL_SPEED := 7.0             # m/s, a typical raindrop
 const DRIFT_SPEED := 1.5            # m/s sideways, along the wind direction
+const SNOW_FALL_SPEED := 1.4        # m/s, a slow flake
+const SNOW_DRIFT_SPEED := 1.0       # m/s sideways with the wind
 const OVERCAST := Color("#8a9099")  # the sky under full cloud, before dimming
 
 var enabled := true
 var quality := "high"               # "low" or "high"
 var rain: MeshInstance3D
 var rain_material: ShaderMaterial
+var snow: MeshInstance3D
+var snow_material: ShaderMaterial
 var env: Environment
 var sun: DirectionalLight3D
 var trees: Array = []               # [{"node": Node3D, "base": Transform3D, "phase": float}]
@@ -30,6 +37,7 @@ var current: Dictionary = Weather.clear()      # the weather last applied (clear
 var day_length := 360.0
 var season := 1.0
 var _built_streaks := 0
+var _built_flakes := 0
 
 func _init() -> void:
 	var defaults := default_settings(reduced_motion_requested(), _weak_device())
@@ -102,6 +110,14 @@ func build(p_env: Environment, p_sun: DirectionalLight3D, village = null) -> voi
 	rain.custom_aabb = AABB(Vector3(-1e4, -1e4, -1e4), Vector3(2e4, 2e4, 2e4))     # the shader moves it; never cull
 	rain.visible = false
 	add_child(rain)
+	snow_material = ShaderMaterial.new()
+	snow_material.shader = SNOW_SHADER
+	snow = MeshInstance3D.new()
+	snow.material_override = snow_material
+	snow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	snow.custom_aabb = AABB(Vector3(-1e4, -1e4, -1e4), Vector3(2e4, 2e4, 2e4))
+	snow.visible = false
+	add_child(snow)
 	if village != null:
 		var i := 0
 		for tree in village.trees:
@@ -136,6 +152,7 @@ func apply(t: float, base: Dictionary, camera_pos: Vector3 = Vector3.ZERO) -> Di
 	env.fog_light_color = sky
 	env.fog_light_energy = 1.0
 	_apply_rain(t, w, camera_pos, bg.get_luminance())
+	_apply_snow(t, w, camera_pos, bg.get_luminance())
 	var push := Weather.smoke_push(w)
 	for s in smokes:
 		(s.node as CPUParticles3D).gravity = s.base + push
@@ -175,12 +192,35 @@ static func rain_drift(t: float, box: Vector3) -> Vector3:
 	var along := DRIFT_SPEED * t
 	return Vector3(fposmod(Weather.WIND_DIR.x * along, box.x), fposmod(fall, box.y), fposmod(Weather.WIND_DIR.z * along, box.z))
 
+## How far the snow has moved by time t, modulo the box: slowly down and with the wind.
+static func snow_drift(t: float, box: Vector3) -> Vector3:
+	var fall := -SNOW_FALL_SPEED * t
+	var along := SNOW_DRIFT_SPEED * t
+	return Vector3(fposmod(Weather.WIND_DIR.x * along, box.x), fposmod(fall, box.y), fposmod(Weather.WIND_DIR.z * along, box.z))
+
 ## Where a streak placed at `vertex` in the box is drawn: what view/rain.gdshader computes (RAIN_PLACE is its line;
 ## the weather check keeps the two together).
 const RAIN_PLACE := "vec3 rel = mod(VERTEX + drift - anchor + box * 0.5, box) - box * 0.5;"
 static func streak_world(vertex: Vector3, drift: Vector3, anchor: Vector3, box: Vector3) -> Vector3:
 	var p := vertex + drift - anchor + box * 0.5
 	return anchor + Vector3(fposmod(p.x, box.x), fposmod(p.y, box.y), fposmod(p.z, box.z)) - box * 0.5
+
+## The snow flakes, drawn with the same four-corner mesh as the rain (the shader makes them soft round flakes).
+func _apply_snow(t: float, w: Dictionary, camera_pos: Vector3, sky_lum: float) -> void:
+	var amount := clampf(float(w.snow), 0.0, 1.0)
+	snow.visible = amount > 0.01
+	if not snow.visible:
+		return
+	var n: int = SNOW_FLAKES[quality]
+	if n != _built_flakes:
+		snow.mesh = streak_mesh(n, RAIN_BOX)
+		_built_flakes = n
+	snow_material.set_shader_parameter("box", RAIN_BOX)
+	snow_material.set_shader_parameter("drift", snow_drift(t, RAIN_BOX))
+	snow_material.set_shader_parameter("anchor", camera_pos)
+	snow_material.set_shader_parameter("amount", amount)
+	var light := clampf(0.35 + 2.2 * sky_lum, 0.35, 1.0)
+	snow_material.set_shader_parameter("tint", Color(0.92 * light, 0.95 * light, 1.0 * light, 0.85))
 
 ## n streaks at fixed places in the box (a stateless hash, the same every build); COLOR.r is the streak's order 0..1.
 static func streak_mesh(n: int, box: Vector3) -> ArrayMesh:

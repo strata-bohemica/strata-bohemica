@@ -1,6 +1,7 @@
 {
   "id": "ploughing",
   "schema": 2,
+  "season": {"seasons": ["spring"], "class": "R", "source": "research/economy/subsistence.md, section 3.3 (spring tillage; autumn for winter crop)"},
   "name": {
     "cs": "Orba",
     "en": "Ploughing"

@@ -8,6 +8,7 @@ extends PanelContainer
 signal pause_toggled
 signal speed_chosen(speed: float)
 signal scrubbed(fraction: float)
+signal year_scrubbed(fraction: float)
 signal follow_toggled
 signal cutaway_toggled
 signal sound_toggled
@@ -22,6 +23,9 @@ var speed_buttons: Array[Button] = []
 var speed_cycle_button: Button
 var slider: HSlider
 var clock_label: Label
+var season_button: Button
+var span := "day"                   # what the slider scrubs: "day" or "year"
+var _season_label := ""
 var follow_button: Button
 var cutaway_button: Button
 var sound_button: Button
@@ -94,15 +98,32 @@ func _init() -> void:
 	slider.custom_minimum_size = Vector2(48, 44)
 	slider.drag_started.connect(func(): dragging = true)
 	slider.drag_ended.connect(func(_changed): dragging = false)
-	slider.value_changed.connect(func(v): if dragging: scrubbed.emit(v))
+	slider.value_changed.connect(func(v):
+		if dragging:
+			if span == "year":
+				year_scrubbed.emit(v)
+			else:
+				scrubbed.emit(v))
 	clock_label = Label.new()
 	clock_label.custom_minimum_size = Vector2(56, 0)
 	clock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	clock_label.theme_type_variation = &"StrongLabel"
 	clock_label.add_theme_font_size_override("font_size", 20)
+	season_button = Button.new()
+	season_button.flat = true
+	season_button.toggle_mode = true
+	season_button.focus_mode = Control.FOCUS_NONE
+	season_button.custom_minimum_size = Vector2(0, 16)
+	season_button.add_theme_font_size_override("font_size", 10)
+	season_button.pressed.connect(_toggle_span)
 	_clock_slot.custom_minimum_size = Vector2(56, 44)
-	_clock_slot.add_child(clock_label)
-	clock_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var clock_box := VBoxContainer.new()
+	clock_box.add_theme_constant_override("separation", 0)
+	clock_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_clock_slot.add_child(clock_box)
+	clock_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	clock_box.add_child(clock_label)
+	clock_box.add_child(season_button)
 	follow_button = Button.new()
 	follow_button.toggle_mode = true
 	follow_button.custom_minimum_size = Vector2(0, 44)
@@ -173,7 +194,14 @@ func _notification(what: int) -> void:
 func speed_cycle_width() -> float:
 	return maxf(NARROW_TOUCH, speed_cycle_button.get_combined_minimum_size().x)
 
+func _toggle_span() -> void:
+	span = "year" if span == "day" else "day"
+	_refresh_labels()
+
 func _refresh_labels() -> void:
+	season_button.text = _season_label
+	season_button.tooltip_text = I18n.tr_("ui.span_%s" % span, _lang)
+	season_button.set_pressed_no_signal(span == "year")
 	speed_cycle_button.text = "x%d" % int(_speed)
 	speed_cycle_button.tooltip_text = I18n.tr_("ui.speed", _lang)
 	pause_button.text = I18n.tr_("ui.play", _lang) if _paused else I18n.tr_("ui.pause", _lang)
@@ -231,9 +259,9 @@ static func _speaker_hit(x: float, y: float, muted: bool) -> bool:
 	return dx > 0.0 and absf(dy) <= dx * 1.1 and ((r >= 0.2 and r <= 0.27) or (r >= 0.37 and r <= 0.44))
 
 ## Reflect the app's state (no signals fired).
-func sync(fraction: float, paused: bool, speed: float, follow: bool, cutaway: bool, lang: String, muted := false, volume := 0.5) -> void:
+func sync(fraction: float, paused: bool, speed: float, follow: bool, cutaway: bool, lang: String, muted := false, volume := 0.5, season := "", year_phase := -1.0) -> void:
 	if not dragging:
-		slider.set_value_no_signal(fraction)
+		slider.set_value_no_signal(year_phase if span == "year" and year_phase >= 0.0 else fraction)
 	var hours := fraction * 24.0
 	clock_label.text = "%02d:%02d" % [int(hours), int(fmod(hours, 1.0) * 60.0)]
 	_paused = paused
@@ -245,6 +273,7 @@ func sync(fraction: float, paused: bool, speed: float, follow: bool, cutaway: bo
 	cutaway_button.set_pressed_no_signal(cutaway)
 	_lang = lang
 	_muted = muted
+	_season_label = season
 	_refresh_labels()
 	_refresh_sound_button()
 	volume_slider.set_value_no_signal(volume)

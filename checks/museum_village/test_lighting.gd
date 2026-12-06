@@ -6,6 +6,7 @@ extends SceneTree
 const T = preload("res://checks/museum_village/t.gd")
 const Fixture = preload("res://checks/museum_village/fixture.gd")
 const Lighting = preload("res://museum/core/lighting.gd")
+const Season = preload("res://museum/core/season.gd")
 const LightView = preload("res://museum/view/light_view.gd")
 const WeatherView = preload("res://museum/view/weather_view.gd")
 const VillageView = preload("res://museum/view/village_view.gd")
@@ -149,7 +150,7 @@ static func _level(p: Vector3, ambient: float, lights: Array) -> float:
 ## real lights: no visible light keeps shadow_enabled where none is allowed, never more shadowed than the quality allows.
 ## -> "" or what went wrong.
 func _stale_shadows(view: Node, village: Node, door_cam: Vector3, cook_root: Node3D) -> String:
-	var night_x := 0.8 * DAY
+	var night_x := 0.86 * DAY
 	var day_x := 0.5 * DAY
 	var steps := [
 		[night_x, door_cam, "high", false], [night_x, door_cam, "low", false],
@@ -210,8 +211,8 @@ func _initialize() -> void:
 		"day against night: ambient x%.1f, sky x%.0f" % [noon.ambient_energy / midnight.ambient_energy, noon.background.get_luminance() / midnight.background.get_luminance()])
 	# dawn and dusk at the same sun height: dusk warmer (sun and sky redder against blue) than dawn; both low, long shadows
 	for e in [0.04, 0.1]:
-		var fa := 0.5 - acos(e) / TAU           # morning time with elevation e
-		var fb := 0.5 + acos(e) / TAU           # evening
+		var fa := Lighting.fraction_at_elevation(e, 1.0, false)   # morning time with elevation e
+		var fb := Lighting.fraction_at_elevation(e, 1.0, true)    # evening
 		var dawn: Dictionary = Lighting.base(fa * DAY)
 		var dusk: Dictionary = Lighting.base(fb * DAY)
 		var warm := func(c: Color) -> float: return c.r - c.b
@@ -278,8 +279,8 @@ func _initialize() -> void:
 		seg[str(s.id) + ("_am" if float(s.from) < 0.5 else "_pm")] = s
 	var settle_mid := (float(seg.settle_pm.from) + float(seg.settle_pm.to)) * 0.5
 	var wake_mid := (float(seg.wake_am.from) + float(seg.wake_am.to)) * 0.5
-	t.ok(Lighting.hearth(settle_mid * DAY) > 0.9, "the hearth is fed while people settle at home (%.2f at %.3f)" % [Lighting.hearth(settle_mid * DAY), settle_mid])
-	t.ok(Lighting.hearth(wake_mid * DAY) > 0.9, "and when they wake before dawn (%.2f at %.3f)" % [Lighting.hearth(wake_mid * DAY), wake_mid])
+	t.ok(Lighting.hearth(settle_mid * DAY, DAY, 0.0) > 0.9, "the hearth is fed while people settle at home (%.2f at %.3f)" % [Lighting.hearth(settle_mid * DAY, DAY, 0.0), settle_mid])
+	t.ok(Lighting.hearth(wake_mid * DAY, DAY, 0.0) > 0.9, "and when they wake before dawn (%.2f at %.3f)" % [Lighting.hearth(wake_mid * DAY, DAY, 0.0), wake_mid])
 	t.ok(absf(Lighting.hearth(0.02 * DAY) - Lighting.HEARTH_EMBERS) < 0.02, "it smoulders through the night (%.2f)" % Lighting.hearth(0.02 * DAY))
 	t.eq(Lighting.hearth(0.5 * DAY), 0.0, "and is out of sight by day")
 	t.ok(float(seg.walk_out_am.to) <= Lighting.HEARTH_MORNING[3] + 0.01 and float(seg.walk_home_pm.from) >= Lighting.HEARTH_EVENING[0] - 0.02,
@@ -339,9 +340,9 @@ func _initialize() -> void:
 			var l: OmniLight3D = e.light
 			out.append([snappedf(l.light_energy, 1e-6), l.visible, l.shadow_enabled, l.light_color.to_html(), var_to_str(l.position)])
 		return str(out)
-	var at := func(x: float, camp: Vector3, quality: String, open := false) -> Dictionary:
-		var night := 1.0 - smoothstep(-0.15, 0.3, Lighting.elevation(x))
-		village.apply(x, night, open)
+	var at := func(x: float, camp: Vector3, quality: String, open := false, season := -1.0) -> Dictionary:
+		var night := 1.0 - smoothstep(-0.15, 0.3, Lighting.elevation(x, DAY, season))
+		village.apply(x, night, open, 1.0 if season < 0.0 else season)
 		return lv.apply(camp, open, quality, night)
 	var counts_ok := true
 	var shadow_ok := true
@@ -363,15 +364,15 @@ func _initialize() -> void:
 	t.ok(shadow_ok, "and at most %d / %d of them cast shadows %s" % [Lighting.QUALITY.low.shadows, Lighting.QUALITY.high.shadows, worst])
 	at.call(0.5 * DAY, door_cam, "high")
 	t.eq(lv.shadow_count(), 0, "by day no fire casts a shadow (the sun's are what is seen)")
-	at.call(0.8 * DAY, door_cam, "high")
+	at.call(0.86 * DAY, door_cam, "high")
 	t.eq(lv.shadow_count(), 1, "at night the nearest fire, near the camera, casts its shadow (higher quality)")
 	var shadowed_kind: String = lv.entries[lv._shadow[0]].kind
 	t.ok(shadowed_kind == "hearth" and lv.entries[lv._shadow[0]].view == village.homesteads[COOK].view, "it is the hearth of the house in front of the camera (%s)" % shadowed_kind)
-	at.call(0.8 * DAY, door_cam, "low")
+	at.call(0.86 * DAY, door_cam, "low")
 	t.ok(lv.shadow_count() == 0 and lv.live_count() <= Lighting.QUALITY.low.live, "lower quality: no fire shadows, %d lights" % lv.live_count())
 	var hearth_off := not (village.homesteads[COOK].view.hearth as OmniLight3D).visible
 	t.ok(hearth_off, "lower quality: the hearth inside stays off (no shadow to hold it); the doorway glow stands for it")
-	at.call(0.8 * DAY, door_cam, "low", true)
+	at.call(0.86 * DAY, door_cam, "low", true)
 	t.ok((village.homesteads[COOK].view.hearth as OmniLight3D).visible, "cut away, the hearth lights the room")
 	# switching back down (quality, night to day): no light left on keeps a shadow it no longer has (the node itself)
 	var stale := _stale_shadows(lv, village, door_cam, cook_root)
@@ -457,7 +458,7 @@ func _initialize() -> void:
 		app.weather.set_enabled(false)
 		app.t = x
 		app._refresh(0.0)
-		var bl: Dictionary = Lighting.base(x)
+		var bl: Dictionary = Lighting.base(x, DAY, Season.value(x, DAY))
 		t.ok(is_equal_approx(app.sun.light_energy, bl.sun_energy) and app.sun.light_color.is_equal_approx(bl.sun_color) and app.env.background_color.is_equal_approx(bl.background)
 			and is_equal_approx(app.sun.rotation_degrees.x, bl.sun_pitch_deg), "t=%.0f: the app shows the light of the day (weather off)" % x)
 		t.eq(app.sun.visible, bl.sun_energy > 1e-3, "t=%.0f: the sun is switched off below the horizon, on above it" % x)
@@ -465,8 +466,9 @@ func _initialize() -> void:
 	app.weather.set_enabled(true)
 	app.t = RAINY
 	app._refresh(0.0)
-	var base_r: Dictionary = Lighting.base(RAINY)
-	var sh: Dictionary = Weather.shading(Weather.weather(RAINY))
+	var season_r := Season.value(RAINY, DAY)
+	var base_r: Dictionary = Lighting.base(RAINY, DAY, season_r)
+	var sh: Dictionary = Weather.shading(Weather.weather(RAINY, season_r))
 	t.ok(is_equal_approx(app.sun.light_energy, float(base_r.sun_energy) * float(sh.sun)) and app.sun.light_energy < float(base_r.sun_energy),
 		"cloud multiplies the new sun (%.3f = %.3f x %.3f)" % [app.sun.light_energy, base_r.sun_energy, sh.sun])
 	t.ok(is_equal_approx(app.env.ambient_light_energy, float(base_r.ambient_energy) * float(sh.ambient)) and app.env.ambient_light_color.is_equal_approx(base_r.ambient_color),
