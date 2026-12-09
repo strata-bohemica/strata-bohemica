@@ -395,13 +395,12 @@ func _show_detail() -> void:
 	object_stage.apply(ObjectView.framing(detail, detail_state.view, object_stage.anchors()))
 	object_viewer.show_page(ObjectView.page(detail, detail_state, lang, world.occupied[selected].craft.card.sources))
 
-## What the epoch switch needs of a registry: id, label and whether the epoch is still a draft (SB-364). Only the labels are
-## read here; an epoch's world is loaded when it is chosen.
+## Read the selector's display data. An epoch's world is loaded when it is chosen.
 static func dock_epochs(registry: Dictionary) -> Array:
 	var epochs: Array = []
 	for e in Epoch.sorted_entries(Loader.epoch_entries(registry).filter(func(e): return e.year != null)):
 		if e.label is Dictionary:
-			epochs.append({"id": e.id, "label": e.label, "draft": e.draft})
+			epochs.append({"id": e.id, "label": e.label, "menu_name": e.menu_name, "draft": e.draft})
 	return epochs
 
 # ---- epochs (SB-073): the choice, and the transition scene between two of them ------------------------------------
@@ -567,14 +566,20 @@ func _refresh(delta: float) -> void:
 	sun.visible = sun.light_energy > 1e-3        # below the horizon: no light, and no shadow map to draw
 	light.apply(camera.position, cutaway, weather.quality, 1.0 - daylight)
 	sound_sources.apply(t, camera.position, 1.0 - daylight, cutaway, paused, speed)
-	# keep the subject in the free part of the screen while the card covers the right side
+	# Keep the subject in the free part of the screen when the card opens.
 	_card_shift = lerpf(_card_shift, 1.0 if card_panel.visible else 0.0, k)
-	var aspect: float = get_viewport().get_visible_rect().size.aspect()
+	var viewport_size := get_viewport().get_visible_rect().size
+	var aspect := viewport_size.aspect()
 	var span := 2.0 * cam_dist * tan(deg_to_rad(camera.fov * 0.5))     # world size of the kept dimension at the target
 	var view_w := span if narrow else span * aspect
 	var view_h := span / aspect if narrow else span
 	camera.h_offset = 0.0 if narrow else _card_shift * 0.17 * view_w
-	camera.v_offset = -_card_shift * 0.2 * view_h if narrow else 0.0
+	camera.v_offset = 0.0
+	if narrow and _card_shift > 0.0:
+		var sheet_top: float = card_panel.get_global_rect().position.y
+		var header_bottom: float = observer.identity.get_global_rect().end.y
+		var clear_middle := (minf(header_bottom, sheet_top) + sheet_top) * 0.5
+		camera.v_offset = _card_shift * minf(0.0, clear_middle / viewport_size.y - 0.5) * view_h
 	_update_card(false)
 	var line := ""
 	if selected != 0:

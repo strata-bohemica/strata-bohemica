@@ -10,7 +10,7 @@ const App = preload("res://museum/app/museum_village.gd")
 ## epoch id -> [houses in the village, of them staffed]; a new T0 epoch adds its row here.
 const EXPECTED := {
 	"eneolithic": [9, 0],
-	"early_bronze": [5, 0],
+	"early_bronze": [5, 1],
 	"la_tene": [3, 0],
 	"hillfort_age": [5, 0],
 	"roman_period": [3, 0],
@@ -62,6 +62,7 @@ func _initialize() -> void:
 	t.eq(listed.size(), reg.epochs.size(), "every registered epoch has a manifest label")
 	await _start_ignores_saved_choice(t)
 	await _app_runs_in_drafts(t, drafts)
+	await _early_bronze_grinding(t)
 	quit(t.finish("draft_epochs"))
 
 func _added_buildings_stand_level(t) -> void:
@@ -126,5 +127,57 @@ func _app_runs_in_drafts(t, drafts: Array) -> void:
 		t.ok(app.epoch_dock.buttons.has(str(id)) and app.epoch_dock.buttons[str(id)].button_pressed, "%s: a frame runs to its end (the switch shows it as current)" % id)
 		app.scrub(0.75)
 		t.ok(absf(app.DayClock.new(float(app.period.day_length_s)).fraction(app.t) - 0.75) < 1e-6, "%s: scrubbing the day works without a staffed house" % id)
+	app.queue_free()
+	await process_frame
+
+func _early_bronze_grinding(t) -> void:
+	var app = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
+	root.add_child(app)
+	await process_frame
+	app.set_process(false)
+	var initial: String = app.epoch_id
+	app.switch_epoch("early_bronze", 0.0)
+	app._apply_transition(1.0)
+	t.ok(app.epoch_dock.buttons["early_bronze"].text.contains("Starší doba bronzová"), "the Czech selector names Early Bronze")
+	t.eq(app.focus_ids, [1], "the 21 m longhouse is the sole staffed household")
+	app.scrub(0.40)
+	var worker: Dictionary = app.world.occupied[1].schedule.state_at(app.t)
+	t.eq(worker.phase, "work", "the grinder is at work in the morning")
+	t.eq(worker.clip, "grind", "the worker plays the grinding cycle")
+	app.select(1)
+	t.ok(app.card_panel.plain_text().contains("Mletí obilí"), "the occupied house opens the Czech grinding card")
+	app.toggle_language()
+	t.ok(app.card_panel.plain_text().contains("Grinding grain"), "the same card opens in English")
+	t.ok(app.epoch_dock.buttons["early_bronze"].text.contains("Early Bronze Age"), "the English selector names Early Bronze")
+	var previous_size := root.size
+	root.size = Vector2i(440, 760)
+	await process_frame
+	app._refresh(0.0)
+	var station_on_screen: Vector2 = app.camera.unproject_position(app.village.workplace_world(1))
+	var card_top: float = app.card_panel.get_global_rect().position.y
+	t.ok(station_on_screen.y < card_top - 24.0, "the narrow card leaves the quern visible above the sheet")
+	root.size = previous_size
+	await process_frame
+	for id in range(2, 6):
+		app.select(id)
+		t.ok(app.card_panel.plain_text().contains("Not occupied yet"), "house %d still opens its pending explanation" % id)
+	app.switch_epoch(initial, 0.0)
+	app._apply_transition(1.0)
+	t.eq(app.epoch_id, initial, "the selector can leave Early Bronze")
+	app.switch_epoch("early_bronze", 0.0)
+	app._apply_transition(1.0)
+	t.eq(app.selected, 0, "returning opens the overview")
+	var work: Vector3 = app.village.workplace_world(1)
+	t.ok(absf(work.y - app.village.terrain.height_at(work.x, work.z)) <= 0.03, "the grinding station is seated on its yard")
+	# Full roof bounds, including the east porch, from the house assets.
+	var bounds := [Vector3(-11.31, 12.05, 4.31), Vector3(-8.81, 9.55, 4.11),
+		Vector3(-8.81, 9.55, 4.11), Vector3(-4.45, 4.45, 3.19), Vector3(-4.45, 4.45, 3.19)]
+	for house in app.world.village.houses:
+		var id := int(house.id)
+		var roof: Vector3 = bounds[id - 1]
+		for x in [roof.x, roof.y]:
+			for z in [-roof.z, roof.z]:
+				var elevation: float = app.village.terrain.height_at(house.pos[0] + x, house.pos[1] + z)
+				t.ok(absf(elevation - float(house.y)) <= 0.03, "house %d: the platform extends to its full roof footprint" % id)
 	app.queue_free()
 	await process_frame

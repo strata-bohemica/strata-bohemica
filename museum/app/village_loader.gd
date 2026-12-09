@@ -43,7 +43,7 @@ static func registry() -> Dictionary:
 	var d = Schema.load_json(REGISTRY_PATH)
 	return d if d is Dictionary else {}
 
-## The epochs of the registry as {id, year (null if the manifest has none), label, draft}, in registry order; `Epoch.sorted_entries`
+## The epochs of the registry as {id, year (null if the manifest has none), label, menu_name, draft}, in registry order; `Epoch.sorted_entries`
 ## orders them (SB-358). An epoch whose manifest cannot be read has no label and no year.
 static func epoch_entries(reg: Dictionary = {}) -> Array:
 	if reg.is_empty():
@@ -53,7 +53,7 @@ static func epoch_entries(reg: Dictionary = {}) -> Array:
 	for id in reg.get("epochs", []):
 		var manifest = Schema.load_json(epoch_path(str(id)))
 		var m: Dictionary = manifest if manifest is Dictionary else {}
-		out.append({"id": str(id), "year": m.get("year"), "label": m.get("label"), "draft": drafts.has(str(id))})
+		out.append({"id": str(id), "year": m.get("year"), "label": m.get("label"), "menu_name": m.get("menu_name"), "draft": drafts.has(str(id))})
 	return out
 
 ## The result when an epoch cannot be loaded at all: its errors and nothing to build a scene from.

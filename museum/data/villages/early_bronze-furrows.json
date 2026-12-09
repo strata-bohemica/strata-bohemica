@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "evidence": "R",
+  "source": "Jiráň (ed.) 2008, Archeologie pravěkých Čech 5, p. 72 (cultivation); Kováčik, Pavelka and Hořínková 2022, Archeologické rozhledy 74(2), pp. 155–179 (experimental furrow dimensions, later analogy).",
+  "note": "R: Cultivation and the approximate appearance of tilled ground. F: Field outline, location and individual marks.",
+  "source_ranges": {
+    "depth_m": [
+      0.08,
+      0.12
+    ],
+    "width_m": [
+      0.04,
+      0.06
+    ],
+    "spacing_m": [
+      0.18,
+      0.35
+    ]
+  },
+  "irregularity": "F: Irregular spacing, depth, width and interruptions use the museum furrow model.",
+  "deep_patch": {
+    "depth_m": [
+      0.12,
+      0.18
+    ],
+    "width_max_m": 0.08,
+    "max_share": 0.02,
+    "length_m": [
+      0.3,
+      1.0
+    ]
+  },
+  "gap_clamp_m": [
+    0.187,
+    0.35
+  ],
+  "heading_tan_max": 0.28,
+  "fields": [
+    {
+      "dir": [
+        1,
+        0
+      ],
+      "seed": 37000,
+      "spacing_m": 0.259,
+      "depth_m": 0.1005,
+      "width_m": 0.05013,
+      "wet": 0.95,
+      "rho": 0.739,
+      "wander_lambda_m": 13.4,
+      "arc": 0.0112,
+      "turn_deg": 5.63,
+      "turn_len_m": 3.76,
+      "lambda_m": 8.66,
+      "u_share": 0.48,
+      "patch_p": 0.143,
+      "interrupt_per_10m": 0.86,
+      "interrupt_gap_m": 0.59,
+      "clods": {
+        "cover": 0.022,
+        "size_m": 0.196
+      }
+    }
+  ]
+}
