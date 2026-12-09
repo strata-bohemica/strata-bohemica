@@ -48,6 +48,7 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	if village.get("landscape") == "terrace":
 		_shared_ground = preload("res://museum/view/shared_landscape.gd").new()
 		_shared_ground.terrain = terrain
+		_shared_ground.brook_banks = village.stream.banks
 		add_child(_shared_ground)
 		if village.has("millrace"):
 			_shared_ground.add_millrace(village.millrace)
@@ -321,3 +322,7 @@ func _mesh(verts: PackedVector3Array, norms: PackedVector3Array, cols: PackedCol
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
+
+func set_collision_active(active: bool) -> void:
+	if _shared_ground != null:
+		_shared_ground.surface.collision_layer = 1 if active else 0

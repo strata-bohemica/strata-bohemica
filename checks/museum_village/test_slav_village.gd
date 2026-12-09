@@ -20,7 +20,7 @@ const TREE_KINDS := ["oak_summer", "tree_pine_mature", "tree_birch_mature", "tre
 func _init() -> void:
 	var t := T.new()
 	var period = Schema.load_json(PERIOD)
-	var v = Schema.load_json(VILLAGE)
+	var v = preload("res://museum/app/village_loader.gd").load_all("early_slavic").village
 	var td = Schema.load_json(BASE_TERRAIN)
 	td["cuts"] = v.cuts
 	var base_td = Schema.load_json(BASE_TERRAIN)

@@ -6,6 +6,7 @@ const BASE := "res://museum/data/landscape/terrace.json"
 const BROOK := "res://museum/data/landscape/brook.json"
 
 var terrain
+var brook_banks: Array = []
 var ground_material: StandardMaterial3D
 var surface: StaticBody3D
 
@@ -43,7 +44,9 @@ func _build_surface() -> void:
 	surface.add_child(collision)
 	points.clear()
 	indices.clear()
-	for p in Schema.load_json(BROOK):
+	if brook_banks.is_empty():
+		brook_banks = Schema.load_json(BROOK)
+	for p in brook_banks:
 		var i := points.size()
 		points.append(Vector3(p[0], p[1], p[2]))
 		if i >= 3 and i % 2 == 1:

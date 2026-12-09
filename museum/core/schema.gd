@@ -283,6 +283,11 @@ static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> Pack
 		_need(p, ["pos", "orig_house_id", "note"], "abandoned platform", errors)
 		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed", "dig", "frame", "abandoned", "refuse", "levelled"]:
 			errors.append("abandoned platform: unknown state '%s'" % p.state)
+	for platform in d.get("platforms", []):
+		if not platform is Dictionary or not platform.get("bounds") is Array or platform.bounds.size() != 4 or not platform.has("level_m"):
+			errors.append("village: a platform needs four bounds and a level")
+		elif platform.bounds[0] >= platform.bounds[2] or platform.bounds[1] >= platform.bounds[3]:
+			errors.append("village: inverted platform bounds")
 	errors.append_array(validate_structures(d.get("structures", []), float(d.disc_radius_m)))
 	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
 		errors.append("village: a memory layer needs memory_class \"F\"")
