@@ -54,6 +54,17 @@ func _visit_all(t) -> void:
 	root.add_child(app)
 	await process_frame
 	app.set_process(false)
+	var woodland = app.village.terrain_view._shared_ground
+	t.eq(woodland.crowns.size(), 3, "the three imported leaf surfaces receive seasonal materials")
+	if woodland.crowns.size() == 3:
+		woodland.set_canopy_season("autumn", 0.0)
+		var autumn: Color = woodland.crowns[0].get_shader_parameter("leaf_color")
+		woodland.set_canopy_season("winter", 0.75)
+		t.ok(autumn != woodland.crowns[0].get_shader_parameter("leaf_color"), "winter changes the canopy palette")
+		t.eq(woodland.crowns[0].get_shader_parameter("snow_cover"), 0.75, "seasonal snow reaches the crowns")
+		app.weather.enabled = false
+		app._refresh(0)
+		t.eq(woodland.crowns[0].get_shader_parameter("wind"), 0.0, "disabling weather stills the canopy")
 	var start: String = app.epoch_id
 	var ids: Array = preload("res://museum/app/village_loader.gd").registry().epochs.duplicate()
 	ids.erase(start)

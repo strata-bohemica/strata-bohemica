@@ -98,6 +98,8 @@ func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> vo
 	snow = snow_step
 	if _shared_ground != null:
 		_shared_ground.set_ground_color(Season.grass_color(season_id).lerp(Color("#eef3f8"), snow))
+	if _shared_ground != null and _shared_ground.has_method("set_canopy_season"):
+		_shared_ground.set_canopy_season(season_id, snow)
 	if _ground_inst != null:
 		_ground_inst.mesh = _ground_mesh(year_phase, snow)
 	for k in range(_furrow_insts.size()):
@@ -339,3 +341,7 @@ func _mesh(verts: PackedVector3Array, norms: PackedVector3Array, cols: PackedCol
 func set_collision_active(active: bool) -> void:
 	if _shared_ground != null:
 		_shared_ground.surface.collision_layer = 1 if active else 0
+
+func set_canopy_wind(t: float, strength: float, direction: Vector2) -> void:
+	if _shared_ground != null and _shared_ground.has_method("set_canopy_wind"):
+		_shared_ground.set_canopy_wind(t, strength, direction)

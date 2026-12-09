@@ -581,7 +581,9 @@ func _refresh(delta: float) -> void:
 	night_sky.global_position = camera.global_position
 	night_sky.apply(1.0 - daylight)
 	weather.season = season_value
-	weather.apply(t, base_light, camera.position)
+	var conditions: Dictionary = weather.apply(t, base_light, camera.position)
+	var wind := float(conditions.wind) if weather.quality == "high" else 0.0
+	village.terrain_view.set_canopy_wind(t, wind, Vector2(Weather.WIND_DIR.x, Weather.WIND_DIR.z))
 	sun.visible = sun.light_energy > 1e-3        # below the horizon: no light, and no shadow map to draw
 	light.apply(camera.position, cutaway, weather.quality, 1.0 - daylight)
 	sound_sources.apply(t, camera.position, 1.0 - daylight, cutaway, paused, speed)
