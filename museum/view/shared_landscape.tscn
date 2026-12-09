@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://museum/view/shared_landscape.gd" id="1"]
+
+[node name="SharedLandscape" type="Node3D"]
+script = ExtResource("1")
+
+[node name="SurveyCamera" type="Camera3D" parent="."]
+position = Vector3(0, 170, 265)
+rotation = Vector3(-0.541, 0, 0)
+projection = 1
+size = 270.0
+far = 800.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.95, -0.5, 0)
+light_energy = 1.15
