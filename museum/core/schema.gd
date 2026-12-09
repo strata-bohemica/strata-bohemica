@@ -262,6 +262,8 @@ static func validate_structures(list: Variant, disc_radius_m: float) -> PackedSt
 			errors.append("%s: yaw_deg must be a number" % where)
 		if s.has("scale") and not ((s.scale is float or s.scale is int) and float(s.scale) > 0.0):
 			errors.append("%s: scale must be a positive number" % where)
+		if s.has("open_gate") and not (s.open_gate is bool and s.get("model") == "ENE-PALISADE-001/gate_corridor_12m"):
+			errors.append("%s: open_gate is a boolean for the corridor gate" % where)
 		if s.has("name") and not (s.name is Dictionary and s.name.has("cs") and s.name.has("en")):
 			errors.append("%s: name needs cs and en" % where)
 		if s.has("class") and not str(s["class"]) in ["E", "R", "F"]:
