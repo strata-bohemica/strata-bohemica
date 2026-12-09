@@ -69,3 +69,19 @@ func _mesh(points: PackedVector3Array, indices: PackedInt32Array, color: Color) 
 
 func set_ground_color(color: Color) -> void:
 	ground_material.albedo_color = color
+
+func add_millrace(course: Dictionary) -> void:
+	var points := PackedVector3Array()
+	var indices := PackedInt32Array()
+	var route: Array = course.points
+	for i in route.size():
+		var p := Vector3(route[i][0],route[i][1],route[i][2])
+		var prev: Array = route[maxi(0,i-1)]
+		var next: Array = route[mini(route.size()-1,i+1)]
+		var side := Vector3(next[2]-prev[2],0,prev[0]-next[0]).normalized() * float(course.width_m) * 0.5
+		points.append(p+side)
+		points.append(p-side)
+		if i > 0:
+			var a := 2*i-2
+			indices.append_array(PackedInt32Array([a,a+3,a+1,a,a+2,a+3]))
+	_mesh(points,indices,Color("#668e9a"))

@@ -49,6 +49,8 @@ func build(p_terrain, p_village: Dictionary) -> void:
 		_shared_ground = preload("res://museum/view/shared_landscape.gd").new()
 		_shared_ground.terrain = terrain
 		add_child(_shared_ground)
+		if village.has("millrace"):
+			_shared_ground.add_millrace(village.millrace)
 	else:
 		_ground_inst = _add_surface(_ground_mesh(year_phase, snow), true)
 		_add_surface(_skirt_mesh(), false)

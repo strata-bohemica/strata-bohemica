@@ -1,40 +1,40 @@
 {
   "id": "high_medieval",
   "schema": 1,
-  "disc_radius_m": 70.0,
-  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared Březnice terrain, with no claim of settlement at a specific site. Two rows of four parcels around a 90 x 24 m common; a pond, millrace and hollow way are cut into the MED terrain (SB-177). Memory layer: prehistoric barrows, a rampart remnant, an old hollow way and field balks (R), shown as surviving landscape marks. Vegetation uses selected MED-WOODLAND pollards, coppice and stumps, plus LT-HAY-001 meadow tiles (R).",
+  "disc_radius_m": 192,
+  "note": "F: hypothetical composed High Medieval colonisation village (F) on the shared terrace, with no claim of settlement at a specific site. Two rows of four parcels around a 140 x 24 m common; a pond, millrace and hollow way are cut into the MED terrain (SB-177). Memory layer: prehistoric barrows, a rampart remnant, an old hollow way and field balks (R), shown as surviving landscape marks. Vegetation uses selected MED-WOODLAND pollards, coppice and stumps, plus LT-HAY-001 meadow tiles (R).",
   "layout": {
     "extent_m": [
-      90.0,
-      80.0
+      140,
+      80
     ],
-    "area_m2": 7200.0,
+    "area_m2": 11200,
     "common_m": [
-      90.0,
-      24.0
+      140,
+      24
     ],
     "parcel_m": [
-      22.5,
-      28.0
+      35,
+      28
     ],
-    "max_corner_radius_m": 66.4,
+    "max_corner_radius_m": 102.83,
     "class": "R",
-    "note": "R: the built rectangle is reduced from the plan's 100 x 90 m to 90 x 80 m so it fits the 70 m disc without touching epoch 1; class (R)."
+    "note": "R: Four 35 m plots per frontage, with a central common (R)."
   },
   "common": {
     "pos": [
       8.0,
-      0.0
+      -27.0
     ],
-    "length_m": 90.0,
+    "length_m": 140,
     "width_m": 24.0,
     "class": "R",
-    "note": "R: regular common 90 x 24 m (class R); Horní Lhotka is 155 x 33 m (E) and Berounsko 140 x 160 m (E comparator)."
+    "note": "R: Two frontages of four 35 m parcels bound the common (R)."
   },
   "pond": {
     "pos": [
       8.0,
-      0.0
+      -27.0
     ],
     "radius_m": 8.0,
     "class": "R",
@@ -46,10 +46,10 @@
       "cluster": "north",
       "label": "Usedlost 1",
       "pos": [
-        -25.75,
-        -26.0
+        -44.5,
+        -53.0
       ],
-      "y": 11.27,
+      "y": 13.41,
       "yaw_deg": 0.0,
       "door": "S",
       "row": "north"
@@ -59,10 +59,10 @@
       "cluster": "north",
       "label": "Usedlost 2",
       "pos": [
-        -3.25,
-        -26.0
+        -9.5,
+        -53.0
       ],
-      "y": 13.25,
+      "y": 13.21,
       "yaw_deg": 0.0,
       "door": "S",
       "row": "north"
@@ -72,10 +72,10 @@
       "cluster": "north",
       "label": "Usedlost 3",
       "pos": [
-        19.25,
-        -26.0
+        25.5,
+        -53.0
       ],
-      "y": 15.21,
+      "y": 13.1,
       "yaw_deg": 0.0,
       "door": "S",
       "row": "north"
@@ -85,10 +85,10 @@
       "cluster": "north",
       "label": "Usedlost 4",
       "pos": [
-        41.75,
-        -26.0
+        60.5,
+        -53.0
       ],
-      "y": 14.23,
+      "y": 12.79,
       "yaw_deg": 0.0,
       "door": "S",
       "row": "north"
@@ -98,10 +98,10 @@
       "cluster": "south",
       "label": "Usedlost 5",
       "pos": [
-        -25.75,
-        26.0
+        -44.5,
+        -1.0
       ],
-      "y": 7.77,
+      "y": 13.41,
       "yaw_deg": 180.0,
       "door": "N",
       "row": "south"
@@ -111,10 +111,10 @@
       "cluster": "south",
       "label": "Usedlost 6",
       "pos": [
-        -3.25,
-        26.0
+        -9.5,
+        -1.0
       ],
-      "y": 10.39,
+      "y": 13.21,
       "yaw_deg": 180.0,
       "door": "N",
       "row": "south"
@@ -124,10 +124,10 @@
       "cluster": "south",
       "label": "Usedlost 7",
       "pos": [
-        19.25,
-        26.0
+        25.5,
+        -1.0
       ],
-      "y": 11.01,
+      "y": 12.99,
       "yaw_deg": 180.0,
       "door": "N",
       "row": "south"
@@ -137,10 +137,10 @@
       "cluster": "south",
       "label": "Usedlost 8",
       "pos": [
-        41.75,
-        26.0
+        60.5,
+        -1.0
       ],
-      "y": 10.55,
+      "y": 12.45,
       "yaw_deg": 180.0,
       "door": "N",
       "row": "south"
@@ -151,24 +151,24 @@
       "id": 1,
       "house_id": 1,
       "row": "north",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
-          -37.0,
-          -40.0
+          -62.0,
+          -67.0
         ],
         [
-          -14.5,
-          -40.0
+          -27.0,
+          -67.0
         ],
         [
-          -14.5,
-          -12.0
+          -27.0,
+          -39.0
         ],
         [
-          -37.0,
-          -12.0
+          -62.0,
+          -39.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -177,24 +177,24 @@
       "id": 2,
       "house_id": 2,
       "row": "north",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
-          -14.5,
-          -40.0
+          -27.0,
+          -67.0
         ],
         [
           8.0,
-          -40.0
+          -67.0
         ],
         [
           8.0,
-          -12.0
+          -39.0
         ],
         [
-          -14.5,
-          -12.0
+          -27.0,
+          -39.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -203,24 +203,24 @@
       "id": 3,
       "house_id": 3,
       "row": "north",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
           8.0,
-          -40.0
+          -67.0
         ],
         [
-          30.5,
-          -40.0
+          43.0,
+          -67.0
         ],
         [
-          30.5,
-          -12.0
+          43.0,
+          -39.0
         ],
         [
           8.0,
-          -12.0
+          -39.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -229,24 +229,24 @@
       "id": 4,
       "house_id": 4,
       "row": "north",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
-          30.5,
-          -40.0
+          43.0,
+          -67.0
         ],
         [
-          53.0,
-          -40.0
+          78.0,
+          -67.0
         ],
         [
-          53.0,
-          -12.0
+          78.0,
+          -39.0
         ],
         [
-          30.5,
-          -12.0
+          43.0,
+          -39.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -255,24 +255,24 @@
       "id": 5,
       "house_id": 5,
       "row": "south",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
-          -37.0,
-          12.0
+          -62.0,
+          -15.0
         ],
         [
-          -14.5,
-          12.0
+          -27.0,
+          -15.0
         ],
         [
-          -14.5,
-          40.0
+          -27.0,
+          13.0
         ],
         [
-          -37.0,
-          40.0
+          -62.0,
+          13.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -281,24 +281,24 @@
       "id": 6,
       "house_id": 6,
       "row": "south",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
-          -14.5,
-          12.0
+          -27.0,
+          -15.0
         ],
         [
           8.0,
-          12.0
+          -15.0
         ],
         [
           8.0,
-          40.0
+          13.0
         ],
         [
-          -14.5,
-          40.0
+          -27.0,
+          13.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -307,24 +307,24 @@
       "id": 7,
       "house_id": 7,
       "row": "south",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
           8.0,
-          12.0
+          -15.0
         ],
         [
-          30.5,
-          12.0
+          43.0,
+          -15.0
         ],
         [
-          30.5,
-          40.0
+          43.0,
+          13.0
         ],
         [
           8.0,
-          40.0
+          13.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -333,24 +333,24 @@
       "id": 8,
       "house_id": 8,
       "row": "south",
-      "width_m": 22.5,
+      "width_m": 35,
       "depth_m": 28.0,
       "corners": [
         [
-          30.5,
-          12.0
+          43.0,
+          -15.0
         ],
         [
-          53.0,
-          12.0
+          78.0,
+          -15.0
         ],
         [
-          53.0,
-          40.0
+          78.0,
+          13.0
         ],
         [
-          30.5,
-          40.0
+          43.0,
+          13.0
         ]
       ],
       "note": "R: parcel with house, front yard and a back strip (záhumenice); class (R)."
@@ -362,20 +362,20 @@
       "class": "R",
       "points": [
         [
-          -35.0,
-          -10.0
+          -58.89,
+          -37.0
         ],
         [
-          -12.0,
-          -10.0
+          -23.11,
+          -37.0
         ],
         [
-          28.0,
-          -10.0
+          39.11,
+          -37.0
         ],
         [
-          51.0,
-          -10.0
+          74.89,
+          -37.0
         ]
       ]
     },
@@ -384,20 +384,20 @@
       "class": "R",
       "points": [
         [
-          -35.0,
-          10.0
+          -58.89,
+          -17.0
         ],
         [
-          -12.0,
-          10.0
+          -23.11,
+          -17.0
         ],
         [
-          28.0,
-          10.0
+          39.11,
+          -17.0
         ],
         [
-          51.0,
-          10.0
+          74.89,
+          -17.0
         ]
       ]
     },
@@ -406,20 +406,20 @@
       "class": "F",
       "points": [
         [
-          58.0,
-          32.0
+          83.0,
+          5.0
         ],
         [
-          56.0,
-          22.0
+          81.0,
+          -5.0
         ],
         [
-          52.0,
-          14.0
+          76.44,
+          -13.0
         ],
         [
-          51.0,
-          10.0
+          74.89,
+          -17.0
         ]
       ]
     },
@@ -428,16 +428,54 @@
       "class": "R",
       "points": [
         [
-          51.0,
-          -10.0
+          74.89,
+          -37.0
         ],
         [
-          55.0,
-          0.0
+          80.0,
+          -27.0
         ],
         [
-          51.0,
-          10.0
+          74.89,
+          -17.0
+        ]
+      ]
+    },
+    {
+      "kind": "mill_access",
+      "class": "F",
+      "points": [
+        [
+          70,
+          -17
+        ],
+        [
+          96,
+          2
+        ],
+        [
+          96,
+          56
+        ],
+        [
+          104,
+          70
+        ],
+        [
+          104,
+          87
+        ],
+        [
+          64,
+          87
+        ],
+        [
+          0,
+          78
+        ],
+        [
+          -44,
+          60
         ]
       ]
     }
@@ -445,156 +483,160 @@
   "fields": [
     [
       [
-        -37.0,
-        -40.0
+        -62.0,
+        -67.0
       ],
       [
-        53.0,
-        -40.0
+        78.0,
+        -67.0
       ],
       [
-        53.0,
-        -34.0
+        78.0,
+        -61.0
       ],
       [
-        -37.0,
-        -34.0
+        -62.0,
+        -61.0
       ]
     ],
     [
       [
-        -37.0,
-        34.0
+        -62.0,
+        7.0
       ],
       [
-        53.0,
-        34.0
+        78.0,
+        7.0
       ],
       [
-        53.0,
-        40.0
+        78.0,
+        13.0
       ],
       [
-        -37.0,
-        40.0
+        -62.0,
+        13.0
       ]
     ],
     [
       [
-        53.0,
-        -10.0
+        78.0,
+        -37.0
       ],
       [
-        64.0,
-        -10.0
+        89.0,
+        -37.0
       ],
       [
-        64.0,
-        10.0
+        89.0,
+        -17.0
       ],
       [
-        53.0,
-        10.0
+        78.0,
+        -17.0
       ]
     ]
   ],
   "stream": {
     "points": [
       [
-        -52.09,
-        43.71
+        -192.0,
+        57.488
       ],
       [
-        -52.68,
-        40.0
+        -176.0,
+        54.436
       ],
       [
-        -53.82,
-        36.0
+        -160.0,
+        50.269
       ],
       [
-        -55.21,
-        32.0
+        -144.0,
+        44.634
       ],
       [
-        -56.39,
-        28.0
+        -128.0,
+        37.981
       ],
       [
-        -56.86,
-        24.0
+        -112.0,
+        31.881
       ],
       [
-        -56.23,
-        20.0
+        -96.0,
+        28.332
       ],
       [
-        -54.38,
-        16.0
+        -80.0,
+        28.775
       ],
       [
-        -51.52,
-        12.0
+        -64.0,
+        33.314
       ],
       [
-        -48.13,
-        8.0
+        -48.0,
+        40.543
       ],
       [
-        -44.84,
-        4.0
+        -32.0,
+        48.388
       ],
       [
-        -42.25,
-        -0.0
+        -16.0,
+        55.146
       ],
       [
-        -40.8,
-        -4.0
+        0.0,
+        60.172
       ],
       [
-        -40.61,
-        -8.0
+        16.0,
+        63.726
       ],
       [
-        -41.49,
-        -12.0
+        32.0,
+        66.275
       ],
       [
-        -43.02,
-        -16.0
+        48.0,
+        68.202
       ],
       [
-        -44.65,
-        -20.0
+        64.0,
+        69.669
       ],
       [
-        -45.95,
-        -24.0
+        80.0,
+        70.574
       ],
       [
-        -46.67,
-        -28.0
+        96.0,
+        70.756
       ],
       [
-        -46.86,
-        -32.0
+        112.0,
+        71.094
       ],
       [
-        -46.81,
-        -36.0
+        128.0,
+        71.475
       ],
       [
-        -46.94,
-        -40.0
+        144.0,
+        71.083
       ],
       [
-        -47.65,
-        -44.0
+        160.0,
+        70.12
       ],
       [
-        -48.84,
-        -47.31
+        176.0,
+        68.806
+      ],
+      [
+        192.0,
+        67.205
       ]
     ],
     "width_m": 4.0
@@ -603,8 +645,8 @@
     {
       "kind": "oak_summer",
       "pos": [
-        -13.68,
-        46.65
+        -25.72,
+        19.65
       ],
       "yaw_deg": 309.0,
       "scale": 1.14
@@ -612,8 +654,8 @@
     {
       "kind": "oak_summer",
       "pos": [
-        -17.0,
-        -47.0
+        -30.89,
+        -74.0
       ],
       "yaw_deg": 180.1,
       "scale": 1.01
@@ -621,8 +663,8 @@
     {
       "kind": "oak_summer",
       "pos": [
-        34.95,
-        -47.81
+        49.92,
+        -74.81
       ],
       "yaw_deg": 263.7,
       "scale": 0.9
@@ -630,8 +672,8 @@
     {
       "kind": "oak_summer",
       "pos": [
-        -37.62,
-        44.51
+        -62.62,
+        17.51
       ],
       "yaw_deg": 74.6,
       "scale": 0.93
@@ -639,8 +681,8 @@
     {
       "kind": "oak_summer",
       "pos": [
-        43.36,
-        46.99
+        63.0,
+        19.99
       ],
       "yaw_deg": 77.0,
       "scale": 1.13
@@ -648,8 +690,8 @@
     {
       "kind": "hazel_leafed",
       "pos": [
-        -59.3,
-        1.05
+        -84.3,
+        -25.95
       ],
       "yaw_deg": 122.3,
       "scale": 0.89
@@ -657,8 +699,8 @@
     {
       "kind": "hazel_leafed",
       "pos": [
-        -27.21,
-        52.46
+        -46.77,
+        25.46
       ],
       "yaw_deg": 57.3,
       "scale": 1.0
@@ -666,8 +708,8 @@
     {
       "kind": "hazel_leafed",
       "pos": [
-        -53.97,
-        -7.04
+        -78.97,
+        -34.04
       ],
       "yaw_deg": 99.4,
       "scale": 1.07
@@ -675,8 +717,8 @@
     {
       "kind": "hazel_leafed",
       "pos": [
-        -8.27,
-        44.46
+        -17.31,
+        17.46
       ],
       "yaw_deg": 358.5,
       "scale": 1.21
@@ -686,8 +728,8 @@
   "barrows": [
     {
       "pos": [
-        -28.0,
-        -52.0
+        -48.0,
+        -79.0
       ],
       "yaw_deg": 15.0,
       "diameter_m": 12.0,
@@ -698,8 +740,8 @@
     },
     {
       "pos": [
-        22.0,
-        -56.0
+        29.78,
+        -83.0
       ],
       "yaw_deg": 110.0,
       "diameter_m": 10.0,
@@ -714,7 +756,7 @@
       "asset": "PERSON-VAR-001/person_child",
       "pos": [
         8.0,
-        -16.0
+        -43.0
       ],
       "yaw_deg": 0.0,
       "cycle": [
@@ -738,8 +780,8 @@
     {
       "asset": "PERSON-VAR-001/person_elder",
       "pos": [
-        10.0,
-        -16.0
+        11.11,
+        -43.0
       ],
       "yaw_deg": 0.0,
       "cycle": [
@@ -763,8 +805,8 @@
     {
       "asset": "CHILDPLAY-001/person_childplay",
       "pos": [
-        12.0,
-        -16.0
+        14.22,
+        -43.0
       ],
       "yaw_deg": 0.0,
       "cycle": [
@@ -793,8 +835,8 @@
     {
       "asset": "MED-HORSE-001/horse_mare",
       "pos": [
-        -19.5,
-        4.5
+        -34.78,
+        -22.5
       ],
       "yaw_deg": 180.0,
       "cycle": [
@@ -820,8 +862,8 @@
     {
       "model": "MED-MILL-001/mill_house",
       "pos": [
-        -45.0,
-        32.0
+        -44,
+        56
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -834,8 +876,8 @@
     {
       "model": "MED-CHURCH-001/church_parish",
       "pos": [
-        2.0,
-        -56.0
+        -1.33,
+        -83.0
       ],
       "yaw_deg": 45.0,
       "name": {
@@ -848,8 +890,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        -33.2,
-        -26.0
+        -51.95,
+        -53.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -863,8 +905,8 @@
     {
       "model": "MED-FARMSTEAD-001/dung_heap",
       "pos": [
-        -33.2,
-        -31.0
+        -51.95,
+        -58.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -878,8 +920,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -29.19,
-        -40.0
+        -47.94,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -894,8 +936,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -34.4,
-        -40.0
+        -53.15,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -910,8 +952,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -22.31,
-        -40.0
+        -41.06,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -926,8 +968,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -17.1,
-        -40.0
+        -35.85,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -942,8 +984,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        -25.93,
-        -40.0
+        -44.68,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -957,8 +999,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        -37.67
+        -55.75,
+        -64.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -973,8 +1015,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        -33.0
+        -55.75,
+        -60.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -989,8 +1031,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        -28.33
+        -55.75,
+        -55.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1005,8 +1047,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        -23.67
+        -55.75,
+        -50.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1021,8 +1063,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        -19.0
+        -55.75,
+        -46.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1037,8 +1079,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        -14.33
+        -55.75,
+        -41.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1053,8 +1095,8 @@
     {
       "model": "MED-FARMSTEAD-001/well_sweep",
       "pos": [
-        -19.0,
-        -14.8
+        -37.75,
+        -41.8
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1068,8 +1110,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        -10.7,
-        -26.0
+        -16.95,
+        -53.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1083,8 +1125,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -6.69,
-        -40.0
+        -12.94,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1099,8 +1141,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -11.9,
-        -40.0
+        -18.15,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1115,8 +1157,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        0.19,
-        -40.0
+        -6.06,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1131,8 +1173,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        5.4,
-        -40.0
+        -0.85,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1147,8 +1189,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        -3.44,
-        -40.0
+        -9.69,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1162,8 +1204,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        -37.67
+        -20.75,
+        -64.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1178,8 +1220,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        -33.0
+        -20.75,
+        -60.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1194,8 +1236,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        -28.33
+        -20.75,
+        -55.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1210,8 +1252,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        -23.67
+        -20.75,
+        -50.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1226,8 +1268,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        -19.0
+        -20.75,
+        -46.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1242,8 +1284,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        -14.33
+        -20.75,
+        -41.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1258,8 +1300,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        11.8,
-        -26.0
+        18.05,
+        -53.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1273,8 +1315,8 @@
     {
       "model": "MED-FARMSTEAD-001/dung_heap",
       "pos": [
-        11.8,
-        -31.0
+        18.05,
+        -58.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1288,8 +1330,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        15.81,
-        -40.0
+        22.06,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1304,8 +1346,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        10.6,
-        -40.0
+        16.85,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1320,8 +1362,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        22.69,
-        -40.0
+        28.94,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1336,8 +1378,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        27.9,
-        -40.0
+        34.15,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1352,8 +1394,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        19.07,
-        -40.0
+        25.32,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1367,8 +1409,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        -37.67
+        14.25,
+        -64.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1383,8 +1425,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        -33.0
+        14.25,
+        -60.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1399,8 +1441,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        -28.33
+        14.25,
+        -55.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1415,8 +1457,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        -23.67
+        14.25,
+        -50.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1431,8 +1473,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        -19.0
+        14.25,
+        -46.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1447,8 +1489,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        -14.33
+        14.25,
+        -41.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1463,8 +1505,8 @@
     {
       "model": "MED-FARMSTEAD-001/well_sweep",
       "pos": [
-        26.0,
-        -14.8
+        32.25,
+        -41.8
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1478,8 +1520,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        34.3,
-        -26.0
+        53.05,
+        -53.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1493,8 +1535,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        38.31,
-        -40.0
+        57.06,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1509,8 +1551,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        33.1,
-        -40.0
+        51.85,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1525,8 +1567,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        45.19,
-        -40.0
+        63.94,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1541,8 +1583,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        50.4,
-        -40.0
+        69.15,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1557,8 +1599,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        41.56,
-        -40.0
+        60.31,
+        -67.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1572,8 +1614,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        -37.67
+        49.25,
+        -64.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1588,8 +1630,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        -33.0
+        49.25,
+        -60.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1604,8 +1646,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        -28.33
+        49.25,
+        -55.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1620,8 +1662,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        -23.67
+        49.25,
+        -50.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1636,8 +1678,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        -19.0
+        49.25,
+        -46.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1652,8 +1694,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        -14.33
+        49.25,
+        -41.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1668,8 +1710,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        53.0,
-        -37.67
+        71.75,
+        -64.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1684,8 +1726,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        53.0,
-        -33.0
+        71.75,
+        -60.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1700,8 +1742,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        53.0,
-        -23.67
+        71.75,
+        -50.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1716,8 +1758,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        53.0,
-        -19.0
+        71.75,
+        -46.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1732,8 +1774,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        53.0,
-        -14.33
+        71.75,
+        -41.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1748,8 +1790,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        -18.3,
-        26.0
+        -37.05,
+        -1.0
       ],
       "yaw_deg": 180.0,
       "name": {
@@ -1763,8 +1805,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -29.19,
-        40.0
+        -47.94,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1779,8 +1821,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -34.4,
-        40.0
+        -53.15,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1795,8 +1837,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -22.31,
-        40.0
+        -41.06,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1811,8 +1853,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -17.1,
-        40.0
+        -35.85,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1827,8 +1869,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        -25.93,
-        40.0
+        -44.68,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1842,8 +1884,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        14.33
+        -55.75,
+        -12.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1858,8 +1900,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        19.0
+        -55.75,
+        -8.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1874,8 +1916,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -37.0,
-        23.67
+        -55.75,
+        -3.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -1890,8 +1932,8 @@
     {
       "model": "MED-FARMSTEAD-001/well_sweep",
       "pos": [
-        -19.0,
-        14.8
+        -37.75,
+        -12.2
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1905,8 +1947,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        4.2,
-        26.0
+        -2.05,
+        -1.0
       ],
       "yaw_deg": 180.0,
       "name": {
@@ -1920,8 +1962,8 @@
     {
       "model": "MED-FARMSTEAD-001/dung_heap",
       "pos": [
-        4.2,
-        31.0
+        -2.05,
+        4.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1935,8 +1977,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -6.69,
-        40.0
+        -12.94,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1951,8 +1993,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -11.9,
-        40.0
+        -18.15,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1967,8 +2009,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        0.19,
-        40.0
+        -6.06,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1983,8 +2025,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        5.4,
-        40.0
+        -0.85,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -1999,8 +2041,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        -3.44,
-        40.0
+        -9.69,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2014,8 +2056,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        14.33
+        -20.75,
+        -12.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2030,8 +2072,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        19.0
+        -20.75,
+        -8.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2046,8 +2088,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        23.67
+        -20.75,
+        -3.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2062,8 +2104,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        28.33
+        -20.75,
+        1.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2078,8 +2120,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        33.0
+        -20.75,
+        6.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2094,8 +2136,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        -14.5,
-        37.67
+        -20.75,
+        10.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2110,8 +2152,8 @@
     {
       "model": "MED-BARN-001/granary_log",
       "pos": [
-        26.7,
-        26.0
+        32.95,
+        -1.0
       ],
       "yaw_deg": 180.0,
       "name": {
@@ -2125,8 +2167,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        15.81,
-        40.0
+        22.06,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2141,8 +2183,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        10.6,
-        40.0
+        16.85,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2157,8 +2199,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        22.69,
-        40.0
+        28.94,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2173,8 +2215,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        27.9,
-        40.0
+        34.15,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2189,8 +2231,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        19.07,
-        40.0
+        25.32,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2204,8 +2246,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        14.33
+        14.25,
+        -12.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2220,8 +2262,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        19.0
+        14.25,
+        -8.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2236,8 +2278,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        23.67
+        14.25,
+        -3.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2252,8 +2294,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        28.33
+        14.25,
+        1.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2268,8 +2310,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        33.0
+        14.25,
+        6.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2284,8 +2326,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        8.0,
-        37.67
+        14.25,
+        10.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2300,8 +2342,8 @@
     {
       "model": "MED-FARMSTEAD-001/well_sweep",
       "pos": [
-        26.0,
-        14.8
+        32.25,
+        -12.2
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2315,8 +2357,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        38.31,
-        40.0
+        57.06,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2331,8 +2373,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        33.1,
-        40.0
+        51.85,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2347,8 +2389,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        45.19,
-        40.0
+        63.94,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2363,8 +2405,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        50.4,
-        40.0
+        69.15,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2379,8 +2421,8 @@
     {
       "model": "MED-FARMSTEAD-001/gate_wicket",
       "pos": [
-        41.56,
-        40.0
+        60.31,
+        13.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2394,8 +2436,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        14.33
+        49.25,
+        -12.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2410,8 +2452,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        19.0
+        49.25,
+        -8.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2426,8 +2468,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        23.67
+        49.25,
+        -3.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2442,8 +2484,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        28.33
+        49.25,
+        1.33
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2458,8 +2500,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        33.0
+        49.25,
+        6.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2474,8 +2516,8 @@
     {
       "model": "MED-FARMSTEAD-001/fence_wattle_5m",
       "pos": [
-        30.5,
-        37.67
+        49.25,
+        10.67
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2490,8 +2532,8 @@
     {
       "model": "MED-WAGON-001/cart_two_wheel",
       "pos": [
-        -25.0,
-        2.0
+        -43.33,
+        -25.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2504,8 +2546,8 @@
     {
       "model": "LAND-003/rampart_remnant_overgrown",
       "pos": [
-        -12.0,
-        54.0
+        -23.11,
+        27.0
       ],
       "yaw_deg": -10.0,
       "name": {
@@ -2518,8 +2560,8 @@
     {
       "model": "LAND-003/hollow_way_old",
       "pos": [
-        54.0,
-        18.0
+        79.0,
+        -9.0
       ],
       "yaw_deg": -70.0,
       "name": {
@@ -2532,8 +2574,8 @@
     {
       "model": "LAND-003/field_balk",
       "pos": [
-        53.0,
-        -34.5
+        78.0,
+        -61.5
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2546,8 +2588,8 @@
     {
       "model": "LAND-003/field_balk",
       "pos": [
-        53.0,
-        34.5
+        78.0,
+        7.5
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2560,8 +2602,8 @@
     {
       "model": "LT-HAY-001/meadow_tile",
       "pos": [
-        -15.0,
-        -37.0
+        -27.78,
+        -64.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2574,8 +2616,8 @@
     {
       "model": "LT-HAY-001/meadow_tile",
       "pos": [
-        20.0,
-        -37.0
+        26.67,
+        -64.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2588,8 +2630,8 @@
     {
       "model": "LT-HAY-001/meadow_tile",
       "pos": [
-        -15.0,
-        37.0
+        -27.78,
+        10.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2602,8 +2644,8 @@
     {
       "model": "LT-HAY-001/meadow_tile",
       "pos": [
-        20.0,
-        37.0
+        26.67,
+        10.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2616,8 +2658,8 @@
     {
       "model": "LT-HAY-001/haycock",
       "pos": [
-        -5.0,
-        -38.0
+        -12.22,
+        -65.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2630,8 +2672,8 @@
     {
       "model": "LT-HAY-001/haycock",
       "pos": [
-        10.0,
-        38.0
+        11.11,
+        11.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2644,8 +2686,8 @@
     {
       "model": "MED-WOODLAND-001/oak_pollard",
       "pos": [
-        -55.0,
-        -20.0
+        -80.0,
+        -47.0
       ],
       "yaw_deg": 30.0,
       "name": {
@@ -2659,8 +2701,8 @@
     {
       "model": "MED-WOODLAND-001/oak_pollard",
       "pos": [
-        58.0,
-        -25.0
+        83.0,
+        -52.0
       ],
       "yaw_deg": 120.0,
       "name": {
@@ -2674,8 +2716,8 @@
     {
       "model": "MED-WOODLAND-001/hornbeam_pollard",
       "pos": [
-        -58.0,
-        25.0
+        -83.0,
+        -2.0
       ],
       "yaw_deg": 200.0,
       "name": {
@@ -2689,8 +2731,8 @@
     {
       "model": "MED-WOODLAND-001/hornbeam_pollard",
       "pos": [
-        60.0,
-        15.0
+        85.0,
+        -12.0
       ],
       "yaw_deg": 45.0,
       "name": {
@@ -2704,8 +2746,8 @@
     {
       "model": "MED-WOODLAND-001/coppice_stool",
       "pos": [
-        -50.0,
-        -40.0
+        -75.0,
+        -67.0
       ],
       "yaw_deg": 80.0,
       "name": {
@@ -2718,8 +2760,8 @@
     {
       "model": "MED-WOODLAND-001/coppice_stool",
       "pos": [
-        55.0,
-        40.0
+        80.0,
+        13.0
       ],
       "yaw_deg": 160.0,
       "name": {
@@ -2732,8 +2774,8 @@
     {
       "model": "MED-WOODLAND-001/stumps_set",
       "pos": [
-        -45.0,
-        -48.0
+        -70.0,
+        -75.0
       ],
       "yaw_deg": 0.0,
       "name": {
@@ -2746,8 +2788,8 @@
     {
       "model": "MED-WOODLAND-001/stumps_set",
       "pos": [
-        48.0,
-        48.0
+        70.22,
+        21.0
       ],
       "yaw_deg": 90.0,
       "name": {
@@ -2756,6 +2798,170 @@
       },
       "class": "R",
       "note": "R: stumps from woodland clearance (MED-WOODLAND-001)."
+    }
+  ],
+  "overview_center": [
+    8,
+    -27
+  ],
+  "landscape": "terrace",
+  "platforms": [
+    {
+      "bounds": [
+        -53.5,
+        -63.0,
+        -35.5,
+        -43.0
+      ],
+      "level_m": 13.41
+    },
+    {
+      "bounds": [
+        -18.5,
+        -63.0,
+        -0.5,
+        -43.0
+      ],
+      "level_m": 13.21
+    },
+    {
+      "bounds": [
+        16.5,
+        -63.0,
+        34.5,
+        -43.0
+      ],
+      "level_m": 13.1
+    },
+    {
+      "bounds": [
+        51.5,
+        -63.0,
+        69.5,
+        -43.0
+      ],
+      "level_m": 12.79
+    },
+    {
+      "bounds": [
+        -53.5,
+        -11.0,
+        -35.5,
+        9.0
+      ],
+      "level_m": 13.41
+    },
+    {
+      "bounds": [
+        -18.5,
+        -11.0,
+        -0.5,
+        9.0
+      ],
+      "level_m": 13.21
+    },
+    {
+      "bounds": [
+        16.5,
+        -11.0,
+        34.5,
+        9.0
+      ],
+      "level_m": 12.99
+    },
+    {
+      "bounds": [
+        51.5,
+        -11.0,
+        69.5,
+        9.0
+      ],
+      "level_m": 12.45
+    },
+    {
+      "bounds": [
+        -50,
+        54,
+        -37,
+        61
+      ],
+      "level_m": 4.12
+    }
+  ],
+  "millrace": {
+    "points": [
+      [
+        -146,
+        3.876,
+        45.39
+      ],
+      [
+        -136,
+        3.87,
+        50.36
+      ],
+      [
+        -110,
+        3.85,
+        41.25
+      ],
+      [
+        -84,
+        3.84,
+        38.26
+      ],
+      [
+        -64,
+        3.83,
+        43.31
+      ],
+      [
+        -48.5,
+        3.82,
+        51.6
+      ],
+      [
+        -36,
+        3.37,
+        51.6
+      ],
+      [
+        -30,
+        3.18,
+        49.32
+      ]
+    ],
+    "width_m": 2,
+    "bed_depth_m": 0.55
+  },
+  "cuts": [
+    {
+      "x": 8.0,
+      "z": -27.0,
+      "radius_m": 8.0,
+      "edge_m": 2.0,
+      "depth_m": 1.0
+    },
+    {
+      "x": 81.0,
+      "z": -3.0,
+      "radius_m": 2.5,
+      "edge_m": 1.5,
+      "depth_m": 0.6
+    },
+    {
+      "x": 78.0,
+      "z": -13.0,
+      "radius_m": 2.5,
+      "edge_m": 1.5,
+      "depth_m": 0.6
+    },
+    {
+      "x": 74.89,
+      "z": -17.0,
+      "radius_m": 2.0,
+      "edge_m": 1.0,
+      "depth_m": 0.5
     }
   ]
 }

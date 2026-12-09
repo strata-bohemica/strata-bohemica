@@ -122,3 +122,25 @@ func level_platform(bounds: Array, level: float) -> void:
 			var edge := Vector2(x-clampf(x,bounds[0],bounds[2]), z-clampf(z,bounds[1],bounds[3])).length()
 			var i := row*size+col
 			heights[i] = lerpf(level, heights[i], smoothstep(0,step,edge))
+
+## Excavate the millrace to the designed water profile, including its tailwater.
+func grade_channel(course: Dictionary) -> void:
+	var points: Array = course.points
+	var half_width := float(course.width_m) * 0.5
+	var margin := half_width + step * 1.5
+	for i in range(1, points.size()):
+		var p: Array = points[i-1]
+		var q: Array = points[i]
+		var a := Vector2(p[0],p[2])
+		var b := Vector2(q[0],q[2])
+		var lo := a.min(b) - Vector2.ONE * margin
+		var hi := a.max(b) + Vector2.ONE * margin
+		for row in range(maxi(0, floori((z0-hi.y)/step)), mini(size, ceili((z0-lo.y)/step)+1)):
+			for col in range(maxi(0, floori((lo.x-x0)/step)), mini(size, ceili((hi.x-x0)/step)+1)):
+				var at := Vector2(x0+col*step,z0-row*step)
+				var near := Geometry2D.get_closest_point_to_segment(at,a,b)
+				var bank := smoothstep(half_width, margin, at.distance_to(near))
+				var t := a.distance_to(near) / a.distance_to(b)
+				var bed := lerpf(p[1],q[1],t) - float(course.bed_depth_m)
+				var idx := row*size+col
+				heights[idx] = minf(heights[idx], lerpf(bed, heights[idx], bank))

@@ -105,6 +105,10 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 	var terrain = Terrain.from_dict(terrain_data)
 	for platform in village.get("platforms", []):
 		terrain.level_platform(platform.bounds, float(platform.level_m))
+	for cut in village.get("cuts", []):
+		terrain._cut(cut)
+	if village.has("millrace"):
+		terrain.grade_channel(village.millrace)
 	var occupied := {}
 	var pending := {}
 	for homestead_id in period.homesteads:

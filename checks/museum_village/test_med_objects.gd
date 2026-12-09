@@ -183,7 +183,7 @@ func _clear_of_each_other(t, view, w, listed: Array) -> void:
 	var polys := []
 	for i in range(listed.size()):
 		polys.append(_poly(view.structures[i]))
-	var cuts: Array = (Schema.load_json("res://museum/data/villages/high_medieval-terrain.json") as Dictionary).get("cuts", [])
+	var cuts: Array = w.village.cuts
 	for i in range(listed.size()):
 		var s: Dictionary = listed[i]
 		var name := str(s.model).get_slice("/", 1)
