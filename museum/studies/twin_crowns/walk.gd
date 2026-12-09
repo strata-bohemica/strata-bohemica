@@ -17,14 +17,41 @@ func _ready() -> void:
 	$Survey.look_at(Vector3(0, 40, -20))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var yard := ground(-21, 33)
-	if yard.is_empty():
-		push_error("Twin Crowns terrain collision is missing")
-		return
-	$Longhouse.position = yard.position
-	for mesh in $Longhouse.find_children("*", "MeshInstance3D", true, false):
-		if mesh.mesh != null:
-			mesh.create_trimesh_collision()
+	# F: an open five-building settlement in two groups. House types and
+	# grinding equipment follow museum/data/villages/early_bronze.json and
+	# museum/data/crafts/early_bronze/grinding.json (Jiráň 2008).
+	var buildings := [$Longhouse, $Settlement/WestLonghouse, $Settlement/UpperLonghouse,
+			$Settlement/UpperShortHouse, $Settlement/GrainStore]
+	var placements := $Settlement.get_children()
+	placements.append($Longhouse)
+	for item: Node3D in placements:
+		var soil := ground(item.position.x / 5.0, -item.position.z / 5.0)
+		if soil.is_empty():
+			push_error("Missing terrain below %s" % item.name)
+			return
+		item.position.y = soil.position.y
+	# Worn earth links the east-facing house doors and the grain store to
+	# the landing. The northwest opening between houses leads to pasture.
+	lay_earth("GrindingYard", PackedVector2Array([
+		Vector2(-96,-170), Vector2(-91,-173), Vector2(-87,-172), Vector2(-83,-169),
+		Vector2(-84,-163), Vector2(-89,-161), Vector2(-94,-163)]))
+	lay_earth("LandingTrack", PackedVector2Array([
+		Vector2(-51,-221), Vector2(-66,-201), Vector2(-80,-183), Vector2(-90,-170),
+		Vector2(-88,-168), Vector2(-78,-182), Vector2(-64,-200), Vector2(-49,-221)]))
+	lay_earth("PastureTrack", PackedVector2Array([
+		Vector2(-92,-172), Vector2(-98,-179), Vector2(-114,-188), Vector2(-132,-192),
+		Vector2(-145,-197), Vector2(-145,-195), Vector2(-133,-190), Vector2(-115,-186),
+		Vector2(-99,-177), Vector2(-94,-170)]))
+	for building: Node3D in buildings:
+		for mesh in building.find_children("*", "MeshInstance3D", true, false):
+			if mesh.mesh != null:
+				mesh.create_trimesh_collision()
+	var slab: Node3D = $Settlement/GrindingSlab
+	slab.get_node("GrainPatch").global_transform = slab.find_child("grain_patch_spot", true, false).global_transform
+	var stone: Node3D = slab.get_node("Handstone")
+	var grip: Node3D = stone.find_child("handstone_grip", true, false)
+	var grip_offset := stone.global_transform.affine_inverse() * grip.global_transform
+	stone.global_transform = slab.find_child("handstone_rest", true, false).global_transform * grip_offset.affine_inverse()
 	var plan := PackedVector2Array([Vector2(69,12), Vector2(69,34), Vector2(81,36), Vector2(93,33)])
 	for i in range(1, 41):
 		var t := i / 40.0
@@ -56,6 +83,39 @@ func _ready() -> void:
 	reset_walk()
 	initialized = true
 
+func lay_earth(label: String, outline: PackedVector2Array) -> void:
+	var triangles := Geometry2D.triangulate_polygon(outline)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for index in range(0, triangles.size(), 3):
+		var a := outline[triangles[index]]
+		var b := outline[triangles[index + 1]]
+		var c := outline[triangles[index + 2]]
+		var divisions := maxi(1, ceili(maxf(a.distance_to(b), maxf(b.distance_to(c), c.distance_to(a))) / 2.0))
+		var ab := (b - a) / divisions
+		var ac := (c - a) / divisions
+		for row in range(divisions):
+			for column in range(divisions - row):
+				var corner := a + row * ab + column * ac
+				for point in [corner, corner + ab, corner + ac]:
+					add_ground_vertex(surface, point)
+				if column + row + 1 < divisions:
+					for point in [corner + ab, corner + ab + ac, corner + ac]:
+						add_ground_vertex(surface, point)
+	var patch := MeshInstance3D.new()
+	patch.name = label
+	patch.mesh = surface.commit()
+	var earth := StandardMaterial3D.new()
+	earth.albedo_color = Color("#ad9172")
+	earth.cull_mode = BaseMaterial3D.CULL_DISABLED
+	patch.material_override = earth
+	add_child(patch)
+
+func add_ground_vertex(surface: SurfaceTool, point: Vector2) -> void:
+	var soil := ground(point.x / 5.0, -point.y / 5.0)
+	surface.set_normal(soil.normal)
+	surface.add_vertex(soil.position + Vector3.UP * 0.035)
+
 func reset_walk() -> void:
 	visitor.position = route[0] + Vector3.UP * 0.08
 	visitor.velocity = Vector3.ZERO
@@ -73,6 +133,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					$Survey.current = true
 				else:
 					eyes.current = true
+			KEY_J:
+				reset_walk()
+				visitor.position = route[-1] + Vector3.UP * 0.08
+				var slab: Node3D = $Settlement/GrindingSlab
+				visitor.look_at(Vector3(slab.position.x, visitor.position.y, slab.position.z))
+				eyes.rotation.x = -0.18
 			KEY_G: $Guides.visible = not $Guides.visible
 			KEY_R: reset_walk()
 			KEY_ESCAPE: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

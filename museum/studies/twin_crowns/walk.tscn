@@ -1,8 +1,16 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://museum/studies/twin_crowns/walk.gd" id="1"]
 [ext_resource type="PackedScene" path="res://museum/studies/twin_crowns/valley.glb" id="2"]
 [ext_resource type="PackedScene" path="res://assets/EBA-HOUSE-001/r001/models/longhouse_21m.glb" id="3"]
+
+[ext_resource type="PackedScene" path="res://assets/EBA-HOUSE-001/r001/models/longhouse_16m.glb" id="house16"]
+[ext_resource type="PackedScene" path="res://assets/EBA-HOUSE-002/r001/models/shorthouse_8x5.glb" id="short"]
+[ext_resource type="PackedScene" path="res://assets/WORK-001/r001/models/quern.glb" id="quern"]
+[ext_resource type="PackedScene" path="res://assets/WORK-001/r001/models/handstone.glb" id="stone"]
+[ext_resource type="PackedScene" path="res://assets/WORK-001/r001/models/grain_patch.glb" id="grain"]
+[ext_resource type="PackedScene" path="res://assets/THRESH-001/r001/models/sheaf_bundle.glb" id="sheaf"]
+[ext_resource type="PackedScene" path="res://assets/THRESH-001/r001/models/winnowing_tray.glb" id="tray"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.32
@@ -34,6 +42,49 @@ directional_shadow_max_distance = 200.0
 [node name="Valley" parent="." instance=ExtResource("2")]
 scale = Vector3(5, 5, 5)
 [node name="Longhouse" parent="." instance=ExtResource("3")]
+position = Vector3(-105, 0, -165)
+
+[node name="Settlement" type="Node3D" parent="."]
+
+[node name="WestLonghouse" parent="Settlement" instance=ExtResource("house16")]
+position = Vector3(-138, 0, -159)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="UpperLonghouse" parent="Settlement" instance=ExtResource("house16")]
+position = Vector3(-102, 0, -198)
+rotation_degrees = Vector3(0, -7, 0)
+
+[node name="UpperShortHouse" parent="Settlement" instance=ExtResource("short")]
+position = Vector3(-124, 0, -184)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="GrainStore" parent="Settlement" instance=ExtResource("short")]
+position = Vector3(-80, 0, -165)
+rotation_degrees = Vector3(0, 176, 0)
+
+[node name="GrindingSlab" parent="Settlement" instance=ExtResource("quern")]
+position = Vector3(-90.5, 0, -167.6)
+rotation_degrees = Vector3(0, 105, 0)
+
+[node name="WinnowingTray" parent="Settlement" instance=ExtResource("tray")]
+position = Vector3(-85.2, 0, -166)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="StoredSheaf" parent="Settlement" instance=ExtResource("sheaf")]
+position = Vector3(-80, 0, -165)
+rotation_degrees = Vector3(0, 23, 0)
+
+[node name="SecondSheaf" parent="Settlement" instance=ExtResource("sheaf")]
+position = Vector3(-78.7, 0, -165.6)
+rotation_degrees = Vector3(0, -40, 0)
+
+[node name="DoorwaySheaf" parent="Settlement" instance=ExtResource("sheaf")]
+position = Vector3(-84.8, 0, -164.6)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="Handstone" parent="Settlement/GrindingSlab" instance=ExtResource("stone")]
+[node name="GrainPatch" parent="Settlement/GrindingSlab" instance=ExtResource("grain")]
+
 [node name="Visitor" type="CharacterBody3D" parent="."]
 floor_snap_length = 0.6
 [node name="Capsule" type="CollisionShape3D" parent="Visitor"]
@@ -53,4 +104,4 @@ offset_left = 18.0
 offset_top = 12.0
 theme_override_colors/font_outline_color = Color(0.12, 0.13, 0.11, 1)
 theme_override_constants/outline_size = 5
-text = "WASD / ↑↓   ·   Mouse / ←→   ·   Shift ⇧   ·   M  ◉   ·   G  ⚑   ·   R  ↺   ·   Esc"
+text = "WASD / ↑↓   ·   Mouse / ←→   ·   Shift ⇧   ·   J  Yard   ·   M  ◉   ·   G  ⚑   ·   R  ↺   ·   Esc"
