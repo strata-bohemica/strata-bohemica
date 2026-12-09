@@ -1,0 +1,952 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "NEO-POLISH-001",
+ "revision": "r001",
+ "status": "draft",
+ "brief": "art/briefs/neolithic-batch2/NEO-POLISH-001.md r001 (+ README.md shared rules), Neolithic batch 2 proposal",
+ "author": "GitHub Copilot (AI modelling agent) for the Bronze Age Village project",
+ "actual_agent_model": "Claude Opus (Anthropic) via GitHub Copilot; exact model version string not exposed to the agent",
+ "tools": [
+  "Blender 5.2.3 LTS (bpy generators, glTF 2.0 exporter/importer, Workbench stills)",
+  "Godot 4.5.1-stable (official) (Compatibility renderer, OpenGL 3 on ; headless import + windowed GPU captures)",
+  "Python 3 + NumPy + Pillow (GLB parser, NumPy skinning evaluator, compositing)",
+  "ffmpeg (MP4/GIF)"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "front_convention": "Props: +Z = away from the kneeling worker (slab far end; blade edge end); worker_origin lies on -Z. Character: +Z = face/front, root at the floor origin.",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "exaggeration_factor": {
+  "adze_finished": 1.0,
+  "note": "finished blade = NEO-ADZE-001 r001 adze_blade_shoelast export bounds (0.025 x 0.038 x 0.203 m, edge ~20 mm); blanks slightly larger (material removed by grinding); x1.0, no readability enlargement"
+ },
+ "base_character": "NEO-PERSON-001 r001 person_neo_a.glb from origin branch art/neo-person-001-r001 @ fb789d6 (PR #100, not merged on main at job start; the assignment directs its use; it keeps the PERSON r002 skeleton exactly, so the clips retarget to r002 by bone name). Mesh/skin/IBM/bind pose/palette byte-identical (checks/glb_inspect.json vs_base_body.ALL_IDENTICAL = True).",
+ "models": [
+  {
+   "file": "models/adze_blank_chipped.glb",
+   "role": "Flaked metabasite roughout (shoe-last proportion), faceted, pale weathered-crust patches; state 'chipped' of the adze progression",
+   "triangles": 136,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "NEOPOL_matte"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.0327,
+    "height": 0.0461,
+    "depth": 0.2186,
+    "min": [
+     -0.0159,
+     0.0,
+     -0.1094
+    ],
+    "max": [
+     0.0168,
+     0.0461,
+     0.1092
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "blade_center": {
+     "parent": "adze_blank_chipped",
+     "translation": [
+      0.0,
+      0.0205,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "state_group": "adze progression (mutually exclusive states, same root + blade_center)"
+  },
+  {
+   "file": "models/adze_blank_partground.glb",
+   "role": "Same blank half ground: underside, lower flanks and edge zone smooth, back still faceted with residual crust; state 'partground'",
+   "triangles": 136,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "NEOPOL_matte",
+    "NEOPOL_polished"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.028,
+    "height": 0.0415,
+    "depth": 0.2108,
+    "min": [
+     -0.014,
+     0.0,
+     -0.1055
+    ],
+    "max": [
+     0.014,
+     0.0415,
+     0.1052
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "blade_center": {
+     "parent": "adze_blank_partground",
+     "translation": [
+      0.0,
+      0.0205,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "state_group": "adze progression (mutually exclusive states, same root + blade_center)"
+  },
+  {
+   "file": "models/adze_finished.glb",
+   "role": "Fully ground shoe-last adze blade, bevelled cutting edge (~20 mm), finished-size = NEO-ADZE-001 adze_blade_shoelast bounds; state 'finished'",
+   "triangles": 136,
+   "triangle_budget": 150,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "NEOPOL_polished"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.025,
+    "height": 0.038,
+    "depth": 0.203,
+    "min": [
+     -0.0125,
+     0.0,
+     -0.1015
+    ],
+    "max": [
+     0.0125,
+     0.038,
+     0.1015
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "blade_center": {
+     "parent": "adze_finished",
+     "translation": [
+      0.0,
+      0.0205,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": [],
+   "state_group": "adze progression (mutually exclusive states, same root + blade_center)"
+  },
+  {
+   "file": "models/sandstone_grinder_slab.glb",
+   "role": "Buff/grey-red sandstone grinder slab with a shallow polished lengthwise hollow (arc floor) and two narrow grooves",
+   "triangles": 288,
+   "triangle_budget": 300,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "NEOPOL_matte"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.3664,
+    "height": 0.0765,
+    "depth": 0.4873,
+    "min": [
+     -0.1737,
+     0.0,
+     -0.2321
+    ],
+    "max": [
+     0.1928,
+     0.0765,
+     0.2552
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "sandstone_grinder_slab",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "blade_rest": {
+     "parent": "sandstone_grinder_slab",
+     "translation": [
+      -0.035,
+      0.08804,
+      -0.04431
+     ],
+     "rotation_xyzw": [
+      0.01406,
+      0.0,
+      0.0,
+      0.9999
+     ]
+    },
+    "grind_target": {
+     "parent": "sandstone_grinder_slab",
+     "translation": [
+      -0.035,
+      0.063,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "water_bowl_spot": {
+     "parent": "sandstone_grinder_slab",
+     "translation": [
+      -0.3,
+      0.0,
+      -0.1
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "worker_origin": {
+     "parent": "sandstone_grinder_slab",
+     "translation": [
+      -0.035,
+      0.0,
+      -0.54
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/sandstone_rubber.glb",
+   "role": "Hand-held sandstone rubber (block with a worn flat face)",
+   "triangles": 76,
+   "triangle_budget": 120,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "NEOPOL_matte"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.107,
+    "height": 0.0371,
+    "depth": 0.057,
+    "min": [
+     -0.0535,
+     0.0,
+     -0.0285
+    ],
+    "max": [
+     0.0535,
+     0.0371,
+     0.0285
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "grip": {
+     "parent": "sandstone_rubber",
+     "translation": [
+      0.0,
+      0.0225,
+      -0.03
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/water_bowl.glb",
+   "role": "Small coarse bowl with opaque stylised water",
+   "triangles": 192,
+   "triangle_budget": 200,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "NEOPOL_matte",
+    "NEOPOL_polished"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.1779,
+    "height": 0.083,
+    "depth": 0.1764,
+    "min": [
+     -0.0889,
+     0.0,
+     -0.0882
+    ],
+    "max": [
+     0.089,
+     0.083,
+     0.0882
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "water_bowl",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/blank_hoard.glb",
+   "role": "Five chipped blanks in an opened bark wrap set in a small pit with a spoil ring (state: stored)",
+   "triangles": 360,
+   "triangle_budget": 400,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "NEOPOL_matte"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.5235,
+    "height": 0.064,
+    "depth": 0.4271,
+    "min": [
+     -0.2481,
+     0.0,
+     -0.1729
+    ],
+    "max": [
+     0.2754,
+     0.064,
+     0.2542
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "blank_hoard",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/grinding_slurry_patch.glb",
+   "role": "Ground decal-like patch of grey-green grinding slurry around the slab",
+   "triangles": 42,
+   "triangle_budget": 60,
+   "within_budget": true,
+   "materials": 1,
+   "material_names": [
+    "NEOPOL_matte"
+   ],
+   "textures": [
+    {
+     "name": "neopol_atlas",
+     "size_px": [
+      512,
+      512
+     ],
+     "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.6724,
+    "height": 0.003,
+    "depth": 0.7932,
+    "min": [
+     -0.3654,
+     0.0015,
+     -0.4301
+    ],
+    "max": [
+     0.307,
+     0.0045,
+     0.3631
+    ]
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "base_center": {
+     "parent": "grinding_slurry_patch",
+     "translation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [],
+   "double_sided_exceptions": []
+  },
+  {
+   "file": "models/person_polishing.glb",
+   "role": "NEO-PERSON-001 r001 body (byte-identical) with polishing / edge-grinding / seated rubbing clips; blade_hold (hand.R), blade_hold_L (hand.L)",
+   "triangles": 2288,
+   "triangle_budget": 2500,
+   "within_budget": true,
+   "materials": 2,
+   "material_names": [
+    "body",
+    "garment"
+   ],
+   "textures": [
+    {
+     "name": "palette_a",
+     "size_px": [
+      256,
+      256
+     ],
+     "sha256": "88c0fe5512064d96a4f46368c13718c44881d070a313c4c4d4ad58ce5e967e92"
+    }
+   ],
+   "export_bounds_m": {
+    "width": 0.6045,
+    "height": 1.7,
+    "depth": 0.406,
+    "min": [
+     -0.3023,
+     0.0,
+     -0.203
+    ],
+    "max": [
+     0.3023,
+     1.7,
+     0.203
+    ],
+    "note": "bind pose (rest) bounds of the skinned mesh; clips are in place"
+   },
+   "root_transform_identity": true,
+   "anchors": {
+    "blade_hold_L": {
+     "parent": "hand.L",
+     "translation": [
+      -0.04039,
+      0.06677,
+      0.04637
+     ],
+     "rotation_xyzw": [
+      -0.04229,
+      -0.15931,
+      -0.72259,
+      0.67134
+     ]
+    },
+    "wrist_ornament.L": {
+     "parent": "forearm.L",
+     "translation": [
+      0.0,
+      0.215,
+      -0.0
+     ],
+     "rotation_xyzw": [
+      -0.99619,
+      0.0,
+      -0.08716,
+      0.0
+     ]
+    },
+    "blade_hold": {
+     "parent": "hand.R",
+     "translation": [
+      0.02771,
+      0.03934,
+      -0.03297
+     ],
+     "rotation_xyzw": [
+      -0.0805,
+      0.19489,
+      0.71871,
+      0.66256
+     ]
+    },
+    "carry_anchor": {
+     "parent": "hand.R",
+     "translation": [
+      0.2235,
+      -0.15274,
+      -0.06773
+     ],
+     "rotation_xyzw": [
+      0.04663,
+      0.08431,
+      -0.05528,
+      0.99381
+     ]
+    },
+    "wrist_ornament.R": {
+     "parent": "forearm.R",
+     "translation": [
+      -0.0,
+      0.215,
+      -0.0
+     ],
+     "rotation_xyzw": [
+      -0.99619,
+      -0.0,
+      0.08716,
+      0.0
+     ]
+    },
+    "neck_ornament": {
+     "parent": "neck",
+     "translation": [
+      0.0,
+      -0.00928,
+      0.11488
+     ],
+     "rotation_xyzw": [
+      -0.02498,
+      0.0,
+      0.0,
+      0.99969
+     ]
+    },
+    "belt_ornament": {
+     "parent": "pelvis",
+     "translation": [
+      0.0,
+      0.0915,
+      0.147
+     ],
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "animations": [
+    {
+     "name": "polish_blade",
+     "duration_s": 1.6,
+     "keys_per_channel": [
+      49
+     ],
+     "intended_loop_mode": "loop (LINEAR)",
+     "godot_imported_loop_mode": "LOOP_LINEAR",
+     "first_pose": "polish_blade t=0 (kneeling, blade at the back of the stroke)",
+     "last_pose": "= first (periodic)",
+     "lowest_vertex_y_m": 0.00089,
+     "lowest_shoe_vertex_y_m": 0.00089,
+     "lowest_non_shoe_vertex_y_m": 0.00192,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "polish_edge",
+     "duration_s": 1.2,
+     "keys_per_channel": [
+      37
+     ],
+     "intended_loop_mode": "loop (LINEAR)",
+     "godot_imported_loop_mode": "LOOP_LINEAR",
+     "first_pose": "polish_edge t=0 (kneeling, blade tilted 24 deg)",
+     "last_pose": "= first (periodic)",
+     "lowest_vertex_y_m": 0.00089,
+     "lowest_shoe_vertex_y_m": 0.00089,
+     "lowest_non_shoe_vertex_y_m": 0.00258,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "polish_edge_enter",
+     "duration_s": 0.5,
+     "keys_per_channel": [
+      16
+     ],
+     "intended_loop_mode": "once",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_pose": "polish_blade t=0",
+     "last_pose": "polish_edge t=0",
+     "lowest_vertex_y_m": 0.0009,
+     "lowest_shoe_vertex_y_m": 0.0009,
+     "lowest_non_shoe_vertex_y_m": 0.00275,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "polish_edge_exit",
+     "duration_s": 0.5,
+     "keys_per_channel": [
+      16
+     ],
+     "intended_loop_mode": "once",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_pose": "polish_edge t=0",
+     "last_pose": "polish_blade t=0",
+     "lowest_vertex_y_m": 0.0009,
+     "lowest_shoe_vertex_y_m": 0.0009,
+     "lowest_non_shoe_vertex_y_m": 0.00275,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "polish_enter",
+     "duration_s": 1.4,
+     "keys_per_channel": [
+      43
+     ],
+     "intended_loop_mode": "once",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_pose": "base idle t=0",
+     "last_pose": "polish_blade t=0",
+     "lowest_vertex_y_m": -0.00019,
+     "lowest_shoe_vertex_y_m": -0.00019,
+     "lowest_non_shoe_vertex_y_m": 0.00275,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "polish_exit",
+     "duration_s": 1.4,
+     "keys_per_channel": [
+      43
+     ],
+     "intended_loop_mode": "once",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_pose": "polish_blade t=0",
+     "last_pose": "base idle t=0",
+     "lowest_vertex_y_m": -0.00019,
+     "lowest_shoe_vertex_y_m": -0.00019,
+     "lowest_non_shoe_vertex_y_m": 0.00275,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "rub_enter",
+     "duration_s": 1.6,
+     "keys_per_channel": [
+      49
+     ],
+     "intended_loop_mode": "once",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_pose": "base idle t=0",
+     "last_pose": "rub_handheld t=0",
+     "lowest_vertex_y_m": -0.00056,
+     "lowest_shoe_vertex_y_m": -0.00056,
+     "lowest_non_shoe_vertex_y_m": 0.0004,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "rub_exit",
+     "duration_s": 1.6,
+     "keys_per_channel": [
+      49
+     ],
+     "intended_loop_mode": "once",
+     "godot_imported_loop_mode": "LOOP_NONE",
+     "first_pose": "rub_handheld t=0",
+     "last_pose": "base idle t=0",
+     "lowest_vertex_y_m": -0.00056,
+     "lowest_shoe_vertex_y_m": -0.00056,
+     "lowest_non_shoe_vertex_y_m": 0.0004,
+     "channels_targeting_scene_root_nodes": 0
+    },
+    {
+     "name": "rub_handheld",
+     "duration_s": 1.4,
+     "keys_per_channel": [
+      43
+     ],
+     "intended_loop_mode": "loop (LINEAR)",
+     "godot_imported_loop_mode": "LOOP_LINEAR",
+     "first_pose": "rub_handheld t=0 (seated, legs forward)",
+     "last_pose": "= first (periodic)",
+     "lowest_vertex_y_m": -0.00012,
+     "lowest_shoe_vertex_y_m": -0.00012,
+     "lowest_non_shoe_vertex_y_m": 0.0004,
+     "channels_targeting_scene_root_nodes": 0
+    }
+   ],
+   "double_sided_exceptions": [],
+   "base_body": {
+    "file": "source/fixture_NEO-PERSON-001/models/person_neo_a.glb",
+    "vs_base_ALL_IDENTICAL": true,
+    "nodes_added": [
+     "blade_hold",
+     "blade_hold_L"
+    ]
+   }
+  }
+ ],
+ "kit_unique_materials": 4,
+ "kit_unique_material_names": [
+  "NEOPOL_matte",
+  "NEOPOL_polished",
+  "body",
+  "garment"
+ ],
+ "kit_unique_textures": [
+  {
+   "sha256": "493f7c44922ad8f37cb6b4596a17eb1abb4f45a1607d108f256df1ea8395cf36",
+   "size_px": [
+    512,
+    512
+   ]
+  },
+  {
+   "sha256": "88c0fe5512064d96a4f46368c13718c44881d070a313c4c4d4ad58ce5e967e92",
+   "size_px": [
+    256,
+    256
+   ]
+  }
+ ],
+ "props_only_materials_textures": {
+  "materials": [
+   "NEOPOL_matte",
+   "NEOPOL_polished"
+  ],
+  "atlas": "neopol_atlas 512x512 (one)",
+  "within_brief_limit": true
+ },
+ "double_sided_inventory": [],
+ "alpha_mode_inventory": {
+  "non_opaque": [],
+  "all_other": "OPAQUE"
+ },
+ "gltf_extensions": [],
+ "budget_totals": {
+  "all_states_overview_triangles": 3654,
+  "one_station_in_use": "slab 288 + slurry 42 + bowl 192 + polisher 2288 + one blade state 136 = 2946",
+  "gpu_demo_scene_returned_models_instantiated_triangles": 6078,
+  "gpu_demo_scene_note": "returned models only (visible instances: 2 persons, 1 slab, slurry, bowl, worked blade + rub blade, 3-state row, rubber, hoard); fixtures HOUSE-001 and the standing NEO-PERSON-001 are extra",
+  "repeated_instance_demo_5_stations_triangles": 14730
+ },
+ "contact_summary": {
+  "polish_blade_underside_to_slab_gap_m": [
+   6e-05,
+   0.00389
+  ],
+  "polish_blade_underside_to_slab_gap_finished_m": [
+   0.00025,
+   0.00389
+  ],
+  "polish_blade_requirement": "blade face within 5 mm of the slab surface through the stroke",
+  "polish_edge_edge_to_slab_gap_m": [
+   6e-05,
+   0.00025
+  ],
+  "rub_handheld_rubber_face_to_blade_face_gap_m": [
+   0.00049,
+   0.0005
+  ],
+  "hand_to_held_object_min_signed_m": {
+   "polish_blade": {
+    "R": 0.00293,
+    "L": 0.00502
+   },
+   "polish_edge": {
+    "R": 0.00293,
+    "L": 0.00502
+   },
+   "rub_handheld": {
+    "R": 0.00097,
+    "L": 0.00502
+   }
+  },
+  "lowest_vertex_by_clip_m": {
+   "polish_blade": 0.00089,
+   "polish_edge": 0.00089,
+   "polish_edge_enter": 0.0009,
+   "polish_edge_exit": 0.0009,
+   "polish_enter": -0.00019,
+   "polish_exit": -0.00019,
+   "rub_enter": -0.00056,
+   "rub_exit": -0.00056,
+   "rub_handheld": -0.00012
+  },
+  "holds_vs_ideal_object_frame_max_pos_m": 3.02e-07
+ },
+ "adapter_rules": {
+  "polisher_root": "sandstone_grinder_slab * worker_origin",
+  "worked_blade": "blade_hold_L * inverse(blade_center) during polish_blade / polish_edge(_enter/_exit), at polish_enter end and polish_exit start; otherwise slab * blade_rest * inverse(blade_center). blade_hold * inverse(blade_center) agrees within the reported tolerance (both hands on the blade).",
+  "rub_props": "blade = blade_hold_L * inverse(blade_center); rubber = blade_hold * inverse(sandstone_rubber.grip); shown for rub_enter u >= 0.85, rub_handheld, rub_exit u <= 0.15 (hidden otherwise: picked up / put away off-screen)",
+  "water_bowl": "slab * water_bowl_spot",
+  "slurry_patch": "slab root",
+  "godot_import": "person_polishing.glb.import: animations polish_blade, polish_edge, rub_handheld settings/loop_mode = 1; PATH:AnimationPlayer optimizer/enabled = false (checks/godot_person_polishing.glb.import.txt)",
+  "clip_graph": "idle -> polish_enter -> polish_blade* -> [polish_edge_enter -> polish_edge* -> polish_edge_exit ->] polish_blade* -> polish_exit -> idle; idle -> rub_enter -> rub_handheld* -> rub_exit -> idle"
+ },
+ "reference_ids": [
+  "JIZ24",
+  "VON18",
+  "HAM16",
+  "NB07",
+  "NB08",
+  "NB09"
+ ],
+ "fixture_hashes": {
+  "NEO-PERSON-001 r001 fixture_NEO-PERSON-001/models/person_neo_a.glb": "211f4c20c280268a47802ea84b151d1dae29e6037665482d5fcbf8bb12299bfc",
+  "NEO-PERSON-001 r001 fixture_NEO-PERSON-001/source/neo_person_001.blend": "f62e9870404ae8e9c7d92c3ed028f9fa67430d6fb22746597f58f9dfb6f7ec85",
+  "NEO-PERSON-001 r001 fixture_NEO-PERSON-001/source/gen_neo_person.py": "e7373f6608caa72825c9fb89fc5ad740b824a04f00e3f3367147a7b1caa818b1",
+  "NEO-PERSON-001 r001 fixture_NEO-PERSON-001/source/palette_a.png": "88c0fe5512064d96a4f46368c13718c44881d070a313c4c4d4ad58ce5e967e92",
+  "NEO-PERSON-001 r001 fixture_NEO-PERSON-001/source/glb_eval.py": "3a7adb0a226b8eb3f151d7dd1677cedd7cfc3f0e4c47df18635ba7a02f7316f7",
+  "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+ },
+ "parts_and_uncertainties": [
+  "Blank shape (roughout facets, crust patches, sizes) is R; only the shoe-last type and the ~20 mm edge come from E via the NEO-ADZE-001 brief (TEG12) and the finishing step from JIZ24 p. 62.",
+  "Grinder slab size, hollow depth/arc, groove count and the rubber size are R; JIZ24 p. 62 says only 'sandstone grinders of various forms'.",
+  "Water use (bowl, slurry) is R.",
+  "Posture (kneeling at the slab; seated with legs forward for hand-held rubbing), stroke lengths, tempo and grinding time are R.",
+  "Grooves on the slab follow the grooved-abrader comparator (HAM16 p. 255, NW Europe), not a Bohemian find.",
+  "Hoard: 'hoards of semi-finished and/or finished tools are known' (JIZ24 p. 62 after Vencl 1975); the bark wrap, pit and count of five are R/F.",
+  "No drilling, no sawing rig, no sawn groove on any blank (historical boundary)."
+ ],
+ "own_work_license": "CC BY 4.0 (Strata Bohemica project work)",
+ "incorporated_resources": [],
+ "deviations": [
+  "Base body NEO-PERSON-001 r001 from its origin branch (not merged on main; the assignment directs its use). Clips retarget to PERSON r002 by bone name.",
+  "Extra clips polish_edge_enter / polish_edge_exit (0.5 s each) so polish_edge is entered and left through one-shots from the polish_blade loop pose; extra clips rub_enter / rub_exit (1.6 s) because rub_handheld is seated and must start/end through enter/exit clips (README rule 4).",
+  "rub_handheld is seated with the legs forward and together (knees-up sitting tents the NEO-PERSON-001 skirt; NEO-POTTERY-002 found the same).",
+  "Extra anchors: base_center (slab, bowl, hoard, slurry), blade_rest and water_bowl_spot (slab).",
+  "Kit totals 4 materials / 2 textures because the character GLB must keep the NEO-PERSON-001 materials and 256 px palette byte-identical; the props alone use 2 materials and one 512 px atlas (brief limit).",
+  "NEO-ADZE-001 is not merged: the finished blade matches its PR #118 adze_blade_shoelast export bounds (read from commit 6a0ea30) and the NEO-ADZE-001.md proportions; geometry is new.",
+  "HOUSE-001 (Bronze Age fixture) stands in for NEO-HOUSE-001 in the GPU demo, for scale and eaves only.",
+  "tools/inspect_asset.py was not used or edited (it does not know this ID); independent measurements are in checks/."
+ ]
+}
