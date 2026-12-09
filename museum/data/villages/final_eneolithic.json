@@ -1,7 +1,7 @@
 {
   "id": "final_eneolithic",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Final Eneolithic scene on the museum terrain, T0 step: 2 homesteads, a post house and a log house, about 72 m apart (the plan asks for about 150 m, or 90-110 m compressed; the 70 m disc holds less, F). Positions are our choice (F). No cemetery, barrows, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Kůlový dům",
       "class": "F",
       "pos": [
-        -20.0,
-        3.0
+        -125.0,
+        -102.0
       ],
-      "y": 13.27,
+      "y": 92.115,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        46.0,
-        -27.0
+        -59.0,
+        -132.0
       ],
-      "y": 12.84,
+      "y": 93.605,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -34,33 +34,33 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -92.0,
+    -117.0
   ],
   "platforms": [
     {
       "bounds": [
-        -27.0,
-        -4.0,
-        -13.0,
-        10.0
+        -132.0,
+        -109.0,
+        -118.0,
+        -95.0
       ],
-      "level_m": 13.27
+      "level_m": 92.115
     },
     {
       "bounds": [
-        39.0,
-        -34.0,
-        53.0,
-        -20.0
+        -66.0,
+        -139.0,
+        -52.0,
+        -125.0
       ],
-      "level_m": 12.84
+      "level_m": 93.605
     }
   ]
 }

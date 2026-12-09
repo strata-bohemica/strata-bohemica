@@ -81,15 +81,15 @@ func _steepest() -> Array:
 	var best := 0.0
 	var at := Vector2.ZERO
 	var up := Vector2.ZERO
-	for xi in range(-176, 177, 4):
-		for zi in range(-176, 177, 4):
+	for xi in range(-440, 441, 4):
+		for zi in range(-440, 441, 4):
 			var n: Vector3 = terrain.normal_at(float(xi), float(zi))
 			var g := Vector2(-n.x, -n.z)
 			if g.length() < 1e-4:
 				continue
 			var d := g.normalized()
 			var end := Vector2(xi, zi) + d * 14.0
-			if maxf(absf(end.x), absf(end.y)) > 184.0:
+			if end.length() > 465.0:
 				continue
 			var slope: float = (terrain.height_at(end.x, end.y) - terrain.height_at(xi, zi)) / 14.0
 			if slope > best and slope <= MAX_FIELD_SLOPE:

@@ -1,7 +1,7 @@
 {
   "id": "late_medieval",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical epilogue 'today' on the museum terrain, T0 step: 3 farmstead platforms as pending homesteads, so the scene has something to stand on; how an epoch without households is shown for good is still open. Positions are our choice (F). No hollow ways, ponds, forest or survey yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Plošina zaniklého statku",
       "class": "F",
       "pos": [
-        -44.5,
-        -53.0
+        165.5,
+        107.0
       ],
-      "y": 13.415,
+      "y": 22.029,
       "yaw_deg": 90.0,
       "door": "E"
     },
@@ -23,10 +23,10 @@
       "label": "Plošina statku",
       "class": "F",
       "pos": [
-        -9.5,
-        -53.0
+        200.5,
+        107.0
       ],
-      "y": 13.207,
+      "y": 22.266,
       "yaw_deg": 90.0,
       "door": "E"
     },
@@ -36,10 +36,10 @@
       "label": "Plošina zaniklého statku",
       "class": "F",
       "pos": [
-        25.5,
-        -53.0
+        235.5,
+        107.0
       ],
-      "y": 13.135,
+      "y": 22.775,
       "yaw_deg": 90.0,
       "door": "E"
     }
@@ -47,13 +47,13 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    8,
-    -27
+    218,
+    133
   ]
 }

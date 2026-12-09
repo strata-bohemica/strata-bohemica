@@ -1,7 +1,7 @@
 {
   "id": "early_state",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical early-state village on the museum terrain, T0 step: 2 log houses on the terrace, the official's house on higher ground and the church on the flat spur east of it; every position is our choice (F). No cemetery, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        24.5,
-        2.0
+        -80.5,
+        -103.0
       ],
-      "y": 13.005,
+      "y": 92.964,
       "yaw_deg": 15.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        11.0,
-        3.5
+        -94.0,
+        -101.5
       ],
-      "y": 13.085,
+      "y": 92.64,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Dvorec úředníka",
       "class": "F",
       "pos": [
-        26.0,
-        -41.0
+        -79.0,
+        -146.0
       ],
-      "y": 12.99,
+      "y": 93.39,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -49,10 +49,10 @@
       "label": "Kostel",
       "class": "F",
       "pos": [
-        43.0,
-        -27.0
+        -62.0,
+        -132.0
       ],
-      "y": 12.877,
+      "y": 93.55,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -60,51 +60,51 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -78.9,
+    -120.6
   ],
   "platforms": [
     {
       "bounds": [
-        17.5,
-        -5.0,
-        31.5,
-        9.0
+        -87.5,
+        -110.0,
+        -73.5,
+        -96.0
       ],
-      "level_m": 13.005
+      "level_m": 92.964
     },
     {
       "bounds": [
-        4.0,
-        -3.5,
-        18.0,
-        10.5
+        -101.0,
+        -108.5,
+        -87.0,
+        -94.5
       ],
-      "level_m": 13.085
+      "level_m": 92.64
     },
     {
       "bounds": [
-        19.0,
-        -48.0,
-        33.0,
-        -34.0
+        -86.0,
+        -153.0,
+        -72.0,
+        -139.0
       ],
-      "level_m": 12.99
+      "level_m": 93.39
     },
     {
       "bounds": [
-        36.0,
-        -34.0,
-        50.0,
-        -20.0
+        -69.0,
+        -139.0,
+        -55.0,
+        -125.0
       ],
-      "level_m": 12.877
+      "level_m": 93.55
     }
   ]
 }

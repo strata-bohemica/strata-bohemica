@@ -10,6 +10,7 @@ on:
       - 'project.godot'
       - 'default_bus_layout.tres'
       - 'checks/web_audio/**'
+      - 'checks/museum_village/check_exported_epochs.gd'
       - 'export_presets.cfg'
       - '.github/workflows/pages.yml'
   pull_request:                  # build only (never deploys), so a change to the build is checked before it is merged
@@ -20,6 +21,7 @@ on:
       - 'project.godot'
       - 'default_bus_layout.tres'
       - 'checks/web_audio/**'
+      - 'checks/museum_village/check_exported_epochs.gd'
       - 'export_presets.cfg'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -52,6 +54,12 @@ jobs:
           godot --headless --export-release "Web" build/web/index.html
           ls -la build/web
           du -h build/web/index.pck
+      - name: Visit every epoch in the exported spectator museum
+        run: |
+          project="$PWD"
+          run_dir="$(mktemp -d)"
+          cd "$run_dir"
+          timeout 300 godot --headless --main-pack "$project/build/web/index.pck" --script "$project/checks/museum_village/check_exported_epochs.gd"
       - uses: actions/upload-artifact@v4          # the raw export, for the audio output check below
         with:
           name: web-export

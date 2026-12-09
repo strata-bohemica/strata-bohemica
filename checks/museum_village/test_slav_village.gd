@@ -10,7 +10,7 @@ const Terrain = preload("res://museum/core/terrain.gd")
 const PERIOD := "res://museum/data/periods/early_slavic.json"
 const VILLAGE := "res://museum/data/villages/early_slavic.json"
 const TERRAIN := "res://museum/data/villages/early_slavic-terrain.json"
-const BASE_TERRAIN := "res://museum/data/landscape/terrace.json"
+const BASE_TERRAIN := "res://museum/data/landscape/twin_crowns.json"
 const HOMESTEADS := "res://museum/data/homesteads/early_slavic/"
 const FULL_HOUSES := {1: "SLAV-HOUSE-001/house_297x288", 2: "SLAV-HOUSE-001/house_312x298", 3: "SLAV-HOUSE-001/house_394x366"}
 const CONSTRUCTION := "SLAV-HOUSE-002/house_state_frame"
@@ -35,7 +35,7 @@ func _init() -> void:
 	td = td as Dictionary
 	t.eq(Schema.validate_village(v, float(period.day_length_s)).size(), 0, "the SLAV village validates %s" % [Schema.validate_village(v, float(period.day_length_s))])
 	t.eq(Schema.validate_terrain(td).size(), 0, "the SLAV terrain validates %s" % [Schema.validate_terrain(td)])
-	t.eq(str(period.village.terrain), "landscape/terrace.json", "the manifest points at the shared terrain")
+	t.eq(str(period.village.terrain), "landscape/twin_crowns.json", "the manifest points at the shared terrain")
 	t.eq((period.homesteads as Array).size(), 4, "the manifest lists four homesteads")
 	t.ok(str(v.note).contains("F"), "the village note carries class F")
 	t.eq(str(v.memory_class), "F", "the refuse pits are a class-F memory layer")
@@ -110,7 +110,7 @@ func _init() -> void:
 		half_of[id] = Fixture.house_half(str(hs.house.model))
 		t.ok((half_of[id] as Vector2).x > 2.0 and (half_of[id] as Vector2).y > 3.0, "house %d model has an envelope" % id)
 	t.ok(not _paths_cross_houses(v.paths, houses, half_of), "no path segment enters a house envelope grown by 0.5 m")
-	var broken := [{"points": [[-10.0, 10.0], [26.0, 10.0]]}]
+	var broken := [{"points": [[houses[0].pos[0] - 10, houses[0].pos[1]], [houses[0].pos[0] + 10, houses[0].pos[1]]]}]
 	t.ok(_paths_cross_houses(broken, houses, half_of), "control: a path through the terrace is caught")
 	t.ok((v.paths as Array).size() >= 4, "the village has paths")
 	t.eq(str(v.get("path_kit", "")), "SLAV-HAMLET-001/path_segments", "the path kit is named (drawn as a ribbon in v1)")

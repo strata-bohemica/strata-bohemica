@@ -45,7 +45,20 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	for h in village.houses:
 		var th := deg_to_rad(float(h.yaw_deg))
 		_yards.append(Vector2(h.pos[0] + sin(th) * 6.0, h.pos[1] + cos(th) * 6.0))
-	if village.get("landscape") == "terrace":
+	if village.get("landscape") == "twin_crowns":
+		_shared_ground = preload("res://museum/view/twin_crowns.gd").new()
+		add_child(_shared_ground)
+		_shared_ground.build(terrain)
+		if village.has("millrace"):
+			var course: Dictionary = village.millrace
+			var points := []
+			for p in course.points:
+				points.append([p[0], p[2]])
+			var levels := []
+			for p in course.points:
+				levels.append(p[1])
+			_add_surface(_ribbon_mesh(points, course.width_m, Color("#668e9a"), 0.7, 0.85, 0.0, false, levels), false, true)
+	elif village.get("landscape") == "terrace":
 		_shared_ground = preload("res://museum/view/shared_landscape.gd").new()
 		_shared_ground.terrain = terrain
 		_shared_ground.brook_banks = village.stream.banks
@@ -278,7 +291,7 @@ func _skirt_mesh() -> ArrayMesh:
 	return _mesh(verts, norms, cols, idx)
 
 ## A strip along a polyline of [x, z] points, draped on the ground. Centre alpha a_mid, edges a_edge.
-func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mid: float, lift: float, fade_ends: bool = false) -> ArrayMesh:
+func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mid: float, lift: float, fade_ends: bool = false, levels: Array = []) -> ArrayMesh:
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
@@ -295,7 +308,7 @@ func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mi
 			var y: float = terrain.height_at(q.x, q.y) + lift
 			if width > 3.0:
 				y = terrain.height_at(p.x, p.y) + lift
-			verts.append(Vector3(q.x, y, q.y))
+			verts.append(Vector3(q.x, y if levels.is_empty() else float(levels[i]), q.y))
 			norms.append(Vector3.UP)
 			var c := color
 			c.a = a_edge if k != 1 else a_mid

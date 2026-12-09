@@ -1,7 +1,7 @@
 {
   "id": "hillfort_age",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Hillfort-period village on the museum terrain, T0 step: 5 houses (4 log, 1 wattle) after the epoch plan, without a rampart; every position is our choice (F). No fields, paths or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        24.5,
-        2.0
+        -80.5,
+        -103.0
       ],
-      "y": 13.005,
+      "y": 92.9,
       "yaw_deg": 15.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        11.0,
-        3.5
+        -94.0,
+        -101.5
       ],
-      "y": 13.085,
+      "y": 92.9,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        32.0,
-        -1.0
+        -73.0,
+        -106.0
       ],
-      "y": 12.96,
+      "y": 92.9,
       "yaw_deg": 15.0,
       "door": "S"
     },
@@ -49,10 +49,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        9.5,
-        -5.5
+        -95.5,
+        -110.5
       ],
-      "y": 13.092,
+      "y": 92.9,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -62,10 +62,10 @@
       "label": "Pletený dům",
       "class": "F",
       "pos": [
-        30.5,
-        15.5
+        -74.5,
+        -89.5
       ],
-      "y": 12.967,
+      "y": 92.9,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -73,60 +73,60 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -83.5,
+    -102.1
   ],
   "platforms": [
     {
       "bounds": [
-        17.5,
-        -5.0,
-        31.5,
-        9.0
+        -87.5,
+        -110.0,
+        -73.5,
+        -96.0
       ],
-      "level_m": 13.005
+      "level_m": 92.9
     },
     {
       "bounds": [
-        4.0,
-        -3.5,
-        18.0,
-        10.5
+        -101.0,
+        -108.5,
+        -87.0,
+        -94.5
       ],
-      "level_m": 13.085
+      "level_m": 92.9
     },
     {
       "bounds": [
-        25.0,
-        -8.0,
-        39.0,
-        6.0
+        -80.0,
+        -113.0,
+        -66.0,
+        -99.0
       ],
-      "level_m": 12.96
+      "level_m": 92.9
     },
     {
       "bounds": [
-        2.5,
-        -12.5,
-        16.5,
-        1.5
+        -102.5,
+        -117.5,
+        -88.5,
+        -103.5
       ],
-      "level_m": 13.092
+      "level_m": 92.9
     },
     {
       "bounds": [
-        23.5,
-        8.5,
-        37.5,
-        22.5
+        -81.5,
+        -96.5,
+        -67.5,
+        -82.5
       ],
-      "level_m": 12.967
+      "level_m": 92.9
     }
   ]
 }

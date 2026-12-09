@@ -45,9 +45,13 @@ func _cut(c: Dictionary) -> void:
 	var half := Vector2.ZERO
 	if c.get("half_extents_m") is Array and (c.half_extents_m as Array).size() >= 2:
 		half = Vector2(maxf(0.0, float(c.half_extents_m[0])), maxf(0.0, float(c.half_extents_m[1])))
-	for row in range(size):
+	# Bound the scan by the circumscribed radius, including rotated rectangles.
+	var reach := (half.length() if shape == "rect" else r) + edge
+	var rows := Vector2i(maxi(0, floori((z0-cz-reach)/step)), mini(size, ceili((z0-cz+reach)/step)+1))
+	var cols := Vector2i(maxi(0, floori((cx-reach-x0)/step)), mini(size, ceili((cx+reach-x0)/step)+1))
+	for row in range(rows.x, rows.y):
 		var z := z0 - row * step
-		for col in range(size):
+		for col in range(cols.x, cols.y):
 			var x := x0 + col * step
 			var dx := x - cx
 			var dz := z - cz

@@ -94,6 +94,11 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 	if not furrows is Dictionary:      # a missing or broken file is one clear error here, not a crash further down
 		errors.append("furrows: cannot read %s" % (DATA + str(period.village.furrows)))
 		furrows = {}
+	if village.get("stream") is Dictionary and village.stream.has("centerline"):
+		var points = Schema.load_json(DATA + str(village.stream.centerline))
+		if not points is Array or points.size() < 2:
+			return _refused(PackedStringArray(["epoch %s: invalid brook centreline" % epoch_id]))
+		village.stream.points = points
 	if village.get("stream") is Dictionary and village.stream.has("source"):
 		var banks = Schema.load_json(DATA + str(village.stream.source))
 		if not banks is Array or banks.size() < 4 or banks.size() % 2 != 0:

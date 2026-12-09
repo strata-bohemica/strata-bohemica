@@ -5,7 +5,7 @@ const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const VILLAGE := "res://museum/data/villages/high_medieval.json"
-const TERRAIN := "res://museum/data/landscape/terrace.json"
+const TERRAIN := "res://museum/data/landscape/twin_crowns.json"
 
 ## The farthest parcel corner from the village centre (the disc origin). Pure, so a broken parcel can be
 ## proved to fail the check in the control below.
@@ -30,7 +30,7 @@ func _init() -> void:
 	t.eq(Schema.validate_terrain(td).size(), 0, "the shared terrain validates")
 
 	var radius := float(v.disc_radius_m)
-	t.ok(absf(radius - 192.0) < 1e-9, "the shared terrace extends 192 metres from the origin")
+	t.ok(absf(radius - 500.0) < 1e-9, "the shared terrace extends 500 metres from the origin")
 
 	# Eight usedlosti, one parcel each, two rows of four.
 	var houses: Array = v.houses
@@ -108,7 +108,7 @@ func _init() -> void:
 
 	# The shared surface supports local earthworks. Test the actual loaded heights.
 	var period = Schema.load_json("res://museum/data/periods/high_medieval.json")
-	t.eq(str(period.village.terrain), "landscape/terrace.json", "MED uses the shared terrain")
+	t.eq(str(period.village.terrain), "landscape/twin_crowns.json", "MED uses the shared terrain")
 	var world := preload("res://museum/app/village_loader.gd").load_all("high_medieval")
 	var base = preload("res://museum/core/terrain.gd").from_dict(td)
 	t.ok(v.cuts.size() >= 4, "pond and hollow way have local cuts")

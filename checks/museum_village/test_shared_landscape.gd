@@ -65,10 +65,10 @@ func _visit_all(t) -> void:
 		await process_frame
 		t.ok(not is_instance_valid(old), "%s releases the previous scene" % id)
 		t.eq(app.epoch_id,id,"%s is active" % id)
-		t.eq(app.world.period.village.terrain,"landscape/terrace.json","%s shares the terrain grid" % id)
+		t.eq(app.world.period.village.terrain,"landscape/twin_crowns.json","%s shares the terrain grid" % id)
 		t.eq(app.village.terrain_view._shared_ground.terrain, app.world.terrain, "%s renders and collides with its queried surface" % id)
-		var sampled: float = app.world.terrain.height_at(104,70)
-		t.ok(absf(sampled-2.16)<0.011,"%s preserves the ford bed" % id)
+		var sampled: float = app.world.terrain.height_at(345,-124)
+		t.ok(absf(sampled - (-0.145)) < 0.06,"%s preserves the ford bed" % id)
 		for h in app.world.village.houses:
 			var root_pos: Vector3 = app.village.house_world(h.id)
 			t.ok(absf(root_pos.y - float(h.get("root_y",h.y))) < 0.05, "%s house %s stands at its designed elevation" % [id,h.id])

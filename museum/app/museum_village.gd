@@ -36,7 +36,7 @@ const FOCUS_DIST := 15.0
 const NARROW_OVERVIEW_DIST := 205.0
 const MIN_OVERVIEW_DIST := 30.0
 const MIN_FOCUS_DIST := 4.0
-const MAX_DIST := 300.0
+const MAX_DIST := 1500.0
 const EPOCH_SEED := 11              # the transition scene is the same every time (a pure function of p and this seed)
 const HOUSE_DIST := 32.0           # an unstaffed house is looked at from further away (there is no person to see)
 
@@ -469,6 +469,7 @@ func _finish_transition() -> void:
 	weather.set_quality(quality)
 	transition = {}
 	select(0)
+	cam_target = _focus_target()
 
 ## Jump to a time of day (0..1), keeping the day number.
 func scrub(fraction: float) -> void:

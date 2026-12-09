@@ -33,14 +33,15 @@ func _initialize() -> void:
 		t.eq(wrong, 0, "house %d: clicking along its whole ridge (%.1f m) picks it" % [id, half.x * 2.0])
 
 	# ground mesh: vertices sit on the terrain, triangles face up (front faces in Godot are clockwise)
-	var ground: MeshInstance3D = view.terrain_view._shared_ground.surface.get_child(0)
+	var ground: MeshInstance3D = view.terrain_view._shared_ground.surface.get_parent()
 	var arrays: Array = ground.mesh.surface_get_arrays(0)
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	t.ok(verts.size() > 15000, "ground has many vertices (%d)" % verts.size())
 	var off := 0.0
 	for i in range(0, verts.size(), 97):
-		off = maxf(off, absf(verts[i].y - all.terrain.height_at(verts[i].x, verts[i].z)))
+		var point: Vector3 = ground.to_global(verts[i])
+		off = maxf(off, absf(point.y - all.terrain.height_at(point.x, point.z)))
 	t.ok(off < 1e-3, "ground vertices lie on the terrain (max off %.5f)" % off)
 	var up := 0
 	var total := 0

@@ -12,7 +12,7 @@ func _init() -> void:
 	var village: Dictionary = all.village
 	var radius: float = float(village.disc_radius_m)
 	t.eq(all.errors.size(), 0, "village and terrain data validate")
-	t.eq(terrain.size, 193, "terrain grid has 193 samples per axis")
+	t.eq(terrain.size, 501, "terrain grid has 501 samples per axis")
 	var lo := INF
 	var hi := -INF
 	for h in terrain.heights:
@@ -21,13 +21,13 @@ func _init() -> void:
 		hi = maxf(hi, h)
 		if not is_finite(h):
 			break
-	t.ok(lo > 0.9 and lo < 1.1, "eastern bed elevation matches the local datum")
-	t.ok(hi > 8.0 and hi < 26.0, "the land has relief (%.1f m)" % hi)
+	t.ok(lo < -5.0 and lo > -12.0, "brook bed reaches the lowland outlet")
+	t.ok(hi > 170.0 and hi < 180.0, "the land has relief (%.1f m)" % hi)
 	# bilinear lookup is exact on grid points and between them
 	t.ok(absf(terrain.height_at(terrain.x0 + 10.0 * terrain.step, terrain.z0 - 20.0 * terrain.step) - terrain.heights[20 * terrain.size + 10]) < 1e-5, "height_at is exact on a grid point")
 	var mid: float = terrain.height_at(terrain.x0 + 10.5 * terrain.step, terrain.z0 - 20.0 * terrain.step)
 	t.ok(mid >= minf(terrain.heights[20 * terrain.size + 10], terrain.heights[20 * terrain.size + 11]) - 1e-5 and mid <= maxf(terrain.heights[20 * terrain.size + 10], terrain.heights[20 * terrain.size + 11]) + 1e-5, "height_at interpolates between grid points")
-	t.ok(terrain.normal_at(0, 0).y > 0.5, "the ground faces up")
+	t.ok(terrain.normal_at(village.houses[0].pos[0], village.houses[0].pos[1]).y > 0.95, "the ground faces up")
 
 	# (SB-096) a cut is a local depression in the height field; the ground outside stays exactly as it was
 	var flat_data := {"schema": 1, "size": 9, "step_m": 1.0, "x0": -4.0, "z0": 4.0, "heights_cm": []}

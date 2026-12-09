@@ -519,13 +519,13 @@ func _performance(t) -> void:
 	var state_us := Time.get_ticks_usec() - started
 	var started_build := Time.get_ticks_usec()
 	var world = Schema.load_json(DATA + "villages/early_slavic.json")
-	var terrain = Schema.load_json(DATA + "landscape/terrace.json")
+	var terrain = Schema.load_json(DATA + "landscape/twin_crowns.json")
 	var build_us := Time.get_ticks_usec() - started_build
 	var per_step_ms := state_us / 1000.0 / float(STEPS + 1)
 	print("slav_transition: %d state steps in %.1f ms (%.3f ms per step, %.1f %% of a 60 Hz frame); the SLAV village and shared terrain data load in %.1f ms; sizes %d / %d bytes" % [
 		STEPS + 1, state_us / 1000.0, per_step_ms, per_step_ms / 16.7 * 100.0, build_us / 1000.0,
 		FileAccess.get_file_as_bytes(DATA + "villages/early_slavic.json").size(),
-		FileAccess.get_file_as_bytes(DATA + "landscape/terrace.json").size()])
+		FileAccess.get_file_as_bytes(DATA + "landscape/twin_crowns.json").size()])
 	t.ok(state_us < 2000000, "the transition state stays cheap: %d steps in %.1f ms (< 2 s)" % [STEPS + 1, state_us / 1000.0])
 	t.ok(world is Dictionary and terrain is Dictionary, "the SLAV village and terrain read for the measurement")
 	# the state is a pure function of (from, to, p, seed): the same call twice costs the same and gives the same state

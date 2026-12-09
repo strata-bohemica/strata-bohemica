@@ -1,7 +1,7 @@
 {
   "id": "middle_bronze",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Middle Bronze Age hamlet on the museum terrain, T0 step: 3 trench-founded houses (two 12 x 5 m, one 8 x 6 m) and the optional 4 x 6 m post hut (F, SB-379) in one group, long axis NW-SE as the plan asks; positions are our choice (F). The second 12 x 5 m house uses the plain model instead of the limewashed variant (F). No fields, paths, barrows or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Dům se žlabem 12 × 5 m",
       "class": "F",
       "pos": [
-        29.0,
-        0.5
+        -76.0,
+        -104.5
       ],
-      "y": 12.975,
+      "y": 93.088,
       "yaw_deg": -45.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Dům se žlabem 12 × 5 m",
       "class": "F",
       "pos": [
-        8.0,
-        -1.0
+        -97.0,
+        -106.0
       ],
-      "y": 13.1,
+      "y": 92.67,
       "yaw_deg": -45.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Dům se žlabem 8 × 6 m",
       "class": "F",
       "pos": [
-        33.5,
-        18.5
+        -71.5,
+        -86.5
       ],
-      "y": 12.953,
+      "y": 92.895,
       "yaw_deg": -45.0,
       "door": "S"
     },
@@ -49,10 +49,10 @@
       "label": "Kůlová chata 4 × 6 m (volitelná)",
       "class": "F",
       "pos": [
-        16.0,
-        7.0
+        -89.0,
+        -98.0
       ],
-      "y": 13.05,
+      "y": 92.68,
       "yaw_deg": -45.0,
       "door": "S"
     }
@@ -60,51 +60,51 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -83.4,
+    -98.8
   ],
   "platforms": [
     {
       "bounds": [
-        22.0,
-        -6.5,
-        36.0,
-        7.5
+        -83.0,
+        -111.5,
+        -69.0,
+        -97.5
       ],
-      "level_m": 12.975
+      "level_m": 93.088
     },
     {
       "bounds": [
-        1.0,
-        -8.0,
-        15.0,
-        6.0
+        -104.0,
+        -113.0,
+        -90.0,
+        -99.0
       ],
-      "level_m": 13.1
+      "level_m": 92.67
     },
     {
       "bounds": [
-        26.5,
-        11.5,
-        40.5,
-        25.5
+        -78.5,
+        -93.5,
+        -64.5,
+        -79.5
       ],
-      "level_m": 12.953
+      "level_m": 92.895
     },
     {
       "bounds": [
-        9.0,
-        0.0,
-        23.0,
-        14.0
+        -96.0,
+        -105.0,
+        -82.0,
+        -91.0
       ],
-      "level_m": 13.05
+      "level_m": 92.68
     }
   ]
 }

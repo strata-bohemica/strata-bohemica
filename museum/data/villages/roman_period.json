@@ -1,7 +1,7 @@
 {
   "id": "roman_period",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Roman-period hamlet on the museum terrain, T0 step: 2 post houses (6 x 5 m and 5.6 x 5 m), one per homestead, and one sunken hut (4.2 x 3.4 m, SB-379), within 45 m of each other as the plan asks; positions are our choice (F). The sunken hut stands on the surface (the epoch has no terrain file of its own, so no cut-out); storage pits wait for the terrain cut-out. No fields, paths or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Kůlový dům 6 × 5 m",
       "class": "F",
       "pos": [
-        29.0,
-        2.0
+        -76.0,
+        -103.0
       ],
-      "y": 12.975,
+      "y": 93.065,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Kůlový dům 5,6 × 5 m",
       "class": "F",
       "pos": [
-        11.0,
-        2.0
+        -94.0,
+        -103.0
       ],
-      "y": 13.085,
+      "y": 92.67,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Zemnice 4,2 × 3,4 m",
       "class": "F",
       "pos": [
-        29.0,
-        15.0
+        -76.0,
+        -90.0
       ],
-      "y": 12.975,
+      "y": 92.85,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -47,42 +47,42 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -82.0,
+    -98.7
   ],
   "platforms": [
     {
       "bounds": [
-        22.0,
-        -5.0,
-        36.0,
-        9.0
+        -83.0,
+        -110.0,
+        -69.0,
+        -96.0
       ],
-      "level_m": 12.975
+      "level_m": 93.065
     },
     {
       "bounds": [
-        4.0,
-        -5.0,
-        18.0,
-        9.0
+        -101.0,
+        -110.0,
+        -87.0,
+        -96.0
       ],
-      "level_m": 13.085
+      "level_m": 92.67
     },
     {
       "bounds": [
-        22.0,
-        8.0,
-        36.0,
-        22.0
+        -83.0,
+        -97.0,
+        -69.0,
+        -83.0
       ],
-      "level_m": 12.975
+      "level_m": 92.85
     }
   ]
 }

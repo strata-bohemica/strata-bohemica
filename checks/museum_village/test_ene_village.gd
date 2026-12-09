@@ -72,5 +72,5 @@ func _init() -> void:
 		t.ok(terrain.spread_in_circle(p.x, p.y, 3.0) < 0.35, "house %d stands on a level pad (%.2f m)" % [int(h.id), terrain.spread_in_circle(p.x, p.y, 3.0)])
 		t.ok(absf(terrain.height_at(p.x, p.y) - float(h.y)) < 0.05, "house %d: y matches the terrain" % int(h.id))
 	# the plateau itself: flat top, readable bank
-	t.ok(terrain.spread_in_circle(-87.0, -28.0, 12.0) < 0.1, "the spur top is flat")
+	t.ok(terrain.spread_in_circle(v.houses[0].pos[0], v.houses[0].pos[1], 12.0) < 0.1, "the spur top is flat")
 	quit(t.finish("ene_village"))

@@ -1,7 +1,7 @@
 {
   "id": "migration_period",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Migration-period farmstead on the museum terrain, T0 step: one farmstead of two sunken huts about 10 m apart (the plan gives 6-10 m), the larger lived in, the smaller a store or workshop. The sunken huts stand on the surface until the terrain cut-out (F). Positions are our choice (F). No yard, pits, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Větší zemnice",
       "class": "F",
       "pos": [
-        24.0,
-        2.0
+        -81.0,
+        -103.0
       ],
-      "y": 13.01,
+      "y": 92.953,
       "yaw_deg": 0.0,
       "door": "S",
       "note": "F: a sunken hut, standing on the surface until the terrain cut-out (T1)."
@@ -24,10 +24,10 @@
       "label": "Menší zemnice",
       "class": "F",
       "pos": [
-        34.0,
-        1.0
+        -71.0,
+        -104.0
       ],
-      "y": 12.95,
+      "y": 93.195,
       "yaw_deg": 0.0,
       "door": "S",
       "note": "F: a sunken hut, standing on the surface until the terrain cut-out (T1)."
@@ -36,33 +36,33 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -76.0,
+    -103.5
   ],
   "platforms": [
     {
       "bounds": [
-        17.0,
-        -5.0,
-        31.0,
-        9.0
+        -88.0,
+        -110.0,
+        -74.0,
+        -96.0
       ],
-      "level_m": 13.01
+      "level_m": 92.953
     },
     {
       "bounds": [
-        27.0,
-        -6.0,
-        41.0,
-        8.0
+        -78.0,
+        -111.0,
+        -64.0,
+        -97.0
       ],
-      "level_m": 12.95
+      "level_m": 93.195
     }
   ]
 }

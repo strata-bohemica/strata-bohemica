@@ -1,7 +1,7 @@
 {
   "id": "la_tene",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical La Tène farmstead on the museum terrain, T0 step: 3 post houses 12 x 6 m (the plan's upper count of 2-3 homesteads); positions and turning are our choice (F). The optional sunken hut waits for the terrain cut-out. No fields, paths or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Kůlový dům 12 × 6 m",
       "class": "F",
       "pos": [
-        29.0,
-        0.5
+        -119.0,
+        -112.5
       ],
-      "y": 12.975,
+      "y": 92.457,
       "yaw_deg": 10.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Kůlový dům 12 × 6 m",
       "class": "F",
       "pos": [
-        8.0,
-        0.5
+        -140.0,
+        -112.5
       ],
-      "y": 13.1,
+      "y": 92.193,
       "yaw_deg": -10.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Kůlový dům 12 × 6 m",
       "class": "F",
       "pos": [
-        33.5,
-        18.5
+        -114.5,
+        -94.5
       ],
-      "y": 12.953,
+      "y": 92.083,
       "yaw_deg": -10.0,
       "door": "S"
     }
@@ -47,42 +47,42 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -124.5,
+    -106.5
   ],
   "platforms": [
     {
       "bounds": [
-        22.0,
-        -6.5,
-        36.0,
-        7.5
+        -126.0,
+        -119.5,
+        -112.0,
+        -105.5
       ],
-      "level_m": 12.975
+      "level_m": 92.457
     },
     {
       "bounds": [
-        1.0,
-        -6.5,
-        15.0,
-        7.5
+        -147.0,
+        -119.5,
+        -133.0,
+        -105.5
       ],
-      "level_m": 13.1
+      "level_m": 92.193
     },
     {
       "bounds": [
-        26.5,
-        11.5,
-        40.5,
-        25.5
+        -121.5,
+        -101.5,
+        -107.5,
+        -87.5
       ],
-      "level_m": 12.953
+      "level_m": 92.083
     }
   ]
 }

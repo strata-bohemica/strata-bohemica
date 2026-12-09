@@ -1,7 +1,7 @@
 {
   "id": "late_neolithic",
   "schema": 1,
-  "disc_radius_m": 192,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Late Neolithic settlement on the museum terrain, T0 step: 4 longhouses (2 with antae, 2 with an apse) in two loose rows, turned 6 degrees west of north as the house model's notes give; positions are our choice (F). No rondel, pits, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Dlouhý dům s apsidou",
       "class": "F",
       "pos": [
-        34.5,
-        9.5
+        -68.5,
+        -110.5
       ],
-      "y": 12.945,
+      "y": 93.315,
       "yaw_deg": 6.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Dlouhý dům s předsíní",
       "class": "F",
       "pos": [
-        9.0,
-        0.5
+        -94.0,
+        -119.5
       ],
-      "y": 13.095,
+      "y": 92.953,
       "yaw_deg": 6.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Dlouhý dům s apsidou",
       "class": "F",
       "pos": [
-        34.5,
-        -41.5
+        -68.5,
+        -161.5
       ],
-      "y": 12.938,
+      "y": 93.647,
       "yaw_deg": 6.0,
       "door": "S"
     },
@@ -49,10 +49,10 @@
       "label": "Dlouhý dům s předsíní",
       "class": "F",
       "pos": [
-        21.0,
-        -46.0
+        -82.0,
+        -166.0
       ],
-      "y": 13.025,
+      "y": 93.54,
       "yaw_deg": 6.0,
       "door": "S"
     }
@@ -60,51 +60,51 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "source": "landscape/brook.json",
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
   "trees": [],
-  "landscape": "terrace",
+  "landscape": "twin_crowns",
   "overview_center": [
-    0,
-    -16
+    -78.2,
+    -139.4
   ],
   "platforms": [
     {
       "bounds": [
-        27.5,
-        2.5,
-        41.5,
-        16.5
+        -75.5,
+        -117.5,
+        -61.5,
+        -103.5
       ],
-      "level_m": 12.945
+      "level_m": 93.315
     },
     {
       "bounds": [
-        2.0,
-        -6.5,
-        16.0,
-        7.5
+        -101.0,
+        -126.5,
+        -87.0,
+        -112.5
       ],
-      "level_m": 13.095
+      "level_m": 92.953
     },
     {
       "bounds": [
-        27.5,
-        -48.5,
-        41.5,
-        -34.5
+        -75.5,
+        -168.5,
+        -61.5,
+        -154.5
       ],
-      "level_m": 12.938
+      "level_m": 93.647
     },
     {
       "bounds": [
-        14.0,
-        -53.0,
-        28.0,
-        -39.0
+        -89.0,
+        -173.0,
+        -75.0,
+        -159.0
       ],
-      "level_m": 13.025
+      "level_m": 93.54
     }
   ]
 }
