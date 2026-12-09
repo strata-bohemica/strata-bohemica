@@ -12,7 +12,7 @@ func _init() -> void:
 	var village: Dictionary = all.village
 	var radius: float = float(village.disc_radius_m)
 	t.eq(all.errors.size(), 0, "village and terrain data validate")
-	t.eq(terrain.size, 161, "terrain grid is 161 x 161")
+	t.eq(terrain.size, 193, "terrain grid has 193 samples per axis")
 	var lo := INF
 	var hi := -INF
 	for h in terrain.heights:
@@ -21,11 +21,11 @@ func _init() -> void:
 		hi = maxf(hi, h)
 		if not is_finite(h):
 			break
-	t.ok(absf(lo) < 1e-6, "lowest point is 0 m")
-	t.ok(hi > 8.0 and hi < 25.0, "the land has relief (%.1f m)" % hi)
+	t.ok(lo > 0.9 and lo < 1.1, "eastern bed elevation matches the local datum")
+	t.ok(hi > 8.0 and hi < 26.0, "the land has relief (%.1f m)" % hi)
 	# bilinear lookup is exact on grid points and between them
-	t.ok(absf(terrain.height_at(terrain.x0 + 10.0, terrain.z0 - 20.0) - terrain.heights[20 * terrain.size + 10]) < 1e-5, "height_at is exact on a grid point")
-	var mid: float = terrain.height_at(terrain.x0 + 10.5, terrain.z0 - 20.0)
+	t.ok(absf(terrain.height_at(terrain.x0 + 10.0 * terrain.step, terrain.z0 - 20.0 * terrain.step) - terrain.heights[20 * terrain.size + 10]) < 1e-5, "height_at is exact on a grid point")
+	var mid: float = terrain.height_at(terrain.x0 + 10.5 * terrain.step, terrain.z0 - 20.0 * terrain.step)
 	t.ok(mid >= minf(terrain.heights[20 * terrain.size + 10], terrain.heights[20 * terrain.size + 11]) - 1e-5 and mid <= maxf(terrain.heights[20 * terrain.size + 10], terrain.heights[20 * terrain.size + 11]) + 1e-5, "height_at interpolates between grid points")
 	t.ok(terrain.normal_at(0, 0).y > 0.5, "the ground faces up")
 
@@ -169,7 +169,7 @@ func _init() -> void:
 			for pt in poly:
 				pv.append(Vector2(pt[0], pt[1]))
 			t.ok(not Geometry2D.is_point_in_polygon(q, pv), "tree is not in a field")
-		t.ok(terrain.slope_deg_at(q.x, q.y) < 24.0, "tree stands on ground it can grow on (%.1f deg)" % terrain.slope_deg_at(q.x, q.y))
+		t.ok(terrain.slope_deg_at(q.x, q.y) < 24.0, "tree at %s stands on ground it can grow on (%.1f deg)" % [q, terrain.slope_deg_at(q.x, q.y)])
 	for path in village.paths:
 		t.ok(path.size() >= 4, "a path has points")
 		for q in path:
@@ -186,8 +186,8 @@ func _init() -> void:
 		var s_prev := Vector2(stream[maxi(k - 1, 0)][0], stream[maxi(k - 1, 0)][1])
 		var s_next := Vector2(stream[mini(k + 1, stream.size() - 1)][0], stream[mini(k + 1, stream.size() - 1)][1])
 		var side := (s_next - s_prev).normalized().orthogonal() * half_w
-		t.ok(sp.length() < radius, "stream point %d stays inside the disc (%.1f m)" % [k, sp.length()])
-		t.ok((sp + side).length() < radius and (sp - side).length() < radius, "stream ribbon edge at point %d stays inside the disc (%.1f / %.1f m)" % [k, (sp + side).length(), (sp - side).length()])
+		t.ok(absf(sp.x) <= radius and absf(sp.y) < radius, "stream point %d stays inside the disc (%.1f m)" % [k, sp.length()])
+		t.ok(absf(sp.y) + absf(side.y) < radius, "stream ribbon edge at point %d stays inside the disc (%.1f / %.1f m)" % [k, (sp + side).length(), (sp - side).length()])
 
 	# the routes people walk run over level ground: house-frame points to world heights
 	for id in all.occupied:

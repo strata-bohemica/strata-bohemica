@@ -45,4 +45,35 @@ func _initialize() -> void:
 		t.ok(pilot.get_child_count() >= minimum + 3, "%s loads the survey models" % id)
 		pilot.queue_free()
 		await process_frame
+	await _visit_all(t)
 	quit(t.finish("shared_landscape"))
+
+func _visit_all(t) -> void:
+	var app = preload("res://museum/app/museum_village.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	app.set_process(false)
+	var start: String = app.epoch_id
+	var ids: Array = preload("res://museum/app/village_loader.gd").registry().epochs.duplicate()
+	ids.erase(start)
+	ids.append(start)
+	for id in ids:
+		var old = app.village
+		t.ok(app.switch_epoch(id, 0), "%s opens from the current epoch" % id)
+		app._apply_transition(1)
+		await process_frame
+		t.ok(not is_instance_valid(old), "%s releases the previous scene" % id)
+		t.eq(app.epoch_id,id,"%s is active" % id)
+		t.eq(app.world.period.village.terrain,"landscape/terrace.json","%s shares the terrain grid" % id)
+		t.eq(app.village.terrain_view._shared_ground.terrain, app.world.terrain, "%s renders and collides with its queried surface" % id)
+		var sampled: float = app.world.terrain.height_at(104,70)
+		t.ok(absf(sampled-2.16)<0.011,"%s preserves the ford bed" % id)
+		for h in app.world.village.houses:
+			var root_pos: Vector3 = app.village.house_world(h.id)
+			t.ok(absf(root_pos.y - float(h.get("root_y",h.y))) < 0.05, "%s house %s stands at its designed elevation" % [id,h.id])
+		app.select(app.world.village.houses[0].id)
+		app._refresh(0)
+		t.ok(not app.card_panel.plain_text().is_empty(), "%s opens its household or archaeological record" % id)
+		app.select(0)
+	app.queue_free()
+	await process_frame

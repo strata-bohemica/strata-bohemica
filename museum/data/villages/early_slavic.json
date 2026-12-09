@@ -1,1070 +1,1205 @@
 {
- "id": "early_slavic",
- "schema": 1,
- "disc_radius_m": 70.0,
- "note": "F: a hypothetical early Slavic (Prague-type) settlement on the museum terrain; 3 lived houses and 1 house under construction within about 40 m, plus 3 shallow refuse pits of older houses, all after the Kolín region (SLAV-S3). The place, the number of usedlosti, the paths and every position are our choice (F); no claim of actual settlement at Březnice or of continuity with an earlier epoch. The houses are sunken 0.60 m into rectangular cuts (SB-096), with the stream, water access, clay pit and field outlines unchanged from the museum terrain. Fields carry small irregular crop patches (F1), not a plough.",
- "memory_class": "F",
- "memory_note": "F: the three refuse pits are a memory layer of older houses, not an attested sequence of houses on these spots.",
- "houses": [
-  {
-   "id": 1,
-   "cluster": "terrace",
-   "craft": "grinding",
-   "label": "Mletí a pec",
-   "class": "F",
-   "pos": [
-    0.0,
-    10.0
-   ],
-   "y": 10.06,
-   "root_y": 10.66,
-   "yaw_deg": 0.0,
-   "door": "S"
-  },
-  {
-   "id": 2,
-   "cluster": "terrace",
-   "craft": "pottery",
-   "label": "Hrnčířství a výpal",
-   "class": "F",
-   "pos": [
-    16.0,
-    10.0
-   ],
-   "y": 10.38,
-   "root_y": 10.98,
-   "yaw_deg": 90.0,
-   "door": "E"
-  },
-  {
-   "id": 3,
-   "cluster": "terrace",
-   "craft": "pig_herding",
-   "label": "Pasení prasat",
-   "class": "F",
-   "pos": [
-    0.0,
-    24.0
-   ],
-   "y": 9.92,
-   "root_y": 10.52,
-   "yaw_deg": 180.0,
-   "door": "N"
-  },
-  {
-   "id": 4,
-   "cluster": "terrace",
-   "craft": "building",
-   "label": "Stavba domu",
-   "class": "F",
-   "pos": [
-    16.0,
-    24.0
-   ],
-   "y": 10.29,
-   "root_y": 10.89,
-   "yaw_deg": 180.0,
-   "door": "N",
-   "construction": true
-  }
- ],
- "abandoned_platforms": [
-  {
-   "pos": [
-    -2.0,
-    16.0
-   ],
-   "y": 10.56,
-   "root_y": 10.71,
-   "yaw_deg": 15.0,
-   "orig_house_id": 101,
-   "state": "refuse",
-   "state_asset": "SLAV-HOUSE-002/house_state_refuse",
-   "note": "F: a shallow refuse pit left by an older house (the model is the 3.12 x 2.98 m house after abandonment); its place and turning are our choice."
-  },
-  {
-   "pos": [
-    8.0,
-    16.0
-   ],
-   "y": 10.73,
-   "root_y": 10.88,
-   "yaw_deg": -12.0,
-   "orig_house_id": 102,
-   "state": "refuse",
-   "state_asset": "SLAV-HOUSE-002/house_state_refuse",
-   "note": "F: a shallow refuse pit left by an older house (the model is the 3.12 x 2.98 m house after abandonment); its place and turning are our choice."
-  },
-  {
-   "pos": [
-    18.0,
-    16.0
-   ],
-   "y": 10.59,
-   "root_y": 10.74,
-   "yaw_deg": 25.0,
-   "orig_house_id": 103,
-   "state": "refuse",
-   "state_asset": "SLAV-HOUSE-002/house_state_refuse",
-   "note": "F: a shallow refuse pit left by an older house (the model is the 3.12 x 2.98 m house after abandonment); its place and turning are our choice."
-  }
- ],
- "paths": [
-  {
-   "points": [
-    [
-     -10.0,
-     5.0
-    ],
-    [
-     0.0,
-     5.0
-    ],
-    [
-     8.0,
-     5.0
-    ],
-    [
-     16.0,
-     5.0
-    ],
-    [
-     26.0,
-     5.0
-    ]
-   ],
-   "kind": "lane_south",
-   "class": "F",
-   "note": "F: the southern lane between the houses and the fields."
-  },
-  {
-   "points": [
-    [
-     -10.0,
-     30.0
-    ],
-    [
-     0.0,
-     30.0
-    ],
-    [
-     8.0,
-     30.0
-    ],
-    [
-     16.0,
-     30.0
-    ],
-    [
-     26.0,
-     30.0
-    ]
-   ],
-   "kind": "lane_north",
-   "class": "F",
-   "note": "F: the northern lane behind the houses."
-  },
-  {
-   "points": [
-    [
-     -6.0,
-     5.0
-    ],
-    [
-     -6.0,
-     16.0
-    ],
-    [
-     -6.0,
-     30.0
-    ]
-   ],
-   "kind": "lane_west",
-   "class": "F",
-   "note": "F: the western link between the lanes."
-  },
-  {
-   "points": [
-    [
-     22.0,
-     5.0
-    ],
-    [
-     22.0,
-     16.0
-    ],
-    [
-     22.0,
-     30.0
-    ]
-   ],
-   "kind": "lane_east",
-   "class": "F",
-   "note": "F: the eastern link between the lanes."
-  },
-  {
-   "points": [
-    [
-     -6.0,
-     16.0
-    ],
-    [
-     -16.0,
-     18.0
-    ],
-    [
-     -28.0,
-     21.0
-    ],
-    [
-     -40.0,
-     23.0
-    ],
-    [
-     -48.0,
-     25.0
-    ]
-   ],
-   "kind": "to_stream",
-   "class": "F",
-   "note": "F: the path to the brook; the last point stops at the bank, not in the water."
-  }
- ],
- "fields": [
-  [
-   [
-    65.49,
-    -5.1
-   ],
-   [
-    64.39,
-    -6.58
-   ],
-   [
-    62.67,
-    -7.37
-   ],
-   [
-    60.47,
-    -7.23
-   ],
-   [
-    58.13,
-    -6.7
-   ],
-   [
-    55.59,
-    -5.98
-   ],
-   [
-    52.88,
-    -4.55
-   ],
-   [
-    50.68,
-    -2.02
-   ],
-   [
-    49.75,
-    1.03
-   ],
-   [
-    49.79,
-    3.64
-   ],
-   [
-    49.58,
-    5.76
-   ],
-   [
-    48.47,
-    8.15
-   ],
-   [
-    47.23,
-    11.1
-   ],
-   [
-    47.18,
-    13.82
-   ],
-   [
-    48.66,
-    15.36
-   ],
-   [
-    50.89,
-    15.76
-   ],
-   [
-    53.18,
-    15.74
-   ],
-   [
-    55.47,
-    15.48
-   ],
-   [
-    57.87,
-    14.48
-   ],
-   [
-    60.08,
-    12.6
-   ],
-   [
-    61.89,
-    10.5
-   ],
-   [
-    63.78,
-    8.75
-   ],
-   [
-    65.64,
-    6.91
-   ],
-   [
-    65.86,
-    4.28
-   ],
-   [
-    65.99,
-    1.34
-   ],
-   [
-    65.99,
-    -1.07
-   ],
-   [
-    65.95,
-    -2.57
-   ],
-   [
-    65.9,
-    -3.69
-   ]
+  "id": "early_slavic",
+  "schema": 1,
+  "disc_radius_m": 192,
+  "note": "F: a hypothetical early Slavic (Prague-type) settlement on the museum terrain; 3 lived houses and 1 house under construction within about 40 m, plus 3 shallow refuse pits of older houses, all after the Kolín region (SLAV-S3). The place, the number of usedlosti, the paths and every position are our choice (F); no claim of actual settlement at Březnice or of continuity with an earlier epoch. The houses are sunken 0.60 m into rectangular cuts (SB-096), with the stream, water access, clay pit and field outlines unchanged from the museum terrain. Fields carry small irregular crop patches (F1), not a plough.",
+  "memory_class": "F",
+  "memory_note": "F: the three refuse pits are a memory layer of older houses, not an attested sequence of houses on these spots.",
+  "houses": [
+    {
+      "id": 1,
+      "cluster": "terrace",
+      "craft": "grinding",
+      "label": "Mletí a pec",
+      "class": "F",
+      "pos": [
+        0.0,
+        -6.0
+      ],
+      "y": 12.55,
+      "root_y": 13.15,
+      "yaw_deg": 0.0,
+      "door": "S"
+    },
+    {
+      "id": 2,
+      "cluster": "terrace",
+      "craft": "pottery",
+      "label": "Hrnčířství a výpal",
+      "class": "F",
+      "pos": [
+        16.0,
+        -6.0
+      ],
+      "y": 12.45,
+      "root_y": 13.05,
+      "yaw_deg": 90.0,
+      "door": "E"
+    },
+    {
+      "id": 3,
+      "cluster": "terrace",
+      "craft": "pig_herding",
+      "label": "Pasení prasat",
+      "class": "F",
+      "pos": [
+        0.0,
+        8.0
+      ],
+      "y": 12.55,
+      "root_y": 13.15,
+      "yaw_deg": 180.0,
+      "door": "N"
+    },
+    {
+      "id": 4,
+      "cluster": "terrace",
+      "craft": "building",
+      "label": "Stavba domu",
+      "class": "F",
+      "pos": [
+        16.0,
+        8.0
+      ],
+      "y": 12.45,
+      "root_y": 13.05,
+      "yaw_deg": 180.0,
+      "door": "N",
+      "construction": true
+    }
   ],
-  [
-   [
-    10.53,
-    -65.15
-   ],
-   [
-    8.46,
-    -65.46
-   ],
-   [
-    6.81,
-    -65.65
-   ],
-   [
-    5.95,
-    -64.84
-   ],
-   [
-    5.64,
-    -62.12
-   ],
-   [
-    5.51,
-    -59.56
-   ],
-   [
-    5.5,
-    -57.07
-   ],
-   [
-    5.96,
-    -54.57
-   ],
-   [
-    6.96,
-    -52.35
-   ],
-   [
-    8.09,
-    -50.46
-   ],
-   [
-    9.03,
-    -48.29
-   ],
-   [
-    10.1,
-    -45.57
-   ],
-   [
-    11.74,
-    -43.18
-   ],
-   [
-    13.75,
-    -42.55
-   ],
-   [
-    15.45,
-    -43.96
-   ],
-   [
-    16.55,
-    -46.14
-   ],
-   [
-    17.49,
-    -47.77
-   ],
-   [
-    18.71,
-    -48.83
-   ],
-   [
-    19.98,
-    -50.2
-   ],
-   [
-    20.71,
-    -52.33
-   ],
-   [
-    20.8,
-    -54.89
-   ],
-   [
-    20.59,
-    -57.54
-   ],
-   [
-    20.19,
-    -60.34
-   ],
-   [
-    19.25,
-    -63.06
-   ],
-   [
-    17.25,
-    -63.71
-   ],
-   [
-    15.32,
-    -64.2
-   ],
-   [
-    13.78,
-    -64.55
-   ],
-   [
-    12.34,
-    -64.84
-   ]
+  "abandoned_platforms": [
+    {
+      "pos": [
+        -2.0,
+        0.0
+      ],
+      "y": 13.01,
+      "root_y": 13.16,
+      "yaw_deg": 15.0,
+      "orig_house_id": 101,
+      "state": "refuse",
+      "state_asset": "SLAV-HOUSE-002/house_state_refuse",
+      "note": "F: a shallow refuse pit left by an older house (the model is the 3.12 x 2.98 m house after abandonment); its place and turning are our choice."
+    },
+    {
+      "pos": [
+        8.0,
+        0.0
+      ],
+      "y": 12.95,
+      "root_y": 13.1,
+      "yaw_deg": -12.0,
+      "orig_house_id": 102,
+      "state": "refuse",
+      "state_asset": "SLAV-HOUSE-002/house_state_refuse",
+      "note": "F: a shallow refuse pit left by an older house (the model is the 3.12 x 2.98 m house after abandonment); its place and turning are our choice."
+    },
+    {
+      "pos": [
+        18.0,
+        0.0
+      ],
+      "y": 12.89,
+      "root_y": 13.04,
+      "yaw_deg": 25.0,
+      "orig_house_id": 103,
+      "state": "refuse",
+      "state_asset": "SLAV-HOUSE-002/house_state_refuse",
+      "note": "F: a shallow refuse pit left by an older house (the model is the 3.12 x 2.98 m house after abandonment); its place and turning are our choice."
+    }
   ],
-  [
-   [
-    10.08,
-    35.12
-   ],
-   [
-    8.07,
-    35.31
-   ],
-   [
-    6.2,
-    36.55
-   ],
-   [
-    4.61,
-    38.47
-   ],
-   [
-    3.02,
-    40.24
-   ],
-   [
-    1.02,
-    41.97
-   ],
-   [
-    -1.0,
-    44.53
-   ],
-   [
-    -1.93,
-    48.15
-   ],
-   [
-    -1.14,
-    51.75
-   ],
-   [
-    0.68,
-    54.31
-   ],
-   [
-    2.28,
-    56.16
-   ],
-   [
-    3.26,
-    58.38
-   ],
-   [
-    4.23,
-    61.08
-   ],
-   [
-    5.79,
-    63.21
-   ],
-   [
-    7.84,
-    63.97
-   ],
-   [
-    10.0,
-    63.76
-   ],
-   [
-    12.19,
-    63.17
-   ],
-   [
-    14.38,
-    61.92
-   ],
-   [
-    16.07,
-    59.36
-   ],
-   [
-    16.69,
-    55.78
-   ],
-   [
-    16.5,
-    52.35
-   ],
-   [
-    16.54,
-    49.58
-   ],
-   [
-    17.36,
-    46.73
-   ],
-   [
-    18.29,
-    43.08
-   ],
-   [
-    18.12,
-    39.28
-   ],
-   [
-    16.52,
-    36.71
-   ],
-   [
-    14.26,
-    35.7
-   ],
-   [
-    12.08,
-    35.39
-   ]
+  "paths": [
+    {
+      "points": [
+        [
+          -10.0,
+          -11.0
+        ],
+        [
+          0.0,
+          -11.0
+        ],
+        [
+          8.0,
+          -11.0
+        ],
+        [
+          16.0,
+          -11.0
+        ],
+        [
+          26.0,
+          -11.0
+        ]
+      ],
+      "kind": "lane_south",
+      "class": "F",
+      "note": "F: the southern lane between the houses and the fields."
+    },
+    {
+      "points": [
+        [
+          -10.0,
+          14.0
+        ],
+        [
+          0.0,
+          14.0
+        ],
+        [
+          8.0,
+          14.0
+        ],
+        [
+          16.0,
+          14.0
+        ],
+        [
+          26.0,
+          14.0
+        ]
+      ],
+      "kind": "lane_north",
+      "class": "F",
+      "note": "F: the northern lane behind the houses."
+    },
+    {
+      "points": [
+        [
+          -6.0,
+          -11.0
+        ],
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          -6.0,
+          14.0
+        ]
+      ],
+      "kind": "lane_west",
+      "class": "F",
+      "note": "F: the western link between the lanes."
+    },
+    {
+      "points": [
+        [
+          22.0,
+          -11.0
+        ],
+        [
+          22.0,
+          0.0
+        ],
+        [
+          22.0,
+          14.0
+        ]
+      ],
+      "kind": "lane_east",
+      "class": "F",
+      "note": "F: the eastern link between the lanes."
+    },
+    {
+      "points": [
+        [
+          -6.0,
+          0.0
+        ],
+        [
+          -16.0,
+          2.0
+        ],
+        [
+          -28.0,
+          5.0
+        ],
+        [
+          -40.0,
+          7.0
+        ],
+        [
+          -48.0,
+          9.0
+        ],
+        [
+          -48.0,
+          11.56
+        ],
+        [
+          -48.0,
+          14.12
+        ],
+        [
+          -48.0,
+          16.68
+        ],
+        [
+          -48.0,
+          19.24
+        ],
+        [
+          -48.0,
+          21.8
+        ],
+        [
+          -48.0,
+          24.35
+        ],
+        [
+          -48.0,
+          26.91
+        ],
+        [
+          -48.0,
+          29.47
+        ],
+        [
+          -48.0,
+          32.03
+        ],
+        [
+          -48.0,
+          34.59
+        ]
+      ],
+      "kind": "to_stream",
+      "class": "F",
+      "note": "F: the path to the brook; the last point stops at the bank, not in the water."
+    }
+  ],
+  "fields": [
+    [
+      [
+        65.49,
+        -21.1
+      ],
+      [
+        64.39,
+        -22.58
+      ],
+      [
+        62.67,
+        -23.37
+      ],
+      [
+        60.47,
+        -23.23
+      ],
+      [
+        58.13,
+        -22.7
+      ],
+      [
+        55.59,
+        -21.98
+      ],
+      [
+        52.88,
+        -20.55
+      ],
+      [
+        50.68,
+        -18.02
+      ],
+      [
+        49.75,
+        -14.97
+      ],
+      [
+        49.79,
+        -12.36
+      ],
+      [
+        49.58,
+        -10.24
+      ],
+      [
+        48.47,
+        -7.85
+      ],
+      [
+        47.23,
+        -4.9
+      ],
+      [
+        47.18,
+        -2.18
+      ],
+      [
+        48.66,
+        -0.64
+      ],
+      [
+        50.89,
+        -0.24
+      ],
+      [
+        53.18,
+        -0.26
+      ],
+      [
+        55.47,
+        -0.52
+      ],
+      [
+        57.87,
+        -1.52
+      ],
+      [
+        60.08,
+        -3.4
+      ],
+      [
+        61.89,
+        -5.5
+      ],
+      [
+        63.78,
+        -7.25
+      ],
+      [
+        65.64,
+        -9.09
+      ],
+      [
+        65.86,
+        -11.72
+      ],
+      [
+        65.99,
+        -14.66
+      ],
+      [
+        65.99,
+        -17.07
+      ],
+      [
+        65.95,
+        -18.57
+      ],
+      [
+        65.9,
+        -19.69
+      ]
+    ],
+    [
+      [
+        10.53,
+        -81.15
+      ],
+      [
+        8.46,
+        -81.46
+      ],
+      [
+        6.81,
+        -81.65
+      ],
+      [
+        5.95,
+        -80.84
+      ],
+      [
+        5.64,
+        -78.12
+      ],
+      [
+        5.51,
+        -75.56
+      ],
+      [
+        5.5,
+        -73.07
+      ],
+      [
+        5.96,
+        -70.57
+      ],
+      [
+        6.96,
+        -68.35
+      ],
+      [
+        8.09,
+        -66.46
+      ],
+      [
+        9.03,
+        -64.29
+      ],
+      [
+        10.1,
+        -61.57
+      ],
+      [
+        11.74,
+        -59.18
+      ],
+      [
+        13.75,
+        -58.55
+      ],
+      [
+        15.45,
+        -59.96
+      ],
+      [
+        16.55,
+        -62.14
+      ],
+      [
+        17.49,
+        -63.77
+      ],
+      [
+        18.71,
+        -64.83
+      ],
+      [
+        19.98,
+        -66.2
+      ],
+      [
+        20.71,
+        -68.33
+      ],
+      [
+        20.8,
+        -70.89
+      ],
+      [
+        20.59,
+        -73.54
+      ],
+      [
+        20.19,
+        -76.34
+      ],
+      [
+        19.25,
+        -79.06
+      ],
+      [
+        17.25,
+        -79.71
+      ],
+      [
+        15.32,
+        -80.2
+      ],
+      [
+        13.78,
+        -80.55
+      ],
+      [
+        12.34,
+        -80.84
+      ]
+    ],
+    [
+      [
+        10.08,
+        19.12
+      ],
+      [
+        8.07,
+        19.31
+      ],
+      [
+        6.2,
+        20.55
+      ],
+      [
+        4.61,
+        22.47
+      ],
+      [
+        3.02,
+        24.24
+      ],
+      [
+        1.02,
+        25.97
+      ],
+      [
+        -1.0,
+        28.53
+      ],
+      [
+        -1.93,
+        32.15
+      ],
+      [
+        -1.14,
+        35.75
+      ],
+      [
+        0.68,
+        38.31
+      ],
+      [
+        2.28,
+        40.16
+      ],
+      [
+        3.26,
+        42.38
+      ],
+      [
+        4.23,
+        45.08
+      ],
+      [
+        5.79,
+        47.21
+      ],
+      [
+        7.84,
+        47.97
+      ],
+      [
+        10.0,
+        47.76
+      ],
+      [
+        12.19,
+        47.17
+      ],
+      [
+        14.38,
+        45.92
+      ],
+      [
+        16.07,
+        43.36
+      ],
+      [
+        16.69,
+        39.78
+      ],
+      [
+        16.5,
+        36.35
+      ],
+      [
+        16.54,
+        33.58
+      ],
+      [
+        17.36,
+        30.73
+      ],
+      [
+        18.29,
+        27.08
+      ],
+      [
+        18.12,
+        23.28
+      ],
+      [
+        16.52,
+        20.71
+      ],
+      [
+        14.26,
+        19.7
+      ],
+      [
+        12.08,
+        19.39
+      ]
+    ]
+  ],
+  "stream": {
+    "points": [
+      [
+        -192.0,
+        57.488
+      ],
+      [
+        -176.0,
+        54.436
+      ],
+      [
+        -160.0,
+        50.269
+      ],
+      [
+        -144.0,
+        44.634
+      ],
+      [
+        -128.0,
+        37.981
+      ],
+      [
+        -112.0,
+        31.881
+      ],
+      [
+        -96.0,
+        28.332
+      ],
+      [
+        -80.0,
+        28.775
+      ],
+      [
+        -64.0,
+        33.314
+      ],
+      [
+        -48.0,
+        40.543
+      ],
+      [
+        -32.0,
+        48.388
+      ],
+      [
+        -16.0,
+        55.146
+      ],
+      [
+        0.0,
+        60.172
+      ],
+      [
+        16.0,
+        63.726
+      ],
+      [
+        32.0,
+        66.275
+      ],
+      [
+        48.0,
+        68.202
+      ],
+      [
+        64.0,
+        69.669
+      ],
+      [
+        80.0,
+        70.574
+      ],
+      [
+        96.0,
+        70.756
+      ],
+      [
+        112.0,
+        71.094
+      ],
+      [
+        128.0,
+        71.475
+      ],
+      [
+        144.0,
+        71.083
+      ],
+      [
+        160.0,
+        70.12
+      ],
+      [
+        176.0,
+        68.806
+      ],
+      [
+        192.0,
+        67.205
+      ]
+    ],
+    "width_m": 4.0
+  },
+  "clay_pit": [
+    -34.8,
+    -39.3
+  ],
+  "water_access": [
+    -48.0,
+    34.59
+  ],
+  "sites": {},
+  "trees": [
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        -14.82,
+        -25.04
+      ],
+      "yaw_deg": 305.4,
+      "scale": 1.06
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        -11.24,
+        -11.12
+      ],
+      "yaw_deg": 212.7,
+      "scale": 1.01
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        -6.65,
+        -22.76
+      ],
+      "yaw_deg": 44.8,
+      "scale": 1.01
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        -12.16,
+        -20.79
+      ],
+      "yaw_deg": 252.6,
+      "scale": 1.09
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        -8.89,
+        17.55
+      ],
+      "yaw_deg": 167.9,
+      "scale": 1.15
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        26.0,
+        -8.0
+      ],
+      "yaw_deg": 18.0,
+      "scale": 1.04
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        -10.0,
+        -8.0
+      ],
+      "yaw_deg": 96.0,
+      "scale": 0.98
+    },
+    {
+      "kind": "oak_summer",
+      "asset": "VEG-001/oak_summer",
+      "pos": [
+        8.0,
+        -22.0
+      ],
+      "yaw_deg": 222.0,
+      "scale": 1.07
+    },
+    {
+      "kind": "tree_pine_mature",
+      "asset": "SLAV-WOODLAND-001/tree_pine_mature",
+      "pos": [
+        43.28,
+        -11.01
+      ],
+      "yaw_deg": 120.8,
+      "scale": 1.13
+    },
+    {
+      "kind": "tree_pine_mature",
+      "asset": "SLAV-WOODLAND-001/tree_pine_mature",
+      "pos": [
+        34.95,
+        -63.81
+      ],
+      "yaw_deg": 263.7,
+      "scale": 0.9
+    },
+    {
+      "kind": "tree_pine_mature",
+      "asset": "SLAV-WOODLAND-001/tree_pine_mature",
+      "pos": [
+        42.93,
+        3.98
+      ],
+      "yaw_deg": 57.0,
+      "scale": 1.02
+    },
+    {
+      "kind": "tree_pine_mature",
+      "asset": "SLAV-WOODLAND-001/tree_pine_mature",
+      "pos": [
+        30.0,
+        24.0
+      ],
+      "yaw_deg": 141.0,
+      "scale": 1.05
+    },
+    {
+      "kind": "tree_birch_mature",
+      "asset": "SLAV-WOODLAND-001/tree_birch_mature",
+      "pos": [
+        -13.68,
+        30.65
+      ],
+      "yaw_deg": 309.0,
+      "scale": 1.14
+    },
+    {
+      "kind": "tree_birch_mature",
+      "asset": "SLAV-WOODLAND-001/tree_birch_mature",
+      "pos": [
+        -37.62,
+        28.51
+      ],
+      "yaw_deg": 74.6,
+      "scale": 0.93
+    },
+    {
+      "kind": "tree_birch_mature",
+      "asset": "SLAV-WOODLAND-001/tree_birch_mature",
+      "pos": [
+        -27.21,
+        36.46
+      ],
+      "yaw_deg": 11.0,
+      "scale": 1.01
+    },
+    {
+      "kind": "tree_birch_mature",
+      "asset": "SLAV-WOODLAND-001/tree_birch_mature",
+      "pos": [
+        -10.0,
+        18.0
+      ],
+      "yaw_deg": 188.0,
+      "scale": 1.03
+    },
+    {
+      "kind": "tree_aspen_young",
+      "asset": "SLAV-WOODLAND-001/tree_aspen_young",
+      "pos": [
+        24.77,
+        -52.13
+      ],
+      "yaw_deg": 33.8,
+      "scale": 0.98
+    },
+    {
+      "kind": "tree_aspen_young",
+      "asset": "SLAV-WOODLAND-001/tree_aspen_young",
+      "pos": [
+        14.74,
+        -54.74
+      ],
+      "yaw_deg": 334.4,
+      "scale": 1.19
+    },
+    {
+      "kind": "tree_aspen_young",
+      "asset": "SLAV-WOODLAND-001/tree_aspen_young",
+      "pos": [
+        4.0,
+        18.0
+      ],
+      "yaw_deg": 71.0,
+      "scale": 0.96
+    },
+    {
+      "kind": "scrub_birch_hazel",
+      "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
+      "pos": [
+        -10.0,
+        4.0
+      ],
+      "yaw_deg": 244.0,
+      "scale": 1.02
+    },
+    {
+      "kind": "scrub_birch_hazel",
+      "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
+      "pos": [
+        -19.46,
+        -19.85
+      ],
+      "yaw_deg": 259.9,
+      "scale": 1.12
+    },
+    {
+      "kind": "scrub_birch_hazel",
+      "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
+      "pos": [
+        -26.6,
+        -20.33
+      ],
+      "yaw_deg": 244.8,
+      "scale": 1.16
+    },
+    {
+      "kind": "scrub_birch_hazel",
+      "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
+      "pos": [
+        -8.27,
+        28.46
+      ],
+      "yaw_deg": 17.0,
+      "scale": 1.08
+    },
+    {
+      "kind": "scrub_birch_hazel",
+      "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
+      "pos": [
+        -31.67,
+        -11.6
+      ],
+      "yaw_deg": 251.2,
+      "scale": 1.11
+    }
+  ],
+  "crop_patches": [
+    {
+      "asset": "SLAV-FIELD-001/rye_mature",
+      "pos": [
+        57.48,
+        -12.01
+      ],
+      "yaw_deg": 0.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: rye is one of the crops of the Prague-type spectrum (SLAV-B4 pp. 90-91); the patch shape and place are F (plan F1)."
+    },
+    {
+      "asset": "SLAV-FIELD-001/mixed_plot_mature",
+      "pos": [
+        62.0,
+        -8.0
+      ],
+      "yaw_deg": 24.0,
+      "scale": 1.0,
+      "class": "F",
+      "note": "F: a mixed patch (F1); the composition and place are our choice."
+    },
+    {
+      "asset": "SLAV-FIELD-001/spelt_mature",
+      "pos": [
+        12.94,
+        -71.69
+      ],
+      "yaw_deg": 8.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: spelt is a minor crop in the imported set (SLAV-B4 pp. 90-95); the patch shape and place are F."
+    },
+    {
+      "asset": "SLAV-FIELD-001/oats_mature",
+      "pos": [
+        17.0,
+        -75.0
+      ],
+      "yaw_deg": -18.0,
+      "scale": 1.0,
+      "class": "F",
+      "note": "F: oats as a minor patch (F1); the place is our choice."
+    },
+    {
+      "asset": "SLAV-FIELD-001/fallow_long_young",
+      "pos": [
+        9.0,
+        33.0
+      ],
+      "yaw_deg": 12.0,
+      "scale": 1.0,
+      "class": "R",
+      "note": "R: a long fallow after the crop rotation (SLAV-F8/F3); the patch and place are F."
+    }
+  ],
+  "path_kit": "SLAV-HAMLET-001/path_segments",
+  "path_kit_note": "F: the route is drawn as a terrain ribbon in v1; the imported beaten-earth path kit is kept for the contact pass (SB-147).",
+  "people": [
+    {
+      "asset": "PERSON-VAR-001/person_child",
+      "pos": [
+        4.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "rest",
+          2.0,
+          "loop"
+        ]
+      ],
+      "name": {
+        "cs": "Dítě",
+        "en": "Child"
+      },
+      "note": "F: a class-F child in the shared PERSON-VAR-001 body."
+    },
+    {
+      "asset": "PERSON-VAR-001/person_elder",
+      "pos": [
+        12.0,
+        -8.0
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "idle",
+          2.0,
+          "loop"
+        ],
+        [
+          "rest",
+          2.0,
+          "loop"
+        ]
+      ],
+      "name": {
+        "cs": "Stařec",
+        "en": "Elder"
+      },
+      "note": "F: a class-F elder in the shared PERSON-VAR-001 body."
+    },
+    {
+      "asset": "CHILDPLAY-001/person_childplay",
+      "pos": [
+        4.0,
+        -3.0
+      ],
+      "yaw_deg": 0.0,
+      "cycle": [
+        [
+          "crouch_enter",
+          1.0,
+          "once"
+        ],
+        [
+          "crouch_play",
+          4.0,
+          "loop"
+        ],
+        [
+          "crouch_exit",
+          1.0,
+          "once"
+        ]
+      ],
+      "name": {
+        "cs": "Dítě při hře",
+        "en": "Child at play"
+      },
+      "note": "F: play is a class-F scene; the child crouches over the pebble row (CHILDPLAY-001)."
+    }
+  ],
+  "landscape": "terrace",
+  "overview_center": [
+    0,
+    -16
+  ],
+  "cuts": [
+    {
+      "shape": "rect",
+      "x": 0.0,
+      "z": -6.0,
+      "half_extents_m": [
+        1.485,
+        1.44
+      ],
+      "yaw_deg": 0.0,
+      "edge_m": 0.5,
+      "depth_m": 0.6
+    },
+    {
+      "shape": "rect",
+      "x": 16.0,
+      "z": -6.0,
+      "half_extents_m": [
+        1.56,
+        1.49
+      ],
+      "yaw_deg": 90.0,
+      "edge_m": 0.5,
+      "depth_m": 0.6
+    },
+    {
+      "shape": "rect",
+      "x": 0.0,
+      "z": 8.0,
+      "half_extents_m": [
+        1.97,
+        1.83
+      ],
+      "yaw_deg": 180.0,
+      "edge_m": 0.5,
+      "depth_m": 0.6
+    },
+    {
+      "shape": "rect",
+      "x": 16.0,
+      "z": 8.0,
+      "half_extents_m": [
+        1.56,
+        1.49
+      ],
+      "yaw_deg": 180.0,
+      "edge_m": 0.5,
+      "depth_m": 0.6
+    },
+    {
+      "shape": "rect",
+      "x": -2.0,
+      "z": 0.0,
+      "half_extents_m": [
+        1.56,
+        1.49
+      ],
+      "yaw_deg": 15.0,
+      "edge_m": 0.5,
+      "depth_m": 0.15
+    },
+    {
+      "shape": "rect",
+      "x": 8.0,
+      "z": 0.0,
+      "half_extents_m": [
+        1.56,
+        1.49
+      ],
+      "yaw_deg": -12.0,
+      "edge_m": 0.5,
+      "depth_m": 0.15
+    },
+    {
+      "shape": "rect",
+      "x": 18.0,
+      "z": 0.0,
+      "half_extents_m": [
+        1.56,
+        1.49
+      ],
+      "yaw_deg": 25.0,
+      "edge_m": 0.5,
+      "depth_m": 0.15
+    }
   ]
- ],
- "stream": {
-  "points": [
-   [
-    -52.09,
-    43.71
-   ],
-   [
-    -52.68,
-    40.0
-   ],
-   [
-    -53.82,
-    36.0
-   ],
-   [
-    -55.21,
-    32.0
-   ],
-   [
-    -56.39,
-    28.0
-   ],
-   [
-    -56.86,
-    24.0
-   ],
-   [
-    -56.23,
-    20.0
-   ],
-   [
-    -54.38,
-    16.0
-   ],
-   [
-    -51.52,
-    12.0
-   ],
-   [
-    -48.13,
-    8.0
-   ],
-   [
-    -44.84,
-    4.0
-   ],
-   [
-    -42.25,
-    -0.0
-   ],
-   [
-    -40.8,
-    -4.0
-   ],
-   [
-    -40.61,
-    -8.0
-   ],
-   [
-    -41.49,
-    -12.0
-   ],
-   [
-    -43.02,
-    -16.0
-   ],
-   [
-    -44.65,
-    -20.0
-   ],
-   [
-    -45.95,
-    -24.0
-   ],
-   [
-    -46.67,
-    -28.0
-   ],
-   [
-    -46.86,
-    -32.0
-   ],
-   [
-    -46.81,
-    -36.0
-   ],
-   [
-    -46.94,
-    -40.0
-   ],
-   [
-    -47.65,
-    -44.0
-   ],
-   [
-    -48.84,
-    -47.31
-   ]
-  ],
-  "width_m": 4.0
- },
- "clay_pit": [
-  -34.8,
-  -23.3
- ],
- "water_access": [
-  -52.8,
-  25.0
- ],
- "sites": {},
- "trees": [
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    -14.82,
-    -9.04
-   ],
-   "yaw_deg": 305.4,
-   "scale": 1.06
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    -11.24,
-    4.88
-   ],
-   "yaw_deg": 212.7,
-   "scale": 1.01
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    -6.65,
-    -6.76
-   ],
-   "yaw_deg": 44.8,
-   "scale": 1.01
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    -12.16,
-    -4.79
-   ],
-   "yaw_deg": 252.6,
-   "scale": 1.09
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    -8.89,
-    33.55
-   ],
-   "yaw_deg": 167.9,
-   "scale": 1.15
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    26.0,
-    8.0
-   ],
-   "yaw_deg": 18.0,
-   "scale": 1.04
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    -10.0,
-    8.0
-   ],
-   "yaw_deg": 96.0,
-   "scale": 0.98
-  },
-  {
-   "kind": "oak_summer",
-   "asset": "VEG-001/oak_summer",
-   "pos": [
-    8.0,
-    -6.0
-   ],
-   "yaw_deg": 222.0,
-   "scale": 1.07
-  },
-  {
-   "kind": "tree_pine_mature",
-   "asset": "SLAV-WOODLAND-001/tree_pine_mature",
-   "pos": [
-    43.28,
-    4.99
-   ],
-   "yaw_deg": 120.8,
-   "scale": 1.13
-  },
-  {
-   "kind": "tree_pine_mature",
-   "asset": "SLAV-WOODLAND-001/tree_pine_mature",
-   "pos": [
-    34.95,
-    -47.81
-   ],
-   "yaw_deg": 263.7,
-   "scale": 0.9
-  },
-  {
-   "kind": "tree_pine_mature",
-   "asset": "SLAV-WOODLAND-001/tree_pine_mature",
-   "pos": [
-    42.93,
-    19.98
-   ],
-   "yaw_deg": 57.0,
-   "scale": 1.02
-  },
-  {
-   "kind": "tree_pine_mature",
-   "asset": "SLAV-WOODLAND-001/tree_pine_mature",
-   "pos": [
-    30.0,
-    40.0
-   ],
-   "yaw_deg": 141.0,
-   "scale": 1.05
-  },
-  {
-   "kind": "tree_birch_mature",
-   "asset": "SLAV-WOODLAND-001/tree_birch_mature",
-   "pos": [
-    -13.68,
-    46.65
-   ],
-   "yaw_deg": 309.0,
-   "scale": 1.14
-  },
-  {
-   "kind": "tree_birch_mature",
-   "asset": "SLAV-WOODLAND-001/tree_birch_mature",
-   "pos": [
-    -37.62,
-    44.51
-   ],
-   "yaw_deg": 74.6,
-   "scale": 0.93
-  },
-  {
-   "kind": "tree_birch_mature",
-   "asset": "SLAV-WOODLAND-001/tree_birch_mature",
-   "pos": [
-    -27.21,
-    52.46
-   ],
-   "yaw_deg": 11.0,
-   "scale": 1.01
-  },
-  {
-   "kind": "tree_birch_mature",
-   "asset": "SLAV-WOODLAND-001/tree_birch_mature",
-   "pos": [
-    -10.0,
-    34.0
-   ],
-   "yaw_deg": 188.0,
-   "scale": 1.03
-  },
-  {
-   "kind": "tree_aspen_young",
-   "asset": "SLAV-WOODLAND-001/tree_aspen_young",
-   "pos": [
-    24.77,
-    -36.13
-   ],
-   "yaw_deg": 33.8,
-   "scale": 0.98
-  },
-  {
-   "kind": "tree_aspen_young",
-   "asset": "SLAV-WOODLAND-001/tree_aspen_young",
-   "pos": [
-    14.74,
-    -38.74
-   ],
-   "yaw_deg": 334.4,
-   "scale": 1.19
-  },
-  {
-   "kind": "tree_aspen_young",
-   "asset": "SLAV-WOODLAND-001/tree_aspen_young",
-   "pos": [
-    4.0,
-    34.0
-   ],
-   "yaw_deg": 71.0,
-   "scale": 0.96
-  },
-  {
-   "kind": "scrub_birch_hazel",
-   "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
-   "pos": [
-    -10.0,
-    20.0
-   ],
-   "yaw_deg": 244.0,
-   "scale": 1.02
-  },
-  {
-   "kind": "scrub_birch_hazel",
-   "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
-   "pos": [
-    -19.46,
-    -3.85
-   ],
-   "yaw_deg": 259.9,
-   "scale": 1.12
-  },
-  {
-   "kind": "scrub_birch_hazel",
-   "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
-   "pos": [
-    -26.6,
-    -4.33
-   ],
-   "yaw_deg": 244.8,
-   "scale": 1.16
-  },
-  {
-   "kind": "scrub_birch_hazel",
-   "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
-   "pos": [
-    -8.27,
-    44.46
-   ],
-   "yaw_deg": 17.0,
-   "scale": 1.08
-  },
-  {
-   "kind": "scrub_birch_hazel",
-   "asset": "SLAV-WOODLAND-001/scrub_birch_hazel",
-   "pos": [
-    -31.67,
-    4.4
-   ],
-   "yaw_deg": 251.2,
-   "scale": 1.11
-  }
- ],
- "crop_patches": [
-  {
-   "asset": "SLAV-FIELD-001/rye_mature",
-   "pos": [
-    57.48,
-    3.99
-   ],
-   "yaw_deg": 0.0,
-   "scale": 1.0,
-   "class": "R",
-   "note": "R: rye is one of the crops of the Prague-type spectrum (SLAV-B4 pp. 90-91); the patch shape and place are F (plan F1)."
-  },
-  {
-   "asset": "SLAV-FIELD-001/mixed_plot_mature",
-   "pos": [
-    62.0,
-    8.0
-   ],
-   "yaw_deg": 24.0,
-   "scale": 1.0,
-   "class": "F",
-   "note": "F: a mixed patch (F1); the composition and place are our choice."
-  },
-  {
-   "asset": "SLAV-FIELD-001/spelt_mature",
-   "pos": [
-    12.94,
-    -55.69
-   ],
-   "yaw_deg": 8.0,
-   "scale": 1.0,
-   "class": "R",
-   "note": "R: spelt is a minor crop in the imported set (SLAV-B4 pp. 90-95); the patch shape and place are F."
-  },
-  {
-   "asset": "SLAV-FIELD-001/oats_mature",
-   "pos": [
-    17.0,
-    -59.0
-   ],
-   "yaw_deg": -18.0,
-   "scale": 1.0,
-   "class": "F",
-   "note": "F: oats as a minor patch (F1); the place is our choice."
-  },
-  {
-   "asset": "SLAV-FIELD-001/fallow_long_young",
-   "pos": [
-    9.0,
-    49.0
-   ],
-   "yaw_deg": 12.0,
-   "scale": 1.0,
-   "class": "R",
-   "note": "R: a long fallow after the crop rotation (SLAV-F8/F3); the patch and place are F."
-  }
- ],
- "path_kit": "SLAV-HAMLET-001/path_segments",
- "path_kit_note": "F: the route is drawn as a terrain ribbon in v1; the imported beaten-earth path kit is kept for the contact pass (SB-147).",
- "people": [
-  {
-   "asset": "PERSON-VAR-001/person_child",
-   "pos": [
-    4.0,
-    8.0
-   ],
-   "yaw_deg": 0.0,
-   "cycle": [
-    [
-     "idle",
-     2.0,
-     "loop"
-    ],
-    [
-     "rest",
-     2.0,
-     "loop"
-    ]
-   ],
-   "name": {
-    "cs": "Dítě",
-    "en": "Child"
-   },
-   "note": "F: a class-F child in the shared PERSON-VAR-001 body."
-  },
-  {
-   "asset": "PERSON-VAR-001/person_elder",
-   "pos": [
-    12.0,
-    8.0
-   ],
-   "yaw_deg": 0.0,
-   "cycle": [
-    [
-     "idle",
-     2.0,
-     "loop"
-    ],
-    [
-     "rest",
-     2.0,
-     "loop"
-    ]
-   ],
-   "name": {
-    "cs": "Stařec",
-    "en": "Elder"
-   },
-   "note": "F: a class-F elder in the shared PERSON-VAR-001 body."
-  },
-  {
-   "asset": "CHILDPLAY-001/person_childplay",
-   "pos": [
-    4.0,
-    13.0
-   ],
-   "yaw_deg": 0.0,
-   "cycle": [
-    [
-     "crouch_enter",
-     1.0,
-     "once"
-    ],
-    [
-     "crouch_play",
-     4.0,
-     "loop"
-    ],
-    [
-     "crouch_exit",
-     1.0,
-     "once"
-    ]
-   ],
-   "name": {
-    "cs": "Dítě při hře",
-    "en": "Child at play"
-   },
-   "note": "F: play is a class-F scene; the child crouches over the pebble row (CHILDPLAY-001)."
-  }
- ]
 }

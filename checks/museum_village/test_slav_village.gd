@@ -10,7 +10,7 @@ const Terrain = preload("res://museum/core/terrain.gd")
 const PERIOD := "res://museum/data/periods/early_slavic.json"
 const VILLAGE := "res://museum/data/villages/early_slavic.json"
 const TERRAIN := "res://museum/data/villages/early_slavic-terrain.json"
-const BASE_TERRAIN := "res://museum/data/villages/breznice-terrain.json"
+const BASE_TERRAIN := "res://museum/data/landscape/terrace.json"
 const HOMESTEADS := "res://museum/data/homesteads/early_slavic/"
 const FULL_HOUSES := {1: "SLAV-HOUSE-001/house_297x288", 2: "SLAV-HOUSE-001/house_312x298", 3: "SLAV-HOUSE-001/house_394x366"}
 const CONSTRUCTION := "SLAV-HOUSE-002/house_state_frame"
@@ -21,7 +21,8 @@ func _init() -> void:
 	var t := T.new()
 	var period = Schema.load_json(PERIOD)
 	var v = Schema.load_json(VILLAGE)
-	var td = Schema.load_json(TERRAIN)
+	var td = Schema.load_json(BASE_TERRAIN)
+	td["cuts"] = v.cuts
 	var base_td = Schema.load_json(BASE_TERRAIN)
 	t.ok(period is Dictionary and period.id == "early_slavic", "the SLAV period manifest reads")
 	t.ok(v is Dictionary and not (v as Dictionary).is_empty(), "the SLAV village reads")
@@ -34,7 +35,7 @@ func _init() -> void:
 	td = td as Dictionary
 	t.eq(Schema.validate_village(v, float(period.day_length_s)).size(), 0, "the SLAV village validates %s" % [Schema.validate_village(v, float(period.day_length_s))])
 	t.eq(Schema.validate_terrain(td).size(), 0, "the SLAV terrain validates %s" % [Schema.validate_terrain(td)])
-	t.eq(str(period.village.terrain), "villages/early_slavic-terrain.json", "the manifest points at the SLAV terrain copy")
+	t.eq(str(period.village.terrain), "landscape/terrace.json", "the manifest points at the shared terrain")
 	t.eq((period.homesteads as Array).size(), 4, "the manifest lists four homesteads")
 	t.ok(str(v.note).contains("F"), "the village note carries class F")
 	t.eq(str(v.memory_class), "F", "the refuse pits are a class-F memory layer")

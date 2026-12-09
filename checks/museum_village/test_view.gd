@@ -33,7 +33,7 @@ func _initialize() -> void:
 		t.eq(wrong, 0, "house %d: clicking along its whole ridge (%.1f m) picks it" % [id, half.x * 2.0])
 
 	# ground mesh: vertices sit on the terrain, triangles face up (front faces in Godot are clockwise)
-	var ground: MeshInstance3D = view.terrain_view.get_child(0)
+	var ground: MeshInstance3D = view.terrain_view._shared_ground.surface.get_child(0)
 	var arrays: Array = ground.mesh.surface_get_arrays(0)
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]

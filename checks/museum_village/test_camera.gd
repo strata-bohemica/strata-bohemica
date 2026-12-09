@@ -159,7 +159,7 @@ func _initialize() -> void:
 	# default overview aims at the village centre's ground, so the picture's centre is the village
 	ov.pan = Vector3.ZERO
 	ov._refresh(0.0)
-	t.ok(absf(ov.cam_target.x) < 1e-4 and absf(ov.cam_target.z) < 1e-4, "default overview target is over the village centre")
+	t.ok(Vector2(ov.cam_target.x, ov.cam_target.z).distance_to(Vector2(ov.world.village.overview_center[0], ov.world.village.overview_center[1])) < 1e-4, "default overview target is over the village centre")
 	# a drag over the hills at 60 fps: the target never moves more than the ground's slope allows, and lags it only a little
 	var max_slope := 0.0
 	for ix in range(-80, 81):                                    # steepest ground slope (any direction) over the pannable disc

@@ -1,7 +1,7 @@
 {
   "id": "migration_period",
   "schema": 1,
-  "disc_radius_m": 70.0,
+  "disc_radius_m": 192,
   "note": "F: hypothetical Migration-period farmstead on the museum terrain, T0 step: one farmstead of two sunken huts about 10 m apart (the plan gives 6-10 m), the larger lived in, the smaller a store or workshop. The sunken huts stand on the surface until the terrain cut-out (F). Positions are our choice (F). No yard, pits, fields or trees yet (T1).",
   "houses": [
     {
@@ -11,9 +11,9 @@
       "class": "F",
       "pos": [
         24.0,
-        18.0
+        2.0
       ],
-      "y": 10.62,
+      "y": 13.01,
       "yaw_deg": 0.0,
       "door": "S",
       "note": "F: a sunken hut, standing on the surface until the terrain cut-out (T1)."
@@ -25,9 +25,9 @@
       "class": "F",
       "pos": [
         34.0,
-        17.0
+        1.0
       ],
-      "y": 10.64,
+      "y": 12.95,
       "yaw_deg": 0.0,
       "door": "S",
       "note": "F: a sunken hut, standing on the surface until the terrain cut-out (T1)."
@@ -38,103 +38,132 @@
   "stream": {
     "points": [
       [
-        -52.09,
-        43.71
+        -192.0,
+        57.488
       ],
       [
-        -52.68,
-        40.0
+        -176.0,
+        54.436
       ],
       [
-        -53.82,
-        36.0
+        -160.0,
+        50.269
       ],
       [
-        -55.21,
-        32.0
+        -144.0,
+        44.634
       ],
       [
-        -56.39,
-        28.0
+        -128.0,
+        37.981
       ],
       [
-        -56.86,
-        24.0
+        -112.0,
+        31.881
       ],
       [
-        -56.23,
-        20.0
+        -96.0,
+        28.332
       ],
       [
-        -54.38,
-        16.0
+        -80.0,
+        28.775
       ],
       [
-        -51.52,
-        12.0
+        -64.0,
+        33.314
       ],
       [
-        -48.13,
-        8.0
+        -48.0,
+        40.543
       ],
       [
-        -44.84,
-        4.0
+        -32.0,
+        48.388
       ],
       [
-        -42.25,
-        -0.0
+        -16.0,
+        55.146
       ],
       [
-        -40.8,
-        -4.0
+        0.0,
+        60.172
       ],
       [
-        -40.61,
-        -8.0
+        16.0,
+        63.726
       ],
       [
-        -41.49,
-        -12.0
+        32.0,
+        66.275
       ],
       [
-        -43.02,
-        -16.0
+        48.0,
+        68.202
       ],
       [
-        -44.65,
-        -20.0
+        64.0,
+        69.669
       ],
       [
-        -45.95,
-        -24.0
+        80.0,
+        70.574
       ],
       [
-        -46.67,
-        -28.0
+        96.0,
+        70.756
       ],
       [
-        -46.86,
-        -32.0
+        112.0,
+        71.094
       ],
       [
-        -46.81,
-        -36.0
+        128.0,
+        71.475
       ],
       [
-        -46.94,
-        -40.0
+        144.0,
+        71.083
       ],
       [
-        -47.65,
-        -44.0
+        160.0,
+        70.12
       ],
       [
-        -48.84,
-        -47.31
+        176.0,
+        68.806
+      ],
+      [
+        192.0,
+        67.205
       ]
     ],
     "width_m": 4.0
   },
-  "trees": []
+  "trees": [],
+  "landscape": "terrace",
+  "overview_center": [
+    0,
+    -16
+  ],
+  "platforms": [
+    {
+      "bounds": [
+        17.0,
+        -5.0,
+        31.0,
+        9.0
+      ],
+      "level_m": 13.01
+    },
+    {
+      "bounds": [
+        27.0,
+        -6.0,
+        41.0,
+        8.0
+      ],
+      "level_m": 12.95
+    }
+  ]
 }
