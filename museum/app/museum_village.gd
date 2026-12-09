@@ -147,7 +147,7 @@ func _build_world() -> void:
 	add_child(we)
 	camera = Camera3D.new()
 	camera.fov = 40
-	camera.far = 600.0
+	camera.far = MAX_DIST + 2.0 * float(world.village.disc_radius_m) + 300.0
 	add_child(camera)
 	camera.current = true
 	var listener := AudioListener3D.new()    # the 3D sources are heard from the village camera, also while the object viewer is open
@@ -293,21 +293,23 @@ func pan_by_pixels(delta: Vector2) -> void:
 	var start := Vector2(center[0] + pan.x, center[1] + pan.z)
 	var ground = village.terrain
 	var radius: float = ground.step * (ground.size - 1) * 0.5
-	var step_xz := Vector2(drag.x,drag.z)
-	var fraction := 1.0
-	if (start + step_xz).length_squared() > radius * radius and not step_xz.is_zero_approx():
-		var along := start.dot(step_xz)
-		var discriminant := along*along + step_xz.length_squared()*(radius*radius-start.length_squared())
-		fraction = (sqrt(maxf(0,discriminant))-along)/step_xz.length_squared()
-	fraction = clampf(fraction, 0.0, 1.0)
-	# Scale vertical travel with the gesture when dragging across a cliff.
+	# Project onto the rim so a diagonal drag can still follow the boundary.
+	var end := (start + Vector2(drag.x, drag.z)).limit_length(radius)
 	var initial_y: float = ground.height_at(start.x, start.y)
 	var rise_limit := 70.0 * delta.length() / vp.y
-	var end := start + step_xz * fraction
-	while absf(ground.height_at(end.x, end.y) - initial_y) > rise_limit and fraction > 0.0001:
-		fraction *= 0.5
-		end = start + step_xz * fraction
-	pan += drag * fraction
+	if absf(ground.height_at(end.x, end.y) - initial_y) > rise_limit:
+		# Find the usable part of the gesture continuously across a steep bank.
+		var low := 0.0
+		var high := 1.0
+		for i in 10:
+			var mid := (low + high) * 0.5
+			var sample := start.lerp(end, mid)
+			if absf(ground.height_at(sample.x, sample.y) - initial_y) <= rise_limit:
+				low = mid
+			else:
+				high = mid
+		end = start.lerp(end, low)
+	pan = Vector3(end.x - center[0], 0.0, end.y - center[1])
 	cam_target = _focus_target()                    # direct, like the pinch; the height follows the ground, so it moves by at most slope x step
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.

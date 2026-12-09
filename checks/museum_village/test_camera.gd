@@ -279,6 +279,14 @@ func _initialize() -> void:
 			app.dist_goal = dist
 			app.cam_dist = dist
 			check.call("house %d dist %.0f" % [id, dist])
+	app.select(0)
+	app.pan = Vector3.ZERO
+	app.zoom_by(10000.0)
+	app.cam_dist = app.dist_goal
+	app._refresh(0.0)
+	t.ok(app.camera.is_position_in_frustum(app.cam_target), "overview target remains visible at maximum zoom-out")
+	var far_depth: float = -app.camera.to_local(app.cam_target).z + 2.0 * float(app.world.village.disc_radius_m)
+	t.ok(far_depth < app.camera.far, "far plane accommodates the opposite terrain rim even when panned")
 	print("camera app inputs: lowest clearance ", snappedf(lowest[0], 0.001), " m")
 	quit(t.finish("camera"))
 
