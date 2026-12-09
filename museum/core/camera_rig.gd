@@ -20,7 +20,8 @@ static func smooth_max(a: float, b: float, k: float) -> float:
 ## The orbit position lifted (vertically only) so that it clears the terrain by at least MARGIN.
 static func position(target: Vector3, yaw: float, pitch: float, dist: float, terrain) -> Vector3:
 	var p := orbit_position(target, yaw, pitch, dist)
-	p.y = smooth_max(p.y, terrain.height_at(p.x, p.z) + MARGIN, BLEND)
+	var ground: float = terrain.flight_height_at(p.x, p.z) if terrain.has_method("flight_height_at") else terrain.height_at(p.x, p.z)
+	p.y = smooth_max(p.y, ground + MARGIN, BLEND)
 	return p
 
 ## What the overview looks at: the ground under the pan point plus OVERVIEW_OFFSET (pan is on the ground plane, y ignored).

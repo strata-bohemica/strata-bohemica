@@ -299,7 +299,15 @@ func pan_by_pixels(delta: Vector2) -> void:
 		var along := start.dot(step_xz)
 		var discriminant := along*along + step_xz.length_squared()*(radius*radius-start.length_squared())
 		fraction = (sqrt(maxf(0,discriminant))-along)/step_xz.length_squared()
-	pan += drag * clampf(fraction,0.0,1.0)
+	fraction = clampf(fraction, 0.0, 1.0)
+	# Scale vertical travel with the gesture when dragging across a cliff.
+	var initial_y: float = ground.height_at(start.x, start.y)
+	var rise_limit := 70.0 * delta.length() / vp.y
+	var end := start + step_xz * fraction
+	while absf(ground.height_at(end.x, end.y) - initial_y) > rise_limit and fraction > 0.0001:
+		fraction *= 0.5
+		end = start + step_xz * fraction
+	pan += drag * fraction
 	cam_target = _focus_target()                    # direct, like the pinch; the height follows the ground, so it moves by at most slope x step
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.

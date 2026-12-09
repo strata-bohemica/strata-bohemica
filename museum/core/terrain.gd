@@ -88,6 +88,31 @@ func height_at(x: float, z: float) -> float:
 	var bottom := lerpf(_h(c, r + 1), _h(c + 1, r + 1), tx)
 	return lerpf(top, bottom, tz)
 
+## The spectator starts climbing before a steep cliff. Bound each axis of
+## the clearance surface to 1.8 m per metre while keeping it above the mesh.
+var _flight_surface: RefCounted
+
+func flight_height_at(x: float, z: float) -> float:
+	if _flight_surface == null:
+		_flight_surface = get_script().new()
+		_flight_surface.size = size
+		_flight_surface.x0 = x0
+		_flight_surface.z0 = z0
+		_flight_surface.step = step
+		var envelope := heights.duplicate()
+		var rise := 1.8 * step
+		for stride in [1, size]:
+			for line in size:
+				var first: int = line * size if stride == 1 else line
+				for offset in range(1, size):
+					var i: int = first + offset * stride
+					envelope[i] = maxf(envelope[i], envelope[i - stride] - rise)
+				for offset in range(size - 2, -1, -1):
+					var i: int = first + offset * stride
+					envelope[i] = maxf(envelope[i], envelope[i + stride] - rise)
+		_flight_surface.heights = envelope
+	return _flight_surface.height_at(x, z)
+
 func normal_at(x: float, z: float) -> Vector3:
 	var e := step
 	var dx := height_at(x + e, z) - height_at(x - e, z)
