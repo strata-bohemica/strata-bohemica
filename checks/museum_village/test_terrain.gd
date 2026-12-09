@@ -22,7 +22,9 @@ func _init() -> void:
 		if not is_finite(h):
 			break
 	t.ok(lo < -5.0 and lo > -12.0, "brook bed reaches the lowland outlet")
-	t.ok(hi > 170.0 and hi < 180.0, "the land has relief (%.1f m)" % hi)
+	t.ok(hi > 200.0 and hi < 205.0, "the rounded mountain shoulder peaks near 203 m (%.1f m)" % hi)
+	var shoulder: float = terrain.height_at(-346, -358)
+	t.ok(shoulder > 198.0 and shoulder <= hi, "the high shoulder is on the wooded rim")
 	# bilinear lookup is exact on grid points and between them
 	t.ok(absf(terrain.height_at(terrain.x0 + 10.0 * terrain.step, terrain.z0 - 20.0 * terrain.step) - terrain.heights[20 * terrain.size + 10]) < 1e-5, "height_at is exact on a grid point")
 	var mid: float = terrain.height_at(terrain.x0 + 10.5 * terrain.step, terrain.z0 - 20.0 * terrain.step)
