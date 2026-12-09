@@ -35,7 +35,9 @@ The Blender study uses five metres per Blender unit. Its disc is about one kilom
 
 The proposed enclosure covers 4.13 ha within a plateau with roughly 5.4 ha of connected gently sloping ground. The three blue 12 × 6 m post houses retain the relative spacing and headings of the current La Tène village JSON after relocation to the plateau. The eighteen ochre footprints repeat that size as a capacity test. The open enclosure line, landing, main lane and pasture branch are design proposals. This tests house space and circulation at the study scale. Rampart width, ancillary buildings, population, detailed yards and a full gate design still need an epoch brief.
 
-## Validated Early Bronze walk
+## Visitor mode and internal scale study
+
+The museum uses its original flyover spectator mode only. Frame the settlement on entry and let visitors explore the valley and inspect households with the existing camera and selection controls. The standalone walking prototype is an internal design reference for scale and placement.
 
 The [Godot walk](../../museum/studies/twin_crowns/walk.tscn) uses the exported valley, a shallow gravel ford and a five-building interpretive settlement around the landing. The two groups share a saddle-quern yard and a short house used for grain storage. A separate path leads toward the grazing shoulder. The walkthrough places grinding close to the longhouse. Landmark 6 denotes a reserved grain-working quarter across epochs, rather than a surveyed building footprint.
 
