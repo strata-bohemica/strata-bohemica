@@ -37,7 +37,6 @@ const NARROW_OVERVIEW_DIST := 205.0
 const MIN_OVERVIEW_DIST := 30.0
 const MIN_FOCUS_DIST := 4.0
 const MAX_DIST := 300.0
-const PAN_LIMIT := 70.0             # metres from the centre; the terrain is 161 m across
 const EPOCH_SEED := 11              # the transition scene is the same every time (a pure function of p and this seed)
 const HOUSE_DIST := 32.0           # an unstaffed house is looked at from further away (there is no person to see)
 
@@ -291,8 +290,11 @@ func pan_by_pixels(delta: Vector2) -> void:
 	var foreshorten := 1.0 / maxf(sin(-orbit_pitch), 0.25)     # a screen pixel covers more ground when looking along it
 	pan += (-right.normalized() * delta.x + fwd.normalized() * delta.y * foreshorten) * per_px
 	pan.y = 0.0
-	if pan.length() > PAN_LIMIT:
-		pan = pan.normalized() * PAN_LIMIT
+	var center: Array = world.village.get("overview_center", [0, 0])
+	var ground = village.terrain
+	var span: float = ground.step * (ground.size - 1)
+	pan.x = clampf(center[0] + pan.x, ground.x0, ground.x0 + span) - center[0]
+	pan.z = clampf(center[1] + pan.z, ground.z0 - span, ground.z0) - center[1]
 	cam_target = _focus_target()                    # direct, like the pinch; the height follows the ground, so it moves by at most slope x step
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.
