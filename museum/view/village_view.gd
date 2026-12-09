@@ -184,6 +184,8 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 func set_landscape_visible(on: bool) -> void:
 	if terrain_view != null:
 		terrain_view.visible = on
+		if terrain_view._shared_ground != null:
+			terrain_view._shared_ground.surface.collision_layer = 1 if on else 0
 	for tree in trees:
 		tree.visible = on
 	for patch in crop_patches:

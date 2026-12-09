@@ -103,6 +103,8 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		if not FileAccess.file_exists(DATA + "exhibits/%s.json" % exhibit):
 			errors.append("epoch '%s': exhibit '%s' has no file" % [epoch_id, exhibit])
 	var terrain = Terrain.from_dict(terrain_data)
+	for platform in village.get("platforms", []):
+		terrain.level_platform(platform.bounds, float(platform.level_m))
 	var occupied := {}
 	var pending := {}
 	for homestead_id in period.homesteads:

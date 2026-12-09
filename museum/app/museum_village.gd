@@ -529,7 +529,8 @@ func _pan_keys(delta: float) -> void:
 
 func _focus_target() -> Vector3:
 	if selected == 0:
-		return CameraRig.overview_target(pan, village.terrain)
+		var center: Array = world.village.get("overview_center", [0, 0])
+		return CameraRig.overview_target(pan + Vector3(center[0],0,center[1]), village.terrain)
 	if not world.occupied.has(selected):
 		return village.house_world(selected) + Vector3(0, 1.5, 0)
 	return (village.character_world(selected) if follow else village.workplace_world(selected)) + Vector3(0, 0.9, 0)

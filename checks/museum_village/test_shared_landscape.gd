@@ -6,6 +6,18 @@ const Study = preload("res://museum/view/shared_landscape.tscn")
 func _initialize() -> void:
 	await process_frame
 	var t := T.new()
+	const Loader = preload("res://museum/app/village_loader.gd")
+	var first := Loader.load_all("early_bronze")
+	var second := Loader.load_all("eneolithic")
+	var returned := Loader.load_all("early_bronze")
+	for point in [Vector2(104,70), Vector2(-85,12), Vector2(-40,-140)]:
+		var y: float = first.terrain.height_at(point.x,point.y)
+		t.eq(second.terrain.height_at(point.x,point.y), y, "landmark height persists across pilots")
+		t.eq(returned.terrain.height_at(point.x,point.y), y, "return visit preserves landmark height")
+	var yard: Array = first.village.houses[0].pos
+	var edge := Vector2(yard[0]+12, yard[1])
+	t.ok(absf(first.terrain.height_at(edge.x,edge.y)-second.terrain.height_at(edge.x,edge.y)) > 0.02, "only Early Bronze grades its longhouse yard")
+	t.eq(first.terrain.height_at(edge.x,edge.y), returned.terrain.height_at(edge.x,edge.y), "the longhouse yard is restored on return")
 	var landscape = Study.instantiate()
 	root.add_child(landscape)
 	var base: float = landscape.terrain.height_at(0, 0)

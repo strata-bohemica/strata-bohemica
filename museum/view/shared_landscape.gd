@@ -6,15 +6,22 @@ const BASE := "res://museum/data/landscape/terrace.json"
 const BROOK := "res://museum/data/landscape/brook.json"
 
 var terrain
+var ground_material: StandardMaterial3D
 var surface: StaticBody3D
 
 func _ready() -> void:
-	set_cuts([])
+	if terrain == null:
+		set_cuts([])
+	else:
+		_build_surface()
 
 func set_cuts(cuts: Array) -> void:
 	var grid: Dictionary = Schema.load_json(BASE)
 	grid["cuts"] = cuts
 	terrain = Terrain.from_dict(grid)
+	_build_surface()
+
+func _build_surface() -> void:
 	if surface:
 		remove_child(surface)
 		surface.queue_free()
@@ -30,6 +37,7 @@ func set_cuts(cuts: Array) -> void:
 				var a: int = i - terrain.size - 1
 				indices.append_array(PackedInt32Array([a, i, a + 1, a, i - 1, i]))
 	var ground := _mesh(points, indices, Color("#aeb987"))
+	ground_material = ground.surface_get_material(0)
 	var collision := CollisionShape3D.new()
 	collision.shape = ground.create_trimesh_shape()
 	surface.add_child(collision)
@@ -58,3 +66,6 @@ func _mesh(points: PackedVector3Array, indices: PackedInt32Array, color: Color) 
 	instance.mesh = mesh
 	surface.add_child(instance)
 	return mesh
+
+func set_ground_color(color: Color) -> void:
+	ground_material.albedo_color = color

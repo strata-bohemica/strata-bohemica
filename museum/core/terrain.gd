@@ -108,3 +108,17 @@ func spread_in_circle(x: float, z: float, r: float) -> float:
 			b += 0.5
 		a += 0.5
 	return hi - lo
+
+## Grade an axis-aligned building yard and feather its edge over one sample.
+func level_platform(bounds: Array, level: float) -> void:
+	var left := maxi(0, floori((float(bounds[0])-step-x0)/step))
+	var right := mini(size-1, ceili((float(bounds[2])+step-x0)/step))
+	var top := maxi(0, floori((z0-float(bounds[3])-step)/step))
+	var bottom := mini(size-1, ceili((z0-float(bounds[1])+step)/step))
+	for row in range(top,bottom+1):
+		for col in range(left,right+1):
+			var x := x0+col*step
+			var z := z0-row*step
+			var edge := Vector2(x-clampf(x,bounds[0],bounds[2]), z-clampf(z,bounds[1],bounds[3])).length()
+			var i := row*size+col
+			heights[i] = lerpf(level, heights[i], smoothstep(0,step,edge))

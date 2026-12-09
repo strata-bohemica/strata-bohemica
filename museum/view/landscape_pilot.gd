@@ -3,8 +3,8 @@ extends "res://museum/view/shared_landscape.gd"
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
 const OFFSETS := {
-	"eneolithic": Vector2(-95,-44),
-	"early_bronze": Vector2(-28,-41),
+	"eneolithic": Vector2.ZERO,
+	"early_bronze": Vector2.ZERO,
 	"high_medieval": Vector2(0,-27)
 }
 
