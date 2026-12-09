@@ -20,6 +20,7 @@ func _initialize() -> void:
 	t.eq(first.terrain.height_at(edge.x,edge.y), returned.terrain.height_at(edge.x,edge.y), "the longhouse yard is restored on return")
 	var landscape = Study.instantiate()
 	root.add_child(landscape)
+	_check_cutaway(t,landscape)
 	var base: float = landscape.terrain.height_at(0, 0)
 	var ford: float = landscape.terrain.height_at(104, 70)
 	t.ok(ford > 2.0 and ford < 2.3, "ford bed is just below the brook")
@@ -77,3 +78,23 @@ func _visit_all(t) -> void:
 		app.select(0)
 	app.queue_free()
 	await process_frame
+
+func _check_cutaway(t, landscape) -> void:
+	var meshes := []
+	for child in landscape.surface.get_children():
+		if child is MeshInstance3D:
+			meshes.append(child.mesh)
+	var top: Array = meshes[0].surface_get_arrays(0)
+	var max_radius := 0.0
+	for p in top[Mesh.ARRAY_VERTEX]:
+		max_radius = maxf(max_radius, Vector2(p.x,p.z).length())
+	t.ok(absf(max_radius - 192) < 0.001, "the surveyed top ends at the circular rim")
+	t.ok(top[Mesh.ARRAY_COLOR] != null, "land-cover colours are present on the terrain mesh")
+	for band in range(1,7):
+		var arrays: Array = meshes[band].surface_get_arrays(0)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var a := vertices[indices[0]]
+		var b := vertices[indices[1]]
+		var c := vertices[indices[2]]
+		t.ok((b-a).cross(c-a).dot(Vector3(a.x,0,a.z)) < 0, "stratum %d faces outward" % band)

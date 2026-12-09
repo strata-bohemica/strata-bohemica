@@ -292,15 +292,14 @@ func pan_by_pixels(delta: Vector2) -> void:
 	var center: Array = world.village.get("overview_center", [0, 0])
 	var start := Vector2(center[0] + pan.x, center[1] + pan.z)
 	var ground = village.terrain
-	var span: float = ground.step * (ground.size - 1)
+	var radius: float = ground.step * (ground.size - 1) * 0.5
+	var step_xz := Vector2(drag.x,drag.z)
 	var fraction := 1.0
-	if not is_zero_approx(drag.x):
-		var edge_x: float = ground.x0 + span if drag.x > 0 else ground.x0
-		fraction = minf(fraction, (edge_x - start.x) / drag.x)
-	if not is_zero_approx(drag.z):
-		var edge_z: float = ground.z0 if drag.z > 0 else ground.z0 - span
-		fraction = minf(fraction, (edge_z - start.y) / drag.z)
-	pan += drag * clampf(fraction, 0.0, 1.0)
+	if (start + step_xz).length_squared() > radius * radius and not step_xz.is_zero_approx():
+		var along := start.dot(step_xz)
+		var discriminant := along*along + step_xz.length_squared()*(radius*radius-start.length_squared())
+		fraction = (sqrt(maxf(0,discriminant))-along)/step_xz.length_squared()
+	pan += drag * clampf(fraction,0.0,1.0)
 	cam_target = _focus_target()                    # direct, like the pinch; the height follows the ground, so it moves by at most slope x step
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.

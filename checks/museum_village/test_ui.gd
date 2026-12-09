@@ -240,7 +240,7 @@ func _initialize() -> void:
 	t.eq(app.pan, Vector3.ZERO, "selecting resets the pan")
 	for i in 100:
 		app.pan_by_pixels(Vector2(500, 0))
-	var edge := maxf(absf(app.cam_target.x), absf(app.cam_target.z))
+	var edge := Vector2(app.cam_target.x,app.cam_target.z).length()
 	t.ok(absf(edge-192.0) < 0.001, "panning reaches the edge of the shared terrain and stops there")
 	app.select(0)
 	app.pan_by_pixels(Vector2(50, 0))
