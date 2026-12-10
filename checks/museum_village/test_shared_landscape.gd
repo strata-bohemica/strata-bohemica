@@ -54,6 +54,16 @@ func _visit_all(t) -> void:
 	root.add_child(app)
 	await process_frame
 	app.set_process(false)
+	t.ok(app.world.mini, "fresh museum opens in Mini")
+	app._refresh(0)
+	var pointer := app.get_viewport().get_visible_rect().size * Vector2(0.62, 0.5)
+	app.zoom_by(0.8, pointer)
+	t.ok(app.pan.dot(app.camera.global_transform.basis.x) > 0.1, "zooming right of centre pans toward the inspected spot")
+	app.zoom_by(0.001)
+	app._refresh(0)
+	t.eq(app.cam_dist, 2.0, "Mini spectator reaches two metres")
+	t.ok(absf(app.cam_target.y - app.world.terrain.height_at(app.cam_target.x, app.cam_target.z) - 0.9) < 0.001, "close zoom targets working height")
+	app.toggle_landscape()
 	var woodland = app.village.terrain_view._shared_ground
 	t.eq(woodland.crowns.size(), 3, "the three imported leaf surfaces receive seasonal materials")
 	if woodland.crowns.size() == 3:

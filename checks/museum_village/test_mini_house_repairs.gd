@@ -15,7 +15,8 @@ func _initialize() -> void:
 	app.set_process(false)
 	t.ok(FileAccess.file_exists("res://" + str(app.period.mini_village.maintenance_evidence.source)), "house history cites a shipped research note")
 	for visit in 2:
-		app.toggle_landscape()
+		if visit > 0:
+			app.toggle_landscape()
 		for h in app.world.village.houses:
 			var id := int(h.id)
 			var kind: String = EXPECTED[id - 1]

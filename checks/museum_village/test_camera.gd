@@ -139,6 +139,7 @@ func _initialize() -> void:
 
 	# SB-035: the overview looks at the ground (+ 3 m), not at a fixed height, and the target moves smoothly
 	var ov = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
+	ov.epoch_id = "bronze_late"  # Exercise the full Twin Crowns camera envelope.
 	root.add_child(ov)
 	ov.weather.enabled = false               # the clear light of the day (SB-015 weather off, not saved)
 	for i in range(3):
@@ -216,6 +217,7 @@ func _initialize() -> void:
 
 	# the real app: drag, pinch and arrow-key panning (pan_by_pixels) keep the camera above the ground after every frame
 	var app = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
+	app.epoch_id = "bronze_late"  # Exercise the full Twin Crowns camera envelope.
 	root.add_child(app)
 	app.weather.enabled = false               # the clear light of the day (SB-015 weather off, not saved)
 	for i in range(3):

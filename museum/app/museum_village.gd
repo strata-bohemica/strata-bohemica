@@ -35,6 +35,7 @@ const CHILD_CAMERA_DIST := 9.0
 const OVERVIEW_DIST := 175.0
 const FOCUS_DIST := 15.0
 const NARROW_OVERVIEW_DIST := 205.0
+const MINI_MIN_DIST := 2.0
 const MIN_OVERVIEW_DIST := 30.0
 const MIN_FOCUS_DIST := 4.0
 const MAX_DIST := 1500.0
@@ -99,7 +100,7 @@ var narrow := false                # a phone-sized screen: card as a bottom shee
 var _card_shift := 0.0            # 0..1: how far the view is pushed aside for the open card
 
 func _ready() -> void:
-	world = Loader.load_all(epoch_id)           # a preset (the checks) wins; "" = the oldest epoch that is not a draft (SB-358)
+	world = Loader.load_all(epoch_id, epoch_id.is_empty())           # a preset (the checks) wins; "" = the oldest epoch that is not a draft (SB-358)
 	if epoch_id == "" and world.loaded:
 		epoch_id = str(world.period.id)
 	for e in world.errors:
@@ -281,6 +282,8 @@ func base_dist() -> float:
 	return FOCUS_DIST if world.occupied.has(selected) else HOUSE_DIST
 
 func min_dist() -> float:
+	if world.get("mini", false):
+		return MINI_MIN_DIST
 	return MIN_OVERVIEW_DIST if selected == 0 else MIN_FOCUS_DIST
 
 ## Move the overview by a screen-space drag, the way a map moves: the ground follows the pointer.
@@ -290,6 +293,9 @@ func pan_by_pixels(delta: Vector2) -> void:
 		return
 	if observer.child_camera.button_pressed and world.get("mini", false) and village.child_camera_target() != null:
 		observer.child_camera.set_pressed_no_signal(false)
+		var center: Array = world.village.get("overview_center", [0, 0])
+		pan = Vector3(cam_target.x - center[0], 0, cam_target.z - center[1])
+		dist_goal = cam_dist
 	var vp := get_viewport().get_visible_rect().size
 	var per_px := 2.0 * cam_dist * tan(deg_to_rad(camera.fov * 0.5)) / (vp.x if narrow else vp.y)
 	var right := camera.global_transform.basis.x
@@ -306,7 +312,7 @@ func pan_by_pixels(delta: Vector2) -> void:
 	var end := (start + Vector2(drag.x, drag.z)).limit_length(radius)
 	var initial_y: float = ground.height_at(start.x, start.y)
 	var rise_limit := 70.0 * delta.length() / vp.y
-	if absf(ground.height_at(end.x, end.y) - initial_y) > rise_limit:
+	if not world.get("mini", false) and absf(ground.height_at(end.x, end.y) - initial_y) > rise_limit:
 		# Find the usable part of the gesture continuously across a steep bank.
 		var low := 0.0
 		var high := 1.0
@@ -322,9 +328,27 @@ func pan_by_pixels(delta: Vector2) -> void:
 	cam_target = _focus_target()                    # direct, like the pinch; the height follows the ground, so it moves by at most slope x step
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.
-func zoom_by(factor: float) -> void:
-	var maximum := 300.0 if world.get("mini", false) else MAX_DIST
-	dist_goal = clampf(dist_goal * factor, min_dist(), maximum)
+func zoom_by(factor: float, pointer := Vector2(-1, -1)) -> void:
+	var mini: bool = world.get("mini", false)
+	var previous := dist_goal
+	dist_goal = clampf(previous * factor, min_dist(), 300.0 if mini else MAX_DIST)
+	if not mini or selected != 0 or dist_goal >= previous or pointer.x < 0 or pointer.y < 0:
+		return
+	if observer.child_camera.button_pressed and village.child_camera_target() != null:
+		return
+	# Keep the inspected part of the village under the cursor while dollying in.
+	var ray := camera.project_ray_normal(pointer)
+	if ray.y >= -0.05:
+		return
+	var plane := Plane(Vector3.UP, cam_target.y)
+	var hit = plane.intersects_ray(camera.project_ray_origin(pointer), ray)
+	if hit == null:
+		return
+	var center: Array = world.village.get("overview_center", [0, 0])
+	var shift: Vector3 = (hit - cam_target) * (1.0 - dist_goal / previous)
+	var at := Vector2(center[0] + pan.x + shift.x, center[1] + pan.z + shift.z)
+	at = at.limit_length(float(world.village.disc_radius_m))
+	pan = Vector3(at.x - center[0], 0, at.y - center[1])
 
 ## Select a house (0 = overview): the camera goes there and its card opens.
 func select(id: int) -> void:
@@ -599,7 +623,11 @@ func _pan_keys(delta: float) -> void:
 func _focus_target() -> Vector3:
 	if selected == 0:
 		var center: Array = world.village.get("overview_center", [0, 0])
-		return CameraRig.overview_target(pan + Vector3(center[0],0,center[1]), village.terrain)
+		var target := CameraRig.overview_target(pan + Vector3(center[0],0,center[1]), village.terrain)
+		if world.get("mini", false):
+			# Lower the pivot from roofline to working height as the spectator zooms in.
+			target.y -= 2.1 * (1.0 - smoothstep(MINI_MIN_DIST, MIN_OVERVIEW_DIST, dist_goal))
+		return target
 	if not world.occupied.has(selected):
 		return village.house_world(selected) + Vector3(0, 1.5, 0)
 	return (village.character_world(selected) if follow else village.workplace_world(selected)) + Vector3(0, 0.9, 0)
@@ -633,7 +661,8 @@ func _refresh(delta: float) -> void:
 			target = moment
 			var close_dist := CHILD_CAMERA_DIST * (1.35 if narrow else 1.0)
 			distance = clampf(close_dist * dist_goal / base_dist(), 5.0, 25.0)
-	cam_target = cam_target.lerp(target, k)
+	var manual_mini: bool = selected == 0 and world.get("mini", false) and not observer.child_camera.button_pressed
+	cam_target = cam_target.lerp(target, kz if manual_mini else k)
 	cam_dist = lerpf(cam_dist, distance, kz)
 	var orbit_blend := 1.0 - exp(-18.0 * delta) if delta > 0.0 else 1.0
 	_view_yaw = lerp_angle(_view_yaw, orbit_yaw, orbit_blend)
@@ -751,7 +780,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _touches.size() == 2:
 			var d := _pinch_distance()
 			if _pinch_dist > 1.0 and d > 1.0:
-				zoom_by(_pinch_dist / d)
+				zoom_by(_pinch_dist / d, _pinch_center)
 				cam_dist = dist_goal                   # the view tracks the fingers directly
 			_pinch_dist = d
 			var c := _touch_center()
@@ -784,14 +813,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			var pixels := CameraRig.horizontal_scroll_pixels(event.button_index, event.factor, OS.has_feature("web"))
 			pan_by_pixels(Vector2.RIGHT * pixels)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoom_by(pow(0.88, event.factor if event.factor > 0.0 else 1.0))
+			zoom_by(pow(0.88, event.factor if event.factor > 0.0 else 1.0), event.position)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoom_by(pow(1.0 / 0.88, event.factor if event.factor > 0.0 else 1.0))
 	elif event is InputEventPanGesture:
 		# Godot reports scroll units for a native trackpad pan, versus pixels for a drag.
 		pan_by_pixels(-event.delta * 24.0)
 	elif event is InputEventMagnifyGesture:        # trackpad pinch (desktop browsers, Safari)
-		zoom_by(1.0 / maxf(event.factor, 0.1))
+		zoom_by(1.0 / maxf(event.factor, 0.1), event.position)
 
 func _touch_center() -> Vector2:
 	var pts := _touches.values()
