@@ -356,6 +356,36 @@ func _clamp_check(t, sched) -> void:
 	t.ok(worst <= MAX_TILT_DEG, "the lean is clamped on ground steeper than the clamp (worst %.1f, limit %.1f)" % [worst, MAX_TILT_DEG])
 	t.ok(worst >= 19.0, "the lean reaches its 20 degree clamp on a 35 degree plane (worst %.1f)" % worst)
 
+func _mini_edges(t) -> void:
+	all = Loader.load_all("bronze_late", true)
+	terrain = all.terrain
+	var mini := VillageView.new()
+	root.add_child(mini)
+	mini.build(all.village, terrain, all.occupied, all.pending)
+	hv = mini.homesteads[1].view
+	_calibrate()
+	_run(t, "Mini east plot", mini.homesteads[1].schedule)
+	var ground = mini.terrain_view
+	var edges := ground.get_node_or_null("FieldEdges") as Node3D
+	t.ok(edges != null, "Mini installs the two field pilots")
+	if edges != null:
+		var soil: ShaderMaterial = ground._furrow_insts[0].material_override
+		t.eq(soil.get_shader_parameter("work_length"), 14.0, "worked bands terminate at the east plot headland")
+		for i in 4:
+			ground.apply_season(["spring", "summer", "autumn", "winter"][i], i * 0.25, 0.0)
+			t.eq(edges.get_child_count(), 2, "one entrance and one margin in each season")
+			for patch in edges.get_children():
+				var mesh: Mesh = patch.mesh
+				t.eq(mesh.get_surface_count(), 1, "one draw surface per field edge")
+				var triangles := mesh.get_faces().size() / 3
+				t.ok(triangles > 0 and triangles <= 800, "field edge stays inside pilot triangle budget")
+		ground.apply_season("winter", 0.75, 0.8)
+		t.ok(not edges.visible, "deep snow covers the ground marks")
+		t.ok(absf(float(soil.get_shader_parameter("work_visibility")) - 0.2) < 0.001, "snow mutes the worked strips")
+		ground.apply_season("spring", 0.0, 0.0)
+		t.ok(edges.visible, "the entrance returns on thaw")
+	mini.free()
+
 func _initialize() -> void:
 	await process_frame
 	var t := T.new()
@@ -388,4 +418,7 @@ func _initialize() -> void:
 		d = Vector2(0, 1) if d.length() < 1e-3 else d.normalized()
 		_run(t, "field %d, along its slope" % (i + 1), _schedule_on(c - d * 7.0, d))
 	print("steepest line: slope %.2f at (%.0f, %.0f)" % [sl, at.x, at.y])
+	t.ok(view.terrain_view.get_node_or_null("FieldEdges") == null, "the large landscape has no Mini field edges")
+	view.free()
+	_mini_edges(t)
 	quit(t.finish("plough_team"))
