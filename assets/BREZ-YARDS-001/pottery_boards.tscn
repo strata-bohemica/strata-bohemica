@@ -149,7 +149,7 @@ metadata/license = "CC BY 4.0"
 metadata/credits = "Strata Bohemica museum project contributors; modelled with Claude (Anthropic)"
 
 [node name="BoardA_Jars" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -0.43)
 
 [node name="SupportL" type="MeshInstance3D" parent="BoardA_Jars"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.12, 0)

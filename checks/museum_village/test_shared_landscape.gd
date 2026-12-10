@@ -141,9 +141,11 @@ func _check_mini(t, app) -> void:
 	for id in [6, 10, 11]:
 		var yard: MeshInstance3D = app.village.house_roots[id].get_node("WorkingYard")
 		t.eq(yard.mesh.get_surface_count(), 1, "yard %d batches its props" % id)
+	var boards: MeshInstance3D = app.village.house_roots[11].get_node("WorkingYard")
 	var reserve: MeshInstance3D = thresher.get_node("WorkingYard")
 	for season in ["spring", "summer", "autumn", "winter"]:
 		app.village.apply_season(season, 0.5, 0.0)
+		t.eq(boards.visible, season in ["spring", "autumn"], "unfired pottery boards in " + season)
 		t.eq(reserve.visible, season in ["summer", "autumn"], "sheaf reserve in " + season)
 	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
 	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
