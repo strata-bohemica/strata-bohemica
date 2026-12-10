@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Bark"]
+albedo_color = Color(0.33, 0.235, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Pole"]
+material = SubResource("Bark")
+top_radius = 0.145
+bottom_radius = 0.20
+height = 3.8
+radial_segments = 8
+rings = 0
+
+[node name="PoleStock" type="Node3D"]
+
+[node name="Pole1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.2, 0)
+rotation_degrees = Vector3(0, 0, 89)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Pole")
+
+[node name="Pole2" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.2, 0.41)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(1, 0.93, 1)
+mesh = SubResource("Pole")
+
+[node name="Pole3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.1, 0.2, 0.82)
+rotation_degrees = Vector3(0, 0, 91)
+scale = Vector3(1, 1.08, 1)
+mesh = SubResource("Pole")
+
+[node name="Pole4" type="MeshInstance3D" parent="."]
+position = Vector3(0.04, 0.51, 0.23)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(1, 0.9, 1)
+mesh = SubResource("Pole")
+
+[node name="Pole5" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.5, 0.62)
+rotation_degrees = Vector3(0, 0, 90)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Pole")
