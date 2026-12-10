@@ -135,6 +135,8 @@ func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> vo
 		_ground_inst.mesh = _ground_mesh(year_phase, snow)
 	for k in range(_furrow_insts.size()):
 		_furrow_insts[k].mesh = _field_patch(k, year_phase, snow)
+		if k == 0 and _field_edges != null:
+			_furrow_insts[k].material_override.set_shader_parameter("work_visibility", 1.0 - snow)
 	for inst in _path_insts:
 		inst.visible = snow < 0.5                 # the snow covers the paths
 
@@ -217,6 +219,11 @@ func _add_furrows() -> void:
 		var f: Dictionary = data.fields[k]
 		var mat := ShaderMaterial.new()
 		mat.shader = shader
+		if k == 0 and village.has("field_edges"):
+			var run: Dictionary = village.sites["1"]
+			mat.set_shader_parameter("work_start", Vector2(run.start[0], run.start[1]))
+			mat.set_shader_parameter("work_direction", Vector2(run.dir[0], run.dir[1]).normalized())
+			mat.set_shader_parameter("work_length", float(run.length))
 		var dir := Vector2(f.dir[0], f.dir[1]).normalized()
 		mat.set_shader_parameter("across", Vector2(-dir.y, dir.x))        # the furrows run along dir; this is how they repeat
 		mat.set_shader_parameter("along", dir)

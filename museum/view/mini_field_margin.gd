@@ -13,6 +13,24 @@ static func build(parent: Node3D, terrain, season_id: String) -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var grass: Color = COLOURS[season_id]
+	# A broken sward under the blades keeps the growth readable when a blade is subpixel.
+	var previous_inner := Vector2.ZERO
+	var previous_outer := Vector2.ZERO
+	for step in 33:
+		var progress := step / 32.0
+		var along := progress * (LIP.size() - 1)
+		var segment := mini(floori(along), LIP.size() - 2)
+		var lip: Vector2 = LIP[segment].lerp(LIP[segment + 1], along - segment)
+		var taper := sin(PI * progress)
+		var inner := lip + Vector2(0, -taper * rng.randf_range(0.05, 0.35))
+		var outer := lip + Vector2(0, taper * rng.randf_range(1.0, 1.95))
+		if step > 0:
+			surface.set_color(grass.darkened(0.35 + rng.randf_range(0.0, 0.12)))
+			for point: Vector2 in [previous_inner, previous_outer, inner, inner, previous_outer, outer]:
+				surface.set_normal(Vector3.UP)
+				surface.add_vertex(Vector3(point.x, terrain.height_at(point.x, point.y) + 0.065, point.y))
+		previous_inner = inner
+		previous_outer = outer
 	for tuft in 112:
 		var progress := (tuft + rng.randf()) / 112.0
 		var along := progress * (LIP.size() - 1)
@@ -38,7 +56,7 @@ static func build(parent: Node3D, terrain, season_id: String) -> void:
 	material.vertex_color_use_as_albedo = true
 	material.vertex_color_is_srgb = false
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.roughness = 1.0
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	surface.set_material(material)
 	var patch := MeshInstance3D.new()
 	patch.name = "RoughMargin"

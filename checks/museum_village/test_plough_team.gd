@@ -369,6 +369,8 @@ func _mini_edges(t) -> void:
 	var edges := ground.get_node_or_null("FieldEdges") as Node3D
 	t.ok(edges != null, "Mini installs the two field pilots")
 	if edges != null:
+		var soil: ShaderMaterial = ground._furrow_insts[0].material_override
+		t.eq(soil.get_shader_parameter("work_length"), 14.0, "worked bands terminate at the east plot headland")
 		for i in 4:
 			ground.apply_season(["spring", "summer", "autumn", "winter"][i], i * 0.25, 0.0)
 			t.eq(edges.get_child_count(), 2, "one entrance and one margin in each season")
@@ -379,6 +381,7 @@ func _mini_edges(t) -> void:
 				t.ok(triangles > 0 and triangles <= 800, "field edge stays inside pilot triangle budget")
 		ground.apply_season("winter", 0.75, 0.8)
 		t.ok(not edges.visible, "deep snow covers the ground marks")
+		t.ok(absf(float(soil.get_shader_parameter("work_visibility")) - 0.2) < 0.001, "snow mutes the worked strips")
 		ground.apply_season("spring", 0.0, 0.0)
 		t.ok(edges.visible, "the entrance returns on thaw")
 	mini.free()

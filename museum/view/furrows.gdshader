@@ -20,6 +20,12 @@ uniform vec4 tex_info = vec4(0.0, 8.0, 2.0, 2.0);   // t0 (m along), 1/step, sam
 uniform float across_o = 0.0;             // across coordinate of row 0 (m)
 uniform vec2 clod = vec2(0.0, 0.2);       // clod density 0..1, clod cell size in metres
 
+// Mini east plot. A zero direction disables the grouped soil tones on other fields.
+uniform vec2 work_direction = vec2(0.0);
+uniform vec2 work_start = vec2(0.0);
+uniform float work_length = 0.0;
+uniform float work_visibility = 1.0;
+
 const float FADE_FULL = 0.17;             // furrow periods per pixel: fully drawn up to ~6 px per period
 const float FADE_GONE = 0.40;             // gone from ~2.5 px per period (Nyquist is 2 px)
 
@@ -106,5 +112,19 @@ void fragment() {
 			NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n), 0.0)).xyz);
 			ALBEDO = COLOR.rgb * mix(vec3(1.0), shade_mul, dark * 0.5) * (1.0 - 0.2 * cl);
 		}
+	}
+
+	if (work_length > 0.0) {
+		vec2 local = wpos.xz - work_start;
+		float advance = dot(local, work_direction);
+		float side = dot(local, vec2(work_direction.y, -work_direction.x));
+		// Different tones across groups of passes preserve their direction at overview scale.
+		float bend = 0.17 * sin(advance * 0.37 + side * 0.18);
+		float swath = sin((side + bend) * 2.18 + 0.35 * sin(side * 0.94));
+		float start = -0.5 + 0.75 * sin(side * 1.07);
+		float end = work_length + 0.9 * sin(side * 1.24);
+		float worked = smoothstep(start, start + 0.8, advance)
+			* (1.0 - smoothstep(end - 0.9, end, advance));
+		ALBEDO *= 1.0 + worked * work_visibility * (0.32 * swath - 0.08);
 	}
 }
