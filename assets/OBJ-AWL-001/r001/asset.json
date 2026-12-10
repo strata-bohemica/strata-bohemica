@@ -1,0 +1,58 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-AWL-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.103
+  },
+  "models": [
+    {
+      "file": "models/awl.glb",
+      "triangles": 2200,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.10301991179585457,
+        "height": 0.00690861904695339,
+        "depth": 0.016150062903761864
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 54100,
+      "studio_glb_sha256": "32f23a3d3509c8eb63fbd95389e4b7edff4787ce8089dcdb44bc22718fcad98f"
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "H1-50095",
+    "https://www.esbirky.cz/predmet/idlo-33057"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The point and broken butt retain their different outlines. Back, section and precise fracture depth are inferred. Modern inventory paint and writing are omitted."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Bone awl. Bone. Národní muzeum, H1-50095. Praha-Bohnice. Bronze Age, 2000–750 BCE as catalogued. Reverse and section inferred.",
+    "cs": "Kostěné šídlo. Kost. Národní muzeum, H1-50095. Praha-Bohnice. Doba bronzová, 2000–750 př. n. l.. Rub, průřez a hloubka odlomení jsou odvozené."
+  }
+}

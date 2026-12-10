@@ -13,6 +13,7 @@ const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its ea
 
 var terrain
 var village: Dictionary
+var assemblies := preload("res://museum/view/landscape_assemblies.gd").new()
 var terrain_view
 var homesteads: Dictionary = {}      # house id -> {"view": HomesteadView, "schedule": Schedule, "data": Dictionary}
 var empty_houses: Array[Node3D] = []
@@ -114,6 +115,11 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			empty_houses.append(house)
 			house_boxes[int(h.id)] = _model_box(house, root)
 
+	add_child(assemblies)
+	if village.get("landscape") == "twin_crowns":
+		var epoch := str(village.id)
+		assemblies.build("bronze_late" if epoch == "breznice" else epoch, terrain, homesteads)
+
 ## Bounds of every mesh under node, in the frame of root (an ancestor).
 static func _model_box(node: Node3D, root: Node3D) -> AABB:
 	var box := AABB()
@@ -182,6 +188,7 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 ## Show or hide this epoch's terrain and trees. During a transition the incoming epoch keeps them hidden so the two
 ## landscapes do not overlap (the ground they share is already on screen); the returning/cleared cover itself is SB-079.
 func set_landscape_visible(on: bool) -> void:
+	assemblies.visible = on
 	if terrain_view != null:
 		terrain_view.visible = on
 		terrain_view.set_collision_active(on)

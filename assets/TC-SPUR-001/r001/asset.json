@@ -1,0 +1,193 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-SPUR-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/buried_tail.glb",
+      "bytes": 43556,
+      "sha256": "819237836b6af49527017b52c041eb04cbddc6de26e0987481840ae808b4b974",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 6.012468338012695,
+        "height": 2.056448221206665,
+        "depth": 5.121652603149414
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R thinning beds. F soil contact on the shoulder.",
+      "studio_inspection": {
+        "closed_positive_shells": 9,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "5bc9645c47f1e8d1a874283da958b5ab358b7cec85ccb7526bb75039bbd2a53f"
+      }
+    },
+    {
+      "file": "models/dip_slope_section.glb",
+      "bytes": 42992,
+      "sha256": "36be552d0fc4e215b73272ad41d00d7a28a9fa152986a38601f61405d323cd7a",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 7.040330410003662,
+        "height": 2.5590946674346924,
+        "depth": 5.579290390014648
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R stepped face and broad reverse dip. F repeat length and uphill grade.",
+      "studio_inspection": {
+        "closed_positive_shells": 22,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "8f2329841f04b0ab8c129f9d24429eb54e86334ba932cceec912424f28a8b711"
+      }
+    },
+    {
+      "file": "models/rib_distant.glb",
+      "bytes": 14700,
+      "sha256": "dbe401b95ca0549108ff1fb08230976d6a62c59c7d228178a90882b0fa1213b7",
+      "meshes": 1,
+      "triangles": 119,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 19.0,
+        "height": 2.8903403282165527,
+        "depth": 5.073842763900757
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R short assembly reduced to a continuous shell. F camera placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "b3e4e9886a61c965308e585f8747ec28c53ceac9d7b44e59c47616a5e85d141c"
+      }
+    },
+    {
+      "file": "models/rib_nose.glb",
+      "bytes": 42828,
+      "sha256": "0fa9a167a871d3ef87506108edc5e4f4e520f89e03b68c7a2808c2c10508a74f",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 6.103033065795898,
+        "height": 2.229811191558838,
+        "depth": 5.1827592849731445
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R fractured leading end and loose foot stones. F chosen exposure.",
+      "studio_inspection": {
+        "closed_positive_shells": 22,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d3dace3df397c15496e370b3e43abc4e726b8c4bff7c46ad6607984dea744dc5"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum museum/data/landscape/twin_crowns.json, 2 m height grid. It supplies landscape scale. Bed orientation, local relief and placements in the proof are illustrative.",
+    "art/briefs/twin-crowns/long-run/03/TC-SPUR-001.md sets a 15–30 m game-placement target. The parent TC-BLUFF-001 CHECKS.md supplies a colour and scale comparison."
+  ],
+  "fixture_hashes": {
+    "art/returns/twin-crowns/TC-BLUFF-001/r001/models/bedrock_lip.glb": "cc3f62d7ea6326859ab9d41d083ce79c43f39bade1a8a5f8bb47f11cd1b99b89",
+    "art/returns/twin-crowns/TC-BLUFF-001/r001/models/recessed_ledge.glb": "52485d13a662cf2484817c1126a7a38505b5fd4a58f6cfad84dd052d44b5102b",
+    "art/returns/slavic-batch1/SLAV-STONE-001/r001/models/stone_outcrop.glb": "2da37d26bf270bea66a4c7a64a13d537d86bbe15bf68c5199c31a3b2e7a79be7",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R fractured leading end and loose foot stones. F chosen exposure.",
+    "R stepped face and broad reverse dip. F repeat length and uphill grade.",
+    "R thinning beds. F soil contact on the shoulder.",
+    "R short assembly reduced to a continuous shell. F camera placement."
+  ],
+  "deviations": [
+    "The 26 m assembly has no combined distant substitute. Museum terrain fit, Compatibility display capture, frame time and independent approval remain open."
+  ]
+}

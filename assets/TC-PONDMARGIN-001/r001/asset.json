@@ -1,0 +1,195 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-PONDMARGIN-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "gpt-6.2-astra (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/drawdown_bank_distant.glb",
+      "bytes": 14592,
+      "sha256": "b862937a8ded7f0da9bac79b7dc1de10231e81bcf12d0461dde77e5c57d973e6",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 11.33072280883789,
+        "height": 0.5533123016357422,
+        "depth": 2.699059009552002
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Same project basin. R · Coarser cracked surface, blade groups and strandline arcs preserve the bank silhouette. F · Switch distance.",
+      "studio_inspection": {
+        "closed_positive_shells": 147,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "3bd5ae44519c6d363e979be15c861bb9a1d7d44c4b01d8c1b2d36fe5339545e7"
+      }
+    },
+    {
+      "file": "models/drawdown_crack_patch.glb",
+      "bytes": 41828,
+      "sha256": "75620b06b2676e6068c78b65f5ec73edd84803ceffdf4dd5b9ca089496df56ed",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 10.481946468353271,
+        "height": 0.5599235892295837,
+        "depth": 2.53995144367218
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project pond levels and basin. R · Shrinkage seams split a sloping skin of silt into irregular plates. F · Extent, individual cracks and placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 166,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1e1f8576d7ad897741313683baea9d195154724b0bd2d4da53ffecdac135c58a"
+      }
+    },
+    {
+      "file": "models/reed_rhizome_edge.glb",
+      "bytes": 40056,
+      "sha256": "3eff4d4bd23906a17674f3d219b78a67922fd58445619cf9919fe76cc0880141",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 10.187456130981445,
+        "height": 1.0079639554023743,
+        "depth": 2.1082091331481934
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project wet-margin context. R · Patchy blades rise above jointed underground stems laid bare at the receding edge. F · Species, clump spacing and season.",
+      "studio_inspection": {
+        "closed_positive_shells": 450,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "55c2c83350ebce2ab726aeb47cfd7d1bd74ec51e852f669e75e3043cfd724371"
+      }
+    },
+    {
+      "file": "models/strandline_belt.glb",
+      "bytes": 44232,
+      "sha256": "4a274d62b9121114ab8321d9a993d801c5dbd23cd194bc2aa7f607c24de437f9",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 13.297164916992188,
+        "height": 0.2652110871858895,
+        "depth": 2.195324659347534
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Upper pond state in the project fixture. R · Broken lengths of pale stems and driftwood lie along the former margin. F · Deposit extent and duration.",
+      "studio_inspection": {
+        "closed_positive_shells": 154,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1b4fe6add19207f50a738d71229edf26f297f96af13fce13ab49cb0d984e199f"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md landmark 9 reserves a future impoundment above the bridge. museum/data/villages/high_medieval.json, pond, calls the common pond a reconstruction.",
+    "Studio content/research/epochs/plan/high-medieval-plan.md M15 records water tanks at Horní Lhotka (MED-S1 pp. 4–5, 8–9). Neither a surveyed silt pattern nor local rhizome species is established.",
+    "Studio art/returns/medieval-batch1/MED-VILLAGE-001/r001/source/village_design.py, POND_BASIN and POND_WATER_LOW/FULL, and the reopened village_green_pond control the fitted bank. content/research/epochs/asset-review/D-medieval-economy-museum.md MED-VILLAGE-001 row flags the flat terrain texture. VEG-001 r001 CHECKS.md records 80 triangles for grass_wet."
+  ],
+  "fixture_hashes": {
+    "art/returns/medieval-batch1/MED-VILLAGE-001/r001/models/village_green_pond.glb": "fda8552127f4782e559da6b5cf240ff93b6185767824bc9349383416effd387b",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/grass_wet.glb": "e107739f32f9e1b2bbcb1cea57277f133666d9462e46af73ff5cee64730c992f",
+    "art/returns/twin-crowns-long/TC-BACKWATER-001/r001/models/silty_shelf.glb": "5321f4c5be17d4535dbdb1e05a375de4de95584a38b20f653666aeae89f847bd",
+    "art/returns/neolithic-batch1/NEO-LANDSCAPE-001/r001/models/alder_willow_clump.glb": "34eebeb77fe7c269d9f0f1d837e0431bef825442ea7c83dc19f77c7313403dd2",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · Project pond levels and basin. R · Shrinkage seams split a sloping skin of silt into irregular plates. F · Extent, individual cracks and placement.",
+    "E · Project wet-margin context. R · Patchy blades rise above jointed underground stems laid bare at the receding edge. F · Species, clump spacing and season.",
+    "E · Upper pond state in the project fixture. R · Broken lengths of pale stems and driftwood lie along the former margin. F · Deposit extent and duration.",
+    "E · Same project basin. R · Coarser cracked surface, blade groups and strandline arcs preserve the bank silhouette. F · Switch distance."
+  ],
+  "deviations": [
+    "The mesh fits this pond basin. Refit the south arc if the museum changes the bank profile. Seasonal dates, plant identification and sediment properties remain illustrative.",
+    "Installed frame cost, a Godot desktop capture and independent historical review remain open."
+  ]
+}

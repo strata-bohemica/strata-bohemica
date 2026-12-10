@@ -1,0 +1,156 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-ENEADZE-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/hewing_chip_fan.glb",
+      "bytes": 39052,
+      "sha256": "c26d9856d04eb9f8195d7eb6e0fbdf34e6a709461f1d865d1fc4e15364385cdc",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.5712843835353851,
+        "height": 0.0271983920247294,
+        "depth": 1.4950180053710938
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E: adzes occur at Denemark. R: curved timber flakes beside the dressed face. F: stroke pattern, density and distribution.",
+      "studio_inspection": {
+        "closed_positive_shells": 45,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "c88245d6b51488d1915f29fdc2d01111f192e3b43b057ea1cfb708817abbf7ff"
+      }
+    },
+    {
+      "file": "models/notched_log_cradle.glb",
+      "bytes": 21864,
+      "sha256": "9c60b27b43e4d740c1b6e7e9b907305b6c37b66340b596b33aa8435ada8b8a58",
+      "meshes": 1,
+      "triangles": 244,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.74,
+        "depth": 1.506,
+        "height": 0.228
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 2,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E: Denemark adzes and chisels. R: notched wooden crosspieces stabilising a dressed log. F: spacing, saddle geometry and orientation."
+    },
+    {
+      "file": "models/timber_wedge_pair.glb",
+      "bytes": 6844,
+      "sha256": "acfb1cda79b845f9a6872bcbb0bcf45a6e823ff070d09b43a1247b7bd277b0bc",
+      "meshes": 1,
+      "triangles": 56,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.481,
+        "depth": 0.37196,
+        "height": 0.084
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 2,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E: the period inventory includes tools for woodwork. R: spare wooden wedges in a ready pair. F: their shape, timber and placement."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio art/briefs/twin-crowns/long-run/02 and its README, art/handoffs/bronze-bohemia-opus-v2/COMMON.md and RETURN.md. The brief defines the intended scene.",
+    "Studio content/research/epochs/asset-review/A-neolithic-to-final-eneolithic.md, §3 individual kit rows and cross-cutting limitations. Prior draft-kit verdicts are separate from these author checks.",
+    "Studio content/research/epochs/plan/eneolithic-plan.md §2, ENE-TOOLKIT-001 row. Museum museum/data/villages/eneolithic.json, hypothetical spur village and occupied-house context.",
+    "Studio content/research/eneolithic/README.md §3.9 (ENE-S1 pp. 107–109, adzes/chisels and green spilite at Denemark) and reuse table, NEO-ADZE / NEO-TIMBER woodworking with ENE-TOOLKIT heads.",
+    "Studio art/briefs/eneolithic-batch1/ENE-TOOLKIT-001.md, Evidence and Required GLBs. Haft, binding and scale are reconstructed. No excavated cradle or wooden wedge pair is inferred."
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/neolithic-batch2/NEO-ADZE-001/r001/models/log_trimmed.glb": "d726db66156ada2c9fbcee9bbcebd8d0dd9b03f3f698949c6e65d6356f627c5f",
+    "art/returns/eneolithic-batch1/ENE-TOOLKIT-001/r001/models/adze_spilite_hafted.glb": "71ba80c545f07d087913c172173749d1fef674aa742392a6942c1ef0b57b28e6",
+    "art/returns/neolithic-batch2/NEO-ADZE-001/r001/models/adze_flat_hafted.glb": "ff6313bffc21234322d16b0025ef0a0f424390761bcf82b909dd0acb1af06bc5",
+    "art/returns/neolithic-batch1/NEO-TIMBER-001/r001/models/wedge_oak.glb": "a7101d8ee4e89c1a486ffb4c3179b9b46d929d689d8ab121bd7ac62bc5bafb2a",
+    "art/returns/neolithic-batch1/NEO-TIMBER-001/r001/models/chips_scatter.glb": "f4a61af9d9845f8a01111d23fe568c7a02b1a1cfbd85817f82872036927f6882",
+    "art/returns/neolithic-batch1/NEO-TIMBER-001/r001/models/oak_log_debarked.glb": "091b5a6c480c63e2c17368221c4527b67687ac5c2eef0f4c206a94d1337ff07c",
+    "art/returns/neolithic-batch2/NEO-ADZE-001/r001/models/person_adzing.glb": "f8a87ce41e2a546ad04e64692c332df83684c791cf5cbc9d0d27c88ae493140a"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E: Denemark adzes and chisels. R: notched wooden crosspieces stabilising a dressed log. F: spacing, saddle geometry and orientation.",
+    "E: the period inventory includes tools for woodwork. R: spare wooden wedges in a ready pair. F: their shape, timber and placement.",
+    "E: adzes occur at Denemark. R: curved timber flakes beside the dressed face. F: stroke pattern, density and distribution."
+  ],
+  "deviations": [
+    "Static scene contacts only. Swing trajectory, runtime hand attachment and dynamic chipping are outside this return.",
+    "Godot Compatibility display, frame time, in-place museum composition and independent historical/visual approval remain open."
+  ]
+}

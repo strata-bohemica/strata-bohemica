@@ -1,0 +1,402 @@
+[
+ {
+  "model": "OBJ-ADZE-001/adze",
+  "title": {
+   "en": "Shoe-last implement",
+   "cs": "Kopytovitý klín"
+  },
+  "caption": {
+   "en": "Shoe-last implement",
+   "cs": "Kopytovitý klín"
+  },
+  "source": "https://www.esbirky.cz/predmet/kopytovity-klin-46855132",
+  "bounds": [
+   0.3100576847791672,
+   0.04955048458214151,
+   0.038858627900481224
+  ],
+  "min": [
+   -0.1550278216600418,
+   -6.939069862710312e-05,
+   -0.019430948421359062
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Shoe-last implement. Ground stone, rock unspecified. Národní zemědělské muzeum, 47741. Slovakia, exact locality unlisted. Neolithic.",
+     "cs": "Kopytovitý klín. Broušená hornina. Národní zemědělské muzeum, 47741. Slovensko, přesnější lokalita neuvedena. Neolit. Lokalita je uvedena jen jako Slovensko."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "End section inferred.",
+     "cs": "Příčný řez je odvozený."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-AWL-001/awl",
+  "title": {
+   "en": "Bone awl",
+   "cs": "Kostěné šídlo"
+  },
+  "caption": {
+   "en": "Bone awl",
+   "cs": "Kostěné šídlo"
+  },
+  "source": "https://www.esbirky.cz/predmet/idlo-33057",
+  "bounds": [
+   0.10301991179585457,
+   0.00690861904695339,
+   0.016150062903761864
+  ],
+  "min": [
+   -0.051504019647836685,
+   5.304145815898664e-06,
+   -0.008090239949524403
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Bone awl. Bone. Národní muzeum, H1-50095. Praha-Bohnice. Bronze Age, 2000–750 BCE as catalogued.",
+     "cs": "Kostěné šídlo. Kost. Národní muzeum, H1-50095. Praha-Bohnice. Doba bronzová, 2000–750 př. n. l."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Reverse, section and fracture depth inferred.",
+     "cs": "Rub, průřez a hloubka odlomení jsou odvozené."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-FLARED-AXE-001/flared-axe",
+  "title": {
+   "en": "Flared bronze axehead",
+   "cs": "Bronzová sekerka"
+  },
+  "caption": {
+   "en": "Flared bronze axehead",
+   "cs": "Bronzová sekerka"
+  },
+  "source": "https://www.esbirky.cz/predmet/bronzova-sekerka-74866516",
+  "bounds": [
+   0.09308044239878654,
+   0.00908912126760697,
+   0.033907126635313034
+  ],
+  "min": [
+   -0.04654338210821152,
+   6.618010957026854e-05,
+   -0.01690812036395073
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Flared bronze axehead. Cast bronze. Muzeum Komenského v Přerově, A 20767. Přerovsko, Moravia. Bronze Age.",
+     "cs": "Bronzová sekerka. Litý bronz. Muzeum Komenského v Přerově, A 20767. Přerovsko, Morava. Doba bronzová."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Reverse and thickness inferred.",
+     "cs": "Tloušťka a rub jsou odvozené."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-HONE-001/hone",
+  "title": {
+   "en": "Grooved sandstone hone",
+   "cs": "Pískovcový brousek se žlábkem"
+  },
+  "caption": {
+   "en": "Grooved sandstone hone",
+   "cs": "Pískovcový brousek se žlábkem"
+  },
+  "source": "https://www.esbirky.cz/predmet/brousek-134595",
+  "bounds": [
+   0.12306324392557144,
+   0.02346047107130289,
+   0.044739220291376114
+  ],
+  "min": [
+   -0.06155287101864815,
+   0.00029856618493795395,
+   -0.022370100021362305
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Grooved sandstone hone. Sandstone. Národní muzeum, H1-49733. Praha-Řepy, pískovna Hrdinova. Eneolithic, phase unspecified.",
+     "cs": "Pískovcový brousek se žlábkem. Pískovec. Národní muzeum, H1-49733. Praha-Řepy, pískovna Hrdinova. Eneolit, blíže neurčený."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Channel depth, thickness and underside inferred.",
+     "cs": "Hloubka žlábku, tloušťka a spodní strana jsou odvozené."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-MARKED-AXE-001/marked-axe",
+  "title": {
+   "en": "Marked iron axehead",
+   "cs": "Zdobená železná sekera"
+  },
+  "caption": {
+   "en": "Marked iron axehead",
+   "cs": "Zdobená železná sekera"
+  },
+  "source": "https://www.esbirky.cz/predmet/sekera-16499429",
+  "bounds": [
+   0.21978510916233063,
+   0.031000028521357414,
+   0.12674859911203384
+  ],
+  "min": [
+   -0.10982131212949753,
+   -1.4126835701233631e-08,
+   -0.06335614621639252
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Marked iron axehead. Forged iron. Slezské zemské muzeum, M 99. Unknown findspot. 14th century (catalogue also lists “Neznámé”).",
+     "cs": "Zdobená železná sekera. Kované železo. Slezské zemské muzeum, M 99. Neznámá lokalita. 14. století (katalog uvádí také „neznámé“)."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Reverse mark inferred from catalogue text.",
+     "cs": "Značka na rubu je rekonstruována podle popisu."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-NEEDLE-001/needle",
+  "title": {
+   "en": "Iron needle?",
+   "cs": "Železná jehla?"
+  },
+  "caption": {
+   "en": "Iron needle?",
+   "cs": "Železná jehla?"
+  },
+  "source": "https://www.esbirky.cz/predmet/jehla-109337",
+  "bounds": [
+   0.0760115273296833,
+   0.004152306861215038,
+   0.010455308947712183
+  ],
+  "min": [
+   -0.038002341985702515,
+   -6.834085070295259e-06,
+   -0.005225545261055231
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Iron needle? Forged iron. Národní muzeum, H1-53702. Dobřichov-Pičhora u Kolína. Roman period.",
+     "cs": "Železná jehla? Kované železo. Národní muzeum, H1-53702. Dobřichov-Pičhora u Kolína. Doba římská."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Object identification is uncertain. An eye cannot be verified in the photograph.",
+     "cs": "Určení předmětu je nejisté. Očko nelze na snímku ověřit."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-RIBBED-AXE-001/ribbed-axe",
+  "title": {
+   "en": "Ribbed socketed axehead",
+   "cs": "Žebrovaná sekera s tulejí"
+  },
+  "caption": {
+   "en": "Ribbed socketed axehead",
+   "cs": "Žebrovaná sekera s tulejí"
+  },
+  "source": "https://www.esbirky.cz/predmet/bronzova-sekera-72911775",
+  "bounds": [
+   0.10000970959663391,
+   0.030092013144894736,
+   0.05460289120674133
+  ],
+  "min": [
+   -0.05000438541173935,
+   -4.601951877702959e-05,
+   -0.027293149381875992
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Ribbed socketed axehead. Bronze. Muzeum regionu Boskovicka, A 51941. Brno, Moravia. Lusatian culture, Bronze Age.",
+     "cs": "Žebrovaná sekera s tulejí. Bronz. Muzeum regionu Boskovicka, A 51941. Brno, Morava. Lužická kultura, doba bronzová."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Dimensions are not catalogued. Model scale is relative.",
+     "cs": "Rozměry nejsou katalogizovány. Měřítko modelu je relativní."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-SHEARS-001/shears",
+  "title": {
+   "en": "Spring shears",
+   "cs": "Pružinové nůžky"
+  },
+  "caption": {
+   "en": "Spring shears",
+   "cs": "Pružinové nůžky"
+  },
+  "source": "https://www.esbirky.cz/predmet/nuzky-90795",
+  "bounds": [
+   0.05338912270963192,
+   0.003441412001848221,
+   0.2200000137090683
+  ],
+  "min": [
+   -0.026694562286138535,
+   0,
+   -0.11000000685453415
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Spring shears. Forged iron. Slezské zemské muzeum, M 679. Nové Sedlice, hrad Přerovec. Medieval.",
+     "cs": "Pružinové nůžky. Kované železo. Slezské zemské muzeum, M 679. Nové Sedlice, hrad Přerovec. Středověk."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Thickness and spring path inferred. Exact use is undocumented.",
+     "cs": "Tloušťka a prostorový průběh pružiny jsou odvozené. Přesné využití není doloženo."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-SICKLE-001/sickle",
+  "title": {
+   "en": "Pierced harvest sickle",
+   "cs": "Bronzový srp"
+  },
+  "caption": {
+   "en": "Pierced harvest sickle",
+   "cs": "Bronzový srp"
+  },
+  "source": "https://www.esbirky.cz/predmet/srp-73676595",
+  "bounds": [
+   0.1700170561671257,
+   0.005072428844869137,
+   0.1106891892850399
+  ],
+  "min": [
+   -0.08500000834465027,
+   0,
+   -0.0553506463766098
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Pierced harvest sickle. Bronze. Muzeum v Ivančicích, A240. Tetčice, cihelna V. Růžičky. Urnfield period, Bronze Age.",
+     "cs": "Bronzový srp. Bronz. Muzeum v Ivančicích, A240. Tetčice, cihelna V. Růžičky. Doba popelnicových polí, doba bronzová."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Reverse, thickness and measurement axis uncertain.",
+     "cs": "Rub, tloušťka a osa měření jsou nejisté."
+    }
+   }
+  ]
+ },
+ {
+  "model": "OBJ-WHORL-001/whorl",
+  "title": {
+   "en": "Grooved spindle whorl",
+   "cs": "Kamenný přeslen"
+  },
+  "caption": {
+   "en": "Grooved spindle whorl",
+   "cs": "Kamenný přeslen"
+  },
+  "source": "https://www.esbirky.cz/predmet/preslen-49498548",
+  "bounds": [
+   0.0370176974684,
+   0.021992974941895227,
+   0.03696460649371147
+  ],
+  "min": [
+   -0.018512990325689316,
+   7.289434506674297e-06,
+   -0.018463434651494026
+  ],
+  "notes": [
+   {
+    "kind": "find",
+    "class": "E",
+    "text": {
+     "en": "Grooved spindle whorl. Stone. Muzeum Říčany, A448. Říčany. Neolithic.",
+     "cs": "Kamenný přeslen. Kámen. Muzeum Říčany, A448. Říčany. Neolit."
+    }
+   },
+   {
+    "kind": "model",
+    "class": "R",
+    "text": {
+     "en": "Underside and bore path inferred.",
+     "cs": "Spodní plocha a průběh otvoru jsou odvozené."
+    }
+   }
+  ]
+ }
+]

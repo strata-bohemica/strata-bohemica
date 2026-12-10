@@ -509,3 +509,15 @@ Every craft carries a card with an evidence class (E evidence at Březnice, R re
 The day rhythm and the layout of the work place are F. No house plan survives at Březnice; the layout is reconstruction.
 
 Licence: code MIT (`../LICENSE`), models, textures and animations CC BY 4.0 (`../LICENSE-ASSETS.md`).
+
+### Landscape and workshop assemblies
+
+The Twin Crowns assemblies in `data/landscape/assemblies.json` place 32 kits. Each record specifies a valley position in metres, rotation about the vertical axis and the epochs in which it appears. An empty epoch list means a persistent landscape feature. The close components retain their proof-scene offsets. Kits with a distant composition use it outside the close view. Three stations use the installed household prop as the origin so the arrangement follows the actual quern, threshing floor or oven. All exact siting is illustrative.
+
+Each placement has a six-triangle preview baked from three orthographic views. The browser requests detailed meshes for the nearest kit within 75 m. Opening a collection exhibit releases that kit and requests the selected object. Each GLB is served from the Pages `detail/` directory, verified against its SHA-256 digest and decoded locally. A missing download leaves the preview visible. Moving away releases the close models.
+
+The epoch budget counts household models and every applicable kit and collection preview. The same epoch limits also bound each optional selection. The global limits cover both the epoch and its largest active download. The Web package measured 88,071,092 bytes before the collection, 110,857,844 bytes with eagerly packed models and 89,191,088 bytes with on-demand detail. The 113 optional GLBs total 7,055,136 bytes across the museum. These are uncompressed file sizes. GPU frame time requires a rendered trial.
+
+For a local Web export, run `python3 tools/stage_collection.py build/web` before serving the directory. Pages runs this step automatically. The studio retains the original geometry. The museum uses Blender decimation on the vertex-coloured renditions, targeting 380 triangles per close kit component, 120 per distant component and 2,200 per inspectable object. The two Migration-period pottery textures are reduced to 512 px. Blender can regenerate preview records with `blender --background --python tools/build_collection_previews.py`.
+
+The help menu's collection picker opens ten accessioned objects individually. The same selection is available from every epoch, so collection comparators retain their own dating and findspot. Captions describe uncertain geometry and unknown scale; change language in the museum to read either label.

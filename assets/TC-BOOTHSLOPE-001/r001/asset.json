@@ -1,0 +1,194 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-BOOTHSLOPE-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/hollow_distant.glb",
+      "bytes": 13476,
+      "sha256": "c5ce10cfb96f6bce346daa8a8ebe013f084bae2b6de6534ed93a7b4d9bd84994",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 13.338325500488281,
+        "height": 1.5281544923782349,
+        "depth": 10.93857479095459
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R simplified landform, worn approach and resting surface. F trial setting.",
+      "studio_inspection": {
+        "closed_positive_shells": 3,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "87694e001001a695c05f7997898af237ec3570548f852f202490e9577ca685e9"
+      }
+    },
+    {
+      "file": "models/lee_bank.glb",
+      "bytes": 43188,
+      "sha256": "3f6bc676b0696a23d67f29ba0ab7c1b5ee4779a2236e1edb7fbb72a9baf60028",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 13.346306800842285,
+        "height": 1.845107078552246,
+        "depth": 6.893371820449829
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R turf-faced crescent under a break of slope. F exposure, curvature and footprint.",
+      "studio_inspection": {
+        "closed_positive_shells": 181,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "f0a7e51f820e50e0fe3c70f27386ea5c64bf91ee5f7278734a924c645ae56e55"
+      }
+    },
+    {
+      "file": "models/sheltered_floor.glb",
+      "bytes": 36072,
+      "sha256": "db19feae025c7621ba14b8d69ca0ee0dc3e63c8a0994d06322322b520d4cefc4",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 9.799786567687988,
+        "height": 0.2926209270954132,
+        "depth": 5.102321624755859
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R worn sheltered grass with a short outer fringe. F rest positions.",
+      "studio_inspection": {
+        "closed_positive_shells": 85,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "a36c5d84242a5ed1c5a9f7e53dbff92df7771156de0dc1ecf4db39f612b596e1"
+      }
+    },
+    {
+      "file": "models/trampled_entrance.glb",
+      "bytes": 36004,
+      "sha256": "f4ca9f205084209ea477e908a2bacecdb64fb295333524b6fbca5e7472747904",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.609584093093872,
+        "height": 0.2453109472990036,
+        "depth": 5.3846635818481445
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R paired hoof marks on a worn, tapered entry. F direction and density.",
+      "studio_inspection": {
+        "closed_positive_shells": 74,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "07325dd2a697045297e64283c7a7e2a1f1b80e280717adbc68f07c54598d8ec0"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum museum/data/landscape/twin_crowns.json, 2 m height grid. It supplies landscape scale. Bed orientation, local relief and placements in the proof are illustrative.",
+    "museum/data/villages/middle_bronze.json, stream.width_m = 4, and museum/data/landscape/twin_crowns_brook.json provide the brook reference. The view uses a local four-metre channel."
+  ],
+  "fixture_hashes": {
+    "art/returns/twin-crowns/TC-PASTURE-001/r001/models/broken_turf_scarp.glb": "78ffd8e885b67f253ed181b8aae4c17b9840cea42e317d916f532f62355eff26",
+    "art/returns/twin-crowns/TC-PASTURE-001/r001/models/cropped_grazing_patch.glb": "b4e9da5ddf9afc97a741c1c7cc63a91fc20ad90e8a4c9a22a60349a8b32e2643",
+    "art/returns/twin-crowns/TC-PASTURE-001/r001/models/tufted_rush_hollow.glb": "22344a8b0848ffd7e89eaae9f5d0fb41aa414fa77f0cf140d1cc0dd8646979f3",
+    "art/returns/bronze-bohemia-v3/ANIMAL-001/r001/models/sheep.glb": "beefdac8b2a2f427f62e6254ff4a56ffa0f07893a460fc240b136d52a96611b0",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R turf-faced crescent under a break of slope. F exposure, curvature and footprint.",
+    "R worn sheltered grass with a short outer fringe. F rest positions.",
+    "R paired hoof marks on a worn, tapered entry. F direction and density.",
+    "R simplified landform, worn approach and resting surface. F trial setting."
+  ],
+  "deviations": [
+    "The hoof samples cover one static pose. Sheep navigation, actual terrain blending, Compatibility display capture and independent approval remain open."
+  ]
+}

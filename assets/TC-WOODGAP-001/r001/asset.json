@@ -1,0 +1,194 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-WOODGAP-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/canopy_gap_distant.glb",
+      "bytes": 13000,
+      "sha256": "f6b12e5f9a5c8d5656196639b8314aa252135d7e02fad1b8b1b666b410a3c544",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 8.781607627868652,
+        "height": 7.101601429283619,
+        "depth": 4.778641700744629
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R/F · Combined replacement retaining split crown, mid-height leaves and low log. Use at the separate assembly origin in scene_fit.json.",
+      "studio_inspection": {
+        "closed_positive_shells": 75,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "aee045dd6c3c14d82ae97d1390e88af7fe8cc2231958521c61880dc8a357cb27"
+      }
+    },
+    {
+      "file": "models/rotting_nurse_log.glb",
+      "bytes": 40780,
+      "sha256": "1b08474f8fcfa9b2520c20e7a4a58425490511b96b959f4fab27f456a90e141d",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 6.389191627502441,
+        "height": 0.8503393549472094,
+        "depth": 1.6026220917701721
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · Receding bark scales, projecting deadwood, moss and shelves on a tapered low log. F · decay stage and alignment.",
+      "studio_inspection": {
+        "closed_positive_shells": 56,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "5d633c73db4d6b0f1413195ab94caecc67a09f4a177f79c003627848a0c1d83b"
+      }
+    },
+    {
+      "file": "models/sapling_island.glb",
+      "bytes": 41632,
+      "sha256": "4264cf2f2eb2522c7e0b3d6204e280b29b50036f5da933ecd0c46c4f1914eafc",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 4.269704103469849,
+        "height": 2.9750484824180603,
+        "depth": 3.552762269973755
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · Five unequal young stems, leaf masses and grass at the foot. F · cohort density and ages.",
+      "studio_inspection": {
+        "closed_positive_shells": 290,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "096cb0032981cca2c7b30f198535c719b99e38e272f560a9b9a641d8facf8934"
+      }
+    },
+    {
+      "file": "models/split_standing_snag.glb",
+      "bytes": 40352,
+      "sha256": "4d224286a5b453e72a0da09c1a0b08a87619e914909721a84024e1eb9ef3bb9a",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.5499444007873535,
+        "height": 7.151035187765956,
+        "depth": 2.528557538986206
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · Torn bole with a returning inner rim, exposed pale wood and three branch stubs. F · fall and location.",
+      "studio_inspection": {
+        "closed_positive_shells": 14,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d1ead840d6693c4fe9651842cca2799521bdfcb23df893486a1a1ac81dd51123"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, “The place across epochs”, “Landmarks to preserve or reserve” and “Scale and fit”. Terrain is a design reference. All kit dimensions are project fits in real metres. Pins 1–2 place a woodland break on the grazing shoulder.",
+    "Studio content/research/epochs/asset-review/A-neolithic-to-final-eneolithic.md, NEO-WOODLAND-001 (draft U), and C-latene-to-slavic.md, SLAV-WOODLAND-001 (A). E for all parts is limited to these source assets and the designed woodland margin."
+  ],
+  "fixture_hashes": {
+    "art/returns/neolithic-batch1/NEO-WOODLAND-001/r001/models/oak_dead_standing.glb": "aac43536a1c7aaf8f3931a441950053d1aefc83f97d47a505a55d8a7aa35bd8c",
+    "art/returns/slavic-batch1/SLAV-WOODLAND-001/r001/models/tree_birch_sapling.glb": "712fcf71a0de512feca9776cdd5ec00dfc0f48bc110ef0c0dfc6a2293d42e5dd",
+    "art/returns/twin-crowns-long/TC-WINDTHROW-001/r001/models/upturned_root_plate.glb": "e36cb04f712da8ec4c8a595c8b2521613968ac090df47bc95f4f1fbc43799e36",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R · Torn bole with a returning inner rim, exposed pale wood and three branch stubs. F · fall and location.",
+    "R · Five unequal young stems, leaf masses and grass at the foot. F · cohort density and ages.",
+    "R · Receding bark scales, projecting deadwood, moss and shelves on a tapered low log. F · decay stage and alignment.",
+    "R/F · Combined replacement retaining split crown, mid-height leaves and low log. Use at the separate assembly origin in scene_fit.json."
+  ],
+  "deviations": [
+    "No site-specific ages, species inventory or fall date established.",
+    "Godot Compatibility display, installed museum frame cost, independent review and owner visual approval remain open."
+  ]
+}

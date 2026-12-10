@@ -23,8 +23,11 @@ func _init() -> void:
 		return
 	var global_mb := float(budget.thresholds.max_data_mb)
 	var global_tris := int(budget.thresholds.max_triangles)
+	var assemblies = Schema.load_json(DATA + "landscape/assemblies.json")
+	var collection = Schema.load_json(DATA + "exhibits/collection.json")
 	var seen := {}
 	var rows := []
+	var detail_costs := {}
 	for file in DirAccess.get_files_at(DATA + "periods"):
 		if not file.ends_with(".json") or file == "index.json":
 			continue
@@ -37,6 +40,11 @@ func _init() -> void:
 		t.ok(budget.epochs.has(epoch), "%s: the budget has a row for every epoch" % epoch)
 		var refs := {}
 		_collect(period, refs)
+		var preview_refs := {}
+		_collect(collection, preview_refs)
+		for kit in assemblies.values():
+			if kit.epochs.is_empty() or epoch in kit.epochs:
+				_collect(kit, preview_refs)
 		for key in ["layout", "furrows", "terrain"]:
 			var path := DATA + str(period.village[key])
 			t.ok(FileAccess.file_exists(path), "%s: %s exists" % [epoch, path])
@@ -55,6 +63,10 @@ func _init() -> void:
 			var ep := DATA + "exhibits/%s.json" % str(exhibit)
 			if FileAccess.file_exists(ep):
 				_collect(Schema.load_json(ep), refs)
+		t.ok(preview_refs.has("TC-BACKWATER-001/oxbow_neck") and preview_refs.has(collection[0].model),
+			"%s includes the persistent brook and the inspection collection" % epoch)
+		t.eq(preview_refs.has("TC-SLAVOVEN-001/repair_clay_stack"), epoch == "early_slavic",
+			"%s counts the Slav workshop only in its own epoch" % epoch)
 		var started := Time.get_ticks_usec()
 		var files := {}
 		var missing := []
@@ -65,6 +77,12 @@ func _init() -> void:
 				missing.append(str(ref))
 		var bytes := 0
 		var triangles := 0
+		for ref in preview_refs:
+			var preview_path := preload("res://museum/view/collection_model.gd").preview_path(ref)
+			var size := _file_size(preview_path)
+			t.ok(size > 0 and Catalogue.has_model(ref), "%s: preview and detail exist for %s" % [epoch, ref])
+			bytes += size
+			triangles += preload("res://museum/view/collection_model.gd").TRIANGLES
 		for path in files:
 			var size := _file_size(str(path))
 			t.ok(size > 0, "%s: %s exists and is not empty" % [epoch, path])
@@ -75,13 +93,35 @@ func _init() -> void:
 		var row: Dictionary = budget.epochs.get(epoch, {})
 		var max_mb := float(row.get("max_data_mb", global_mb))
 		var max_tris := int(row.get("max_triangles", global_tris))
+		# Opening an exhibit releases the detail of the nearest kit.
+		var kit_bytes := 0
+		var kit_tris := 0
+		for kit in assemblies.values():
+			if not kit.epochs.is_empty() and epoch not in kit.epochs:
+				continue
+			var kit_refs := {}
+			_collect(kit.near, kit_refs)
+			var cost := _detail_cost(kit_refs, detail_costs)
+			kit_bytes = maxi(kit_bytes, cost.x)
+			kit_tris = maxi(kit_tris, cost.y)
+		var object_bytes := 0
+		var object_tris := 0
+		for exhibit in collection:
+			var cost := _detail_cost({exhibit.model: true}, detail_costs)
+			object_bytes = maxi(object_bytes, cost.x)
+			object_tris = maxi(object_tris, cost.y)
+		var detail_mb := float(maxi(kit_bytes, object_bytes)) / 1000000.0
+		t.ok(detail_mb <= max_mb and maxi(kit_tris, object_tris) <= max_tris,
+			"%s: optional close kit or exhibit %.2f MB / %d triangles" % [epoch, detail_mb, maxi(kit_tris, object_tris)])
+		t.ok(mb + detail_mb <= global_mb and triangles + maxi(kit_tris, object_tris) <= global_tris,
+			"%s: global limits include the active kit and exhibit" % epoch)
 		t.eq(missing.size(), 0, "%s: every asset reference resolves (%s)" % [epoch, ", ".join(PackedStringArray(missing))])
 		t.ok(mb <= max_mb, "%s: data %.2f MB within %.1f MB" % [epoch, mb, max_mb])
 		t.ok(triangles <= max_tris, "%s: %d triangles within %d" % [epoch, triangles, max_tris])
 		t.ok(mb <= global_mb and triangles <= global_tris, "%s: within the global budget too" % epoch)
 		if epoch == "eneolithic":    # SB-380: a village's `structures` count in the budget like every other model it names
 			t.ok(files.has(Catalogue.path("ENE-PALISADE-001/palisade_10m")), "eneolithic: the palisade segment of `structures` is in the budget")
-		rows.append("%-14s %7.2f MB %8d tris %7.1f ms %3d models" % [epoch, mb, triangles, elapsed, files.size()])
+		rows.append("%-14s %7.2f MB %8d tris %7.1f ms %3d models + %d previews" % [epoch, mb, triangles, elapsed, files.size(), preview_refs.size()])
 	for row in rows:
 		print("budget ", row)
 	for epoch in budget.epochs:
@@ -120,4 +160,14 @@ func _glb_triangles(path: String) -> int:
 				total += int(doc.accessors[int(prim.indices)].count) / 3
 			elif prim.get("attributes", {}).has("POSITION"):
 				total += int(doc.accessors[int(prim.attributes.POSITION)].count) / 3
+	return total
+
+
+func _detail_cost(refs: Dictionary, costs: Dictionary) -> Vector2i:
+	var total := Vector2i.ZERO
+	for ref in refs:
+		if not costs.has(ref):
+			var path := Catalogue.path(ref)
+			costs[ref] = Vector2i(_file_size(path), _glb_triangles(path))
+		total += Vector2i(costs[ref])
 	return total

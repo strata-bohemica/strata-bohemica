@@ -1,0 +1,194 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-WINDTHROW-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/hinged_trunk.glb",
+      "bytes": 42100,
+      "sha256": "4e8c4ede40647408248a9fbffe39d051a563f308a983cbce4ee0b785df6981e8",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.1879607439041138,
+        "height": 1.9889220520853996,
+        "depth": 7.937882900238037
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · a static taper from flared heel to a broken fork. F · fall direction. The heel is a placement joint, with no animation or rotating pivot.",
+      "studio_inspection": {
+        "closed_positive_shells": 17,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d00674681a872d4541c3df54793996ae9d5712d66d477cbbadcb7555f1f6dc81"
+      }
+    },
+    {
+      "file": "models/mossy_pit_lip.glb",
+      "bytes": 41904,
+      "sha256": "9afd67083fd30b20bdf109668b0193f446ae3517fdaedd76fe07a396ae6afbfe",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.981807231903076,
+        "height": 0.43827566504478455,
+        "depth": 2.8967429399490356
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · elliptical floor, torn shoulder and turf; dimensions follow the plate. F · pit orientation.",
+      "studio_inspection": {
+        "closed_positive_shells": 110,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "27da3f7f561e3a20ca8d816ff3c39334d816d502de3d20f7628c68a2ca2d80ef"
+      }
+    },
+    {
+      "file": "models/upturned_root_plate.glb",
+      "bytes": 41212,
+      "sha256": "799e57745ab5d26e062d64a69c501de25f336128cce86391ae24b6ec9dae75dd",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.4400001764297485,
+        "height": 2.175310268998146,
+        "depth": 1.380966067314148
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · uneven soil mantle caught on splayed oak roots, with a portal under the heel. F · position at the meadow edge.",
+      "studio_inspection": {
+        "closed_positive_shells": 136,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "e36cb04f712da8ec4c8a595c8b2521613968ac090df47bc95f4f1fbc43799e36"
+      }
+    },
+    {
+      "file": "models/windthrow_distant.glb",
+      "bytes": 12996,
+      "sha256": "a3f196ae29a9f04cc47331c667753f45f834e650401b6e7268779d7ad8e8b42b",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.7792190313339233,
+        "height": 2.3166201151907444,
+        "depth": 10.420827388763428
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R/F · alternative single-piece silhouette of the same assembly, omitting turf, minor bark ribs and surface clods. Use in place of all three near meshes.",
+      "studio_inspection": {
+        "closed_positive_shells": 43,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "dcc519b74db1237fb0158917864ef0c56d687d10a78279374c58341777e88afb"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, landscape identity and scale paragraphs. The woodland fringe and open meadow are the setting. The site drawing uses five metres per Blender unit.",
+    "Studio content/research/epochs/asset-review/A-neolithic-to-final-eneolithic.md, NEO-WOODLAND-001 entry (draft, U); B-bronze-hallstatt.md, VEG-001 row. The former contains standing, felled and stump states."
+  ],
+  "fixture_hashes": {
+    "art/returns/neolithic-batch1/NEO-WOODLAND-001/r001/models/oak_trunk_felled.glb": "4439b6a1a18a8e99b30ae38fd190157425608023c83b175ed86e7cdefce59510",
+    "art/returns/neolithic-batch1/NEO-WOODLAND-001/r001/models/oak_stump_old.glb": "a079b2f945ca3a3de84d043f4ad46ff2ebce0affe2b1543147aecfd467107525",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290",
+    "art/returns/twin-crowns/TC-PASTURE-001/r001/models/cropped_grazing_patch.glb": "b4e9da5ddf9afc97a741c1c7cc63a91fc20ad90e8a4c9a22a60349a8b32e2643",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R · uneven soil mantle caught on splayed oak roots, with a portal under the heel. F · position at the meadow edge.",
+    "R · a static taper from flared heel to a broken fork. F · fall direction. The heel is a placement joint, with no animation or rotating pivot.",
+    "R · elliptical floor, torn shoulder and turf; dimensions follow the plate. F · pit orientation.",
+    "R/F · alternative single-piece silhouette of the same assembly, omitting turf, minor bark ribs and surface clods. Use in place of all three near meshes."
+  ],
+  "deviations": [
+    "Local approach study. Exact placement, LOD switch distance and tree-canopy occlusion need the museum spectator camera.",
+    "Godot Compatibility display and independent visual approval remain open."
+  ]
+}

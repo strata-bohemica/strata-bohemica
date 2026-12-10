@@ -1,0 +1,193 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-ROUTE-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/ascent_distant.glb",
+      "bytes": 13156,
+      "sha256": "89127d5c662d93da63db1f7ed33b1a1aacb5b25a4eae87c497dc564a9075bcea",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 32.06937789916992,
+        "height": 4.880810260772705,
+        "depth": 33.25846481323242
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R/F · Simplified combined surface without loose stones and vegetation.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "5c49efb649b193d407234b4d8d674d1f2edaa6ce819f9e16e3e477b66be09996"
+      }
+    },
+    {
+      "file": "models/cambered_bend.glb",
+      "bytes": 38300,
+      "sha256": "15118e4d9d2a8978e3680b4195efed194117a0cb3eb1751fb47477b9b5e4046a",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 25.807120323181152,
+        "height": 4.430324554443359,
+        "depth": 26.964475631713867
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project ascent and landing. R · Convex road crown between twin worn wheel tracks. F · Grade, radius and surface wear.",
+      "studio_inspection": {
+        "closed_positive_shells": 56,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1fdbf5f98758582d43d7dc411e08cee26006d95dd023dbfb5b4e1614e29ad83b"
+      }
+    },
+    {
+      "file": "models/exposed_inside_shoulder.glb",
+      "bytes": 38420,
+      "sha256": "170c5654ecd1ea26269190c8448d2a4d0e9580c830712b922ae7ca02fe56ef16",
+      "meshes": 1,
+      "triangles": 379,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 18.235368728637695,
+        "height": 4.880810260772705,
+        "depth": 19.072433471679688
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project bluff. R · Grassy inner berm with a stony exposed scarp. F · Section and erosion history.",
+      "studio_inspection": {
+        "closed_positive_shells": 111,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "3ec63dfea1e8ba6d28047fc90d11d436ef5c713822e316deb5b19ec029be2752"
+      }
+    },
+    {
+      "file": "models/passing_bay_toe.glb",
+      "bytes": 37796,
+      "sha256": "69471117aa28a2ea2bcfec09f92163a4b27e945efe261e60fde6c5110a895ea1",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 32.07933044433594,
+        "height": 4.340000152587891,
+        "depth": 33.26095962524414
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project reservation of turning space. R · Flattened outer apron and parallel stock tread. F · Width, pass location and use by animals.",
+      "studio_inspection": {
+        "closed_positive_shells": 331,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "41e2aa83882aeb734a39c453f6442857203b8e22d22a61442ab176da20f2fc5f"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, landmarks 5 and 7, reserves a turning place on the shoulder and a dry lowland ascent. The project terrain supplies the route relationship. There is no measured historic road section.",
+    "Studio content/research/epochs/asset-review/D-medieval-economy-museum.md, MED-VILLAGE-001, MED-DESERT-001 and MED-WAGON-001. The first road is graded U for terrain, the deserted road has untested slope draping, and the wagon review flags hoof contact on the animated team. The proof uses the static cart alone."
+  ],
+  "fixture_hashes": {
+    "art/returns/medieval-batch1/MED-VILLAGE-001/r001/models/hollow_way_segment.glb": "85a12531bea9db37ed83bdc0118b8f03de5348f46847870887934a53792dbdd3",
+    "art/returns/medieval-batch1/MED-DESERT-001/r001/models/hollow_way_deep.glb": "529ab4d6070636062eefba1c52245ee0fd34ffc2c6eb282c6432456782fdf41a",
+    "art/returns/medieval-batch1/MED-WAGON-001/r001/models/cart_two_wheel.glb": "227f9e1379cadc631477f73288383f6149c6660bdccd6e9f6c15ce94e524be46",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · Project ascent and landing. R · Convex road crown between twin worn wheel tracks. F · Grade, radius and surface wear.",
+    "E · Project reservation of turning space. R · Flattened outer apron and parallel stock tread. F · Width, pass location and use by animals.",
+    "E · Project bluff. R · Grassy inner berm with a stony exposed scarp. F · Section and erosion history.",
+    "R/F · Simplified combined surface without loose stones and vegetation."
+  ],
+  "deviations": [
+    "The host bluff and end transitions are a proof terrain. Final grading, animal traffic and the coupled draught-team sweep need an installed museum trial.",
+    "Desktop Godot frame capture, installed museum performance, independent review and owner visual approval remain open."
+  ]
+}

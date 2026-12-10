@@ -1,0 +1,63 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-HONE-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.123,
+    "width": 0.045,
+    "groove_width_range": [
+      0.01,
+      0.013
+    ]
+  },
+  "models": [
+    {
+      "file": "models/hone.glb",
+      "triangles": 2200,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.12306324392557144,
+        "height": 0.02346047107130289,
+        "depth": 0.044739220291376114
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 54088,
+      "studio_glb_sha256": "09307b140d6ef5032581c5849611fe08d4c6d5c0bb4bfff46148e106752f248d"
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "H1-49733",
+    "https://www.esbirky.cz/predmet/brousek-134595"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The channel varies in width and the split is suggested in relief. Groove depth, underside, thickness and the extent of the split are inferred. Pale grain is approximate."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Grooved sandstone hone. Sandstone. Národní muzeum, H1-49733. Praha-Řepy, pískovna Hrdinova. Eneolithic, phase unspecified. Channel depth inferred.",
+    "cs": "Pískovcový brousek se žlábkem. Pískovec. Národní muzeum, H1-49733. Praha-Řepy, pískovna Hrdinova. Eneolit, blíže neurčený. Hloubka žlábku, tloušťka a spodní strana jsou odvozené."
+  }
+}

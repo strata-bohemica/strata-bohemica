@@ -1,0 +1,188 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-RILL-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/deposited_silt_fan.glb",
+      "bytes": 41408,
+      "sha256": "d2a0d90c147b9cf47af584e81b86d567f26db7778037ed52a539572dbe094ebe",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.623814344406128,
+        "height": 0.2918219268321991,
+        "depth": 3.3911213874816895
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R spreading lobe with graded grit beyond the throat. F sediment volume and extent.",
+      "studio_inspection": {
+        "closed_positive_shells": 33,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "12b0fcbb481fd40afb520c92c400a2c9e59ac5ae7d363bef76a4fadbd69f811c"
+      }
+    },
+    {
+      "file": "models/forked_rill.glb",
+      "bytes": 34336,
+      "sha256": "c7dc58a5eb47bc6e768f16786632cffadb889bd81570b5eae7b895785596dd8b",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 7.699999809265137,
+        "height": 1.6140004396438599,
+        "depth": 12.399999618530273
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R narrow incisions converging on a larger rain cut. F grade, cross-sections, fork and planting.",
+      "studio_inspection": {
+        "closed_positive_shells": 361,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "b675c8be1defcef3b693657a6fdc2ae4f8b5c9d56ecf0d97472dcc78650c1322"
+      }
+    },
+    {
+      "file": "models/rill_distant.glb",
+      "bytes": 12036,
+      "sha256": "e29326444d23781b06c76073b731d7b865da55a9e7f972d399a9d42b1b0fd657",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 7.699999809265137,
+        "height": 1.6140000820159912,
+        "depth": 12.400000095367432
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R reduced shell for both incisions, lip and runout. F local extent.",
+      "studio_inspection": {
+        "closed_positive_shells": 9,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "bef95df46edb2d22fd969b5ed7e8218d283379026ceafef232c7134fe463a12c"
+      }
+    },
+    {
+      "file": "models/undercut_step.glb",
+      "bytes": 25016,
+      "sha256": "96c4e78dd2a9f2ba7045a2e7c35b1f8874d25f0d595ef7f4258b9769287b8537",
+      "meshes": 1,
+      "triangles": 290,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.46,
+        "depth": 0.80294,
+        "height": 0.48775
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 1,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R short overhanging soil lip and recessed toe across the common bed. F position, colour and relief."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, landmark 12, reserves the drier arable terrace with a track connection. No mapped erosion event is asserted.",
+    "Studio content/research/epochs/asset-review/D-medieval-economy-museum.md, LMED-HOLLOWWAY-001 and ARD-001 rows. The reused field tile establishes implement scale."
+  ],
+  "fixture_hashes": {
+    "art/returns/late-medieval-batch1/LMED-HOLLOWWAY-001/r001/models/rut_puddle_set.glb": "8b2b681511e95c867447ba8cce68d13d42bc8c1cc813ed5cadc33e6a93a583c1",
+    "art/returns/economy-batch6/ARD-001/r001/models/furrow_strip.glb": "d8300e2f9a35f5243304c51990a99344942b1ae2038bbedae8ed7a13e0fd9605",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R narrow incisions converging on a larger rain cut. F grade, cross-sections, fork and planting.",
+    "R short overhanging soil lip and recessed toe across the common bed. F position, colour and relief.",
+    "R spreading lobe with graded grit beyond the throat. F sediment volume and extent.",
+    "R reduced shell for both incisions, lip and runout. F local extent."
+  ],
+  "deviations": [
+    "Runoff and sediment loads are illustrative. Installed terrain blending, field navigation and hydrological behaviour remain unverified."
+  ]
+}

@@ -77,6 +77,7 @@ var theme: Theme
 var _observer_lang := ""
 var _epoch_has_room := true
 var light                          # view/light_view.gd: which fires are on and cast shadows (SB-017)
+var collection_detail := {}
 var detail_state: Dictionary = ObjectView.closed()
 var orbit_yaw := deg_to_rad(20.0)
 var orbit_pitch := deg_to_rad(-38.0)
@@ -196,6 +197,7 @@ func _build_world() -> void:
 	observer.z_index = 50
 	observer.settings_requested.connect(open_settings)
 	observer.help_requested.connect(open_help)
+	observer.collection_requested.connect(open_artefact)
 	layer.add_child(observer)
 	hud = observer.status_label
 	weather_toggle = observer.weather
@@ -376,9 +378,28 @@ func toggle_language() -> void:
 
 ## The `card.detail` of the selected homestead's craft, {} if it has none.
 func current_detail() -> Dictionary:
+	if not collection_detail.is_empty():
+		return collection_detail
 	if not world.occupied.has(selected):
 		return {}
 	return world.occupied[selected].craft.card.get("detail", {})
+
+func open_artefact(index: int) -> void:
+	var record: Dictionary = observer.collection[index]
+	var bounds: Array = record.bounds
+	var extent := maxf(bounds[0], maxf(bounds[1], bounds[2]))
+	var views := []
+	for id in ["front", "side", "back"]:
+		var direction: Vector3 = {"front": Vector3(0, 0.6, 1), "side": Vector3(1, 0.4, 0), "back": Vector3(0, 0.6, -1)}[id]
+		var eye := direction.normalized() * extent * 2.5
+		var label := {"en": I18n.tr_("ui.collection." + id, "en"), "cs": I18n.tr_("ui.collection." + id, "cs")}
+		views.append({"id": id, "label": label, "caption": record.caption, "target": {"anchor": "bounds_center"},
+			"eye": [eye.x, eye.y, eye.z], "fov_deg": 38, "light": {"dir": [-0.5,-1,-0.6], "energy": 1.2}})
+	var low: Array = record.min
+	collection_detail = {"model": record.model, "title": record.title, "views": views, "notes": record.notes,
+		"sources": [record.source], "center": Vector3(low[0]+bounds[0]/2,low[1]+bounds[1]/2,low[2]+bounds[2]/2)}
+	village.assemblies.update_camera(camera.global_position, false)
+	open_detail()
 
 func open_detail() -> void:
 	var detail := current_detail()
@@ -387,7 +408,7 @@ func open_detail() -> void:
 	if observer != null:
 		observer.close_popover()
 	detail_state = ObjectView.open(detail)
-	object_stage.show_model(str(detail.model))
+	object_stage.show_model(str(detail.model), not collection_detail.is_empty())
 	card_panel.visible = false                  # the viewer takes its place; Back brings the card back
 	_show_detail()
 	apply_layout(get_viewport().get_visible_rect().size)
@@ -397,6 +418,9 @@ func detail_go(id: String) -> void:
 	_show_detail()
 
 func close_detail() -> void:
+	if not collection_detail.is_empty():
+		object_stage.clear_model()
+	collection_detail = {}
 	detail_state = ObjectView.close(detail_state)
 	object_viewer.hide_viewer()
 	object_stage.set_active(false)
@@ -409,8 +433,15 @@ func _show_detail() -> void:
 	if not detail_state.open or detail.is_empty():
 		return
 	object_stage.set_active(true)
-	object_stage.apply(ObjectView.framing(detail, detail_state.view, object_stage.anchors()))
-	object_viewer.show_page(ObjectView.page(detail, detail_state, lang, world.occupied[selected].craft.card.sources))
+	var anchors := object_stage.anchors() as Dictionary
+	var sources: Array
+	if collection_detail.is_empty():
+		sources = world.occupied[selected].craft.card.sources
+	else:
+		anchors["bounds_center"] = collection_detail.center
+		sources = collection_detail.sources
+	object_stage.apply(ObjectView.framing(detail, detail_state.view, anchors))
+	object_viewer.show_page(ObjectView.page(detail, detail_state, lang, sources))
 
 ## Read the selector's display data. An epoch's world is loaded when it is chosen.
 static func dock_epochs(registry: Dictionary) -> Array:
@@ -578,6 +609,7 @@ func _refresh(delta: float) -> void:
 	cam_dist = lerpf(cam_dist, dist_goal, kz)
 	camera.position = CameraRig.position(cam_target, orbit_yaw, orbit_pitch, cam_dist, village.terrain)     # never under the ground
 	camera.look_at(cam_target)
+	village.assemblies.update_camera(camera.global_position, collection_detail.is_empty())
 	night_sky.global_position = camera.global_position
 	night_sky.apply(1.0 - daylight)
 	weather.season = season_value

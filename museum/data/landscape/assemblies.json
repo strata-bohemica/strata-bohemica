@@ -1,0 +1,1620 @@
+{
+ "TC-BACKWATER-001": {
+  "epochs": [],
+  "xz": [
+   -35,
+   169
+  ],
+  "yaw": 78,
+  "near": [
+   {
+    "model": "TC-BACKWATER-001/oxbow_neck",
+    "offset": [
+     10.475,
+     -0.48,
+     1.935
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-BACKWATER-001/silty_shelf",
+    "offset": [
+     -0.0,
+     -0.518,
+     -3.9708
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-BACKWATER-001/vegetated_plug",
+    "offset": [
+     -10.3862,
+     -0.5138,
+     1.7591
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-BACKWATER-001/backwater_distant",
+    "offset": [
+     0.0,
+     -0.518,
+     -2.7562
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-BOOTHSLOPE-001": {
+  "epochs": [],
+  "xz": [
+   -206,
+   -271
+  ],
+  "yaw": 26,
+  "near": [
+   {
+    "model": "TC-BOOTHSLOPE-001/lee_bank",
+    "offset": [
+     0.0227,
+     -0.2,
+     -2.5225
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-BOOTHSLOPE-001/sheltered_floor",
+    "offset": [
+     -0.1346,
+     -0.106,
+     -0.2243
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-BOOTHSLOPE-001/trampled_entrance",
+    "offset": [
+     0.3993,
+     -0.081,
+     3.0088
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-BOOTHSLOPE-001/hollow_distant",
+    "offset": [
+     0.02,
+     -0.2,
+     -0.1367
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-CROSSING-001": {
+  "epochs": [
+   "high_medieval"
+  ],
+  "xz": [
+   345,
+   -124
+  ],
+  "yaw": 0,
+  "near": [
+   {
+    "model": "TC-CROSSING-001/dry_stone_toe",
+    "offset": [
+     0.0199,
+     -0.19,
+     -1.2217
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-CROSSING-001/dry_stone_toe",
+    "offset": [
+     -0.0199,
+     -0.19,
+     5.9077
+    ],
+    "yaw": -180.0
+   },
+   {
+    "model": "TC-CROSSING-001/raised_approach_fill",
+    "offset": [
+     0.0252,
+     -0.24,
+     -4.727
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-CROSSING-001/raised_approach_fill",
+    "offset": [
+     -0.0252,
+     -0.24,
+     9.413
+    ],
+    "yaw": -180.0
+   },
+   {
+    "model": "TC-CROSSING-001/timber_sill_seat",
+    "offset": [
+     0.0,
+     0.0588,
+     -0.1508
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-CROSSING-001/timber_sill_seat",
+    "offset": [
+     0.0,
+     0.0588,
+     4.8368
+    ],
+    "yaw": -180.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-CROSSING-001/abutment_distant",
+    "offset": [
+     0.0022,
+     -0.24,
+     -4.4558
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-CROSSING-001/abutment_distant",
+    "offset": [
+     -0.0022,
+     -0.24,
+     9.1418
+    ],
+    "yaw": -180.0
+   }
+  ]
+ },
+ "TC-EBASTORE-001": {
+  "epochs": [
+   "early_bronze"
+  ],
+  "xz": [
+   -80.0,
+   -165.0
+  ],
+  "yaw": 176,
+  "near": [
+   {
+    "model": "TC-EBASTORE-001/fitted_jar_lid",
+    "offset": [
+     -2.38,
+     0.479,
+     -0.977
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-EBASTORE-001/grain_drawdown_insert",
+    "offset": [
+     -2.95,
+     0.271,
+     -1.47
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-EBASTORE-001/grain_trough",
+    "offset": [
+     -2.95,
+     0.021,
+     -1.47
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "EBA-POTTERY-001/storage_jar",
+    "offset": [
+     -2.38,
+     0.021,
+     -0.977
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-EBAYARD-001": {
+  "epochs": [
+   "early_bronze"
+  ],
+  "xz": [
+   -99.0,
+   -159.0
+  ],
+  "yaw": 0,
+  "near": [
+   {
+    "model": "TC-EBAYARD-001/flour_receiver_insert",
+    "offset": [
+     0.377,
+     0.02,
+     0.082
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-EBAYARD-001/kneeling_surface",
+    "offset": [
+     0.0,
+     -0.005,
+     -0.615
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-EBAYARD-001/quern_seating_pad",
+    "offset": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "EBA-POTTERY-001/bowl_trim",
+    "offset": [
+     0.377,
+     0.004,
+     0.082
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [],
+  "workplace": {
+   "house": 1,
+   "prop": "quern",
+   "height_offset": -0.03
+  }
+ },
+ "TC-ENEADZE-001": {
+  "epochs": [
+   "eneolithic"
+  ],
+  "xz": [
+   -74.0,
+   -137.0
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-ENEADZE-001/hewing_chip_fan",
+    "offset": [
+     0.49,
+     0.0,
+     -0.04
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-ENEADZE-001/notched_log_cradle",
+    "offset": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-ENEADZE-001/timber_wedge_pair",
+    "offset": [
+     -0.56,
+     0.0,
+     0.52
+    ],
+    "yaw": 13.751
+   }
+  ],
+  "far": []
+ },
+ "TC-FENFIBRE-001": {
+  "epochs": [
+   "final_eneolithic"
+  ],
+  "xz": [
+   -59.0,
+   -124.0
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-FENFIBRE-001/fibre_waste_mat",
+    "offset": [
+     0.0593,
+     0.0024,
+     0.4616
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-FENFIBRE-001/paired_cord_bobbins",
+    "offset": [
+     0.4816,
+     0.0056,
+     0.33
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-FENFIBRE-001/twist_anchor",
+    "offset": [
+     -0.6078,
+     -0.0072,
+     0.2122
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-HALTEXT-001": {
+  "epochs": [
+   "hallstatt_c"
+  ],
+  "xz": [
+   -121.9,
+   -98.3
+  ],
+  "yaw": 92.3,
+  "near": [
+   {
+    "model": "TC-HALTEXT-001/sorted_skein_rail",
+    "offset": [
+     -1.31,
+     0.0,
+     -1.16
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-HALTEXT-001/spindle_rest",
+    "offset": [
+     -1.04,
+     0.35,
+     1.34
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-HALTEXT-001/weighted_warp_bundle",
+    "offset": [
+     0.53,
+     0.35,
+     1.33
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-HILLGATE-001": {
+  "epochs": [
+   "hillfort_age"
+  ],
+  "xz": [
+   -95.5,
+   -99.5
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-HILLGATE-001/packing_stone_heap",
+    "offset": [
+     2.4333,
+     0.003,
+     3.446
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-HILLGATE-001/replacement_post_staging",
+    "offset": [
+     3.0402,
+     0.002,
+     3.7941
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-HILLGATE-001/rope_haul_layout",
+    "offset": [
+     4.6132,
+     0.0081,
+     4.9444
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-LBAGRAN-001": {
+  "epochs": [
+   "bronze_late"
+  ],
+  "xz": [
+   -101.067,
+   -162.123
+  ],
+  "yaw": 76.0,
+  "near": [
+   {
+    "model": "TC-LBAGRAN-001/raised_drying_lath",
+    "offset": [
+     -3.42,
+     0.0,
+     -2.27
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-LBAGRAN-001/sheaf_leaning_frame",
+    "offset": [
+     -3.45,
+     0.0,
+     0.08
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-LBAGRAN-001/spill_and_chaff_strip",
+    "offset": [
+     2.94,
+     0.0,
+     -1.79
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [],
+  "workplace": {
+   "house": 10,
+   "prop": "floor",
+   "height_offset": 0
+  }
+ },
+ "TC-LOGJAM-001": {
+  "epochs": [],
+  "xz": [
+   -162,
+   97.8
+  ],
+  "yaw": 15,
+  "near": [
+   {
+    "model": "TC-LOGJAM-001/caught_twigs",
+    "offset": [
+     -0.0263,
+     0.3014,
+     -1.7273
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-LOGJAM-001/slackwater_wrack",
+    "offset": [
+     -0.7105,
+     0.4418,
+     -2.1721
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-LOGJAM-001/wedged_fork",
+    "offset": [
+     -0.1111,
+     0.1213,
+     0.1091
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-LOGJAM-001/logjam_distant",
+    "offset": [
+     -0.1111,
+     0.1213,
+     -0.2529
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-LTQUERN-001": {
+  "epochs": [
+   "la_tene"
+  ],
+  "xz": [
+   -117.437,
+   -103.637
+  ],
+  "yaw": 10.0,
+  "near": [
+   {
+    "model": "TC-LTQUERN-001/dressing_chip_pile",
+    "offset": [
+     0.0612,
+     0.001,
+     0.3399
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-LTQUERN-001/roughout_bedding_ring",
+    "offset": [
+     -0.8551,
+     0.0,
+     0.4989
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-LTQUERN-001/stone_turning_chocks",
+    "offset": [
+     -0.0021,
+     0.0,
+     0.4965
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "LT-QUERN-001/quern_rotary",
+    "offset": [
+     0.98,
+     0.0,
+     0.4
+    ],
+    "yaw": -20.054
+   }
+  ],
+  "far": []
+ },
+ "TC-MBACLAY-001": {
+  "epochs": [
+   "middle_bronze"
+  ],
+  "xz": [
+   -101.95,
+   -101.05
+  ],
+  "yaw": -45.0,
+  "near": [
+   {
+    "model": "TC-MBACLAY-001/kneading_slab",
+    "offset": [
+     0.0292,
+     0.0,
+     -0.0103
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MBACLAY-001/temper_sorting_mat",
+    "offset": [
+     0.92,
+     0.0,
+     0.31
+    ],
+    "yaw": -15.47
+   },
+   {
+    "model": "TC-MBACLAY-001/tempered_clay_loaves",
+    "offset": [
+     -0.0322,
+     0.69,
+     -0.0568
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-MEDCOOPER-001": {
+  "epochs": [
+   "high_medieval"
+  ],
+  "xz": [
+   200.5,
+   150.0
+  ],
+  "yaw": 180.0,
+  "near": [
+   {
+    "model": "TC-MEDCOOPER-001/half_raised_cask",
+    "offset": [
+     0.9725,
+     0.0,
+     -0.218
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MEDCOOPER-001/hoop_forming_block",
+    "offset": [
+     0.0,
+     0.0,
+     -0.2827
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MEDCOOPER-001/stave_seasoning_stack",
+    "offset": [
+     -1.0501,
+     0.0,
+     -0.34
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-MIGTRAVEL-001": {
+  "epochs": [
+   "migration_period"
+  ],
+  "xz": [
+   -71.0,
+   -97.0
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-MIGTRAVEL-001/bundle_saddle_pad",
+    "offset": [
+     -0.4793,
+     0.0,
+     0.0024
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MIGTRAVEL-001/nested_vessel_padding",
+    "offset": [
+     0.3802,
+     0.206,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MIGTRAVEL-001/partly_unlashed_load",
+    "offset": [
+     0.4216,
+     -0.008,
+     0.149
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "MIG-POTTERY-001/bowl_conical_inturned",
+    "offset": [
+     0.38,
+     0.196,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "MIG-POTTERY-001/beaker",
+    "offset": [
+     0.38,
+     0.231,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "VISIT-001/pack_bundle",
+    "offset": [
+     -0.48,
+     0.109,
+     -0.1
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-MILLBANK-001": {
+  "epochs": [
+   "high_medieval"
+  ],
+  "xz": [
+   260,
+   -80.32
+  ],
+  "yaw": -90,
+  "near": [
+   {
+    "model": "TC-MILLBANK-001/leat_inspection_landing",
+    "offset": [
+     5.1764,
+     -0.69,
+     -7.126
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MILLBANK-001/removable_debris_screen",
+    "offset": [
+     4.4,
+     -0.6327,
+     -7.6542
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-MILLBANK-001/tailwater_scour_toe",
+    "offset": [
+     5.1811,
+     -0.82,
+     5.6807
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-MILLBANK-001/mill_service_distant",
+    "offset": [
+     5.2225,
+     -0.78,
+     -0.3346
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-NEOPOT-001": {
+  "epochs": [
+   "late_neolithic"
+  ],
+  "xz": [
+   -67.455,
+   -100.555
+  ],
+  "yaw": 6.0,
+  "near": [
+   {
+    "model": "TC-NEOPOT-001/batten_drying_bed",
+    "offset": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-NEOPOT-001/inverted_cover",
+    "offset": [
+     0.53,
+     0.268,
+     -0.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-NEOPOT-001/sherd_prop_cluster",
+    "offset": [
+     0.5712,
+     0.245,
+     -0.0006
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-PONDMARGIN-001": {
+  "epochs": [
+   "high_medieval",
+   "late_medieval"
+  ],
+  "xz": [
+   432,
+   -86
+  ],
+  "yaw": -15,
+  "near": [
+   {
+    "model": "TC-PONDMARGIN-001/drawdown_crack_patch",
+    "offset": [
+     -0.0989,
+     -0.8285,
+     3.4915
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-PONDMARGIN-001/reed_rhizome_edge",
+    "offset": [
+     0.1059,
+     -0.8179,
+     3.0968
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-PONDMARGIN-001/strandline_belt",
+    "offset": [
+     0.146,
+     -0.4341,
+     3.9254
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-PONDMARGIN-001/drawdown_bank_distant",
+    "offset": [
+     -0.0797,
+     -0.8258,
+     3.5496
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-RAVINE-001": {
+  "epochs": [],
+  "xz": [
+   -335,
+   -188
+  ],
+  "yaw": 50,
+  "near": [
+   {
+    "model": "TC-RAVINE-001/fan_toe",
+    "offset": [
+     0.0,
+     -0.45,
+     7.5
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RAVINE-001/gully_head",
+    "offset": [
+     0.0,
+     -0.45,
+     -7.0
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RAVINE-001/incised_middle",
+    "offset": [
+     0.0,
+     -0.45,
+     0.5
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-RAVINE-001/ravine_distant",
+    "offset": [
+     0.0,
+     -0.45,
+     -0.0
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-RESERVOIR-001": {
+  "epochs": [
+   "high_medieval",
+   "late_medieval"
+  ],
+  "xz": [
+   424,
+   -84
+  ],
+  "yaw": -15,
+  "near": [
+   {
+    "model": "TC-RESERVOIR-001/curving_bank_crest",
+    "offset": [
+     0.0,
+     -0.17,
+     -0.0794
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RESERVOIR-001/grassed_overflow_sill",
+    "offset": [
+     7.9544,
+     0.7211,
+     -0.9055
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RESERVOIR-001/puddled_core_exposure",
+    "offset": [
+     -2.9675,
+     0.49,
+     -2.9897
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-RESERVOIR-001/reservoir_distant",
+    "offset": [
+     0.0,
+     -0.17,
+     -0.0776
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-RILL-001": {
+  "epochs": [],
+  "xz": [
+   128,
+   136
+  ],
+  "yaw": 35,
+  "near": [
+   {
+    "model": "TC-RILL-001/deposited_silt_fan",
+    "offset": [
+     -0.0813,
+     -0.057,
+     5.8456
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RILL-001/forked_rill",
+    "offset": [
+     0.0,
+     -0.24,
+     -0.8
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RILL-001/undercut_step",
+    "offset": [
+     -0.3288,
+     0.0106,
+     1.465
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-RILL-001/rill_distant",
+    "offset": [
+     0.0,
+     -0.24,
+     0.2706
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-ROMTRADE-001": {
+  "epochs": [
+   "roman_period"
+  ],
+  "xz": [
+   -76.0,
+   -96.0
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-ROMTRADE-001/folded_pack_rest",
+    "offset": [
+     -1.0297,
+     0.0058,
+     0.0127
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-ROMTRADE-001/goods_sorting_groundsheet",
+    "offset": [
+     0.7508,
+     0.0061,
+     -0.0448
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-ROMTRADE-001/travel_lashing_spread",
+    "offset": [
+     -0.1004,
+     0.0013,
+     0.574
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-ROUTE-001": {
+  "epochs": [
+   "la_tene",
+   "hillfort_age",
+   "early_state",
+   "high_medieval"
+  ],
+  "xz": [
+   289,
+   -207
+  ],
+  "yaw": 40,
+  "near": [
+   {
+    "model": "TC-ROUTE-001/cambered_bend",
+    "offset": [
+     -1.4938,
+     -0.33,
+     -0.0829
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-ROUTE-001/exposed_inside_shoulder",
+    "offset": [
+     -2.52,
+     -0.33,
+     -0.9367
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-ROUTE-001/passing_bay_toe",
+    "offset": [
+     -0.4618,
+     -0.33,
+     0.6817
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-ROUTE-001/ascent_distant",
+    "offset": [
+     -0.4694,
+     -0.33,
+     0.6803
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-RUINFARM-001": {
+  "epochs": [
+   "late_medieval"
+  ],
+  "xz": [
+   165.5,
+   107.0
+  ],
+  "yaw": 90.0,
+  "near": [
+   {
+    "model": "TC-RUINFARM-001/collapsed_oven_apron",
+    "offset": [
+     -2.3152,
+     0.2854,
+     3.5152
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RUINFARM-001/robbed_sill_line",
+    "offset": [
+     0.048,
+     0.262,
+     0.0598
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-RUINFARM-001/threshold_settlement",
+    "offset": [
+     3.1235,
+     0.1219,
+     -0.153
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-SEEP-001": {
+  "epochs": [],
+  "xz": [
+   -197,
+   -305
+  ],
+  "yaw": -25,
+  "near": [
+   {
+    "model": "TC-SEEP-001/mossy_step",
+    "offset": [
+     -0.3479,
+     0.0247,
+     0.3197
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SEEP-001/narrow_outlet",
+    "offset": [
+     0.0377,
+     -0.008,
+     2.015
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SEEP-001/seep_shelf",
+    "offset": [
+     -0.0408,
+     -0.0661,
+     -1.3875
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-SEEP-001/springhead_distant",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-SHELF-001": {
+  "epochs": [],
+  "xz": [
+   100,
+   164
+  ],
+  "yaw": 45,
+  "near": [
+   {
+    "model": "TC-SHELF-001/high_terrace_scarp",
+    "offset": [
+     0.0,
+     -0.0072,
+     -4.7226
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SHELF-001/natural_levee_end",
+    "offset": [
+     19.5,
+     -0.0227,
+     -2.5333
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SHELF-001/shallow_swale",
+    "offset": [
+     -0.5,
+     -0.0081,
+     0.8791
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-SHELF-001/terrace_distant",
+    "offset": [
+     2.5,
+     -0.006,
+     -2.9355
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-SLAVOVEN-001": {
+  "epochs": [
+   "early_slavic"
+  ],
+  "xz": [
+   -82.0,
+   -90.0
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-SLAVOVEN-001/hearth_rake_rest",
+    "offset": [
+     0.6697,
+     -0.0122,
+     0.1535
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SLAVOVEN-001/raked_ash_fan",
+    "offset": [
+     -0.5751,
+     -0.002,
+     0.6021
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SLAVOVEN-001/repair_clay_stack",
+    "offset": [
+     -0.833,
+     0.0,
+     -0.1147
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [],
+  "workplace": {
+   "house": 1,
+   "prop": "oven",
+   "height_offset": 0
+  }
+ },
+ "TC-SPUR-001": {
+  "epochs": [],
+  "xz": [
+   -300,
+   -295
+  ],
+  "yaw": 38,
+  "near": [
+   {
+    "model": "TC-SPUR-001/buried_tail",
+    "offset": [
+     15.9938,
+     0.5602,
+     0.0556
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SPUR-001/dip_slope_section",
+    "offset": [
+     9.5838,
+     -0.0208,
+     -0.1204
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SPUR-001/dip_slope_section",
+    "offset": [
+     16.5838,
+     0.5602,
+     -0.1204
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-SPUR-001/rib_nose",
+    "offset": [
+     3.0164,
+     -0.2736,
+     0.1431
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-SPUR-001/rib_distant",
+    "offset": [
+     9.5,
+     -0.2736,
+     -0.139
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-STATEHOUSE-001": {
+  "epochs": [
+   "early_state"
+  ],
+  "xz": [
+   -79.0,
+   -139.0
+  ],
+  "yaw": 0.0,
+  "near": [
+   {
+    "model": "TC-STATEHOUSE-001/bulk_goods_divider",
+    "offset": [
+     -1.04,
+     0.42,
+     -0.4037
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-STATEHOUSE-001/sampling_scoop_rest",
+    "offset": [
+     -1.2,
+     0.42,
+     0.3566
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-STATEHOUSE-001/tied_portion_array",
+    "offset": [
+     -1.0819,
+     0.42,
+     1.0392
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "STATE-POTTERY-001/jar_graphite_club",
+    "offset": [
+     -1.32,
+     0.474,
+     -0.42
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": []
+ },
+ "TC-WETWOOD-001": {
+  "epochs": [],
+  "xz": [
+   -90,
+   196
+  ],
+  "yaw": -17,
+  "near": [
+   {
+    "model": "TC-WETWOOD-001/multi_stem_base",
+    "offset": [
+     0.0464,
+     -0.1096,
+     4.9423
+    ],
+    "yaw": 4.584
+   },
+   {
+    "model": "TC-WETWOOD-001/multi_stem_base",
+    "offset": [
+     -3.1252,
+     -0.1096,
+     -2.2748
+    ],
+    "yaw": -30.94
+   },
+   {
+    "model": "TC-WETWOOD-001/multi_stem_base",
+    "offset": [
+     -0.5354,
+     -0.1096,
+     -10.3454
+    ],
+    "yaw": 22.345
+   },
+   {
+    "model": "TC-WETWOOD-001/raised_root_island",
+    "offset": [
+     0.3283,
+     -0.04,
+     5.2801
+    ],
+    "yaw": 4.584
+   },
+   {
+    "model": "TC-WETWOOD-001/raised_root_island",
+    "offset": [
+     -3.0921,
+     -0.04,
+     -1.836
+    ],
+    "yaw": -30.94
+   },
+   {
+    "model": "TC-WETWOOD-001/raised_root_island",
+    "offset": [
+     -0.1638,
+     -0.04,
+     -10.1097
+    ],
+    "yaw": 22.345
+   },
+   {
+    "model": "TC-WETWOOD-001/waterline_litter",
+    "offset": [
+     1.5585,
+     -0.0018,
+     5.1676
+    ],
+    "yaw": 4.584
+   },
+   {
+    "model": "TC-WETWOOD-001/waterline_litter",
+    "offset": [
+     -2.0255,
+     -0.0018,
+     -1.2128
+    ],
+    "yaw": -30.94
+   },
+   {
+    "model": "TC-WETWOOD-001/waterline_litter",
+    "offset": [
+     0.9734,
+     -0.0018,
+     -10.5921
+    ],
+    "yaw": 22.345
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-WETWOOD-001/grove_floor_distant",
+    "offset": [
+     0.3209,
+     -0.04,
+     5.2344
+    ],
+    "yaw": 4.584
+   },
+   {
+    "model": "TC-WETWOOD-001/grove_floor_distant",
+    "offset": [
+     -3.0715,
+     -0.04,
+     -1.8775
+    ],
+    "yaw": -30.94
+   },
+   {
+    "model": "TC-WETWOOD-001/grove_floor_distant",
+    "offset": [
+     -0.1848,
+     -0.04,
+     -10.151
+    ],
+    "yaw": 22.345
+   }
+  ]
+ },
+ "TC-WINDTHROW-001": {
+  "epochs": [],
+  "xz": [
+   -284,
+   -245
+  ],
+  "yaw": 33,
+  "near": [
+   {
+    "model": "TC-WINDTHROW-001/hinged_trunk",
+    "offset": [
+     -0.015,
+     0.075,
+     -3.8835
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-WINDTHROW-001/mossy_pit_lip",
+    "offset": [
+     0.017,
+     0.0,
+     1.6836
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-WINDTHROW-001/upturned_root_plate",
+    "offset": [
+     0.0962,
+     -0.0032,
+     0.1903
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-WINDTHROW-001/windthrow_distant",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0.0
+   }
+  ]
+ },
+ "TC-WOODGAP-001": {
+  "epochs": [],
+  "xz": [
+   -270,
+   -331
+  ],
+  "yaw": -18,
+  "near": [
+   {
+    "model": "TC-WOODGAP-001/rotting_nurse_log",
+    "offset": [
+     -0.7987,
+     -0.0223,
+     1.4364
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-WOODGAP-001/sapling_island",
+    "offset": [
+     1.8727,
+     -0.0094,
+     -1.0329
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-WOODGAP-001/split_standing_snag",
+    "offset": [
+     -4.0013,
+     -0.0462,
+     -1.2421
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-WOODGAP-001/canopy_gap_distant",
+    "offset": [
+     -0.3285,
+     -0.0421,
+     -0.2278
+    ],
+    "yaw": 0.0
+   }
+  ]
+ }
+}

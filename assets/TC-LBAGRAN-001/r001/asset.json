@@ -1,0 +1,159 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-LBAGRAN-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/raised_drying_lath.glb",
+      "bytes": 33652,
+      "sha256": "0248aef7ce60abf1b4027fc44b9d1eac9a9b7b7ae57f774b4d03b34a3e1c0a16",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.958272635936737,
+        "height": 0.6453196855727583,
+        "depth": 0.7639820575714111
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E the research records drying as a general processing step (SB-050 P4). R lashed poles and drying on laths. F yard and dimensions.",
+      "studio_inspection": {
+        "closed_positive_shells": 22,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "2ec5dfdfeac421b477933104696defcb59cd94a4b367654be2af553a788d0ea6"
+      }
+    },
+    {
+      "file": "models/sheaf_leaning_frame.glb",
+      "bytes": 30500,
+      "sha256": "c943acb4cb0f3e5fbc9822aaa268ea53b80234854512e2d78c7875df86cdea3d",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.1100001335144043,
+        "height": 0.5913664698600769,
+        "depth": 0.6951854228973389
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E cereal processing debris. R temporary crossed-stick support for cut bundles. F arrangement and unloading sequence.",
+      "studio_inspection": {
+        "closed_positive_shells": 12,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "694f87931747625036d546fc02a971a15ca26d084f57138ada1b2f4dd6701d6f"
+      }
+    },
+    {
+      "file": "models/spill_and_chaff_strip.glb",
+      "bytes": 42428,
+      "sha256": "5bd7caabca962e84258423193b54d4cf25adaddb126ae9ee1b650080277b657f",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.1083076000213623,
+        "height": 0.04679032415151596,
+        "depth": 1.3522935509681702
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E chaff and stalk impressions (SB-050 T1–T2). R visible fragment mix. F wind direction, amounts and distribution.",
+      "studio_inspection": {
+        "closed_positive_shells": 177,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "28d361a2247e24794a99f2f967435fbfd3e6303e9183796836b24833b80804ff"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio content/research/museum-lba/SB-050-verification.md §3, T1–T4. Cereal chaff, stalks and glume bases are recorded. The deposits do not identify threshing at the site. The floor, handling method and staging remain reconstructions.",
+    "Studio art/briefs/economy-batch4/THRESH-001.md, Purpose and required GLBs. Existing stick, tray, actor and sheaf define the fit.",
+    "Museum museum/data/villages/breznice.json, house 10 (Mlatec), and museum/data/asset_manifest.json THRESH-001 supply the scene and runtime inventory."
+  ],
+  "fixture_hashes": {
+    "art/returns/economy-batch4/THRESH-001/r001/models/person_threshing.glb": "c70a72563a7cf1fc54e1f3398660734a833102ecb6e7d4e48c9bf30735ad22f4",
+    "art/returns/economy-batch4/THRESH-001/r001/models/winnowing_tray.glb": "6628c684a4e34fff15b2a719f97845d74a48fd42a401c1fe1d405fe250ed7e14",
+    "art/returns/economy-batch4/THRESH-001/r001/models/beating_stick.glb": "cacab95c624ccde5b1fe2599d995ebaf720d5e8dbd39b4d6be3f75944c3d341b",
+    "art/returns/economy-batch4/THRESH-001/r001/models/threshing_floor_strewn.glb": "4c4947004c9f90b94fcd970643f037f4fca7581c45b7d5dc5d45b14419247de6",
+    "art/returns/economy-batch4/THRESH-001/r001/models/sheaf_bundle.glb": "e0d8358d32eeba9108b71d1b980aae0769b868cce707c1d7a513ad6f3685e010",
+    "art/returns/latene-batch1/LT-STORE-001/r001/models/granary_4post.glb": "11c5876721f46bc81c5df7a7613413170feddfa64b9db54ecd6373f4d876c5bf",
+    "art/returns/economy-batch9/DRYRACK-001/r001/models/drying_rack_empty.glb": "63b43bae998f2c085bc63175f2596b6dd9b50bb5a8d6cc3ebe577baecba6d6ac",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E cereal processing debris. R temporary crossed-stick support for cut bundles. F arrangement and unloading sequence.",
+    "E the research records drying as a general processing step (SB-050 P4). R lashed poles and drying on laths. F yard and dimensions.",
+    "E chaff and stalk impressions (SB-050 T1–T2). R visible fragment mix. F wind direction, amounts and distribution."
+  ],
+  "deviations": [
+    "The method, portable supports and wind are illustrative. Clip transitions, walking navigation and yield quantities were outside the static proof."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-LTQUERN-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/dressing_chip_pile.glb",
+      "bytes": 39468,
+      "sha256": "8b305a3dcdd7e2ac8d97210efc1c463637494d1c42445cae5090e5e61973563f",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.2574400901794434,
+        "height": 0.0485612116754055,
+        "depth": 0.862356573343277
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E specialist stone working. R angular phonolite-like spalls and pale fresh facets. F scatter density and arc.",
+      "studio_inspection": {
+        "closed_positive_shells": 97,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "831375035ecf775d982bc3217e430ee8d8b264add3d77e72a0fc88f0e7c2d631"
+      }
+    },
+    {
+      "file": "models/roughout_bedding_ring.glb",
+      "bytes": 43076,
+      "sha256": "bb8ebf3857d90d71c35da10cc5ad2cc4b591e4373622395f6c0c499ada6c8cdc",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.5189254283905029,
+        "height": 0.21982376277446747,
+        "depth": 0.5364180505275726
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E blanks and specialised rotary-quern production. R faceted blank nestled into loose stones. F packing pattern, size and station.",
+      "studio_inspection": {
+        "closed_positive_shells": 14,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1b8038a8bdf3be4002b9016fcec41363b1ef5a62a26c34e8c599a5178ff7a553"
+      }
+    },
+    {
+      "file": "models/stone_turning_chocks.glb",
+      "bytes": 13812,
+      "sha256": "e7f648aa943fa13139eb8266c60e6fe5d3444d82efe03e7889b0fda4205b325b",
+      "meshes": 1,
+      "triangles": 136,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.36799,
+        "depth": 0.377,
+        "height": 0.088
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 2,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E two-part round quern. R paired stone supports to present the disc for dressing. F shape, spacing and height."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio content/research/epochs/plan/latene-plan.md §1 N36: APČ 7 pp. 77–78 and 117–118 records specialised manufacture at Kunětická hora/Ráby and two-part rotary querns. P. 33 supports household use. Regional evidence does not establish a workshop on this plot.",
+    "Studio art/briefs/latene-batch1/LT-QUERN-001.md, Evidence and Required GLBs. Blanks transported to workshops and phonolite production are the basis for the work sequence. Its socket, hopper and runner form come from the reused asset. Diameter, blank profile, tools and supports are reconstructions.",
+    "Museum museum/data/villages/la_tene.json, three hypothetical 12 × 6 m post houses; docs/twin-crowns/README.md landmark 6, sheltered grinding yard. art/la-tene-quern-mvp at d1ac8837 is a separate finished floor-grinding/worker fit; the new work centres on stock and dressing."
+  ],
+  "fixture_hashes": {
+    "art/returns/latene-batch1/LT-QUERN-001/r001/models/quern_rotary.glb": "5383c2fb8dafa32beee63c23cf5811b5a9852c2b9f029b7ba4b15da18efea1fc",
+    "art/returns/latene-batch1/LT-FARM-001/r001/models/quern_shelter.glb": "e8aed006e6af79763daf3b06d479abd5aa1869fb678f247ec0e619e7a2a0be2c",
+    "art/returns/neolithic-batch2/NEO-QUARRY-001/r001/models/slab_fragments.glb": "84bd31d5c30a61954cf686c3df028572b7583b46692445cd576ae67871f3d763",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E blanks and specialised rotary-quern production. R faceted blank nestled into loose stones. F packing pattern, size and station.",
+    "E specialist stone working. R angular phonolite-like spalls and pale fresh facets. F scatter density and arc.",
+    "E two-part round quern. R paired stone supports to present the disc for dressing. F shape, spacing and height."
+  ],
+  "deviations": [
+    "Support arrangement, rock hues and on-site sequence are illustrative. Quarry attribution to this hamlet, working ergonomics under load and animated contacts remain unverified."
+  ]
+}

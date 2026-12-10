@@ -1,0 +1,58 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-NEEDLE-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.076
+  },
+  "models": [
+    {
+      "file": "models/needle.glb",
+      "triangles": 2200,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.0760115273296833,
+        "height": 0.004152306861215038,
+        "depth": 0.010455308947712183
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 54076,
+      "studio_glb_sha256": "2e1783192fbb9affaa51530e56c4768b077a8dc15ad8ecd9773fc85c8c3a5b57"
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "H1-53702",
+    "https://www.esbirky.cz/predmet/jehla-109337"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The broken contour is preserved in silhouette. Cross-section, far face and corrosion relief are inferred. The model leaves both ends solid. The identification remains tentative."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Iron needle? Forged iron. Národní muzeum, H1-53702. Dobřichov-Pičhora u Kolína. Roman period. An eye is unverified.",
+    "cs": "Železná jehla? Kované železo. Národní muzeum, H1-53702. Dobřichov-Pičhora u Kolína. Doba římská. Určení předmětu je nejisté. Očko nelze na snímku ověřit."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-MARKED-AXE-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.22,
+    "blade_width": 0.107,
+    "socket_length": 0.107,
+    "socket_diameters": [
+      0.031,
+      0.041
+    ]
+  },
+  "models": [
+    {
+      "file": "models/marked-axe.glb",
+      "triangles": 2198,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.21978510916233063,
+        "height": 0.031000028521357414,
+        "depth": 0.12674859911203384
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 54860,
+      "studio_glb_sha256": "8890a19c74431235de038a303a361d3e243c6f2faa2ac34260b356e75435f051"
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "M 99",
+    "https://www.esbirky.cz/predmet/sekera-16499429"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The front relief and through-opening follow the plate. The opposite poll mark is placed from text alone. Its exact position and the reverse surface are inferred. Socket axes are catalogue references and the mesh simplifies their junction with the blade."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Marked iron axehead. Forged iron. Slezské zemské muzeum, M 99. unknown findspot. 14th century (catalogue also lists “Neznámé”). Reverse mark inferred from catalogue text.",
+    "cs": "Zdobená železná sekera. Kované železo. Slezské zemské muzeum, M 99. neznámá lokalita. 14. století (katalog uvádí také „neznámé“). Nálezová lokalita neznámá. Značka na rubu je rekonstruována podle popisu."
+  }
+}

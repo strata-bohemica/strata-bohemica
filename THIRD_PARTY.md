@@ -24,3 +24,7 @@ The selected `NEO-POLISH-001` models and animation are project originals under C
 ## House models of the epochs in progress
 
 The house models `EBA-HOUSE-001`, `EBA-HOUSE-002`, `LT-HOUSE-002`, `HILL-HOUSE-001`, `ROM-HOUSE-001`, `ROM-HOUSE-002`, `MBA-HOUSE-001`, `MBA-HOUSE-002`, `LNE-HOUSE-001`, `FEN-HOUSE-001`, `MIG-HOUSE-001`, `STATE-HOUSE-001`, `STATE-CHURCH-001` and the ruin states `LMED-RUIN-001` (only the models the first, empty village of each epoch uses) are the project's own work: procedural generators, no third-party images or geometry (`incorporated_resources` is empty in each `asset.json`). Licence: CC BY 4.0 (`LICENSE-ASSETS.md`); each copy records this in its `asset.json` (`own_work_license`) and in a "Museum use" section of its `PROVENANCE.md`. Reference photographs cited there were viewed only and are not copied.
+
+## Twin Crowns landscape, workshop models and collection studies
+
+The TC and OBJ models and their seven supporting fixture models introduced with the museum collection are original project geometry and colours, released by the owner under CC BY 4.0 (see LICENSE-ASSETS.md). This selection supersedes draft studio licence fields for these models. Catalogue photographs belong to their respective rights holders and were used as visual references only. The collection labels identify the accession, institution and uncertainty; each object's provenance links to its museum record.

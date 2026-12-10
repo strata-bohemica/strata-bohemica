@@ -1,0 +1,58 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-SHEARS-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.22
+  },
+  "models": [
+    {
+      "file": "models/shears.glb",
+      "triangles": 2200,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.05338912270963192,
+        "height": 0.003441412001848221,
+        "depth": 0.2200000137090683
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 56000,
+      "studio_glb_sha256": "29731a30b580751f48a401f01b82614517bb108610c97b437e5012dfc3e633ca"
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "M 679",
+    "https://www.esbirky.cz/predmet/nuzky-90795"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The surviving pose is static. Thickness and the loops’ out-of-plane path are inferred. The source does not establish a particular textile task."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Spring shears. Forged iron. Slezské zemské muzeum, M 679. Nové Sedlice, hrad Přerovec. Medieval. Use and reverse uncertain.",
+    "cs": "Pružinové nůžky. Kované železo. Slezské zemské muzeum, M 679. Nové Sedlice, hrad Přerovec. Středověk. Tloušťka a prostorový průběh pružiny jsou odvozené. Přesné využití není doloženo."
+  }
+}

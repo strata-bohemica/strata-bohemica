@@ -45,14 +45,25 @@ func _init() -> void:
 	add_child(camera)
 
 ## Put this model on the stage (loaded on first use, kept afterwards).
-func show_model(ref: String) -> void:
-	if ref == model_ref and model != null:
-		return
+func clear_model() -> void:
 	if model != null:
+		remove_child(model)
 		model.queue_free()
 		model = null
+	model_ref = ""
+
+func show_model(ref: String, collection := false) -> void:
+	if ref == model_ref and model != null:
+		return
+	clear_model()
 	model_ref = ref
-	model = Catalogue.instantiate(ref)
+	if collection:
+		var preview := preload("res://museum/view/collection_model.gd").new()
+		preview.setup(ref)
+		model = preview
+		preview.request_detail.call_deferred()
+	else:
+		model = Catalogue.instantiate(ref)
 	if model == null:
 		push_error("object stage: cannot load %s" % ref)
 		return

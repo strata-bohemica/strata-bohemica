@@ -1,0 +1,193 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-SHELF-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/high_terrace_scarp.glb",
+      "bytes": 41540,
+      "sha256": "8b1f2f2f68238c48211b83d85a987cfc29d4fee65f043cb54b8e7b93463bc26e",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 46,
+        "height": 2.029455702751875,
+        "depth": 13.447061538696289
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · Curving turf shoulder above a band of exposed soil, fading to both ends. F · grade and precise alignment.",
+      "studio_inspection": {
+        "closed_positive_shells": 457,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "115f00fbccd667d264a11f765a40214d8dcdd11f63ddf739c3326037128fadee"
+      }
+    },
+    {
+      "file": "models/natural_levee_end.glb",
+      "bytes": 42836,
+      "sha256": "dbff6c1974b8edd3c952caf719eb00382aa4de265e1663e785ed5816483ad693",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 17.0,
+        "height": 0.6259629502892494,
+        "depth": 8.278571605682373
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · Low lens of finer sandy sediment with tapering shoulders. F · deposit and position.",
+      "studio_inspection": {
+        "closed_positive_shells": 171,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "7cffbb8ade9f79d8868d1694329584e9cb3a650d5c66f463e77387e3a72d560a"
+      }
+    },
+    {
+      "file": "models/shallow_swale.glb",
+      "bytes": 41468,
+      "sha256": "c6b33d49cd1f551dc570330126155c4a63ce9939b41814a8e19f7bc8983fd77f",
+      "meshes": 1,
+      "triangles": 380,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 37.0,
+        "height": 0.25338192004710436,
+        "depth": 9.342564582824707
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · Broad grassy trough between shallow shoulders below the scarp. F · seasonal moisture and position.",
+      "studio_inspection": {
+        "closed_positive_shells": 311,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "89d76e1ca13403a87bd41c4c4d5c90b8bcd0132bfcf3e90a7da827a915de3c23"
+      }
+    },
+    {
+      "file": "models/terrace_distant.glb",
+      "bytes": 13108,
+      "sha256": "f4fe10f5ee61902f8cc487697fac443b2835fb73f30b64fb943750d2439b476a",
+      "meshes": 1,
+      "triangles": 120,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 51.13940620422363,
+        "height": 2.0321455001831055,
+        "depth": 16.992135047912598
+      },
+      "root_identity": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R/F · Combined replacement retains terrace, swale and levee profiles and omits the close grass and stones.",
+      "studio_inspection": {
+        "closed_positive_shells": 3,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "8a1ce14bd7702f8a3d74cdb7451a7c4dac1c83af054ab56a927b40c16783eb21"
+      }
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, “The place across epochs”, “Landmarks to preserve or reserve” and “Scale and fit”. Terrain is a design reference. All kit dimensions are project fits in real metres. Pins 12 and 13 reserve a higher arable terrace and lower flood meadow.",
+    "Studio content/research/epochs/asset-review/C-latene-to-slavic.md, LT-HAY-001, grade B for substitute implements. TC-BANK-001/r001/CHECKS.md measures the local gravel bar. E for all three pieces is the design brief’s terrain relationship only."
+  ],
+  "fixture_hashes": {
+    "art/returns/twin-crowns/TC-BANK-001/r001/models/gravel_point_bar.glb": "b76105d3295b5c259f1506e5bd82cdbe913f3d4a245d34c83e0c7e2ffa7e0571",
+    "art/returns/latene-batch1/LT-HAY-001/r001/models/meadow_tile.glb": "51bf185f4cf1f8a3d6422dd5cdce9e36b26f205a1f06af01a5706a936d403e43",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R · Curving turf shoulder above a band of exposed soil, fading to both ends. F · grade and precise alignment.",
+    "R · Broad grassy trough between shallow shoulders below the scarp. F · seasonal moisture and position.",
+    "R · Low lens of finer sandy sediment with tapering shoulders. F · deposit and position.",
+    "R/F · Combined replacement retains terrace, swale and levee profiles and omits the close grass and stones."
+  ],
+  "deviations": [
+    "Local transect and original sediment depths are illustrative.",
+    "Godot Compatibility display, installed museum frame cost, independent review and owner visual approval remain open."
+  ]
+}
