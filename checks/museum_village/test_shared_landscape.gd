@@ -87,6 +87,7 @@ func _visit_all(t) -> void:
 		app._refresh(0)
 		t.ok(not app.card_panel.plain_text().is_empty(), "%s opens its household or archaeological record" % id)
 		app.select(0)
+	await _check_mini(t, app)
 	app.queue_free()
 	await process_frame
 
@@ -109,3 +110,34 @@ func _check_cutaway(t, landscape) -> void:
 		var b := vertices[indices[1]]
 		var c := vertices[indices[2]]
 		t.ok((b-a).cross(c-a).dot(Vector3(a.x,0,a.z)) < 0, "stratum %d faces outward" % band)
+
+func _check_mini(t, app) -> void:
+	app.open_settings()
+	var button := app.observer.settings_popover.find_child("LandscapeButton", true, false) as Button
+	t.ok(button != null, "Late Bronze Settings offers the original village")
+	if button == null:
+		return
+	var before: float = app.t
+	var maxi = app.village
+	button.pressed.emit()
+	app._refresh(0)
+	await process_frame
+	t.ok(not is_instance_valid(maxi), "switching to Mini releases the Maxi scene")
+	t.eq(app.epoch_id, "bronze_late", "Mini is the same epoch")
+	t.eq(app.world.village.disc_radius_m, 70.0, "Mini restores the historical disc")
+	t.eq(app.world.village.houses[0].pos, [42.3, -13.4], "Mini uses the original plougher's yard")
+	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
+	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
+	t.eq(app.t, before, "changing landscape preserves season and hour")
+	app.zoom_by(100.0)
+	t.eq(app.dist_goal, 300.0, "Mini retains the compact zoom range")
+	button.pressed.emit()
+	app._refresh(0)
+	t.eq(app.world.village.disc_radius_m, 500.0, "Maxi restores the full valley")
+	t.ok(app.village.terrain_view._shared_ground != null, "Maxi has the sculpted valley again")
+	button.pressed.emit()
+	t.ok(app.switch_epoch("hallstatt_c", 0), "can leave Mini for another epoch")
+	app._apply_transition(1)
+	app._refresh(0)
+	t.ok(not button.visible, "Mini is only offered for Late Bronze")
+	t.eq(app.world.period.village.terrain, "landscape/twin_crowns.json", "other epochs use Maxi")

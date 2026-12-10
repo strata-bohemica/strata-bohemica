@@ -28,6 +28,7 @@ func _init() -> void:
 	var seen := {}
 	var rows := []
 	var detail_costs := {}
+	var worlds := []
 	for file in DirAccess.get_files_at(DATA + "periods"):
 		if not file.ends_with(".json") or file == "index.json":
 			continue
@@ -35,6 +36,13 @@ func _init() -> void:
 		t.ok(period is Dictionary and period.has("id"), "%s: period manifest loads" % file)
 		if not (period is Dictionary) or not period.has("id"):
 			continue
+		worlds.append(period)
+		if period.has("mini_village"):
+			var mini = period.duplicate()
+			mini.village = period.mini_village
+			worlds.append(mini)
+	for period in worlds:
+		var landscape := "mini" if period.village == period.get("mini_village") else "twin_crowns"
 		var epoch := str(period.id)
 		seen[epoch] = true
 		t.ok(budget.epochs.has(epoch), "%s: the budget has a row for every epoch" % epoch)
@@ -43,6 +51,8 @@ func _init() -> void:
 		var preview_refs := {}
 		_collect(collection, preview_refs)
 		for kit in assemblies.values():
+			if kit.get("landscape", "twin_crowns") != landscape:
+				continue
 			if kit.epochs.is_empty() or epoch in kit.epochs:
 				_collect(kit, preview_refs)
 		for key in ["layout", "furrows", "terrain"]:
@@ -63,7 +73,7 @@ func _init() -> void:
 			var ep := DATA + "exhibits/%s.json" % str(exhibit)
 			if FileAccess.file_exists(ep):
 				_collect(Schema.load_json(ep), refs)
-		t.ok(preview_refs.has("TC-BACKWATER-001/oxbow_neck") and preview_refs.has(collection[0].model),
+		t.ok(preview_refs.has("TC-BANK-001/alder_root_fan" if landscape == "mini" else "TC-BACKWATER-001/oxbow_neck") and preview_refs.has(collection[0].model),
 			"%s includes the persistent brook and the inspection collection" % epoch)
 		t.eq(preview_refs.has("TC-SLAVOVEN-001/repair_clay_stack"), epoch == "early_slavic",
 			"%s counts the Slav workshop only in its own epoch" % epoch)
@@ -97,6 +107,8 @@ func _init() -> void:
 		var kit_bytes := 0
 		var kit_tris := 0
 		for kit in assemblies.values():
+			if kit.get("landscape", "twin_crowns") != landscape:
+				continue
 			if not kit.epochs.is_empty() and epoch not in kit.epochs:
 				continue
 			var kit_refs := {}

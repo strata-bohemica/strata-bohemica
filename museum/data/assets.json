@@ -31356,5 +31356,21 @@
     }
    }
   }
+ },
+ "TC-BANK-001": {
+  "source": "twin-crowns/TC-BANK-001",
+  "rev": "r001",
+  "models": {
+   "alder_root_fan": {
+    "file": "TC-BANK-001/r001/models/alder_root_fan.glb",
+    "animations": {},
+    "anchors": {}
+   },
+   "gravel_point_bar": {
+    "file": "TC-BANK-001/r001/models/gravel_point_bar.glb",
+    "animations": {},
+    "anchors": {}
+   }
+  }
  }
 }
