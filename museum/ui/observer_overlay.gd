@@ -151,6 +151,7 @@ func _init() -> void:
 	landscape_button.pressed.connect(func(): landscape_requested.emit())
 	set_box.add_child(landscape_button)
 	child_camera.name = "ChildCamera"
+	child_camera.focus_mode = Control.FOCUS_NONE
 	child_camera.visible = false
 	child_camera.custom_minimum_size = Vector2(44, 44)
 	set_box.add_child(child_camera)
