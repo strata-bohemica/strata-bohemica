@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/drawdown_bank_distant.glb",
-      "bytes": 386440,
-      "sha256": "3bd5ae44519c6d363e979be15c861bb9a1d7d44c4b01d8c1b2d36fe5339545e7",
+      "bytes": 14592,
+      "sha256": "b862937a8ded7f0da9bac79b7dc1de10231e81bcf12d0461dde77e5c57d973e6",
       "meshes": 1,
-      "triangles": 3696,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 13.75248,
-        "depth": 3.07582,
-        "height": 1.09674
+        "width": 11.33072280883789,
+        "height": 0.5533123016357422,
+        "depth": 2.699059009552002
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 147,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Same project basin. R · Coarser cracked surface, blade groups and strandline arcs preserve the bank silhouette. F · Switch distance."
+      "role": "E · Same project basin. R · Coarser cracked surface, blade groups and strandline arcs preserve the bank silhouette. F · Switch distance.",
+      "studio_inspection": {
+        "closed_positive_shells": 147,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "3bd5ae44519c6d363e979be15c861bb9a1d7d44c4b01d8c1b2d36fe5339545e7"
+      }
     },
     {
       "file": "models/drawdown_crack_patch.glb",
-      "bytes": 537396,
-      "sha256": "1e1f8576d7ad897741313683baea9d195154724b0bd2d4da53ffecdac135c58a",
+      "bytes": 41828,
+      "sha256": "75620b06b2676e6068c78b65f5ec73edd84803ceffdf4dd5b9ca089496df56ed",
       "meshes": 1,
-      "triangles": 4952,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 10.66031,
-        "depth": 2.76529,
-        "height": 0.56552
+        "width": 10.481946468353271,
+        "height": 0.5599235892295837,
+        "depth": 2.53995144367218
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 166,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Project pond levels and basin. R · Shrinkage seams split a sloping skin of silt into irregular plates. F · Extent, individual cracks and placement."
+      "role": "E · Project pond levels and basin. R · Shrinkage seams split a sloping skin of silt into irregular plates. F · Extent, individual cracks and placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 166,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1e1f8576d7ad897741313683baea9d195154724b0bd2d4da53ffecdac135c58a"
+      }
     },
     {
       "file": "models/reed_rhizome_edge.glb",
-      "bytes": 1060208,
-      "sha256": "55c2c83350ebce2ab726aeb47cfd7d1bd74ec51e852f669e75e3043cfd724371",
+      "bytes": 40056,
+      "sha256": "3eff4d4bd23906a17674f3d219b78a67922fd58445619cf9919fe76cc0880141",
       "meshes": 1,
-      "triangles": 10800,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 10.67089,
-        "depth": 2.49356,
-        "height": 1.18454
+        "width": 10.187456130981445,
+        "height": 1.0079639554023743,
+        "depth": 2.1082091331481934
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 450,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Project wet-margin context. R · Patchy blades rise above jointed underground stems laid bare at the receding edge. F · Species, clump spacing and season."
+      "role": "E · Project wet-margin context. R · Patchy blades rise above jointed underground stems laid bare at the receding edge. F · Species, clump spacing and season.",
+      "studio_inspection": {
+        "closed_positive_shells": 450,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "55c2c83350ebce2ab726aeb47cfd7d1bd74ec51e852f669e75e3043cfd724371"
+      }
     },
     {
       "file": "models/strandline_belt.glb",
-      "bytes": 434644,
-      "sha256": "1b4fe6add19207f50a738d71229edf26f297f96af13fce13ab49cb0d984e199f",
+      "bytes": 44232,
+      "sha256": "4a274d62b9121114ab8321d9a993d801c5dbd23cd194bc2aa7f607c24de437f9",
       "meshes": 1,
-      "triangles": 4100,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 13.29888,
-        "depth": 2.29658,
-        "height": 0.26315
+        "width": 13.297164916992188,
+        "height": 0.2652110871858895,
+        "depth": 2.195324659347534
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 154,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Upper pond state in the project fixture. R · Broken lengths of pale stems and driftwood lie along the former margin. F · Deposit extent and duration."
+      "role": "E · Upper pond state in the project fixture. R · Broken lengths of pale stems and driftwood lie along the former margin. F · Deposit extent and duration.",
+      "studio_inspection": {
+        "closed_positive_shells": 154,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1b4fe6add19207f50a738d71229edf26f297f96af13fce13ab49cb0d984e199f"
+      }
     }
   ],
   "kit_unique_materials": 1,

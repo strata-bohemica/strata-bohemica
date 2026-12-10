@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/folded_pack_rest.glb",
-      "bytes": 283788,
-      "sha256": "e733a975fa1f190b78fde2960dd66471069c9144f0b9e95631a997dc59db4e91",
+      "bytes": 44524,
+      "sha256": "e66eebfe4fbe6ae1f3381ad2b4dfa93569981476025271b65c6db59c6a3c620e",
       "meshes": 1,
-      "triangles": 2544,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.80772,
-        "depth": 0.83027,
-        "height": 0.10593
+        "width": 0.7647156715393066,
+        "height": 0.055557699874043465,
+        "depth": 0.8161335587501526
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 1,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E local settlement and exchange context. R thick folded textile resting under the packed load. F layers, fibre appearance and placement."
+      "role": "E local settlement and exchange context. R thick folded textile resting under the packed load. F layers, fibre appearance and placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "e733a975fa1f190b78fde2960dd66471069c9144f0b9e95631a997dc59db4e91"
+      }
     },
     {
       "file": "models/goods_sorting_groundsheet.glb",
-      "bytes": 245140,
-      "sha256": "23f30ec70427f851ef28a9cd179e026321e8fc762842686141449dc1064bf10a",
+      "bytes": 44540,
+      "sha256": "7e6eafff9631b1879f16d936c7fdee135353b8e31eddaa5d84ac1d0864424d94",
       "meshes": 1,
-      "triangles": 2196,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.69563,
-        "depth": 1.2356,
-        "height": 0.09595
+        "width": 1.68265962600708,
+        "height": 0.09509567823261023,
+        "depth": 1.2355966567993164
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 1,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E local ceramic and regional imported vessel types. R textile spread to sort the opened goods. F colour, selvedge and arrangement."
+      "role": "E local ceramic and regional imported vessel types. R textile spread to sort the opened goods. F colour, selvedge and arrangement.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "23f30ec70427f851ef28a9cd179e026321e8fc762842686141449dc1064bf10a"
+      }
     },
     {
       "file": "models/travel_lashing_spread.glb",
-      "bytes": 289296,
-      "sha256": "ca429084b1d949208a7bfb0f926a23b9bf8005f78d689015115c6c8e1a8321da",
+      "bytes": 44156,
+      "sha256": "5f59347c656598dcd76351dcd943174f2d3662d5c14d71a820e0dc59dcc7097a",
       "meshes": 1,
-      "triangles": 2536,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.46644,
-        "depth": 0.48866,
-        "height": 0.05564
+        "width": 1.4662809371948242,
+        "height": 0.046796780079603195,
+        "depth": 0.36608025431632996
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 2,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R loose two-strand lashing with slack bends after unloading. F length, twist and knot. No period-specific tying method claimed."
+      "role": "R loose two-strand lashing with slack bends after unloading. F length, twist and knot. No period-specific tying method claimed.",
+      "studio_inspection": {
+        "closed_positive_shells": 2,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "ca429084b1d949208a7bfb0f926a23b9bf8005f78d689015115c6c8e1a8321da"
+      }
     }
   ],
   "kit_unique_materials": 1,

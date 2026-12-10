@@ -54,10 +54,10 @@
     },
     {
       "file": "models/temper_sorting_mat.glb",
-      "bytes": 514344,
-      "sha256": "19061cf076f141126d9f2fdd13009008f6e241d060679e1a8b572bc247426651",
+      "bytes": 36084,
+      "sha256": "bc4569adbae795b95d0814cb259e8a23c9bdac111fa6d7244bc75d18f357c125",
       "meshes": 1,
-      "triangles": 4740,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +71,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.98237,
-        "depth": 0.6085,
-        "height": 0.06938
+        "width": 0.9823676347732544,
+        "height": 0.06923072785139084,
+        "depth": 0.6084965467453003
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 85,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R low woven surface and two groups of coarse inclusions. Material identification and proportions are illustrative. F distribution."
+      "role": "R low woven surface and two groups of coarse inclusions. Material identification and proportions are illustrative. F distribution.",
+      "studio_inspection": {
+        "closed_positive_shells": 85,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "19061cf076f141126d9f2fdd13009008f6e241d060679e1a8b572bc247426651"
+      }
     },
     {
       "file": "models/tempered_clay_loaves.glb",
-      "bytes": 117464,
-      "sha256": "01f1d53ab6e0fc1f1c3adcdf64f0d69223e5dc50844dadf12347c0148ae1f90b",
+      "bytes": 43000,
+      "sha256": "d8f9862617077832856965366ea801bb6eb5eae7abeffdbc7a65d1858989176a",
       "meshes": 1,
-      "triangles": 1126,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +108,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.9128,
-        "depth": 0.57154,
-        "height": 0.1298
+        "width": 0.9127992391586304,
+        "height": 0.12979839742183685,
+        "depth": 0.5715389251708984
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 14,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E context, pottery production and fired vessel remains. R three moist, hand-sized batches and visible grit. F positions and paste colour."
+      "role": "E context, pottery production and fired vessel remains. R three moist, hand-sized batches and visible grit. F positions and paste colour.",
+      "studio_inspection": {
+        "closed_positive_shells": 14,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "01f1d53ab6e0fc1f1c3adcdf64f0d69223e5dc50844dadf12347c0148ae1f90b"
+      }
     }
   ],
   "kit_unique_materials": 1,

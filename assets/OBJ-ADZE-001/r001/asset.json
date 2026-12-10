@@ -22,18 +22,19 @@
   "models": [
     {
       "file": "models/adze.glb",
-      "triangles": 48796,
+      "triangles": 2200,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.3100000023841858,
-        "height": 0.04951696842908859,
-        "depth": 0.039000000804662704
+        "width": 0.3100576847791672,
+        "height": 0.04955048458214151,
+        "depth": 0.038858627900481224
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 1172404
+      "bytes": 54112,
+      "studio_glb_sha256": "776d89d4a2e215782fbbbdbfc47b6dd44d34c9da13abeeb54eb016b9a81f42a0"
     }
   ],
   "kit_unique_materials": 1,

@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/hewing_chip_fan.glb",
-      "bytes": 91040,
-      "sha256": "c88245d6b51488d1915f29fdc2d01111f192e3b43b057ea1cfb708817abbf7ff",
+      "bytes": 39052,
+      "sha256": "c26d9856d04eb9f8195d7eb6e0fbdf34e6a709461f1d865d1fc4e15364385cdc",
       "meshes": 1,
-      "triangles": 900,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,20 +37,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.57128,
-        "depth": 1.49502,
-        "height": 0.027
+        "width": 0.5712843835353851,
+        "height": 0.0271983920247294,
+        "depth": 1.4950180053710938
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 45,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E: adzes occur at Denemark. R: curved timber flakes beside the dressed face. F: stroke pattern, density and distribution."
+      "role": "E: adzes occur at Denemark. R: curved timber flakes beside the dressed face. F: stroke pattern, density and distribution.",
+      "studio_inspection": {
+        "closed_positive_shells": 45,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "c88245d6b51488d1915f29fdc2d01111f192e3b43b057ea1cfb708817abbf7ff"
+      }
     },
     {
       "file": "models/notched_log_cradle.glb",

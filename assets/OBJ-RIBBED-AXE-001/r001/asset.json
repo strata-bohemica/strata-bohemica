@@ -19,18 +19,19 @@
   "models": [
     {
       "file": "models/ribbed-axe.glb",
-      "triangles": 41296,
+      "triangles": 2198,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.10000000149011612,
-        "height": 0.030000001192092896,
-        "depth": 0.05458333343267441
+        "width": 0.10000970959663391,
+        "height": 0.030092013144894736,
+        "depth": 0.05460289120674133
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 993284
+      "bytes": 54928,
+      "studio_glb_sha256": "c5393803cdccd09e5d9190590df5742fcbb05d85165b33a9e2f30684e0564797"
     }
   ],
   "kit_unique_materials": 1,

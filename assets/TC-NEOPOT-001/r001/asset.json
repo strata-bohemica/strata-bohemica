@@ -54,10 +54,10 @@
     },
     {
       "file": "models/inverted_cover.glb",
-      "bytes": 96628,
-      "sha256": "0b00993f90dc8e462caf097c1e45d0ad6fd810de21ae90f46e7e32922193308b",
+      "bytes": 44524,
+      "sha256": "7ad5c07ab5cbbaf96a3ffd48093b4004aeeb572937776b6286cd84a1ce0ec209",
       "meshes": 1,
-      "triangles": 860,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,20 +71,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.362,
-        "depth": 0.362,
-        "height": 0.162
+        "width": 0.36000001430511475,
+        "height": 0.16173204948427156,
+        "depth": 0.36000001430511475
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 1,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E: conical bowl forms occur in the period repertoire. R: plain, thick-walled inverted bowl used as a removable drying cover. F: size, treatment and use at this house."
+      "role": "E: conical bowl forms occur in the period repertoire. R: plain, thick-walled inverted bowl used as a removable drying cover. F: size, treatment and use at this house.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "0b00993f90dc8e462caf097c1e45d0ad6fd810de21ae90f46e7e32922193308b"
+      }
     },
     {
       "file": "models/sherd_prop_cluster.glb",

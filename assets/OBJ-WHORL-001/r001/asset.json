@@ -22,18 +22,19 @@
   "models": [
     {
       "file": "models/whorl.glb",
-      "triangles": 43776,
+      "triangles": 2200,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.03700000047683716,
-        "height": 0.02199999988079071,
-        "depth": 0.03698296099901199
+        "width": 0.0370176974684,
+        "height": 0.021992974941895227,
+        "depth": 0.03696460649371147
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 1051848
+      "bytes": 54032,
+      "studio_glb_sha256": "898f84ae081336f124514de11384f9f799bbdb448b12cea10333be521bd80a34"
     }
   ],
   "kit_unique_materials": 1,

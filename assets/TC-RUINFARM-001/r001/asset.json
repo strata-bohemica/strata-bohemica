@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/collapsed_oven_apron.glb",
-      "bytes": 170788,
-      "sha256": "60a5a3abe96acfb00a95f13f625ff3ed7a0b4d62987ab205c065349d0055830e",
+      "bytes": 43000,
+      "sha256": "c25e50fa6483fc7b7446fd9ffc6a10943178ea5fbf5fe24fc70c89006175b8fc",
       "meshes": 1,
-      "triangles": 1590,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.70666,
-        "depth": 2.24979,
-        "height": 0.43496
+        "width": 1.706662654876709,
+        "height": 0.4349634349346161,
+        "depth": 2.2497894763946533
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 51,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Corner ovens at the Kří comparator and the occupied project oven position. R · An incomplete fired-clay lip, dark hearth bed and fallen fragments at the mouth. F · Material, fracture pattern and stage of abandonment."
+      "role": "E · Corner ovens at the Kří comparator and the occupied project oven position. R · An incomplete fired-clay lip, dark hearth bed and fallen fragments at the mouth. F · Material, fracture pattern and stage of abandonment.",
+      "studio_inspection": {
+        "closed_positive_shells": 51,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "60a5a3abe96acfb00a95f13f625ff3ed7a0b4d62987ab205c065349d0055830e"
+      }
     },
     {
       "file": "models/robbed_sill_line.glb",
-      "bytes": 399248,
-      "sha256": "9aab12a65d34600349bcdea081ca75fa5ac1c7ca56408a773ba7aa0527f2b1a5",
+      "bytes": 43132,
+      "sha256": "92b95b57815d0166f0cea689bad7b473b9b50edbbc00ba2b84a79f82c69757c9",
       "meshes": 1,
-      "triangles": 3798,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 6.72413,
-        "depth": 14.88612,
-        "height": 0.40234
+        "width": 6.689679861068726,
+        "height": 0.3192373812198639,
+        "depth": 14.832764625549316
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 117,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Regional low stone-footing comparator and the project house footprint. R · Intermittent footing stones and low turf retaining parts of the long wall and two returns. F · Robbing sequence, extent and stone spacing."
+      "role": "E · Regional low stone-footing comparator and the project house footprint. R · Intermittent footing stones and low turf retaining parts of the long wall and two returns. F · Robbing sequence, extent and stone spacing.",
+      "studio_inspection": {
+        "closed_positive_shells": 117,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "9aab12a65d34600349bcdea081ca75fa5ac1c7ca56408a773ba7aa0527f2b1a5"
+      }
     },
     {
       "file": "models/threshold_settlement.glb",
-      "bytes": 110704,
-      "sha256": "320e767c6408cb743441a76aed724812a37b199cba18a4a5326a74dddc167fb7",
+      "bytes": 41488,
+      "sha256": "b504b2971ad5e198cb975cdf4c214ce558993745cb8a348b148df77c97fb1451",
       "meshes": 1,
-      "triangles": 1032,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 2.03091,
-        "depth": 1.7302,
-        "height": 0.41507
+        "width": 2.0309078693389893,
+        "height": 0.4150671064853668,
+        "depth": 1.7301981449127197
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 27,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Project doorway on the +X yard wall. R · Low trodden entry with worn stones between two turf shoulders. F · Wear, paving and final arrangement."
+      "role": "E · Project doorway on the +X yard wall. R · Low trodden entry with worn stones between two turf shoulders. F · Wear, paving and final arrangement.",
+      "studio_inspection": {
+        "closed_positive_shells": 27,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "320e767c6408cb743441a76aed724812a37b199cba18a4a5326a74dddc167fb7"
+      }
     }
   ],
   "kit_unique_materials": 1,

@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/high_terrace_scarp.glb",
-      "bytes": 1227160,
-      "sha256": "115f00fbccd667d264a11f765a40214d8dcdd11f63ddf739c3326037128fadee",
+      "bytes": 41540,
+      "sha256": "8b1f2f2f68238c48211b83d85a987cfc29d4fee65f043cb54b8e7b93463bc26e",
       "meshes": 1,
-      "triangles": 11372,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 46.0,
-        "depth": 13.42458,
-        "height": 2.17793
+        "width": 46,
+        "height": 2.029455702751875,
+        "depth": 13.447061538696289
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 457,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · Curving turf shoulder above a band of exposed soil, fading to both ends. F · grade and precise alignment."
+      "role": "R · Curving turf shoulder above a band of exposed soil, fading to both ends. F · grade and precise alignment.",
+      "studio_inspection": {
+        "closed_positive_shells": 457,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "115f00fbccd667d264a11f765a40214d8dcdd11f63ddf739c3326037128fadee"
+      }
     },
     {
       "file": "models/natural_levee_end.glb",
-      "bytes": 423564,
-      "sha256": "7cffbb8ade9f79d8868d1694329584e9cb3a650d5c66f463e77387e3a72d560a",
+      "bytes": 42836,
+      "sha256": "dbff6c1974b8edd3c952caf719eb00382aa4de265e1663e785ed5816483ad693",
       "meshes": 1,
-      "triangles": 3968,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -72,26 +75,29 @@
       "textures": [],
       "export_bounds_m": {
         "width": 17.0,
-        "depth": 8.27857,
-        "height": 0.71958
+        "height": 0.6259629502892494,
+        "depth": 8.278571605682373
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 171,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · Low lens of finer sandy sediment with tapering shoulders. F · deposit and position."
+      "role": "R · Low lens of finer sandy sediment with tapering shoulders. F · deposit and position.",
+      "studio_inspection": {
+        "closed_positive_shells": 171,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "7cffbb8ade9f79d8868d1694329584e9cb3a650d5c66f463e77387e3a72d560a"
+      }
     },
     {
       "file": "models/shallow_swale.glb",
-      "bytes": 781452,
-      "sha256": "89d76e1ca13403a87bd41c4c4d5c90b8bcd0132bfcf3e90a7da827a915de3c23",
+      "bytes": 41468,
+      "sha256": "c6b33d49cd1f551dc570330126155c4a63ce9939b41814a8e19f7bc8983fd77f",
       "meshes": 1,
-      "triangles": 7300,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -106,26 +112,29 @@
       "textures": [],
       "export_bounds_m": {
         "width": 37.0,
-        "depth": 9.34256,
-        "height": 0.34163
+        "height": 0.25338192004710436,
+        "depth": 9.342564582824707
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 311,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · Broad grassy trough between shallow shoulders below the scarp. F · seasonal moisture and position."
+      "role": "R · Broad grassy trough between shallow shoulders below the scarp. F · seasonal moisture and position.",
+      "studio_inspection": {
+        "closed_positive_shells": 311,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "89d76e1ca13403a87bd41c4c4d5c90b8bcd0132bfcf3e90a7da827a915de3c23"
+      }
     },
     {
       "file": "models/terrace_distant.glb",
-      "bytes": 85224,
-      "sha256": "8a1ce14bd7702f8a3d74cdb7451a7c4dac1c83af054ab56a927b40c16783eb21",
+      "bytes": 13108,
+      "sha256": "f4fe10f5ee61902f8cc487697fac443b2835fb73f30b64fb943750d2439b476a",
       "meshes": 1,
-      "triangles": 836,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 51.0,
-        "depth": 16.94657,
-        "height": 2.03215
+        "width": 51.13940620422363,
+        "height": 2.0321455001831055,
+        "depth": 16.992135047912598
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 3,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R/F · Combined replacement retains terrace, swale and levee profiles and omits the close grass and stones."
+      "role": "R/F · Combined replacement retains terrace, swale and levee profiles and omits the close grass and stones.",
+      "studio_inspection": {
+        "closed_positive_shells": 3,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "8a1ce14bd7702f8a3d74cdb7451a7c4dac1c83af054ab56a927b40c16783eb21"
+      }
     }
   ],
   "kit_unique_materials": 1,

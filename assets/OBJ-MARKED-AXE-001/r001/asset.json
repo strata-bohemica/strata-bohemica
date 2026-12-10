@@ -27,18 +27,19 @@
   "models": [
     {
       "file": "models/marked-axe.glb",
-      "triangles": 95552,
+      "triangles": 2198,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.2199999988079071,
-        "height": 0.03099999949336052,
-        "depth": 0.12678490579128265
+        "width": 0.21978510916233063,
+        "height": 0.031000028521357414,
+        "depth": 0.12674859911203384
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 2295372
+      "bytes": 54860,
+      "studio_glb_sha256": "8890a19c74431235de038a303a361d3e243c6f2faa2ac34260b356e75435f051"
     }
   ],
   "kit_unique_materials": 1,

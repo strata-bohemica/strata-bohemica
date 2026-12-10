@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/buried_tail.glb",
-      "bytes": 70160,
-      "sha256": "5bc9645c47f1e8d1a874283da958b5ab358b7cec85ccb7526bb75039bbd2a53f",
+      "bytes": 43556,
+      "sha256": "819237836b6af49527017b52c041eb04cbddc6de26e0987481840ae808b4b974",
       "meshes": 1,
-      "triangles": 638,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 6.01247,
-        "depth": 5.12165,
-        "height": 2.05645
+        "width": 6.012468338012695,
+        "height": 2.056448221206665,
+        "depth": 5.121652603149414
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 9,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R thinning beds. F soil contact on the shoulder."
+      "role": "R thinning beds. F soil contact on the shoulder.",
+      "studio_inspection": {
+        "closed_positive_shells": 9,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "5bc9645c47f1e8d1a874283da958b5ab358b7cec85ccb7526bb75039bbd2a53f"
+      }
     },
     {
       "file": "models/dip_slope_section.glb",
-      "bytes": 122744,
-      "sha256": "8f2329841f04b0ab8c129f9d24429eb54e86334ba932cceec912424f28a8b711",
+      "bytes": 42992,
+      "sha256": "36be552d0fc4e215b73272ad41d00d7a28a9fa152986a38601f61405d323cd7a",
       "meshes": 1,
-      "triangles": 1132,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 7.16756,
-        "depth": 5.59322,
-        "height": 2.55909
+        "width": 7.040330410003662,
+        "height": 2.5590946674346924,
+        "depth": 5.579290390014648
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 22,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R stepped face and broad reverse dip. F repeat length and uphill grade."
+      "role": "R stepped face and broad reverse dip. F repeat length and uphill grade.",
+      "studio_inspection": {
+        "closed_positive_shells": 22,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "8f2329841f04b0ab8c129f9d24429eb54e86334ba932cceec912424f28a8b711"
+      }
     },
     {
       "file": "models/rib_distant.glb",
-      "bytes": 51124,
-      "sha256": "b3e4e9886a61c965308e585f8747ec28c53ceac9d7b44e59c47616a5e85d141c",
+      "bytes": 14700,
+      "sha256": "dbe401b95ca0549108ff1fb08230976d6a62c59c7d228178a90882b0fa1213b7",
       "meshes": 1,
-      "triangles": 446,
+      "triangles": 119,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -106,26 +112,29 @@
       "textures": [],
       "export_bounds_m": {
         "width": 19.0,
-        "depth": 5.45001,
-        "height": 2.89034
+        "height": 2.8903403282165527,
+        "depth": 5.073842763900757
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 1,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R short assembly reduced to a continuous shell. F camera placement."
+      "role": "R short assembly reduced to a continuous shell. F camera placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "b3e4e9886a61c965308e585f8747ec28c53ceac9d7b44e59c47616a5e85d141c"
+      }
     },
     {
       "file": "models/rib_nose.glb",
-      "bytes": 122656,
-      "sha256": "d3dace3df397c15496e370b3e43abc4e726b8c4bff7c46ad6607984dea744dc5",
+      "bytes": 42828,
+      "sha256": "0fa9a167a871d3ef87506108edc5e4f4e520f89e03b68c7a2808c2c10508a74f",
       "meshes": 1,
-      "triangles": 1132,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 6.10303,
-        "depth": 5.18276,
-        "height": 2.22981
+        "width": 6.103033065795898,
+        "height": 2.229811191558838,
+        "depth": 5.1827592849731445
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 22,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R fractured leading end and loose foot stones. F chosen exposure."
+      "role": "R fractured leading end and loose foot stones. F chosen exposure.",
+      "studio_inspection": {
+        "closed_positive_shells": 22,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d3dace3df397c15496e370b3e43abc4e726b8c4bff7c46ad6607984dea744dc5"
+      }
     }
   ],
   "kit_unique_materials": 1,

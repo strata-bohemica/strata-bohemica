@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/hollow_distant.glb",
-      "bytes": 56532,
-      "sha256": "87694e001001a695c05f7997898af237ec3570548f852f202490e9577ca685e9",
+      "bytes": 13476,
+      "sha256": "c5ce10cfb96f6bce346daa8a8ebe013f084bae2b6de6534ed93a7b4d9bd84994",
       "meshes": 1,
-      "triangles": 574,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 13.33833,
-        "depth": 11.66481,
-        "height": 1.80019
+        "width": 13.338325500488281,
+        "height": 1.5281544923782349,
+        "depth": 10.93857479095459
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 3,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R simplified landform, worn approach and resting surface. F trial setting."
+      "role": "R simplified landform, worn approach and resting surface. F trial setting.",
+      "studio_inspection": {
+        "closed_positive_shells": 3,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "87694e001001a695c05f7997898af237ec3570548f852f202490e9577ca685e9"
+      }
     },
     {
       "file": "models/lee_bank.glb",
-      "bytes": 432900,
-      "sha256": "f0a7e51f820e50e0fe3c70f27386ea5c64bf91ee5f7278734a924c645ae56e55",
+      "bytes": 43188,
+      "sha256": "3f6bc676b0696a23d67f29ba0ab7c1b5ee4779a2236e1edb7fbb72a9baf60028",
       "meshes": 1,
-      "triangles": 4262,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 13.32837,
-        "depth": 6.89337,
-        "height": 1.84511
+        "width": 13.346306800842285,
+        "height": 1.845107078552246,
+        "depth": 6.893371820449829
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 181,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R turf-faced crescent under a break of slope. F exposure, curvature and footprint."
+      "role": "R turf-faced crescent under a break of slope. F exposure, curvature and footprint.",
+      "studio_inspection": {
+        "closed_positive_shells": 181,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "f0a7e51f820e50e0fe3c70f27386ea5c64bf91ee5f7278734a924c645ae56e55"
+      }
     },
     {
       "file": "models/sheltered_floor.glb",
-      "bytes": 194000,
-      "sha256": "a36c5d84242a5ed1c5a9f7e53dbff92df7771156de0dc1ecf4db39f612b596e1",
+      "bytes": 36072,
+      "sha256": "db19feae025c7621ba14b8d69ca0ee0dc3e63c8a0994d06322322b520d4cefc4",
       "meshes": 1,
-      "triangles": 1896,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 9.79979,
-        "depth": 5.10232,
-        "height": 0.32588
+        "width": 9.799786567687988,
+        "height": 0.2926209270954132,
+        "depth": 5.102321624755859
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 85,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R worn sheltered grass with a short outer fringe. F rest positions."
+      "role": "R worn sheltered grass with a short outer fringe. F rest positions.",
+      "studio_inspection": {
+        "closed_positive_shells": 85,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "a36c5d84242a5ed1c5a9f7e53dbff92df7771156de0dc1ecf4db39f612b596e1"
+      }
     },
     {
       "file": "models/trampled_entrance.glb",
-      "bytes": 222132,
-      "sha256": "07325dd2a697045297e64283c7a7e2a1f1b80e280717adbc68f07c54598d8ec0",
+      "bytes": 36004,
+      "sha256": "f4ca9f205084209ea477e908a2bacecdb64fb295333524b6fbca5e7472747904",
       "meshes": 1,
-      "triangles": 2180,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 2.60958,
-        "depth": 5.38466,
-        "height": 0.3111
+        "width": 2.609584093093872,
+        "height": 0.2453109472990036,
+        "depth": 5.3846635818481445
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 74,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R paired hoof marks on a worn, tapered entry. F direction and density."
+      "role": "R paired hoof marks on a worn, tapered entry. F direction and density.",
+      "studio_inspection": {
+        "closed_positive_shells": 74,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "07325dd2a697045297e64283c7a7e2a1f1b80e280717adbc68f07c54598d8ec0"
+      }
     }
   ],
   "kit_unique_materials": 1,

@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/curving_bank_crest.glb",
-      "bytes": 1319092,
-      "sha256": "04753b0e7be0b5b8af97cda5c243ef88e52da9d61b0fb35ca0119a90dfc50ec3",
+      "bytes": 30640,
+      "sha256": "7edee66ad07d6dc27c52ffea18b7d32f951aa941a73eedd5bd2ec7c41a72faf0",
       "meshes": 1,
-      "triangles": 13038,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 30.0,
-        "depth": 9.34623,
-        "height": 2.54946
+        "width": 30,
+        "height": 2.218740224838257,
+        "depth": 9.349313735961914
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 586,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E project landscape calls for an earth bank. R convex turf crown, steeper wet face, broad valley toe. F 30 m reach and all elevations."
+      "role": "E project landscape calls for an earth bank. R convex turf crown, steeper wet face, broad valley toe. F 30 m reach and all elevations.",
+      "studio_inspection": {
+        "closed_positive_shells": 586,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "04753b0e7be0b5b8af97cda5c243ef88e52da9d61b0fb35ca0119a90dfc50ec3"
+      }
     },
     {
       "file": "models/grassed_overflow_sill.glb",
-      "bytes": 275300,
-      "sha256": "d3564e0f15213dc08e474fc2f96bedf063cd88c5f781656216cf9185da42655d",
+      "bytes": 40264,
+      "sha256": "2749af05e7801379e3325f69c739a5d030d0750a23f62c9bd50b7f08e444d13f",
       "meshes": 1,
-      "triangles": 2592,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 3.89112,
-        "depth": 3.38549,
-        "height": 1.25567
+        "width": 3.799999713897705,
+        "height": 1.0644172430038452,
+        "depth": 3.335865020751953
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 45,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R turf sill across a lowered length of crest. F chosen overflow elevation, width and cover."
+      "role": "R turf sill across a lowered length of crest. F chosen overflow elevation, width and cover.",
+      "studio_inspection": {
+        "closed_positive_shells": 45,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d3564e0f15213dc08e474fc2f96bedf063cd88c5f781656216cf9185da42655d"
+      }
     },
     {
       "file": "models/puddled_core_exposure.glb",
-      "bytes": 127616,
-      "sha256": "b6c8c2c6094e46f85d0aa02b64f386d28657a70f67a5f3cdeae3f7b6af588d8a",
+      "bytes": 41776,
+      "sha256": "a8f852f82e0b36b2e50c9b483befaaf76c284aa0cdc25104ed1875e20ad14ff6",
       "meshes": 1,
-      "triangles": 1174,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 5.3649,
-        "depth": 1.67001,
-        "height": 1.44275
+        "width": 5.300000429153442,
+        "height": 1.4427549839019775,
+        "depth": 1.6700060367584229
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 6,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R illustrative exposed clay lens and grit on the wet face. F extent and layering. Site-specific construction is unverified."
+      "role": "R illustrative exposed clay lens and grit on the wet face. F extent and layering. Site-specific construction is unverified.",
+      "studio_inspection": {
+        "closed_positive_shells": 6,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "b6c8c2c6094e46f85d0aa02b64f386d28657a70f67a5f3cdeae3f7b6af588d8a"
+      }
     },
     {
       "file": "models/reservoir_distant.glb",
-      "bytes": 207880,
-      "sha256": "9012f2c12f6aed9daab5b9bfe0b830ac231916ad7d727fad1bb21c9205f45a43",
+      "bytes": 12156,
+      "sha256": "3d8597407394d085b8475b142bb50212ee80b17304195571f4a6e7bbc61efb92",
       "meshes": 1,
-      "triangles": 2054,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 30.0,
-        "depth": 9.34274,
-        "height": 2.24
+        "width": 30,
+        "height": 2.203735589981079,
+        "depth": 9.34273910522461
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 25,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R simplified assembled profile. F placement follows the near scene."
+      "role": "R simplified assembled profile. F placement follows the near scene.",
+      "studio_inspection": {
+        "closed_positive_shells": 25,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "9012f2c12f6aed9daab5b9bfe0b830ac231916ad7d727fad1bb21c9205f45a43"
+      }
     }
   ],
   "kit_unique_materials": 1,

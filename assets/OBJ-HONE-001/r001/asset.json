@@ -26,18 +26,19 @@
   "models": [
     {
       "file": "models/hone.glb",
-      "triangles": 46876,
+      "triangles": 2200,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.12300000339746475,
-        "height": 0.02381853759288788,
-        "depth": 0.044999998062849045
+        "width": 0.12306324392557144,
+        "height": 0.02346047107130289,
+        "depth": 0.044739220291376114
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 1126308
+      "bytes": 54088,
+      "studio_glb_sha256": "09307b140d6ef5032581c5849611fe08d4c6d5c0bb4bfff46148e106752f248d"
     }
   ],
   "kit_unique_materials": 1,

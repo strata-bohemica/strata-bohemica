@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/flour_receiver_insert.glb",
-      "bytes": 141684,
-      "sha256": "c6ecc773258d10e6f4303bd742df8ede99c067ac690db4cc2e2e803f2df98cef",
+      "bytes": 35536,
+      "sha256": "29c3cffb185bd5e0dd0928a88a5dc10cb9e1bea85d61e8a30d43768249d6f0fd",
       "meshes": 1,
-      "triangles": 1430,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.186,
-        "depth": 0.186,
-        "height": 0.06932
+        "width": 0.1860000044107437,
+        "height": 0.06941841935622506,
+        "depth": 0.1860000044107437
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 34,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · cereal processing and T-rim bowl form. R · loose meal collecting below the inward lip, including colour, grain and amount. F · bowl beside the stone. The existing bowl plus this fill replaces the proposed screened receiver."
+      "role": "E · cereal processing and T-rim bowl form. R · loose meal collecting below the inward lip, including colour, grain and amount. F · bowl beside the stone. The existing bowl plus this fill replaces the proposed screened receiver.",
+      "studio_inspection": {
+        "closed_positive_shells": 34,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "c6ecc773258d10e6f4303bd742df8ede99c067ac690db4cc2e2e803f2df98cef"
+      }
     },
     {
       "file": "models/kneeling_surface.glb",
-      "bytes": 158264,
-      "sha256": "6946f593efde0ba53012cc7326f934d3dd8af88138e901a6558f685a0cce454a",
+      "bytes": 43352,
+      "sha256": "ca2f3113c25d65ba34a1ead9864d0f2dbcce152e3496ab2a57e49093c0d3e934",
       "meshes": 1,
-      "triangles": 1448,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.81,
-        "depth": 0.69676,
-        "height": 0.06498
+        "width": 0.8100000023841858,
+        "height": 0.05899154022336006,
+        "depth": 0.6958954930305481
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 48,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · two depressions and flattened stalks show repeated kneeling in earth and chaff. F · precise pose, wear and yard location. A built kneeling platform has no evidence here."
+      "role": "R · two depressions and flattened stalks show repeated kneeling in earth and chaff. F · precise pose, wear and yard location. A built kneeling platform has no evidence here.",
+      "studio_inspection": {
+        "closed_positive_shells": 48,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "6946f593efde0ba53012cc7326f934d3dd8af88138e901a6558f685a0cce454a"
+      }
     },
     {
       "file": "models/quern_seating_pad.glb",
-      "bytes": 120492,
-      "sha256": "7fc81bbc8e74fa53ef526a4bb025dbcd082e7a9b9f61cda33bdadf4a16a0e6a2",
+      "bytes": 35968,
+      "sha256": "6af039ea56a7e4180a2590fd586790309d8887ee30cefabc5ccde731b9a0c996",
       "meshes": 1,
-      "triangles": 1212,
+      "triangles": 379,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.7,
-        "depth": 0.94803,
-        "height": 0.04873
+        "width": 0.699999988079071,
+        "height": 0.04872778430581093,
+        "depth": 0.9480315446853638
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 25,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · the saddle-quern activity is documented. R · shallow packed-earth bedding and local stones are a working fit. F · site, extent and location of the bed."
+      "role": "E · the saddle-quern activity is documented. R · shallow packed-earth bedding and local stones are a working fit. F · site, extent and location of the bed.",
+      "studio_inspection": {
+        "closed_positive_shells": 25,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "7fc81bbc8e74fa53ef526a4bb025dbcd082e7a9b9f61cda33bdadf4a16a0e6a2"
+      }
     }
   ],
   "kit_unique_materials": 1,

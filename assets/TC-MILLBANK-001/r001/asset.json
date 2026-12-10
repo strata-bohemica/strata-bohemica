@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/leat_inspection_landing.glb",
-      "bytes": 129912,
-      "sha256": "1e021710652d99a5b95c29eff41ad1a2efaf305bd00694290a8c4cbbd4151eee",
+      "bytes": 31116,
+      "sha256": "5a208178146f4883df85354eaed3ba0f921a357f2d1bd3adbc31d61cc3f5b229",
       "meshes": 1,
-      "triangles": 1652,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 2.96272,
-        "depth": 3.936,
-        "height": 2.06
+        "width": 2.9627182483673096,
+        "height": 2.059999942779541,
+        "depth": 3.935999870300293
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 35,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Regional waterworks and project race. R · Cross-planked landing on bearers with guide cheeks and one bank-side rail. F · Service position and joinery."
+      "role": "E · Regional waterworks and project race. R · Cross-planked landing on bearers with guide cheeks and one bank-side rail. F · Service position and joinery.",
+      "studio_inspection": {
+        "closed_positive_shells": 35,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "1e021710652d99a5b95c29eff41ad1a2efaf305bd00694290a8c4cbbd4151eee"
+      }
     },
     {
       "file": "models/mill_service_distant.glb",
-      "bytes": 103152,
-      "sha256": "4b2c21c4055c0864a62c814afef0a7689e9ca4b4c2004d86b3a2dbca80fb113a",
+      "bytes": 13776,
+      "sha256": "85e8a651074d66bd7ceb9d2107e172085bb406ef4105641b7488cc639dae19cf",
       "meshes": 1,
-      "triangles": 1070,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 2.815,
-        "depth": 17.46071,
-        "height": 2.12
+        "width": 2.0458903312683105,
+        "height": 1.2350000143051147,
+        "depth": 17.430641174316406
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 40,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Project landing and race alignment. R · Seven deck boards, an open rail and coarse toe stones retain the two bankside silhouettes. F · Switching distance."
+      "role": "E · Project landing and race alignment. R · Seven deck boards, an open rail and coarse toe stones retain the two bankside silhouettes. F · Switching distance.",
+      "studio_inspection": {
+        "closed_positive_shells": 40,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "4b2c21c4055c0864a62c814afef0a7689e9ca4b4c2004d86b3a2dbca80fb113a"
+      }
     },
     {
       "file": "models/removable_debris_screen.glb",
-      "bytes": 59880,
-      "sha256": "b3593e13421a76533d0b2f2d6dfb66fe276fb227e67c767a496b1760b396ca2d",
+      "bytes": 32148,
+      "sha256": "f281b12922120cb85ab89dad9e5f945a642e1e17a459b531bf81fac4bb4956db",
       "meshes": 1,
-      "triangles": 768,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.18,
-        "depth": 0.18035,
-        "height": 1.20705
+        "width": 1.1809691786766052,
+        "height": 1.2066335616109427,
+        "depth": 0.18034601211547852
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 14,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Existing channel width is measured project geometry. R · Open timber grille with a raised handle and a vertical lift. F · Rack pitch, section and siting."
+      "role": "E · Existing channel width is measured project geometry. R · Open timber grille with a raised handle and a vertical lift. F · Rack pitch, section and siting.",
+      "studio_inspection": {
+        "closed_positive_shells": 14,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "b3593e13421a76533d0b2f2d6dfb66fe276fb227e67c767a496b1760b396ca2d"
+      }
     },
     {
       "file": "models/tailwater_scour_toe.glb",
-      "bytes": 287212,
-      "sha256": "18cc85af993808d1009bf31a610401c7e97bf7186d777571377bc043980c4fce",
+      "bytes": 40548,
+      "sha256": "801ccf7d457edac5b5637e7343935189623136770157ee7e652c70e38e169292",
       "meshes": 1,
-      "triangles": 2850,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.20354,
-        "depth": 5.47599,
-        "height": 1.2646
+        "width": 1.203538417816162,
+        "height": 1.2645951509475708,
+        "depth": 5.475985050201416
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 68,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Regional use of stone in waterworks. R · Graded stones and pegged lengths of timber along the receiving bank. F · Local bedding and wear."
+      "role": "E · Regional use of stone in waterworks. R · Graded stones and pegged lengths of timber along the receiving bank. F · Local bedding and wear.",
+      "studio_inspection": {
+        "closed_positive_shells": 68,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "18cc85af993808d1009bf31a610401c7e97bf7186d777571377bc043980c4fce"
+      }
     }
   ],
   "kit_unique_materials": 1,

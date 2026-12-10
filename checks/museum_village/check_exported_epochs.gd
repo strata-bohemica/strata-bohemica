@@ -1,6 +1,7 @@
 extends SceneTree
 ## Run against --main-pack in an empty directory, so absent files cannot fall
 ## back to the editor project. Exercise the normal museum and its selector.
+const Catalogue = preload("res://museum/assets/catalogue.gd")
 var failed := false
 
 func check(ok: bool, message: String) -> void:
@@ -27,6 +28,18 @@ func _visit() -> void:
 	check(ids.size() == 15, "expected 15 selectable epochs")
 	ids.erase(initial)
 	ids.append(initial)
+	# A missing or corrupt optional file leaves the same exhibit preview and caption usable.
+	var detail_root := OS.get_environment("MUSEUM_DETAIL_ROOT")
+	OS.set_environment("MUSEUM_DETAIL_ROOT", detail_root.path_join("missing"))
+	app.open_artefact(0)
+	await process_frame
+	var offline = app.object_stage.model
+	var original_mesh = offline.mesh
+	check(original_mesh != null and not offline.detailed, "missing download removed the preview")
+	offline._install(PackedByteArray([0]))
+	check(offline.mesh == original_mesh and not offline.detailed, "invalid bytes replaced the preview")
+	app.close_detail()
+	OS.set_environment("MUSEUM_DETAIL_ROOT", detail_root)
 	var seen_kits := {}
 	for language in ["en", "cs"]:
 		if app.lang != language:
@@ -37,9 +50,11 @@ func _visit() -> void:
 		for index in app.observer.collection.size():
 			app.open_help()
 			app.observer.collection_menu.get_popup().id_pressed.emit(index)
+			await process_frame
 			var record: Dictionary = app.observer.collection[index]
 			check(app.object_viewer.visible and app.object_stage.model != null, "unavailable object " + str(record.model))
-			check(app.object_stage.model_ref == record.model, "wrong object")
+			check(not ResourceLoader.exists(Catalogue.path(record.model)), "inspection GLB included in startup pack")
+			check(app.object_stage.model_ref == record.model and app.object_stage.model.detailed, "missing detail download: " + str(record.model))
 			check(app.object_viewer.current.caption == record.caption[language], "missing collection label")
 			app.detail_go("side")
 			check(app.detail_state.view == "side", "collection side view unavailable")
@@ -67,11 +82,15 @@ func _visit() -> void:
 					continue
 				seen_kits[kit_name] = true
 				app.village.assemblies.update_camera(group.anchor.global_position)
+				await process_frame
+				for part in group.levels.near.get_children():
+					check(not ResourceLoader.exists(Catalogue.path(part.ref)), "kit GLB included in startup pack: " + str(part.ref))
+					check(part.detailed, "missing detail: " + str(part.ref))
 				check(group.active == "near", "missing close placement " + kit_name)
 				check(group.levels.near.get_child_count() == group.record.near.size(), "incomplete close placement " + kit_name)
 				if not group.record.far.is_empty():
 					app.village.assemblies.update_camera(group.anchor.global_position + Vector3(200,0,0))
-					check(group.active == "far" and not group.levels.near.visible, "overlapping distance meshes " + kit_name)
+					check(group.active == "far" and not group.levels.has("near"), "overlapping distance meshes " + kit_name)
 			var house: Dictionary = app.world.village.houses[0]
 			app.select(int(house.id))
 			app._refresh(0)

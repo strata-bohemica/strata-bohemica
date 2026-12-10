@@ -398,6 +398,7 @@ func open_artefact(index: int) -> void:
 	var low: Array = record.min
 	collection_detail = {"model": record.model, "title": record.title, "views": views, "notes": [],
 		"sources": [record.source], "center": Vector3(low[0]+bounds[0]/2,low[1]+bounds[1]/2,low[2]+bounds[2]/2)}
+	village.assemblies.update_camera(camera.global_position, false)
 	open_detail()
 
 func open_detail() -> void:
@@ -407,7 +408,7 @@ func open_detail() -> void:
 	if observer != null:
 		observer.close_popover()
 	detail_state = ObjectView.open(detail)
-	object_stage.show_model(str(detail.model))
+	object_stage.show_model(str(detail.model), not collection_detail.is_empty())
 	card_panel.visible = false                  # the viewer takes its place; Back brings the card back
 	_show_detail()
 	apply_layout(get_viewport().get_visible_rect().size)
@@ -417,6 +418,8 @@ func detail_go(id: String) -> void:
 	_show_detail()
 
 func close_detail() -> void:
+	if not collection_detail.is_empty():
+		object_stage.clear_model()
 	collection_detail = {}
 	detail_state = ObjectView.close(detail_state)
 	object_viewer.hide_viewer()
@@ -606,7 +609,7 @@ func _refresh(delta: float) -> void:
 	cam_dist = lerpf(cam_dist, dist_goal, kz)
 	camera.position = CameraRig.position(cam_target, orbit_yaw, orbit_pitch, cam_dist, village.terrain)     # never under the ground
 	camera.look_at(cam_target)
-	village.assemblies.update_camera(camera.position)
+	village.assemblies.update_camera(camera.global_position, collection_detail.is_empty())
 	night_sky.global_position = camera.global_position
 	night_sky.apply(1.0 - daylight)
 	weather.season = season_value

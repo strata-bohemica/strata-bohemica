@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/fan_toe.glb",
-      "bytes": 404300,
-      "sha256": "3830ae9447a5137a88fd32c4f22a2932b122a96d2564321419013b562ef5e9e4",
+      "bytes": 42836,
+      "sha256": "8e774184d7dab9dca8414c7b38551c661f82d0da5fe4a72d21e91e78df9eb621",
       "meshes": 1,
-      "triangles": 4024,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 12.0,
-        "depth": 7.0,
-        "height": 2.04512
+        "width": 12,
+        "height": 1.852000117301941,
+        "depth": 7.0
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 120,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: shallower, wider sediment apron and scattered stones at the outlet. F: extent and placement."
+      "role": "R: shallower, wider sediment apron and scattered stones at the outlet. F: extent and placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 120,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "3830ae9447a5137a88fd32c4f22a2932b122a96d2564321419013b562ef5e9e4"
+      }
     },
     {
       "file": "models/gully_head.glb",
-      "bytes": 460104,
-      "sha256": "4bd9dbc1df1cde5b8148d24f56a0c1735d790f2262043d78f7edd02ae887f0eb",
+      "bytes": 42876,
+      "sha256": "aa385dcb8e4cf1754902ebebf71be1e14d02aa4205cae7f7c4998bc2d0db99d1",
       "meshes": 1,
-      "triangles": 4582,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 12.0,
-        "depth": 8.0,
-        "height": 3.02277
+        "width": 12,
+        "height": 2.7820003032684326,
+        "depth": 8
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 137,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: headwall fading to the intact slope. F: location and vegetation spacing."
+      "role": "R: headwall fading to the intact slope. F: location and vegetation spacing.",
+      "studio_inspection": {
+        "closed_positive_shells": 137,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "4bd9dbc1df1cde5b8148d24f56a0c1735d790f2262043d78f7edd02ae887f0eb"
+      }
     },
     {
       "file": "models/incised_middle.glb",
-      "bytes": 402732,
-      "sha256": "e45b71dec7cc12b9bf73f4a64b4a02da07f5dfa3a991533c919e4895e6b38073",
+      "bytes": 42420,
+      "sha256": "63b56a200d8566cb44b23393851e89b21f82c692eff202bab4e142987eb9cee4",
       "meshes": 1,
-      "triangles": 4024,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 12.0,
-        "depth": 7.0,
-        "height": 2.48412
+        "width": 12,
+        "height": 2.2915380001068115,
+        "depth": 7.0
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 120,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: wandering gravel bed below a broader turf hollow, cut material and secondary grassy slopes. F: profile and grade."
+      "role": "R: wandering gravel bed below a broader turf hollow, cut material and secondary grassy slopes. F: profile and grade.",
+      "studio_inspection": {
+        "closed_positive_shells": 120,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "e45b71dec7cc12b9bf73f4a64b4a02da07f5dfa3a991533c919e4895e6b38073"
+      }
     },
     {
       "file": "models/ravine_distant.glb",
-      "bytes": 53132,
-      "sha256": "e736048abde821dbc02de0a0d577e9e0511ea9f033db19f9aeca9c9203dd3dc0",
+      "bytes": 13524,
+      "sha256": "a1a8c42fca5c93829c0cdad496dc39ea968468fc3d9315b0c5640ca2f641cda9",
       "meshes": 1,
-      "triangles": 630,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 12.0,
-        "depth": 22.0,
-        "height": 2.782
+        "width": 12,
+        "height": 2.7820000648498535,
+        "depth": 22
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 1,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: full landform at lower sampling density. F: shared placement. E for all four is limited to the project terrain reference."
+      "role": "R: full landform at lower sampling density. F: shared placement. E for all four is limited to the project terrain reference.",
+      "studio_inspection": {
+        "closed_positive_shells": 1,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "e736048abde821dbc02de0a0d577e9e0511ea9f033db19f9aeca9c9203dd3dc0"
+      }
     }
   ],
   "kit_unique_materials": 1,

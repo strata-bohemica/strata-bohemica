@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/canopy_gap_distant.glb",
-      "bytes": 222408,
-      "sha256": "aee045dd6c3c14d82ae97d1390e88af7fe8cc2231958521c61880dc8a357cb27",
+      "bytes": 13000,
+      "sha256": "f6b12e5f9a5c8d5656196639b8314aa252135d7e02fad1b8b1b666b410a3c544",
       "meshes": 1,
-      "triangles": 2226,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 8.89901,
-        "depth": 4.88896,
-        "height": 7.14375
+        "width": 8.781607627868652,
+        "height": 7.101601429283619,
+        "depth": 4.778641700744629
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 75,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R/F · Combined replacement retaining split crown, mid-height leaves and low log. Use at the separate assembly origin in scene_fit.json."
+      "role": "R/F · Combined replacement retaining split crown, mid-height leaves and low log. Use at the separate assembly origin in scene_fit.json.",
+      "studio_inspection": {
+        "closed_positive_shells": 75,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "aee045dd6c3c14d82ae97d1390e88af7fe8cc2231958521c61880dc8a357cb27"
+      }
     },
     {
       "file": "models/rotting_nurse_log.glb",
-      "bytes": 222612,
-      "sha256": "5d633c73db4d6b0f1413195ab94caecc67a09f4a177f79c003627848a0c1d83b",
+      "bytes": 40780,
+      "sha256": "1b08474f8fcfa9b2520c20e7a4a58425490511b96b959f4fab27f456a90e141d",
       "meshes": 1,
-      "triangles": 2140,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 6.45524,
-        "depth": 1.58555,
-        "height": 0.8548
+        "width": 6.389191627502441,
+        "height": 0.8503393549472094,
+        "depth": 1.6026220917701721
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 56,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · Receding bark scales, projecting deadwood, moss and shelves on a tapered low log. F · decay stage and alignment."
+      "role": "R · Receding bark scales, projecting deadwood, moss and shelves on a tapered low log. F · decay stage and alignment.",
+      "studio_inspection": {
+        "closed_positive_shells": 56,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "5d633c73db4d6b0f1413195ab94caecc67a09f4a177f79c003627848a0c1d83b"
+      }
     },
     {
       "file": "models/sapling_island.glb",
-      "bytes": 593136,
-      "sha256": "096cb0032981cca2c7b30f198535c719b99e38e272f560a9b9a641d8facf8934",
+      "bytes": 41632,
+      "sha256": "4264cf2f2eb2522c7e0b3d6204e280b29b50036f5da933ecd0c46c4f1914eafc",
       "meshes": 1,
-      "triangles": 6300,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 4.65449,
-        "depth": 3.84573,
-        "height": 3.64303
+        "width": 4.269704103469849,
+        "height": 2.9750484824180603,
+        "depth": 3.552762269973755
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 290,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · Five unequal young stems, leaf masses and grass at the foot. F · cohort density and ages."
+      "role": "R · Five unequal young stems, leaf masses and grass at the foot. F · cohort density and ages.",
+      "studio_inspection": {
+        "closed_positive_shells": 290,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "096cb0032981cca2c7b30f198535c719b99e38e272f560a9b9a641d8facf8934"
+      }
     },
     {
       "file": "models/split_standing_snag.glb",
-      "bytes": 67792,
-      "sha256": "d1ead840d6693c4fe9651842cca2799521bdfcb23df893486a1a1ac81dd51123",
+      "bytes": 40352,
+      "sha256": "4d224286a5b453e72a0da09c1a0b08a87619e914909721a84024e1eb9ef3bb9a",
       "meshes": 1,
-      "triangles": 668,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 2.54916,
-        "depth": 2.53418,
-        "height": 7.14781
+        "width": 2.5499444007873535,
+        "height": 7.151035187765956,
+        "depth": 2.528557538986206
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 14,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R · Torn bole with a returning inner rim, exposed pale wood and three branch stubs. F · fall and location."
+      "role": "R · Torn bole with a returning inner rim, exposed pale wood and three branch stubs. F · fall and location.",
+      "studio_inspection": {
+        "closed_positive_shells": 14,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d1ead840d6693c4fe9651842cca2799521bdfcb23df893486a1a1ac81dd51123"
+      }
     }
   ],
   "kit_unique_materials": 1,

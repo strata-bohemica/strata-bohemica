@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/fibre_waste_mat.glb",
-      "bytes": 220152,
-      "sha256": "ff8a5414dcfb5f4c273fc9e10ea1567924c0327640d0025ffedd7d14a9197788",
+      "bytes": 44524,
+      "sha256": "f1ee9856afa84c06c221d8de6d2ed8468246f3d94877e406d7194edf30f940c8",
       "meshes": 1,
-      "triangles": 2024,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.65985,
-        "depth": 0.62832,
-        "height": 0.03631
+        "width": 0.566646084189415,
+        "height": 0.03620225517079234,
+        "depth": 0.46175000071525574
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 44,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R loose trimmings under the worker. F distribution and colour."
+      "role": "R loose trimmings under the worker. F distribution and colour.",
+      "studio_inspection": {
+        "closed_positive_shells": 44,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "ff8a5414dcfb5f4c273fc9e10ea1567924c0327640d0025ffedd7d14a9197788"
+      }
     },
     {
       "file": "models/paired_cord_bobbins.glb",
-      "bytes": 382296,
-      "sha256": "b7da674d559a2f6214d5acfcf12a906d615580d899d3c2b8739a6ddc81e0b9c9",
+      "bytes": 37688,
+      "sha256": "43103423a61383a271c66c37e6bb0bf29f5e381d72ba544d1309f1263025be93",
       "meshes": 1,
-      "triangles": 3696,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.70585,
-        "depth": 0.62724,
-        "height": 0.52656
+        "width": 0.7051486968994141,
+        "height": 0.5214128196239471,
+        "depth": 0.625965416431427
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 18,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R two loose wound supplies and feeding strands, with no manufactured spool form. F spread and winding state."
+      "role": "R two loose wound supplies and feeding strands, with no manufactured spool form. F spread and winding state.",
+      "studio_inspection": {
+        "closed_positive_shells": 18,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "b7da674d559a2f6214d5acfcf12a906d615580d899d3c2b8739a6ddc81e0b9c9"
+      }
     },
     {
       "file": "models/twist_anchor.glb",
-      "bytes": 331220,
-      "sha256": "4a0e780f3701f8fe0fe31f8e0446ec109d1d51854bde01311facb8bf13299db7",
+      "bytes": 41472,
+      "sha256": "a80e01af9f5e4f048d3e44d1c1fccbcbc9ce2854e48ae55ac930b4e05968ea38",
       "meshes": 1,
-      "triangles": 2962,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.48482,
-        "depth": 0.36048,
-        "height": 0.64219
+        "width": 1.4844064712524414,
+        "height": 0.6421850323677063,
+        "depth": 0.36136767268180847
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 7,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E context only, cord impressions on CW pottery as reported by K1. R forked peg, tie, gauge and two-ply twist. F location and length."
+      "role": "E context only, cord impressions on CW pottery as reported by K1. R forked peg, tie, gauge and two-ply twist. F location and length.",
+      "studio_inspection": {
+        "closed_positive_shells": 7,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "4a0e780f3701f8fe0fe31f8e0446ec109d1d51854bde01311facb8bf13299db7"
+      }
     }
   ],
   "kit_unique_materials": 1,

@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/sorted_skein_rail.glb",
-      "bytes": 719760,
-      "sha256": "14b2650cef7e410281fd6958482ff513d2c07708f181cfa9cf3caa7a2dff4757",
+      "bytes": 31468,
+      "sha256": "70d3e1786e4c7761fccbb2dbe91e611bcaf4f93d584648e285042c3c0708c189",
       "meshes": 1,
-      "triangles": 6420,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.945,
-        "depth": 0.36031,
-        "height": 0.8341
+        "width": 0.9449999928474426,
+        "height": 0.8340954184532166,
+        "depth": 0.36031150817871094
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 33,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E household weaving and spun fibre. R removable skeins on a low stick rail, yarn thickness and ties. F grouping by stage."
+      "role": "E household weaving and spun fibre. R removable skeins on a low stick rail, yarn thickness and ties. F grouping by stage.",
+      "studio_inspection": {
+        "closed_positive_shells": 33,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "14b2650cef7e410281fd6958482ff513d2c07708f181cfa9cf3caa7a2dff4757"
+      }
     },
     {
       "file": "models/spindle_rest.glb",
-      "bytes": 200948,
-      "sha256": "dc087b91248410afa3bca73b9521d446c365d4a68c5666c754dbd72b45b983b1",
+      "bytes": 43564,
+      "sha256": "0adfea22d2e23027c46d867a9b959a28a7e4a2595940345917b8720292376c0f",
       "meshes": 1,
-      "triangles": 1830,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.55471,
-        "depth": 0.31895,
-        "height": 0.04089
+        "width": 0.4995534271001816,
+        "height": 0.0408882237970829,
+        "depth": 0.3189525008201599
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 57,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E regional spindle whorls and textile work. R folded cloth supporting two working spindles. F bench placement. Substitution for the proposed winding cross."
+      "role": "E regional spindle whorls and textile work. R folded cloth supporting two working spindles. F bench placement. Substitution for the proposed winding cross.",
+      "studio_inspection": {
+        "closed_positive_shells": 57,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "dc087b91248410afa3bca73b9521d446c365d4a68c5666c754dbd72b45b983b1"
+      }
     },
     {
       "file": "models/weighted_warp_bundle.glb",
-      "bytes": 401552,
-      "sha256": "d465e02422d8bf916022d80f159f1adbbfc28b5f4f4081fe097dd01030588ee2",
+      "bytes": 43240,
+      "sha256": "76f4c459c85562a6f06c5f6996176b1bb9c6336b5bc394d75be9191ddc433a77",
       "meshes": 1,
-      "triangles": 3544,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.39028,
-        "depth": 0.1386,
-        "height": 0.1312
+        "width": 0.34642353653907776,
+        "height": 0.1280000009573996,
+        "depth": 0.1372278332710266
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 16,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E general pyramidal clay weights with a horizontal hole. R spare bundle tied through a new generic weight, folded strands and colour. F store arrangement."
+      "role": "E general pyramidal clay weights with a horizontal hole. R spare bundle tied through a new generic weight, folded strands and colour. F store arrangement.",
+      "studio_inspection": {
+        "closed_positive_shells": 16,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d465e02422d8bf916022d80f159f1adbbfc28b5f4f4081fe097dd01030588ee2"
+      }
     }
   ],
   "kit_unique_materials": 1,

@@ -21,18 +21,19 @@
   "models": [
     {
       "file": "models/sickle.glb",
-      "triangles": 27520,
+      "triangles": 2200,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.17000000178813934,
-        "height": 0.005090559367090464,
-        "depth": 0.1106770858168602
+        "width": 0.1700170561671257,
+        "height": 0.005072428844869137,
+        "depth": 0.1106891892850399
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 661696
+      "bytes": 55840,
+      "studio_glb_sha256": "5c56868c0805a2b0408227be48bc6973949666a4b709600d9d692cd959caf403"
     }
   ],
   "kit_unique_materials": 1,

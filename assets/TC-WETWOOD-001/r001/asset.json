@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/grove_floor_distant.glb",
-      "bytes": 175420,
-      "sha256": "9f4eb46fb10b1b7cf676a20b174ad323f397438cc9201f323a362fa1bcc94e1a",
+      "bytes": 10968,
+      "sha256": "2fd8f659a16858f1526c2f7ecc3d7565739573681e4968fd5d8c7e492ad6d4ec",
       "meshes": 1,
-      "triangles": 1702,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 7.24962,
-        "depth": 4.52039,
-        "height": 1.28071
+        "width": 7.249622344970703,
+        "height": 0.7742890119552612,
+        "depth": 4.429072141647339
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 37,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R/F · Combined simplified crown, root and drift silhouette for distant use."
+      "role": "R/F · Combined simplified crown, root and drift silhouette for distant use.",
+      "studio_inspection": {
+        "closed_positive_shells": 37,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "9f4eb46fb10b1b7cf676a20b174ad323f397438cc9201f323a362fa1bcc94e1a"
+      }
     },
     {
       "file": "models/multi_stem_base.glb",
-      "bytes": 124444,
-      "sha256": "79a0c9c222ea0f11b94765f61af3b369e350af5384ae44c00a558bd645d94d63",
+      "bytes": 42360,
+      "sha256": "5ae61b2b11b47bb78e09b4d61105fbde4fc20d2a063f1bf73fbd443ade53e2b1",
       "meshes": 1,
-      "triangles": 1170,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 4.27123,
-        "depth": 4.1568,
-        "height": 1.35032
+        "width": 3.218632221221924,
+        "height": 1.073007345199585,
+        "depth": 3.0188475847244263
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 18,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Three stem positions from the project fixture. R · Tapered collars with spreading root toes. F · Root directions and inundation height."
+      "role": "E · Three stem positions from the project fixture. R · Tapered collars with spreading root toes. F · Root directions and inundation height.",
+      "studio_inspection": {
+        "closed_positive_shells": 18,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "79a0c9c222ea0f11b94765f61af3b369e350af5384ae44c00a558bd645d94d63"
+      }
     },
     {
       "file": "models/raised_root_island.glb",
-      "bytes": 497032,
-      "sha256": "345a85bef1cd0699d8a1f4fbcc922828bc12586003c0f19b0743b6131325bb70",
+      "bytes": 32620,
+      "sha256": "420c037dc4d6baac8f6a72e5193adc303baf0b832cdadc100d0b370a60649c5c",
       "meshes": 1,
-      "triangles": 5264,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 7.28416,
-        "depth": 4.46371,
-        "height": 1.05751
+        "width": 7.286033391952515,
+        "height": 0.7738950848579407,
+        "depth": 4.481817722320557
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 226,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Floodplain context. R · Dry turf crown, damp skirt and sedge tufts. F · Footprint, relief and spacing."
+      "role": "E · Floodplain context. R · Dry turf crown, damp skirt and sedge tufts. F · Footprint, relief and spacing.",
+      "studio_inspection": {
+        "closed_positive_shells": 226,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "345a85bef1cd0699d8a1f4fbcc922828bc12586003c0f19b0743b6131325bb70"
+      }
     },
     {
       "file": "models/waterline_litter.glb",
-      "bytes": 424960,
-      "sha256": "127755990fef10682b8327efaac392afc005debb2f92ae3f641ee9e9078bbff5",
+      "bytes": 44216,
+      "sha256": "d4da4c8a2e520e5f5d5131a75ff42cba12e4471d83712694d8dad911bf766955",
       "meshes": 1,
-      "triangles": 3926,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 4.76643,
-        "depth": 4.49823,
-        "height": 0.28598
+        "width": 4.586242914199829,
+        "height": 0.2751503884792328,
+        "depth": 4.454471826553345
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 141,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Floodable meadow in the terrain plan. R · A discontinuous strand of trapped twigs and broad leaves. F · Deposition event and drift direction."
+      "role": "E · Floodable meadow in the terrain plan. R · A discontinuous strand of trapped twigs and broad leaves. F · Deposition event and drift direction.",
+      "studio_inspection": {
+        "closed_positive_shells": 141,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "127755990fef10682b8327efaac392afc005debb2f92ae3f641ee9e9078bbff5"
+      }
     }
   ],
   "kit_unique_materials": 1,

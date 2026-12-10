@@ -22,18 +22,19 @@
   "models": [
     {
       "file": "models/flared-axe.glb",
-      "triangles": 44636,
+      "triangles": 2200,
       "materials": 1,
       "textures": [],
       "export_bounds_m": {
-        "width": 0.09299999475479126,
-        "height": 0.009167719632387161,
-        "depth": 0.03399999998509884
+        "width": 0.09308044239878654,
+        "height": 0.00908912126760697,
+        "depth": 0.033907126635313034
       },
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "bytes": 1072572
+      "bytes": 54112,
+      "studio_glb_sha256": "694ee79da91d31d34cb7f25d1ed6dea2eeda73040dcb7a750b91c0cfb593568f"
     }
   ],
   "kit_unique_materials": 1,

@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/packing_stone_heap.glb",
-      "bytes": 138688,
-      "sha256": "f6dc11e704eff33b468cafcfd1de856f6aa0145d9129765f29d1c75c39297df9",
+      "bytes": 41412,
+      "sha256": "df1aa2e77c8de0e7990e0c5bf08e15ae4e9f47da79908062f948ae7e5225a332",
       "meshes": 1,
-      "triangles": 1292,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.09636,
-        "depth": 1.01765,
-        "height": 0.30067
+        "width": 1.0558478832244873,
+        "height": 0.30067020654678345,
+        "depth": 0.9910148978233337
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 34,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Stone-and-timber fortification comparator in HILL-RAMPART provenance. R · Hand-sized packing stones. F · Heap and intended repair use."
+      "role": "E · Stone-and-timber fortification comparator in HILL-RAMPART provenance. R · Hand-sized packing stones. F · Heap and intended repair use.",
+      "studio_inspection": {
+        "closed_positive_shells": 34,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "f6dc11e704eff33b468cafcfd1de856f6aa0145d9129765f29d1c75c39297df9"
+      }
     },
     {
       "file": "models/replacement_post_staging.glb",
-      "bytes": 42836,
-      "sha256": "d2583072e52c61b94db42cb5e3ca7fce26b2ffffb2a62bc226435e50a8afdb21",
+      "bytes": 30544,
+      "sha256": "45b7797257bed49699f2fc389635092288f3f6251cd5ee012c2c9c21a0a0120f",
       "meshes": 1,
-      "triangles": 556,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.94007,
-        "depth": 2.05428,
-        "height": 2.4286
+        "width": 0.9397969245910645,
+        "height": 2.427001476287842,
+        "depth": 2.0517945289611816
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 5,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Regional fortification and timber-post comparator. R · Plain shaft, socket and braced staging. F · Replacement episode, dimensions and tilt."
+      "role": "E · Regional fortification and timber-post comparator. R · Plain shaft, socket and braced staging. F · Replacement episode, dimensions and tilt.",
+      "studio_inspection": {
+        "closed_positive_shells": 5,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "d2583072e52c61b94db42cb5e3ca7fce26b2ffffb2a62bc226435e50a8afdb21"
+      }
     },
     {
       "file": "models/rope_haul_layout.glb",
-      "bytes": 243752,
-      "sha256": "8ea443a02545feb33b85f8e41b9964f272d79288afb0976f9c945806a9bdc66a",
+      "bytes": 42660,
+      "sha256": "7b86ab9a352771149d4946bf790328f5b5dc6cc38246079eb6e660f4b06c2c82",
       "meshes": 1,
-      "triangles": 2172,
+      "triangles": 379,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 3.48675,
-        "depth": 1.38477,
-        "height": 2.06264
+        "width": 3.4867453575134277,
+        "height": 2.062638998031616,
+        "depth": 1.3847665786743164
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 3,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · No excavated sling or knot identified in the period plan. R · Fibre turns around the staged timber and two trailing leads. F · Length and position."
+      "role": "E · No excavated sling or knot identified in the period plan. R · Fibre turns around the staged timber and two trailing leads. F · Length and position.",
+      "studio_inspection": {
+        "closed_positive_shells": 3,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "8ea443a02545feb33b85f8e41b9964f272d79288afb0976f9c945806a9bdc66a"
+      }
     }
   ],
   "kit_unique_materials": 1,

@@ -59,7 +59,7 @@
       "alpha_modes": [
         "OPAQUE"
       ],
-      "sha256": "80a6e0a034f549f63cd6ade43f741f48a9854dc9317849ff127ea37f57b47583",
+      "sha256": "6add967688e59c7e1e2278a82c664da8ad13fa91a641a11a3dcb0aea5c757e7c",
       "ware": "hand-built coarse",
       "measured_R": {
         "height": 0.10326,
@@ -69,7 +69,8 @@
         "radius_spread_percent_max": 6.052,
         "capacity_to_rim_litres": 1.38,
         "rim_wall_min_mm": 8.23
-      }
+      },
+      "studio_glb_sha256": "80a6e0a034f549f63cd6ade43f741f48a9854dc9317849ff127ea37f57b47583"
     },
     {
       "file": "models/pot_barrel.glb",
@@ -368,7 +369,7 @@
       "alpha_modes": [
         "OPAQUE"
       ],
-      "sha256": "50fc795cab9905efa0caa0df84495a438379ff289ce0e75e54dd864d265d7e42",
+      "sha256": "1944cf5cec297242d345dd2c60aee389ccbee0741b83b7846ab499037b5d2b10",
       "ware": "hand-built smoothed",
       "measured_R": {
         "height": 0.10242,
@@ -378,7 +379,8 @@
         "radius_spread_percent_max": 3.089,
         "capacity_to_rim_litres": 0.35,
         "rim_wall_min_mm": 6.51
-      }
+      },
+      "studio_glb_sha256": "50fc795cab9905efa0caa0df84495a438379ff289ce0e75e54dd864d265d7e42"
     },
     {
       "file": "models/bowl_thuringian_wheel.glb",

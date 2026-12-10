@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/caught_twigs.glb",
-      "bytes": 151680,
-      "sha256": "bc41ebb12803e28071a7c2a8f16395e5d033d5e44158cec9564d5791f2dab9d3",
+      "bytes": 43412,
+      "sha256": "b95751994f5335f336710c58dd94d114a5c508787d70dcd0533c8011c3354b22",
       "meshes": 1,
-      "triangles": 1438,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 3.21279,
-        "depth": 2.35096,
-        "height": 0.62839
+        "width": 2.77506685256958,
+        "height": 0.5716342926025391,
+        "depth": 1.9678094387054443
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 38,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: crosswise limbs bridge the upstream crotch. F: exact snag and density."
+      "role": "R: crosswise limbs bridge the upstream crotch. F: exact snag and density.",
+      "studio_inspection": {
+        "closed_positive_shells": 38,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "bc41ebb12803e28071a7c2a8f16395e5d033d5e44158cec9564d5791f2dab9d3"
+      }
     },
     {
       "file": "models/logjam_distant.glb",
-      "bytes": 89268,
-      "sha256": "0f937150d376d6ce5fcb8d2d41e76604092c1b4d4abab27fc7e1f90329391599",
+      "bytes": 13932,
+      "sha256": "bfedaf376849f0b5fe551cb540cbe914ef7c7a33140ee1434b03d8e9a769bfdf",
       "meshes": 1,
-      "triangles": 846,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 2.91994,
-        "depth": 5.59461,
-        "height": 1.43406
+        "width": 2.407686412334442,
+        "height": 1.3677556980401278,
+        "depth": 5.525503635406494
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 23,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: simplified fork, lodged sticks and compact wrack patches. F: same fictional flood event."
+      "role": "R: simplified fork, lodged sticks and compact wrack patches. F: same fictional flood event.",
+      "studio_inspection": {
+        "closed_positive_shells": 23,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "0f937150d376d6ce5fcb8d2d41e76604092c1b4d4abab27fc7e1f90329391599"
+      }
     },
     {
       "file": "models/slackwater_wrack.glb",
-      "bytes": 222900,
-      "sha256": "917005a43eb283bb8b3a458de084050425f18dd5e99db9d20078082753676c9e",
+      "bytes": 38976,
+      "sha256": "3305a5847c61073aae7107a8f26a4446d549c2705cc00810c449c318fde0d8f9",
       "meshes": 1,
-      "triangles": 2080,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 1.39323,
-        "depth": 3.05489,
-        "height": 0.15329
+        "width": 1.3666889071464539,
+        "height": 0.12237016949802637,
+        "depth": 2.869296431541443
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 80,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R: leaves and reed fragments concentrated on the sheltered, bankward side. F: waterline and placement."
+      "role": "R: leaves and reed fragments concentrated on the sheltered, bankward side. F: waterline and placement.",
+      "studio_inspection": {
+        "closed_positive_shells": 80,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "917005a43eb283bb8b3a458de084050425f18dd5e99db9d20078082753676c9e"
+      }
     },
     {
       "file": "models/wedged_fork.glb",

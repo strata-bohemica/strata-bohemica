@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/bundle_saddle_pad.glb",
-      "bytes": 138976,
-      "sha256": "e6ed4ce9ee16f1c4d1d9de90a877e0db83cbbfa5cca58eb31961032bac18e9f5",
+      "bytes": 41048,
+      "sha256": "26f5a5f9eb1aeb2fb4c6e0de7c767e558ce966b8b065a42d6429d09602e36b0d",
       "meshes": 1,
-      "triangles": 1364,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.68644,
-        "depth": 0.78114,
-        "height": 0.114
+        "width": 0.6728803813457489,
+        "height": 0.10899999737739563,
+        "depth": 0.7655846476554871
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 7,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · forms of pottery in the load only. R · folded textile saddle pad, construction and dimensions. F · packed state and position. Animal fit is unverified."
+      "role": "E · forms of pottery in the load only. R · folded textile saddle pad, construction and dimensions. F · packed state and position. Animal fit is unverified.",
+      "studio_inspection": {
+        "closed_positive_shells": 7,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "e6ed4ce9ee16f1c4d1d9de90a877e0db83cbbfa5cca58eb31961032bac18e9f5"
+      }
     },
     {
       "file": "models/nested_vessel_padding.glb",
-      "bytes": 185320,
-      "sha256": "c06288f65c3544dff6903f2b731b20d91e1fdf21e0dcff520b6aef8e9236720d",
+      "bytes": 43656,
+      "sha256": "ec3e11c20e6f8809531e5afda22d0a8e804f2bbb77b86a5d68d31242e594b182",
       "meshes": 1,
-      "triangles": 1712,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.16795,
-        "depth": 0.16854,
-        "height": 0.10177
+        "width": 0.16388317942619324,
+        "height": 0.10177001357078552,
+        "depth": 0.16005665063858032
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 15,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · regional beakers and coarse inturned bowls (MIG-S1 pp. 180–181). R · foot cushion and bent fibre separator. F · this pair packed together."
+      "role": "E · regional beakers and coarse inturned bowls (MIG-S1 pp. 180–181). R · foot cushion and bent fibre separator. F · this pair packed together.",
+      "studio_inspection": {
+        "closed_positive_shells": 15,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "c06288f65c3544dff6903f2b731b20d91e1fdf21e0dcff520b6aef8e9236720d"
+      }
     },
     {
       "file": "models/partly_unlashed_load.glb",
-      "bytes": 195096,
-      "sha256": "47109f83ed018046dd6c5ed8f4440f323fb1740a57af4943f9d792fc24355016",
+      "bytes": 38320,
+      "sha256": "04d05387608167fb6a518d3ae3d1d04edd67574e5f11a8d9034a6cc4490db8cb",
       "meshes": 1,
-      "triangles": 2100,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.68766,
-        "depth": 0.84087,
-        "height": 0.21669
+        "width": 0.6876633763313293,
+        "height": 0.21668650209903717,
+        "depth": 0.840836375951767
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 37,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · vessel goods in this stage. R · folded load with a fixed belt and second strap trailing from a stitched attachment. F · exact unloading moment and arrangement."
+      "role": "E · vessel goods in this stage. R · folded load with a fixed belt and second strap trailing from a stitched attachment. F · exact unloading moment and arrangement.",
+      "studio_inspection": {
+        "closed_positive_shells": 37,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "47109f83ed018046dd6c5ed8f4440f323fb1740a57af4943f9d792fc24355016"
+      }
     }
   ],
   "kit_unique_materials": 1,

@@ -54,10 +54,10 @@
     },
     {
       "file": "models/raked_ash_fan.glb",
-      "bytes": 589732,
-      "sha256": "39ecac48559c15634fad8faf47bb81ad4b9f3e3da1f4f688abf6f8310f72f890",
+      "bytes": 43208,
+      "sha256": "8d6349c1627a369f62f12da47d11af07ccd7239d189483eccf9a7ea1c6b2f03e",
       "meshes": 1,
-      "triangles": 6026,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +71,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.5291,
-        "depth": 0.57561,
-        "height": 0.02492
+        "width": 0.45128393173217773,
+        "height": 0.024917589500546455,
+        "depth": 0.55953049659729
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 166,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · charcoal swept out in front of ovens (SLAV-S1 p. 424). R · fluted grey ash and charcoal mixture, fan depth and sweep marks. F · location and episode."
+      "role": "E · charcoal swept out in front of ovens (SLAV-S1 p. 424). R · fluted grey ash and charcoal mixture, fan depth and sweep marks. F · location and episode.",
+      "studio_inspection": {
+        "closed_positive_shells": 166,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "39ecac48559c15634fad8faf47bb81ad4b9f3e3da1f4f688abf6f8310f72f890"
+      }
     },
     {
       "file": "models/repair_clay_stack.glb",
-      "bytes": 143116,
-      "sha256": "760d6f5843e06289f9405973efc7863f3e2ff228e82dc92bbe96339cca7a4d92",
+      "bytes": 42636,
+      "sha256": "aca04e1a2cf7c96931ec1fca99d85efa71f9e3583b0b3db426a8870d1120d9cf",
       "meshes": 1,
-      "triangles": 1322,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +108,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.45646,
-        "depth": 0.42149,
-        "height": 0.1731
+        "width": 0.4366409182548523,
+        "height": 0.17309802770614624,
+        "depth": 0.41687019169330597
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 14,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · clay oven and comparative repair loaves. R · stacked hand-sized portions of unfired clay, flattened tops and loose crumbs. F · amount and place."
+      "role": "E · clay oven and comparative repair loaves. R · stacked hand-sized portions of unfired clay, flattened tops and loose crumbs. F · amount and place.",
+      "studio_inspection": {
+        "closed_positive_shells": 14,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "760d6f5843e06289f9405973efc7863f3e2ff228e82dc92bbe96339cca7a4d92"
+      }
     }
   ],
   "kit_unique_materials": 1,

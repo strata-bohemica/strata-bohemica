@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/half_raised_cask.glb",
-      "bytes": 179784,
-      "sha256": "6bc9deac5e0720c55fb87e27ffbcd2edaead6951132b5b4f949e4641caf611e5",
+      "bytes": 36728,
+      "sha256": "e806d8d859f8c90484f7d6e22e9fad95d11edb7f42dcb63fdd95d66361ea046a",
       "meshes": 1,
-      "triangles": 1878,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.73542,
-        "depth": 0.57264,
-        "height": 0.60447
+        "width": 0.7354199886322021,
+        "height": 0.6044670343399048,
+        "depth": 0.5715682804584503
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 16,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Barrel lid comparator only. R · Thirteen shaped staves stand within a raising hoop, one loose stave beside the opening. F · Joinery, raising order and shell dimensions."
+      "role": "E · Barrel lid comparator only. R · Thirteen shaped staves stand within a raising hoop, one loose stave beside the opening. F · Joinery, raising order and shell dimensions.",
+      "studio_inspection": {
+        "closed_positive_shells": 16,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "6bc9deac5e0720c55fb87e27ffbcd2edaead6951132b5b4f949e4641caf611e5"
+      }
     },
     {
       "file": "models/hoop_forming_block.glb",
-      "bytes": 78516,
-      "sha256": "cd705ae213f9503042a478abb0fdf05810413a7f1d07f52bfa257e413b079c4c",
+      "bytes": 30552,
+      "sha256": "dab786a71a115113b6bd237e6e099a794884ccb8a372d6c33fa11d8073a6087f",
       "meshes": 1,
-      "triangles": 960,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.86013,
-        "depth": 0.61638,
-        "height": 0.81601
+        "width": 0.8606389760971069,
+        "height": 0.8150081579806283,
+        "depth": 0.616772472858429
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 12,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · The finished project barrel carries hoops. R · A split wooden band bends round a plain disk on a peg bench. F · The former, leg arrangement and work height. No dated tool of this configuration has been identified."
+      "role": "E · The finished project barrel carries hoops. R · A split wooden band bends round a plain disk on a peg bench. F · The former, leg arrangement and work height. No dated tool of this configuration has been identified.",
+      "studio_inspection": {
+        "closed_positive_shells": 12,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "cd705ae213f9503042a478abb0fdf05810413a7f1d07f52bfa257e413b079c4c"
+      }
     },
     {
       "file": "models/stave_seasoning_stack.glb",
-      "bytes": 204000,
-      "sha256": "14d918d24c4d77bdf070c9250f1c1f04fb59d57adcd739dab440767151611c6a",
+      "bytes": 38468,
+      "sha256": "ca1a70e514f61d252036dfa8bc18d85f924df3857d4ab0ea627dacdb2e8fb91b",
       "meshes": 1,
-      "triangles": 2168,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,20 +111,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 0.63583,
-        "depth": 0.59,
-        "height": 0.408
+        "width": 0.6358307600021362,
+        "height": 0.40799999237060547,
+        "depth": 0.5900000035762787
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 26,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E · Town barrel-lid comparator establishes the vessel context. R · Tapered and hollowed staves on cross-bearers with separating slips. F · Stock size, species, drying arrangement and owner."
+      "role": "E · Town barrel-lid comparator establishes the vessel context. R · Tapered and hollowed staves on cross-bearers with separating slips. F · Stock size, species, drying arrangement and owner.",
+      "studio_inspection": {
+        "closed_positive_shells": 26,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "14d918d24c4d77bdf070c9250f1c1f04fb59d57adcd739dab440767151611c6a"
+      }
     }
   ],
   "kit_unique_materials": 1,

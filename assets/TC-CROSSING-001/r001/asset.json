@@ -20,10 +20,10 @@
   "models": [
     {
       "file": "models/abutment_distant.glb",
-      "bytes": 77680,
-      "sha256": "901978c7e14009819932984272dc8579a700ba7b3d7c4c1356c35e15f82a7d4a",
+      "bytes": 13844,
+      "sha256": "9b5aee07cd250f872ddc12570fbc8e9734af860626536f883f7df5ef4212c116",
       "meshes": 1,
-      "triangles": 762,
+      "triangles": 120,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -37,27 +37,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 5.4157,
-        "depth": 9.54243,
-        "height": 1.239
+        "width": 5.172441244125366,
+        "height": 1.2389999628067017,
+        "depth": 9.372984886169434
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 21,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R simplified one-bank assembly. F mirrored placement at the proposed site."
+      "role": "R simplified one-bank assembly. F mirrored placement at the proposed site.",
+      "studio_inspection": {
+        "closed_positive_shells": 21,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "901978c7e14009819932984272dc8579a700ba7b3d7c4c1356c35e15f82a7d4a"
+      }
     },
     {
       "file": "models/dry_stone_toe.glb",
-      "bytes": 125692,
-      "sha256": "960917495efbbe955192e9e4b86f532bb4c7db1a24a8ad9f89e7a0cd7bf8565f",
+      "bytes": 41400,
+      "sha256": "bc148d39ae8c3796238037c9fe11b08e467c6a280664d02b36c640e929d28f21",
       "meshes": 1,
-      "triangles": 1168,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -71,27 +74,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 5.29426,
-        "depth": 2.93626,
-        "height": 0.77792
+        "width": 5.208717346191406,
+        "height": 0.7779190540313721,
+        "depth": 2.862326145172119
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 32,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R loose coursed stone shoulder under the seat. F courses and extent."
+      "role": "R loose coursed stone shoulder under the seat. F courses and extent.",
+      "studio_inspection": {
+        "closed_positive_shells": 32,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "960917495efbbe955192e9e4b86f532bb4c7db1a24a8ad9f89e7a0cd7bf8565f"
+      }
     },
     {
       "file": "models/raised_approach_fill.glb",
-      "bytes": 130100,
-      "sha256": "ffb9a326e96ae83a5d21a67002078b0a0acbccdd25a3757736023f1075fc2fab",
+      "bytes": 39036,
+      "sha256": "7590ee364e3e410dbec9f53731e2ce324e6d6fcf07242e4067f673cc8aa3597c",
       "meshes": 1,
-      "triangles": 1282,
+      "triangles": 379,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -105,27 +111,30 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 4.94559,
-        "depth": 9.0,
-        "height": 1.239
+        "width": 4.945589542388916,
+        "height": 1.2389999628067017,
+        "depth": 9.0
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 51,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "R raised earth causeway with a worn walking crown and grass margins. F grade and length."
+      "role": "R raised earth causeway with a worn walking crown and grass margins. F grade and length.",
+      "studio_inspection": {
+        "closed_positive_shells": 51,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "ffb9a326e96ae83a5d21a67002078b0a0acbccdd25a3757736023f1075fc2fab"
+      }
     },
     {
       "file": "models/timber_sill_seat.glb",
-      "bytes": 30772,
-      "sha256": "5e03c140ef8d856571210b7bf6aa5515a8d780bc5fce66374971911bcfef1b78",
+      "bytes": 30604,
+      "sha256": "94895d5d0c44ff7d7e2ac2b470f430baf45efa637642a870f8c76192d26757e6",
       "meshes": 1,
-      "triangles": 384,
+      "triangles": 380,
       "materials": 1,
       "material_names": [
         "Twin Crowns • mineral and plant pigments"
@@ -139,20 +148,23 @@
       "extensions": [],
       "textures": [],
       "export_bounds_m": {
-        "width": 3.54,
-        "depth": 0.49558,
-        "height": 0.85241
+        "width": 3.5399999618530273,
+        "height": 0.8524079918861389,
+        "depth": 0.49557995796203613
       },
       "root_identity": true,
-      "blender_min_z_m": 0.0,
-      "closed_positive_shells": 23,
-      "bad_edges": 0,
-      "degenerate_triangles": 0,
-      "source_reexport_byte_identical": true,
       "anchors": {},
       "animations": [],
       "double_sided_exceptions": [],
-      "role": "E project landmark calls for timber. R hewn bearing and end pins. F positions and size."
+      "role": "E project landmark calls for timber. R hewn bearing and end pins. F positions and size.",
+      "studio_inspection": {
+        "closed_positive_shells": 23,
+        "bad_edges": 0,
+        "degenerate_triangles": 0,
+        "source_reexport_byte_identical": true,
+        "blender_min_z_m": 0.0,
+        "sha256": "5e03c140ef8d856571210b7bf6aa5515a8d780bc5fce66374971911bcfef1b78"
+      }
     }
   ],
   "kit_unique_materials": 1,
