@@ -13,9 +13,8 @@ extends RefCounted
 ##   [g+2S, g+2S+PAUSE)  pause     (holds still, looks at its hands)
 ##   [.., +TURN_S)       turn      (turns back toward her; the turn clip ends in the watch pose)
 ## PAUSE_S + TURN_S is one stroke, so the watch clip resumes at clip time 0 on her stroke. Outside her work the child
-## keeps the person's own cycle (idle and rest). The choreography and timings are class F.
+## is absent. The choreography and timings are class F.
 
-const Animals = preload("res://museum/core/animals.gd")
 const APPROACH_S := 4.0
 const APPROACH_M := 3.2
 const PAUSE_S := 1.2
@@ -39,7 +38,7 @@ static func window(watch: Dictionary, worker_durations: Dictionary, craft: Dicti
 	return {"enter": enter, "start": start, "stroke": stroke, "end": start + 2.0 * stroke + PAUSE_S + TURN_S}
 
 ## The person's state at t: {stage, clip, clip_time, yaw (house frame, radians), worker (her state)}.
-## person: the village `people` entry (its cycle is used outside her work); lengths: the person's clip lengths.
+## person supplies the watch placement and gesture clips. The child is hidden outside the visit.
 static func state_at(person: Dictionary, schedule, t: float, lengths: Dictionary) -> Dictionary:
 	var watch: Dictionary = person.watch
 	var clips: Dictionary = watch.clips
@@ -51,9 +50,6 @@ static func state_at(person: Dictionary, schedule, t: float, lengths: Dictionary
 	var out := {"stage": "rest", "clip": "", "clip_time": 0.0, "yaw": facing, "worker": worker, "offset_x": APPROACH_M, "visible": false}
 	var wc := _work_clock(schedule, t)
 	if wc.is_empty():
-		var pose: Dictionary = Animals.pose_at(person, t, lengths)
-		out.clip = pose.clip
-		out.clip_time = pose.clip_time
 		return out
 	var w := window(watch, schedule.durations.worker, schedule.craft)
 	var local: float = wc.local

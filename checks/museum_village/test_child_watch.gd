@@ -118,10 +118,12 @@ func _check_timeline(t, view, child: Dictionary, world: Dictionary) -> void:
 	var day := float(world.period.day_length_s)
 	var segs: Array = world.period.segments
 	var gestures := 0
+	var first_work := INF
 	for seg in segs:
 		if str(seg.id) != "work":
 			continue
 		var t0 := float(seg["from"]) * day
+		first_work = minf(first_work, t0)
 		var t1 := float(seg["to"]) * day
 		var order: Array[String] = []
 		var echo_from := INF
@@ -171,9 +173,14 @@ func _check_timeline(t, view, child: Dictionary, world: Dictionary) -> void:
 		var a: Dictionary = Watcher.state_at(child.def, sched, x, child.lengths)
 		var b: Dictionary = Watcher.state_at(child.def, sched, x + day, child.lengths)
 		t.eq([a.stage, a.clip, snappedf(a.clip_time, 1e-6), snappedf(a.yaw, 1e-6)], [b.stage, b.clip, snappedf(b.clip_time, 1e-6), snappedf(b.yaw, 1e-6)], "same state a day later at %.1f s" % x)
-	# outside work: its own cycle
+	# Outside work and on either side of the visit, the child is absent.
 	var night: Dictionary = Watcher.state_at(child.def, sched, 10.0, child.lengths)
-	t.ok(str(night.stage) == "rest" and str(night.clip) in ["idle", "rest"], "outside her work the child keeps its own idle cycle")
+	t.ok(not night.visible, "child is absent outside the grinder's work")
+	var window := Watcher.window(w, sched.durations.worker, sched.craft)
+	var start := first_work + float(window.start)
+	for sample in [[-Watcher.APPROACH_S - 0.1, false], [-Watcher.APPROACH_S + 0.1, true], [0.0, true], [float(window.end) - float(window.start) + Watcher.APPROACH_S, false]]:
+		view.apply(start + float(sample[0]), 0.0, false)
+		t.eq(child.root.visible, sample[1], "the view shows the child only during the visit at offset %.1f" % float(sample[0]))
 
 ## Clip joins: the echo, pause and turn meet each other and the watch loop in the same pose; no texture, small file.
 func _check_library(t, child: Dictionary) -> void:
