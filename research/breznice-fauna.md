@@ -1,0 +1,7 @@
+# Animals in the Late Bronze Age Mini landscape
+
+Acidic soil at Březnice prevented animal bones from surviving. The excavators reconstruct pasture and woodland from plant remains and landscape modelling. Neither individual animals nor herd sizes can be recovered from this site. [Šálková et al. 2022, Discussion](https://www.nature.com/articles/s41598-022-24753-x)
+
+Regional Bronze Age settlement assemblages support cattle, domestic pigs and small domestic ruminants. The Mini already includes draught cattle, a milking cow and a pig. A ewe and lamb extend that regional reconstruction (R). Sheep/goat identifications need not distinguish the two species. The family pairing, coat and positions are illustrative (F). [M. Roblíčková, Domesticated animal husbandry in the Bronze Age on the basis of osteological remains, Archeologické rozhledy 55 (2003), 458–499](https://www.arup.cas.cz/wp-content/uploads/2010/11/2003_3.pdf)
+
+A single red deer hind stands beyond the brook and a brown hare crouches at a field margin. The Kněževes settlement assemblage records 22 red deer bones and 55 European brown hare bones. Species-level appearance, sex, behaviour and exact positions here are illustrative (F). [L. Smejtek, Osídlení z doby bronzové v Kněževsi u Prahy, vol. 1, Osteologický materiál z Kněževsi, table 2](https://www.academia.edu/33419380/Bronze_Age_settlement_at_Kn%C4%9B%C5%BEeves_near_Prague_1_Text_3)

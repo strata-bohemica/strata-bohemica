@@ -45,6 +45,14 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		add_child(tree)
 		trees.append(tree)
 		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
+	for animal in village.get("landscape_animals", []):
+		var root := Catalogue.instantiate(str(animal.asset))
+		root.name = str(animal.id)
+		var x := float(animal.pos[0])
+		var z := float(animal.pos[1])
+		root.position = Vector3(x, terrain.height_at(x, z), z)
+		root.rotation.y = deg_to_rad(float(animal.yaw_deg))
+		add_child(root)
 	for s in village.get("structures", []):
 		var node := Catalogue.instantiate(str(s.model))
 		node.position = Vector3(float(s.pos[0]), terrain.height_at(float(s.pos[0]), float(s.pos[1])), float(s.pos[1]))
