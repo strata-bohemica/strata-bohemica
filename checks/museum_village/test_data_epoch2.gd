@@ -149,7 +149,7 @@ func _init() -> void:
 		for ang in range(0, 360, 30):
 			for rr in [0.0, radius * 0.5, radius]:
 				heights.append(terrain.height_at(float(b.pos[0]) + cos(deg_to_rad(ang)) * rr, float(b.pos[1]) + sin(deg_to_rad(ang)) * rr))
-		t.ok(float(heights.max()) - float(heights.min()) < 1.5, "barrow sits on ground flat enough for a visible dome (spread %.2f m)" % (float(heights.max()) - float(heights.min())))
+		t.ok(float(heights.max()) - float(heights.min()) < 1.5, "barrow at %s sits on ground flat enough for a visible dome (spread %.2f m)" % [b.pos, float(heights.max()) - float(heights.min())])
 		var path_gap := INF
 		for path in village.paths:
 			for i in range(path.size() - 1):

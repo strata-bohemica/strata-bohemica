@@ -104,7 +104,8 @@ func _registry_and_manifest(t, all: Dictionary) -> void:
 		listed.sort()
 		t.eq(listed, on_disk, "%s: the manifest lists exactly the homestead files of its directory" % ep_id)
 		var crafts_dir := Loader.craft_path(ep_id, "x").get_base_dir() + "/"
-		for file in DirAccess.get_files_at(crafts_dir):
+		var craft_files := DirAccess.get_files_at(crafts_dir) if DirAccess.dir_exists_absolute(crafts_dir) else PackedStringArray()
+		for file in craft_files:
 			if file.ends_with(".json"):
 				var used := false
 				for house_id in ep_world.occupied:

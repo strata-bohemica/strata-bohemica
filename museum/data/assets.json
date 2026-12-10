@@ -29975,5 +29975,147 @@
     }
    }
   }
+ },
+ "NEO-POLISH-001": {
+  "source": "neolithic-batch2/NEO-POLISH-001",
+  "rev": "r001",
+  "models": {
+   "adze_blank_partground": {
+    "file": "NEO-POLISH-001/r001/models/adze_blank_partground.glb",
+    "animations": {},
+    "anchors": {
+     "blade_center": {
+      "translation": [
+       0.0,
+       0.0205,
+       0.0
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "adze_blank_partground"
+     }
+    }
+   },
+   "person_polishing": {
+    "file": "NEO-POLISH-001/r001/models/person_polishing.glb",
+    "animations": {
+     "polish_blade": 1.6,
+     "polish_edge": 1.2,
+     "polish_edge_enter": 0.5,
+     "polish_edge_exit": 0.5,
+     "polish_enter": 1.4,
+     "polish_exit": 1.4,
+     "rub_enter": 1.6,
+     "rub_exit": 1.6,
+     "rub_handheld": 1.4
+    },
+    "anchors": {
+     "blade_hold_L": {
+      "translation": [
+       -0.04039,
+       0.06677,
+       0.04637
+      ],
+      "yaw_deg_about_plusY": -9.1777,
+      "yaw_deg": -9.1777,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hand.L"
+     },
+     "wrist_ornament.L": {
+      "translation": [
+       0.0,
+       0.215,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": 169.9994,
+      "yaw_deg": 169.9994,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "forearm.L"
+     },
+     "blade_hold": {
+      "translation": [
+       0.02771,
+       0.03934,
+       -0.03297
+      ],
+      "yaw_deg_about_plusY": 8.892,
+      "yaw_deg": 8.892,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hand.R"
+     },
+     "carry_anchor": {
+      "translation": [
+       0.2235,
+       -0.15274,
+       -0.06773
+      ],
+      "yaw_deg_about_plusY": 9.3969,
+      "yaw_deg": 9.3969,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "hand.R"
+     },
+     "wrist_ornament.R": {
+      "translation": [
+       -0.0,
+       0.215,
+       -0.0
+      ],
+      "yaw_deg_about_plusY": -169.9994,
+      "yaw_deg": -169.9994,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "forearm.R"
+     },
+     "neck_ornament": {
+      "translation": [
+       0.0,
+       -0.00928,
+       0.11488
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "neck"
+     },
+     "belt_ornament": {
+      "translation": [
+       0.0,
+       0.0915,
+       0.147
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "pelvis"
+     }
+    }
+   },
+   "sandstone_rubber": {
+    "file": "NEO-POLISH-001/r001/models/sandstone_rubber.glb",
+    "animations": {},
+    "anchors": {
+     "grip": {
+      "translation": [
+       0.0,
+       0.0225,
+       -0.03
+      ],
+      "yaw_deg_about_plusY": 0.0,
+      "yaw_deg": 0.0,
+      "frame": "local",
+      "source_key": "translation",
+      "parent": "sandstone_rubber"
+     }
+    }
+   }
+  }
  }
 }

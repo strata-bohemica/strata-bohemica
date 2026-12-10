@@ -1,16 +1,34 @@
 {
   "id": "hs-01",
   "schema": 2,
+  "craft": "grinding",
   "name": {
-    "cs": "Dlouhý dům 21 m",
-    "en": "Longhouse, 21 m"
+    "cs": "Dlouhý dům s mletím obilí",
+    "en": "Longhouse with grain grinding"
   },
   "house": {
-    "model": "EBA-HOUSE-001/longhouse_21m"
+    "model": "EBA-HOUSE-001/longhouse_21m",
+    "door_inside_anchor": "entry_inside"
   },
-  "pending": {
-    "cs": "Zatím neobsazeno: dům stojí, ale lidé a řemeslo sem přijdou v dalších krocích epochy (připravujeme).",
-    "en": "Not occupied yet: the house stands, but the people and their craft come in later steps of the epoch (in preparation)."
+  "workplace": {
+    "pos": [
+      14.5,
+      -0.02,
+      3.5
+    ],
+    "yaw_deg": 105.0
   },
-  "note": "EBA epoch, T0. The house model per house is our choice (F), after the house types of the epoch plan; one pending homestead per house of the village."
+  "bed": {
+    "model": "SLEEP-001/bed_straw",
+    "pos": [
+      -7,
+      0.02,
+      2.1
+    ],
+    "yaw_deg": 90
+  },
+  "walker": "PERSON-001/model",
+  "sleeper": "SLEEP-001/person_sleep",
+  "day_offset": 0.0,
+  "note": "F: Yard station and bed placement. R: The museum's existing paired grinding assets illustrate the saddle-quern technique."
 }

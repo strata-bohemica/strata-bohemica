@@ -20,6 +20,7 @@ var _stream_pts: Array[Vector2] = []
 var _field_polys: Array[PackedVector2Array] = []
 var _field_boxes: Array[Rect2] = []
 var _yards: Array[Vector2] = []
+var _shared_ground
 var _ground_inst: MeshInstance3D
 var _furrow_insts: Array[MeshInstance3D] = []
 var _path_insts: Array[MeshInstance3D] = []
@@ -44,13 +45,36 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	for h in village.houses:
 		var th := deg_to_rad(float(h.yaw_deg))
 		_yards.append(Vector2(h.pos[0] + sin(th) * 6.0, h.pos[1] + cos(th) * 6.0))
-	_ground_inst = _add_surface(_ground_mesh(year_phase, snow), true)
-	_add_surface(_skirt_mesh(), false)
+	if village.get("landscape") == "twin_crowns":
+		_shared_ground = preload("res://museum/view/twin_crowns.gd").new()
+		add_child(_shared_ground)
+		_shared_ground.build(terrain)
+		if village.has("millrace"):
+			var course: Dictionary = village.millrace
+			var points := []
+			for p in course.points:
+				points.append([p[0], p[2]])
+			var levels := []
+			for p in course.points:
+				levels.append(p[1])
+			_add_surface(_ribbon_mesh(points, course.width_m, Color("#668e9a"), 0.7, 0.85, 0.0, false, levels), false, true)
+	elif village.get("landscape") == "terrace":
+		_shared_ground = preload("res://museum/view/shared_landscape.gd").new()
+		_shared_ground.terrain = terrain
+		_shared_ground.brook_banks = village.stream.banks
+		add_child(_shared_ground)
+		if village.has("millrace"):
+			_shared_ground.add_millrace(village.millrace)
+	else:
+		_ground_inst = _add_surface(_ground_mesh(year_phase, snow), true)
+		_add_surface(_skirt_mesh(), false)
 	_add_furrows()
 	for path in village.paths:
 		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
 		var points: Array = path.points if path is Dictionary else path
 		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true))
+	if _shared_ground != null:
+		return
 	var water := []
 	for p in village.stream.points:
 		water.append(p)
@@ -72,6 +96,10 @@ func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> vo
 	season_id = p_season_id
 	year_phase = p_year_phase
 	snow = snow_step
+	if _shared_ground != null:
+		_shared_ground.set_ground_color(Season.grass_color(season_id).lerp(Color("#eef3f8"), snow))
+	if _shared_ground != null and _shared_ground.has_method("set_canopy_season"):
+		_shared_ground.set_canopy_season(season_id, snow)
 	if _ground_inst != null:
 		_ground_inst.mesh = _ground_mesh(year_phase, snow)
 	for k in range(_furrow_insts.size()):
@@ -265,7 +293,7 @@ func _skirt_mesh() -> ArrayMesh:
 	return _mesh(verts, norms, cols, idx)
 
 ## A strip along a polyline of [x, z] points, draped on the ground. Centre alpha a_mid, edges a_edge.
-func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mid: float, lift: float, fade_ends: bool = false) -> ArrayMesh:
+func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mid: float, lift: float, fade_ends: bool = false, levels: Array = []) -> ArrayMesh:
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
@@ -282,7 +310,7 @@ func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mi
 			var y: float = terrain.height_at(q.x, q.y) + lift
 			if width > 3.0:
 				y = terrain.height_at(p.x, p.y) + lift
-			verts.append(Vector3(q.x, y, q.y))
+			verts.append(Vector3(q.x, y if levels.is_empty() else float(levels[i]), q.y))
 			norms.append(Vector3.UP)
 			var c := color
 			c.a = a_edge if k != 1 else a_mid
@@ -309,3 +337,11 @@ func _mesh(verts: PackedVector3Array, norms: PackedVector3Array, cols: PackedCol
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
+
+func set_collision_active(active: bool) -> void:
+	if _shared_ground != null:
+		_shared_ground.surface.collision_layer = 1 if active else 0
+
+func set_canopy_wind(t: float, strength: float, direction: Vector2) -> void:
+	if _shared_ground != null and _shared_ground.has_method("set_canopy_wind"):
+		_shared_ground.set_canopy_wind(t, strength, direction)

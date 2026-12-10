@@ -216,9 +216,10 @@ func _input(event: InputEvent) -> void:
 static func toggle_text(e: Dictionary, lang: String, compact: bool = false) -> String:
 	return label_text(e, lang, compact)
 
-## A row of the list: the years, and for an epoch in progress (SB-364) the "in progress" label on the same line.
+## List rows may use a short epoch name. Draft rows also carry the "in progress" label.
 static func list_text(e: Dictionary, lang: String, compact: bool = false) -> String:
-	var text := label_text(e, lang, compact)
+	var menu_name = e.get("menu_name")
+	var text := I18n.pick(menu_name, lang) if menu_name is Dictionary else label_text(e, lang, compact)
 	if e.get("draft", false):
 		text += " · " + I18n.tr_("ui.epoch_draft", lang)
 	return text

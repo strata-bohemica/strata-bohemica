@@ -240,8 +240,8 @@ func _initialize() -> void:
 	t.eq(app.pan, Vector3.ZERO, "selecting resets the pan")
 	for i in 100:
 		app.pan_by_pixels(Vector2(500, 0))
-	t.ok(app.pan.length() <= app.PAN_LIMIT + 0.001, "the pan stops at the edge of the terrain (%.1f m)" % app.pan.length())
-	t.ok(app.pan.length() > app.PAN_LIMIT - 0.5, "and does reach it")
+	var edge := Vector2(app.cam_target.x,app.cam_target.z).length()
+	t.ok(absf(edge-500.0) < 0.001, "panning reaches the edge of the shared terrain and stops there")
 	app.select(0)
 	app.pan_by_pixels(Vector2(50, 0))
 	var wide: float = app.pan.length()
@@ -862,6 +862,7 @@ func _sb059(t, app) -> void:
 			app.time_bar._row_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cyc.mouse_filter = Control.MOUSE_FILTER_STOP
 			t.ok(through.sentinel > 0 and through.pressed and through.picked, "D4 control %s: without the dock that tap reaches the app and picks the homestead %s" % [tag, through])
+			app.select(first_id)            # restore the original camera target after the control picks another house
 			app.speed = 1.0
 			app._refresh(0.0)
 			t.eq(app.pick_at(tap_at), under, "D4 %s: the homestead is still under the button" % tag)

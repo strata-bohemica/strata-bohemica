@@ -15,6 +15,8 @@ The models were built without copying third-party images or geometry. Reference 
 
 The `ENE-*` assets (houses, pits and ovens, palisade, field plots, pottery, tools, textile weights, ornaments, people, hunting, workshop, herding) and the shared `ANIMAL-003`, `PERSON-VAR-001`, `WATERCARRY-001`, `FENCE-001`, `LAND-003`, `NEO-WOODLAND-001` and `HAL-FIELD-001` are the project's own work: Blender and Python generators, no third-party images or geometry. Licence: CC BY 4.0 (`LICENSE-ASSETS.md`). The line "unselected" in their `asset.json` (`own_work_license`) and `PROVENANCE.md` predates that choice and is superseded by it. Reference photographs and plans cited there were viewed only and are not copied.
 
+The selected `NEO-POLISH-001` models and animation are project originals under CC BY 4.0. The kit uses the original `NEO-PERSON-001` body and incorporates no third-party media.
+
 ## Medieval cart
 
 `MED-WAGON-001` (only `cart_two_wheel` is copied) is the project's own work; no third-party images or geometry. Its `asset.json` lists `incorporated_resources` of project work (LT-HORSE-001, LT-CATTLE-001, MED-PERSON-001) that went into the team rigs and `person_wagon`, which are not copied. Licence: CC BY 4.0 (`LICENSE-ASSETS.md`), recorded in its `asset.json` and in a "Museum use" section of its `PROVENANCE.md`.

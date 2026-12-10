@@ -1,0 +1,111 @@
+extends SceneTree
+
+const T = preload("res://checks/museum_village/t.gd")
+const Study = preload("res://museum/view/shared_landscape.tscn")
+
+func _initialize() -> void:
+	await process_frame
+	var t := T.new()
+	const Loader = preload("res://museum/app/village_loader.gd")
+	var first := Loader.load_all("early_bronze")
+	var second := Loader.load_all("eneolithic")
+	var returned := Loader.load_all("early_bronze")
+	for point in [Vector2(104,70), Vector2(-85,12), Vector2(-40,-140)]:
+		var y: float = first.terrain.height_at(point.x,point.y)
+		t.eq(second.terrain.height_at(point.x,point.y), y, "landmark height persists across pilots")
+		t.eq(returned.terrain.height_at(point.x,point.y), y, "return visit preserves landmark height")
+	var yard: Array = first.village.houses[0].pos
+	var edge := Vector2(yard[0]+12, yard[1])
+	t.ok(absf(first.terrain.height_at(edge.x,edge.y)-second.terrain.height_at(edge.x,edge.y)) > 0.02, "only Early Bronze grades its longhouse yard")
+	t.eq(first.terrain.height_at(edge.x,edge.y), returned.terrain.height_at(edge.x,edge.y), "the longhouse yard is restored on return")
+	var landscape = Study.instantiate()
+	root.add_child(landscape)
+	_check_cutaway(t,landscape)
+	var base: float = landscape.terrain.height_at(0, 0)
+	var ford: float = landscape.terrain.height_at(104, 70)
+	t.ok(ford > 2.0 and ford < 2.3, "ford bed is just below the brook")
+	landscape.set_cuts([{"x":0, "z":0, "radius_m":3, "depth_m":1.5}])
+	t.ok(absf(landscape.terrain.height_at(0,0) - base + 1.5) < 0.001, "local excavation reaches its requested depth")
+	t.eq(landscape.terrain.height_at(104,70), ford, "ford keeps its elevation across the excavation")
+	await physics_frame
+	await physics_frame
+	var query := PhysicsRayQueryParameters3D.create(Vector3(0,40,0), Vector3(0,-5,0))
+	var hit: Dictionary = root.world_3d.direct_space_state.intersect_ray(query)
+	t.ok(not hit.is_empty(), "ray reaches the terrain from above")
+	if not hit.is_empty():
+		t.ok(absf(hit.position.y - base + 1.5) < 0.01, "collision follows excavation")
+	landscape.set_cuts([])
+	t.eq(landscape.terrain.height_at(0,0), base, "returning to the base restores the initial height")
+	landscape.queue_free()
+	await process_frame
+	for id in ["eneolithic", "early_bronze", "high_medieval"]:
+		var pilot = preload("res://museum/view/landscape_pilot.tscn").instantiate()
+		pilot.epoch = id
+		root.add_child(pilot)
+		var minimum: int = {"eneolithic": 10, "early_bronze": 5, "high_medieval": 8}[id]
+		t.ok(pilot.get_child_count() >= minimum + 3, "%s loads the survey models" % id)
+		pilot.queue_free()
+		await process_frame
+	await _visit_all(t)
+	quit(t.finish("shared_landscape"))
+
+func _visit_all(t) -> void:
+	var app = preload("res://museum/app/museum_village.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	app.set_process(false)
+	var woodland = app.village.terrain_view._shared_ground
+	t.eq(woodland.crowns.size(), 3, "the three imported leaf surfaces receive seasonal materials")
+	if woodland.crowns.size() == 3:
+		woodland.set_canopy_season("autumn", 0.0)
+		var autumn: Color = woodland.crowns[0].get_shader_parameter("leaf_color")
+		woodland.set_canopy_season("winter", 0.75)
+		t.ok(autumn != woodland.crowns[0].get_shader_parameter("leaf_color"), "winter changes the canopy palette")
+		t.eq(woodland.crowns[0].get_shader_parameter("snow_cover"), 0.75, "seasonal snow reaches the crowns")
+		app.weather.enabled = false
+		app._refresh(0)
+		t.eq(woodland.crowns[0].get_shader_parameter("wind"), 0.0, "disabling weather stills the canopy")
+	var start: String = app.epoch_id
+	var ids: Array = preload("res://museum/app/village_loader.gd").registry().epochs.duplicate()
+	ids.erase(start)
+	ids.append(start)
+	for id in ids:
+		var old = app.village
+		t.ok(app.switch_epoch(id, 0), "%s opens from the current epoch" % id)
+		app._apply_transition(1)
+		await process_frame
+		t.ok(not is_instance_valid(old), "%s releases the previous scene" % id)
+		t.eq(app.epoch_id,id,"%s is active" % id)
+		t.eq(app.world.period.village.terrain,"landscape/twin_crowns.json","%s shares the terrain grid" % id)
+		t.eq(app.village.terrain_view._shared_ground.terrain, app.world.terrain, "%s renders and collides with its queried surface" % id)
+		var sampled: float = app.world.terrain.height_at(345,-124)
+		t.ok(absf(sampled - (-0.145)) < 0.06,"%s preserves the ford bed" % id)
+		for h in app.world.village.houses:
+			var root_pos: Vector3 = app.village.house_world(h.id)
+			t.ok(absf(root_pos.y - float(h.get("root_y",h.y))) < 0.05, "%s house %s stands at its designed elevation" % [id,h.id])
+		app.select(app.world.village.houses[0].id)
+		app._refresh(0)
+		t.ok(not app.card_panel.plain_text().is_empty(), "%s opens its household or archaeological record" % id)
+		app.select(0)
+	app.queue_free()
+	await process_frame
+
+func _check_cutaway(t, landscape) -> void:
+	var meshes := []
+	for child in landscape.surface.get_children():
+		if child is MeshInstance3D:
+			meshes.append(child.mesh)
+	var top: Array = meshes[0].surface_get_arrays(0)
+	var max_radius := 0.0
+	for p in top[Mesh.ARRAY_VERTEX]:
+		max_radius = maxf(max_radius, Vector2(p.x,p.z).length())
+	t.ok(absf(max_radius - 192) < 0.001, "the surveyed top ends at the circular rim")
+	t.ok(top[Mesh.ARRAY_COLOR] != null, "land-cover colours are present on the terrain mesh")
+	for band in range(1,7):
+		var arrays: Array = meshes[band].surface_get_arrays(0)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var a := vertices[indices[0]]
+		var b := vertices[indices[1]]
+		var c := vertices[indices[2]]
+		t.ok((b-a).cross(c-a).dot(Vector3(a.x,0,a.z)) < 0, "stratum %d faces outward" % band)

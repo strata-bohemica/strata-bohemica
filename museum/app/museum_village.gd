@@ -36,8 +36,7 @@ const FOCUS_DIST := 15.0
 const NARROW_OVERVIEW_DIST := 205.0
 const MIN_OVERVIEW_DIST := 30.0
 const MIN_FOCUS_DIST := 4.0
-const MAX_DIST := 300.0
-const PAN_LIMIT := 70.0             # metres from the centre; the terrain is 161 m across
+const MAX_DIST := 1500.0
 const EPOCH_SEED := 11              # the transition scene is the same every time (a pure function of p and this seed)
 const HOUSE_DIST := 32.0           # an unstaffed house is looked at from further away (there is no person to see)
 
@@ -148,7 +147,7 @@ func _build_world() -> void:
 	add_child(we)
 	camera = Camera3D.new()
 	camera.fov = 40
-	camera.far = 600.0
+	camera.far = MAX_DIST + 2.0 * float(world.village.disc_radius_m) + 300.0
 	add_child(camera)
 	camera.current = true
 	var listener := AudioListener3D.new()    # the 3D sources are heard from the village camera, also while the object viewer is open
@@ -289,10 +288,28 @@ func pan_by_pixels(delta: Vector2) -> void:
 	var fwd := -camera.global_transform.basis.z
 	fwd.y = 0.0
 	var foreshorten := 1.0 / maxf(sin(-orbit_pitch), 0.25)     # a screen pixel covers more ground when looking along it
-	pan += (-right.normalized() * delta.x + fwd.normalized() * delta.y * foreshorten) * per_px
-	pan.y = 0.0
-	if pan.length() > PAN_LIMIT:
-		pan = pan.normalized() * PAN_LIMIT
+	var drag := (-right.normalized() * delta.x + fwd.normalized() * delta.y * foreshorten) * per_px
+	var center: Array = world.village.get("overview_center", [0, 0])
+	var start := Vector2(center[0] + pan.x, center[1] + pan.z)
+	var ground = village.terrain
+	var radius: float = ground.step * (ground.size - 1) * 0.5
+	# Project onto the rim so a diagonal drag can still follow the boundary.
+	var end := (start + Vector2(drag.x, drag.z)).limit_length(radius)
+	var initial_y: float = ground.height_at(start.x, start.y)
+	var rise_limit := 70.0 * delta.length() / vp.y
+	if absf(ground.height_at(end.x, end.y) - initial_y) > rise_limit:
+		# Find the usable part of the gesture continuously across a steep bank.
+		var low := 0.0
+		var high := 1.0
+		for i in 10:
+			var mid := (low + high) * 0.5
+			var sample := start.lerp(end, mid)
+			if absf(ground.height_at(sample.x, sample.y) - initial_y) <= rise_limit:
+				low = mid
+			else:
+				high = mid
+		end = start.lerp(end, low)
+	pan = Vector3(end.x - center[0], 0.0, end.y - center[1])
 	cam_target = _focus_target()                    # direct, like the pinch; the height follows the ground, so it moves by at most slope x step
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.
@@ -395,13 +412,12 @@ func _show_detail() -> void:
 	object_stage.apply(ObjectView.framing(detail, detail_state.view, object_stage.anchors()))
 	object_viewer.show_page(ObjectView.page(detail, detail_state, lang, world.occupied[selected].craft.card.sources))
 
-## What the epoch switch needs of a registry: id, label and whether the epoch is still a draft (SB-364). Only the labels are
-## read here; an epoch's world is loaded when it is chosen.
+## Read the selector's display data. An epoch's world is loaded when it is chosen.
 static func dock_epochs(registry: Dictionary) -> Array:
 	var epochs: Array = []
 	for e in Epoch.sorted_entries(Loader.epoch_entries(registry).filter(func(e): return e.year != null)):
 		if e.label is Dictionary:
-			epochs.append({"id": e.id, "label": e.label, "draft": e.draft})
+			epochs.append({"id": e.id, "label": e.label, "menu_name": e.menu_name, "draft": e.draft})
 	return epochs
 
 # ---- epochs (SB-073): the choice, and the transition scene between two of them ------------------------------------
@@ -463,6 +479,7 @@ func _finish_transition() -> void:
 	weather.set_quality(quality)
 	transition = {}
 	select(0)
+	cam_target = _focus_target()
 
 ## Jump to a time of day (0..1), keeping the day number.
 func scrub(fraction: float) -> void:
@@ -530,7 +547,8 @@ func _pan_keys(delta: float) -> void:
 
 func _focus_target() -> Vector3:
 	if selected == 0:
-		return CameraRig.overview_target(pan, village.terrain)
+		var center: Array = world.village.get("overview_center", [0, 0])
+		return CameraRig.overview_target(pan + Vector3(center[0],0,center[1]), village.terrain)
 	if not world.occupied.has(selected):
 		return village.house_world(selected) + Vector3(0, 1.5, 0)
 	return (village.character_world(selected) if follow else village.workplace_world(selected)) + Vector3(0, 0.9, 0)
@@ -563,18 +581,26 @@ func _refresh(delta: float) -> void:
 	night_sky.global_position = camera.global_position
 	night_sky.apply(1.0 - daylight)
 	weather.season = season_value
-	weather.apply(t, base_light, camera.position)
+	var conditions: Dictionary = weather.apply(t, base_light, camera.position)
+	var wind := float(conditions.wind) if weather.quality == "high" else 0.0
+	village.terrain_view.set_canopy_wind(t, wind, Vector2(Weather.WIND_DIR.x, Weather.WIND_DIR.z))
 	sun.visible = sun.light_energy > 1e-3        # below the horizon: no light, and no shadow map to draw
 	light.apply(camera.position, cutaway, weather.quality, 1.0 - daylight)
 	sound_sources.apply(t, camera.position, 1.0 - daylight, cutaway, paused, speed)
-	# keep the subject in the free part of the screen while the card covers the right side
+	# Keep the subject in the free part of the screen when the card opens.
 	_card_shift = lerpf(_card_shift, 1.0 if card_panel.visible else 0.0, k)
-	var aspect: float = get_viewport().get_visible_rect().size.aspect()
+	var viewport_size := get_viewport().get_visible_rect().size
+	var aspect := viewport_size.aspect()
 	var span := 2.0 * cam_dist * tan(deg_to_rad(camera.fov * 0.5))     # world size of the kept dimension at the target
 	var view_w := span if narrow else span * aspect
 	var view_h := span / aspect if narrow else span
 	camera.h_offset = 0.0 if narrow else _card_shift * 0.17 * view_w
-	camera.v_offset = -_card_shift * 0.2 * view_h if narrow else 0.0
+	camera.v_offset = 0.0
+	if narrow and _card_shift > 0.0:
+		var sheet_top: float = card_panel.get_global_rect().position.y
+		var header_bottom: float = observer.identity.get_global_rect().end.y
+		var clear_middle := (minf(header_bottom, sheet_top) + sheet_top) * 0.5
+		camera.v_offset = _card_shift * minf(0.0, clear_middle / viewport_size.y - 0.5) * view_h
 	_update_card(false)
 	var line := ""
 	if selected != 0:
