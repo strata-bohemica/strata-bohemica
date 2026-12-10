@@ -247,6 +247,7 @@ func _switch_paused(t) -> void:
 	for p in app.village.people:
 		if p.def.has("play_start"):
 			first = p.root.position
+			_check_orbits(t, app, p)
 			t.ok(p.root.visible, "child visible at play time in Mini")
 	app._change_village("bronze_late", false, 0.0)
 	t.ok(app.village.people.all(func(p): return not p.def.has("watch") and not p.def.has("play_start")), "switch to Maxi removes both Mini performances")
@@ -257,3 +258,26 @@ func _switch_paused(t) -> void:
 		if p.def.has("play_start"):
 			t.ok(p.root.visible and p.root.position.is_equal_approx(first), "returning to paused Mini rebuilds the same child pose")
 	app.free()
+
+## Five samples along the entire run must remain in sight at ordinary overview angles.
+func _check_orbits(t, app, p: Dictionary) -> void:
+	var obstacles: Array[AABB] = []
+	for id in app.village.house_roots:
+		var frame: Transform3D = app.village.house_roots[id].global_transform
+		obstacles.append(frame * app.village.house_boxes[id])
+	for tree in app.village.trees:
+		for mesh in tree.find_children("*", "MeshInstance3D", true, false):
+			obstacles.append(mesh.global_transform * mesh.get_aabb())
+	app.select(0)
+	for yaw in [-40, 20, 80]:
+		app.orbit_yaw = deg_to_rad(yaw)
+		app._refresh(0.0)
+		var clear := true
+		for fraction in [-1.0, -0.5, 0.0, 0.5, 1.0]:
+			var x := float(p.def.pos[0]) + float(fraction) * ChildPlay.HALF_M
+			var z := float(p.def.pos[1])
+			var point := Vector3(x, app.village.terrain.height_at(x, z) + 0.3, z)
+			for box in obstacles:
+				if box.grow(0.5).intersects_segment(app.camera.global_position, point) != null:
+					clear = false
+		t.ok(clear, "play path clears roofs and trees at overview yaw %d" % yaw)
