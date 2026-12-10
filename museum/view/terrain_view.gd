@@ -25,6 +25,8 @@ var _shared_ground
 var _ground_inst: MeshInstance3D
 var _furrow_insts: Array[MeshInstance3D] = []
 var _path_insts: Array[MeshInstance3D] = []
+var _field_edges: Node3D
+var _edge_season := ""
 var _water_inst: MeshInstance3D
 var _field_key := ""
 
@@ -73,6 +75,11 @@ func build(p_terrain, p_village: Dictionary) -> void:
 		verges = preload("res://museum/view/mini_verges.gd").new()
 		add_child(verges)
 		verges.build(village, terrain)
+	if village.has("field_edges"):
+		_field_edges = Node3D.new()
+		_field_edges.name = "FieldEdges"
+		add_child(_field_edges)
+		_update_field_edges()
 	_add_furrows()
 	for path in village.paths:
 		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
@@ -90,6 +97,17 @@ func build(p_terrain, p_village: Dictionary) -> void:
 		water.append(p)
 	_water_inst = _add_surface(_ribbon_mesh(water, float(village.stream.width_m), Color(0.28, 0.5, 0.45), 0.7, 0.85, 0.14), false, true)
 
+func _update_field_edges() -> void:
+	if _field_edges == null:
+		return
+	if season_id != _edge_season:
+		for child in _field_edges.get_children():
+			child.free()
+		preload("res://museum/view/mini_field_entrance.gd").build(_field_edges, terrain, season_id)
+		preload("res://museum/view/mini_field_margin.gd").build(_field_edges, terrain, season_id)
+		_edge_season = season_id
+	_field_edges.visible = snow < 0.5
+
 ## Apply a season to the ground and the fields: the mesh colours are rebuilt (the geometry is unchanged), so the same
 ## scene shows spring, summer, autumn and winter. Fields carry their state's colour; snow whitens the ground in winter.
 func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> void:
@@ -106,6 +124,7 @@ func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> vo
 	season_id = p_season_id
 	year_phase = p_year_phase
 	snow = snow_step
+	_update_field_edges()
 	if _shared_ground != null:
 		_shared_ground.set_ground_color(Season.grass_color(season_id).lerp(Color("#eef3f8"), snow))
 	if _shared_ground != null and _shared_ground.has_method("set_canopy_season"):
