@@ -81,6 +81,8 @@ var collection_detail := {}
 var detail_state: Dictionary = ObjectView.closed()
 var orbit_yaw := deg_to_rad(20.0)
 var orbit_pitch := deg_to_rad(-38.0)
+var _view_yaw := orbit_yaw
+var _view_pitch := orbit_pitch
 var cam_target := Vector3(0, 4, 0)
 var cam_dist := OVERVIEW_DIST
 var pan := Vector3.ZERO           # how far the viewer moved the overview off the village centre (ground plane)
@@ -289,7 +291,7 @@ func pan_by_pixels(delta: Vector2) -> void:
 	right.y = 0.0
 	var fwd := -camera.global_transform.basis.z
 	fwd.y = 0.0
-	var foreshorten := 1.0 / maxf(sin(-orbit_pitch), 0.25)     # a screen pixel covers more ground when looking along it
+	var foreshorten := 1.0 / maxf(sin(-_view_pitch), 0.25)     # a screen pixel covers more ground when looking along it
 	var drag := (-right.normalized() * delta.x + fwd.normalized() * delta.y * foreshorten) * per_px
 	var center: Array = world.village.get("overview_center", [0, 0])
 	var start := Vector2(center[0] + pan.x, center[1] + pan.z)
@@ -607,7 +609,10 @@ func _refresh(delta: float) -> void:
 	var kz := 1.0 - exp(-12.0 * delta) if delta > 0.0 else 1.0      # zoom follows the fingers/wheel quickly
 	cam_target = cam_target.lerp(_focus_target(), k)
 	cam_dist = lerpf(cam_dist, dist_goal, kz)
-	camera.position = CameraRig.position(cam_target, orbit_yaw, orbit_pitch, cam_dist, village.terrain)     # never under the ground
+	var orbit_blend := 1.0 - exp(-18.0 * delta) if delta > 0.0 else 1.0
+	_view_yaw = lerp_angle(_view_yaw, orbit_yaw, orbit_blend)
+	_view_pitch = lerpf(_view_pitch, orbit_pitch, orbit_blend)
+	camera.position = CameraRig.position(cam_target, _view_yaw, _view_pitch, cam_dist, village.terrain)     # never under the ground
 	camera.look_at(cam_target)
 	village.assemblies.update_camera(camera.global_position, collection_detail.is_empty())
 	night_sky.global_position = camera.global_position
@@ -749,9 +754,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					if id != 0:
 						select(id)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoom_by(pow(0.85, event.factor if event.factor > 0.0 else 1.0))
+			zoom_by(pow(0.90, event.factor if event.factor > 0.0 else 1.0))
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			zoom_by(pow(1.0 / 0.85, event.factor if event.factor > 0.0 else 1.0))
+			zoom_by(pow(1.0 / 0.90, event.factor if event.factor > 0.0 else 1.0))
+	elif event is InputEventPanGesture:
+		# Godot reports scroll units for a native trackpad pan, versus pixels for a drag.
+		pan_by_pixels(-event.delta * 24.0)
 	elif event is InputEventMagnifyGesture:        # trackpad pinch (desktop browsers, Safari)
 		zoom_by(1.0 / maxf(event.factor, 0.1))
 
