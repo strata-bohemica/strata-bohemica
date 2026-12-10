@@ -24,6 +24,8 @@ func _visit() -> void:
 	app.set_process(false)
 	var initial: String = app.epoch_id
 	check(initial == "bronze_late", "unexpected fresh default: " + initial)
+	check(app.world.mini, "fresh web museum must open in Mini")
+	app.toggle_landscape()
 	var ids: Array = app.epoch_dock.buttons.keys()
 	check(ids.size() == 15, "expected 15 selectable epochs")
 	ids.erase(initial)

@@ -131,6 +131,7 @@ func _initialize() -> void:
 
 	# the app: click a person, the card opens and the camera follows; escape closes; language and time controls work
 	var app = (load("res://museum/app/museum_village.tscn") as PackedScene).instantiate()
+	app.epoch_id = "bronze_late"  # Exercise the full Twin Crowns camera envelope.
 	root.add_child(app)
 	app.weather.enabled = false               # the clear light of the day (SB-015 weather off, not saved)
 	for i in range(3):

@@ -74,7 +74,8 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 	errors = Schema.validate_epoch_entries(entries)
 	if not errors.is_empty():
 		return _refused(errors)
-	if epoch_id == "":
+	var opening := epoch_id.is_empty()
+	if opening:
 		epoch_id = Epoch.default_id(entries)
 	if not reg.epochs.has(epoch_id):
 		return _refused(PackedStringArray(["epochs: no epoch '%s' (known: %s)" % [epoch_id, ", ".join(PackedStringArray(reg.epochs))]]))
@@ -86,6 +87,8 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 		errors.append("epoch '%s': its manifest says id '%s'" % [epoch_id, period.get("id", "")])
 	if not errors.is_empty():
 		return _refused(errors)
+	if opening:
+		mini = mini and period.has("mini_village")
 	if mini:
 		if not period.has("mini_village"):
 			return _refused(PackedStringArray(["epoch '%s' has no Mini landscape" % epoch_id]))

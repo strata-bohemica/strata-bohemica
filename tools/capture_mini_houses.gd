@@ -18,7 +18,6 @@ func _initialize() -> void:
 	await process_frame
 	app.set_process(false)
 	app.paused = true
-	app.toggle_landscape()
 	app.weather.set_enabled(false)
 	app.select(0)
 	app.cam_target = app._focus_target()
