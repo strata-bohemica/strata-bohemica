@@ -11,6 +11,9 @@ func build(village: Dictionary, terrain) -> void:
 	var paths: Array[Curve2D] = []
 	for points in village.paths:
 		paths.append(_curve(points))
+	var approach: Curve2D
+	if village.has("landing"):
+		approach = _curve(village.landing.approach)
 	var brook := _curve(village.stream.points)
 	var fields: Array[PackedVector2Array] = []
 	for ring in village.fields:
@@ -41,7 +44,9 @@ func build(village: Dictionary, terrain) -> void:
 				var h := size * (1.1 if wet else 0.55)
 				var yaw := rng.randf_range(0, TAU)
 				var tint := rng.randf_range(0, 0.42)
-				if village.has("landing"):
+				if approach != null:
+					if at.distance_squared_to(approach.get_closest_point(at)) < 1.4:
+						continue
 					var wear := preload("res://museum/view/brook_landing.gd").exposure(at, village)
 					if wear >= 1.0 or tint < 0.42 * wear:
 						continue

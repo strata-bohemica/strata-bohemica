@@ -306,7 +306,8 @@ func _check_mini_landing(t) -> void:
 	var toe := Vector2(layout.water_access[0], layout.water_access[1])
 	var reaches_water := false
 	for path in layout.paths:
-		if path.back() == layout.water_access:
+		var route := preload("res://museum/view/brook_landing.gd").route(path, layout.landing.approach)
+		if route.back() == layout.water_access:
 			reaches_water = true
 	t.ok(reaches_water, "a household lane terminates at the Mini water access")
 	var footprint = preload("res://museum/view/brook_landing.gd")

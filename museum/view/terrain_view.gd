@@ -77,6 +77,8 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	for path in village.paths:
 		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
 		var points: Array = path.points if path is Dictionary else path
+		if village.has("landing"):
+			points = preload("res://museum/view/brook_landing.gd").route(points, village.landing.approach)
 		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true))
 	if verges != null:
 		var worn := ShaderMaterial.new()
