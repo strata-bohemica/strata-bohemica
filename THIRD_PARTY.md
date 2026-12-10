@@ -28,3 +28,7 @@ The house models `EBA-HOUSE-001`, `EBA-HOUSE-002`, `LT-HOUSE-002`, `HILL-HOUSE-0
 ## Twin Crowns landscape, workshop models and collection studies
 
 The TC and OBJ models and their seven supporting fixture models introduced with the museum collection are original project geometry and colours, released by the owner under CC BY 4.0 (see LICENSE-ASSETS.md). This selection supersedes draft studio licence fields for these models. Catalogue photographs belong to their respective rights holders and were used as visual references only. The collection labels identify the accession, institution and uncertainty; each object's provenance links to its museum record.
+
+### Březnice Mini house maintenance
+
+Strata Bohemica, CC BY 4.0. The roof caps, eave shapes and surface variants are project work based on the existing HOUSE-004 and HOUSE-005 models and their credited textures. The linked archaeological figures served as references. All comparison images show the museum running in Godot 4.5.1. [House schedule and sources](research/breznice-mini-house-maintenance.md)

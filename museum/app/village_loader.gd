@@ -119,6 +119,10 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 	errors.append_array(village_errors(village, terrain_data, float(period.day_length_s)))
 	if not errors.is_empty():
 		return _refused(errors)
+	var maintenance: Dictionary = period.village.get("maintenance", {})
+	for h in village.houses:
+		if maintenance.has(str(int(h.id))):
+			h.maintenance = maintenance[str(int(h.id))]
 	village["furrows"] = furrows
 	errors.append_array(Schema.validate_furrows(furrows, village.fields.size()))
 	for exhibit in period.exhibits:
