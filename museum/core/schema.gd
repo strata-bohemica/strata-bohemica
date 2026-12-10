@@ -223,6 +223,8 @@ static func validate_people(people: Array, day_length_s: float, where: String) -
 			errors.append("%s: a person must be an object" % where)
 			continue
 		_need(p, ["asset", "cycle", "watch"] if p.has("watch") else ["asset", "pos", "cycle"], where + " person", errors)
+		if (p.has("watch") or p.has("play_start")) and not str(p.get("animation_library", "")).ends_with(".tres"):
+			errors.append("%s: child performance needs an animation library" % where)
 		if p.has("play_start") and (typeof(p.play_start) not in [TYPE_INT, TYPE_FLOAT] or float(p.play_start) < 0.0 or float(p.play_start) >= 1.0):
 			errors.append("%s: play_start must be a day fraction in [0, 1)" % where)
 		if p.has("watch"):
@@ -252,11 +254,9 @@ static func validate_watch(w: Variant, where: String) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if not (w is Dictionary):
 		return PackedStringArray(["%s: a person's watch must be an object" % where])
-	_need(w, ["house", "at", "stroke", "library", "clips"], where + " watch", errors)
+	_need(w, ["house", "at", "stroke", "clips"], where + " watch", errors)
 	if w.has("at") and not (w.at is Array and (w.at as Array).size() == 2):
 		errors.append("%s: watch.at is [x, z] in the house frame" % where)
-	if w.has("library") and not str(w.library).ends_with(".tres"):
-		errors.append("%s: watch.library must name an animation resource (.tres)" % where)
 	if w.has("clips"):
 		for k in ["watch", "echo", "pause", "turn"]:
 			if not (w.clips is Dictionary and (w.clips as Dictionary).has(k)):

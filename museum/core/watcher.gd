@@ -1,20 +1,9 @@
 extends RefCounted
-## A villager who watches a homestead worker, as a pure function of time and that worker's own schedule.
-## The Mini child at the grinder's yard (house 3) uses it: it stands at `at` in the house frame and faces the worker
-## wherever the schedule puts her. Once in each work segment, after `after_strokes` full strokes, it observes one stroke,
-## echoes the next one in step with her (the echo clip is played at the worker's own clip time), pauses, and turns back.
-##
-##   "watch": {"house": 3, "at": [x, z], "stroke": "grind", "after_strokes": 5, "aside_deg": 35,
-##             "clips": {"watch": "...", "echo": "...", "pause": "...", "turn": "..."}}
-##
-## Timeline of one gesture, in seconds into a work segment (E = the worker's enter clip, S = one stroke):
-##   [g, g+S)            observe   (watch clip, facing her)            g = E + after_strokes * S
-##   [g+S, g+2S)         echo      (echo clip at her clip time; turns aside by aside_deg over TURN_S)
-##   [g+2S, g+2S+PAUSE)  pause     (holds still, looks at its hands)
-##   [.., +TURN_S)       turn      (turns back toward her; the turn clip ends in the watch pose)
-## PAUSE_S + TURN_S is one stroke, so the watch clip resumes at clip time 0 on her stroke. Outside her work the child
-## is absent. The choreography and timings are class F.
+## Mini yard choreography. Approach after the worker starts grinding, watch,
+## turn parallel to the worker, copy two strokes, stop and turn back.
+## All positions, headings and bone poses depend only on simulated time.
 
+const ECHO_STROKES := 2
 const APPROACH_S := 4.0
 const APPROACH_M := 3.2
 const PAUSE_S := 1.2
@@ -35,7 +24,7 @@ static func window(watch: Dictionary, worker_durations: Dictionary, craft: Dicti
 	var enter := float(worker_durations.get(str(craft.block.get("enter", "")), 0.0))
 	var stroke := float(worker_durations.get(str(watch.stroke), 2.0))
 	var start := enter + float(watch.get("after_strokes", 5)) * stroke
-	return {"enter": enter, "start": start, "stroke": stroke, "end": start + 2.0 * stroke + PAUSE_S + TURN_S}
+	return {"enter": enter, "start": start, "stroke": stroke, "end": start + (1 + ECHO_STROKES) * stroke + PAUSE_S + TURN_S}
 
 ## The person's state at t: {stage, clip, clip_time, yaw (house frame, radians), worker (her state)}.
 ## person supplies the watch placement and gesture clips. The child is hidden outside the visit.
@@ -46,7 +35,7 @@ static func state_at(person: Dictionary, schedule, t: float, lengths: Dictionary
 	var at := Vector3(float(watch.at[0]), 0.0, float(watch.at[1]))
 	var to_worker: Vector3 = (worker.pos as Vector3) - at
 	var facing := atan2(to_worker.x, to_worker.z)
-	var aside := deg_to_rad(float(watch.get("aside_deg", 35.0)))
+	var parallel := float(worker.yaw)
 	var out := {"stage": "rest", "clip": "", "clip_time": 0.0, "yaw": facing, "worker": worker, "offset_x": APPROACH_M, "visible": false}
 	var wc := _work_clock(schedule, t)
 	if wc.is_empty():
@@ -77,23 +66,25 @@ static func state_at(person: Dictionary, schedule, t: float, lengths: Dictionary
 			return out
 	if u < 0.0 or u >= elapsed:
 		return out
+	var echo_end: float = (1 + ECHO_STROKES) * w.stroke
 	if u < w.stroke:
 		out.stage = "observe"
-	elif u < 2.0 * w.stroke:
+		out.yaw = lerp_angle(facing, parallel, smoothstep(w.stroke - TURN_S, w.stroke, u))
+	elif u < echo_end:
 		out.stage = "echo"
 		out.clip = clips.echo
 		# her own clip time: the echo moves with the stroke it copies (she is on the stroke clip here)
 		out.clip_time = float(worker.clip_time)
-		out.yaw = facing + aside * smoothstep(0.0, TURN_S, u - w.stroke)
-	elif u < 2.0 * w.stroke + PAUSE_S:
+		out.yaw = parallel
+	elif u < echo_end + PAUSE_S:
 		out.stage = "pause"
 		out.clip = clips.pause
-		out.clip_time = minf(u - 2.0 * w.stroke, PAUSE_S - 0.001)
-		out.yaw = facing + aside
+		out.clip_time = minf(u - echo_end, PAUSE_S - 0.001)
+		out.yaw = parallel
 	else:
-		var k: float = u - 2.0 * w.stroke - PAUSE_S
+		var k: float = u - echo_end - PAUSE_S
 		out.stage = "turn"
 		out.clip = clips.turn
 		out.clip_time = minf(k, TURN_S - 0.001)
-		out.yaw = facing + aside * (1.0 - smoothstep(0.0, TURN_S, k))
+		out.yaw = lerp_angle(parallel, facing, smoothstep(0.0, TURN_S, k))
 	return out

@@ -42,7 +42,8 @@ static func at(t: float, day: float, start_fraction: float, lengths: Dictionary)
 		var air := (s - RUN_S) / AIR_S
 		pose.x = direction * RUN_M_S * AIR_S * (air - 0.5)
 		pose.lift = 1.4 * air * (1.0 - air)
-		pose.time = float(lengths.crouch_enter) * 0.35 * sin(PI * air)
+		pose.clip = "child_watch/jump"
+		pose.time = air
 	else:
 		var land := s - RUN_S - AIR_S
 		var stop := clampf(land / LAND_S, 0.0, 1.0)

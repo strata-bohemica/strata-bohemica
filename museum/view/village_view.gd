@@ -36,7 +36,7 @@ var house_boxes: Dictionary = {}      # house id -> AABB of the house model in t
 
 ## occupied: house id -> {"homestead": Dictionary, "craft": Dictionary, "schedule": Schedule}
 ## pending: house id -> homestead not staffed yet (its house still stands, model from its house.model)
-func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dictionary = {}, day_length_s: float = 360.0) -> void:
+func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dictionary = {}) -> void:
 	village = p_village
 	terrain = p_terrain
 	terrain_view = TerrainView.new()
@@ -86,7 +86,6 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		var person := Catalogue.instantiate(str(p.asset))
 		var entry := {"root": person, "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))}
 		if p.has("play_start"):
-			entry["day_length"] = day_length_s
 		var xz := Vector2(float(p.pos[0]), float(p.pos[1])) if p.has("pos") else Vector2.ZERO
 		person.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
 		if p.has("watch"):
@@ -96,9 +95,10 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			xz = Vector2(float(house.pos[0]), float(house.pos[1])) + Vector2(float(p.watch.at[0]), float(p.watch.at[1])).rotated(-house_yaw)
 			entry["house_yaw"] = house_yaw
 			entry["watch_origin"] = xz
-			var library: AnimationLibrary = load(str(p.watch.library))
+		if p.has("animation_library"):
+			var library: AnimationLibrary = load(str(p.animation_library))
 			var player := person.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
-			var lib_name := str(p.watch.library).get_file().get_basename()
+			var lib_name := str(p.animation_library).get_file().get_basename()
 			player.add_animation_library(lib_name, library)
 			for clip in library.get_animation_list():
 				entry.lengths["%s/%s" % [lib_name, clip]] = library.get_animation(clip).length
@@ -220,7 +220,7 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_lengt
 		info.view.apply(info.schedule.state_at(t), night, cutaway, t)
 	for p in people:
 		if p.def.has("play_start"):
-			var play := ChildPlay.at(t, float(p.day_length), float(p.def.play_start), p.lengths)
+			var play := ChildPlay.at(t, day_length, float(p.def.play_start), p.lengths)
 			p.root.visible = play.visible
 			if play.visible:
 				var x := float(p.def.pos[0]) + float(play.x)
@@ -315,6 +315,23 @@ func show_house(id: int, amount: float) -> void:
 	var a := clampf(amount, 0.0, 1.0)
 	root.visible = a > 0.0
 	root.scale = Vector3(1.0, maxf(a, 0.02), 1.0)
+
+## Stable framing leaves the run visible across the clearing and keeps both partners in the yard shot.
+## A null target lets the spectator return to their own overview between appearances.
+func child_camera_target() -> Variant:
+	for p in people:
+		if not p.root.visible:
+			continue
+		var point: Vector2
+		if p.def.has("watch"):
+			var worker := workplace_world(int(p.def.watch.house))
+			point = (p.watch_origin as Vector2).lerp(Vector2(worker.x, worker.z), 0.5)
+		elif p.def.has("play_start"):
+			point = Vector2(float(p.def.pos[0]), float(p.def.pos[1]))
+		else:
+			continue
+		return Vector3(point.x, terrain.height_at(point.x, point.y) + 0.65, point.y)
+	return null
 
 ## World position of a homestead's work place (for the camera).
 func workplace_world(id: int) -> Vector3:

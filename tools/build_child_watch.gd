@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds the Mini child's watching gesture as pose tracks on the shipped PERSON-VAR-001 child rig:
-## res://assets/BREZ-CHILD-001/child_watch.tres, an AnimationLibrary with four clips (watch, echo, pause, turn).
+## res://assets/BREZ-CHILD-001/child_watch.tres, an AnimationLibrary with five clips (watch, echo, pause, turn, jump).
 ## The .tres is plain keyframes; open it on the child's AnimationPlayer to edit a key by hand, or change the pose table
 ## below and run this again:
 ##   godot --headless --path . --script res://tools/build_child_watch.gd
@@ -14,7 +14,7 @@ extends SceneTree
 const CHILD := "res://assets/PERSON-VAR-001/r001/models/person_child.glb"
 const WORKER := "res://assets/WORK-001/r001/models/person_grinding.glb"
 const OUT := "res://assets/BREZ-CHILD-001/child_watch.tres"
-const FPS := 10.0
+const FPS := 5.0
 const STROKE_S := 2.0       # the grinder's `grind` clip
 const PAUSE_S := 1.2        # museum/core/watcher.gd PAUSE_S
 const TURN_S := 0.8         # museum/core/watcher.gd TURN_S
@@ -24,12 +24,16 @@ const TURN_S := 0.8         # museum/core/watcher.gd TURN_S
 const WATCH := {"head": [14, 0, 0], "neck": [6, 0, 0], "chest": [2, 0, 0]}
 const BREATH_DEG := 1.2
 # echo: one small push-and-draw, hands together low in front, a lean that follows the reach.
-const ECHO_BASE := {"spine": [6, 0, 0], "chest": [4, 0, 0], "head": [22, 0, 0],
-	"upper_arm.L": [-34, 0, -9], "upper_arm.R": [-34, 0, 9], "forearm.L": [-46, 0, 0], "forearm.R": [-46, 0, 0],
+const ECHO_BASE := {"spine": [30, 0, 0], "chest": [18, 0, 0], "head": [-10, 0, 0],
+	"upper_arm.L": [-68, 0, -9], "upper_arm.R": [-68, 0, 9], "forearm.L": [-16, 0, 0], "forearm.R": [-16, 0, 0],
 	"hand.L": [12, 0, 0], "hand.R": [12, 0, 0]}
-const ECHO_REACH := {"spine": [6, 0, 0], "upper_arm.L": [-20, 0, 0], "upper_arm.R": [-20, 0, 0],
+const ECHO_REACH := {"spine": [15, 0, 0], "upper_arm.L": [-32, 0, 0], "upper_arm.R": [-32, 0, 0],
 	"forearm.L": [24, 0, 0], "forearm.R": [24, 0, 0]}      # added at full forward reach, subtracted at full draw
 const ECHO_EASE_S := 0.4
+# At the jump apex the arms spread for balance and both knees tuck beneath the child.
+const JUMP := {"upper_arm.L": [0, 0, 65], "upper_arm.R": [0, 0, -65],
+	"thigh.L": [-38, 0, 0], "thigh.R": [-38, 0, 0], "shin.L": [62, 0, 0], "shin.R": [62, 0, 0],
+	"chest": [12, 0, 0], "head": [-5, 0, 0]}
 # pause: still, looking down at its own hands, a slight tilt of the head.
 const PAUSE := {"head": [26, 10, 4], "neck": [8, 0, 0], "chest": [2, 0, 0],
 	"upper_arm.L": [-14, 0, -6], "upper_arm.R": [-14, 0, 6], "forearm.L": [-38, 0, 0], "forearm.R": [-38, 0, 0],
@@ -57,6 +61,7 @@ func _initialize() -> void:
 	_pelvis_pos = _skel.get_bone_pose_position(_skel.find_bone("pelvis"))
 	var stroke := _stroke_curve()
 	var lib := AnimationLibrary.new()
+	lib.add_animation("jump", _clip(1.0, false, func(t): return _blend({}, JUMP, sin(PI * t))))
 	lib.add_animation("watch", _clip(STROKE_S, true, func(t): return _watch(t)))
 	lib.add_animation("echo", _clip(STROKE_S, false, func(t): return _echo(t, stroke)))
 	lib.add_animation("pause", _clip(PAUSE_S, false, func(t): return _blend(_watch(0.0), PAUSE, _ease(t / PAUSE_SETTLE_S))))

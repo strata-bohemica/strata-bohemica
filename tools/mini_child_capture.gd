@@ -1,6 +1,6 @@
 extends SceneTree
 ## Capture the actual Mini in a fixed-size spectator viewport, independent of the window manager.
-## godot --path . --script res://tools/mini_child_capture.gd -- OUTPUT_DIR shared|play YAW_DEG SEASON_INDEX [focus]
+## godot --path . --script res://tools/mini_child_capture.gd -- OUTPUT_DIR shared|play YAW_DEG SEASON_INDEX [closer]
 ## Frames are written at 12 fps. Season indices 0..3 select spring through winter.
 const Scene = preload("res://museum/app/museum_village.tscn")
 const Watcher = preload("res://museum/core/watcher.gd")
@@ -23,13 +23,13 @@ func _initialize() -> void:
 	viewport.add_child(app)
 	await process_frame
 	app.paused = true
-	print("capture args ", args)
 	if not app._change_village("bronze_late", true, 0.0):
 		quit(2)
 		return
 	if not app.transition.is_empty():
 		app._apply_transition(1.0)
-	app.select(3 if args.size() > 4 and args[4] == "focus" else 0)
+	app.select(0)
+	app.observer.child_camera.button_pressed = args.size() > 4 and args[4] == "closer"
 	app.set_process(false)
 	app.orbit_yaw = deg_to_rad(float(args[2]))
 	for layer in app.find_children("*", "CanvasLayer", true, false):
@@ -49,19 +49,20 @@ func _initialize() -> void:
 		if args[1] == "play" and p.def.has("play_start"):
 			start = day * float(p.def.play_start) - 0.5
 			duration = ChildPlay.DURATION + 1.0
-	print("capture interval ", start, " + ", duration)
 	if duration <= 0.0:
 		quit(3)
 		return
 	start += 12.0 * int(args[3]) * day
+	var closest := INF
 	for i in ceili(duration * FPS):
 		app.t = start + i / FPS
-		app._refresh(0.0)
+		app._refresh(0.0 if i == 0 else 1.0 / FPS)
+		closest = minf(closest, app.cam_dist)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var frame := viewport.get_texture().get_image()
 		if frame.save_jpg(output.path_join("%04d.jpg" % i), 0.95) != OK:
 			quit(4)
 			return
-	print("captured ", args[1], " at ", app.cam_dist, " m, ", args[2], " degrees, ", app.season_id)
+	print("captured ", args[1], ", closest camera ", closest, " m, yaw ", args[2], ", ", app.season_id)
 	quit()

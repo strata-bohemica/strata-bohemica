@@ -151,19 +151,19 @@ func _check_timeline(t, view, child: Dictionary, world: Dictionary) -> void:
 					view_synced = view_synced and its.current_animation.ends_with("/echo") and hers.current_animation == str(w.stroke) \
 						and absf(its.current_animation_position - hers.current_animation_position) < 1e-4
 			elif s.stage == "pause":
-				aside_ok = aside_ok and absf(off - deg_to_rad(float(w.aside_deg))) < 1e-3
-			elif s.stage in ["watch", "observe"] and s.clip != "walk":
+				aside_ok = aside_ok and absf(angle_difference(s.yaw, s.worker.yaw)) < 1e-3
+			elif s.stage == "watch" and s.clip != "walk":
 				faced = faced and absf(off) < 1e-4
 			x += STEP
 		var expect: Array[String] = ["watch", "observe", "echo", "pause", "turn", "watch"]
 		t.eq(order, expect, "work at %.1f s: watch, observe, echo once, pause, turn back, watch" % t0)
 		if order == expect:
 			gestures += 1
-		t.ok(absf(echo_to - echo_from + STEP - 2.0) < STEP * 1.5, "the echo lasts one stroke (%.2f s)" % (echo_to - echo_from + STEP))
+		t.ok(absf(echo_to - echo_from + STEP - 4.0) < STEP * 1.5, "the echo spans two strokes (%.2f s)" % (echo_to - echo_from + STEP))
 		t.ok(synced, "the echo plays at the grinder's own clip time on her stroke")
 		t.ok(view_synced, "on screen the child's echo and her grind are at the same clip position")
 		t.ok(faced, "while it watches, the child faces her")
-		t.ok(aside_ok, "it pauses turned aside")
+		t.ok(aside_ok, "it pauses parallel to the worker")
 		var end := t0 + float(Watcher.window(w, sched.durations.worker, sched.craft).end) + 0.01
 		var after: Dictionary = Watcher.state_at(child.def, sched, end, child.lengths)
 		t.eq(after.stage, "watch", "after the turn it watches her again")
@@ -178,7 +178,7 @@ func _check_timeline(t, view, child: Dictionary, world: Dictionary) -> void:
 	t.ok(not night.visible, "child is absent outside the grinder's work")
 	var window := Watcher.window(w, sched.durations.worker, sched.craft)
 	var start := first_work + float(window.start)
-	for sample in [[-Watcher.APPROACH_S - 0.1, false], [-Watcher.APPROACH_S + 0.1, true], [0.0, true], [float(window.end) - float(window.start) + Watcher.APPROACH_S, false]]:
+	for sample in [[-Watcher.APPROACH_S - 0.1, false], [-Watcher.APPROACH_S + 0.1, true], [0.0, true], [float(window.end) - float(window.start) + Watcher.APPROACH_S + 0.001, false]]:
 		view.apply(start + float(sample[0]), 0.0, false)
 		t.eq(child.root.visible, sample[1], "the view shows the child only during the visit at offset %.1f" % float(sample[0]))
 
@@ -221,6 +221,19 @@ func _check_play(t, view, world) -> void:
 		return
 	var day := float(world.period.day_length_s)
 	var start := day * float(player.def.play_start)
+	var watcher: Dictionary = {}
+	for p in view.people:
+		if p.def.has("watch"):
+			watcher = p
+	var schedule = view.homesteads[int(watcher.def.watch.house)].schedule
+	var overlapping := 0
+	for tick in ceili(day * 2.0):
+		var time := tick * 0.5
+		var shared := Watcher.state_at(watcher.def, schedule, time, watcher.lengths)
+		var solo := ChildPlay.at(time, day, float(player.def.play_start), player.lengths)
+		if shared.visible and solo.visible:
+			overlapping += 1
+	t.eq(overlapping, 0, "the camera never has to choose between simultaneous child moments")
 	var first_crossing := start + 2.0 + ChildPlay.BACK_S + ChildPlay.RUN_S + ChildPlay.AIR_S * 0.5
 	var origin := Vector2(float(player.def.pos[0]), float(player.def.pos[1]))
 	for season_day in [0, 12, 24, 36]:
@@ -250,6 +263,26 @@ func _switch_paused(t) -> void:
 	app._change_village("bronze_late", true, 0.0)
 	app.t = 190.0
 	app._refresh(0.0)
+	t.ok(app.observer.child_camera.visible and not app.observer.child_camera.button_pressed, "closer views are offered and off by default in Mini")
+	t.eq(app.cam_dist, app.base_dist(), "the running child does not change ordinary spectator zoom")
+	app.observer.child_camera.button_pressed = true
+	app._refresh(0.0)
+	var close_dist: float = app.CHILD_CAMERA_DIST * (1.35 if app.narrow else 1.0)
+	t.ok(is_equal_approx(app.cam_dist, close_dist), "opt-in frames the play at a readable distance")
+	var play_target: Vector3 = app.cam_target
+	app.t = 130.0
+	app._refresh(0.0)
+	t.ok(is_equal_approx(app.cam_dist, close_dist), "opt-in also frames the shared visit")
+	t.ok(app.cam_target.distance_to(play_target) > 10.0, "the two moments have distinct targets")
+	app.t = 10.0
+	app._refresh(0.0)
+	t.eq(app.cam_dist, app.dist_goal, "between visits the viewer's distance returns")
+	app.t = 190.0
+	app._refresh(0.0)
+	t.eq(app.cam_target, play_target, "a time jump restores the same framing")
+	app.observer.child_camera.button_pressed = false
+	app._refresh(0.0)
+	t.eq(app.cam_dist, app.dist_goal, "disabling close views restores the overview immediately")
 	var first: Vector3
 	for p in app.village.people:
 		if p.def.has("play_start"):
@@ -257,6 +290,8 @@ func _switch_paused(t) -> void:
 			_check_orbits(t, app, p)
 			t.ok(p.root.visible, "child visible at play time in Mini")
 	app._change_village("bronze_late", false, 0.0)
+	app._refresh(0.0)
+	t.ok(not app.observer.child_camera.visible, "Maxi hides the Mini camera setting")
 	t.ok(app.village.people.all(func(p): return not p.def.has("watch") and not p.def.has("play_start")), "switch to Maxi removes both Mini performances")
 	app._change_village("bronze_late", true, 0.0)
 	app.t = 190.0
