@@ -16,6 +16,7 @@ var terrain
 var village: Dictionary
 var assemblies := preload("res://museum/view/landscape_assemblies.gd").new()
 var terrain_view
+var seasonal_yards: Array[Dictionary] = []
 var homesteads: Dictionary = {}      # house id -> {"view": HomesteadView, "schedule": Schedule, "data": Dictionary}
 var empty_houses: Array[Node3D] = []
 var trees: Array[Node3D] = []
@@ -46,6 +47,14 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		add_child(tree)
 		trees.append(tree)
 		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
+	for animal in village.get("landscape_animals", []):
+		var root := Catalogue.instantiate(str(animal.asset))
+		root.name = str(animal.id)
+		var x := float(animal.pos[0])
+		var z := float(animal.pos[1])
+		root.position = Vector3(x, terrain.height_at(x, z), z)
+		root.rotation.y = deg_to_rad(float(animal.yaw_deg))
+		add_child(root)
 	for s in village.get("structures", []):
 		var node := Catalogue.instantiate(str(s.model))
 		node.position = Vector3(float(s.pos[0]), terrain.height_at(float(s.pos[0]), float(s.pos[1])), float(s.pos[1]))
@@ -124,6 +133,17 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			var view := HomesteadView.new()
 			root.add_child(view)
 			view.build(info.homestead, info.craft, info.schedule.ground)
+			if h.has("yard_mesh"):
+				var yard := MeshInstance3D.new()
+				yard.name = "WorkingYard"
+				yard.mesh = load(str(h.yard_mesh))
+				root.add_child(yard)
+				var offset: Array = h.get("yard_offset", [0, 0])
+				yard.position = view.workplace.origin + Vector3(offset[0], 0, offset[1])
+				var at := root.transform * yard.position
+				yard.position.y = terrain.height_at(at.x, at.z) - root_y
+				if h.has("yard_seasons"):
+					seasonal_yards.append({"yard": yard, "seasons": h.yard_seasons})
 			homesteads[int(h.id)] = {"view": view, "schedule": info.schedule, "data": info.homestead, "root": root}
 			house_boxes[int(h.id)] = _model_box(view.house, root)
 		elif pending.has(int(h.id)):
@@ -199,6 +219,8 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 	if season_id == _tree_season:
 		return
 	_tree_season = season_id
+	for entry in seasonal_yards:
+		entry.yard.visible = season_id in entry.seasons
 	for entry in tree_entries:
 		var tint := Season.foliage_tint(season_id, str(entry.kind))
 		var density := Season.foliage_density(season_id, str(entry.kind))
