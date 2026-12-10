@@ -1,7 +1,7 @@
 {
   "id": "late_neolithic",
   "schema": 1,
-  "disc_radius_m": 70.0,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Late Neolithic settlement on the museum terrain, T0 step: 4 longhouses (2 with antae, 2 with an apse) in two loose rows, turned 6 degrees west of north as the house model's notes give; positions are our choice (F). No rondel, pits, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Dlouhý dům s apsidou",
       "class": "F",
       "pos": [
-        34.5,
-        25.5
+        -68.5,
+        -110.5
       ],
-      "y": 10.93,
+      "y": 93.315,
       "yaw_deg": 6.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Dlouhý dům s předsíní",
       "class": "F",
       "pos": [
-        9.0,
-        16.5
+        -94.0,
+        -119.5
       ],
-      "y": 10.88,
+      "y": 92.953,
       "yaw_deg": 6.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Dlouhý dům s apsidou",
       "class": "F",
       "pos": [
-        34.5,
-        -25.5
+        -68.5,
+        -161.5
       ],
-      "y": 14.86,
+      "y": 93.647,
       "yaw_deg": 6.0,
       "door": "S"
     },
@@ -49,10 +49,10 @@
       "label": "Dlouhý dům s předsíní",
       "class": "F",
       "pos": [
-        21.0,
-        -30.0
+        -82.0,
+        -166.0
       ],
-      "y": 15.25,
+      "y": 93.54,
       "yaw_deg": 6.0,
       "door": "S"
     }
@@ -60,105 +60,51 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "points": [
-      [
-        -52.09,
-        43.71
-      ],
-      [
-        -52.68,
-        40.0
-      ],
-      [
-        -53.82,
-        36.0
-      ],
-      [
-        -55.21,
-        32.0
-      ],
-      [
-        -56.39,
-        28.0
-      ],
-      [
-        -56.86,
-        24.0
-      ],
-      [
-        -56.23,
-        20.0
-      ],
-      [
-        -54.38,
-        16.0
-      ],
-      [
-        -51.52,
-        12.0
-      ],
-      [
-        -48.13,
-        8.0
-      ],
-      [
-        -44.84,
-        4.0
-      ],
-      [
-        -42.25,
-        -0.0
-      ],
-      [
-        -40.8,
-        -4.0
-      ],
-      [
-        -40.61,
-        -8.0
-      ],
-      [
-        -41.49,
-        -12.0
-      ],
-      [
-        -43.02,
-        -16.0
-      ],
-      [
-        -44.65,
-        -20.0
-      ],
-      [
-        -45.95,
-        -24.0
-      ],
-      [
-        -46.67,
-        -28.0
-      ],
-      [
-        -46.86,
-        -32.0
-      ],
-      [
-        -46.81,
-        -36.0
-      ],
-      [
-        -46.94,
-        -40.0
-      ],
-      [
-        -47.65,
-        -44.0
-      ],
-      [
-        -48.84,
-        -47.31
-      ]
-    ],
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
-  "trees": []
+  "trees": [],
+  "landscape": "twin_crowns",
+  "overview_center": [
+    -78.2,
+    -139.4
+  ],
+  "platforms": [
+    {
+      "bounds": [
+        -75.5,
+        -117.5,
+        -61.5,
+        -103.5
+      ],
+      "level_m": 93.315
+    },
+    {
+      "bounds": [
+        -101.0,
+        -126.5,
+        -87.0,
+        -112.5
+      ],
+      "level_m": 92.953
+    },
+    {
+      "bounds": [
+        -75.5,
+        -168.5,
+        -61.5,
+        -154.5
+      ],
+      "level_m": 93.647
+    },
+    {
+      "bounds": [
+        -89.0,
+        -173.0,
+        -75.0,
+        -159.0
+      ],
+      "level_m": 93.54
+    }
+  ]
 }

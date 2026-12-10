@@ -49,6 +49,10 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		node.position = Vector3(float(s.pos[0]), terrain.height_at(float(s.pos[0]), float(s.pos[1])), float(s.pos[1]))
 		node.rotation.y = deg_to_rad(float(s.yaw_deg))
 		node.scale = Vector3.ONE * float(s.get("scale", 1.0))
+		if s.get("open_gate", false):
+			# The corridor leaf is authored with its origin at the hinge.
+			var leaf := node.find_child("GateLeaf", true, false) as Node3D
+			leaf.rotate_y(PI / 2.0)
 		add_child(node)
 		structures.append(node)
 	for crop in village.get("crop_patches", []):
@@ -180,6 +184,7 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 func set_landscape_visible(on: bool) -> void:
 	if terrain_view != null:
 		terrain_view.visible = on
+		terrain_view.set_collision_active(on)
 	for tree in trees:
 		tree.visible = on
 	for patch in crop_patches:

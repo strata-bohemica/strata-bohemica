@@ -5,7 +5,7 @@ const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const VILLAGE := "res://museum/data/villages/high_medieval.json"
-const TERRAIN := "res://museum/data/villages/breznice-terrain.json"
+const TERRAIN := "res://museum/data/landscape/twin_crowns.json"
 
 ## The farthest parcel corner from the village centre (the disc origin). Pure, so a broken parcel can be
 ## proved to fail the check in the control below.
@@ -30,7 +30,7 @@ func _init() -> void:
 	t.eq(Schema.validate_terrain(td).size(), 0, "the shared terrain validates")
 
 	var radius := float(v.disc_radius_m)
-	t.ok(absf(radius - 70.0) < 1e-9, "disc_radius_m stays 70 m (the parcels were reduced instead)")
+	t.ok(absf(radius - 500.0) < 1e-9, "the shared terrace extends 500 metres from the origin")
 
 	# Eight usedlosti, one parcel each, two rows of four.
 	var houses: Array = v.houses
@@ -106,23 +106,30 @@ func _init() -> void:
 	for key in ["layout", "common", "pond"]:
 		t.ok(str(v.get(key, {}).get("note", "")).contains("(R)") or str(v.get(key, {}).get("note", "")).contains("(E)"), "the %s note carries a class" % key)
 
-	# SB-177: the MED epoch uses its own terrain with landscape cuts, not a bare shared patch.
+	# The shared surface supports local earthworks. Test the actual loaded heights.
 	var period = Schema.load_json("res://museum/data/periods/high_medieval.json")
-	t.eq(str(period.village.terrain), "villages/high_medieval-terrain.json", "MED uses its own terrain file")
-	var med_terrain = Schema.load_json("res://museum/data/villages/high_medieval-terrain.json")
-	t.eq(Schema.validate_terrain(med_terrain).size(), 0, "the MED terrain validates")
-	t.ok(med_terrain.has("cuts") and med_terrain.cuts.size() >= 3, "the MED terrain has landscape cuts")
-	var cut_kinds := {}
-	for c in med_terrain.cuts:
-		var cp := Vector2(float(c.x), float(c.z))
-		t.ok(cp.length() + float(c.radius_m) <= radius + 1e-6, "a terrain cut stays inside the disc")
-		if cp.length() < 10.0:
-			cut_kinds["pond"] = true
-		elif float(c.x) < 0.0:
-			cut_kinds["millrace"] = true
-		else:
-			cut_kinds["hollow_way"] = true
-	t.ok(cut_kinds.has("pond") and cut_kinds.has("millrace") and cut_kinds.has("hollow_way"), "terrain cuts cover pond, millrace and hollow way")
+	t.eq(str(period.village.terrain), "landscape/twin_crowns.json", "MED uses the shared terrain")
+	var world := preload("res://museum/app/village_loader.gd").load_all("high_medieval")
+	var base = preload("res://museum/core/terrain.gd").from_dict(td)
+	t.ok(v.cuts.size() >= 4, "pond and hollow way have local cuts")
+	for cut in v.cuts:
+		t.ok(world.terrain.height_at(cut.x,cut.z) < base.height_at(cut.x,cut.z), "earthwork lowers the surface at its centre")
+	var race: Array = v.millrace.points
+	for i in range(1,race.size()):
+		t.ok(race[i][1] < race[i-1][1], "the race drains downstream")
+		t.ok(world.terrain.height_at(race[i][0],race[i][2]) < race[i][1], "the water runs above its excavated bed")
+	var mill: Dictionary
+	for structure in v.structures:
+		if structure.model == "MED-MILL-001/mill_house":
+			mill = structure
+	var basis := Basis(Vector3.UP,deg_to_rad(float(mill.yaw_deg)))
+	var origin := Vector3(mill.pos[0],world.terrain.height_at(mill.pos[0],mill.pos[1]),mill.pos[1])
+	var mill_model := Catalogue.instantiate(mill.model)
+	for join in [["leat_join",5],["tailrace_join",6]]:
+		var end: Array = race[join[1]]
+		var anchor: Vector3 = (mill_model.find_child(join[0],true,false) as Node3D).position
+		t.ok((origin+basis*anchor).distance_to(Vector3(end[0],end[1],end[2])) < 0.06, "%s touches the designed water surface (%s vs %s)" % [join[0],origin+basis*anchor,end])
+	mill_model.free()
 
 	# Vegetation and memory objects are recorded and stay inside the disc; their refs are known.
 	# SB-360: the mill, the vegetation and the memory objects are entries of `structures` (the view draws them; test_med_objects)

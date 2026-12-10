@@ -45,9 +45,13 @@ func _cut(c: Dictionary) -> void:
 	var half := Vector2.ZERO
 	if c.get("half_extents_m") is Array and (c.half_extents_m as Array).size() >= 2:
 		half = Vector2(maxf(0.0, float(c.half_extents_m[0])), maxf(0.0, float(c.half_extents_m[1])))
-	for row in range(size):
+	# Bound the scan by the circumscribed radius, including rotated rectangles.
+	var reach := (half.length() if shape == "rect" else r) + edge
+	var rows := Vector2i(maxi(0, floori((z0-cz-reach)/step)), mini(size, ceili((z0-cz+reach)/step)+1))
+	var cols := Vector2i(maxi(0, floori((cx-reach-x0)/step)), mini(size, ceili((cx+reach-x0)/step)+1))
+	for row in range(rows.x, rows.y):
 		var z := z0 - row * step
-		for col in range(size):
+		for col in range(cols.x, cols.y):
 			var x := x0 + col * step
 			var dx := x - cx
 			var dz := z - cz
@@ -84,6 +88,31 @@ func height_at(x: float, z: float) -> float:
 	var bottom := lerpf(_h(c, r + 1), _h(c + 1, r + 1), tx)
 	return lerpf(top, bottom, tz)
 
+## The spectator starts climbing before a steep cliff. Bound each axis of
+## the clearance surface to 1.8 m per metre while keeping it above the mesh.
+var _flight_surface: RefCounted
+
+func flight_height_at(x: float, z: float) -> float:
+	if _flight_surface == null:
+		_flight_surface = get_script().new()
+		_flight_surface.size = size
+		_flight_surface.x0 = x0
+		_flight_surface.z0 = z0
+		_flight_surface.step = step
+		var envelope := heights.duplicate()
+		var rise := 1.8 * step
+		for stride in [1, size]:
+			for line in size:
+				var first: int = line * size if stride == 1 else line
+				for offset in range(1, size):
+					var i: int = first + offset * stride
+					envelope[i] = maxf(envelope[i], envelope[i - stride] - rise)
+				for offset in range(size - 2, -1, -1):
+					var i: int = first + offset * stride
+					envelope[i] = maxf(envelope[i], envelope[i + stride] - rise)
+		_flight_surface.heights = envelope
+	return _flight_surface.height_at(x, z)
+
 func normal_at(x: float, z: float) -> Vector3:
 	var e := step
 	var dx := height_at(x + e, z) - height_at(x - e, z)
@@ -108,3 +137,39 @@ func spread_in_circle(x: float, z: float, r: float) -> float:
 			b += 0.5
 		a += 0.5
 	return hi - lo
+
+## Grade an axis-aligned building yard and feather its edge over one sample.
+func level_platform(bounds: Array, level: float) -> void:
+	var left := maxi(0, floori((float(bounds[0])-step-x0)/step))
+	var right := mini(size-1, ceili((float(bounds[2])+step-x0)/step))
+	var top := maxi(0, floori((z0-float(bounds[3])-step)/step))
+	var bottom := mini(size-1, ceili((z0-float(bounds[1])+step)/step))
+	for row in range(top,bottom+1):
+		for col in range(left,right+1):
+			var x := x0+col*step
+			var z := z0-row*step
+			var edge := Vector2(x-clampf(x,bounds[0],bounds[2]), z-clampf(z,bounds[1],bounds[3])).length()
+			var i := row*size+col
+			heights[i] = lerpf(level, heights[i], smoothstep(0,step,edge))
+
+## Excavate the millrace to the designed water profile, including its tailwater.
+func grade_channel(course: Dictionary) -> void:
+	var points: Array = course.points
+	var half_width := float(course.width_m) * 0.5
+	var margin := half_width + step * 1.5
+	for i in range(1, points.size()):
+		var p: Array = points[i-1]
+		var q: Array = points[i]
+		var a := Vector2(p[0],p[2])
+		var b := Vector2(q[0],q[2])
+		var lo := a.min(b) - Vector2.ONE * margin
+		var hi := a.max(b) + Vector2.ONE * margin
+		for row in range(maxi(0, floori((z0-hi.y)/step)), mini(size, ceili((z0-lo.y)/step)+1)):
+			for col in range(maxi(0, floori((lo.x-x0)/step)), mini(size, ceili((hi.x-x0)/step)+1)):
+				var at := Vector2(x0+col*step,z0-row*step)
+				var near := Geometry2D.get_closest_point_to_segment(at,a,b)
+				var bank := smoothstep(half_width, margin, at.distance_to(near))
+				var t := a.distance_to(near) / a.distance_to(b)
+				var bed := lerpf(p[1],q[1],t) - float(course.bed_depth_m)
+				var idx := row*size+col
+				heights[idx] = minf(heights[idx], lerpf(bed, heights[idx], bank))

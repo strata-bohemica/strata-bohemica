@@ -262,6 +262,8 @@ static func validate_structures(list: Variant, disc_radius_m: float) -> PackedSt
 			errors.append("%s: yaw_deg must be a number" % where)
 		if s.has("scale") and not ((s.scale is float or s.scale is int) and float(s.scale) > 0.0):
 			errors.append("%s: scale must be a positive number" % where)
+		if s.has("open_gate") and not (s.open_gate is bool and s.get("model") == "ENE-PALISADE-001/gate_corridor_12m"):
+			errors.append("%s: open_gate is a boolean for the corridor gate" % where)
 		if s.has("name") and not (s.name is Dictionary and s.name.has("cs") and s.name.has("en")):
 			errors.append("%s: name needs cs and en" % where)
 		if s.has("class") and not str(s["class"]) in ["E", "R", "F"]:
@@ -281,6 +283,11 @@ static func validate_village(d: Dictionary, day_length_s: float = 360.0) -> Pack
 		_need(p, ["pos", "orig_house_id", "note"], "abandoned platform", errors)
 		if p is Dictionary and p.has("state") and not str(p.state) in ["roof_in", "walls_down", "grassed", "dig", "frame", "abandoned", "refuse", "levelled"]:
 			errors.append("abandoned platform: unknown state '%s'" % p.state)
+	for platform in d.get("platforms", []):
+		if not platform is Dictionary or not platform.get("bounds") is Array or platform.bounds.size() != 4 or not platform.has("level_m"):
+			errors.append("village: a platform needs four bounds and a level")
+		elif platform.bounds[0] >= platform.bounds[2] or platform.bounds[1] >= platform.bounds[3]:
+			errors.append("village: inverted platform bounds")
 	errors.append_array(validate_structures(d.get("structures", []), float(d.disc_radius_m)))
 	if (d.has("barrows") or d.has("abandoned_platforms")) and str(d.get("memory_class", "")) != "F":
 		errors.append("village: a memory layer needs memory_class \"F\"")

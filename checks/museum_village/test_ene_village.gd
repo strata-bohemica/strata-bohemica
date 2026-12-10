@@ -5,17 +5,18 @@ const T = preload("res://checks/museum_village/t.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Terrain = preload("res://museum/core/terrain.gd")
 const VILLAGE := "res://museum/data/villages/eneolithic.json"
-const TERRAIN := "res://museum/data/villages/eneolithic-terrain.json"
+const Loader = preload("res://museum/app/village_loader.gd")
 
 func _init() -> void:
 	var t := T.new()
 	var v: Dictionary = Schema.load_json(VILLAGE)
-	var td: Dictionary = Schema.load_json(TERRAIN)
+	var w := Loader.load_all("eneolithic")
+	var td: Dictionary = w.terrain_data
 	t.ok(not v.is_empty() and not td.is_empty(), "ENE village and terrain load")
 	if v.is_empty() or td.is_empty():
 		quit(t.finish("ene_village"))
 		return
-	var terrain = Terrain.from_dict(td)
+	var terrain = w.terrain
 	t.eq(Schema.validate_village(v).size(), 0, "the ENE village validates %s" % [Schema.validate_village(v)])
 	t.eq(Schema.validate_terrain(td).size(), 0, "the ENE terrain validates %s" % [Schema.validate_terrain(td)])
 	t.eq(v.houses.size(), 9, "nine houses (SB-379: the abandoned outer one stands as a house)")
@@ -71,5 +72,5 @@ func _init() -> void:
 		t.ok(terrain.spread_in_circle(p.x, p.y, 3.0) < 0.35, "house %d stands on a level pad (%.2f m)" % [int(h.id), terrain.spread_in_circle(p.x, p.y, 3.0)])
 		t.ok(absf(terrain.height_at(p.x, p.y) - float(h.y)) < 0.05, "house %d: y matches the terrain" % int(h.id))
 	# the plateau itself: flat top, readable bank
-	t.ok(terrain.spread_in_circle(8.0, 16.0, 12.0) < 0.1, "the spur top is flat")
+	t.ok(terrain.spread_in_circle(v.houses[0].pos[0], v.houses[0].pos[1], 12.0) < 0.1, "the spur top is flat")
 	quit(t.finish("ene_village"))

@@ -1,7 +1,7 @@
 {
   "id": "migration_period",
   "schema": 1,
-  "disc_radius_m": 70.0,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Migration-period farmstead on the museum terrain, T0 step: one farmstead of two sunken huts about 10 m apart (the plan gives 6-10 m), the larger lived in, the smaller a store or workshop. The sunken huts stand on the surface until the terrain cut-out (F). Positions are our choice (F). No yard, pits, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Větší zemnice",
       "class": "F",
       "pos": [
-        24.0,
-        18.0
+        -81.0,
+        -103.0
       ],
-      "y": 10.62,
+      "y": 92.953,
       "yaw_deg": 0.0,
       "door": "S",
       "note": "F: a sunken hut, standing on the surface until the terrain cut-out (T1)."
@@ -24,10 +24,10 @@
       "label": "Menší zemnice",
       "class": "F",
       "pos": [
-        34.0,
-        17.0
+        -71.0,
+        -104.0
       ],
-      "y": 10.64,
+      "y": 93.195,
       "yaw_deg": 0.0,
       "door": "S",
       "note": "F: a sunken hut, standing on the surface until the terrain cut-out (T1)."
@@ -36,105 +36,33 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "points": [
-      [
-        -52.09,
-        43.71
-      ],
-      [
-        -52.68,
-        40.0
-      ],
-      [
-        -53.82,
-        36.0
-      ],
-      [
-        -55.21,
-        32.0
-      ],
-      [
-        -56.39,
-        28.0
-      ],
-      [
-        -56.86,
-        24.0
-      ],
-      [
-        -56.23,
-        20.0
-      ],
-      [
-        -54.38,
-        16.0
-      ],
-      [
-        -51.52,
-        12.0
-      ],
-      [
-        -48.13,
-        8.0
-      ],
-      [
-        -44.84,
-        4.0
-      ],
-      [
-        -42.25,
-        -0.0
-      ],
-      [
-        -40.8,
-        -4.0
-      ],
-      [
-        -40.61,
-        -8.0
-      ],
-      [
-        -41.49,
-        -12.0
-      ],
-      [
-        -43.02,
-        -16.0
-      ],
-      [
-        -44.65,
-        -20.0
-      ],
-      [
-        -45.95,
-        -24.0
-      ],
-      [
-        -46.67,
-        -28.0
-      ],
-      [
-        -46.86,
-        -32.0
-      ],
-      [
-        -46.81,
-        -36.0
-      ],
-      [
-        -46.94,
-        -40.0
-      ],
-      [
-        -47.65,
-        -44.0
-      ],
-      [
-        -48.84,
-        -47.31
-      ]
-    ],
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
-  "trees": []
+  "trees": [],
+  "landscape": "twin_crowns",
+  "overview_center": [
+    -76.0,
+    -103.5
+  ],
+  "platforms": [
+    {
+      "bounds": [
+        -88.0,
+        -110.0,
+        -74.0,
+        -96.0
+      ],
+      "level_m": 92.953
+    },
+    {
+      "bounds": [
+        -78.0,
+        -111.0,
+        -64.0,
+        -97.0
+      ],
+      "level_m": 93.195
+    }
+  ]
 }

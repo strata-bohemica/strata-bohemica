@@ -1,7 +1,7 @@
 {
   "id": "roman_period",
   "schema": 1,
-  "disc_radius_m": 70.0,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Roman-period hamlet on the museum terrain, T0 step: 2 post houses (6 x 5 m and 5.6 x 5 m), one per homestead, and one sunken hut (4.2 x 3.4 m, SB-379), within 45 m of each other as the plan asks; positions are our choice (F). The sunken hut stands on the surface (the epoch has no terrain file of its own, so no cut-out); storage pits wait for the terrain cut-out. No fields, paths or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Kůlový dům 6 × 5 m",
       "class": "F",
       "pos": [
-        29.0,
-        18.0
+        -76.0,
+        -103.0
       ],
-      "y": 10.64,
+      "y": 93.065,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Kůlový dům 5,6 × 5 m",
       "class": "F",
       "pos": [
-        11.0,
-        18.0
+        -94.0,
+        -103.0
       ],
-      "y": 10.88,
+      "y": 92.67,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Zemnice 4,2 × 3,4 m",
       "class": "F",
       "pos": [
-        29.0,
-        31.0
+        -76.0,
+        -90.0
       ],
-      "y": 11.33,
+      "y": 92.85,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -47,105 +47,42 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "points": [
-      [
-        -52.09,
-        43.71
-      ],
-      [
-        -52.68,
-        40.0
-      ],
-      [
-        -53.82,
-        36.0
-      ],
-      [
-        -55.21,
-        32.0
-      ],
-      [
-        -56.39,
-        28.0
-      ],
-      [
-        -56.86,
-        24.0
-      ],
-      [
-        -56.23,
-        20.0
-      ],
-      [
-        -54.38,
-        16.0
-      ],
-      [
-        -51.52,
-        12.0
-      ],
-      [
-        -48.13,
-        8.0
-      ],
-      [
-        -44.84,
-        4.0
-      ],
-      [
-        -42.25,
-        -0.0
-      ],
-      [
-        -40.8,
-        -4.0
-      ],
-      [
-        -40.61,
-        -8.0
-      ],
-      [
-        -41.49,
-        -12.0
-      ],
-      [
-        -43.02,
-        -16.0
-      ],
-      [
-        -44.65,
-        -20.0
-      ],
-      [
-        -45.95,
-        -24.0
-      ],
-      [
-        -46.67,
-        -28.0
-      ],
-      [
-        -46.86,
-        -32.0
-      ],
-      [
-        -46.81,
-        -36.0
-      ],
-      [
-        -46.94,
-        -40.0
-      ],
-      [
-        -47.65,
-        -44.0
-      ],
-      [
-        -48.84,
-        -47.31
-      ]
-    ],
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
-  "trees": []
+  "trees": [],
+  "landscape": "twin_crowns",
+  "overview_center": [
+    -82.0,
+    -98.7
+  ],
+  "platforms": [
+    {
+      "bounds": [
+        -83.0,
+        -110.0,
+        -69.0,
+        -96.0
+      ],
+      "level_m": 93.065
+    },
+    {
+      "bounds": [
+        -101.0,
+        -110.0,
+        -87.0,
+        -96.0
+      ],
+      "level_m": 92.67
+    },
+    {
+      "bounds": [
+        -83.0,
+        -97.0,
+        -69.0,
+        -83.0
+      ],
+      "level_m": 92.85
+    }
+  ]
 }

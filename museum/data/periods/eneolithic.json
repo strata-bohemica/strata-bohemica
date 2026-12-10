@@ -13,7 +13,7 @@
   "village": {
     "layout": "villages/eneolithic.json",
     "furrows": "villages/eneolithic-furrows.json",
-    "terrain": "villages/eneolithic-terrain.json"
+    "terrain": "landscape/twin_crowns.json"
   },
   "homesteads": [
     "hs-01",
@@ -29,10 +29,10 @@
   "exhibits": [],
   "class_note": {
     "cs": "Hypotetický skanzen (F): složená rekonstrukce řivnáčské ostrožní osady. Stavby podle Denemarku a Kolínska, terén muzea; žádné tvrzení o skutečném osídlení konkrétní lokality.",
-    "en": "Hypothetical open-air museum (F): a composed reconstruction of a Řivnáč fortified spur settlement. Buildings after Denmark and the Kolín region, museum terrain; no claim of actual settlement at a specific site."
+    "en": "Hypothetical open-air museum (F): a composed reconstruction of a Řivnáč fortified spur settlement. Buildings after Denemark and the Kolín region, museum terrain; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, všech 9 domů vesnice má neobsazenou usedlost (pending); obyvatelé přijdou v dalších krocích.",
+  "note": "Epocha ENE. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, ve dvoře domu 3 pracuje kameník; zbývající usedlosti jsou neobsazené (pending).",
   "segments": [
     {
       "id": "sleep",

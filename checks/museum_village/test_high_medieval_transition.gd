@@ -409,7 +409,7 @@ func _helpers(t, tr: Dictionary) -> void:
 		t.ok(false, "the MED layout lists at least one house (the checks below read the first one)")
 		return
 	t.ok(not med.houses[0].pos.is_empty() and not tr.from.is_empty(), "with positions and the transition text")
-	t.eq(str(med.houses[0].pos[0]), "-25.75", "the first house stands at the layout's position")
+	t.eq(str(med.houses[0].pos[0]), "165.5", "the first house stands at the layout's position")
 	t.eq(Catalogue.anchor("MED-FARMHOUSE-001/farmhouse_three_part", "entry").is_empty(), false, "control: the catalogue is available to the suite")
 
 ## The real thing: each predecessor world into MED.

@@ -1,7 +1,7 @@
 {
   "id": "final_eneolithic",
   "schema": 1,
-  "disc_radius_m": 70.0,
+  "disc_radius_m": 500,
   "note": "F: hypothetical Final Eneolithic scene on the museum terrain, T0 step: 2 homesteads, a post house and a log house, about 72 m apart (the plan asks for about 150 m, or 90-110 m compressed; the 70 m disc holds less, F). Positions are our choice (F). No cemetery, barrows, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Kůlový dům",
       "class": "F",
       "pos": [
-        -20.0,
-        19.0
+        -125.0,
+        -102.0
       ],
-      "y": 7.61,
+      "y": 92.115,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        46.0,
-        -11.0
+        -59.0,
+        -132.0
       ],
-      "y": 14.29,
+      "y": 93.605,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -34,105 +34,33 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "points": [
-      [
-        -52.09,
-        43.71
-      ],
-      [
-        -52.68,
-        40.0
-      ],
-      [
-        -53.82,
-        36.0
-      ],
-      [
-        -55.21,
-        32.0
-      ],
-      [
-        -56.39,
-        28.0
-      ],
-      [
-        -56.86,
-        24.0
-      ],
-      [
-        -56.23,
-        20.0
-      ],
-      [
-        -54.38,
-        16.0
-      ],
-      [
-        -51.52,
-        12.0
-      ],
-      [
-        -48.13,
-        8.0
-      ],
-      [
-        -44.84,
-        4.0
-      ],
-      [
-        -42.25,
-        -0.0
-      ],
-      [
-        -40.8,
-        -4.0
-      ],
-      [
-        -40.61,
-        -8.0
-      ],
-      [
-        -41.49,
-        -12.0
-      ],
-      [
-        -43.02,
-        -16.0
-      ],
-      [
-        -44.65,
-        -20.0
-      ],
-      [
-        -45.95,
-        -24.0
-      ],
-      [
-        -46.67,
-        -28.0
-      ],
-      [
-        -46.86,
-        -32.0
-      ],
-      [
-        -46.81,
-        -36.0
-      ],
-      [
-        -46.94,
-        -40.0
-      ],
-      [
-        -47.65,
-        -44.0
-      ],
-      [
-        -48.84,
-        -47.31
-      ]
-    ],
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
-  "trees": []
+  "trees": [],
+  "landscape": "twin_crowns",
+  "overview_center": [
+    -92.0,
+    -117.0
+  ],
+  "platforms": [
+    {
+      "bounds": [
+        -132.0,
+        -109.0,
+        -118.0,
+        -95.0
+      ],
+      "level_m": 92.115
+    },
+    {
+      "bounds": [
+        -66.0,
+        -139.0,
+        -52.0,
+        -125.0
+      ],
+      "level_m": 93.605
+    }
+  ]
 }

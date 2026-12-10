@@ -58,6 +58,9 @@ func _loader(t) -> void:
 	var bad: Dictionary = v.duplicate(true)
 	bad.structures[0].model = "NOPE-001/nothing"
 	t.ok(Loader.village_errors(bad, td, 360.0).size() > 0, "the whole village check refuses a structure with an unknown model")
+	bad = v.duplicate(true)
+	bad.structures[0].open_gate = 1
+	t.ok(Loader.village_errors(bad, td, 360.0).size() > 0, "the corridor gate requires a boolean open state")
 
 func _view(t) -> void:
 	var w := Loader.load_all("eneolithic")
@@ -80,6 +83,12 @@ func _view(t) -> void:
 	view.set_landscape_visible(true)
 	t.ok(view.structures.all(func(n): return n.visible), "set_landscape_visible(true) shows them again")
 	_openings_are_clear(t, view, listed)
+	var gate: Node3D = view.structures[0]
+	var leaf := gate.find_child("GateLeaf", true, false) as MeshInstance3D
+	t.ok(leaf != null, "the ENE corridor has a gate leaf")
+	if leaf != null:
+		var bounds: AABB = leaf.transform * leaf.get_aabb()
+		t.ok(bounds.end.x < -1.0, "the open leaf clears the central 2 m of the passage")
 	view.queue_free()
 	var plain := Loader.load_all("hallstatt_c")
 	t.ok(plain.loaded and not plain.village.has("structures"), "a village without structures loads as before")

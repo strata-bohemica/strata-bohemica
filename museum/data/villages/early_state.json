@@ -1,7 +1,7 @@
 {
   "id": "early_state",
   "schema": 1,
-  "disc_radius_m": 70.0,
+  "disc_radius_m": 500,
   "note": "F: hypothetical early-state village on the museum terrain, T0 step: 2 log houses on the terrace, the official's house on higher ground and the church on the flat spur east of it; every position is our choice (F). No cemetery, fields or trees yet (T1).",
   "houses": [
     {
@@ -10,10 +10,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        24.5,
-        18.0
+        -80.5,
+        -103.0
       ],
-      "y": 10.63,
+      "y": 92.964,
       "yaw_deg": 15.0,
       "door": "S"
     },
@@ -23,10 +23,10 @@
       "label": "Srub",
       "class": "F",
       "pos": [
-        11.0,
-        19.5
+        -94.0,
+        -101.5
       ],
-      "y": 10.88,
+      "y": 92.64,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -36,10 +36,10 @@
       "label": "Dvorec úředníka",
       "class": "F",
       "pos": [
-        26.0,
-        -25.0
+        -79.0,
+        -146.0
       ],
-      "y": 15.22,
+      "y": 93.39,
       "yaw_deg": 0.0,
       "door": "S"
     },
@@ -49,10 +49,10 @@
       "label": "Kostel",
       "class": "F",
       "pos": [
-        43.0,
-        -11.0
+        -62.0,
+        -132.0
       ],
-      "y": 14.29,
+      "y": 93.55,
       "yaw_deg": 0.0,
       "door": "S"
     }
@@ -60,105 +60,51 @@
   "paths": [],
   "fields": [],
   "stream": {
-    "points": [
-      [
-        -52.09,
-        43.71
-      ],
-      [
-        -52.68,
-        40.0
-      ],
-      [
-        -53.82,
-        36.0
-      ],
-      [
-        -55.21,
-        32.0
-      ],
-      [
-        -56.39,
-        28.0
-      ],
-      [
-        -56.86,
-        24.0
-      ],
-      [
-        -56.23,
-        20.0
-      ],
-      [
-        -54.38,
-        16.0
-      ],
-      [
-        -51.52,
-        12.0
-      ],
-      [
-        -48.13,
-        8.0
-      ],
-      [
-        -44.84,
-        4.0
-      ],
-      [
-        -42.25,
-        -0.0
-      ],
-      [
-        -40.8,
-        -4.0
-      ],
-      [
-        -40.61,
-        -8.0
-      ],
-      [
-        -41.49,
-        -12.0
-      ],
-      [
-        -43.02,
-        -16.0
-      ],
-      [
-        -44.65,
-        -20.0
-      ],
-      [
-        -45.95,
-        -24.0
-      ],
-      [
-        -46.67,
-        -28.0
-      ],
-      [
-        -46.86,
-        -32.0
-      ],
-      [
-        -46.81,
-        -36.0
-      ],
-      [
-        -46.94,
-        -40.0
-      ],
-      [
-        -47.65,
-        -44.0
-      ],
-      [
-        -48.84,
-        -47.31
-      ]
-    ],
-    "width_m": 4.0
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
-  "trees": []
+  "trees": [],
+  "landscape": "twin_crowns",
+  "overview_center": [
+    -78.9,
+    -120.6
+  ],
+  "platforms": [
+    {
+      "bounds": [
+        -87.5,
+        -110.0,
+        -73.5,
+        -96.0
+      ],
+      "level_m": 92.964
+    },
+    {
+      "bounds": [
+        -101.0,
+        -108.5,
+        -87.0,
+        -94.5
+      ],
+      "level_m": 92.64
+    },
+    {
+      "bounds": [
+        -86.0,
+        -153.0,
+        -72.0,
+        -139.0
+      ],
+      "level_m": 93.39
+    },
+    {
+      "bounds": [
+        -69.0,
+        -139.0,
+        -55.0,
+        -125.0
+      ],
+      "level_m": 93.55
+    }
+  ]
 }

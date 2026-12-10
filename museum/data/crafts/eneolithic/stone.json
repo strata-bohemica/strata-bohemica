@@ -1,0 +1,86 @@
+{
+  "id": "stone",
+  "schema": 2,
+  "year_round": true,
+  "name": {
+    "cs": "Broušení spilitu",
+    "en": "Grinding spilite"
+  },
+  "skin": "NEO-POLISH-001/person_polishing",
+  "block": {
+    "enter": "rub_enter",
+    "cycle": [["rub_handheld", null]],
+    "exit": "rub_exit"
+  },
+  "props": [
+    {
+      "id": "blank",
+      "asset": "NEO-POLISH-001/adze_blank_partground",
+      "grip": "blade_center",
+      "held": [
+        {"node": "blade_hold_L", "clip": "rub_enter", "from": 1.36},
+        {"node": "blade_hold_L", "clip": "rub_handheld"},
+        {"node": "blade_hold_L", "clip": "rub_exit", "to": 0.24}
+      ]
+    },
+    {
+      "id": "rubber",
+      "asset": "NEO-POLISH-001/sandstone_rubber",
+      "grip": "grip",
+      "held": [
+        {"node": "blade_hold", "clip": "rub_enter", "from": 1.36},
+        {"node": "blade_hold", "clip": "rub_handheld"},
+        {"node": "blade_hold", "clip": "rub_exit", "to": 0.24}
+      ]
+    },
+    {
+      "id": "debris",
+      "asset": "ENE-WORKSHOP-001/debris_spilite",
+      "place": {"at": [0.85, 0.0, 0.35, 0.0]}
+    },
+    {
+      "id": "roughout",
+      "asset": "ENE-TOOLKIT-001/blank_spilite_roughout",
+      "place": {"at": [0.85, 0.0, 0.05, 0.0]}
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Ze 149 kusů broušené industrie na Denemarku je 96 % ze spilitu. Stopy po jednotlivých fázích výroby, včetně broušení, se našly na akropoli i v předhradí (Neustupný a kol. 2008, s. 107–109).",
+          "en": "At Denemark, 96% of the 149 pieces of polished stone are spilite. Evidence of the different stages of making tools, including grinding, occurs in both the acropolis and the outer enclosure (Neustupný et al. 2008, pp. 107–109)."
+        }
+      },
+      {
+        "class": "R",
+        "text": {
+          "cs": "Sledujte levou ruku, která podpírá polotovar. Pravá po něm vede pískovcový brousek. Vedle kameníka leží hrubý polotovar a odštěpky z dřívějšího opracování.",
+          "en": "Watch the left hand support the blank while the right moves a sandstone rubber over its face. A rough blank and flakes from earlier shaping lie beside the worker."
+        }
+      },
+      {
+        "class": "F",
+        "text": {
+          "cs": "Dvůr u tohoto domu a jeho kameník jsou součástí hypotetické osady.",
+          "en": "This yard and its stoneworker are part of the hypothetical settlement."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "Úchop, pohyb a pískovcový brousek ukazují jeden možný způsob broušení.",
+      "en": "The grip, stroke and sandstone rubber show one possible way to grind the tool."
+    },
+    "unknown": [
+      {
+        "cs": "Přesný postup broušení a poloha jednotlivých pracovišť.",
+        "en": "The exact grinding technique and the location of individual work areas."
+      }
+    ],
+    "sources": [
+      "Neustupný (ed.) 2008, Archeologie pravěkých Čech 4. Eneolit, pp. 107–109"
+    ]
+  }
+}

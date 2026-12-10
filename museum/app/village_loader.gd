@@ -43,7 +43,7 @@ static func registry() -> Dictionary:
 	var d = Schema.load_json(REGISTRY_PATH)
 	return d if d is Dictionary else {}
 
-## The epochs of the registry as {id, year (null if the manifest has none), label, draft}, in registry order; `Epoch.sorted_entries`
+## The epochs of the registry as {id, year (null if the manifest has none), label, menu_name, draft}, in registry order; `Epoch.sorted_entries`
 ## orders them (SB-358). An epoch whose manifest cannot be read has no label and no year.
 static func epoch_entries(reg: Dictionary = {}) -> Array:
 	if reg.is_empty():
@@ -53,7 +53,7 @@ static func epoch_entries(reg: Dictionary = {}) -> Array:
 	for id in reg.get("epochs", []):
 		var manifest = Schema.load_json(epoch_path(str(id)))
 		var m: Dictionary = manifest if manifest is Dictionary else {}
-		out.append({"id": str(id), "year": m.get("year"), "label": m.get("label"), "draft": drafts.has(str(id))})
+		out.append({"id": str(id), "year": m.get("year"), "label": m.get("label"), "menu_name": m.get("menu_name"), "draft": drafts.has(str(id))})
 	return out
 
 ## The result when an epoch cannot be loaded at all: its errors and nothing to build a scene from.
@@ -94,6 +94,24 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 	if not furrows is Dictionary:      # a missing or broken file is one clear error here, not a crash further down
 		errors.append("furrows: cannot read %s" % (DATA + str(period.village.furrows)))
 		furrows = {}
+	if village.get("stream") is Dictionary and village.stream.has("centerline"):
+		var points = Schema.load_json(DATA + str(village.stream.centerline))
+		if not points is Array or points.size() < 2:
+			return _refused(PackedStringArray(["epoch %s: invalid brook centreline" % epoch_id]))
+		village.stream.points = points
+	if village.get("stream") is Dictionary and village.stream.has("source"):
+		var banks = Schema.load_json(DATA + str(village.stream.source))
+		if not banks is Array or banks.size() < 4 or banks.size() % 2 != 0:
+			return _refused(PackedStringArray(["epoch %s: invalid brook banks" % epoch_id]))
+		var centerline := []
+		for i in range(0,banks.size(),2):
+			if not banks[i] is Array or not banks[i+1] is Array or banks[i].size() != 3 or banks[i+1].size() != 3:
+				return _refused(PackedStringArray(["epoch %s: invalid brook vertex" % epoch_id]))
+			var north: Array = banks[i]
+			var south: Array = banks[i+1]
+			centerline.append([north[0],(float(north[2])+float(south[2]))*0.5])
+		village.stream.points = centerline
+		village.stream.banks = banks
 	errors.append_array(village_errors(village, terrain_data, float(period.day_length_s)))
 	if not errors.is_empty():
 		return _refused(errors)
@@ -103,6 +121,12 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		if not FileAccess.file_exists(DATA + "exhibits/%s.json" % exhibit):
 			errors.append("epoch '%s': exhibit '%s' has no file" % [epoch_id, exhibit])
 	var terrain = Terrain.from_dict(terrain_data)
+	for platform in village.get("platforms", []):
+		terrain.level_platform(platform.bounds, float(platform.level_m))
+	for cut in village.get("cuts", []):
+		terrain._cut(cut)
+	if village.has("millrace"):
+		terrain.grade_channel(village.millrace)
 	var occupied := {}
 	var pending := {}
 	for homestead_id in period.homesteads:

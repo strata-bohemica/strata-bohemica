@@ -9,11 +9,15 @@
     "cs": "kolem 1900 př. n. l.",
     "en": "around 1900 BCE"
   },
+  "menu_name": {
+    "cs": "Starší doba bronzová",
+    "en": "Early Bronze Age"
+  },
   "year": -1900,
   "village": {
     "layout": "villages/early_bronze.json",
-    "furrows": "villages/t0-furrows.json",
-    "terrain": "villages/breznice-terrain.json"
+    "furrows": "villages/early_bronze-furrows.json",
+    "terrain": "landscape/twin_crowns.json"
   },
   "homesteads": [
     "hs-01",
@@ -28,7 +32,7 @@
     "en": "Hypothetical open-air museum (F): a composed Únětice settlement. Three longhouses and two short houses after comparators from other parts of Bohemia (not evidence for this place), museum terrain; no claim of actual settlement at a specific site."
   },
   "day_length_s": 360,
-  "note": "Epocha EBA. Rytmus dne je F (fikce) a přebírá segmenty bronze_late. T0: epocha je v registru jako rozpracovaná, 5 domů vesnice má neobsazenou usedlost (pending); obyvatelé, krajina a přechod přijdou v dalších krocích.",
+  "note": "Draft MVP: one working homestead and four pending. The daily rhythm is interpretive (F).",
   "segments": [
     {
       "id": "sleep",

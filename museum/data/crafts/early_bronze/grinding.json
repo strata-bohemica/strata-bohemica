@@ -1,0 +1,76 @@
+{
+  "id": "grinding",
+  "schema": 2,
+  "name": {
+    "cs": "Mletí obilí",
+    "en": "Grinding grain"
+  },
+  "skin": "WORK-001/person_grinding",
+  "block": {
+    "enter": "grind_enter",
+    "cycle": [
+      [
+        "grind",
+        null
+      ]
+    ],
+    "exit": "grind_exit"
+  },
+  "props": [
+    {
+      "id": "quern",
+      "asset": "WORK-001/quern",
+      "place": {
+        "station": "worker_origin"
+      }
+    },
+    {
+      "id": "grain",
+      "asset": "WORK-001/grain_patch",
+      "place": {
+        "on": "prop:quern",
+        "node": "grain_patch_spot"
+      }
+    },
+    {
+      "id": "stone",
+      "asset": "WORK-001/handstone",
+      "grip": "handstone_grip",
+      "rest": {
+        "on": "prop:quern",
+        "node": "handstone_rest"
+      },
+      "held": [
+        {
+          "node": "handstone_hold",
+          "clip": "grind"
+        }
+      ]
+    }
+  ],
+  "card": {
+    "status": "R",
+    "evidence": [
+      {
+        "class": "E",
+        "text": {
+          "cs": "Kamenné zrnotěrky a drtidla dokládají zpracování zrna v únětické kultuře. Srovnávacím nálezem pro nejdelší dům je půdorys kůlové stavby 21 × 7 m u Roztyl na Chomutovsku.",
+          "en": "Stone grinding slabs and handstones attest to Únětice grain processing. A 21 × 7 m post-built footprint near Roztyly in the Chomutov district provides a comparator for the longest house."
+        }
+      }
+    ],
+    "reconstruction": {
+      "cs": "R: Stěny, střechy, přibližná orientace domů od východu k západu i mletí vkleče jsou rekonstrukce. F: V tomto skanzenu stojí pět domů ve dvou skupinách. Od mletí na dvoře vede jedna stezka k potoku a druhá k okraji pole.",
+      "en": "R: The walls, roofs, broad east–west alignment and kneeling grinding posture are reconstructions. F: Five buildings form two groups in this museum settlement. From the grinding yard one path leads to the stream and another to the field margin."
+    },
+    "unknown": [
+      {
+        "cs": "Přesné uspořádání staveb a kdo v domácnosti mlel.",
+        "en": "The exact arrangement of buildings and who in the household ground the grain."
+      }
+    ],
+    "sources": [
+      "Jiráň (ed.) 2008, Archeologie pravěkých Čech 5, pp. 26, 30, 36–38, 72"
+    ]
+  }
+}

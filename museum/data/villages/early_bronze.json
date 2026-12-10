@@ -1,177 +1,489 @@
 {
   "id": "early_bronze",
   "schema": 1,
-  "disc_radius_m": 70.0,
-  "note": "F: hypothetical Early Bronze Age (Únětice) settlement on the museum terrain, T0 step: 5 houses (3 longhouses 21/16/16 m, 2 short houses 8 x 5 m) after the epoch plan; long axis roughly E-W (R in the plan, a small sample); every position is our choice (F), placed on the flattest ground of the shared terrain. No fields, paths or trees yet (T1).",
+  "disc_radius_m": 500,
+  "note": "F: Open composite Únětice settlement. Two groups flank the work yard and stream approach. House locations, paths and field margin are interpretive. R: Comparative house forms and broadly east–west long axes (Jiráň 2008, pp. 26, 30, 36–38, 72).",
   "houses": [
     {
       "id": 1,
-      "cluster": "t0",
+      "cluster": "lower",
       "label": "Dlouhý dům 21 m",
       "class": "F",
       "pos": [
-        18.5,
-        19.5
+        -105,
+        -165
       ],
-      "y": 10.71,
-      "yaw_deg": 0.0,
+      "y": 93.356,
+      "yaw_deg": 0,
       "door": "E"
     },
     {
       "id": 2,
-      "cluster": "t0",
+      "cluster": "lower",
       "label": "Dlouhý dům 16 m",
       "class": "F",
       "pos": [
-        -21.0,
-        18.0
+        -138,
+        -159
       ],
-      "y": 7.61,
-      "yaw_deg": 10.0,
+      "y": 93.02,
+      "yaw_deg": 8,
       "door": "E"
     },
     {
       "id": 3,
-      "cluster": "t0",
+      "cluster": "upper",
       "label": "Dlouhý dům 16 m",
       "class": "F",
       "pos": [
-        12.0,
-        -13.5
+        -102,
+        -198
       ],
-      "y": 14.32,
-      "yaw_deg": -20.0,
+      "y": 93.77,
+      "yaw_deg": -7,
       "door": "E"
     },
     {
       "id": 4,
-      "cluster": "t0",
+      "cluster": "upper",
       "label": "Krátký dům 8 × 5 m",
       "class": "F",
       "pos": [
-        7.0,
-        8.5
+        -124,
+        -184
       ],
-      "y": 10.88,
-      "yaw_deg": 0.0,
+      "y": 93.33,
+      "yaw_deg": 12,
       "door": "E"
     },
     {
       "id": 5,
-      "cluster": "t0",
+      "cluster": "upper",
       "label": "Krátký dům 8 × 5 m",
       "class": "F",
       "pos": [
-        32.5,
-        34.0
+        -80,
+        -165
       ],
-      "y": 11.33,
-      "yaw_deg": 0.0,
+      "y": 93.55,
+      "yaw_deg": 176,
       "door": "E"
     }
   ],
-  "paths": [],
-  "fields": [],
-  "stream": {
-    "points": [
+  "paths": [
+    [
       [
-        -52.09,
-        43.71
+        465.0,
+        -165.0
       ],
       [
-        -52.68,
-        40.0
+        452.12,
+        -173.57
       ],
       [
-        -53.82,
-        36.0
+        439.25,
+        -182.37
       ],
       [
-        -55.21,
-        32.0
+        426.38,
+        -191.31
       ],
       [
-        -56.39,
-        28.0
+        413.5,
+        -200.34
       ],
       [
-        -56.86,
-        24.0
+        400.62,
+        -209.4
       ],
       [
-        -56.23,
-        20.0
+        387.75,
+        -218.43
       ],
       [
-        -54.38,
-        16.0
+        374.88,
+        -227.35
       ],
       [
-        -51.52,
-        12.0
+        362.0,
+        -236.12
       ],
       [
-        -48.13,
-        8.0
+        349.12,
+        -244.68
       ],
       [
-        -44.84,
-        4.0
+        336.25,
+        -252.97
       ],
       [
-        -42.25,
-        -0.0
+        323.38,
+        -260.94
       ],
       [
-        -40.8,
-        -4.0
+        310.5,
+        -268.53
       ],
       [
-        -40.61,
-        -8.0
+        297.62,
+        -275.7
       ],
       [
-        -41.49,
-        -12.0
+        284.75,
+        -282.41
       ],
       [
-        -43.02,
-        -16.0
+        271.88,
+        -288.6
       ],
       [
-        -44.65,
-        -20.0
+        259.0,
+        -294.24
       ],
       [
-        -45.95,
-        -24.0
+        246.12,
+        -299.29
       ],
       [
-        -46.67,
-        -28.0
+        233.25,
+        -303.72
       ],
       [
-        -46.86,
-        -32.0
+        220.38,
+        -307.49
       ],
       [
-        -46.81,
-        -36.0
+        207.5,
+        -310.59
       ],
       [
-        -46.94,
-        -40.0
+        194.62,
+        -312.99
       ],
       [
-        -47.65,
-        -44.0
+        181.75,
+        -314.66
       ],
       [
-        -48.84,
-        -47.31
+        168.88,
+        -315.6
+      ],
+      [
+        156.0,
+        -315.78
+      ],
+      [
+        143.12,
+        -315.21
+      ],
+      [
+        130.25,
+        -313.88
+      ],
+      [
+        117.37,
+        -311.79
+      ],
+      [
+        104.5,
+        -308.93
+      ],
+      [
+        91.63,
+        -305.32
+      ],
+      [
+        78.75,
+        -300.97
+      ],
+      [
+        65.87,
+        -295.89
+      ],
+      [
+        53.0,
+        -290.11
+      ],
+      [
+        40.13,
+        -283.63
+      ],
+      [
+        27.25,
+        -276.48
+      ],
+      [
+        14.38,
+        -268.7
+      ],
+      [
+        1.5,
+        -260.31
+      ],
+      [
+        -11.38,
+        -251.34
+      ],
+      [
+        -24.25,
+        -241.83
+      ],
+      [
+        -37.12,
+        -231.82
+      ],
+      [
+        -50.0,
+        -221.35
+      ],
+      [
+        -90,
+        -175
+      ],
+      [
+        -90,
+        -164
       ]
     ],
-    "width_m": 4.0
+    [
+      [
+        -90,
+        -169
+      ],
+      [
+        -100,
+        -179
+      ],
+      [
+        -115,
+        -187
+      ],
+      [
+        -134,
+        -192
+      ],
+      [
+        -145,
+        -196
+      ]
+    ]
+  ],
+  "fields": [
+    [
+      [
+        -85,
+        -189
+      ],
+      [
+        -86,
+        -197
+      ],
+      [
+        -83,
+        -202
+      ],
+      [
+        -73,
+        -201
+      ],
+      [
+        -70,
+        -195
+      ],
+      [
+        -72,
+        -188
+      ],
+      [
+        -75,
+        -187.5
+      ],
+      [
+        -80,
+        -188
+      ]
+    ]
+  ],
+  "stream": {
+    "centerline": "landscape/twin_crowns_brook.json",
+    "width_m": 4
   },
-  "trees": []
+  "trees": [
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -162,
+        -154
+      ],
+      "yaw_deg": 20,
+      "scale": 0.82
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -155,
+        -151
+      ],
+      "yaw_deg": 120,
+      "scale": 0.74
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -159,
+        -170
+      ],
+      "yaw_deg": 75,
+      "scale": 0.65
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -148,
+        -153
+      ],
+      "yaw_deg": 160,
+      "scale": 0.7
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -70,
+        -188
+      ],
+      "yaw_deg": 110,
+      "scale": 0.86
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -67,
+        -194
+      ],
+      "yaw_deg": 240,
+      "scale": 0.83
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -69,
+        -201
+      ],
+      "yaw_deg": 35,
+      "scale": 0.72
+    },
+    {
+      "kind": "hazel_leafed",
+      "asset": "VEG-001/hazel_leafed",
+      "pos": [
+        -83,
+        -204
+      ],
+      "yaw_deg": 80,
+      "scale": 0.75
+    }
+  ],
+  "landscape": "twin_crowns",
+  "platforms": [
+    {
+      "bounds": [
+        -118,
+        -172,
+        -87,
+        -158
+      ],
+      "level_m": 93.356
+    },
+    {
+      "bounds": [
+        -151,
+        -166,
+        -125,
+        -152
+      ],
+      "level_m": 93.02
+    },
+    {
+      "bounds": [
+        -115,
+        -205,
+        -89,
+        -191
+      ],
+      "level_m": 93.77
+    },
+    {
+      "bounds": [
+        -131,
+        -191,
+        -117,
+        -177
+      ],
+      "level_m": 93.33
+    },
+    {
+      "bounds": [
+        -87,
+        -172,
+        -73,
+        -158
+      ],
+      "level_m": 93.55
+    }
+  ],
+  "overview_center": [
+    -106,
+    -177
+  ],
+  "structures": [
+    {
+      "model": "THRESH-001/sheaf_bundle",
+      "pos": [
+        -80,
+        -165
+      ],
+      "yaw_deg": 23,
+      "name": {
+        "cs": "Uložený snop",
+        "en": "Stored sheaf"
+      },
+      "class": "F",
+      "note": "F: illustrative placement in the store and its working yard."
+    },
+    {
+      "model": "THRESH-001/sheaf_bundle",
+      "pos": [
+        -78.7,
+        -165.6
+      ],
+      "yaw_deg": -40,
+      "name": {
+        "cs": "Uložený snop",
+        "en": "Stored sheaf"
+      },
+      "class": "F",
+      "note": "F: illustrative placement in the store and its working yard."
+    },
+    {
+      "model": "THRESH-001/sheaf_bundle",
+      "pos": [
+        -84.8,
+        -164.6
+      ],
+      "yaw_deg": 10,
+      "name": {
+        "cs": "Snop u vchodu",
+        "en": "Sheaf at the doorway"
+      },
+      "class": "F",
+      "note": "F: illustrative placement in the store and its working yard."
+    }
+  ]
 }

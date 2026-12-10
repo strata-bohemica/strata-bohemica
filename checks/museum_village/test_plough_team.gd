@@ -81,18 +81,27 @@ func _steepest() -> Array:
 	var best := 0.0
 	var at := Vector2.ZERO
 	var up := Vector2.ZERO
-	for xi in range(-60, 61, 3):
-		for zi in range(-60, 61, 3):
+	for xi in range(-440, 441, 4):
+		for zi in range(-440, 441, 4):
 			var n: Vector3 = terrain.normal_at(float(xi), float(zi))
 			var g := Vector2(-n.x, -n.z)
 			if g.length() < 1e-4:
 				continue
 			var d := g.normalized()
 			var end := Vector2(xi, zi) + d * 14.0
-			if end.length() > 66.0:
+			if end.length() > 465.0:
 				continue
 			var slope: float = (terrain.height_at(end.x, end.y) - terrain.height_at(xi, zi)) / 14.0
 			if slope > best and slope <= MAX_FIELD_SLOPE:
+				# Check the headlands as well as the average rise. A line through a
+				# stream bank can average 11 degrees while crossing an unworkable face.
+				var workable := true
+				for along in range(-4, 19, 2):
+					for across in [-3.0, 0.0, 3.0]:
+						var q := Vector2(xi,zi) + d*along + d.orthogonal()*float(across)
+						workable = workable and terrain.slope_deg_at(q.x,q.y) <= rad_to_deg(atan(MAX_FIELD_SLOPE)) + 1.0
+				if not workable:
+					continue
 				best = slope
 				at = Vector2(xi, zi)
 				up = d

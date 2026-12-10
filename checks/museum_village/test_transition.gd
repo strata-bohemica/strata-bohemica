@@ -329,13 +329,17 @@ func _dock(t) -> void:
 			t.ok(lr.encloses(last), "%s: scrolled down, the last row is inside the list %s in %s" % [tag, last, lr])
 			app.epoch_dock.scroll.scroll_vertical = 0
 			await process_frame
-			# a phone shows "~ 1900 ..." for "around 1900 ...", a wide screen the label as written (the closed switch shows the current one)
+			# Rows use their short name when present. Date labels are abbreviated on phones.
 			var around: String = I18n.tr_("ui.epoch_around", lang) + " "
 			for e in real:
 				var label: String = I18n.pick(e.label, lang)
 				var shown: String = app.epoch_dock.buttons[e.id].text.split(" · ")[0]
-				var want: String = ("~ " + label.substr(around.length())) if sz.x < 700 and label.begins_with(around) else label
-				t.eq(shown, want, "%s: %s shows its years as '%s'" % [tag, e.id, want])
+				var want := label
+				if e.menu_name is Dictionary:
+					want = I18n.pick(e.menu_name, lang)
+				elif sz.x < 700 and label.begins_with(around):
+					want = "~ " + label.substr(around.length())
+				t.eq(shown, want, "%s: %s shows its list label as '%s'" % [tag, e.id, want])
 			t.ok(app.epoch_dock.toggle.text == app.epoch_dock.buttons["bronze_late"].text, "%s: the closed switch shows the current epoch" % tag)
 			app.epoch_dock.close()
 			# the web build has no system fonts: every character on a button must be in the UI font itself
