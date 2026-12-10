@@ -396,7 +396,7 @@ func open_artefact(index: int) -> void:
 		views.append({"id": id, "label": label, "caption": record.caption, "target": {"anchor": "bounds_center"},
 			"eye": [eye.x, eye.y, eye.z], "fov_deg": 38, "light": {"dir": [-0.5,-1,-0.6], "energy": 1.2}})
 	var low: Array = record.min
-	collection_detail = {"model": record.model, "title": record.title, "views": views, "notes": [],
+	collection_detail = {"model": record.model, "title": record.title, "views": views, "notes": record.notes,
 		"sources": [record.source], "center": Vector3(low[0]+bounds[0]/2,low[1]+bounds[1]/2,low[2]+bounds[2]/2)}
 	village.assemblies.update_camera(camera.global_position, false)
 	open_detail()

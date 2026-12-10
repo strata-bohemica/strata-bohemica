@@ -56,6 +56,10 @@ func _visit() -> void:
 			check(not ResourceLoader.exists(Catalogue.path(record.model)), "inspection GLB included in startup pack")
 			check(app.object_stage.model_ref == record.model and app.object_stage.model.detailed, "missing detail download: " + str(record.model))
 			check(app.object_viewer.current.caption == record.caption[language], "missing collection label")
+			var notes: Array = app.object_viewer.current.notes
+			check(notes.size() == 2 and notes[0]["class"] == "E" and notes[1]["class"] == "R"
+				and notes[0].text == record.notes[0].text[language] and notes[1].text == record.notes[1].text[language],
+				"missing evidence for " + str(record.model))
 			app.detail_go("side")
 			check(app.detail_state.view == "side", "collection side view unavailable")
 			app.close_detail()
