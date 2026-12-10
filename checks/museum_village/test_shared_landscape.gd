@@ -132,7 +132,7 @@ func _check_mini(t, app) -> void:
 		var animal := app.village.get_node_or_null(NodePath(id)) as Node3D
 		t.ok(animal != null, "Mini places the %s" % id)
 		if animal != null:
-			t.eq(animal.position.y, app.village.terrain.height_at(animal.position.x, animal.position.z), "%s stands on Mini terrain" % id)
+			t.ok(is_equal_approx(animal.position.y, app.village.terrain.height_at(animal.position.x, animal.position.z)), "%s stands on Mini terrain" % id)
 	t.eq(app.t, before, "changing landscape preserves season and hour")
 	app.zoom_by(100.0)
 	t.eq(app.dist_goal, 300.0, "Mini retains the compact zoom range")
