@@ -11,6 +11,9 @@ const Season = preload("res://museum/core/season.gd")
 const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
 
+const LandscapeAnimal = preload("res://museum/view/landscape_animal.gd")
+var landscape_animals: Array[LandscapeAnimal] = []
+var _landscape_visible := true
 var terrain
 var village: Dictionary
 var assemblies := preload("res://museum/view/landscape_assemblies.gd").new()
@@ -47,13 +50,16 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		trees.append(tree)
 		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
 	for animal in village.get("landscape_animals", []):
-		var root := Catalogue.instantiate(str(animal.asset))
+		var root := Node3D.new()
+		var model := Catalogue.instantiate(str(animal.asset))
+		root.add_child(model)
 		root.name = str(animal.id)
 		var x := float(animal.pos[0])
 		var z := float(animal.pos[1])
 		root.position = Vector3(x, terrain.height_at(x, z), z)
 		root.rotation.y = deg_to_rad(float(animal.yaw_deg))
 		add_child(root)
+		landscape_animals.append(LandscapeAnimal.new(root, model, animal))
 	for s in village.get("structures", []):
 		var node := Catalogue.instantiate(str(s.model))
 		node.position = Vector3(float(s.pos[0]), terrain.height_at(float(s.pos[0]), float(s.pos[1])), float(s.pos[1]))
@@ -129,6 +135,8 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 					seasonal_yards.append({"yard": yard, "seasons": h.yard_seasons})
 			homesteads[int(h.id)] = {"view": view, "schedule": info.schedule, "data": info.homestead, "root": root}
 			house_boxes[int(h.id)] = _model_box(view.house, root)
+			if h.has("maintenance"):
+				_apply_house_finish(view.house, h.maintenance)
 		elif pending.has(int(h.id)):
 			var house := Catalogue.instantiate(str(pending[int(h.id)].house.model))
 			root.add_child(house)
@@ -139,6 +147,26 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 	if village.get("landscape") in ["mini", "twin_crowns"]:
 		var epoch := str(village.id)
 		assemblies.build("bronze_late" if epoch == "breznice" else epoch, terrain, homesteads, village.landscape)
+
+## Mini's repair follows the host surface and inherits the house cutaway.
+static func _apply_house_finish(house: Node3D, spec: Dictionary) -> void:
+	if spec.kind == "ridge":
+		var cap := Catalogue.instantiate(str(spec.model))
+		house.add_child(cap)
+		var roof := house.find_child("Roof", true, false) as MeshInstance3D
+		var reed := cap.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		reed.material_override = roof.get_active_material(0)
+		return
+	var surface := "Wall" if spec.kind == "daub" else "Roof"
+	var mesh := house.find_child(surface, true, false) as MeshInstance3D
+	var host := mesh.get_active_material(0) as BaseMaterial3D
+	var finish := ShaderMaterial.new()
+	finish.shader = preload("res://museum/view/mini_house_finish.gdshader")
+	finish.set_shader_parameter("host_texture", host.albedo_texture)
+	finish.set_shader_parameter("repair_kind", ["eave", "daub", "weather", "fresh"].find(spec.kind))
+	for key in ["side", "centre", "half_length", "edge", "strength"]:
+		finish.set_shader_parameter(key, float(spec[key]))
+	mesh.set_surface_override_material(0, finish)
 
 ## Bounds of every mesh under node, in the frame of root (an ancestor).
 static func _model_box(node: Node3D, root: Node3D) -> AABB:
@@ -155,7 +183,9 @@ static func _model_box(node: Node3D, root: Node3D) -> AABB:
 		first = false
 	return box
 
-func apply(t: float, night: float, cutaway: bool, season: float = 1.0) -> void:
+func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_length: float = 360.0) -> void:
+	for animal in landscape_animals:
+		animal.sample(t, day_length, terrain, _landscape_visible)
 	for id in homesteads:
 		var info: Dictionary = homesteads[id]
 		info.view.season = season
@@ -210,6 +240,9 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 ## Show or hide this epoch's terrain and trees. During a transition the incoming epoch keeps them hidden so the two
 ## landscapes do not overlap (the ground they share is already on screen); the returning/cleared cover itself is SB-079.
 func set_landscape_visible(on: bool) -> void:
+	_landscape_visible = on
+	for animal in landscape_animals:
+		animal.root.visible = on and animal.present
 	assemblies.visible = on
 	if terrain_view != null:
 		terrain_view.visible = on

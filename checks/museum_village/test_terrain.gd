@@ -300,17 +300,20 @@ func _sunk_rooms_in_cuts(t) -> void:
 		t.ok(absf(terrain.height_at(far, far)) < 1e-6, "%s: the ground away from the cut stays flat" % r.label)
 
 func _check_mini_landing(t) -> void:
-	var layout: Dictionary = Fixture.Schema.load_json("res://museum/data/villages/breznice-mini.json")
-	var grid: Dictionary = Fixture.Schema.load_json("res://museum/data/villages/breznice-mini-terrain.json")
-	var ground = Terrain.from_dict(grid)
+	var world := preload("res://museum/app/village_loader.gd").load_all("bronze_late", true)
+	t.ok(world.loaded, "Mini loads its editable shore profile")
+	if not world.loaded:
+		return
+	var layout: Dictionary = world.village
+	var ground = world.terrain
 	var toe := Vector2(layout.water_access[0], layout.water_access[1])
 	var reaches_water := false
 	for path in layout.paths:
-		var route := preload("res://museum/view/brook_landing.gd").route(path, layout.landing.approach)
+		var route := preload("res://museum/core/brook_shore.gd").route(path, layout.landing.approach)
 		if route.back() == layout.water_access:
 			reaches_water = true
 	t.ok(reaches_water, "a household lane terminates at the Mini water access")
-	var footprint = preload("res://museum/view/brook_landing.gd")
+	var footprint = preload("res://museum/core/brook_shore.gd")
 	t.eq(footprint.exposure(toe, layout), 1.0, "bare ground at the landing toe")
 	t.eq(footprint.exposure(Vector2(-38.05, -8), layout), 0.0, "cut bank lies outside the landing")
 	t.ok(absf(ground.height_at(-39, -8) - 3.71) < 0.001, "root bank retains its original height")
@@ -347,3 +350,8 @@ func _check_mini_landing(t) -> void:
 	t.ok(view.verges.multimesh.instance_count < uncut.multimesh.instance_count, "the access clears actual ground-cover instances")
 	uncut.free()
 	view.free()
+	var rejected := {"paths": [], "water_access": [4, 5]}
+	var original := rejected.duplicate(true)
+	var profile := {"landing": layout.landing, "eroded_bank": layout.eroded_bank}
+	t.eq(footprint.attach(rejected, profile), "the approach must join exactly one existing lane", "reject a disconnected approach")
+	t.eq(rejected, original, "a rejected shoreline leaves the village intact")

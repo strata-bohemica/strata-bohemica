@@ -5,7 +5,26 @@
   "label": {"cs": "kolem 1100 př. n. l.", "en": "around 1100 BCE"},
   "year": -1100,
   "village": {"layout": "villages/breznice.json", "furrows": "villages/breznice-furrows.json", "terrain": "landscape/twin_crowns.json"},
-  "mini_village": {"layout": "villages/breznice-mini.json", "furrows": "villages/breznice-furrows.json", "terrain": "villages/breznice-mini-terrain.json"},
+  "mini_village": {
+    "layout": "villages/breznice-mini.json",
+    "furrows": "villages/breznice-furrows.json",
+    "terrain": "villages/breznice-mini-terrain.json",
+    "maintenance_evidence": {"class": "F", "source": "research/breznice-mini-house-maintenance.md"},
+    "maintenance": {
+      "1": {"kind": "eave", "side": 1, "centre": -2.5, "half_length": 3.8, "edge": 3.17, "strength": 1},
+      "2": {"kind": "daub", "side": 1, "centre": -0.5, "half_length": 1.35, "edge": 2.5, "strength": 0.72},
+      "3": {"kind": "weather", "side": -1, "centre": 0, "half_length": 9, "edge": 3.17, "strength": 0.92},
+      "4": {"kind": "ridge", "model": "HOUSE-REPAIR-001/ridge_04"},
+      "5": {"kind": "weather", "side": -1, "centre": 0, "half_length": 9, "edge": 3.17, "strength": 0.24},
+      "6": {"kind": "eave", "side": -1, "centre": 0, "half_length": 3.7, "edge": 2.94, "strength": 0.84},
+      "7": {"kind": "daub", "side": 1, "centre": -3.3, "half_length": 1, "edge": 2.75, "strength": 0.6},
+      "8": {"kind": "weather", "side": 1, "centre": 0, "half_length": 9, "edge": 2.94, "strength": 0.52},
+      "9": {"kind": "ridge", "model": "HOUSE-REPAIR-001/ridge_09"},
+      "10": {"kind": "fresh", "side": 1, "centre": 0, "half_length": 6, "edge": 2.94, "strength": 0.83},
+      "11": {"kind": "eave", "side": 1, "centre": 5.4, "half_length": 1.8, "edge": 3.17, "strength": 0.93},
+      "12": {"kind": "daub", "side": -1, "centre": 1.5, "half_length": 0.9, "edge": 2.5, "strength": 0.52}
+    }
+  },
   "homesteads": ["hs-01", "hs-02", "hs-03", "hs-04", "hs-05", "hs-06", "hs-07", "hs-08", "hs-09", "hs-10", "hs-11", "hs-12"],
   "exhibits": ["store-6-05"],
   "day_length_s": 360,

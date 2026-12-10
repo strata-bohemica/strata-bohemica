@@ -47,7 +47,12 @@ func _init() -> void:
 		seen[epoch] = true
 		t.ok(budget.epochs.has(epoch), "%s: the budget has a row for every epoch" % epoch)
 		var refs := {}
-		_collect(period, refs)
+		var active_period: Dictionary = period.duplicate()
+		active_period.erase("mini_village")
+		_collect(active_period, refs)
+		if epoch == "bronze_late":
+			for ridge in ["ridge_04", "ridge_09"]:
+				t.eq(refs.has("HOUSE-REPAIR-001/" + ridge), landscape == "mini", "ridge budget belongs to Mini")
 		var preview_refs := {}
 		_collect(collection, preview_refs)
 		for kit in assemblies.values():

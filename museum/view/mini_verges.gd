@@ -2,7 +2,7 @@ extends MultiMeshInstance3D
 ## Ground cover for the compact village. One shared tuft mesh; the authored lanes,
 ## stream and house frames determine which patches are clear of work and foot traffic.
 
-const BrookLanding = preload("res://museum/view/brook_landing.gd")
+const BrookShore = preload("res://museum/core/brook_shore.gd")
 const Season = preload("res://museum/core/season.gd")
 var grass := StandardMaterial3D.new()
 
@@ -48,11 +48,11 @@ func build(village: Dictionary, terrain) -> void:
 				if approach != null:
 					if at.distance_squared_to(approach.get_closest_point(at)) < 1.4:
 						continue
-					var wear := BrookLanding.exposure(at, village)
+					var wear := BrookShore.exposure(at, village)
 					if wear >= 1.0 or tint < 0.42 * wear:
 						continue
 					h *= 1.0 - 0.65 * wear
-				if village.has("eroded_bank") and BrookLanding.bank_exposure(at, village.eroded_bank.face) > 0.4:
+				if village.has("eroded_bank") and BrookShore.bank_exposure(at, village.eroded_bank.face) > 0.4:
 					continue
 				var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size, h, size))
 				transforms.append(Transform3D(basis, Vector3(at.x, terrain.height_at(at.x, at.y), at.y)))

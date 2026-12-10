@@ -119,11 +119,20 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 	errors.append_array(village_errors(village, terrain_data, float(period.day_length_s)))
 	if not errors.is_empty():
 		return _refused(errors)
+	var maintenance: Dictionary = period.village.get("maintenance", {})
+	for h in village.houses:
+		if maintenance.has(str(int(h.id))):
+			h.maintenance = maintenance[str(int(h.id))]
 	village["furrows"] = furrows
 	errors.append_array(Schema.validate_furrows(furrows, village.fields.size()))
 	for exhibit in period.exhibits:
 		if not FileAccess.file_exists(DATA + "exhibits/%s.json" % exhibit):
 			errors.append("epoch '%s': exhibit '%s' has no file" % [epoch_id, exhibit])
+	if terrain_data.has("shoreline"):
+		var profile = Schema.load_json(DATA + str(terrain_data.shoreline))
+		var problem := preload("res://museum/core/brook_shore.gd").attach(village, profile)
+		if not problem.is_empty():
+			return _refused(PackedStringArray(["%s: %s" % [terrain_data.shoreline, problem]]))
 	var terrain = Terrain.from_dict(terrain_data)
 	for platform in village.get("platforms", []):
 		terrain.level_platform(platform.bounds, float(platform.level_m))

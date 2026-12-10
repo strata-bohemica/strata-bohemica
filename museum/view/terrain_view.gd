@@ -7,7 +7,7 @@ const RINGS := 72
 const STRATA := [   # [bottom y, colour] from the base upwards; the top band runs up to the terrain surface
 	[-4.0, Color("#3b2f27")], [-3.0, Color("#8a6a2f")], [-2.4, Color("#4f7a6b")], [-2.2, Color("#a5532f")], [-0.8, Color("#6b5238")], [0.5, Color("#8a6b4b")]]
 
-const BrookLanding = preload("res://museum/view/brook_landing.gd")
+const BrookShore = preload("res://museum/core/brook_shore.gd")
 const FurrowField = preload("res://museum/core/furrow_field.gd")
 const Season = preload("res://museum/core/season.gd")
 
@@ -90,7 +90,7 @@ func build(p_terrain, p_village: Dictionary) -> void:
 		var points: Array = path.points if path is Dictionary else path
 		var end_width := 0.0
 		if village.has("landing"):
-			points = BrookLanding.route(points, village.landing.approach)
+			points = BrookShore.route(points, village.landing.approach)
 			if points.back() == village.water_access:
 				end_width = float(village.landing.end_width_m)
 		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true, [], end_width), false, true))
@@ -198,14 +198,14 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		c = c.lerp(grass.darkened(0.28), 0.72 * fringe)
 	var snow_cover := p_snow
 	if village.has("landing"):
-		var wear := BrookLanding.exposure(p, village)
+		var wear := BrookShore.exposure(p, village)
 		var inland := sqrt(sd) - float(village.stream.width_m) * 0.5
 		var gravel := Color("#645e51").lerp(Color("#9b9075"), smoothstep(0.2, 2.0, inland))
 		c = c.lerp(gravel, wear)
 		# Damp gravel at the waterline shows through the patchy snow.
 		snow_cover *= 1.0 - 0.62 * wear
 	if village.has("eroded_bank"):
-		var face := BrookLanding.bank_exposure(p, village.eroded_bank.face)
+		var face := BrookShore.bank_exposure(p, village.eroded_bank.face)
 		if face > 0.0:
 			var bank_distance := sqrt(sd) - float(village.stream.width_m) * 0.5
 			var dry_face := smoothstep(0.15, 1.2, bank_distance)
