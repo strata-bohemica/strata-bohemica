@@ -198,6 +198,7 @@ func _build_world() -> void:
 	observer.theme = theme
 	observer.z_index = 50
 	observer.settings_requested.connect(open_settings)
+	observer.next_season_requested.connect(advance_season)
 	observer.help_requested.connect(open_help)
 	observer.collection_requested.connect(open_artefact)
 	layer.add_child(observer)
@@ -517,6 +518,10 @@ func _finish_transition() -> void:
 ## Jump to a time of day (0..1), keeping the day number.
 func scrub(fraction: float) -> void:
 	t = DayClock.new(float(period.day_length_s)).time_at(t, fraction)
+
+## Keep the hour and progress within the season, including when winter wraps to spring.
+func advance_season() -> void:
+	t += Season.year_length(float(period.day_length_s)) / Season.SEASONS.size()
 
 ## Jump to an annual phase (0..1), keeping the time of day.
 func scrub_year(phase: float) -> void:

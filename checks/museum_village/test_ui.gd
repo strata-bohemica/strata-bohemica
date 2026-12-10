@@ -985,6 +985,17 @@ func _sb015_top_right(t, app) -> void:
 			for b in [app.weather_toggle.weather_button, app.weather_toggle.quality_button]:
 				var r: Rect2 = b.get_global_rect()
 				t.ok(r.size.x >= 44.0 and r.size.y >= 44.0 and pop.encloses(r), "SB-015 %s: '%s' is at least 44 x 44 px inside the popover (%.0f x %.0f)" % [tag, b.text, r.size.x, r.size.y])
+			var next_season := app.observer.settings_popover.find_child("NextSeason", true, false) as Button
+			t.ok(next_season != null, "Settings offers a next-season control")
+			if next_season != null:
+				t.eq(next_season.text, I18n.tr_("ui.next_season", lang), "season control follows the UI language")
+				t.ok(pop.encloses(next_season.get_global_rect()) and next_season.size.y >= 44, "season control fits with a touch target")
+				var day := float(app.period.day_length_s)
+				app.t = 3.375 * day
+				for expected in ["summer", "autumn", "winter", "spring"]:
+					await _spied_tap(app, next_season.get_global_rect().get_center())
+					t.eq(app.season_id, expected, "one tap advances to " + expected)
+					t.ok(is_equal_approx(fposmod(app.t, day), 0.375 * day) and app.paused and app.speed == 40.0, "cycling preserves the clock and playback")
 			var wr: Rect2 = app.weather_toggle.weather_button.get_global_rect()
 			var qr: Rect2 = app.weather_toggle.quality_button.get_global_rect()
 			var gap := Vector2(wr.get_center().x, (wr.end.y + qr.position.y) * 0.5)
