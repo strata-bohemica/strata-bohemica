@@ -126,6 +126,25 @@ func _check_mini(t, app) -> void:
 	t.eq(app.epoch_id, "bronze_late", "Mini is the same epoch")
 	t.eq(app.world.village.disc_radius_m, 70.0, "Mini restores the historical disc")
 	t.eq(app.world.village.houses[0].pos, [42.3, -13.4], "Mini uses the original plougher's yard")
+	var ground = app.village.terrain_view
+	t.eq(ground._yards.size(), 0, "Mini replaces the repeated doorway circles")
+	t.eq(ground._wear_frames.size(), 9, "nine yards have localized wear")
+	var thresher: Node3D = app.village.house_roots[10]
+	var center := thresher.transform * Vector3(1, 0, 7)
+	var spinner: Node3D = app.village.house_roots[2]
+	var quiet := spinner.transform * Vector3(0, 0, 6)
+	var at_center := false
+	for frame: Transform2D in ground._wear_frames:
+		at_center = at_center or (frame * Vector2(center.x, center.z)).length() < 0.001
+		t.ok((frame * Vector2(quiet.x, quiet.z)).length() > 1, "spinner keeps unworn ground")
+	t.ok(at_center, "threshing floor follows the rotated house frame")
+	for id in [6, 10, 11]:
+		var yard: MeshInstance3D = app.village.house_roots[id].get_node("WorkingYard")
+		t.eq(yard.mesh.get_surface_count(), 1, "yard %d batches its props" % id)
+	var reserve: MeshInstance3D = thresher.get_node("WorkingYard")
+	for season in ["spring", "summer", "autumn", "winter"]:
+		app.village.apply_season(season, 0.5, 0.0)
+		t.eq(reserve.visible, season in ["summer", "autumn"], "sheaf reserve in " + season)
 	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
 	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
 	t.eq(app.t, before, "changing landscape preserves season and hour")

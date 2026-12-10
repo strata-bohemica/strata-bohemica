@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+resource_name = "yard_wood"
+albedo_color = Color(0.46, 0.35, 0.24, 1)
+metallic_specular = 0.1
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_clay_unfired"]
+resource_name = "clay_unfired_leatherhard"
+cull_mode = 2
+albedo_color = Color(0.76, 0.69, 0.57, 1)
+metallic_specular = 0.1
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_support"]
+material = SubResource("mat_wood")
+size = Vector3(0.16, 0.24, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_plank"]
+material = SubResource("mat_wood")
+size = Vector3(1.5, 0.04, 0.32)
+
+[sub_resource type="CylinderMesh" id="mesh_jar_l_lower"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.14
+bottom_radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 0
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_l_upper"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.085
+bottom_radius = 0.14
+height = 0.1
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_l_rim"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.1
+bottom_radius = 0.085
+height = 0.03
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_m_lower"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.11
+bottom_radius = 0.05
+height = 0.09
+radial_segments = 8
+rings = 0
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_m_upper"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.07
+bottom_radius = 0.11
+height = 0.07
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_m_rim"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.08
+bottom_radius = 0.07
+height = 0.02
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_s_lower"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.08
+bottom_radius = 0.04
+height = 0.06
+radial_segments = 8
+rings = 0
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_jar_s_upper"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.05
+bottom_radius = 0.08
+height = 0.05
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="mesh_bowl"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.14
+bottom_radius = 0.045
+height = 0.07
+radial_segments = 8
+rings = 0
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_cup_lower"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.06
+bottom_radius = 0.035
+height = 0.045
+radial_segments = 8
+rings = 0
+cap_top = false
+
+[sub_resource type="CylinderMesh" id="mesh_cup_upper"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.04
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxMesh" id="mesh_cup_handle"]
+material = SubResource("mat_clay_unfired")
+size = Vector3(0.012, 0.06, 0.02)
+
+[sub_resource type="CylinderMesh" id="mesh_dish"]
+material = SubResource("mat_clay_unfired")
+top_radius = 0.16
+bottom_radius = 0.06
+height = 0.045
+radial_segments = 8
+rings = 0
+cap_top = false
+
+[node name="PotteryYardHs11" type="Node3D"]
+metadata/asset_id = "YARD-HS11-POTTERY-PILOT"
+metadata/homestead = "hs-11"
+metadata/craft = "pottery"
+metadata/units = "metres; root = workplace (station); axes parallel to house frame, +Z outward from house, +Y up"
+metadata/status = "pilot, provisional: source docs/craft/homestead data not readable in authoring session, see README.md"
+metadata/license = "CC BY 4.0"
+metadata/credits = "Strata Bohemica museum project contributors; modelled with Claude (Anthropic)"
+
+[node name="BoardA_Jars" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -0.55)
+
+[node name="SupportL" type="MeshInstance3D" parent="BoardA_Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.12, 0)
+mesh = SubResource("mesh_support")
+
+[node name="SupportR" type="MeshInstance3D" parent="BoardA_Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.12, 0)
+mesh = SubResource("mesh_support")
+
+[node name="Plank" type="MeshInstance3D" parent="BoardA_Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("mesh_plank")
+
+[node name="JarLarge" type="Node3D" parent="BoardA_Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.28, 0)
+
+[node name="Lower" type="MeshInstance3D" parent="BoardA_Jars/JarLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("mesh_jar_l_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="BoardA_Jars/JarLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("mesh_jar_l_upper")
+
+[node name="Rim" type="MeshInstance3D" parent="BoardA_Jars/JarLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 0)
+mesh = SubResource("mesh_jar_l_rim")
+
+[node name="JarMedium" type="Node3D" parent="BoardA_Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.28, 0)
+
+[node name="Lower" type="MeshInstance3D" parent="BoardA_Jars/JarMedium"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+mesh = SubResource("mesh_jar_m_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="BoardA_Jars/JarMedium"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("mesh_jar_m_upper")
+
+[node name="Rim" type="MeshInstance3D" parent="BoardA_Jars/JarMedium"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("mesh_jar_m_rim")
+
+[node name="JarSmall" type="Node3D" parent="BoardA_Jars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.28, 0)
+
+[node name="Lower" type="MeshInstance3D" parent="BoardA_Jars/JarSmall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("mesh_jar_s_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="BoardA_Jars/JarSmall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("mesh_jar_s_upper")
+
+[node name="BoardB_Bowls" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 0, -0.25)
+
+[node name="SupportL" type="MeshInstance3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.12, 0)
+mesh = SubResource("mesh_support")
+
+[node name="SupportR" type="MeshInstance3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.12, 0)
+mesh = SubResource("mesh_support")
+
+[node name="Plank" type="MeshInstance3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("mesh_plank")
+
+[node name="BowlUpright" type="MeshInstance3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.315, 0)
+mesh = SubResource("mesh_bowl")
+
+[node name="BowlRimDown" type="MeshInstance3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0.15, 0.315, 0)
+mesh = SubResource("mesh_bowl")
+
+[node name="Cup" type="Node3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.28, 0)
+
+[node name="Lower" type="MeshInstance3D" parent="BoardB_Bowls/Cup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0225, 0)
+mesh = SubResource("mesh_cup_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="BoardB_Bowls/Cup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+mesh = SubResource("mesh_cup_upper")
+
+[node name="Handle" type="MeshInstance3D" parent="BoardB_Bowls/Cup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.066, 0.055, 0)
+mesh = SubResource("mesh_cup_handle")
+
+[node name="Dish" type="MeshInstance3D" parent="BoardB_Bowls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.3025, 0)
+mesh = SubResource("mesh_dish")
