@@ -26,6 +26,7 @@ var _ground_inst: MeshInstance3D
 var _furrow_insts: Array[MeshInstance3D] = []
 var _path_insts: Array[MeshInstance3D] = []
 var _water_inst: MeshInstance3D
+var _wear_frames: Array[Transform2D] = []
 var _field_key := ""
 
 func build(p_terrain, p_village: Dictionary) -> void:
@@ -45,6 +46,15 @@ func build(p_terrain, p_village: Dictionary) -> void:
 		_field_boxes.append(box.grow(3.0))
 	for h in village.houses:
 		var th := deg_to_rad(float(h.yaw_deg))
+		if village.has("yard_wear"):
+			var wear: Dictionary = village.yard_wear.get(str(int(h.id)), {})
+			if not wear.is_empty():
+				var house_frame := Transform2D(-th, Vector2(h.pos[0], h.pos[1]))
+				var center := Vector2(wear.center[0], wear.center[1])
+				var radii := Vector2(wear.radii[0], wear.radii[1])
+				var footprint := house_frame.translated_local(center).scaled_local(radii)
+				_wear_frames.append(footprint.affine_inverse())
+			continue
 		_yards.append(Vector2(h.pos[0] + sin(th) * 6.0, h.pos[1] + cos(th) * 6.0))
 	if village.get("landscape") == "twin_crowns":
 		_shared_ground = preload("res://museum/view/twin_crowns.gd").new()
@@ -164,6 +174,10 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		d2 = minf(d2, p.distance_squared_to(y))
 	if d2 < 36.0:
 		c = c.lerp(Color("#54402c"), 0.55 * (1.0 - smoothstep(9.0, 36.0, d2)))
+	for frame in _wear_frames:
+		var r2 := (frame * p).length_squared()
+		if r2 < 1.0:
+			c = c.lerp(Color("#735335"), 0.88 * (1.0 - smoothstep(0.35, 1.0, r2)))
 	var sd := 1e9
 	for i in range(_stream_pts.size() - 1):
 		var q := Geometry2D.get_closest_point_to_segment(p, _stream_pts[i], _stream_pts[i + 1])
