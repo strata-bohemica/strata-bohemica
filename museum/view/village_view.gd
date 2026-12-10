@@ -115,8 +115,10 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			var view := HomesteadView.new()
 			root.add_child(view)
 			view.build(info.homestead, info.craft, info.schedule.ground)
-			homesteads[int(h.id)] = {"view": view, "schedule": info.schedule, "data": info.homestead, "root": root}
 			house_boxes[int(h.id)] = _model_box(view.house, root)
+			if h.has("maintenance"):
+				_apply_house_finish(view.house, h.maintenance)
+			homesteads[int(h.id)] = {"view": view, "schedule": info.schedule, "data": info.homestead, "root": root}
 		elif pending.has(int(h.id)):
 			var house := Catalogue.instantiate(str(pending[int(h.id)].house.model))
 			root.add_child(house)
@@ -127,6 +129,27 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 	if village.get("landscape") in ["mini", "twin_crowns"]:
 		var epoch := str(village.id)
 		assemblies.build("bronze_late" if epoch == "breznice" else epoch, terrain, homesteads, village.landscape)
+
+## Mini's repair follows the host surface and inherits the house cutaway.
+static func _apply_house_finish(house: Node3D, spec: Dictionary) -> void:
+	if spec.kind == "ridge":
+		var ridge := load(str(spec.model)) as PackedScene
+		var cap := ridge.instantiate() as Node3D
+		house.add_child(cap)
+		var roof := house.find_child("Roof", true, false) as MeshInstance3D
+		var reed := cap.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		reed.material_override = roof.get_active_material(0)
+		return
+	var surface := "Wall" if spec.kind == "daub" else "Roof"
+	var mesh := house.find_child(surface, true, false) as MeshInstance3D
+	var host := mesh.get_active_material(0) as BaseMaterial3D
+	var finish := ShaderMaterial.new()
+	finish.shader = preload("res://museum/view/mini_house_finish.gdshader")
+	finish.set_shader_parameter("host_texture", host.albedo_texture)
+	finish.set_shader_parameter("repair_kind", ["eave", "daub", "weather", "fresh"].find(spec.kind))
+	for key in ["side", "centre", "half_length", "edge", "strength"]:
+		finish.set_shader_parameter(key, float(spec[key]))
+	mesh.set_surface_override_material(0, finish)
 
 ## Bounds of every mesh under node, in the frame of root (an ancestor).
 static func _model_box(node: Node3D, root: Node3D) -> AABB:

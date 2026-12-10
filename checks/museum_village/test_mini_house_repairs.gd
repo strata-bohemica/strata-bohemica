@@ -1,0 +1,50 @@
+extends SceneTree
+
+const T = preload("res://checks/museum_village/t.gd")
+const Scene = preload("res://museum/app/museum_village.tscn")
+const EXPECTED := ["eave", "daub", "weather", "ridge", "weather", "eave",
+	"daub", "weather", "ridge", "fresh", "eave", "daub"]
+
+func _initialize() -> void:
+	await process_frame
+	var t := T.new()
+	var app := Scene.instantiate()
+	root.add_child(app)
+	await process_frame
+	app.set_process(false)
+	for visit in 2:
+		app.toggle_landscape()
+		for h in app.world.village.houses:
+			var id := int(h.id)
+			var kind: String = EXPECTED[id - 1]
+			var house: Node3D = app.village.homesteads[id].view.house
+			t.eq(h.get("maintenance", {}).get("kind"), kind, "Mini house %d condition" % id)
+			if kind == "ridge":
+				var path := "res://museum/view/house_repairs/ridge_%02d.glb" % id
+				var found := false
+				for child in house.get_children():
+					found = found or child.scene_file_path == path
+				t.ok(found, "house %d carries its fitted ridge" % id)
+			else:
+				var surface := "Wall" if kind == "daub" else "Roof"
+				var mi := house.find_child(surface, true, false) as MeshInstance3D
+				var finish := mi.get_surface_override_material(0) as ShaderMaterial
+				t.ok(finish != null, "house %d carries a surface variant" % id)
+				if finish != null:
+					t.eq(finish.get_shader_parameter("repair_kind"), ["eave", "daub", "weather", "fresh"].find(kind), "house %d material treatment" % id)
+					t.ok(finish.get_shader_parameter("host_texture") != null, "host texture retained")
+			app.select(id)
+			t.eq(app.selected, id, "selection retained")
+			app.cutaway = true
+			app._refresh(0)
+			t.ok(not house.is_visible_in_tree(), "shell and repairs cut away together")
+			app.cutaway = false
+			app._refresh(0)
+			t.ok(house.is_visible_in_tree(), "shell restored")
+		app.toggle_landscape()
+		for h in app.world.village.houses:
+			t.ok(not h.has("maintenance"), "full settlement keeps its existing house")
+			var house: Node3D = app.village.homesteads[int(h.id)].view.house
+			var roof := house.find_child("Roof", true, false) as MeshInstance3D
+			t.ok(roof.get_surface_override_material(0) == null, "full settlement roof retains its imported material")
+	quit(t.finish("mini_house_repairs"))
