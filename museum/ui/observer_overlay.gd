@@ -7,6 +7,7 @@ const I18n = preload("res://museum/core/i18n.gd")
 const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const WeatherToggle = preload("res://museum/ui/weather_toggle.gd")
 
+signal next_season_requested
 signal settings_requested
 signal help_requested
 signal collection_requested(index: int)
@@ -29,6 +30,7 @@ var help_title: Label
 var camera_help: Label
 var shortcuts: Label
 var settings_title: Label
+var next_season_button := Button.new()
 
 var _open := ""
 var _lang := "en"
@@ -134,6 +136,11 @@ func _init() -> void:
 	set_box.add_child(settings_title)
 	weather = WeatherToggle.new()
 	set_box.add_child(weather)
+	next_season_button.name = "NextSeason"
+	next_season_button.focus_mode = Control.FOCUS_NONE
+	next_season_button.custom_minimum_size = Vector2(44, 44)
+	next_season_button.pressed.connect(func(): next_season_requested.emit())
+	set_box.add_child(next_season_button)
 
 	for c in [identity, settings_button, help_popover, settings_popover]:
 		c.z_index = 20
@@ -215,6 +222,7 @@ func _refresh_texts() -> void:
 	camera_help.text = I18n.tr_("ui.camera_help", _lang)
 	shortcuts.text = I18n.tr_("ui.help", _lang)
 	settings_title.text = I18n.tr_("ui.settings", _lang)
+	next_season_button.text = I18n.tr_("ui.next_season", _lang)
 
 ## Place identity, settings button and the popovers inside the layout rects the app computed.
 func apply_layout(top: Dictionary, viewport: Vector2) -> void:
