@@ -5,10 +5,12 @@ const CollectionModel = preload("res://museum/view/collection_model.gd")
 const CUTOVER_M := 75.0
 var groups: Array[Dictionary] = []
 
-func build(epoch: String, terrain, homesteads: Dictionary) -> void:
+func build(epoch: String, terrain, homesteads: Dictionary, landscape: String = "twin_crowns") -> void:
 	var definitions: Dictionary = Schema.load_json("res://museum/data/landscape/assemblies.json")
 	for id in definitions:
 		var record: Dictionary = definitions[id]
+		if record.get("landscape", "twin_crowns") != landscape:
+			continue
 		if not record.epochs.is_empty() and epoch not in record.epochs:
 			continue
 		var anchor := Node3D.new()

@@ -127,7 +127,7 @@ func _check_mini(t, app) -> void:
 	t.eq(app.world.village.disc_radius_m, 70.0, "Mini restores the historical disc")
 	t.eq(app.world.village.houses[0].pos, [42.3, -13.4], "Mini uses the original plougher's yard")
 	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
-	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.groups.is_empty(), "Mini has its own ground and no Twin Crowns kits")
+	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
 	t.eq(app.t, before, "changing landscape preserves season and hour")
 	app.zoom_by(100.0)
 	t.eq(app.dist_goal, 300.0, "Mini retains the compact zoom range")

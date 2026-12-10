@@ -20,6 +20,7 @@ var _stream_pts: Array[Vector2] = []
 var _field_polys: Array[PackedVector2Array] = []
 var _field_boxes: Array[Rect2] = []
 var _yards: Array[Vector2] = []
+var verges: MultiMeshInstance3D
 var _shared_ground
 var _ground_inst: MeshInstance3D
 var _furrow_insts: Array[MeshInstance3D] = []
@@ -68,11 +69,20 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	else:
 		_ground_inst = _add_surface(_ground_mesh(year_phase, snow), true)
 		_add_surface(_skirt_mesh(), false)
+	if village.has("verges"):
+		verges = preload("res://museum/view/mini_verges.gd").new()
+		add_child(verges)
+		verges.build(village, terrain)
 	_add_furrows()
 	for path in village.paths:
 		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
 		var points: Array = path.points if path is Dictionary else path
 		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true))
+	if verges != null:
+		var worn := ShaderMaterial.new()
+		worn.shader = preload("res://museum/view/mini_path.gdshader")
+		for path in _path_insts:
+			path.material_override = worn
 	if _shared_ground != null:
 		return
 	var water := []
@@ -100,6 +110,8 @@ func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> vo
 		_shared_ground.set_ground_color(Season.grass_color(season_id).lerp(Color("#eef3f8"), snow))
 	if _shared_ground != null and _shared_ground.has_method("set_canopy_season"):
 		_shared_ground.set_canopy_season(season_id, snow)
+	if verges != null:
+		verges.apply_season(season_id, snow)
 	if _ground_inst != null:
 		_ground_inst.mesh = _ground_mesh(year_phase, snow)
 	for k in range(_furrow_insts.size()):
@@ -156,6 +168,12 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		sd = minf(sd, p.distance_squared_to(q))
 	if sd < 196.0:
 		c = c.lerp(Color("#5e9c8a"), 0.22 * (1.0 - smoothstep(25.0, 196.0, sd)))
+	if verges != null:
+		var bank := sqrt(sd) - float(village.stream.width_m) * 0.5
+		var grain := sin(0.9 * x + 0.35 * z) * cos(0.68 * z)
+		c = c.lerp(Color("#655640"), 0.82 * (1.0 - smoothstep(0.0, 1.5 + 0.45 * grain, bank)))
+		var fringe := smoothstep(0.4, 2.0, bank) * (1.0 - smoothstep(2.0, 5.5 + grain, bank))
+		c = c.lerp(grass.darkened(0.28), 0.72 * fringe)
 	if p_snow > 0.0:
 		c = c.lerp(Color("#eef3f8"), 0.90 * clampf(p_snow, 0.0, 1.0))
 	return c

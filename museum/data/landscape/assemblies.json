@@ -1616,5 +1616,88 @@
     "yaw": 0.0
    }
   ]
+ },
+ "mini-brook-bend": {
+  "landscape": "mini",
+  "epochs": [
+   "bronze_late"
+  ],
+  "xz": [
+   -40.6,
+   -8
+  ],
+  "yaw": 0,
+  "near": [
+   {
+    "model": "TC-BANK-001/alder_root_fan",
+    "offset": [
+     2.55,
+     0.12,
+     0
+    ],
+    "yaw": -90
+   },
+   {
+    "model": "TC-BANK-001/gravel_point_bar",
+    "offset": [
+     -1.85,
+     0.08,
+     0.6
+    ],
+    "yaw": 87
+   }
+  ],
+  "far": []
+ },
+ "mini-windthrow": {
+  "landscape": "mini",
+  "epochs": [
+   "bronze_late"
+  ],
+  "xz": [
+   -54,
+   -17
+  ],
+  "yaw": 5,
+  "near": [
+   {
+    "model": "TC-WINDTHROW-001/hinged_trunk",
+    "offset": [
+     -0.015,
+     0.075,
+     -3.8835
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-WINDTHROW-001/mossy_pit_lip",
+    "offset": [
+     0.017,
+     0.0,
+     1.6836
+    ],
+    "yaw": 0.0
+   },
+   {
+    "model": "TC-WINDTHROW-001/upturned_root_plate",
+    "offset": [
+     0.0962,
+     -0.0032,
+     0.1903
+    ],
+    "yaw": 0.0
+   }
+  ],
+  "far": [
+   {
+    "model": "TC-WINDTHROW-001/windthrow_distant",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0.0
+   }
+  ]
  }
 }

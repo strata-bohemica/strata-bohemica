@@ -1,0 +1,143 @@
+{
+ "example_only": false,
+ "spec_version": "2.0",
+ "asset_id": "TC-BANK-001",
+ "revision": "r001",
+ "status": "draft",
+ "author": "Codex",
+ "actual_agent_model": "gpt-6.2-astra (high)",
+ "tools": [
+  "Blender 5.2.3 LTS",
+  "Godot 4.5.1 stable",
+  "ImageMagick"
+ ],
+ "units": "metres",
+ "up_axis": "+Y",
+ "model_front": "+Z",
+ "origin": "Centred on footprint, lowest contact at zero",
+ "scale_basis": "project_fit",
+ "historical_status": "provisional_reconstruction",
+ "physical_dimensions_m": null,
+ "models": [
+  {
+   "file": "models/alder_root_fan.glb",
+   "bytes": 563856,
+   "sha256": "bef92fac41c5206a00ae1fe482fe136b131c1ae46d99896d1a64b05fad3673d2",
+   "meshes": 1,
+   "triangles": 5470,
+   "materials": 1,
+   "material_names": [
+    "Twin Crowns • mineral and plant pigments"
+   ],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "double_sided": [
+    false
+   ],
+   "extensions": [],
+   "textures": [],
+   "export_bounds_m": {
+    "width": 4.65,
+    "depth": 2.02897,
+    "height": 1.77794
+   },
+   "root_identity": true,
+   "blender_min_z_m": 0.0,
+   "closed_positive_shells": 168,
+   "bad_edges": 0,
+   "degenerate_triangles": 0,
+   "source_reexport_byte_identical": true,
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [],
+   "role": "Branching alder roots with flared collar, fine forks, live sod and a recessed face."
+  },
+  {
+   "file": "models/alder_root_return.glb",
+   "bytes": 364768,
+   "sha256": "009943504fcd897ad2e80bd72d5efa6a52d58452f7338c13cff18d9219895d00",
+   "meshes": 1,
+   "triangles": 3578,
+   "materials": 1,
+   "material_names": [
+    "Twin Crowns • mineral and plant pigments"
+   ],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "double_sided": [
+    false
+   ],
+   "extensions": [],
+   "textures": [],
+   "export_bounds_m": {
+    "width": 3.25229,
+    "depth": 2.002,
+    "height": 1.46174
+   },
+   "root_identity": true,
+   "blender_min_z_m": 0.0,
+   "closed_positive_shells": 101,
+   "bad_edges": 0,
+   "degenerate_triangles": 0,
+   "source_reexport_byte_identical": true,
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [],
+   "role": "Shorter and lower independent root section for turning banks."
+  },
+  {
+   "file": "models/gravel_point_bar.glb",
+   "bytes": 586696,
+   "sha256": "b76105d3295b5c259f1506e5bd82cdbe913f3d4a245d34c83e0c7e2ffa7e0571",
+   "meshes": 1,
+   "triangles": 5460,
+   "materials": 1,
+   "material_names": [
+    "Twin Crowns • mineral and plant pigments"
+   ],
+   "alpha_modes": [
+    "OPAQUE"
+   ],
+   "double_sided": [
+    false
+   ],
+   "extensions": [],
+   "textures": [],
+   "export_bounds_m": {
+    "width": 4.6957,
+    "depth": 1.53048,
+    "height": 0.32197
+   },
+   "root_identity": true,
+   "blender_min_z_m": 0.0,
+   "closed_positive_shells": 156,
+   "bad_edges": 0,
+   "degenerate_triangles": 0,
+   "source_reexport_byte_identical": true,
+   "anchors": {},
+   "animations": [],
+   "double_sided_exceptions": [],
+   "role": "Low cambered gravel tongue with sorted, individually modelled clasts."
+  }
+ ],
+ "kit_unique_materials": 1,
+ "kit_unique_textures": [],
+ "reference_ids": [
+  "Twin Crowns d99a484, docs/twin-crowns/README.md and continuous brook master",
+  "art/briefs/twin-crowns/OVERNIGHT.md"
+ ],
+ "fixture_hashes": {
+  "art/returns/neolithic-batch1/NEO-LANDSCAPE-001/r001/models/alder_willow_clump.glb": "34eebeb77fe7c269d9f0f1d837e0431bef825442ea7c83dc19f77c7313403dd2",
+  "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+ },
+ "parts_and_uncertainties": [
+  "F — illustrative across epochs. Forms, dimensions and placement are design choices."
+ ],
+ "own_work_license": "CC BY 4.0",
+ "incorporated_resources": [],
+ "deviations": [
+  "Godot viewport capture unverified. Blender Cycles supplies the visual proofs."
+ ]
+}

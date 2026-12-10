@@ -116,9 +116,9 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			house_boxes[int(h.id)] = _model_box(house, root)
 
 	add_child(assemblies)
-	if village.get("landscape") == "twin_crowns":
+	if village.get("landscape") in ["mini", "twin_crowns"]:
 		var epoch := str(village.id)
-		assemblies.build("bronze_late" if epoch == "breznice" else epoch, terrain, homesteads)
+		assemblies.build("bronze_late" if epoch == "breznice" else epoch, terrain, homesteads, village.landscape)
 
 ## Bounds of every mesh under node, in the frame of root (an ancestor).
 static func _model_box(node: Node3D, root: Node3D) -> AABB:
