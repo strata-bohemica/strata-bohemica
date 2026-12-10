@@ -85,7 +85,6 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			continue
 		var person := Catalogue.instantiate(str(p.asset))
 		var entry := {"root": person, "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))}
-		if p.has("play_start"):
 		var xz := Vector2(float(p.pos[0]), float(p.pos[1])) if p.has("pos") else Vector2.ZERO
 		person.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
 		if p.has("watch"):
