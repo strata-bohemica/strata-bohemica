@@ -51,6 +51,8 @@ func build(village: Dictionary, terrain) -> void:
 					if wear >= 1.0 or tint < 0.42 * wear:
 						continue
 					h *= 1.0 - 0.65 * wear
+				if village.has("eroded_bank") and preload("res://museum/view/brook_landing.gd").bank_exposure(at, village.eroded_bank.face) > 0.4:
+					continue
 				var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size, h, size))
 				transforms.append(Transform3D(basis, Vector3(at.x, terrain.height_at(at.x, at.y), at.y)))
 				var color := Color("#405f36") if wet else Color("#82763d")

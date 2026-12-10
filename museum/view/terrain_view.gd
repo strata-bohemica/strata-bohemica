@@ -182,6 +182,14 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		c = c.lerp(Color("#92876c"), wear)
 		# Damp gravel at the waterline shows through the patchy snow.
 		snow_cover *= 1.0 - 0.62 * wear
+	if village.has("eroded_bank"):
+		var face := preload("res://museum/view/brook_landing.gd").bank_exposure(p, village.eroded_bank.face)
+		if face > 0.0:
+			var bank_distance := sqrt(sd) - float(village.stream.width_m) * 0.5
+			var dry_face := smoothstep(0.15, 1.2, bank_distance)
+			var clay := Color("#69452e").lerp(Color("#b47c4c"), dry_face)
+			c = c.lerp(clay, face)
+			snow_cover *= 1.0 - face * 0.6
 	if p_snow > 0.0:
 		c = c.lerp(Color("#eef3f8"), 0.90 * clampf(snow_cover, 0.0, 1.0))
 	return c

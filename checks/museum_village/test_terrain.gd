@@ -323,3 +323,6 @@ func _check_mini_landing(t) -> void:
 	for z in [27, 28]:
 		var surface := lerpf(upstream, downstream, (float(z) - 24.0) / 4.0)
 		t.ok(ground.height_at(-55, z) >= surface, "the downstream lip stays above water at z=%d" % z)
+	t.eq(footprint.bank_exposure(Vector2(-38.1, -8), layout.eroded_bank.face), 1.0, "exposed soil at the root fan")
+	t.eq(footprint.bank_exposure(toe, layout.eroded_bank.face), 0.0, "the used landing lies outside the cut face")
+	t.eq(footprint.bank_exposure(Vector2(-42.45, -7.4), layout.eroded_bank.face), 0.0, "opposite gravel is outside the cut face")
