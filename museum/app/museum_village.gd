@@ -610,7 +610,7 @@ func _refresh(delta: float) -> void:
 	snow = Season.snow_cover(t, day_length)
 	var daylight: float = Season.daylight(t, day_length)
 	light.set_speed(speed)                       # before the fires are set: what flickers depends on the speed
-	village.apply(t, 1.0 - daylight, cutaway, season_value)
+	village.apply(t, 1.0 - daylight, cutaway, season_value, day_length)
 	village.apply_season(season_id, year_phase, snow)
 	if not transition.is_empty():
 		transition.view.apply(t, 1.0 - daylight, cutaway, season_value)    # frozen at this moment: the people stand still while the village changes
