@@ -31,6 +31,7 @@ const Season = preload("res://museum/core/season.gd")
 const DayClock = preload("res://museum/core/day_clock.gd")
 
 const START_FRACTION := 0.30    # a bright morning, the households already at work
+const CHILD_CAMERA_DIST := 9.0
 const OVERVIEW_DIST := 175.0
 const FOCUS_DIST := 15.0
 const NARROW_OVERVIEW_DIST := 205.0
@@ -287,6 +288,8 @@ func min_dist() -> float:
 func pan_by_pixels(delta: Vector2) -> void:
 	if selected != 0:
 		return
+	if observer.child_camera.button_pressed and world.get("mini", false) and village.child_camera_target() != null:
+		observer.child_camera.set_pressed_no_signal(false)
 	var vp := get_viewport().get_visible_rect().size
 	var per_px := 2.0 * cam_dist * tan(deg_to_rad(camera.fov * 0.5)) / (vp.x if narrow else vp.y)
 	var right := camera.global_transform.basis.x
@@ -622,8 +625,16 @@ func _refresh(delta: float) -> void:
 	sun.light_color = base_light.sun_color
 	var k := 1.0 - exp(-4.0 * delta) if delta > 0.0 else 1.0
 	var kz := 1.0 - exp(-12.0 * delta) if delta > 0.0 else 1.0      # zoom follows the fingers/wheel quickly
-	cam_target = cam_target.lerp(_focus_target(), k)
-	cam_dist = lerpf(cam_dist, dist_goal, kz)
+	var target := _focus_target()
+	var distance := dist_goal
+	if selected == 0 and not detail_state.open and transition.is_empty() and world.get("mini", false) and observer.child_camera.button_pressed:
+		var moment: Variant = village.child_camera_target()
+		if moment != null:
+			target = moment
+			var close_dist := CHILD_CAMERA_DIST * (1.35 if narrow else 1.0)
+			distance = clampf(close_dist * dist_goal / base_dist(), 5.0, 25.0)
+	cam_target = cam_target.lerp(target, k)
+	cam_dist = lerpf(cam_dist, distance, kz)
 	var orbit_blend := 1.0 - exp(-18.0 * delta) if delta > 0.0 else 1.0
 	_view_yaw = lerp_angle(_view_yaw, orbit_yaw, orbit_blend)
 	_view_pitch = lerpf(_view_pitch, orbit_pitch, orbit_blend)

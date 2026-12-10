@@ -33,6 +33,7 @@ var shortcuts: Label
 var settings_title: Label
 var next_season_button := Button.new()
 var landscape_button := Button.new()
+var child_camera := CheckButton.new()
 
 var _open := ""
 var _lang := "en"
@@ -149,6 +150,11 @@ func _init() -> void:
 	landscape_button.custom_minimum_size = Vector2(44, 44)
 	landscape_button.pressed.connect(func(): landscape_requested.emit())
 	set_box.add_child(landscape_button)
+	child_camera.name = "ChildCamera"
+	child_camera.focus_mode = Control.FOCUS_NONE
+	child_camera.visible = false
+	child_camera.custom_minimum_size = Vector2(44, 44)
+	set_box.add_child(child_camera)
 
 	for c in [identity, settings_button, help_popover, settings_popover]:
 		c.z_index = 20
@@ -158,6 +164,7 @@ func _init() -> void:
 
 func sync_landscape(available: bool, mini: bool, lang: String) -> void:
 	landscape_button.visible = available
+	child_camera.visible = available and mini
 	if available:
 		landscape_button.text = I18n.tr_("ui.use_maxi" if mini else "ui.use_mini", lang)
 
@@ -235,6 +242,7 @@ func _refresh_texts() -> void:
 	camera_help.text = I18n.tr_("ui.camera_help", _lang)
 	shortcuts.text = I18n.tr_("ui.help", _lang)
 	settings_title.text = I18n.tr_("ui.settings", _lang)
+	child_camera.text = I18n.tr_("ui.child_camera", _lang)
 	next_season_button.text = I18n.tr_("ui.next_season", _lang)
 
 ## Place identity, settings button and the popovers inside the layout rects the app computed.
