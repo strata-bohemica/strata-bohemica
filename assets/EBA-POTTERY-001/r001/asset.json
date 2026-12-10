@@ -1,0 +1,3106 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "EBA-POTTERY-001",
+  "revision": "r001",
+  "brief": "art/briefs/eba-batch1/EBA-POTTERY-001.md (Early Bronze Age batch 1, proposal, not a frozen pack) + art/briefs/eba-batch1/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md; kit spec 2.0",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generator written for this job)",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF re-import/BVH probes, .blend reopen/re-export)",
+    "Khronos glTF Blender I/O (bundled with Blender 5.2.3) for GLB export/import",
+    "Godot Engine 4.5.1-stable (official) (headless import check; GPU viewport captures, Compatibility renderer, opengl3 / 4.1 Metal - 90.5, adapter Apple M1 Pro)",
+    "Python 3 + numpy (independent GLB parser, contact and carry evaluators) + Pillow (crops/sheets)",
+    "FFmpeg (GIF/MP4 of Godot frames)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "base centre on the floor at (0,0,0) for every vessel; the lid rests opening-down with the centre of its open edge at the origin; miniature_set root at the origin with four child nodes side by side along X",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No measured Unetice vessel from the Kolin area was used. All heights, diameters and wall thicknesses are R design values (brief heights: cups ~0.07/0.10/0.14, amphora ~0.32, storage jar ~0.55 m).",
+  "models": [
+    {
+      "file": "models/amphora_2h.glb",
+      "role": "two-handled amphora, h 0.32 m R: flaring neck, loop handles at the neck base (+X/-X), plastic band with a central knob at the front (+Z), fringe groups below the band (cf. EB08 silhouette only)",
+      "triangles": 600,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 433,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "AMPHORA_2H"
+      ],
+      "export_bounds_m": {
+        "width": 0.31449,
+        "height": 0.32,
+        "depth": 0.2955,
+        "min": [
+          -0.15724,
+          0.0,
+          -0.14
+        ],
+        "max": [
+          0.15724,
+          0.32,
+          0.1555
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "AMPHORA_2H",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "carry_grip": {
+          "parent": "AMPHORA_2H",
+          "translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.23,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "AMPHORA_2H",
+          "translation": [
+            0.152,
+            0.236,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.152,
+            0.236,
+            0.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "AMPHORA_2H",
+          "translation": [
+            -0.152,
+            0.236,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.152,
+            0.236,
+            0.0
+          ]
+        },
+        "pour_lip": {
+          "parent": "AMPHORA_2H",
+          "translation": [
+            0.0,
+            0.32,
+            0.102
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.32,
+            0.102
+          ]
+        },
+        "rim_center": {
+          "parent": "AMPHORA_2H",
+          "translation": [
+            0.0,
+            0.32,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.32,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00522,
+        0.03074
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0075,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 600,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.31449,
+          0.32,
+          0.2955
+        ]
+      }
+    },
+    {
+      "file": "models/birchbark_dipper.glb",
+      "role": "birch-bark dipper (h 0.07 m R) with a strip handle on +X; default HandleOrganic (bark strip); HandleBronze (metal variant, E Polepy) lies fully inside the organic strip and shows when HandleOrganic is hidden",
+      "triangles": 228,
+      "triangle_budget": 250,
+      "budget_ok": true,
+      "vertices": 186,
+      "materials": 1,
+      "material_names": [
+        "EBA_organic"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 3,
+      "mesh_nodes": [
+        "BIRCHBARK_DIPPER",
+        "HandleBronze",
+        "HandleOrganic"
+      ],
+      "export_bounds_m": {
+        "width": 0.17858,
+        "height": 0.13849,
+        "depth": 0.104,
+        "min": [
+          -0.04945,
+          0.0,
+          -0.052
+        ],
+        "max": [
+          0.12913,
+          0.13849,
+          0.052
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "BIRCHBARK_DIPPER",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "BIRCHBARK_DIPPER",
+          "translation": [
+            0.1069,
+            0.134,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.1069,
+            0.134,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "BIRCHBARK_DIPPER",
+          "translation": [
+            0.0,
+            0.0705,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0705,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00235,
+        0.0028
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0025,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 228,
+        "visible_meshes": 3,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.17858,
+          0.13849,
+          0.104
+        ]
+      }
+    },
+    {
+      "file": "models/bowl_flat_1h.glb",
+      "role": "flat bowl, rim d 0.20 m R, one loop handle at the rim (+X); burnished fine ware",
+      "triangles": 392,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "vertices": 282,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "BOWL_FLAT_1H"
+      ],
+      "export_bounds_m": {
+        "width": 0.22563,
+        "height": 0.07291,
+        "depth": 0.2,
+        "min": [
+          -0.09848,
+          0.0,
+          -0.1
+        ],
+        "max": [
+          0.12715,
+          0.07291,
+          0.1
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "BOWL_FLAT_1H",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "BOWL_FLAT_1H",
+          "translation": [
+            0.124,
+            0.056,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.124,
+            0.056,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "BOWL_FLAT_1H",
+          "translation": [
+            0.0,
+            0.057,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.057,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00316,
+        0.00464
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0065,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 392,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.22563,
+          0.07291,
+          0.2
+        ]
+      }
+    },
+    {
+      "file": "models/bowl_flat_4h.glb",
+      "role": "flat bowl, rim d 0.20 m R, four loop handles at the rim (45 deg offsets); coarse ware",
+      "triangles": 396,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "vertices": 312,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "BOWL_FLAT_4H"
+      ],
+      "export_bounds_m": {
+        "width": 0.20084,
+        "height": 0.07848,
+        "depth": 0.206,
+        "min": [
+          -0.10042,
+          0.0,
+          -0.103
+        ],
+        "max": [
+          0.10042,
+          0.07848,
+          0.103
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "BOWL_FLAT_4H",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "BOWL_FLAT_4H",
+          "translation": [
+            0.0898,
+            0.064,
+            0.0898
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0898,
+            0.064,
+            0.0898
+          ]
+        },
+        "grip_secondary": {
+          "parent": "BOWL_FLAT_4H",
+          "translation": [
+            -0.0898,
+            0.064,
+            0.0898
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.0898,
+            0.064,
+            0.0898
+          ]
+        },
+        "rim_center": {
+          "parent": "BOWL_FLAT_4H",
+          "translation": [
+            0.0,
+            0.064,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.064,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00381,
+        0.00609
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0075,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 396,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.20084,
+          0.07848,
+          0.206
+        ]
+      }
+    },
+    {
+      "file": "models/bowl_trim.glb",
+      "role": "deep conical bowl with a T-rim (thickened inward and outward, flat top), rim d 0.28 m R; coarse ware",
+      "triangles": 384,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "vertices": 340,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "BOWL_TRIM"
+      ],
+      "export_bounds_m": {
+        "width": 0.278,
+        "height": 0.101,
+        "depth": 0.278,
+        "min": [
+          -0.139,
+          0.0,
+          -0.139
+        ],
+        "max": [
+          0.139,
+          0.101,
+          0.139
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "BOWL_TRIM",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "BOWL_TRIM",
+          "translation": [
+            0.139,
+            0.096,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.139,
+            0.096,
+            0.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "BOWL_TRIM",
+          "translation": [
+            -0.139,
+            0.096,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.139,
+            0.096,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "BOWL_TRIM",
+          "translation": [
+            0.0,
+            0.101,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.101,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00574,
+        0.01343
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.008,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 384,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.278,
+          0.101,
+          0.278
+        ]
+      }
+    },
+    {
+      "file": "models/colander_bowl.glb",
+      "role": "deep colander bowl, rim d 0.22 m R, pierced base as opaque dark dots inside and under the base, two small lug handles (+X/-X)",
+      "triangles": 364,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 284,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "COLANDER_BOWL"
+      ],
+      "export_bounds_m": {
+        "width": 0.25333,
+        "height": 0.12,
+        "depth": 0.219,
+        "min": [
+          -0.12667,
+          0.0,
+          -0.1095
+        ],
+        "max": [
+          0.12667,
+          0.12,
+          0.1095
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "COLANDER_BOWL",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "COLANDER_BOWL",
+          "translation": [
+            0.11942,
+            0.098,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.11942,
+            0.098,
+            0.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "COLANDER_BOWL",
+          "translation": [
+            -0.11942,
+            0.098,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.11942,
+            0.098,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "COLANDER_BOWL",
+          "translation": [
+            0.0,
+            0.12,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.12,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00664,
+        0.00799
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.009,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 364,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.25333,
+          0.12,
+          0.219
+        ]
+      }
+    },
+    {
+      "file": "models/colander_bulbous.glb",
+      "role": "bulbous colander, h 0.165 m R, dense holes as opaque dark dots inside and out (no alpha)",
+      "triangles": 468,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "vertices": 304,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "COLANDER_BULBOUS"
+      ],
+      "export_bounds_m": {
+        "width": 0.17825,
+        "height": 0.165,
+        "depth": 0.181,
+        "min": [
+          -0.08913,
+          0.0,
+          -0.0905
+        ],
+        "max": [
+          0.08913,
+          0.165,
+          0.0905
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "COLANDER_BULBOUS",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "COLANDER_BULBOUS",
+          "translation": [
+            0.0905,
+            0.072,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0905,
+            0.072,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "COLANDER_BULBOUS",
+          "translation": [
+            0.0,
+            0.165,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.165,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00463,
+        0.00704
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.008,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 468,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.17825,
+          0.165,
+          0.181
+        ]
+      }
+    },
+    {
+      "file": "models/cup_classical_l.glb",
+      "role": "classical Unetice cup, large (h 0.14 m R); as cup_classical_s",
+      "triangles": 332,
+      "triangle_budget": 350,
+      "budget_ok": true,
+      "vertices": 249,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "CUP_CLASSICAL_L"
+      ],
+      "export_bounds_m": {
+        "width": 0.19058,
+        "height": 0.14,
+        "depth": 0.1526,
+        "min": [
+          -0.0763,
+          0.0,
+          -0.0763
+        ],
+        "max": [
+          0.11428,
+          0.14,
+          0.0763
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "CUP_CLASSICAL_L",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "CUP_CLASSICAL_L",
+          "translation": [
+            0.1106,
+            0.0924,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.1106,
+            0.0924,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "CUP_CLASSICAL_L",
+          "translation": [
+            0.0,
+            0.14,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.14,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00241,
+        0.0083
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.00562,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 332,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.19058,
+          0.14,
+          0.1526
+        ]
+      }
+    },
+    {
+      "file": "models/cup_classical_m.glb",
+      "role": "classical Unetice cup, medium (h 0.10 m R); as cup_classical_s",
+      "triangles": 332,
+      "triangle_budget": 350,
+      "budget_ok": true,
+      "vertices": 249,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "CUP_CLASSICAL_M"
+      ],
+      "export_bounds_m": {
+        "width": 0.13613,
+        "height": 0.1,
+        "depth": 0.109,
+        "min": [
+          -0.0545,
+          0.0,
+          -0.0545
+        ],
+        "max": [
+          0.08163,
+          0.1,
+          0.0545
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "CUP_CLASSICAL_M",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "CUP_CLASSICAL_M",
+          "translation": [
+            0.079,
+            0.066,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.079,
+            0.066,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "CUP_CLASSICAL_M",
+          "translation": [
+            0.0,
+            0.1,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.1,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00215,
+        0.00631
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0045,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 332,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.13613,
+          0.1,
+          0.109
+        ]
+      }
+    },
+    {
+      "file": "models/cup_classical_s.glb",
+      "role": "classical Unetice cup, small (h 0.07 m R): sharp low carination, tall flaring neck, small loop handle from the carination to below the rim (+X); dark burnished fine ware",
+      "triangles": 332,
+      "triangle_budget": 350,
+      "budget_ok": true,
+      "vertices": 249,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "CUP_CLASSICAL_S"
+      ],
+      "export_bounds_m": {
+        "width": 0.09529,
+        "height": 0.07,
+        "depth": 0.0763,
+        "min": [
+          -0.03815,
+          0.0,
+          -0.03815
+        ],
+        "max": [
+          0.05714,
+          0.07,
+          0.03815
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "CUP_CLASSICAL_S",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "CUP_CLASSICAL_S",
+          "translation": [
+            0.0553,
+            0.0462,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0553,
+            0.0462,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "CUP_CLASSICAL_S",
+          "translation": [
+            0.0,
+            0.07,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.07,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00203,
+        0.00537
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.00375,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 332,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.09529,
+          0.07,
+          0.0763
+        ]
+      }
+    },
+    {
+      "file": "models/cup_classical_wide.glb",
+      "role": "East Bohemian / Ohrada-type wide classical cup (rim d 0.164 m, h 0.076 m R), handle +X",
+      "triangles": 328,
+      "triangle_budget": 350,
+      "budget_ok": true,
+      "vertices": 250,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "CUP_CLASSICAL_WIDE"
+      ],
+      "export_bounds_m": {
+        "width": 0.19223,
+        "height": 0.076,
+        "depth": 0.16162,
+        "min": [
+          -0.0814,
+          0.0,
+          -0.07962
+        ],
+        "max": [
+          0.11083,
+          0.076,
+          0.082
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "CUP_CLASSICAL_WIDE",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "CUP_CLASSICAL_WIDE",
+          "translation": [
+            0.108,
+            0.041,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.108,
+            0.041,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "CUP_CLASSICAL_WIDE",
+          "translation": [
+            0.0,
+            0.076,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.076,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00351,
+        0.01382
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0045,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 328,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.19223,
+          0.076,
+          0.16162
+        ]
+      }
+    },
+    {
+      "file": "models/jug.glb",
+      "role": "jug, h 0.22 m R: bulbous body, flaring neck, one handle shoulder-to-rim (+X), incised shoulder lines and hanging fringe groups as texture; pour_lip opposite the handle (-X)",
+      "triangles": 432,
+      "triangle_budget": 450,
+      "budget_ok": true,
+      "vertices": 294,
+      "materials": 1,
+      "material_names": [
+        "EBA_fineware_burnished"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "JUG"
+      ],
+      "export_bounds_m": {
+        "width": 0.20132,
+        "height": 0.22,
+        "depth": 0.169,
+        "min": [
+          -0.08238,
+          0.0,
+          -0.0845
+        ],
+        "max": [
+          0.11894,
+          0.22,
+          0.0845
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "JUG",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "carry_grip": {
+          "parent": "JUG",
+          "translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.23,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "JUG",
+          "translation": [
+            0.115,
+            0.14,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.115,
+            0.14,
+            0.0
+          ]
+        },
+        "pour_lip": {
+          "parent": "JUG",
+          "translation": [
+            -0.0705,
+            0.22,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.0705,
+            0.22,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "JUG",
+          "translation": [
+            0.0,
+            0.22,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.22,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00298,
+        0.00965
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.0065,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 432,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.20132,
+          0.22,
+          0.169
+        ]
+      }
+    },
+    {
+      "file": "models/lid_cylindrical.glb",
+      "role": "deep cylindrical lid with a top loop handle; rests opening-down; fits over the pot_swallowtail neck (inner r 0.100 m)",
+      "triangles": 268,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "vertices": 224,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "LID_CYLINDRICAL"
+      ],
+      "export_bounds_m": {
+        "width": 0.217,
+        "height": 0.12029,
+        "depth": 0.217,
+        "min": [
+          -0.1085,
+          0.0,
+          -0.1085
+        ],
+        "max": [
+          0.1085,
+          0.12029,
+          0.1085
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "LID_CYLINDRICAL",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "LID_CYLINDRICAL",
+          "translation": [
+            0.0,
+            0.116,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.116,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "LID_CYLINDRICAL",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "top_center": {
+          "parent": "LID_CYLINDRICAL",
+          "translation": [
+            0.0,
+            0.093,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.093,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00794,
+        0.00835
+      ],
+      "open_mouth_ray": {
+        "ray": "up from below the open rim, on the axis",
+        "first_hit_y_m": 0.08291,
+        "hit_is_inner_ceiling_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 268,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.217,
+          0.12029,
+          0.217
+        ]
+      }
+    },
+    {
+      "file": "models/miniature_set.glb",
+      "role": "four separate miniature nodes under one identity root: mini_cup (h 0.034 m), mini_jar (0.048), mini_bowl (0.026), mini_biconical (0.041); household objects (R)",
+      "triangles": 396,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "vertices": 379,
+      "materials": 2,
+      "material_names": [
+        "EBA_fineware_burnished",
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        "mini_biconical",
+        "mini_bowl",
+        "mini_cup",
+        "mini_jar"
+      ],
+      "export_bounds_m": {
+        "width": 0.194,
+        "height": 0.048,
+        "depth": 0.045,
+        "min": [
+          -0.0925,
+          0.0,
+          -0.0225
+        ],
+        "max": [
+          0.1015,
+          0.048,
+          0.0225
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "MINIATURE_SET",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "MINIATURE_SET",
+          "translation": [
+            0.0,
+            0.024,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.024,
+            0.0
+          ]
+        },
+        "mini_biconical_base_center": {
+          "parent": "mini_biconical",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.08,
+            0.0,
+            0.0
+          ]
+        },
+        "mini_biconical_grip": {
+          "parent": "mini_biconical",
+          "translation": [
+            0.0215,
+            0.01845,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.1015,
+            0.01845,
+            0.0
+          ]
+        },
+        "mini_biconical_rim_center": {
+          "parent": "mini_biconical",
+          "translation": [
+            0.0,
+            0.041,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.08,
+            0.041,
+            0.0
+          ]
+        },
+        "mini_bowl_base_center": {
+          "parent": "mini_bowl",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0275,
+            0.0,
+            0.0
+          ]
+        },
+        "mini_bowl_grip": {
+          "parent": "mini_bowl",
+          "translation": [
+            0.0225,
+            0.0117,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.05,
+            0.0117,
+            0.0
+          ]
+        },
+        "mini_bowl_rim_center": {
+          "parent": "mini_bowl",
+          "translation": [
+            0.0,
+            0.026,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0275,
+            0.026,
+            0.0
+          ]
+        },
+        "mini_cup_base_center": {
+          "parent": "mini_cup",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.075,
+            0.0,
+            0.0
+          ]
+        },
+        "mini_cup_grip": {
+          "parent": "mini_cup",
+          "translation": [
+            0.0255,
+            0.022,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.0495,
+            0.022,
+            0.0
+          ]
+        },
+        "mini_cup_rim_center": {
+          "parent": "mini_cup",
+          "translation": [
+            0.0,
+            0.034,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.075,
+            0.034,
+            0.0
+          ]
+        },
+        "mini_jar_base_center": {
+          "parent": "mini_jar",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.025,
+            0.0,
+            0.0
+          ]
+        },
+        "mini_jar_grip": {
+          "parent": "mini_jar",
+          "translation": [
+            0.0175,
+            0.0216,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.0075,
+            0.0216,
+            0.0
+          ]
+        },
+        "mini_jar_rim_center": {
+          "parent": "mini_jar",
+          "translation": [
+            0.0,
+            0.048,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.025,
+            0.048,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "MINIATURE_SET",
+          "translation": [
+            0.0,
+            0.048,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.048,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00355,
+        0.02663
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.007,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 396,
+        "visible_meshes": 4,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.194,
+          0.048,
+          0.045
+        ]
+      }
+    },
+    {
+      "file": "models/pot_swallowtail.glb",
+      "role": "ovoid cooking pot, h 0.24 m R: concave neck, swallow-tail lug at the front (+Z), cooking soot band on the lower belly (texture, R)",
+      "triangles": 480,
+      "triangle_budget": 500,
+      "budget_ok": true,
+      "vertices": 346,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "POT_SWALLOWTAIL"
+      ],
+      "export_bounds_m": {
+        "width": 0.224,
+        "height": 0.24,
+        "depth": 0.25064,
+        "min": [
+          -0.112,
+          0.0,
+          -0.112
+        ],
+        "max": [
+          0.112,
+          0.24,
+          0.13864
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "POT_SWALLOWTAIL",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "carry_grip": {
+          "parent": "POT_SWALLOWTAIL",
+          "translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.23,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "POT_SWALLOWTAIL",
+          "translation": [
+            0.0,
+            0.168,
+            0.12042
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.168,
+            0.12042
+          ]
+        },
+        "lid_seat": {
+          "parent": "POT_SWALLOWTAIL",
+          "translation": [
+            0.0,
+            0.17508,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.17508,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "POT_SWALLOWTAIL",
+          "translation": [
+            0.0,
+            0.24,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.24,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00528,
+        0.01031
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.01,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 480,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.224,
+          0.24,
+          0.25064
+        ]
+      }
+    },
+    {
+      "file": "models/storage_jar.glb",
+      "role": "barrel storage jar, h 0.55 m R: smooth neck, finger-impressed body (texture), 2 tongue lugs at the neck-body junction (+X/-X)",
+      "triangles": 624,
+      "triangle_budget": 700,
+      "budget_ok": true,
+      "vertices": 444,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "STORAGE_JAR"
+      ],
+      "export_bounds_m": {
+        "width": 0.41977,
+        "height": 0.55,
+        "depth": 0.425,
+        "min": [
+          -0.20989,
+          0.0,
+          -0.2125
+        ],
+        "max": [
+          0.20989,
+          0.55,
+          0.2125
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "STORAGE_JAR",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "STORAGE_JAR",
+          "translation": [
+            0.19687,
+            0.436,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.19687,
+            0.436,
+            0.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "STORAGE_JAR",
+          "translation": [
+            -0.19687,
+            0.436,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.19687,
+            0.436,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "STORAGE_JAR",
+          "translation": [
+            0.0,
+            0.55,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.55,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00617,
+        0.01547
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.016,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 624,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.41977,
+          0.55,
+          0.425
+        ]
+      }
+    },
+    {
+      "file": "models/storage_jar_4h.glb",
+      "role": "four-handled storage jar, h 0.55 m R: plastic band on the shoulder, 4 vertical loop handles on the belly (45/135/225/315 deg)",
+      "triangles": 676,
+      "triangle_budget": 700,
+      "budget_ok": true,
+      "vertices": 507,
+      "materials": 1,
+      "material_names": [
+        "EBA_coarseware"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "STORAGE_JAR_4H"
+      ],
+      "export_bounds_m": {
+        "width": 0.41434,
+        "height": 0.55,
+        "depth": 0.425,
+        "min": [
+          -0.20717,
+          0.0,
+          -0.2125
+        ],
+        "max": [
+          0.20717,
+          0.55,
+          0.2125
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "STORAGE_JAR_4H",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "STORAGE_JAR_4H",
+          "translation": [
+            0.17253,
+            0.3,
+            0.17253
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.17253,
+            0.3,
+            0.17253
+          ]
+        },
+        "grip_secondary": {
+          "parent": "STORAGE_JAR_4H",
+          "translation": [
+            -0.17253,
+            0.3,
+            0.17253
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.17253,
+            0.3,
+            0.17253
+          ]
+        },
+        "rim_center": {
+          "parent": "STORAGE_JAR_4H",
+          "translation": [
+            0.0,
+            0.55,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.55,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00611,
+        0.02148
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.016,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 676,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.41434,
+          0.55,
+          0.425
+        ]
+      }
+    },
+    {
+      "file": "models/storage_jar_repaired.glb",
+      "role": "storage_jar with a crack (texture, 27 deg from +Z toward +X) and 3 pairs of drilled holes laced with cord (geometry stitches diving into the holes)",
+      "triangles": 708,
+      "triangle_budget": 800,
+      "budget_ok": true,
+      "vertices": 528,
+      "materials": 2,
+      "material_names": [
+        "EBA_coarseware",
+        "EBA_organic"
+      ],
+      "textures": [
+        {
+          "name": "eba_pottery_atlas",
+          "width": 512,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true,
+          "role": "base colour (sRGB) atlas shared by all three materials"
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        "STORAGE_JAR_REPAIRED"
+      ],
+      "export_bounds_m": {
+        "width": 0.41977,
+        "height": 0.55,
+        "depth": 0.425,
+        "min": [
+          -0.20989,
+          0.0,
+          -0.2125
+        ],
+        "max": [
+          0.20989,
+          0.55,
+          0.2125
+        ]
+      },
+      "anchors": {
+        "base_center": {
+          "parent": "STORAGE_JAR_REPAIRED",
+          "translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "grip": {
+          "parent": "STORAGE_JAR_REPAIRED",
+          "translation": [
+            0.19687,
+            0.436,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.19687,
+            0.436,
+            0.0
+          ]
+        },
+        "grip_secondary": {
+          "parent": "STORAGE_JAR_REPAIRED",
+          "translation": [
+            -0.19687,
+            0.436,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            -0.19687,
+            0.436,
+            0.0
+          ]
+        },
+        "rim_center": {
+          "parent": "STORAGE_JAR_REPAIRED",
+          "translation": [
+            0.0,
+            0.55,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "world_translation": [
+            0.0,
+            0.55,
+            0.0
+          ]
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_mode_exceptions": [],
+      "closed_solid_components": true,
+      "wall_thickness_m_blender_normal_probes": [
+        0.00617,
+        0.01547
+      ],
+      "open_mouth_ray": {
+        "ray": "down from above the rim, on the axis",
+        "first_hit_y_m": 0.016,
+        "first_hit_normal_up": true,
+        "hit_is_interior_floor_not_rim_cap": true
+      },
+      "godot_import": {
+        "triangles": 708,
+        "visible_meshes": 1,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ],
+        "aabb_size": [
+          0.41977,
+          0.55,
+          0.425
+        ]
+      }
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_unique_material_names": [
+    "EBA_coarseware",
+    "EBA_fineware_burnished",
+    "EBA_organic"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "eba_pottery_atlas",
+      "width": 512,
+      "height": 1024,
+      "file": "source/textures/eba_pottery_atlas.png (embedded in every GLB)"
+    }
+  ],
+  "materials_detail": {
+    "EBA_fineware_burnished": {
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "use": "dark burnished fine ware (brown-black), cups, jug, amphora, bowl_flat_1h, mini cup/biconical"
+    },
+    "EBA_coarseware": {
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "use": "brown-grey coarse ware, jars, pot, bowl_flat_4h, bowl_trim, colanders, lid, mini jar/bowl"
+    },
+    "EBA_organic": {
+      "roughness": 0.75,
+      "metallic": 0.0,
+      "use": "birch bark, bast cord, bronze strip (atlas colour only, non-metallic factor; fresh golden-brown, no patina)"
+    },
+    "all": "core glTF metallic/roughness, baseColorTexture only, doubleSided absent (= false), alphaMode absent (= OPAQUE)"
+  },
+  "gltf_extensions": [],
+  "double_sided_inventory": [],
+  "alpha_mode_inventory": [],
+  "budgets": {
+    "per_model_all_ok": true,
+    "all_models_once_triangles": 7740,
+    "all_states_note": "No mutually exclusive states except the dipper handle variant (HandleBronze inside HandleOrganic; both are counted in birchbark_dipper.glb).",
+    "repeated_instance_demo": {
+      "instantiated_triangles": 30960,
+      "kit_copies": 4,
+      "mesh_instances": 92,
+      "vessel_instances": 72
+    }
+  },
+  "contacts": {
+    "stacking": {
+      "colander_bowl_on_pot_swallowtail": {
+        "seat_base_y_m": 0.20378,
+        "upper_samples_inside_lower_solid": 0,
+        "min_distance_lower_samples_to_upper_mesh_m": 0.000694,
+        "lower_samples_within_1p5mm_of_upper": 48
+      },
+      "lid_cylindrical_on_pot_swallowtail": {
+        "seat_base_y_m": 0.17508,
+        "upper_samples_inside_lower_solid": 0,
+        "min_distance_lower_samples_to_upper_mesh_m": 1e-06,
+        "lower_samples_within_1p5mm_of_upper": 159
+      }
+    },
+    "carry_test": {
+      "person": "EBA-PERSON-001 r001 model.glb (PR #147, draft) carry_walk; clip byte-identical to PERSON r002 per that return",
+      "rule": "vessel_world = carry_anchor_world x T(0,0.25,0) x inverse(carry_grip_local)",
+      "results": {
+        "jug.glb": {
+          "carry_grip_local_translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "placement_in_carry_anchor_space": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "samples": 60,
+          "base_gap_above_hair_min_m": 0.008,
+          "base_gap_above_hair_max_m": 0.008,
+          "max_body_vertices_inside_vessel": 0,
+          "right_hand_distance_min_m": 0.15392,
+          "right_hand_distance_max_m": 0.15392,
+          "max_tilt_deg": 1.328,
+          "vessel_base_world_y_range_m": [
+            1.6647,
+            1.6823
+          ]
+        },
+        "amphora_2h.glb": {
+          "carry_grip_local_translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "placement_in_carry_anchor_space": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "samples": 60,
+          "base_gap_above_hair_min_m": 0.008,
+          "base_gap_above_hair_max_m": 0.008,
+          "max_body_vertices_inside_vessel": 0,
+          "right_hand_distance_min_m": 0.07515,
+          "right_hand_distance_max_m": 0.07515,
+          "max_tilt_deg": 1.328,
+          "vessel_base_world_y_range_m": [
+            1.6647,
+            1.6823
+          ]
+        },
+        "pot_swallowtail.glb": {
+          "carry_grip_local_translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "placement_in_carry_anchor_space": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "samples": 60,
+          "base_gap_above_hair_min_m": 0.008,
+          "base_gap_above_hair_max_m": 0.008,
+          "max_body_vertices_inside_vessel": 0,
+          "right_hand_distance_min_m": 0.11776,
+          "right_hand_distance_max_m": 0.11776,
+          "max_tilt_deg": 1.328,
+          "vessel_base_world_y_range_m": [
+            1.6647,
+            1.6823
+          ]
+        },
+        "POT-001/model.glb": {
+          "carry_grip_local_translation": [
+            0.0,
+            0.23,
+            0.0
+          ],
+          "placement_in_carry_anchor_space": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "samples": 60,
+          "base_gap_above_hair_min_m": 0.008,
+          "base_gap_above_hair_max_m": 0.008,
+          "max_body_vertices_inside_vessel": 0,
+          "right_hand_distance_min_m": 0.00051,
+          "right_hand_distance_max_m": 0.00051,
+          "max_tilt_deg": 1.328,
+          "vessel_base_world_y_range_m": [
+            1.6647,
+            1.6823
+          ]
+        }
+      }
+    },
+    "floor": "every GLB has min y = 0.000000 (parser) and a flat base ring on y = 0"
+  },
+  "reference_ids": [
+    "EBA-S1 pp. 41-49, 62",
+    "EBA-S10 (abstract)",
+    "EB04",
+    "EB05",
+    "EB06",
+    "EB07",
+    "EB08"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a"
+  },
+  "fixture_hashes_pr": {
+    "EBA-PERSON-001 r001 model.glb (PR #147, commit fded89f6)": "3de91e955e52ef3b834c901987fcb6b0bf7e41289e7b9151d09ef9eeeca4b4f4",
+    "EBA-PERSON-001 r001 models/person_eba_b.glb (PR #147)": "e21ca59cbaa6fe65ae21fc8c2128cf013fd0bb4c2a64c55012a0cf6d3cbdd85c",
+    "EBA-HOUSE-001 r001 models/longhouse_16m_roofoff.glb (PR #150, commit 8d42ebee)": "83a0a85237e7c756c796841672445466f826724c279c2632ebe5d90824b3c4ee"
+  },
+  "parts_and_uncertainties": [
+    {
+      "part": "vessel forms (classical cup, wide cup, jug, two-handled amphora, storage jars, swallow-tail pot, flat bowls, T-rim bowl, colanders, cylindrical lid, miniatures)",
+      "status": "E (form list EBA-S1 pp. 45-47) / R (every profile)",
+      "note": "silhouette informed by EB05-EB08 comparators; no tracing, no measurement"
+    },
+    {
+      "part": "all dimensions and wall thicknesses",
+      "status": "R",
+      "note": "brief design heights; walls 3-11 mm by vessel class"
+    },
+    {
+      "part": "finish and colour: lustrous brown-black fine ware, brown-grey coarse ware",
+      "status": "E (excellent later-phase pottery, EBA-S1 p. 41) / R (colours, roughness)",
+      "note": "fresh-from-use colours; no graphite finish, no glaze, no paint"
+    },
+    {
+      "part": "smoothed necks, finger-impressed bodies on storage jars",
+      "status": "E (EBA-S1 p. 42) / R (impression pattern)",
+      "note": "texture only"
+    },
+    {
+      "part": "handles set into drilled holes",
+      "status": "E (EBA-S1 p. 42)",
+      "note": "handle ends are buried in the wall; the drilling itself is not shown"
+    },
+    {
+      "part": "plastic band with knob (amphora), plastic band (4h jar), incised fringe (jug, amphora)",
+      "status": "E (EBA-S1 p. 47) / R (placement)",
+      "note": "fringe persisted in eastern Central Bohemia (E)"
+    },
+    {
+      "part": "crack repair with cord through drilled holes",
+      "status": "E (EBA-S1 p. 48) / R (layout of 3 stitches)",
+      "note": "resin sealing not shown"
+    },
+    {
+      "part": "cooking soot band on the swallow-tail pot",
+      "status": "R",
+      "note": "use trace, brief R"
+    },
+    {
+      "part": "colander holes as opaque dark dots",
+      "status": "R (brief preference)",
+      "note": "no alpha, no through-holes"
+    },
+    {
+      "part": "birch-bark dipper and strip handle",
+      "status": "E (Polepy bark dipper with bronze-strip handle, EBA-S1 pp. 62-63) / R (shape, organic default)",
+      "note": "HandleBronze node is the E variant"
+    },
+    {
+      "part": "miniatures as household objects",
+      "status": "E (common on settlements, EBA-S1 p. 47) / R (toy reading)",
+      "note": "grave use is EBA-BURIAL-001"
+    },
+    {
+      "part": "coil-built hand-made look (no wheel marks)",
+      "status": "E (EBA-S10 abstract, east Bohemia) / R",
+      "note": ""
+    },
+    {
+      "part": "carry_grip anchors on jug/amphora/pot at (0, 0.23, 0)",
+      "status": "R (adapter convention)",
+      "note": "reproduces the POT-001 seating under the unchanged r002 rule; not a carrying-technique claim"
+    }
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Carry test uses EBA-PERSON-001 r001 from open PR #147 (draft, not merged); domestic still uses EBA-HOUSE-001 r001 longhouse_16m_roofoff from open PR #150 (draft, context only). Both were read with `git show <commit>:<path>` into the scratch folder; neither is re-exported.",
+    "Carry contact: with the unchanged r002 rule the jug and amphora sit on the head like POT-001 (base 8 mm above the hair) but the steadying right hand, posed for the 0.46 m POT-001, does not touch them (see contacts.carry_test). No clip or adapter change was made.",
+    "Colander holes are opaque texture dots only; no geometric through-holes (brief prefers opaque dark dots).",
+    "HandleBronze is a second mesh node nested inside HandleOrganic; glTF has no visibility flag, so the game hides HandleOrganic to show the bronze variant.",
+    "Godot projects, XDG roots and frames were kept in a scratch folder outside the repository.",
+    "repository intake tool tools/inspect_asset.py does not know batch IDs and was not used or edited; independent checks are in checks/."
+  ]
+}

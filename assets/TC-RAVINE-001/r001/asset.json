@@ -1,0 +1,181 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-RAVINE-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/fan_toe.glb",
+      "bytes": 404300,
+      "sha256": "3830ae9447a5137a88fd32c4f22a2932b122a96d2564321419013b562ef5e9e4",
+      "meshes": 1,
+      "triangles": 4024,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 12.0,
+        "depth": 7.0,
+        "height": 2.04512
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 120,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: shallower, wider sediment apron and scattered stones at the outlet. F: extent and placement."
+    },
+    {
+      "file": "models/gully_head.glb",
+      "bytes": 460104,
+      "sha256": "4bd9dbc1df1cde5b8148d24f56a0c1735d790f2262043d78f7edd02ae887f0eb",
+      "meshes": 1,
+      "triangles": 4582,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 12.0,
+        "depth": 8.0,
+        "height": 3.02277
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 137,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: headwall fading to the intact slope. F: location and vegetation spacing."
+    },
+    {
+      "file": "models/incised_middle.glb",
+      "bytes": 402732,
+      "sha256": "e45b71dec7cc12b9bf73f4a64b4a02da07f5dfa3a991533c919e4895e6b38073",
+      "meshes": 1,
+      "triangles": 4024,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 12.0,
+        "depth": 7.0,
+        "height": 2.48412
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 120,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: wandering gravel bed below a broader turf hollow, cut material and secondary grassy slopes. F: profile and grade."
+    },
+    {
+      "file": "models/ravine_distant.glb",
+      "bytes": 53132,
+      "sha256": "e736048abde821dbc02de0a0d577e9e0511ea9f033db19f9aeca9c9203dd3dc0",
+      "meshes": 1,
+      "triangles": 630,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 12.0,
+        "depth": 22.0,
+        "height": 2.782
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 1,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: full landform at lower sampling density. F: shared placement. E for all four is limited to the project terrain reference."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio art/briefs/twin-crowns/long-run/02 and its README, art/handoffs/bronze-bohemia-opus-v2/COMMON.md and RETURN.md. The brief defines the intended scene.",
+    "Studio content/research/epochs/asset-review/A-neolithic-to-final-eneolithic.md, §3 individual kit rows and cross-cutting limitations. Prior draft-kit verdicts are separate from these author checks.",
+    "Museum docs/twin-crowns/README.md, “The place across epochs”, landmark table and “Scale and fit”. Pin 2 is the wooded ridge, 13 the flood meadow and 14 the continuous brook bend. The terrain study uses 5 m per source unit. All returned GLBs already use metres."
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/neolithic-batch1/NEO-LANDSCAPE-001/r001/models/loess_cut_bank_4m.glb": "b358a0e27caeeb8002ca9a206df45aa494e1b5d0f059dfb20a0c88e87eeed9fa",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R: headwall fading to the intact slope. F: location and vegetation spacing.",
+    "R: wandering gravel bed below a broader turf hollow, cut material and secondary grassy slopes. F: profile and grade.",
+    "R: shallower, wider sediment apron and scattered stones at the outlet. F: extent and placement.",
+    "R: full landform at lower sampling density. F: shared placement. E for all four is limited to the project terrain reference."
+  ],
+  "deviations": [
+    "The reference slope is a local fit fixture. An uninterrupted terrain mesh would obscure the incision.",
+    "Godot Compatibility display, frame time, in-place museum composition and independent historical/visual approval remain open."
+  ]
+}

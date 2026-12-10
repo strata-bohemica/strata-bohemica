@@ -1,0 +1,148 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-STATEHOUSE-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/bulk_goods_divider.glb",
+      "bytes": 821856,
+      "sha256": "af59811446b59b914147720ce924375979305c2dec97e69e03f1a75f1bdbf434",
+      "meshes": 1,
+      "triangles": 7692,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.12,
+        "depth": 0.74736,
+        "height": 0.34591
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 156,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · The period plan reports bulk storage pottery and crop observations at Libice. R · Low woven divider, timber deck and loose grain in one cell. F · Bay layout and crop lot."
+    },
+    {
+      "file": "models/sampling_scoop_rest.glb",
+      "bytes": 52552,
+      "sha256": "dfda9255b1e8fd1213382b57a1817e2fbcfc72bdeca5f092b38a86eb6841ad6e",
+      "meshes": 1,
+      "triangles": 664,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.34,
+        "depth": 0.61327,
+        "height": 0.19974
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 8,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · No excavated sampling utensil or fixed capacity established. R · Unmarked hollow wooden scoop rests across two supports. F · Its use and capacity."
+    },
+    {
+      "file": "models/tied_portion_array.glb",
+      "bytes": 443760,
+      "sha256": "01a851232386f65b3b5e5ca9174000bba2cb214373b388bf52520502174c9ce9",
+      "meshes": 1,
+      "triangles": 3980,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.79312,
+        "depth": 0.50955,
+        "height": 0.26598
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 10,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · No local standard portion established. R · Five irregular cloth portions with gathered tops and cord ties, after the studio sack convention. F · Number, contents and placement."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio content/research/epochs/plan/early-state-plan.md, A2, K5, V6–V7 and §2 carry-over table. The plan reports cereals at Libice and large club-rim graphite storage-jar fragments (STATE-S3 p. 652). It flags exact dues and weights as leads. No calibrated measure, quota or system of accounts is asserted.",
+    "Studio art/briefs/early-state-batch3/STATE-STORE-001.md, Evidence and Required models, distinguishes the Libice jar comparator from reconstructed sack storage and scooping. No STATE-STORE return was present in the full studio tree at this revision. STATE-DUES and HILL-TRIBUTE are graded P for epoch use in asset-review/D-medieval-economy-museum.md.",
+    "Museum museum/data/villages/early_state.json, note and houses[2], identifies a hypothetical official’s house. For the store interior the period plan names HILL-TRIBUTE store_shed. Its source/gen_kit.py, shed_structure and shed_contents, defines the raised floor, doorway and existing stock."
+  ],
+  "fixture_hashes": {
+    "art/returns/hillfort-age-batch1/HILL-TRIBUTE-001/r001/models/store_shed_roofoff.glb": "a94995513401eed618015f06dcca45492513d072dbd71ff71282f7c0a6e02a4e",
+    "art/returns/early-state-batch1/STATE-DUES-001/r001/models/render_sacks.glb": "a56d947aa3133cca2ea10c05a9cdbe0314fbe73475291a085aab3e7818519b59",
+    "art/returns/hillfort-age-batch1/HILL-TRIBUTE-001/r001/models/render_goods.glb": "0e494cb0d98f9e8372baa856e6c00561af3aead4237b98ff737e579f7bc71c8e",
+    "art/returns/early-state-batch1/STATE-POTTERY-001/r001/models/jar_graphite_club.glb": "8c90c93065490fa6483783208a4f0274d61f73b0ccd25eda8c5bc5659a9feebe",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · The period plan reports bulk storage pottery and crop observations at Libice. R · Low woven divider, timber deck and loose grain in one cell. F · Bay layout and crop lot.",
+    "E · No excavated sampling utensil or fixed capacity established. R · Unmarked hollow wooden scoop rests across two supports. F · Its use and capacity.",
+    "E · No local standard portion established. R · Five irregular cloth portions with gathered tops and cord ties, after the studio sack convention. F · Number, contents and placement."
+  ],
+  "deviations": [
+    "The scene shows hand portioning. Grain type, quantities, timber and fibre shapes, and administrative use remain illustrative. The historical sources cited in the studio plan were not independently reverified.",
+    "Desktop Godot frame capture, installed museum performance, independent review and owner visual approval remain open."
+  ]
+}

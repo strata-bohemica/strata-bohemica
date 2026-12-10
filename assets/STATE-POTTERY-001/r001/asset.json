@@ -1,0 +1,969 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "STATE-POTTERY-001",
+  "revision": "r001",
+  "status": "provisional",
+  "author": "GitHub Copilot CLI agent (detached job STATE-POTTERY-001)",
+  "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5) via GitHub Copilot CLI 1.0.108-1",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator, glTF exporter, re-import checks)",
+    "Godot 4.5.1-stable (official) (headless import + GPU captures, gl_compatibility / opengl3, Apple M1 Pro)",
+    "Python 3 + numpy GLB parser (source/inspect_glb.py)",
+    "Python 3 + Pillow (preview composition)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z (vessels are rotationally near-symmetric; jar carry_grip on +X)",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/pot_upturned_m.glb",
+      "role": "newest-style cooking pot, h 0.18 m (R): wheel-turned S-profile, conical-cut rim with the upper edge drawn up into a short vertical collar whose inner foot is a flat ledge for lid_knob; turning grooves inside and out over the full height, three incised horizontal lines on the shoulder; oxidised red-brown with small mica glitter",
+      "sha256": "ae26fed1837cdd7374ee86a135fabe238e6b1976da4fafa979c59b7930b0fbf5",
+      "bytes": 244028,
+      "triangles": 572,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Body": 572
+      },
+      "vertices": 464,
+      "materials": 1,
+      "material_names": [
+        "STPOT_clay"
+      ],
+      "material_factors": {
+        "STPOT_clay": {
+          "metallic": 0,
+          "roughness": 0.86,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.17879,
+        "height": 0.18036,
+        "depth": 0.1787,
+        "min": [
+          -0.08952,
+          0.0,
+          -0.08932
+        ],
+        "max": [
+          0.08926,
+          0.18036,
+          0.08938
+        ]
+      },
+      "root": {
+        "name": "POT_UPTURNED_M",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lid_seat": [
+          0.0,
+          0.157,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.18,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 34,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 572,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.1788,
+          0.1804,
+          0.1787
+        ]
+      },
+      "measured_wall_thickness_mm": {
+        "max_mm": 9.76,
+        "median_mm": 6.62,
+        "min_mm": 5.79,
+        "samples": 108
+      },
+      "measured_floor_thickness_mm_on_axis": 9.0,
+      "measured_vessel_dimensions_m": {
+        "height_rim_top_min_m": 0.17964,
+        "height_rim_top_max_m": 0.18036,
+        "rim_outer_diameter_mean_m": 0.1786,
+        "rim_outer_radius_min_max_m": [
+          0.08896,
+          0.0897
+        ],
+        "rim_radius_asymmetry_pm_mm": 0.37,
+        "rim_radius_about_rim_centre_asymmetry_pm_mm": 0.36,
+        "rim_centre_offset_from_axis_mm": 0.01,
+        "base_diameter_mean_m": 0.104,
+        "base_radius_min_max_m": [
+          0.052,
+          0.052
+        ],
+        "max_diameter_m": 0.18277,
+        "max_radius_at_y_m": 0.108,
+        "rim_azimuth_groups": 16,
+        "lowest_y_m": 0.0
+      },
+      "lid_fit": [
+        {
+          "bottom_edge_gap_mm": {
+            "max": 0.0,
+            "min": 0.0,
+            "samples": 720
+          },
+          "lid_bottom_edge_radius_m": 0.079,
+          "lid_samples_inside_pot": 0,
+          "lid_samples_inside_pot_at": [],
+          "lid_seat_y_m": 0.157,
+          "lid_surface_samples": 7168,
+          "min_vertical_gap_mm": 0.0,
+          "penetration_tolerance_mm": 0.05,
+          "pot_vertices_inside_lid": 0,
+          "yaw_deg": 0.0
+        },
+        {
+          "bottom_edge_gap_mm": {
+            "max": 0.0,
+            "min": 0.0,
+            "samples": 720
+          },
+          "lid_bottom_edge_radius_m": 0.079,
+          "lid_samples_inside_pot": 0,
+          "lid_samples_inside_pot_at": [],
+          "lid_seat_y_m": 0.157,
+          "lid_surface_samples": 7168,
+          "min_vertical_gap_mm": 0.0,
+          "penetration_tolerance_mm": 0.05,
+          "pot_vertices_inside_lid": 0,
+          "yaw_deg": 37.0
+        }
+      ]
+    },
+    {
+      "file": "models/pot_upturned_l.glb",
+      "role": "same form at h 0.26 m (radii x1.40, heights x1.444), greyer firing",
+      "sha256": "3a3e0b43f6e37cd92042cb4bf3eb75b0827a797cf70515a9bef910b9e493173f",
+      "bytes": 244028,
+      "triangles": 572,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Body": 572
+      },
+      "vertices": 464,
+      "materials": 1,
+      "material_names": [
+        "STPOT_clay"
+      ],
+      "material_factors": {
+        "STPOT_clay": {
+          "metallic": 0,
+          "roughness": 0.86,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.25223,
+        "height": 0.26034,
+        "depth": 0.25312,
+        "min": [
+          -0.12597,
+          0.0,
+          -0.12663
+        ],
+        "max": [
+          0.12626,
+          0.26034,
+          0.1265
+        ]
+      },
+      "root": {
+        "name": "POT_UPTURNED_L",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lid_seat": [
+          0.0,
+          0.2268,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.26,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 34,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 572,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.2522,
+          0.2603,
+          0.2531
+        ]
+      },
+      "measured_wall_thickness_mm": {
+        "max_mm": 13.54,
+        "median_mm": 9.32,
+        "min_mm": 7.88,
+        "samples": 108
+      },
+      "measured_floor_thickness_mm_on_axis": 13.0,
+      "measured_vessel_dimensions_m": {
+        "height_rim_top_min_m": 0.25961,
+        "height_rim_top_max_m": 0.26034,
+        "rim_outer_diameter_mean_m": 0.25004,
+        "rim_outer_radius_min_max_m": [
+          0.12469,
+          0.1254
+        ],
+        "rim_radius_asymmetry_pm_mm": 0.35,
+        "rim_radius_about_rim_centre_asymmetry_pm_mm": 0.35,
+        "rim_centre_offset_from_axis_mm": 0.02,
+        "base_diameter_mean_m": 0.1456,
+        "base_radius_min_max_m": [
+          0.0728,
+          0.0728
+        ],
+        "max_diameter_m": 0.25546,
+        "max_radius_at_y_m": 0.156,
+        "rim_azimuth_groups": 16,
+        "lowest_y_m": 0.0
+      }
+    },
+    {
+      "file": "models/pot_incised_m.glb",
+      "role": "older-style pot, h 0.20 m (R): conical-cut rim (outer cone, short inner cone ending in a narrow flat ledge), incised horizontal lines over the body and one wavy line on the shoulder, turning traces on the upper body; grey-brown (ST10 colour/surface comparator)",
+      "sha256": "808b5ab2b0c69005600ccf960f84d118936c889ad18d9a95a301f6be1b39d59a",
+      "bytes": 244028,
+      "triangles": 572,
+      "triangle_budget": 600,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Body": 572
+      },
+      "vertices": 464,
+      "materials": 1,
+      "material_names": [
+        "STPOT_clay"
+      ],
+      "material_factors": {
+        "STPOT_clay": {
+          "metallic": 0,
+          "roughness": 0.86,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.18918,
+        "height": 0.20054,
+        "depth": 0.18833,
+        "min": [
+          -0.09433,
+          0.0,
+          -0.09426
+        ],
+        "max": [
+          0.09485,
+          0.20054,
+          0.09407
+        ]
+      },
+      "root": {
+        "name": "POT_INCISED_M",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lid_seat": [
+          0.0,
+          0.18,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 34,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 572,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.1892,
+          0.2005,
+          0.1883
+        ]
+      },
+      "measured_wall_thickness_mm": {
+        "max_mm": 13.78,
+        "median_mm": 6.23,
+        "min_mm": 4.85,
+        "samples": 108
+      },
+      "measured_floor_thickness_mm_on_axis": 9.5,
+      "measured_vessel_dimensions_m": {
+        "height_rim_top_min_m": 0.19946,
+        "height_rim_top_max_m": 0.20054,
+        "rim_outer_diameter_mean_m": 0.181,
+        "rim_outer_radius_min_max_m": [
+          0.08982,
+          0.09113
+        ],
+        "rim_radius_asymmetry_pm_mm": 0.65,
+        "rim_radius_about_rim_centre_asymmetry_pm_mm": 0.65,
+        "rim_centre_offset_from_axis_mm": 0.02,
+        "base_diameter_mean_m": 0.1,
+        "base_radius_min_max_m": [
+          0.05,
+          0.05
+        ],
+        "max_diameter_m": 0.19123,
+        "max_radius_at_y_m": 0.12,
+        "rim_azimuth_groups": 16,
+        "lowest_y_m": 0.0
+      },
+      "lid_fit": [
+        {
+          "bottom_edge_gap_mm": {
+            "max": 0.0,
+            "min": 0.0,
+            "samples": 720
+          },
+          "lid_bottom_edge_radius_m": 0.079,
+          "lid_samples_inside_pot": 0,
+          "lid_samples_inside_pot_at": [],
+          "lid_seat_y_m": 0.18,
+          "lid_surface_samples": 7168,
+          "min_vertical_gap_mm": 0.0,
+          "penetration_tolerance_mm": 0.05,
+          "pot_vertices_inside_lid": 0,
+          "yaw_deg": 0.0
+        },
+        {
+          "bottom_edge_gap_mm": {
+            "max": 0.0,
+            "min": 0.0,
+            "samples": 720
+          },
+          "lid_bottom_edge_radius_m": 0.079,
+          "lid_samples_inside_pot": 0,
+          "lid_samples_inside_pot_at": [],
+          "lid_seat_y_m": 0.18,
+          "lid_surface_samples": 7168,
+          "min_vertical_gap_mm": 0.0,
+          "penetration_tolerance_mm": 0.05,
+          "pot_vertices_inside_lid": 0,
+          "yaw_deg": 37.0
+        }
+      ]
+    },
+    {
+      "file": "models/jar_graphite_club.glb",
+      "role": "large storage jar, h 0.50 m, max diameter c. 0.38 m (R): thick club-shaped rim (c. 38 mm), dark silvery-grey graphite fabric (separate material: metallic 0.35, roughness 0.50), turning grooves",
+      "sha256": "8c90c93065490fa6483783208a4f0274d61f73b0ccd25eda8c5bc5659a9feebe",
+      "bytes": 249392,
+      "triangles": 876,
+      "triangle_budget": 900,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Body": 876
+      },
+      "vertices": 572,
+      "materials": 1,
+      "material_names": [
+        "STPOT_graphite"
+      ],
+      "material_factors": {
+        "STPOT_graphite": {
+          "metallic": 0.35,
+          "roughness": 0.5,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.37648,
+        "height": 0.50175,
+        "depth": 0.37727,
+        "min": [
+          -0.18825,
+          0.0,
+          -0.18903
+        ],
+        "max": [
+          0.18823,
+          0.50175,
+          0.18824
+        ]
+      },
+      "root": {
+        "name": "JAR_GRAPHITE_CLUB",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carry_grip": [
+          0.144,
+          0.436,
+          0.0
+        ],
+        "lid_seat": [
+          0.0,
+          0.501,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.501,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 42,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 876,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.3765,
+          0.5018,
+          0.3773
+        ]
+      },
+      "measured_wall_thickness_mm": {
+        "max_mm": 19.93,
+        "median_mm": 11.81,
+        "min_mm": 9.89,
+        "samples": 108
+      },
+      "measured_floor_thickness_mm_on_axis": 14.0,
+      "measured_vessel_dimensions_m": {
+        "height_rim_top_min_m": 0.50024,
+        "height_rim_top_max_m": 0.50175,
+        "rim_outer_diameter_mean_m": 0.3,
+        "rim_outer_radius_min_max_m": [
+          0.14909,
+          0.15092
+        ],
+        "rim_radius_asymmetry_pm_mm": 0.92,
+        "rim_radius_about_rim_centre_asymmetry_pm_mm": 3.35,
+        "rim_centre_offset_from_axis_mm": 3.24,
+        "base_diameter_mean_m": 0.21,
+        "base_radius_min_max_m": [
+          0.105,
+          0.105
+        ],
+        "max_diameter_m": 0.38172,
+        "max_radius_at_y_m": 0.26,
+        "rim_azimuth_groups": 20,
+        "lowest_y_m": 0.0
+      }
+    },
+    {
+      "file": "models/lid_knob.glb",
+      "role": "clay lid, diameter 0.159 m (R): flat underside, low dome, small knob; seats flat on the inner ledge of pot_upturned_m and pot_incised_m",
+      "sha256": "488c9c444ba090fe37e6735f3e456429f11e3aac1a4ad43068366c5ed2988ef2",
+      "bytes": 235300,
+      "triangles": 256,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Body": 256
+      },
+      "vertices": 250,
+      "materials": 1,
+      "material_names": [
+        "STPOT_clay"
+      ],
+      "material_factors": {
+        "STPOT_clay": {
+          "metallic": 0,
+          "roughness": 0.86,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.15876,
+        "height": 0.042,
+        "depth": 0.15923,
+        "min": [
+          -0.07932,
+          0.0,
+          -0.07956
+        ],
+        "max": [
+          0.07944,
+          0.042,
+          0.07967
+        ]
+      },
+      "root": {
+        "name": "LID_KNOB",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "knob_grip": [
+          0.0,
+          0.034,
+          0.0
+        ],
+        "lid_seat": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.007,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 35,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 256,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.1588,
+          0.042,
+          0.1592
+        ]
+      }
+    },
+    {
+      "file": "models/bowl_small.glb",
+      "role": "small bowl, diameter 0.14 m, h 0.062 m (R)",
+      "sha256": "bce4fbde22ea471317c5fbbf8624835172402084d46c4bff713756fa40517930",
+      "bytes": 237696,
+      "triangles": 392,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Body": 392
+      },
+      "vertices": 302,
+      "materials": 1,
+      "material_names": [
+        "STPOT_clay"
+      ],
+      "material_factors": {
+        "STPOT_clay": {
+          "metallic": 0,
+          "roughness": 0.86,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.1396,
+        "height": 0.06234,
+        "depth": 0.13949,
+        "min": [
+          -0.06967,
+          0.0,
+          -0.0696
+        ],
+        "max": [
+          0.06993,
+          0.06234,
+          0.06989
+        ]
+      },
+      "root": {
+        "name": "BOWL_SMALL",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.062,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 38,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 392,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.1396,
+          0.0623,
+          0.1395
+        ]
+      },
+      "measured_wall_thickness_mm": {
+        "max_mm": 8.49,
+        "median_mm": 5.47,
+        "min_mm": 4.9,
+        "samples": 96
+      },
+      "measured_floor_thickness_mm_on_axis": 8.0,
+      "measured_vessel_dimensions_m": {
+        "height_rim_top_min_m": 0.06162,
+        "height_rim_top_max_m": 0.06234,
+        "rim_outer_diameter_mean_m": 0.139,
+        "rim_outer_radius_min_max_m": [
+          0.06913,
+          0.06984
+        ],
+        "rim_radius_asymmetry_pm_mm": 0.36,
+        "rim_radius_about_rim_centre_asymmetry_pm_mm": 1.0,
+        "rim_centre_offset_from_axis_mm": 0.88,
+        "base_diameter_mean_m": 0.076,
+        "base_radius_min_max_m": [
+          0.038,
+          0.038
+        ],
+        "max_diameter_m": 0.14066,
+        "max_radius_at_y_m": 0.052,
+        "rim_azimuth_groups": 18,
+        "lowest_y_m": 0.0
+      }
+    },
+    {
+      "file": "models/sherd_scatter_state.glb",
+      "role": "ground decal of 14 closed sherd solids (c. 0.67 x 0.65 m patch): rim sherds cut from the upturned-rim, large upturned-rim, incised and graphite club-rim profiles + 10 curved body sherds of both styles; for middens and the fill of a sunken house",
+      "sha256": "5e4f832efe4e87be503d11314f40d1a51066fa27238b2dcb0284332df151f816",
+      "bytes": 250428,
+      "triangles": 444,
+      "triangle_budget": 500,
+      "budget_ok": true,
+      "triangles_per_mesh_node": {
+        "Sherds": 444
+      },
+      "vertices": 664,
+      "materials": 2,
+      "material_names": [
+        "STPOT_clay",
+        "STPOT_graphite"
+      ],
+      "material_factors": {
+        "STPOT_clay": {
+          "metallic": 0,
+          "roughness": 0.86,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        },
+        "STPOT_graphite": {
+          "metallic": 0.35,
+          "roughness": 0.5,
+          "doubleSided": false,
+          "alphaMode": "OPAQUE"
+        }
+      },
+      "textures": [
+        {
+          "name": "state_pottery_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+          "embedded": true,
+          "use": "baseColor"
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.66668,
+        "height": 0.04269,
+        "depth": 0.65301,
+        "min": [
+          -0.34559,
+          0.0,
+          -0.31429
+        ],
+        "max": [
+          0.32109,
+          0.04269,
+          0.33873
+        ]
+      },
+      "root": {
+        "name": "SHERD_SCATTER_STATE",
+        "transform_identity": true,
+        "origin": "base centre on the ground (y = 0)"
+      },
+      "anchors": {
+        "base_center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "floor_contact": {
+        "lowest_y_m": 0.0,
+        "vertices_on_y0": 41,
+        "vertices_below_y0": 0
+      },
+      "godot_import": {
+        "triangles": 444,
+        "cull_modes": [
+          "BACK"
+        ],
+        "aabb_size": [
+          0.6667,
+          0.0427,
+          0.653
+        ]
+      }
+    }
+  ],
+  "kit_totals": {
+    "files": 7,
+    "triangles_all_files": 3684,
+    "note": "no alternate states in this kit: every file is one state; the all-file sum is the all-state overview",
+    "repeated_instance_demo": {
+      "instances": {
+        "_total_instances": 47,
+        "bowl_small.glb": 8,
+        "jar_graphite_club.glb": 8,
+        "lid_knob.glb": 3,
+        "pot_incised_m.glb": 8,
+        "pot_upturned_l.glb": 8,
+        "pot_upturned_m.glb": 8,
+        "sherd_scatter_state.glb": 4
+      },
+      "triangles_sum_of_instances": 26416,
+      "godot_frame_primitives": 25398,
+      "evidence": "previews/godot_repeated_instances.png, checks/godot_shot_log.json"
+    }
+  },
+  "kit_unique_materials": 2,
+  "kit_unique_material_names": [
+    "STPOT_clay",
+    "STPOT_graphite"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "state_pottery_atlas",
+      "width": 512,
+      "height": 512,
+      "format": "image/png",
+      "sha256": "0905166713b813b02d80e6aaabba97f4f985ad3c93b244daea7e6d92070211eb",
+      "embedded": true,
+      "use": "baseColor"
+    }
+  ],
+  "texture_note": "one 512 x 512 base-colour atlas (source/textures/state_pottery_atlas.png) embedded in every GLB; no normal/metal-roughness textures (constant factors per material); mica glitter is painted into the base colour only",
+  "extensions_used": [],
+  "double_sided_inventory": "none (doubleSided key absent in every material = false; back-face culling)",
+  "alpha_mode_inventory": "OPAQUE only (alphaMode key absent in every material)",
+  "reference_ids": [
+    "STATE-S1 pp. 562, 563-566",
+    "STATE-S3 pp. 652, 654-655",
+    "ST10 (content/research/early-state/references/ST10-budec-pottery-late-hillfort.jpg)",
+    "content/research/early-state/README.md section 3.10"
+  ],
+  "fixture_hashes": {
+    "person_r002.glb": {
+      "source": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb",
+      "sha256": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+      "bytes": 398988
+    },
+    "pot_001.glb": {
+      "source": "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb",
+      "sha256": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+      "bytes": 382796
+    },
+    "hill_pot_cook_m.glb": {
+      "source": "art/returns/hillfort-age-batch1/HILL-POTTERY-001/r001/models/pot_cook_m.glb",
+      "sha256": "06221e8d0f1f0951641207f3bc7b89ecd03891962c5d4c545a8e4afd0134a61b",
+      "bytes": 869256,
+      "git_ref": "origin/art/hill-pottery-001-r001",
+      "commit": "206f3607571b3b9e4590c7b062e3e80e5f4664e6",
+      "merged_into_origin_main": false
+    },
+    "hill_loghouse.glb": {
+      "source": "art/returns/hillfort-age-batch1/HILL-HOUSE-001/r001/models/loghouse_450x400.glb",
+      "sha256": "3c15ce439fb60de95d0c3e01573e4f14b0e697afd942b2b89a2f409c274cae02",
+      "bytes": 903000,
+      "git_ref": "origin/art/hill-house-001-r001",
+      "commit": "adb8515feff5801634735f455cfd7792826f7978",
+      "merged_into_origin_main": false
+    },
+    "hill_loghouse_roofoff.glb": {
+      "source": "art/returns/hillfort-age-batch1/HILL-HOUSE-001/r001/models/loghouse_450x400_roofoff.glb",
+      "sha256": "550f3aafb317dd68bc37459d03a9e49544b29368d387e798c12b719d754a0d38",
+      "bytes": 891288,
+      "git_ref": "origin/art/hill-house-001-r001",
+      "commit": "adb8515feff5801634735f455cfd7792826f7978",
+      "merged_into_origin_main": false
+    }
+  },
+  "parts_and_uncertainties": [
+    "E: fabric classes incl. graphite (T) at Kourim (STATE-S1 pp. 563-566); incised stylus decoration, wavy lines, conical-cut rims with/without drawn-up upper edge (STATE-S1 pp. 563-566); latest Libice phase: rims drawn upwards, pots with rare bowls, lids and large graphite storage jars with club rims, no jugs, no tripods, turning traces inside and out, sandy temper with mica (STATE-S3 p. 652); oxidised red to red-brown with small mica grains (STATE-S3 p. 652); upturned rims with a denar of Borivoj II, 1118-1120 (STATE-S3 pp. 654-655).",
+    "R: every size, profile, wall thickness, collar/ledge geometry, groove count and position, colour value, the lid form and the sherd mix (no drawing was measured).",
+    "R: the flat inner ledges that seat the lid are a reconstruction for a stable lid fit, not an observed rim detail.",
+    "R: graphite sheen modelled as constant metallic 0.35 / roughness 0.50 on a dark grey base colour.",
+    "F: none.",
+    "Unknown: upturned-collar readability at ortho 16 is limited by pixel size (pot c. 9 px tall, collar c. 1 px); see CHECKS.md."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [
+    "none in the GLBs (all geometry and the atlas are generated by source/gen_state_pottery.py)",
+    "source/inspect_glb.py, and patterns in source/godot/shot.gd, run_godot.sh, reopen_check.py, input_hashes.py, compose_previews.py adapted from HILL-POTTERY-001 r001 (same project, unmerged branch origin/art/hill-pottery-001-r001)"
+  ],
+  "deviations": [
+    "pot_upturned_l and jar_graphite_club carry lid_seat anchors for a larger (non-kit) lid / board cover; the kit lid_knob fits only pot_upturned_m and pot_incised_m.",
+    "Line-up comparator HILL-POTTERY-001 pot_cook_m is not merged on origin/main; it is shown read-only from its branch next to the POT-001 fixture. PERSON r002 is a stand-in body (HILL-PERSON-001 / SLAV-PERSON-001 not merged)."
+  ]
+}

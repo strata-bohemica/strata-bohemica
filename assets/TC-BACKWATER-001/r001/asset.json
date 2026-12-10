@@ -1,0 +1,180 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-BACKWATER-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/backwater_distant.glb",
+      "bytes": 186576,
+      "sha256": "07b252c624c8cb7fcf8d67e3956c0df31962746ed70bbae27c353931b757e5fc",
+      "meshes": 1,
+      "triangles": 1798,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 28.99972,
+        "depth": 13.37072,
+        "height": 2.01284
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 39,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R reduced bend, sill and plug preserving the crest silhouettes. F landscape placement."
+    },
+    {
+      "file": "models/oxbow_neck.glb",
+      "bytes": 97268,
+      "sha256": "1ceedcdd381a781bdcad3d1c10cc40ae824f07ac76322ef16716590672acef22",
+      "meshes": 1,
+      "triangles": 932,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 7.15,
+        "depth": 3.98823,
+        "height": 0.77153
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 21,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R gravel and silt sill with a depressed centre. F mouth and crest elevation."
+    },
+    {
+      "file": "models/silty_shelf.glb",
+      "bytes": 515996,
+      "sha256": "5321f4c5be17d4535dbdb1e05a375de4de95584a38b20f653666aeae89f847bd",
+      "meshes": 1,
+      "triangles": 4862,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 29.06018,
+        "depth": 10.9416,
+        "height": 1.3078
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 161,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R asymmetric band of wet silt, submerged bed and drier turf. F width and curvature."
+    },
+    {
+      "file": "models/vegetated_plug.glb",
+      "bytes": 803100,
+      "sha256": "c320cfe9ac4c50a0daf23534a849c910572c65ab3d28d9925507f676e3857193",
+      "meshes": 1,
+      "triangles": 8684,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 8.09771,
+        "depth": 4.40869,
+        "height": 2.17941
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 415,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R accumulated sediment and dense emergent blades across the second mouth. F height, cover and location."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum museum/data/villages/breznice.json stream.width_m and landscape/twin_crowns_brook.json provide the scale and bend reference. The oxbow is a fictional local addition.",
+    "Studio content/research/epochs/asset-review/B-bronze-hallstatt.md, HAL-BROOK-001 row, identifies coupling between stream water and terrain."
+  ],
+  "fixture_hashes": {
+    "art/returns/hallstatt-batch2/HAL-BROOK-001/r001/models/brook_shallows.glb": "97bca4fa3ebbaa0fda59219d6e6e7ac6fa92d96c22c2ae6c48e02592f6e56a02",
+    "art/returns/economy-batch9/SEASONVEG-001/r001/models/mud_puddle_patch.glb": "a1a578177def1b76588be9bc260140ff0343dc9931127663d40f315700c53f71",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R gravel and silt sill with a depressed centre. F mouth and crest elevation.",
+    "R asymmetric band of wet silt, submerged bed and drier turf. F width and curvature.",
+    "R accumulated sediment and dense emergent blades across the second mouth. F height, cover and location.",
+    "R reduced bend, sill and plug preserving the crest silhouettes. F landscape placement."
+  ],
+  "deviations": [
+    "Illustrative local hydrology. Flood timing, terrain joins and frame time require an in-place museum trial."
+  ]
+}

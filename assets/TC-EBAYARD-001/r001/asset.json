@@ -1,0 +1,154 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-EBAYARD-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/flour_receiver_insert.glb",
+      "bytes": 141684,
+      "sha256": "c6ecc773258d10e6f4303bd742df8ede99c067ac690db4cc2e2e803f2df98cef",
+      "meshes": 1,
+      "triangles": 1430,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.186,
+        "depth": 0.186,
+        "height": 0.06932
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 34,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · cereal processing and T-rim bowl form. R · loose meal collecting below the inward lip, including colour, grain and amount. F · bowl beside the stone. The existing bowl plus this fill replaces the proposed screened receiver."
+    },
+    {
+      "file": "models/kneeling_surface.glb",
+      "bytes": 158264,
+      "sha256": "6946f593efde0ba53012cc7326f934d3dd8af88138e901a6558f685a0cce454a",
+      "meshes": 1,
+      "triangles": 1448,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.81,
+        "depth": 0.69676,
+        "height": 0.06498
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 48,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · two depressions and flattened stalks show repeated kneeling in earth and chaff. F · precise pose, wear and yard location. A built kneeling platform has no evidence here."
+    },
+    {
+      "file": "models/quern_seating_pad.glb",
+      "bytes": 120492,
+      "sha256": "7fc81bbc8e74fa53ef526a4bb025dbcd082e7a9b9f61cda33bdadf4a16a0e6a2",
+      "meshes": 1,
+      "triangles": 1212,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.7,
+        "depth": 0.94803,
+        "height": 0.04873
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 25,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · the saddle-quern activity is documented. R · shallow packed-earth bedding and local stones are a working fit. F · site, extent and location of the bed."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum museum/studies/twin_crowns/walk.tscn, GrindingSlab, Handstone, WinnowingTray and GrainStore nodes. The proof keeps approximately the 10.8 m slab-to-store distance, with illustrative camera-side staging. museum/data/homesteads/early_bronze/hs-01.json reuses the paired grinding action; museum/data/asset_manifest.json lists WORK-001.",
+    "Studio content/research/epochs/plan/early-bronze-plan.md, §2 craft table, Mletí: use WORK-001 for the paired action and the EBA saddle form as a comparator. art/briefs/eba-batch1/EBA-TOOLKIT-001.md, Evidence, EBA-S1 p. 40, settlement grinding stones. content/research/eba/README.md §3.6, EBA-S9 pp. 215, 219, Kučeř cereal grains.",
+    "Studio art/briefs/eba-batch1/EBA-POTTERY-001.md, Later-phase forms (EBA-S1 pp. 45–47): bowls with T-rims and pierced colanders. Their form is supported, flour screening in this particular yard is unverified.",
+    "Studio content/research/epochs/asset-review/B-bronze-hallstatt.md, WORK-001 row: verified pairing, loop and knee-contact caveats. D-medieval-economy-museum.md, THRESH-001 and INTERIOR-001 rows: carrying-tray angle failed and kneeling contact was unverified, respectively. Neither pre-existing animation is used for these props."
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/models/quern.glb": "e4e0ef582485b0efa571fefb1ad062358fe2fbdcb95258d4737a1098347f27e3",
+    "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/models/person_grinding.glb": "40d836be0c13ebca147a26d7d661c9a9ef2416e1e4befa337f5ff84782f0731c",
+    "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/models/handstone.glb": "b51a630eb8c31f5b1f0997d3922839c2cd452bb4257ff3f29115c5ceb5bce5c6",
+    "art/returns/eba-batch1/EBA-TOOLKIT-001/r001/models/quern_saddle_eba.glb": "f89a1f87b48a66da78d48a34e4242817e227bc22ab5a1e59f27fab606eb381fd",
+    "art/returns/economy-batch4/THRESH-001/r001/models/winnowing_tray.glb": "6628c684a4e34fff15b2a719f97845d74a48fd42a401c1fe1d405fe250ed7e14",
+    "art/returns/eba-batch1/EBA-POTTERY-001/r001/models/bowl_trim.glb": "0dea93eea29cfb1ff04321d318714907b66b93469e477c69e92698e9346a5cb4",
+    "art/returns/economy-batch10/INTERIOR-001/r001/models/floor_mat_reed.glb": "78b8afcabec40cba9df549d1a0180375d556bc01e12bd4c4f568388d5f278d0b",
+    "art/returns/economy-batch4/THRESH-001/r001/models/sheaf_bundle.glb": "e0d8358d32eeba9108b71d1b980aae0769b868cce707c1d7a513ad6f3685e010",
+    "art/returns/eba-batch1/EBA-HOUSE-002/r001/models/shorthouse_8x5.glb": "364b8763b58711a3176bb39aa8b94c2e459ff9e4628263a43d339485d68a8da3",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · the saddle-quern activity is documented. R · shallow packed-earth bedding and local stones are a working fit. F · site, extent and location of the bed.",
+    "R · two depressions and flattened stalks show repeated kneeling in earth and chaff. F · precise pose, wear and yard location. A built kneeling platform has no evidence here.",
+    "E · cereal processing and T-rim bowl form. R · loose meal collecting below the inward lip, including colour, grain and amount. F · bowl beside the stone. The existing bowl plus this fill replaces the proposed screened receiver."
+  ],
+  "deviations": [
+    "The two static stroke samples establish clearance. Full-loop skinned collision, Godot Compatibility display and museum spectator placement remain unverified.",
+    "Flour processing, soil wear and fixture locations are staged reconstructions. Independent visual and historical review remains open."
+  ]
+}

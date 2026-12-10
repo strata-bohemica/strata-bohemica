@@ -1,0 +1,151 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-HALTEXT-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/sorted_skein_rail.glb",
+      "bytes": 719760,
+      "sha256": "14b2650cef7e410281fd6958482ff513d2c07708f181cfa9cf3caa7a2dff4757",
+      "meshes": 1,
+      "triangles": 6420,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.945,
+        "depth": 0.36031,
+        "height": 0.8341
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 33,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E household weaving and spun fibre. R removable skeins on a low stick rail, yarn thickness and ties. F grouping by stage."
+    },
+    {
+      "file": "models/spindle_rest.glb",
+      "bytes": 200948,
+      "sha256": "dc087b91248410afa3bca73b9521d446c365d4a68c5666c754dbd72b45b983b1",
+      "meshes": 1,
+      "triangles": 1830,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.55471,
+        "depth": 0.31895,
+        "height": 0.04089
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 57,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E regional spindle whorls and textile work. R folded cloth supporting two working spindles. F bench placement. Substitution for the proposed winding cross."
+    },
+    {
+      "file": "models/weighted_warp_bundle.glb",
+      "bytes": 401552,
+      "sha256": "d465e02422d8bf916022d80f159f1adbbfc28b5f4f4081fe097dd01030588ee2",
+      "meshes": 1,
+      "triangles": 3544,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.39028,
+        "depth": 0.1386,
+        "height": 0.1312
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 16,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E general pyramidal clay weights with a horizontal hole. R spare bundle tied through a new generic weight, folded strands and colour. F store arrangement."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio content/research/museum-lba/EPOCH-2-plan.md §3 carries weaving and spinning forward. EPOCH-2-crafts.md, rows 2 and 5, cites APČ 6 pp. 37–38, 73 for whorls, household weaving and pyramidal weights with a horizontal hole. It limits the Březnice suspension inference to its own context.",
+    "Studio content/research/hallstatt/README.md, textile design paragraph and textile reuse table, specifies LOOM-001 and SPIN-001 reuse. art/briefs/hallstatt-batch1/HAL-HOUSE-001.md and its finished medium fixture supply the bay dimensions.",
+    "Museum museum/data/villages/hallstatt_c.json, house 3 (Tkadlena), supplies the candidate household activity. Exact furnishings and distribution are illustrative."
+  ],
+  "fixture_hashes": {
+    "art/returns/economy-batch5/LOOM-001/r001/models/loom_weaving.glb": "cf379b6c21a9a67d7d6dc5d3fff370b68de1613f9a0aa9a4e82c96449659fd7e",
+    "art/returns/economy-batch8/WEAVE-001/r001/models/person_weaving.glb": "eaf8f475fb1822befa5059e4420c843876892954626dc8fd1911ccc46abb44a7",
+    "art/returns/economy-batch8/WEAVE-001/r001/models/weft_bobbin.glb": "500b930b6d253146ae4e34c003d4fe7ce49eea7b330e3d2231c490c55d9a51cb",
+    "art/returns/bronze-bohemia-v3/LOOMWEIGHT-001/r002/models/loomweight.glb": "a4b5790b28c995a5cfade844e5fa3cdd73a94776fee7b728624abc7bc6a2f7c8",
+    "art/returns/economy-batch5/SPIN-001/r001/models/spindle_whorl.glb": "552111c2ecd0f4791c91417d76dacfa0aba2c564477632b04699d2e82784de64",
+    "art/returns/medieval-batch2/MED-TEXTILE-001/r001/models/yarn_skeins.glb": "44526c43bea040789533eac1bd00adb4b93f6d88639f8211ff82b2c9fefe1fc2",
+    "art/returns/hallstatt-batch1/HAL-HOUSE-001/r001/models/hut_m_400x320_roofoff.glb": "cd7532a612243894eb39149d63f407d0991daf2bda5b526d3272d98109570804",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E regional spindle whorls and textile work. R folded cloth supporting two working spindles. F bench placement. Substitution for the proposed winding cross.",
+    "E household weaving and spun fibre. R removable skeins on a low stick rail, yarn thickness and ties. F grouping by stage.",
+    "E general pyramidal clay weights with a horizontal hole. R spare bundle tied through a new generic weight, folded strands and colour. F store arrangement."
+  ],
+  "deviations": [
+    "The sources support whorls and loomweights. The storage rail, folded cloth, stock grouping and bench assignment are reconstructions. The house represents a fit comparator for this hypothetical village.",
+    "Opening checked in a static pose. Museum navigation, regional historical acceptance and independent visual approval remain open."
+  ]
+}

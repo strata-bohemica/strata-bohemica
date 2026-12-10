@@ -1,0 +1,771 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "MIG-POTTERY-001",
+  "revision": "r001",
+  "status": "submitted_for_review",
+  "author": "GitHub Copilot CLI agent (detached run) for the Migration-period batch 1",
+  "actual_agent_model": "Claude Opus 5.5 (claude-opus-5.5)",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generator + stock glTF exporter/importer 5.2.41)",
+    "Python 3 + numpy + Pillow (atlas, independent GLB inspector)",
+    "Godot 4.5.1-stable (official), Compatibility renderer (OpenGL, Apple M1 Pro)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "dimensions_note": "No vessel dimensions were read at stage E; every size, wall thickness, motif layout and colour is R. Measured values in models[].measured_R describe the R model, not finds.",
+  "models": [
+    {
+      "file": "models/bowl_conical_inturned.glb",
+      "triangles": 380,
+      "triangle_budget": 400,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_coarse"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.19748,
+        "height": 0.10326,
+        "depth": 0.1981
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pour_lip": [
+          0.0,
+          0.1,
+          0.089
+        ],
+        "rim_center": [
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "80a6e0a034f549f63cd6ade43f741f48a9854dc9317849ff127ea37f57b47583",
+      "ware": "hand-built coarse",
+      "measured_R": {
+        "height": 0.10326,
+        "max_outer_diameter": 0.19633,
+        "rim_outer_diameter_mean": 0.1787,
+        "rim_wobble_mm": 5.68,
+        "radius_spread_percent_max": 6.052,
+        "capacity_to_rim_litres": 1.38,
+        "rim_wall_min_mm": 8.23
+      }
+    },
+    {
+      "file": "models/pot_barrel.glb",
+      "triangles": 444,
+      "triangle_budget": 450,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_coarse"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.19104,
+        "height": 0.20222,
+        "depth": 0.18807
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carry_grip": [
+          0.0,
+          0.1,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "a2d511a5d56dd44bdafe0206888b05ddb9c088f5ff7c4d130d77af8e901cd3b2",
+      "ware": "hand-built coarse",
+      "measured_R": {
+        "height": 0.20222,
+        "max_outer_diameter": 0.18637,
+        "rim_outer_diameter_mean": 0.144,
+        "rim_wobble_mm": 4.44,
+        "radius_spread_percent_max": 3.289,
+        "capacity_to_rim_litres": 2.17,
+        "rim_wall_min_mm": 7.81
+      }
+    },
+    {
+      "file": "models/pot_suebian.glb",
+      "triangles": 444,
+      "triangle_budget": 450,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_coarse",
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.23396,
+        "height": 0.18208,
+        "depth": 0.23204
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carry_grip": [
+          0.0,
+          0.09,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.18,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "7a809fa9c2a743cde19da262957b83a79b18394ec26aad3f0bc77af17ab64c98",
+      "ware": "hand-built, smoothed upper / rough lower",
+      "measured_R": {
+        "height": 0.18208,
+        "max_outer_diameter": 0.23025,
+        "rim_outer_diameter_mean": 0.16361,
+        "rim_wobble_mm": 4.51,
+        "radius_spread_percent_max": 3.227,
+        "capacity_to_rim_litres": 2.64,
+        "rim_wall_min_mm": 7.3
+      }
+    },
+    {
+      "file": "models/pot_sprofile.glb",
+      "triangles": 476,
+      "triangle_budget": 500,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_coarse",
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.22329,
+        "height": 0.24207,
+        "depth": 0.22071
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carry_grip": [
+          0.0,
+          0.12,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.24,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "7d0ebd4b13a79f62b335e163a608263ded8048e36e4d74a2da9ee7c126552990",
+      "ware": "hand-built coarse",
+      "measured_R": {
+        "height": 0.24207,
+        "max_outer_diameter": 0.21941,
+        "rim_outer_diameter_mean": 0.18961,
+        "rim_wobble_mm": 4.38,
+        "radius_spread_percent_max": 3.541,
+        "capacity_to_rim_litres": 4.26,
+        "rim_wall_min_mm": 7.56
+      }
+    },
+    {
+      "file": "models/bowl_biconical_stamped.glb",
+      "triangles": 556,
+      "triangle_budget": 600,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.17885,
+        "height": 0.09726,
+        "depth": 0.18115
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pour_lip": [
+          0.0,
+          0.095,
+          0.0785
+        ],
+        "rim_center": [
+          0.0,
+          0.095,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "0b91f518961586ab17f5d8a70a75cf970de25b42b9a0b93c92384645d68fcbb5",
+      "ware": "hand-built smoothed, grooves above / stamps + wedge impressions below the carination",
+      "measured_R": {
+        "height": 0.09726,
+        "max_outer_diameter": 0.17831,
+        "rim_outer_diameter_mean": 0.15437,
+        "rim_wobble_mm": 4.22,
+        "radius_spread_percent_max": 3.742,
+        "capacity_to_rim_litres": 1.09,
+        "rim_wall_min_mm": 6.78
+      }
+    },
+    {
+      "file": "models/bowl_biconical_ribbed.glb",
+      "triangles": 636,
+      "triangle_budget": 650,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.18909,
+        "height": 0.09744,
+        "depth": 0.18128
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pour_lip": [
+          0.0,
+          0.095,
+          0.0785
+        ],
+        "rim_center": [
+          0.0,
+          0.095,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "50f8ea5c200d4b89196720e4a5768c9ee00f811d64f3ce55dafc833e4623c1eb",
+      "ware": "hand-built smoothed, oblique ribs",
+      "measured_R": {
+        "height": 0.09744,
+        "max_outer_diameter": 0.17844,
+        "rim_outer_diameter_mean": 0.15403,
+        "rim_wobble_mm": 4.38,
+        "radius_spread_percent_max": 6.931,
+        "capacity_to_rim_litres": 1.07,
+        "rim_wall_min_mm": 6.76
+      }
+    },
+    {
+      "file": "models/beaker.glb",
+      "triangles": 276,
+      "triangle_budget": 300,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.0934,
+        "height": 0.10242,
+        "depth": 0.09463
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.1,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "50fc795cab9905efa0caa0df84495a438379ff289ce0e75e54dd864d265d7e42",
+      "ware": "hand-built smoothed",
+      "measured_R": {
+        "height": 0.10242,
+        "max_outer_diameter": 0.09333,
+        "rim_outer_diameter_mean": 0.09094,
+        "rim_wobble_mm": 4.14,
+        "radius_spread_percent_max": 3.089,
+        "capacity_to_rim_litres": 0.35,
+        "rim_wall_min_mm": 6.51
+      }
+    },
+    {
+      "file": "models/bowl_thuringian_wheel.glb",
+      "triangles": 556,
+      "triangle_budget": 600,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_wheel",
+        "MIGPOT_wheel_burnished"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.16,
+        "height": 0.12,
+        "depth": 0.16
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pour_lip": [
+          0.0,
+          0.12,
+          0.0635
+        ],
+        "rim_center": [
+          0.0,
+          0.12,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "f7abf7bb300362a40a17bbf5c180c0f9b19ada19083b22156d1fbb620b7d650a",
+      "ware": "wheel-made grey",
+      "measured_R": {
+        "height": 0.12,
+        "max_outer_diameter": 0.15861,
+        "rim_outer_diameter_mean": 0.12903,
+        "rim_wobble_mm": 0.0,
+        "radius_spread_percent_max": 0.0,
+        "capacity_to_rim_litres": 0.87,
+        "rim_wall_min_mm": 9.91
+      }
+    },
+    {
+      "file": "models/jar_storage.glb",
+      "triangles": 638,
+      "triangle_budget": 650,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_coarse",
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.35152,
+        "height": 0.4381,
+        "depth": 0.35824
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carry_grip": [
+          0.0,
+          0.2,
+          0.0
+        ],
+        "lid_seat": [
+          0.0,
+          0.4,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.4,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "fcdcf16202db8319232c2055dc50560088a4d1c0832c077c1746bc292b4280f6",
+      "ware": "hand-built coarse",
+      "measured_R": {
+        "height": 0.40213,
+        "max_outer_diameter": 0.35284,
+        "rim_outer_diameter_mean": 0.25349,
+        "rim_wobble_mm": 4.25,
+        "radius_spread_percent_max": 3.742,
+        "capacity_to_rim_litres": 14.61,
+        "rim_wall_min_mm": 11.01
+      }
+    },
+    {
+      "file": "models/jar_water.glb",
+      "triangles": 476,
+      "triangle_budget": 500,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_coarse",
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.23375,
+        "height": 0.2822,
+        "depth": 0.23425
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "carry_grip": [
+          0.0,
+          0.23,
+          0.0
+        ],
+        "rim_center": [
+          0.0,
+          0.28,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "097b3b5a2f73e4e36e36d410c687eee9f79a15ec6ce644659428f1c51bb69892",
+      "ware": "hand-built coarse",
+      "measured_R": {
+        "height": 0.2822,
+        "max_outer_diameter": 0.23129,
+        "rim_outer_diameter_mean": 0.12762,
+        "rim_wobble_mm": 4.47,
+        "radius_spread_percent_max": 3.25,
+        "capacity_to_rim_litres": 2.37,
+        "rim_wall_min_mm": 7.57
+      }
+    },
+    {
+      "file": "models/vessel_broken_coarse.glb",
+      "triangles": 180,
+      "triangle_budget": 200,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_coarse",
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.45495,
+        "height": 0.01959,
+        "depth": 0.33571
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "1f5a2c9dd2785dbd1fa21418ba2a8d3d00669227f2d4c33688a9b4f1364d4f97"
+    },
+    {
+      "file": "models/vessel_broken_stamped.glb",
+      "triangles": 180,
+      "triangle_budget": 200,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_smoothed"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.47143,
+        "height": 0.01644,
+        "depth": 0.31453
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "f2b13e93d4ec6ce59f19a1a4d59ca2103f81a80a1470f432555374815e56b6ba"
+    },
+    {
+      "file": "models/vessel_broken_wheel.glb",
+      "triangles": 180,
+      "triangle_budget": 200,
+      "within_budget": true,
+      "materials": 2,
+      "material_names": [
+        "MIGPOT_wheel",
+        "MIGPOT_wheel_burnished"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.48705,
+        "height": 0.01469,
+        "depth": 0.37023
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "b1b27b0920224ed43accce7e046ac4cbc3d1101fbf73e32266618decacf65702"
+    },
+    {
+      "file": "models/whorl_clay.glb",
+      "triangles": 140,
+      "triangle_budget": 150,
+      "within_budget": true,
+      "materials": 1,
+      "material_names": [
+        "MIGPOT_coarse"
+      ],
+      "textures": [
+        "migpot_atlas"
+      ],
+      "export_bounds_m": {
+        "width": 0.0353,
+        "height": 0.022,
+        "depth": 0.03688
+      },
+      "root_transform": "identity",
+      "anchors": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hole_top": [
+          0.0,
+          0.022,
+          0.0
+        ]
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "sha256": "b0008fe732df9809fbf8066bceb9a3dc3c10f3fac973f5ea7105a0d9ce9dcf5e"
+    }
+  ],
+  "kit_unique_materials": 4,
+  "kit_unique_material_names": [
+    "MIGPOT_coarse",
+    "MIGPOT_smoothed",
+    "MIGPOT_wheel",
+    "MIGPOT_wheel_burnished"
+  ],
+  "material_roughness": {
+    "MIGPOT_coarse": 0.85,
+    "MIGPOT_smoothed": 0.6,
+    "MIGPOT_wheel": 0.45,
+    "MIGPOT_wheel_burnished": 0.32
+  },
+  "kit_unique_textures": [
+    {
+      "name": "migpot_atlas",
+      "size": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGB",
+      "embedded_in_each_glb": true,
+      "source": "source/textures/migpot_atlas.png",
+      "sha256": "f86170c3759a5f4b4588ea43df04b32d112a9ae91462a3efb76931a07f6533f3"
+    }
+  ],
+  "double_sided_inventory": "all 14 GLBs: every material doubleSided=false (key absent), alphaMode OPAQUE; no exceptions",
+  "animations": "none (static props; optional person_stamp.glb not delivered)",
+  "reference_ids": [
+    "MIG-S1 p. 158 (Jenstejn kiln comparator; Brezno Elbe-Germanic pottery: conical/barrel bowls with inturned rims, angular-belly pots, grooves, Keilstich, stamps, Thuringian bowls)",
+    "MIG-S1 p. 159 (Klucov: hand-made and wheel-made vessels; clay spindle whorls)",
+    "MIG-S1 pp. 180-181 (hand-built dominant; shape list; Thuringian bowls: wheel-made, biconical, rolled rim, burnished decoration; whorls)",
+    "MI03-MI04 (Hauskirchen bowls, silhouette comparator only)",
+    "content/research/migration-period/README.md §3.10",
+    "art/briefs/migration-period-batch1/MIG-POTTERY-001.md"
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "sha256:f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-v1/POT-001/r001/model.glb": "sha256:9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_base.glb": "sha256:2e12bf68e61480642433a85b1d4c949f23b7207032adbb00fcef2cbcef631de2",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_open_top.glb": "sha256:c13b6fe99d3921707dc4856dbad489f5118e84c7ace8690d7911324455467420",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/models/fire_lit.glb": "sha256:b84b389c7d9892fceeb69e89aeb3f1da228a062d42df79fb46e65a36053058bc",
+    "art/returns/bronze-bohemia-v3/KILN-001/r001/models/firewood_stack.glb": "sha256:125cc0121e0cf5214de30af9ee2fb79da3260258db553605e1a4aec3b58c09f5"
+  },
+  "unmerged_fixture_hashes": {
+    "MIG-HOUSE-001 r001 (unmerged, origin/art/mig-house-001-r001 @ c0ff96ef) models/hut_m_roofoff.glb": "sha256:aac803a34b2a8ab8de285cc533e117f0b37625bb29c6d2218805a2c764c2b637"
+  },
+  "comparator_hashes": {
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/terrine_fine.glb": "sha256:28d09947903d801ed560819b8c281e30270c2a7f730ef7f210bcfe173fb2eb7d",
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/terrine_large.glb": "sha256:be7d6674390b73a55db1d60ac5de3be393bdc4d237e05239e20515ab9d31e2a7",
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/bowl_directneck.glb": "sha256:3f079d282758fc2625032ddea5693341a023732cc9c885cc09a9919788633c77",
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/bowl_inturned.glb": "sha256:18a63081d91fc58db3c5cd91f8b81c73f590d13bad8652630d55a0f363cc512d",
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/pot_sprofile_m.glb": "sha256:f0509de4ce5a91b3f10b7a28783f2edbefd5508f0c7bd870f8ec34a328746f9a",
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/pot_barrel.glb": "sha256:f33a813dc380786e07ee770f7dedc70345cee0bab3469520753587843833b9ee",
+    "ROM-POTTERY-001 r001 (unmerged, origin/art/rom-pottery-001-r001) models/jar_water.glb": "sha256:da543ce8b0911409d7f85a3a96f86a73223880091b23b024697858895eccfd47"
+  },
+  "head_carry_contact": {
+    "rule": "jar = carry_anchor_world x T(0, 0.25, 0) x inverse(carry_grip) (PERSON r002 adapter, unchanged)",
+    "jar_water_carry_grip_m": [
+      0.0,
+      0.23,
+      0.0
+    ],
+    "base_clearance_above_person_m": 0.008,
+    "right_hand_min_gap_to_jar_wall_m": 0.1138,
+    "POT001_right_hand_min_gap_m": -0.0013
+  },
+  "parts_and_uncertainties": [
+    "E (MIG-S1 pp. 158-159, 180-181): hand-built ware dominant, one wheel-made form only; shape list (conical bowl with inturned rim of very coarse clay, barrel pot, Suebian pot, angular-belly S-profile pot, biconical bowls, ribbed vessels, beaker, Thuringian bowl with rolled rim and burnished decoration, clay spindle whorl); decoration techniques (grooves, wedge impressions/Keilstich, stamps, burnished lines).",
+    "R: every size, wall thickness (6.5-11 mm at the rim), silhouette detail of the Suebian pot, the stamp and wedge layout, the lattice pattern, all colours, storage jar shape and wooden lid, jar_water shape, whorl size, sherd cluster composition.",
+    "F: carry_grip of jar_water set to 0.23 m (POT-001 value) so the PERSON r002 head-carry adapter seats it unchanged; village/line-up composition; cooking pot at the KILN-001 r001 hearth pot_rest (fixture convention, beside the stone ring)."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "jar_water on PERSON r002 carry_walk: base seated on the head (clearance 0.008 m, identical to POT-001) but the raised right hand stays 0.114 m from the jar wall (POT-001: -0.0013 m). The r002 pose is fitted to POT-001's wider belly; needs hand IK or a WATERCARRY clip tweak. Not fixed in this kit.",
+    "PERSON fixture is the bronze-bohemia-opus-v2 PERSON-001 r002 stand-in (appearance pending MIG-PERSON-001, not on origin when checked).",
+    "MIG-HOUSE-001 is not merged: the store group (jar_storage, pot_barrel, pot_suebian, bowl_conical_inturned) stands at store_spot_1..3 of hut_m_roofoff.glb from the unmerged origin branch art/mig-house-001-r001 (commit c0ff96ef, pushed during this run); re-check once MIG-HOUSE-001 is merged.",
+    "Yard hearth = KILN-001 r001 open-hearth parts (hearth_base, hearth_open_top, fire_lit) + firewood_stack; no kiln and no wheel is shown (brief boundary).",
+    "ROM-POTTERY-001 r001 is not merged; the comparison line-up uses its GLBs from the unmerged origin branch, labelled as such.",
+    "Optional motion person_stamp.glb not delivered.",
+    "Grooves, stamps, wedge impressions, soot, lumpy/rough surfaces and the burnished lattice are palette (atlas) bands; only the ribbed bowl's ribs and the lumpy coarse surfaces are geometry (allowed: 'shallow geometry or palette').",
+    "Burnished lattice: the whole lattice band uses MIGPOT_wheel_burnished (roughness 0.32); the lines are darker only in the palette, a glTF metallicRoughness texture was not used (one roughness per material).",
+    "Hand-built asymmetry measured as peak-to-peak radius spread at facet-middle azimuths: 3.1-3.7 % (i.e. about +/-1.5-1.9 % about the mean); conical bowl 6.05 % (+/-3 %, very coarse preset); ribbed bowl 6.93 % is inflated by the ribs. Rim tops wobble 4.1-5.7 mm. Wheel bowl spread 0.0 %, wobble 0 mm.",
+    "beaker anchors: base and rim_center only (a beaker is neither a carried pot nor a pouring bowl).",
+    "jar_storage lid underside follows the rim wobble; measured local lid-to-rim gaps 0.1-1.65 mm, no lid vertex inside the jar.",
+    "tools/inspect_asset.py was not used; source/inspect_glb.py (independent GLB parser) is the inspector."
+  ]
+}

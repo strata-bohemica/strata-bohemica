@@ -1,0 +1,183 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-MILLBANK-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "gpt-6.2-astra (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/leat_inspection_landing.glb",
+      "bytes": 129912,
+      "sha256": "1e021710652d99a5b95c29eff41ad1a2efaf305bd00694290a8c4cbbd4151eee",
+      "meshes": 1,
+      "triangles": 1652,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.96272,
+        "depth": 3.936,
+        "height": 2.06
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 35,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Regional waterworks and project race. R · Cross-planked landing on bearers with guide cheeks and one bank-side rail. F · Service position and joinery."
+    },
+    {
+      "file": "models/mill_service_distant.glb",
+      "bytes": 103152,
+      "sha256": "4b2c21c4055c0864a62c814afef0a7689e9ca4b4c2004d86b3a2dbca80fb113a",
+      "meshes": 1,
+      "triangles": 1070,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.815,
+        "depth": 17.46071,
+        "height": 2.12
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 40,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project landing and race alignment. R · Seven deck boards, an open rail and coarse toe stones retain the two bankside silhouettes. F · Switching distance."
+    },
+    {
+      "file": "models/removable_debris_screen.glb",
+      "bytes": 59880,
+      "sha256": "b3593e13421a76533d0b2f2d6dfb66fe276fb227e67c767a496b1760b396ca2d",
+      "meshes": 1,
+      "triangles": 768,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.18,
+        "depth": 0.18035,
+        "height": 1.20705
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 14,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Existing channel width is measured project geometry. R · Open timber grille with a raised handle and a vertical lift. F · Rack pitch, section and siting."
+    },
+    {
+      "file": "models/tailwater_scour_toe.glb",
+      "bytes": 287212,
+      "sha256": "18cc85af993808d1009bf31a610401c7e97bf7186d777571377bc043980c4fce",
+      "meshes": 1,
+      "triangles": 2850,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.20354,
+        "depth": 5.47599,
+        "height": 1.2646
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 68,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Regional use of stone in waterworks. R · Graded stones and pegged lengths of timber along the receiving bank. F · Local bedding and wear."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md landmark 10 reserves a supply channel and tailrace downstream of the bridge. museum/data/villages/high_medieval.json selects MED-MILL-001/mill_house.",
+    "Studio content/research/medieval/settlement-subsistence.md §3.10, MED-S2 pp. 119, 124–125, 129. Side channels and a working platform at Ve spáleném prompted a mill hypothesis. The wheel is a reconstruction. The particular service equipment has no excavated prototype here.",
+    "Studio art/briefs/medieval-batch1/MED-MILL-001.md, Design and Anchors. The original fixture CHECKS.md and checks/terrain_cut.json give the 1.2 m channel, wheel sweep, cut margins and two water levels. content/research/epochs/asset-review/D-medieval-economy-museum.md, MED-MILL-001 row, notes the previous terrain proof was provisional."
+  ],
+  "fixture_hashes": {
+    "art/returns/medieval-batch1/MED-MILL-001/r001/models/mill_house.glb": "f8a3ed701aaec15debb0f944ed98ba24c9cd2fff770cdb56ba1d7ec1dc559d0b",
+    "art/returns/medieval-batch1/MED-MILL-001/r001/models/mill_leat_weir.glb": "9a8c189b9e0c1cfd345d5cda965a0a18c3d0a0ecc54ed499820d23a71788f0d4",
+    "art/returns/medieval-batch1/MED-MILL-001/r001/models/mill_pond_dam.glb": "b9ea7d1c30e31122255a7f0013309227dd651949da8bdeb1911c6a117339c604",
+    "art/returns/neolithic-batch1/NEO-LANDSCAPE-001/r001/models/alder_willow_clump.glb": "34eebeb77fe7c269d9f0f1d837e0431bef825442ea7c83dc19f77c7313403dd2",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · Regional waterworks and project race. R · Cross-planked landing on bearers with guide cheeks and one bank-side rail. F · Service position and joinery.",
+    "E · Existing channel width is measured project geometry. R · Open timber grille with a raised handle and a vertical lift. F · Rack pitch, section and siting.",
+    "E · Regional use of stone in waterworks. R · Graded stones and pegged lengths of timber along the receiving bank. F · Local bedding and wear.",
+    "E · Project landing and race alignment. R · Seven deck boards, an open rail and coarse toe stones retain the two bankside silhouettes. F · Switching distance."
+  ],
+  "deviations": [
+    "The host must cut the terrain to the existing mill watercourse. Site hydrology, installed frame cost and public placement await a museum trial.",
+    "Static rack states. The lift profile and bank repair are illustrative. Godot desktop capture approval failed before the window opened."
+  ]
+}

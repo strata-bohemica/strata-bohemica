@@ -1,0 +1,152 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-NEOPOT-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/batten_drying_bed.glb",
+      "bytes": 20980,
+      "sha256": "fde9df4cfa3d4be9fc9c4cead1b19d8de2039cdcd46a5a143fe5ef77f326b511",
+      "meshes": 1,
+      "triangles": 276,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.82092,
+        "depth": 0.78,
+        "height": 0.245
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 7,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E: pottery production at Plotiště. R: low split-timber slats on two sleepers as a portable drying surface. F: exact construction, spacing and house-side location."
+    },
+    {
+      "file": "models/inverted_cover.glb",
+      "bytes": 96628,
+      "sha256": "0b00993f90dc8e462caf097c1e45d0ad6fd810de21ae90f46e7e32922193308b",
+      "meshes": 1,
+      "triangles": 860,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.362,
+        "depth": 0.362,
+        "height": 0.162
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 1,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E: conical bowl forms occur in the period repertoire. R: plain, thick-walled inverted bowl used as a removable drying cover. F: size, treatment and use at this house."
+    },
+    {
+      "file": "models/sherd_prop_cluster.glb",
+      "bytes": 11800,
+      "sha256": "5dd67dd4132d04e8f1e2b29e81e00762cd2f16ae32803299924bbb463950c6e8",
+      "meshes": 1,
+      "triangles": 114,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.32907,
+        "depth": 0.3681,
+        "height": 0.0241
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 3,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E: sherds and their secondary working at Mšeno. R: three fragments used as small spacers under the cover. F: choice and placement."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio art/briefs/twin-crowns/long-run/02 and its README, art/handoffs/bronze-bohemia-opus-v2/COMMON.md and RETURN.md. The brief defines the intended scene.",
+    "Studio content/research/epochs/asset-review/A-neolithic-to-final-eneolithic.md, §3 individual kit rows and cross-cutting limitations. Prior draft-kit verdicts are separate from these author checks.",
+    "Studio content/research/epochs/plan/late-neolithic-plan.md §2, LNE-HOUSE-001 and LNE-POTTERY-001 rows. Museum museum/data/villages/late_neolithic.json, note and houses (antae and apse).",
+    "Studio content/research/late-neolithic/README.md §§2.2, 3.11 and craft evidence (LNE-S1 p. 23, workshops at Plotiště; LNE-S2 p. 441, new forms; Mšeno comparator LNE-S4 p. 291). These are research-note locators.",
+    "Studio art/briefs/late-neolithic-batch1/LNE-POTTERY-001.md and late-neolithic-batch3/LNE-SHERD-001.md, Evidence. NEO-POTTERY-002/r001/PROVENANCE.md, Reconstruction, explicitly treats drying and board dimensions as R. No SBK construction or drying-cover find is claimed."
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/late-neolithic-batch1/LNE-HOUSE-001/r001/models/lnehouse_antae.glb": "38444f4a76d4c612325b40bd34672faf4dc9225e70d88a5cf9bd1a6cd37f78fe",
+    "art/returns/neolithic-batch2/NEO-POTTERY-002/r001/models/drying_board.glb": "8b58d4743e6888ed3f7e0a4165f81debc2f12bde1b7597f4eb9b540286a81e01",
+    "art/returns/late-neolithic-batch1/LNE-POTTERY-001/r001/models/lne_bowl_conical.glb": "59d97ecb2cdbdaafa541531c257df0a6d8977582f7ed5ecb7ce78c121a827ba7",
+    "art/returns/late-neolithic-batch1/LNE-POTTERY-001/r001/models/lne_flowerpot.glb": "9456b7a2412dcf57672d1db1e1f837f2a62d42ab0b5f596cbaaa4ee1e37992fa",
+    "art/returns/late-neolithic-batch1/LNE-POTTERY-001/r001/models/lne_kettle_knobs.glb": "cae852ca90b45470e5fc3705f144c182b68815a19fdc7af5f73e488a1742d585",
+    "art/returns/late-neolithic-batch1/LNE-POTTERY-001/r001/models/lne_sherds_set.glb": "253d0022b52e2c851bfcc0c920cb0ac2338d1a82b4dea0089e60f37427226160"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E: pottery production at Plotiště. R: low split-timber slats on two sleepers as a portable drying surface. F: exact construction, spacing and house-side location.",
+    "E: conical bowl forms occur in the period repertoire. R: plain, thick-walled inverted bowl used as a removable drying cover. F: size, treatment and use at this house.",
+    "E: sherds and their secondary working at Mšeno. R: three fragments used as small spacers under the cover. F: choice and placement."
+  ],
+  "deviations": [
+    "Drying stages, shade, slat construction and propping with sherds are illustrative. No drying test or moisture timing was simulated.",
+    "Godot Compatibility display, frame time, in-place museum composition and independent historical/visual approval remain open."
+  ]
+}

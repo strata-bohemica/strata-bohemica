@@ -9,6 +9,10 @@ const WeatherToggle = preload("res://museum/ui/weather_toggle.gd")
 
 signal settings_requested
 signal help_requested
+signal collection_requested(index: int)
+
+var collection_menu := MenuButton.new()
+var collection := preload("res://museum/core/schema.gd").load_json("res://museum/data/exhibits/collection.json") as Array
 
 var identity: PanelContainer
 var title_label: Label
@@ -112,6 +116,10 @@ func _init() -> void:
 	shortcuts.add_theme_font_size_override("font_size", 13)
 	shortcuts.add_theme_color_override("font_color", MuseumTheme.STRAW)
 	help_box.add_child(shortcuts)
+	help_box.add_child(collection_menu)
+	collection_menu.get_popup().id_pressed.connect(func(index: int): collection_requested.emit(index))
+	for i in collection.size():
+		collection_menu.get_popup().add_item("", i)
 
 	settings_popover = PanelContainer.new()
 	settings_popover.visible = false
@@ -200,6 +208,9 @@ func _refresh_texts() -> void:
 	subtitle_label.text = I18n.tr_("ui.brand_subtitle", _lang)
 	help_button.tooltip_text = I18n.tr_("ui.help", _lang)
 	settings_button.text = "⚙" if _narrow else "⚙  " + I18n.tr_("ui.settings", _lang)
+	collection_menu.text = I18n.tr_("ui.collection", _lang)
+	for i in collection.size():
+		collection_menu.get_popup().set_item_text(i, I18n.pick(collection[i].title, _lang))
 	help_title.text = I18n.tr_("ui.help_title", _lang)
 	camera_help.text = I18n.tr_("ui.camera_help", _lang)
 	shortcuts.text = I18n.tr_("ui.help", _lang)

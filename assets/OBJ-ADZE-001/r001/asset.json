@@ -1,0 +1,58 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-ADZE-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.31,
+    "max_width": 0.039
+  },
+  "models": [
+    {
+      "file": "models/adze.glb",
+      "triangles": 48796,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.3100000023841858,
+        "height": 0.04951696842908859,
+        "depth": 0.039000000804662704
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 1172404
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "47741",
+    "https://www.esbirky.cz/predmet/kopytovity-klin-46855132"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The end-on section is reconstructed from that profile and the catalogued width. Underside and section curvature remain uncertain. The collection gives Slovakia without a more precise place."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Shoe-last implement. Ground stone, rock unspecified. Národní zemědělské muzeum, 47741. Slovakia, exact locality unlisted. Neolithic. End section inferred.",
+    "cs": "Kopytovitý klín. Broušená hornina. Národní zemědělské muzeum, 47741. Slovensko, přesnější lokalita neuvedena. Neolit. Lokalita je uvedena jen jako Slovensko. Příčný řez je odvozený."
+  }
+}

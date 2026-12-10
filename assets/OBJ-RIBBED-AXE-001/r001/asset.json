@@ -1,0 +1,55 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-RIBBED-AXE-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "relative scale",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/ribbed-axe.glb",
+      "triangles": 41296,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.10000000149011612,
+        "height": 0.030000001192092896,
+        "depth": 0.05458333343267441
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 993284
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "A 51941",
+    "https://www.esbirky.cz/predmet/bronzova-sekera-72911775"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The primary view follows the upper broad elevation with the loop above the socket. Rib height, fine relief on the darker reverse, wall section and blind cavity depth are inferred. Scene length is a 0.100 m display convention. Defer life-size placement until an independent measurement is available."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Ribbed socketed axehead. Bronze. Muzeum regionu Boskovicka, A 51941. Brno, Moravia. Lusatian culture, Bronze Age. Relative scale.",
+    "cs": "Žebrovaná sekera s tulejí. Bronz. Muzeum regionu Boskovicka, A 51941. Brno, Morava. Lužická kultura, doba bronzová. Rozměry nejsou katalogizovány. Měřítko modelu je relativní."
+  }
+}

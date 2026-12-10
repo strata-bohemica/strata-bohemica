@@ -1,0 +1,912 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "LT-QUERN-001",
+  "revision": "r001",
+  "brief": "art/briefs/latene-batch1/LT-QUERN-001.md r001 (La Tène batch 1 proposal; shared rules art/briefs/latene-batch1/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md + RETURN.md, kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent (procedural generators written for this job); character body/rig/skin copied unchanged from PERSON-001 r002",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generators, re-import, contact and reopen checks)",
+    "Khronos glTF Blender I/O bundled with Blender 5.2.3 (GLB export/import)",
+    "Godot Engine 4.5.1.stable.official.f62fdbde1 (headless import/check; GPU captures with the Compatibility renderer, OpenGL API 4.1 Metal - 90.5 on Apple M1 Pro)",
+    "Python 3.9.6 + numpy 1.26.4 (independent GLB parser) + Pillow 11.3.0 (atlas, sheets)",
+    "ffmpeg 9.0.2 (MP4/GIF)",
+    "macOS 26.7.1, Apple M1 Pro"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "physical_dimensions_note": "No measured Bohemian quern was inspected (brief R); all sizes are project-fit reconstruction.",
+  "models": [
+    {
+      "file": "models/quern_rotary.glb",
+      "role": "two-part rotary quern: LowerStone (static, convex top, oak axis peg) + Runner node (rotates about +Y; concave hopper, eye, side socket with oak handle); base centre on the floor at the origin",
+      "triangles": 598,
+      "triangle_budget": 700,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "quern_kit_atlas"
+      ],
+      "textures": [
+        {
+          "name": "quern_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 2,
+      "mesh_nodes": [
+        {
+          "name": "LowerStone",
+          "triangles": 178
+        },
+        {
+          "name": "Runner",
+          "triangles": 420
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.4197,
+        "height": 0.408,
+        "depth": 0.38,
+        "min": [
+          -0.18993,
+          0.0,
+          -0.19
+        ],
+        "max": [
+          0.22978,
+          0.408,
+          0.19
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "eye_pour": {
+          "parent": "QuernRotary",
+          "translation": [
+            0.0,
+            0.26,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "flour_out": {
+          "parent": "QuernRotary",
+          "translation": [
+            0.0,
+            0.104,
+            0.205
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "kneel_spot": {
+          "parent": "QuernRotary",
+          "translation": [
+            0.22,
+            0.0,
+            -0.42
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "label_anchor": {
+          "parent": "QuernRotary",
+          "translation": [
+            0.0,
+            0.6,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "handle_grip": {
+          "parent": "Runner",
+          "translation": [
+            0.215,
+            0.24,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "eye_pour": "above the eye (y=0.26 m): where grain is poured; on the axis, so the runner rotation does not move it",
+        "flour_out": "front (+Z) edge of the runner/lower-stone gap where meal comes out (quern) / same point on the seated quern (stand)",
+        "kneel_spot": "character root for the grind_rotary_kneel_* clips (floor); identity rotation = character faces +Z",
+        "label_anchor": "label position; glTF extras.label holds the label text",
+        "handle_grip": "child of Runner: centre of the hand on the vertical handle (r=0.215 m, y=0.35 m); moves with runner_turn"
+      },
+      "animations": [
+        {
+          "name": "runner_turn",
+          "duration_s": 2.0,
+          "keys": 61,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_LINEAR",
+          "godot_length_s": 2.0,
+          "loop": "loop",
+          "first_pose": "Runner rotation identity (handle on +X)",
+          "last_pose": "identical (360 deg)",
+          "behaviour": "Runner rotates 360 deg about +Y per 2.0 s at constant speed (6 deg per key, 30 rpm), anticlockwise seen from above; same time base as the grind clips"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 598,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ]
+      },
+      "runner_turn_check": {
+        "keys": 61,
+        "duration_s": 2.0,
+        "total_turn_deg_over_clip": 359.999,
+        "turn_per_key_deg": 6.0,
+        "rotation_axis_max_deviation_from_Y_deg": 0.000354,
+        "direction_seen_from_above": "anticlockwise (+Y)",
+        "loop_seam_first_vs_last_key_deg": 0.0,
+        "handle_grip_radius_m": [
+          0.215,
+          0.215
+        ],
+        "handle_grip_height_m": [
+          0.35,
+          0.35
+        ],
+        "rpm": 30.0
+      }
+    },
+    {
+      "file": "models/quern_stand.glb",
+      "role": "low oak stand / flour tray (working surface 0.45 m) with linen cloth, meal ring, swept heap, small flour pot and a log stool for the seated worker; stand base centre at the origin",
+      "triangles": 476,
+      "triangle_budget": 500,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "quern_kit_atlas"
+      ],
+      "textures": [
+        {
+          "name": "quern_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 4,
+      "mesh_nodes": [
+        {
+          "name": "Cloth",
+          "triangles": 116
+        },
+        {
+          "name": "Flour",
+          "triangles": 96
+        },
+        {
+          "name": "FlourPot",
+          "triangles": 140
+        },
+        {
+          "name": "Stand",
+          "triangles": 124
+        }
+      ],
+      "export_bounds_m": {
+        "width": 1.057,
+        "height": 0.595,
+        "depth": 0.6988,
+        "min": [
+          -0.34,
+          0.0,
+          -0.35701
+        ],
+        "max": [
+          0.71701,
+          0.595,
+          0.3418
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "flour_out": {
+          "parent": "QuernStand",
+          "translation": [
+            0.0,
+            0.555,
+            0.205
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "flour_pot": {
+          "parent": "QuernStand",
+          "translation": [
+            0.235,
+            0.595,
+            -0.24
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "label_anchor": {
+          "parent": "QuernStand",
+          "translation": [
+            0.0,
+            0.95,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "quern_seat": {
+          "parent": "QuernStand",
+          "translation": [
+            0.0,
+            0.455,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "seat_top": {
+          "parent": "QuernStand",
+          "translation": [
+            0.57,
+            0.42,
+            -0.21
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "sit_spot": {
+          "parent": "QuernStand",
+          "translation": [
+            0.57,
+            0.0,
+            0.15
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "flour_out": "front (+Z) edge of the runner/lower-stone gap where meal comes out (quern) / same point on the seated quern (stand)",
+        "flour_pot": "mouth of the flour pot",
+        "label_anchor": "label position; glTF extras.label holds the label text",
+        "quern_seat": "quern_rotary root goes here (base on the cloth, 0.455 m)",
+        "seat_top": "centre of the stool top (0.42 m)",
+        "sit_spot": "character root (feet) for grind_rotary_sit_*, pour_grain, sweep_flour; identity rotation = faces +Z"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 476,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ]
+      }
+    },
+    {
+      "file": "models/quern_greek.glb",
+      "role": "Greek-type quern (labelled 'earlier, LT B-C1'): slab lower stone, rectangular runner with slot hopper, two side holes and a lever (R); slab base centre at the origin",
+      "triangles": 324,
+      "triangle_budget": 500,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "quern_kit_atlas"
+      ],
+      "textures": [
+        {
+          "name": "quern_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 3,
+      "mesh_nodes": [
+        {
+          "name": "GreekLever",
+          "triangles": 52
+        },
+        {
+          "name": "GreekRunner",
+          "triangles": 176
+        },
+        {
+          "name": "GreekSlab",
+          "triangles": 96
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.892,
+        "height": 0.1845,
+        "depth": 0.3586,
+        "min": [
+          -0.25082,
+          0.0,
+          -0.17988
+        ],
+        "max": [
+          0.6412,
+          0.18454,
+          0.17869
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "hopper_pour": {
+          "parent": "QuernGreek",
+          "translation": [
+            0.0,
+            0.237,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "label_anchor": {
+          "parent": "QuernGreek",
+          "translation": [
+            0.0,
+            0.5,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "lever_grip": {
+          "parent": "QuernGreek",
+          "translation": [
+            0.58,
+            0.165,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "hopper_pour": "above the slot hopper of the Greek-type runner",
+        "label_anchor": "label position; glTF extras.label holds the label text",
+        "lever_grip": "hand position on the Greek-type lever"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 324,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ]
+      }
+    },
+    {
+      "file": "models/quern_broken.glb",
+      "role": "event state: rotary-quern runner cracked through the eye into two pieces lying on the floor",
+      "triangles": 316,
+      "triangle_budget": 400,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "quern_kit_atlas"
+      ],
+      "textures": [
+        {
+          "name": "quern_atlas",
+          "width": 1024,
+          "height": 1024,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 2,
+      "mesh_nodes": [
+        {
+          "name": "RunnerHalfA",
+          "triangles": 176
+        },
+        {
+          "name": "RunnerHalfB",
+          "triangles": 140
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.4192,
+        "height": 0.2895,
+        "depth": 0.4908,
+        "min": [
+          -0.2104,
+          0.0,
+          -0.24619
+        ],
+        "max": [
+          0.20883,
+          0.2895,
+          0.24462
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "label_anchor": {
+          "parent": "QuernBroken",
+          "translation": [
+            0.0,
+            0.45,
+            0.0
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "anchor_notes": {
+        "label_anchor": "label position; glTF extras.label holds the label text"
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 316,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ]
+      }
+    },
+    {
+      "file": "models/person_grind_rotary.glb",
+      "role": "PERSON-001 r002 rig/mesh/skin/palette byte-identical (appearance pending LT-PERSON-001) + 8 new in-place clips and the handle_hold node on hand.R",
+      "triangles": 2052,
+      "triangle_budget": 2500,
+      "budget_ok": true,
+      "materials": 2,
+      "material_names": [
+        "body",
+        "garment"
+      ],
+      "textures": [
+        {
+          "name": "person_palette",
+          "width": 256,
+          "height": 256,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 1,
+      "mesh_nodes": [
+        {
+          "name": "PERSON_body",
+          "triangles": 2052
+        }
+      ],
+      "export_bounds_m": {
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.4,
+        "min": [
+          -0.30227,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.30227,
+          1.7,
+          0.2
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "carry_anchor": {
+          "parent": "hand.R",
+          "translation": [
+            0.2235,
+            -0.15274,
+            -0.06773
+          ],
+          "rotation_xyzw": [
+            0.04663,
+            0.08431,
+            -0.05528,
+            0.99381
+          ]
+        },
+        "handle_hold": {
+          "parent": "hand.R",
+          "translation": [
+            0.0453,
+            0.066,
+            -0.00799
+          ],
+          "rotation_xyzw": [
+            -0.45452,
+            -0.45452,
+            0.54168,
+            0.54168
+          ]
+        }
+      },
+      "anchor_notes": {
+        "carry_anchor": "unchanged PERSON r002 node (not used by these clips)",
+        "handle_hold": "NEW child of joint hand.R: world pose equals handle_grip at grind t=0; position follows handle_grip within 0.53 mm over the loops; the handle may turn in the loose fist about its own axis"
+      },
+      "animations": [
+        {
+          "name": "grind_rotary_kneel",
+          "duration_s": 2.0,
+          "keys": 61,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_LINEAR",
+          "godot_length_s": 2.0,
+          "loop": "loop",
+          "first_pose": "kneeling, right hand on handle_grip (runner angle 0)",
+          "last_pose": "identical to the first key",
+          "behaviour": "one runner revolution per 2.0 s (30 rpm), anticlockwise from above; trunk leans 49-60 deg towards the handle, rocks forward for the far side; left hand rests on the left thigh"
+        },
+        {
+          "name": "grind_rotary_kneel_enter",
+          "duration_s": 1.6,
+          "keys": 49,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_NONE",
+          "godot_length_s": 1.6,
+          "loop": "none (one-shot)",
+          "first_pose": "PERSON r002 idle t=0 (0.0 deg)",
+          "last_pose": "grind_rotary_kneel t=0",
+          "behaviour": "feet step back one after the other, both knees down, sits back towards the heels, right hand comes onto the handle (runner at rest, angle 0), left hand onto the left thigh"
+        },
+        {
+          "name": "grind_rotary_kneel_exit",
+          "duration_s": 1.6,
+          "keys": 49,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_NONE",
+          "godot_length_s": 1.6,
+          "loop": "none (one-shot)",
+          "first_pose": "grind_rotary_kneel t=0",
+          "last_pose": "PERSON r002 idle t=0",
+          "behaviour": "grind_rotary_kneel_enter played backwards"
+        },
+        {
+          "name": "grind_rotary_sit",
+          "duration_s": 2.0,
+          "keys": 61,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_LINEAR",
+          "godot_length_s": 2.0,
+          "loop": "loop",
+          "first_pose": "seated, right hand on handle_grip (runner angle 0)",
+          "last_pose": "identical to the first key",
+          "behaviour": "one runner revolution per 2.0 s; trunk leans 2-45 deg towards the handle (most at the far side)"
+        },
+        {
+          "name": "grind_rotary_sit_enter",
+          "duration_s": 1.6,
+          "keys": 49,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_NONE",
+          "godot_length_s": 1.6,
+          "loop": "none (one-shot)",
+          "first_pose": "PERSON r002 idle t=0 (0.0 deg)",
+          "last_pose": "grind_rotary_sit t=0",
+          "behaviour": "sits back onto the stool (feet stay planted), right hand travels above the tray rim onto the handle, left hand onto the left thigh"
+        },
+        {
+          "name": "grind_rotary_sit_exit",
+          "duration_s": 1.6,
+          "keys": 49,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_NONE",
+          "godot_length_s": 1.6,
+          "loop": "none (one-shot)",
+          "first_pose": "grind_rotary_sit t=0",
+          "last_pose": "PERSON r002 idle t=0",
+          "behaviour": "grind_rotary_sit_enter played backwards"
+        },
+        {
+          "name": "pour_grain",
+          "duration_s": 2.6,
+          "keys": 79,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_NONE",
+          "godot_length_s": 2.6,
+          "loop": "none (one-shot)",
+          "first_pose": "grind_rotary_sit t=0",
+          "last_pose": "grind_rotary_sit t=0",
+          "behaviour": "runner held at angle 0: right hand lifts off the handle, takes a handful from the lap, moves over the eye (eye_pour), tips the hand, returns to the handle"
+        },
+        {
+          "name": "sweep_flour",
+          "duration_s": 3.0,
+          "keys": 91,
+          "fps": 30,
+          "interpolation": "LINEAR",
+          "godot_loop_mode": "LOOP_NONE",
+          "godot_length_s": 3.0,
+          "loop": "none (one-shot)",
+          "first_pose": "grind_rotary_sit t=0",
+          "last_pose": "grind_rotary_sit t=0",
+          "behaviour": "runner held at angle 0: right hand sweeps the meal on the worker's side of the tray towards the flour pot (two strokes), returns to the handle"
+        }
+      ],
+      "double_sided_exceptions": [],
+      "godot_import": {
+        "triangles": 2052,
+        "cull_modes": [
+          "CULL_BACK"
+        ],
+        "transparency": [
+          0
+        ]
+      },
+      "skeleton": {
+        "joints": 23,
+        "identical_to_fixture": {
+          "vertex_and_index_buffers": true,
+          "inverse_bind_matrices": true,
+          "joint_names": true,
+          "joint_rest_trs": true,
+          "palette_image": true,
+          "materials": true,
+          "carry_anchor": true
+        },
+        "nodes_added": [
+          "handle_hold"
+        ],
+        "fixture": "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb",
+        "appearance": "PERSON r002 stand-in; appearance pending LT-PERSON-001 (no merged LT-PERSON-001 branch/PR found on origin on 2026-11-07); clip names and bone tracks are retargetable because the skeletons are identical"
+      },
+      "export_bounds_note": "bind pose (identical to the fixture); animated poses differ",
+      "fixture_r002_clips_not_included": [
+        "carry_walk",
+        "idle",
+        "rest",
+        "walk",
+        "work"
+      ]
+    }
+  ],
+  "kit_unique_materials": 3,
+  "kit_unique_material_names": [
+    "quern_kit_atlas (all four kit GLBs)",
+    "body (person)",
+    "garment (person)"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "quern_atlas",
+      "width": 1024,
+      "height": 1024,
+      "used_by": [
+        "quern_rotary.glb",
+        "quern_stand.glb",
+        "quern_greek.glb",
+        "quern_broken.glb"
+      ],
+      "role": "base colour only, sRGB; 4 x 4 cells of 256 px (phonolite side / worn face / fresh break, oak, handle wood, linen, flour, pottery, grain, hole interior, Greek-type stone x2, end grain, bark)",
+      "source_file": "source/textures/quern_atlas.png",
+      "generator": "source/gen_atlas.py (procedural, fixed seed; no photo pixels)"
+    },
+    {
+      "name": "person_palette",
+      "width": 256,
+      "height": 256,
+      "used_by": [
+        "person_grind_rotary.glb"
+      ],
+      "role": "unchanged PERSON-001 r002 palette (byte-identical)"
+    }
+  ],
+  "budgets": {
+    "per_model": {
+      "models/quern_rotary.glb": {
+        "triangles": 598,
+        "budget": 700,
+        "ok": true
+      },
+      "models/quern_stand.glb": {
+        "triangles": 476,
+        "budget": 500,
+        "ok": true
+      },
+      "models/quern_greek.glb": {
+        "triangles": 324,
+        "budget": 500,
+        "ok": true
+      },
+      "models/quern_broken.glb": {
+        "triangles": 316,
+        "budget": 400,
+        "ok": true
+      },
+      "models/person_grind_rotary.glb": {
+        "triangles": 2052,
+        "budget": 2500,
+        "ok": true
+      }
+    },
+    "props_all_states_together": {
+      "triangles": 1714,
+      "materials": 1,
+      "textures": "1 x 1024x1024 (embedded once per GLB file; same image bytes)",
+      "visible_meshes": 11
+    },
+    "seated_station_in_use": {
+      "components": "quern_stand + quern_rotary + person_grind_rotary",
+      "triangles": 3126,
+      "materials": 3,
+      "visible_meshes": 7
+    },
+    "kneeling_station_in_use": {
+      "components": "quern_rotary + person_grind_rotary",
+      "triangles": 2650,
+      "materials": 3,
+      "visible_meshes": 3
+    },
+    "states": "quern_rotary (intact) and quern_broken (event) are mutually exclusive runner states; quern_greek is an alternative (earlier) quern type, not shown together with the rotary quern in production except in the learning panel",
+    "repeated_instance_demo": "village preview: 2 rotary stations (1 seated on the stand, 1 kneeling at a floor quern) + 1 Greek-type quern = 6100 triangles of kit + person instances (arithmetic from the measured per-GLB counts; previews/godot_village_ortho16_grid.png)"
+  },
+  "extensions_used": [],
+  "double_sided_inventory": [],
+  "alpha_mode_inventory": [],
+  "labels": {
+    "quern_rotary": "Rotary quern — introduced in La Tène C1; Bohemian querns made of phonolite from Kunětická hora; size is reconstruction",
+    "quern_greek": "Greek-type quern — earlier, LT B–C1 (slab and back-and-forth runner; size is reconstruction)",
+    "quern_broken": "Broken rotary-quern runner — replaced through exchange (event state; reconstruction)",
+    "quern_stand": "Quern stand and flour tray — reconstruction"
+  },
+  "motion": {
+    "runner_speed": "1 revolution per 2.0 s loop = 30 rpm, constant, anticlockwise seen from above (R)",
+    "hand_on_handle_max_m": {
+      "glb_parser_1_120s": 0.000528,
+      "godot_headless_1_120s_3_loops": 0.000528274569660425
+    },
+    "game_usage": "place the character root on kneel_spot (floor quern) or sit_spot (stand); start runner_turn and grind_rotary_* on the same clock; hold the runner (runner_turn t=0) during *_enter, *_exit, pour_grain and sweep_flour. Grain/flour particles and amounts are game-side.",
+    "godot_import_settings": "per GLB .import: listed loop clips settings/loop_mode=1 (LOOP_LINEAR); AnimationPlayer optimizer/enabled=false (checks/godot_*.glb.import.txt, source/godot/set_import.py)"
+  },
+  "reference_ids": [
+    "LT-S12",
+    "LT-S2",
+    "LT-S7",
+    "LT-S4",
+    "LA10"
+  ],
+  "reference_use": {
+    "LT-S12": "pp. 117-118 quern types (saddle, Greek-type, two-part rotary with convex lower stone, concave runner, hopper, axis hole, side handle socket); pp. 77-78 phonolite of Kunětická hora, Ráby workshop; p. 33 grinding in houses or under shelters in practically every household",
+    "LT-S2": "p. 165 Ráby in the regional network around Žehuň",
+    "LT-S7": "p. 210 querns not common on central Moravian rural sites (comparator)",
+    "LT-S4": "p. 530 Greek-type quern among LT A innovations",
+    "LA10": "comparator image only (Gaulish 2nd-century-BC rotary quern, Clermont-Ferrand); form of the upper stone with central eye; no pixels copied, no dimensions taken"
+  },
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_001.blend": "b2138f9094984ac041984d50f4694a1bc296a3f81847eb5d06f8d5cb492e7963",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_palette.png": "9f2b4fc161398577c6912e2f282bac259df02745cba90f0fd156350c6c4c22fe",
+    "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/models/quern.glb": "e4e0ef582485b0efa571fefb1ad062358fe2fbdcb95258d4737a1098347f27e3",
+    "art/returns/bronze-bohemia-opus-v2/WORK-001/r001/models/handstone.glb": "b51a630eb8c31f5b1f0997d3922839c2cd452bb4257ff3f29115c5ceb5bce5c6",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "art/handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0"
+  },
+  "fixture_commit": "21fa850",
+  "parts_and_uncertainties": [
+    "E (LT-S12 pp. 117-118): two-part rotary quern; lower stone with shallow axis hole on a convex top; runner concave above and below with hopper, axis hole and side socket for the handle; Greek-type quern with slab and back-and-forth runner with slot hopper.",
+    "E (LT-S12 pp. 77-78): Bohemian querns of Kunětická hora phonolite (grey look chosen for that rock); serial products.",
+    "R: diameter 0.38 m, thicknesses 0.12 / 0.10 m, handle length 0.25 m and its L-shaped fixing in the side socket, the wooden axis peg, the eye size, speed 30 rpm and direction.",
+    "R: stand / tray height 0.45 m, cloth, meal ring, pot, log stool; Greek-type slab 0.50 x 0.35 m, runner, holes and lever.",
+    "R: kneeling and seated postures, one-handed turning with the right hand, left hand on the thigh, pour and sweep technique.",
+    "F: one-handed right-handed worker; placement under a shelter (helper roof in the previews).",
+    "Not evidence: LA10 is a Gaulish comparator; the open-air museum photos are not used."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [
+    {
+      "resource": "PERSON-001 r002 (project fixture)",
+      "use": "mesh, rig, skin, palette and pose solver copied unchanged",
+      "license": "private project material, no public sublicence"
+    }
+  ],
+  "deviations": [
+    "Character: PERSON-001 r002 stand-in (LT-PERSON-001 not merged / no PR on origin when the job started); labelled 'appearance pending LT-PERSON-001'.",
+    "Extra clips grind_rotary_kneel_enter/_exit and grind_rotary_sit_enter/_exit connect the r002 idle pose with the loops; pour_grain and sweep_flour start and end on grind_rotary_sit t=0 (seated), so a session is idle -> sit_enter -> (loop | pour_grain | sweep_flour)* -> sit_exit -> idle.",
+    "quern_stand.glb also contains the log stool used by the seated clips and a seat_top anchor (not listed in the brief).",
+    "Extra anchors: quern_seat, seat_top, flour_pot (stand); hopper_pour, lever_grip (Greek-type); handle_hold (person, hand.R).",
+    "LT-FARM-001 quern_shelter not available: previews use a translucent preview-only lean-to proxy (2.5 x 2.0 m).",
+    "Skinned tunic: when seated, the tunic skirt passes up to 0.10 m into the log stool (hidden inside the stool); no garment physics in the shared rig.",
+    "tools/inspect_asset.py not used (does not know batch IDs); independent measurements are in checks/."
+  ]
+}

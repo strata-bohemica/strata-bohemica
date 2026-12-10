@@ -1,0 +1,729 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "VISIT-001",
+  "revision": "r001",
+  "brief": "VISIT-001 r001 exchange visit props and greeting (art/briefs/economy-batch7/VISIT-001.md + README.md; shared rules art/briefs/economy-batch4/README.md; contract art/handoffs/bronze-bohemia-opus-v2/COMMON.md, RETURN.md, kit spec 2.0)",
+  "status": "draft",
+  "author": "GitHub Copilot autonomous modelling agent for the Bronze Bohemia project (procedural generators written for this job); character body/rig/skin/palette copied unchanged from PERSON-001 r002",
+  "actual_agent_model": "Dispatched as the 'Opus 5.5' modeller slot (GitHub Copilot agent session); the underlying model identity cannot be independently verified from inside the session",
+  "tools": [
+    "Blender 5.2.3 LTS (bpy generators, Workbench stills, re-import/contact/reopen checks)",
+    "Khronos glTF Blender I/O (bundled with Blender 5.2.3; GLB export/import)",
+    "Godot Engine 4.5.1-stable (official) (headless import checks; GPU viewport captures, Compatibility renderer over OpenGL, adapter Apple M1 Pro / 4.1 Metal - 90.5)",
+    "Python 3.9.6 + numpy (independent GLB parser) + Pillow (sheet composition)",
+    "ffmpeg (MP4/GIF)"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "project_fit",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/copper_ingot_fragment.glb",
+      "role": "fragment of a plano-convex copper cake ingot, ~0.12 m sector, flat (mould-top) face down, convex face up, broken radial faces (R form after the regional ingot/fragment evidence)",
+      "triangles": 58,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "VISIT_metal"
+      ],
+      "textures": [
+        {
+          "name": "visit_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.1286,
+        "height": 0.026,
+        "depth": 0.0867,
+        "min": [
+          -0.0634,
+          0.0,
+          -0.0484
+        ],
+        "max": [
+          0.0652,
+          0.026,
+          0.0383
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "base_center": {
+          "parent": "copper_ingot_fragment",
+          "local_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "floor point of the prop (origin)"
+        },
+        "grip": {
+          "parent": "copper_ingot_fragment",
+          "local_translation": [
+            0.0,
+            0.013,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "salt/copper: hand-hold centre; gift: top of the knot (carried hanging from the right fingers). Gift root = gift_hold * inverse(grip)"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "be58e8893083493b1ca7d55865ab8bab5c6c60fa9405f4fdd1c1b20cbdb55823"
+    },
+    {
+      "file": "models/gift_bundle.glb",
+      "role": "cloth-wrapped gift parcel (undyed wool cloth) with the corners gathered into a knot on top, ~0.20 x 0.10 x 0.12 m; contents unspecified (R/F)",
+      "triangles": 136,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "VISIT_kit"
+      ],
+      "textures": [
+        {
+          "name": "visit_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.1949,
+        "height": 0.143,
+        "depth": 0.1171,
+        "min": [
+          -0.0964,
+          0.0,
+          -0.0595
+        ],
+        "max": [
+          0.0986,
+          0.143,
+          0.0576
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "base_center": {
+          "parent": "gift_bundle",
+          "local_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "floor point of the prop (origin)"
+        },
+        "grip": {
+          "parent": "gift_bundle",
+          "local_translation": [
+            0.0,
+            0.139,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "salt/copper: hand-hold centre; gift: top of the knot (carried hanging from the right fingers). Gift root = gift_hold * inverse(grip)"
+        },
+        "hold_center": {
+          "parent": "gift_bundle",
+          "local_translation": [
+            0.0,
+            0.0525,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "gift body centre (two-hand presentation reference)"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "bd5f9cb74ae67115eefd6c3d4825c97f885902659014e9441662cb65e6298da2"
+    },
+    {
+      "file": "models/pack_bundle.glb",
+      "role": "back-carried load: simple wooden frame (two uprights, middle bar on the back, top bar behind, foot board) carrying a hide-wrapped sack lashed with cord and a rolled hide on top; two leather shoulder straps fitted to the PERSON r002 bind-pose body and tied to the belt in front (R). base_center = underside of the foot board (stands on the board when set down); back_anchor = attachment point (attach to person_visit pack_hold)",
+      "triangles": 280,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "VISIT_kit"
+      ],
+      "textures": [
+        {
+          "name": "visit_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.41,
+        "height": 0.5585,
+        "depth": 0.5235,
+        "min": [
+          -0.205,
+          0.0,
+          -0.1297
+        ],
+        "max": [
+          0.205,
+          0.5585,
+          0.3938
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "back_anchor": {
+          "parent": "pack_bundle",
+          "local_translation": [
+            0.0,
+            0.245,
+            0.15425
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "pack attachment point on the middle cross bar (front face). Pack root = pack_hold * inverse(back_anchor)"
+        },
+        "base_center": {
+          "parent": "pack_bundle",
+          "local_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "floor point of the prop (origin)"
+        },
+        "strap_grip_L": {
+          "parent": "pack_bundle",
+          "local_translation": [
+            0.116,
+            0.26,
+            0.39207
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "outer face of the left strap where pack_walk's left hand rests (bind-pose fit, informative)"
+        },
+        "strap_grip_R": {
+          "parent": "pack_bundle",
+          "local_translation": [
+            -0.116,
+            0.26,
+            0.39141
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "outer face of the right strap where pack_walk's right hand rests (bind-pose fit, informative)"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "51d33c05af47328432fcb06a7e2066e26d2c17c2593ed820f7681fe0a3a6f1f7"
+    },
+    {
+      "file": "models/person_visit.glb",
+      "role": "PERSON-001 r002 body/rig/skin/palette unchanged + in-place clips pack_walk (1 s loop, 0.9 m/s), greet (2 s), present_gift (2 s) + static pack_hold (bone spine) and animated gift_hold (bone hand.R)",
+      "triangles": 2052,
+      "triangle_budget": null,
+      "budget_ok": null,
+      "materials": 2,
+      "material_names": [
+        "body",
+        "garment"
+      ],
+      "textures": [
+        {
+          "name": "person_palette",
+          "width": 256,
+          "height": 256,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.6045,
+        "height": 1.7,
+        "depth": 0.4,
+        "min": [
+          -0.3023,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.3023,
+          1.7,
+          0.2
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "carry_anchor": {
+          "parent": "hand.R",
+          "local_translation": [
+            0.2235,
+            -0.15274,
+            -0.06773
+          ],
+          "local_rotation_xyzw": [
+            0.04663,
+            0.08431,
+            -0.05528,
+            0.99381
+          ],
+          "note": "unchanged PERSON-001 r002 node under hand.R (not used by these clips)"
+        },
+        "gift_hold": {
+          "parent": "hand.R",
+          "local_translation": [
+            0.02271,
+            0.13508,
+            -0.004
+          ],
+          "local_rotation_xyzw": [
+            -0.70266,
+            -0.08111,
+            -0.65432,
+            0.26749
+          ],
+          "note": "NEW, child of bone hand.R, ANIMATED in every clip (translation+rotation keys). Attach gift_bundle so that its grip coincides with this node; show the gift during present_gift (and while standing idle). In pack_walk/greet the node keeps the hanging-carry offset rigidly on the hand (not checked for contact there: hide the gift in those clips)",
+          "local_trs_note": "node rest TRS = its pack_walk t=0 value (hanging carry); animated per frame in every clip"
+        },
+        "pack_hold": {
+          "parent": "spine",
+          "local_translation": [
+            0.0,
+            0.2,
+            -0.121
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "NEW, static child of bone `spine` at the bind-pose back (identity rotation). Attach pack_bundle so that its back_anchor coincides with this node; valid in every clip"
+        }
+      },
+      "animations": [
+        {
+          "name": "greet",
+          "duration_s": 2.0,
+          "keys_per_channel": [
+            61
+          ],
+          "fps": 30,
+          "intended_loop": "one-shot (LOOP_NONE): r002 idle t=0 -> open right hand raised, left hand to the strap, slight bow + nod -> r002 idle t=0",
+          "godot_imported_loop_mode": "LOOP_NONE",
+          "first_vs_last_key_max_rotation_deg": 0.0,
+          "loop_wrap_step_deg": 1.2111,
+          "max_per_key_rotation_step_deg": 14.5445,
+          "max_per_key_rotation_step_deg_bones_only": 14.5445,
+          "loop_wrap_step_deg_bones_only": 1.2111,
+          "root_node_animated": false,
+          "in_place": true,
+          "nodes_with_changing_translation": {
+            "pelvis": 0.0045
+          },
+          "pelvis_local_translation_range": [
+            [
+              0.0,
+              0.8822,
+              -0.0045
+            ],
+            [
+              0.0,
+              0.884,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "pack_walk",
+          "duration_s": 1.0,
+          "keys_per_channel": [
+            31
+          ],
+          "fps": 30,
+          "intended_loop": "loop (LOOP_LINEAR), move the character at 0.9 m/s; seam is a walking phase (like r002 walk/carry_walk)",
+          "godot_imported_loop_mode": "LOOP_LINEAR",
+          "first_vs_last_key_max_rotation_deg": 0.0,
+          "loop_wrap_step_deg": 7.1066,
+          "max_per_key_rotation_step_deg": 8.6328,
+          "max_per_key_rotation_step_deg_bones_only": 8.6328,
+          "loop_wrap_step_deg_bones_only": 7.1066,
+          "root_node_animated": false,
+          "in_place": true,
+          "nodes_with_changing_translation": {
+            "pelvis": 0.01628
+          },
+          "pelvis_local_translation_range": [
+            [
+              -0.0139,
+              0.8512,
+              0.0
+            ],
+            [
+              0.0139,
+              0.869,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "present_gift",
+          "duration_s": 2.0,
+          "keys_per_channel": [
+            61
+          ],
+          "fps": 30,
+          "intended_loop": "one-shot (LOOP_NONE): r002 idle t=0 with the gift hanging from the right fingers -> lifted into both hands (0.62-1.44 s) -> offered forward at chest height with a bow; handover window 1.00-1.40 s -> back to the hanging carry, r002 idle t=0",
+          "godot_imported_loop_mode": "LOOP_NONE",
+          "first_vs_last_key_max_rotation_deg": 0.0,
+          "loop_wrap_step_deg": 1.8504,
+          "max_per_key_rotation_step_deg": 11.1577,
+          "max_per_key_rotation_step_deg_bones_only": 10.8453,
+          "loop_wrap_step_deg_bones_only": 1.5824,
+          "root_node_animated": false,
+          "in_place": true,
+          "nodes_with_changing_translation": {
+            "pelvis": 0.01,
+            "gift_hold": 0.13802
+          },
+          "pelvis_local_translation_range": [
+            [
+              0.0,
+              0.88,
+              -0.01
+            ],
+            [
+              0.0,
+              0.884,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "366d9f07362cfefbed88e05846cb1cfdbd4d6fc4ab868ce97e68b02c8e75681b",
+      "export_bounds_note": "bind-pose skinned geometry (identical to PERSON r002); animated poses and held props differ",
+      "present_gift_handover_window_s": [
+        1.0,
+        1.4
+      ],
+      "fixture_identity_vs_PERSON_r002": {
+        "vertex_streams_and_indices_byte_identical": true,
+        "inverse_bind_matrices_byte_identical": true,
+        "joint_names_and_parents_equal": true,
+        "joint_rest_trs_max_abs_diff": 0.0,
+        "palette_image_byte_identical": true,
+        "materials_identical": true,
+        "carry_anchor_unchanged": true,
+        "greet_first_vs_r002_idle_t0_deg": 0.0,
+        "greet_last_vs_r002_idle_t0_deg": 0.0,
+        "present_gift_first_vs_r002_idle_t0_deg": 0.0,
+        "present_gift_last_vs_r002_idle_t0_deg": 0.0,
+        "pack_walk_t0_legs_vs_r002_carry_walk_t0_deg": 4.51231,
+        "pack_walk_note": "pack_walk legs use the r002 gait functions at the r002 carry_walk cycle (0.9 m per 1 s); pelvis/trunk lean and the strap-holding arms differ from carry_walk by design",
+        "note": "PERSON r002 palette texture/materials are inherited; they are not part of the kit's own material/atlas budget"
+      }
+    },
+    {
+      "file": "models/salt_cake.glb",
+      "role": "moulded salt cake ~0.15 x 0.10 x 0.07 m, slightly tapered oval loaf, greyish white with dirtier base (R form; salt import at Březnice is R/assumed)",
+      "triangles": 120,
+      "triangle_budget": 300,
+      "budget_ok": true,
+      "materials": 1,
+      "material_names": [
+        "VISIT_kit"
+      ],
+      "textures": [
+        {
+          "name": "visit_atlas",
+          "width": 512,
+          "height": 512,
+          "format": "image/png",
+          "embedded": true
+        }
+      ],
+      "visible_meshes": 1,
+      "export_bounds_m": {
+        "width": 0.1451,
+        "height": 0.07,
+        "depth": 0.099,
+        "min": [
+          -0.0721,
+          0.0,
+          -0.0489
+        ],
+        "max": [
+          0.073,
+          0.07,
+          0.0501
+        ]
+      },
+      "root_transform_identity": true,
+      "anchors": {
+        "base_center": {
+          "parent": "salt_cake",
+          "local_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "floor point of the prop (origin)"
+        },
+        "grip": {
+          "parent": "salt_cake",
+          "local_translation": [
+            0.0,
+            0.034,
+            0.0
+          ],
+          "local_rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "note": "salt/copper: hand-hold centre; gift: top of the knot (carried hanging from the right fingers). Gift root = gift_hold * inverse(grip)"
+        }
+      },
+      "animations": [],
+      "double_sided_exceptions": [],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "gltf_extensions": [],
+      "sha256": "d339c24c3862d03a9446ab788e373f9fd8500da0bb1f7f9653f6dfad940e0dd2"
+    }
+  ],
+  "kit_unique_materials": 2,
+  "kit_unique_material_names": [
+    "VISIT_kit",
+    "VISIT_metal"
+  ],
+  "kit_unique_textures": [
+    {
+      "name": "visit_atlas",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "kit_budget_note": "Own kit: 1 shared 512x512 atlas (visit_atlas) used by 2 materials: VISIT_kit (rough 0.9, non-metal; pack, salt, gift) and VISIT_metal (rough 0.55, metallic 0.45; copper fragment only). Brief budget <= 300 triangles per prop GLB. person_visit adds only the inherited, unchanged PERSON r002 materials body + garment and their 256x256 palette.",
+  "states": {
+    "note": "no mutually exclusive states in this kit",
+    "visitor_set_triangles": {
+      "person_visit + pack_bundle + gift_bundle": 2468
+    },
+    "all_models_once_triangles": 2646
+  },
+  "demo_scene": {
+    "file": "previews/godot_village_ortho16_grid.png (+ ortho25, close_ortho6_door, door_eyelevel_persp, close_ortho2_lineup); animation previews/visit_walkin_greet_present.mp4/.gif",
+    "content": "HOUSE entry: visitor (person_visit + pack_bundle + gift_bundle, present_gift), host villager (person_visit without props, greet), walker (person_visit + pack_bundle, pack_walk), salt_cake + copper_ingot_fragment by the door, every prop GLB once in a line-up; fixtures: PERSON r002 idle, HOUSE, POT, VEG-001 oak_autumn, KILN-001 hearth_open_top + fire_lit, POTTERY-003 bowl_with_food",
+    "instantiated_returned_triangles": 7624,
+    "instantiated_triangles_note": "sum of measured per-GLB triangles over the returned-model instances in the village scene (fixtures and the isolated contact rig excluded)"
+  },
+  "contact_summary": {
+    "pack_walk": {
+      "pack_frame_bundle_vs_body_min_signed_m": 0.0152,
+      "pack_strap_vs_body_min_signed_m": 0.0032,
+      "body_excl_hands_vs_pack_min_signed_m": 0.0058,
+      "dense_pack_surface_vs_body_excl_hands_min_signed_m": 0.0023,
+      "dense_body_excl_hands_surface_vs_pack_min_signed_m": 0.003,
+      "left_hand_vs_pack_min_signed_m": 0.0025,
+      "right_hand_vs_pack_min_signed_m": 0.0025,
+      "body_min_y_min_m": -0.0003,
+      "triangle_intersections_outside_allowed_hand_contacts": [],
+      "no_penetration_outside_grips": true
+    },
+    "greet": {
+      "pack_frame_bundle_vs_body_min_signed_m": 0.0149,
+      "pack_strap_vs_body_min_signed_m": 0.0032,
+      "body_excl_hands_vs_pack_min_signed_m": 0.007,
+      "dense_pack_surface_vs_body_excl_hands_min_signed_m": 0.0017,
+      "dense_body_excl_hands_surface_vs_pack_min_signed_m": 0.0027,
+      "left_hand_vs_pack_min_signed_m": 0.0025,
+      "right_hand_vs_pack_min_signed_m": 0.142,
+      "body_min_y_min_m": 0.0,
+      "triangle_intersections_outside_allowed_hand_contacts": [],
+      "no_penetration_outside_grips": true
+    },
+    "present_gift": {
+      "pack_frame_bundle_vs_body_min_signed_m": 0.0149,
+      "pack_strap_vs_body_min_signed_m": 0.0056,
+      "body_excl_hands_vs_pack_min_signed_m": 0.0064,
+      "dense_pack_surface_vs_body_excl_hands_min_signed_m": 0.0017,
+      "dense_body_excl_hands_surface_vs_pack_min_signed_m": 0.0027,
+      "left_hand_vs_pack_min_signed_m": 0.1009,
+      "right_hand_vs_pack_min_signed_m": 0.098,
+      "body_min_y_min_m": 0.0,
+      "gift_vs_body_excl_hands_knot_min_signed_m": 0.0058,
+      "dense_gift_surface_vs_body_excl_hands_min_signed_m": 0.0056,
+      "dense_body_excl_hands_surface_vs_gift_min_signed_m": 0.0116,
+      "right_hand_vs_gift_min_signed_m": -0.0162,
+      "left_hand_vs_gift_min_signed_m": 0.0022,
+      "both_hands_window_0.62_1.44s": {
+        "left_hand_vs_gift_min_signed_range_m": [
+          0.0022,
+          0.0023
+        ],
+        "right_hand_vs_gift_min_signed_range_m": [
+          0.0034,
+          0.0034
+        ],
+        "note": "palm-to-gift nearest distance while both hands hold it; ~0 = touching, negative = hand surface sunk into the cloth"
+      },
+      "triangle_intersections_outside_allowed_hand_contacts": [],
+      "no_penetration_outside_grips": true
+    }
+  },
+  "godot_import_settings": {
+    "person_visit.glb": "_subresources: animations pack_walk settings/loop_mode=1 (LOOP_LINEAR), greet/present_gift settings/loop_mode=0 (LOOP_NONE); nodes PATH:AnimationPlayer optimizer/enabled=false (see checks/godot_person_visit.glb.import.txt)",
+    "props": "Godot defaults"
+  },
+  "reference_ids": [
+    "S-KM20 Kmošek et al. 2020 (abstract only, via content/research/economy/crafts-exchange.md §2.6): Staré Hodějovice hoard copper ingots mainly from Alpine ores, transported as flat/plano-convex ingots and refined/alloyed in South Bohemia (E, regional)",
+    "S-KR24 Chvojka et al. 2024 Krtely hoard pp. 234-239 (via crafts-exchange.md §2.6): one whole cake ingot + 11 copper ingot fragments; whole cake ingots rare, mostly fragments (E, regional)",
+    "S-RK19 Reschreiter & Kowarik 2019 p. 99 and S-KR24 pp. 238-240 (via crafts-exchange.md §2.7): Bronze Age salt mining at Hallstatt; Hallstatt-type picks in South Bohemian hoards (E, regional link)",
+    "S-SA22 Šálková et al. 2022 p. 3 (via crafts-exchange.md §2.7): Alps-Central Bohemia route past Březnice with copper and salt imports is an inherited assumption",
+    "crafts-exchange.md §2.8 (no money, prices or standard units; exchange mechanism R), §F9 exchange visit (visitor with a bundle, gifts, salt), S-BA26 p. 39 (off-peak season travel, R)"
+  ],
+  "fixture_hashes": {
+    "returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_001.blend": "b2138f9094984ac041984d50f4694a1bc296a3f81847eb5d06f8d5cb492e7963",
+    "returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/gen_person.py": "61b95fd808f6ed48f1beab43299ac00b6d71985a3bb9bf1496cabef5a1d32928",
+    "returns/bronze-bohemia-opus-v2/PERSON-001/r002/source/person_palette.png": "9f2b4fc161398577c6912e2f282bac259df02745cba90f0fd156350c6c4c22fe",
+    "handoffs/bronze-bohemia-opus-v2/fixtures/POT-001/model.glb": "9ea20160b718577e8091c6e91134b32bbd9c6e2379285f50371b756fe35120a0",
+    "handoffs/bronze-bohemia-opus-v2/fixtures/HOUSE-001/model.glb": "14be154b4c679230e9f8c997b8a249d04aad6646846425f4a08a44e795ccc88a",
+    "returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_autumn.glb": "f51ad37a5d79c9ceee2c8a52db4e17cae4d9b090936e6510bec03a49d3bb1822",
+    "returns/bronze-bohemia-v3/POTTERY-003/r001/models/bowl_with_food.glb": "fa997bd95dd5fa7ca8fac5b9a3aaa3285f1210107d4ecb02cd617296690853d1",
+    "returns/bronze-bohemia-v3/KILN-001/r001/models/hearth_open_top.glb": "c13b6fe99d3921707dc4856dbad489f5118e84c7ace8690d7911324455467420",
+    "returns/bronze-bohemia-v3/KILN-001/r001/models/fire_lit.glb": "b84b389c7d9892fceeb69e89aeb3f1da228a062d42df79fb46e65a36053058bc",
+    "briefs/economy-batch7/VISIT-001.md": "4faf1f5e625f3363d6614b113ff5ecfdc3178ade4c14534d923cf6db5c4c961c",
+    "briefs/economy-batch7/README.md": "b5b1ae5d1cda1fb651887355a54635b7dd46007a4e73df7fdf7ab0c6eb2e7ccb",
+    "handoffs/bronze-bohemia-opus-v2/COMMON.md": "8e22c54cbacf2f03ea29e78f1e88d5c99ebe42d0a8336be34c7bf7c1ae0560b2",
+    "handoffs/bronze-bohemia-opus-v2/RETURN.md": "5a54eec9cd6be17861abc30d78970b36e35f08c2bafe615d3ed02a40f8165876",
+    "handoffs/bronze-bohemia-opus-v2/templates/kit-asset.json": "2e49186cb1bd1f135da6a6e94867d8e7d223ff37df3acb3f50becfc0c982211c"
+  },
+  "parts_and_uncertainties": [
+    "E (regional, not local): Alpine copper reached South Bohemia as flat/plano-convex ingots and ingot fragments (S-KM20 abstract; S-KR24). No Březnice ingot or casting evidence in the inspected sources.",
+    "E (regional link): Hallstatt Bronze Age salt mining and Hallstatt-type picks in South Bohemian hoards (S-RK19; S-KR24). Salt at Březnice itself is R (assumed import, no briquetage found); the moulded cake form is R (Hallstatt Bronze Age salt was mined as rock salt; the cake/loaf form is a game-readable simplification).",
+    "Assumption: the route past Březnice (S-SA22 p. 3) is inherited, not demonstrated.",
+    "R: ingot fragment size (~0.12 m), sector shape, thickness profile and patina colours; salt cake size/shape/colour.",
+    "R: pack frame construction, sizes, sack/hide/cord materials, shoulder straps tied to the belt, rolled hide; gift parcel cloth (undyed wool: flax is not in the Březnice crop list) and knot.",
+    "R: walking posture with a back load (forward lean, hands on the straps), greeting gesture (raised open right hand, slight bow and nod), presentation gesture (two hands, bow), handover timing.",
+    "F: who visits whom, where, when, and what is exchanged (demo placement; exchange forms R/F, no coins/markets/prices)."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [
+    {
+      "resource": "PERSON-001 r002 (accepted return): person_001.blend, gen_person.py, person_palette.png, model.glb",
+      "use": "body/rig/skin/palette copied unchanged; pose solver executed unchanged; bind-pose body mesh used read-only to fit the pack straps",
+      "licence": "private project material, no public sublicence"
+    },
+    {
+      "resource": "HOUSE-001, POT-001 fixtures; VEG-001 r001 oak_autumn; KILN-001 r001 hearth_open_top, fire_lit; POTTERY-003 r001 bowl_with_food",
+      "use": "preview context only (not shipped in models/)",
+      "licence": "private project material"
+    },
+    {
+      "resource": "SPIN-001 r001 / GATHER-001 r001 source (same project)",
+      "use": "pipeline scripts adapted (inspect/reimport/reopen/contact/Godot/compose/asset writer), trunk/arm blend helpers",
+      "licence": "private project material"
+    }
+  ],
+  "deviations": [
+    "greet and present_gift are one-shot clips that start and end exactly on the r002 idle t=0 pose (no separate enter/exit clips needed); pack_walk loops on a walking phase like r002 walk/carry_walk (game crossfades from/to idle; the demo uses 0.3 s / 0.15 s crossfades).",
+    "present_gift has the object in both hands from 0.62 s to 1.44 s (left hand joining from 0.26 s, releasing until 1.90 s); at t=0 and t=2 s (r002 idle pose) the gift hangs from the right fingers by its knot. The game may detach the gift to the host inside the handover window 1.00-1.40 s; if it does not, the gift returns to the hanging carry.",
+    "gift_hold is an animated node (translation + rotation keys in every clip), like SPIN-001's spindle_hold; pack_hold is static on bone `spine` as the brief asks.",
+    "Pack straps are rigid geometry fitted 18 mm off the bind-pose body (plus chord-sag allowance over the shoulder); they do not deform with the clavicles, so they float slightly above the shoulder in close-ups and hang in the air when the pack is set down.",
+    "Extra anchors strap_grip_L/R (pack), hold_center (gift) and grip (salt, copper) beyond the required back_anchor.",
+    "Inspection uses this job's own tools (source/inspect_glb.py etc.), not tools/inspect_asset.py, which does not know batch-7 IDs (not edited)."
+  ]
+}

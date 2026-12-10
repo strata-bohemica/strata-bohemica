@@ -509,3 +509,11 @@ Every craft carries a card with an evidence class (E evidence at Březnice, R re
 The day rhythm and the layout of the work place are F. No house plan survives at Březnice; the layout is reconstruction.
 
 Licence: code MIT (`../LICENSE`), models, textures and animations CC BY 4.0 (`../LICENSE-ASSETS.md`).
+
+### Landscape and workshop assemblies
+
+The Twin Crowns assemblies in `data/landscape/assemblies.json` place 32 kits. Each record specifies a valley position in metres, rotation about the vertical axis and the epochs in which it appears. An empty epoch list means a persistent landscape feature. The close components retain their proof-scene offsets. The distant representation, where present, replaces them at 75 m. Three stations use the installed household prop as the origin so the arrangement follows the actual quern, threshing floor or oven. All exact siting is illustrative.
+
+The 32 kits and their supporting props are additional to the household budget. Across the 15 epochs their maximum unique source GLB payload for a single epoch is 21.39 decimal MB, including both distances. The largest all-distant composition has 33,470 triangles, including workshop kits that have only one representation. All-close figures are an upper bound because a spectator normally sees a mixture of levels. GPU frame time requires a rendered trial.
+
+The help menu's collection picker opens ten accessioned objects individually. The same selection is available from every epoch, so collection comparators retain their own dating and findspot. Captions describe uncertain geometry and unknown scale; change language in the museum to read either label.

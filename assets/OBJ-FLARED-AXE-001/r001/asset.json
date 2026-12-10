@@ -1,0 +1,58 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-FLARED-AXE-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "length": 0.093,
+    "width": 0.034
+  },
+  "models": [
+    {
+      "file": "models/flared-axe.glb",
+      "triangles": 44636,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.09299999475479126,
+        "height": 0.009167719632387161,
+        "depth": 0.03399999998509884
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 1072572
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "A 20767",
+    "https://www.esbirky.cz/predmet/bronzova-sekerka-74866516"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "Low marginal relief follows the catalogue and photographed face. Thickness, reverse and relief heights are inferred. The distribution of corrosion is an original approximation."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Flared bronze axehead. Cast bronze. Muzeum Komenského v Přerově, A 20767. Přerovsko, Moravia. Bronze Age. Reverse and thickness inferred.",
+    "cs": "Bronzová sekerka. Litý bronz. Muzeum Komenského v Přerově, A 20767. Přerovsko, Morava. Doba bronzová. Tloušťka a rub jsou odvozené."
+  }
+}

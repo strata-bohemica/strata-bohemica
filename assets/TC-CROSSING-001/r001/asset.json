@@ -1,0 +1,182 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-CROSSING-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/abutment_distant.glb",
+      "bytes": 77680,
+      "sha256": "901978c7e14009819932984272dc8579a700ba7b3d7c4c1356c35e15f82a7d4a",
+      "meshes": 1,
+      "triangles": 762,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 5.4157,
+        "depth": 9.54243,
+        "height": 1.239
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 21,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R simplified one-bank assembly. F mirrored placement at the proposed site."
+    },
+    {
+      "file": "models/dry_stone_toe.glb",
+      "bytes": 125692,
+      "sha256": "960917495efbbe955192e9e4b86f532bb4c7db1a24a8ad9f89e7a0cd7bf8565f",
+      "meshes": 1,
+      "triangles": 1168,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 5.29426,
+        "depth": 2.93626,
+        "height": 0.77792
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 32,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R loose coursed stone shoulder under the seat. F courses and extent."
+    },
+    {
+      "file": "models/raised_approach_fill.glb",
+      "bytes": 130100,
+      "sha256": "ffb9a326e96ae83a5d21a67002078b0a0acbccdd25a3757736023f1075fc2fab",
+      "meshes": 1,
+      "triangles": 1282,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 4.94559,
+        "depth": 9.0,
+        "height": 1.239
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 51,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R raised earth causeway with a worn walking crown and grass margins. F grade and length."
+    },
+    {
+      "file": "models/timber_sill_seat.glb",
+      "bytes": 30772,
+      "sha256": "5e03c140ef8d856571210b7bf6aa5515a8d780bc5fce66374971911bcfef1b78",
+      "meshes": 1,
+      "triangles": 384,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.54,
+        "depth": 0.49558,
+        "height": 0.85241
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 23,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E project landmark calls for timber. R hewn bearing and end pins. F positions and size."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, landmark 8, reserves the eastern reach for a later timber crossing. Placement and construction are hypothetical.",
+    "Museum checks/museum_village/test_shared_landscape.gd, epoch-switch ford assertion at X 345, Z −124, and museum/data/landscape/twin_crowns.json supply the measured terrain datum. The proof samples the same grid bilinearly.",
+    "Museum docs/twin-crowns/export_valley.py, ford_bed, and checks/museum_village/test_twin_crowns_walk.gd supply the local water profile. museum/data/villages/breznice.json supplies the 4 m brook width."
+  ],
+  "fixture_hashes": {
+    "art/returns/neolithic-batch1/NEO-LANDSCAPE-001/r001/models/brook_ford_4m.glb": "06b33812665725d8b5d4263c21be82202a6aa5e7f9c61df3a9d3fdc9d85f95e5",
+    "art/returns/eneolithic-batch1/ENE-PALISADE-001/r001/models/ditch_causeway.glb": "59ef4270c0cf1a1a70d508621d9d5b3014ba5547bc9c23552ea2aae8878bc4ef",
+    "art/returns/latene-batch1/LT-ENCLOSURE-001/r001/models/bank_ditch_entrance.glb": "fe93dd43045a5ef34ab6380f6ec5acbe2b7df71d71ab4a386a814149915f3da0",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E project landmark calls for timber. R hewn bearing and end pins. F positions and size.",
+    "R loose coursed stone shoulder under the seat. F courses and extent.",
+    "R raised earth causeway with a worn walking crown and grass margins. F grade and length.",
+    "R simplified one-bank assembly. F mirrored placement at the proposed site."
+  ],
+  "deviations": [
+    "Future crossing option only. Structural capacity, pathfinding, museum terrain dressing and installed flyover performance await integration."
+  ]
+}

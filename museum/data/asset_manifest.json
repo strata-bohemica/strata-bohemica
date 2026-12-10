@@ -258,7 +258,11 @@
     },
     {
       "id": "neolithic-batch2/NEO-POLISH-001",
-      "models": ["person_polishing", "adze_blank_partground", "sandstone_rubber"]
+      "models": [
+        "person_polishing",
+        "adze_blank_partground",
+        "sandstone_rubber"
+      ]
     },
     {
       "id": "eneolithic-batch2/ENE-HERD-001",
@@ -732,6 +736,80 @@
       "id": "late-medieval-batch1/LMED-RUIN-001",
       "models": [
         "ruin_farmhouse_platform"
+      ]
+    },
+    "twin-crowns-long/TC-BACKWATER-001",
+    "twin-crowns-long/TC-BOOTHSLOPE-001",
+    "twin-crowns-long/TC-CROSSING-001",
+    "twin-crowns-long/TC-EBASTORE-001",
+    "twin-crowns-long/TC-EBAYARD-001",
+    "twin-crowns-long/TC-ENEADZE-001",
+    "twin-crowns-long/TC-FENFIBRE-001",
+    "twin-crowns-long/TC-HALTEXT-001",
+    "twin-crowns-long/TC-HILLGATE-001",
+    "twin-crowns-long/TC-LBAGRAN-001",
+    "twin-crowns-long/TC-LOGJAM-001",
+    "twin-crowns-long/TC-LTQUERN-001",
+    "twin-crowns-long/TC-MBACLAY-001",
+    "twin-crowns-long/TC-MEDCOOPER-001",
+    "twin-crowns-long/TC-MIGTRAVEL-001",
+    "twin-crowns-long/TC-MILLBANK-001",
+    "twin-crowns-long/TC-NEOPOT-001",
+    "twin-crowns-long/TC-PONDMARGIN-001",
+    "twin-crowns-long/TC-RAVINE-001",
+    "twin-crowns-long/TC-RESERVOIR-001",
+    "twin-crowns-long/TC-RILL-001",
+    "twin-crowns-long/TC-ROMTRADE-001",
+    "twin-crowns-long/TC-ROUTE-001",
+    "twin-crowns-long/TC-RUINFARM-001",
+    "twin-crowns-long/TC-SEEP-001",
+    "twin-crowns-long/TC-SHELF-001",
+    "twin-crowns-long/TC-SLAVOVEN-001",
+    "twin-crowns-long/TC-SPUR-001",
+    "twin-crowns-long/TC-STATEHOUSE-001",
+    "twin-crowns-long/TC-WETWOOD-001",
+    "twin-crowns-long/TC-WINDTHROW-001",
+    "twin-crowns-long/TC-WOODGAP-001",
+    "documented-artefacts/OBJ-ADZE-001",
+    "documented-artefacts/OBJ-AWL-001",
+    "documented-artefacts/OBJ-FLARED-AXE-001",
+    "documented-artefacts/OBJ-HONE-001",
+    "documented-artefacts/OBJ-MARKED-AXE-001",
+    "documented-artefacts/OBJ-NEEDLE-001",
+    "documented-artefacts/OBJ-RIBBED-AXE-001",
+    "documented-artefacts/OBJ-SHEARS-001",
+    "documented-artefacts/OBJ-SICKLE-001",
+    "documented-artefacts/OBJ-WHORL-001",
+    {
+      "id": "eba-batch1/EBA-POTTERY-001",
+      "models": [
+        "bowl_trim",
+        "storage_jar"
+      ]
+    },
+    {
+      "id": "migration-period-batch1/MIG-POTTERY-001",
+      "models": [
+        "beaker",
+        "bowl_conical_inturned"
+      ]
+    },
+    {
+      "id": "economy-batch7/VISIT-001",
+      "models": [
+        "pack_bundle"
+      ]
+    },
+    {
+      "id": "early-state-batch1/STATE-POTTERY-001",
+      "models": [
+        "jar_graphite_club"
+      ]
+    },
+    {
+      "id": "latene-batch1/LT-QUERN-001",
+      "models": [
+        "quern_rotary"
       ]
     }
   ]

@@ -27,12 +27,24 @@ func _visit() -> void:
 	check(ids.size() == 15, "expected 15 selectable epochs")
 	ids.erase(initial)
 	ids.append(initial)
+	var seen_kits := {}
 	for language in ["en", "cs"]:
 		if app.lang != language:
 			app.toggle_language()
 		var size := Vector2i(1280,720) if language == "en" else Vector2i(390,844)
 		root.size = size
 		app.apply_layout(size)
+		for index in app.observer.collection.size():
+			app.open_help()
+			app.observer.collection_menu.get_popup().id_pressed.emit(index)
+			var record: Dictionary = app.observer.collection[index]
+			check(app.object_viewer.visible and app.object_stage.model != null, "unavailable object " + str(record.model))
+			check(app.object_stage.model_ref == record.model, "wrong object")
+			check(app.object_viewer.current.caption == record.caption[language], "missing collection label")
+			app.detail_go("side")
+			check(app.detail_state.view == "side", "collection side view unavailable")
+			app.close_detail()
+		check(app.observer.collection.size() == 10, "missing collection records")
 		for id in ids:
 			app.epoch_dock.toggle.pressed.emit()
 			check(app.epoch_dock.is_open(), "selector did not open: " + str(id))
@@ -49,6 +61,17 @@ func _visit() -> void:
 			check(app.epoch_id == id and app.world.village.landscape == "twin_crowns", "wrong destination " + str(id))
 			check(app.village.house_roots.size() == app.period.homesteads.size(), "incomplete settlement " + str(id))
 			check(app.village.terrain_view._shared_ground.surface != null, "missing valley " + str(id))
+			for group in app.village.assemblies.groups:
+				var kit_name := str(group.anchor.name)
+				if seen_kits.has(kit_name):
+					continue
+				seen_kits[kit_name] = true
+				app.village.assemblies.update_camera(group.anchor.global_position)
+				check(group.active == "near", "missing close placement " + kit_name)
+				check(group.levels.near.get_child_count() == group.record.near.size(), "incomplete close placement " + kit_name)
+				if not group.record.far.is_empty():
+					app.village.assemblies.update_camera(group.anchor.global_position + Vector3(200,0,0))
+					check(group.active == "far" and not group.levels.near.visible, "overlapping distance meshes " + kit_name)
 			var house: Dictionary = app.world.village.houses[0]
 			app.select(int(house.id))
 			app._refresh(0)
@@ -56,6 +79,7 @@ func _visit() -> void:
 			app.select(0)
 			app._refresh(0)
 		print("Visited %d exported epochs in %s at %s" % [ids.size(), language, size])
+	check(seen_kits.size() == 32, "not all landscape and workshop kits appeared")
 	app.queue_free()
 	await process_frame
 	quit(1 if failed else 0)

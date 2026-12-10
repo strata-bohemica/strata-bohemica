@@ -1,0 +1,58 @@
+{
+  "spec_version": "2.0",
+  "example_only": false,
+  "asset_id": "OBJ-WHORL-001",
+  "revision": "r001",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6",
+  "status": "draft",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "scale_basis": "catalogued dimensions",
+  "historical_status": "provisional_reconstruction",
+  "physical_dimensions_m": {
+    "diameter": 0.037,
+    "height": 0.022
+  },
+  "models": [
+    {
+      "file": "models/whorl.glb",
+      "triangles": 43776,
+      "materials": 1,
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.03700000047683716,
+        "height": 0.02199999988079071,
+        "depth": 0.03698296099901199
+      },
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "bytes": 1051848
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "A448",
+    "https://www.esbirky.cz/predmet/preslen-49498548"
+  ],
+  "fixture_hashes": {},
+  "parts_and_uncertainties": [
+    "The two grooves follow the shoulder at different heights. The underside, bore exit, flat base and full circumference are inferred. Collection writing is omitted because the inscription is only partly legible."
+  ],
+  "own_work_license": "CC BY 4.0",
+  "incorporated_resources": [],
+  "deviations": [
+    "Reference-aligned object plates replace village context."
+  ],
+  "labels": {
+    "en": "Grooved spindle whorl. Stone. Muzeum Říčany, A448. Říčany. Neolithic. Underside inferred.",
+    "cs": "Kamenný přeslen. Kámen. Muzeum Říčany, A448. Říčany. Neolit. Spodní plocha a průběh otvoru jsou odvozené."
+  }
+}

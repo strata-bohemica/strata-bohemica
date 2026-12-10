@@ -1,0 +1,179 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-RESERVOIR-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/curving_bank_crest.glb",
+      "bytes": 1319092,
+      "sha256": "04753b0e7be0b5b8af97cda5c243ef88e52da9d61b0fb35ca0119a90dfc50ec3",
+      "meshes": 1,
+      "triangles": 13038,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 30.0,
+        "depth": 9.34623,
+        "height": 2.54946
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 586,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E project landscape calls for an earth bank. R convex turf crown, steeper wet face, broad valley toe. F 30 m reach and all elevations."
+    },
+    {
+      "file": "models/grassed_overflow_sill.glb",
+      "bytes": 275300,
+      "sha256": "d3564e0f15213dc08e474fc2f96bedf063cd88c5f781656216cf9185da42655d",
+      "meshes": 1,
+      "triangles": 2592,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.89112,
+        "depth": 3.38549,
+        "height": 1.25567
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 45,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R turf sill across a lowered length of crest. F chosen overflow elevation, width and cover."
+    },
+    {
+      "file": "models/puddled_core_exposure.glb",
+      "bytes": 127616,
+      "sha256": "b6c8c2c6094e46f85d0aa02b64f386d28657a70f67a5f3cdeae3f7b6af588d8a",
+      "meshes": 1,
+      "triangles": 1174,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 5.3649,
+        "depth": 1.67001,
+        "height": 1.44275
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 6,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R illustrative exposed clay lens and grit on the wet face. F extent and layering. Site-specific construction is unverified."
+    },
+    {
+      "file": "models/reservoir_distant.glb",
+      "bytes": 207880,
+      "sha256": "9012f2c12f6aed9daab5b9bfe0b830ac231916ad7d727fad1bb21c9205f45a43",
+      "meshes": 1,
+      "triangles": 2054,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 30.0,
+        "depth": 9.34274,
+        "height": 2.24
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 25,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R simplified assembled profile. F placement follows the near scene."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, landmarks 9 and 10: a future earth impoundment extends beyond the disc upstream of the bridge; retain provisional water levels.",
+    "Studio content/research/epochs/asset-review/D-medieval-economy-museum.md, MED-MILL-001 row. The dam and pond are a project comparator. The bank profile and clay core have no excavated local section."
+  ],
+  "fixture_hashes": {
+    "art/returns/medieval-batch1/MED-MILL-001/r001/models/mill_pond_dam.glb": "b9ea7d1c30e31122255a7f0013309227dd651949da8bdeb1911c6a117339c604",
+    "art/returns/hillfort-age-batch1/HILL-SETTLE-001/r001/models/pond_acropolis.glb": "189987897e95069797c2896a0ebb8fad74a38c70ab2474b1a57760f86581dfb1",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E project landscape calls for an earth bank. R convex turf crown, steeper wet face, broad valley toe. F 30 m reach and all elevations.",
+    "R illustrative exposed clay lens and grit on the wet face. F extent and layering. Site-specific construction is unverified.",
+    "R turf sill across a lowered length of crest. F chosen overflow elevation, width and cover.",
+    "R simplified assembled profile. F placement follows the near scene."
+  ],
+  "deviations": [
+    "Water balance, spillway capacity, a functioning sluice and fit to the installed terrain remain open."
+  ]
+}

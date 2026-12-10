@@ -1,0 +1,151 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-RUINFARM-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "gpt-6.2-astra (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/collapsed_oven_apron.glb",
+      "bytes": 170788,
+      "sha256": "60a5a3abe96acfb00a95f13f625ff3ed7a0b4d62987ab205c065349d0055830e",
+      "meshes": 1,
+      "triangles": 1590,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.70666,
+        "depth": 2.24979,
+        "height": 0.43496
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 51,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Corner ovens at the Kří comparator and the occupied project oven position. R · An incomplete fired-clay lip, dark hearth bed and fallen fragments at the mouth. F · Material, fracture pattern and stage of abandonment."
+    },
+    {
+      "file": "models/robbed_sill_line.glb",
+      "bytes": 399248,
+      "sha256": "9aab12a65d34600349bcdea081ca75fa5ac1c7ca56408a773ba7aa0527f2b1a5",
+      "meshes": 1,
+      "triangles": 3798,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 6.72413,
+        "depth": 14.88612,
+        "height": 0.40234
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 117,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Regional low stone-footing comparator and the project house footprint. R · Intermittent footing stones and low turf retaining parts of the long wall and two returns. F · Robbing sequence, extent and stone spacing."
+    },
+    {
+      "file": "models/threshold_settlement.glb",
+      "bytes": 110704,
+      "sha256": "320e767c6408cb743441a76aed724812a37b199cba18a4a5326a74dddc167fb7",
+      "meshes": 1,
+      "triangles": 1032,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.03091,
+        "depth": 1.7302,
+        "height": 0.41507
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 27,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · Project doorway on the +X yard wall. R · Low trodden entry with worn stones between two turf shoulders. F · Wear, paving and final arrangement."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio content/research/epochs/plan/late-medieval-plan.md §1, S1 and S6, distinguishes the settlement layout from the present-day platform and cut traces. S6 is marked for verification. art/briefs/late-medieval-batch1/LMED-RUIN-001.md, Evidence and States, cites Horní Lhotka (LMED-S1 pp. 4, 9) and the low stone-footing comparator at Březová Lhota (LMED-S2 report pp. 9, 13). Its salvage sequences and intermediate states are reconstructions.",
+    "Studio content/research/epochs/plan/high-medieval-research-gaps-01a.md §2, Construction and Hearth, records Klír 2008 pp. 167, 183–184: some low stone footings beneath timber, and corner ovens at Kří. The oven material and exact floor construction remain unspecified. The exposed clay and wear in this scene are interpretations.",
+    "Studio art/briefs/medieval-batch1/MED-FARMHOUSE-001.md and the MED-FARMHOUSE-001 and LMED-RUIN-001 r001 asset.json anchors establish the shared house plan. content/research/epochs/asset-review/D-medieval-economy-museum.md, LMED-RUIN-001 row, notes earlier footprint comparisons used unmerged returns. Here the finished fixture and vacant platform are both reopened at the same origin.",
+    "Museum museum/data/villages/late_medieval.json, houses 1–3, describes fictional epilogue platforms on a 500 m disc. museum/data/villages/high_medieval.json and homesteads/high_medieval/hs-02.json provide the occupied three-part house context. No claim is made for a particular museum plot."
+  ],
+  "fixture_hashes": {
+    "art/returns/late-medieval-batch1/LMED-RUIN-001/r001/models/ruin_granary_platform.glb": "54357c15cce9f43db797c7ccb2f7bbe74fc451d744011dc40e15bd3ad968ff03",
+    "art/returns/late-medieval-batch1/LMED-RUIN-001/r001/models/ruin_farmhouse_platform.glb": "9e9824100dcd8c71af5f5a4351cef9cbf400cd0657ad2ca9129b9f95d70d6e23",
+    "art/returns/medieval-batch1/MED-FARMHOUSE-001/r001/models/farmhouse_three_part_roofoff.glb": "5cc24094bca1b981167130fe5d5129333e85c2915e17cffbe0bae9a0d820cf04",
+    "art/returns/medieval-batch1/MED-DESERT-001/r001/models/desert_plot_ruin_mounds.glb": "9ec55860927dc738b180d9a5b633705e19604614b2a0a9621d9e03fe018b6057",
+    "art/returns/late-medieval-batch1/LMED-RUIN-001/r001/models/ruin_debris_set.glb": "dec354767cc67a787301dfeb8218a804c96e71f270db61c8152ea8e4395c7008",
+    "art/returns/neolithic-batch1/NEO-LANDSCAPE-001/r001/models/alder_willow_clump.glb": "34eebeb77fe7c269d9f0f1d837e0431bef825442ea7c83dc19f77c7313403dd2",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · Project doorway on the +X yard wall. R · Low trodden entry with worn stones between two turf shoulders. F · Wear, paving and final arrangement.",
+    "E · Regional low stone-footing comparator and the project house footprint. R · Intermittent footing stones and low turf retaining parts of the long wall and two returns. F · Robbing sequence, extent and stone spacing.",
+    "E · Corner ovens at the Kří comparator and the occupied project oven position. R · An incomplete fired-clay lip, dark hearth bed and fallen fragments at the mouth. F · Material, fracture pattern and stage of abandonment."
+  ],
+  "deviations": [
+    "The relative platform relief is specific to this fixture. A different host platform needs a height refit. Stone robbing, threshold paving, fired clay and elapsed time are illustrative.",
+    "Installed rendering cost, independent historical review and Godot desktop capture remain open."
+  ]
+}

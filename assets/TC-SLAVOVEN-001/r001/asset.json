@@ -1,0 +1,148 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-SLAVOVEN-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/hearth_rake_rest.glb",
+      "bytes": 30900,
+      "sha256": "1c078e2f8bc66632411d7a1810bb909ed759cb6a60e3827dba80b110f1bd1546",
+      "meshes": 1,
+      "triangles": 358,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.23512,
+        "depth": 1.3731,
+        "height": 0.31597
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 6,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · evidence for swept fireboxes. R · wooden paddle shaft in a forked rest; exact tool form and parking arrangement are unverified. F · which side of the mouth."
+    },
+    {
+      "file": "models/raked_ash_fan.glb",
+      "bytes": 589732,
+      "sha256": "39ecac48559c15634fad8faf47bb81ad4b9f3e3da1f4f688abf6f8310f72f890",
+      "meshes": 1,
+      "triangles": 6026,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.5291,
+        "depth": 0.57561,
+        "height": 0.02492
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 166,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · charcoal swept out in front of ovens (SLAV-S1 p. 424). R · fluted grey ash and charcoal mixture, fan depth and sweep marks. F · location and episode."
+    },
+    {
+      "file": "models/repair_clay_stack.glb",
+      "bytes": 143116,
+      "sha256": "760d6f5843e06289f9405973efc7863f3e2ff228e82dc92bbe96339cca7a4d92",
+      "meshes": 1,
+      "triangles": 1322,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 0.45646,
+        "depth": 0.42149,
+        "height": 0.1731
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 14,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "E · clay oven and comparative repair loaves. R · stacked hand-sized portions of unfired clay, flattened tops and loose crumbs. F · amount and place."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio content/research/epochs/plan/early-slavic-plan.md H12 and H14; content/research/slavic/settlement-subsistence.md §3.3, SLAV-S1 pp. 421, 424. These studio readings record secondary clay domes at Roztoky and swept-out charcoal in front of ovens.",
+    "Studio art/briefs/slavic-batch1/SLAV-OVEN-001.md, “Form and size”, notes the SA06 repair-loaf comparator. E covers the secondary clay oven and clearing traces. The clay portion shapes, tools and repair method remain R.",
+    "Museum museum/data/villages/early_slavic.json, terrace house 1, grinding and oven. Placements and the cleaning episode are F. Studio C-latene-to-slavic.md grades SLAV-OVEN A, with house contact to check, and SLAV-WORKSHOP B."
+  ],
+  "fixture_hashes": {
+    "art/returns/slavic-batch1/SLAV-HOUSE-001/r001/models/house_297x288_roofoff.glb": "d010f1d9ab542f4aaee73e0bde2566e6cf29585d6a79e1f310eb98c9f828a012",
+    "art/returns/slavic-batch1/SLAV-OVEN-001/r001/models/oven_clay_bread.glb": "a77adba85775783bdf02aa757308c53f63585242d73a4406f71e78472c67abc1",
+    "art/returns/slavic-batch2/SLAV-WORKSHOP-001/r001/models/hearth_tools.glb": "9be291dd8e48c390c15dfc2393400b4a6be5dd2f7dd0b8a25fae75ca129024ad",
+    "art/returns/slavic-batch2/SLAV-POTTERY-002/r001/models/clay_lump_set.glb": "060edbdbe4f9ddd521f3cf8b1e8a123a1ce167e1122ee216bece24242adee81f",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "E · clay oven and comparative repair loaves. R · stacked hand-sized portions of unfired clay, flattened tops and loose crumbs. F · amount and place.",
+    "E · evidence for swept fireboxes. R · wooden paddle shaft in a forked rest; exact tool form and parking arrangement are unverified. F · which side of the mouth.",
+    "E · charcoal swept out in front of ovens (SLAV-S1 p. 424). R · fluted grey ash and charcoal mixture, fan depth and sweep marks. F · location and episode."
+  ],
+  "deviations": [
+    "The proof isolates one maintenance station. Its exact position within an occupied house and the repair recipe are unverified.",
+    "Godot Compatibility display, installed museum frame cost, independent review and owner visual approval remain open."
+  ]
+}

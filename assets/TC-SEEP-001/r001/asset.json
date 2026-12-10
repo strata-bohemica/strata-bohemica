@@ -1,0 +1,181 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-SEEP-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/mossy_step.glb",
+      "bytes": 396208,
+      "sha256": "c29b46887b1d0ca4adb6c8626980f7d665a7e987a7b8f02e90531373811783cf",
+      "meshes": 1,
+      "triangles": 4044,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 4.03016,
+        "depth": 1.41967,
+        "height": 1.35003
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 162,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · low moss-coated flanking stones and rooted stands of sedge-like leaves. F · extent, season and distribution."
+    },
+    {
+      "file": "models/narrow_outlet.glb",
+      "bytes": 234096,
+      "sha256": "63eeaf4529317ca65a71bc4f1e284086bec24615abc10fe4421c2db4d072f55a",
+      "meshes": 1,
+      "triangles": 2172,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.37101,
+        "depth": 5.85,
+        "height": 0.408
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 54,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · a static, sinuous stain in shallow silt with an ochre shoulder, dark bed and scattered pebbles. F · route and dry-weather state."
+    },
+    {
+      "file": "models/seep_shelf.glb",
+      "bytes": 340644,
+      "sha256": "145be34840923b347c436895bbcfe363be92de03fe00bb67f1e5a6aff885cf24",
+      "meshes": 1,
+      "triangles": 3316,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 5.99987,
+        "depth": 3.352,
+        "height": 1.76618
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 99,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R · overlapping weathered beds interrupt the slope, with darker mineral staining below a notch. F · local spring and geology."
+    },
+    {
+      "file": "models/springhead_distant.glb",
+      "bytes": 194340,
+      "sha256": "2c00ca7b931571330be51a61f0c1c360b1b834fee08db4919e7620f2c041bbf5",
+      "meshes": 1,
+      "triangles": 1892,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 5.99987,
+        "depth": 8.0035,
+        "height": 1.37153
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 32,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R/F · one alternative assembled mesh retaining the beds, main plant fans and continuous outlet. Fine moss, loose grit and individual seed heads are omitted or reduced."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Museum docs/twin-crowns/README.md, landscape identity and scale paragraphs. The hill, woodland fringe and brook are setting references. No documented spring or surveyed plant community is assigned here.",
+    "Studio content/research/epochs/asset-review/C-latene-to-slavic.md, SLAV-STONE-001 row (A, stone-procurement scene); B-bronze-hallstatt.md, VEG-001 row (P, partial museum selection)."
+  ],
+  "fixture_hashes": {
+    "art/returns/slavic-batch1/SLAV-STONE-001/r001/models/stone_outcrop.glb": "2da37d26bf270bea66a4c7a64a13d537d86bbe15bf68c5199c31a3b2e7a79be7",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/grass_wet.glb": "e107739f32f9e1b2bbcb1cea57277f133666d9462e46af73ff5cee64730c992f",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290",
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R · overlapping weathered beds interrupt the slope, with darker mineral staining below a notch. F · local spring and geology.",
+    "R · low moss-coated flanking stones and rooted stands of sedge-like leaves. F · extent, season and distribution.",
+    "R · a static, sinuous stain in shallow silt with an ochre shoulder, dark bed and scattered pebbles. F · route and dry-weather state.",
+    "R/F · one alternative assembled mesh retaining the beds, main plant fans and continuous outlet. Fine moss, loose grit and individual seed heads are omitted or reduced."
+  ],
+  "deviations": [
+    "Local grade and downstream burial require fitting on museum terrain. The dry-weather views establish scale; seasonal water and in-engine spectator placement remain open.",
+    "Godot Compatibility display and independent visual approval remain open."
+  ]
+}

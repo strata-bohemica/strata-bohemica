@@ -1,0 +1,183 @@
+{
+  "example_only": false,
+  "spec_version": "2.0",
+  "asset_id": "TC-LOGJAM-001",
+  "revision": "r001",
+  "status": "draft",
+  "author": "Codex",
+  "actual_agent_model": "GPT-6 (Codex)",
+  "tools": [
+    "Blender 5.2.3",
+    "Godot 4.5.1 stable"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "model_front": "+Z",
+  "origin": "Identity at footprint centre, lowest contact at zero",
+  "historical_status": "provisional_reconstruction",
+  "scale_basis": "project_fit",
+  "physical_dimensions_m": null,
+  "models": [
+    {
+      "file": "models/caught_twigs.glb",
+      "bytes": 151680,
+      "sha256": "bc41ebb12803e28071a7c2a8f16395e5d033d5e44158cec9564d5791f2dab9d3",
+      "meshes": 1,
+      "triangles": 1438,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 3.21279,
+        "depth": 2.35096,
+        "height": 0.62839
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 38,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: crosswise limbs bridge the upstream crotch. F: exact snag and density."
+    },
+    {
+      "file": "models/logjam_distant.glb",
+      "bytes": 89268,
+      "sha256": "0f937150d376d6ce5fcb8d2d41e76604092c1b4d4abab27fc7e1f90329391599",
+      "meshes": 1,
+      "triangles": 846,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.91994,
+        "depth": 5.59461,
+        "height": 1.43406
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 23,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: simplified fork, lodged sticks and compact wrack patches. F: same fictional flood event."
+    },
+    {
+      "file": "models/slackwater_wrack.glb",
+      "bytes": 222900,
+      "sha256": "917005a43eb283bb8b3a458de084050425f18dd5e99db9d20078082753676c9e",
+      "meshes": 1,
+      "triangles": 2080,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 1.39323,
+        "depth": 3.05489,
+        "height": 0.15329
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 80,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: leaves and reed fragments concentrated on the sheltered, bankward side. F: waterline and placement."
+    },
+    {
+      "file": "models/wedged_fork.glb",
+      "bytes": 35116,
+      "sha256": "717b4a5827c8cc751c7c343d7444b10832abb6949caf1cc265872f70820e7f33",
+      "meshes": 1,
+      "triangles": 330,
+      "materials": 1,
+      "material_names": [
+        "Twin Crowns • mineral and plant pigments"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "double_sided": [
+        false
+      ],
+      "extensions": [],
+      "textures": [],
+      "export_bounds_m": {
+        "width": 2.91994,
+        "depth": 4.87062,
+        "height": 1.43406
+      },
+      "root_identity": true,
+      "blender_min_z_m": 0.0,
+      "closed_positive_shells": 5,
+      "bad_edges": 0,
+      "degenerate_triangles": 0,
+      "source_reexport_byte_identical": true,
+      "anchors": {},
+      "animations": [],
+      "double_sided_exceptions": [],
+      "role": "R: two driftwood limbs fixed at the bank edge with a partly submerged heel. F: flood height and direction."
+    }
+  ],
+  "kit_unique_materials": 1,
+  "kit_unique_textures": [],
+  "reference_ids": [
+    "Studio art/briefs/twin-crowns/long-run/02 and its README, art/handoffs/bronze-bohemia-opus-v2/COMMON.md and RETURN.md. The brief defines the intended scene.",
+    "Studio content/research/epochs/asset-review/A-neolithic-to-final-eneolithic.md, §3 individual kit rows and cross-cutting limitations. Prior draft-kit verdicts are separate from these author checks.",
+    "Museum docs/twin-crowns/README.md, “The place across epochs”, landmark table and “Scale and fit”. Pin 2 is the wooded ridge, 13 the flood meadow and 14 the continuous brook bend. The terrain study uses 5 m per source unit. All returned GLBs already use metres."
+  ],
+  "fixture_hashes": {
+    "art/returns/bronze-bohemia-opus-v2/PERSON-001/r002/model.glb": "f2be7a0f948e554974e2fb76aeda1fa583a8a4f4fe755c8469a0dbf46ae84706",
+    "art/returns/neolithic-batch1/NEO-WOODLAND-001/r001/models/oak_trunk_felled.glb": "4439b6a1a18a8e99b30ae38fd190157425608023c83b175ed86e7cdefce59510",
+    "art/returns/neolithic-batch1/NEO-WOODLAND-001/r001/models/brush_pile.glb": "1d57bd1209e5ddcf502d967f172bceab77971d44c717ac3685ee6ae1572fba30",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/grass_wet.glb": "e107739f32f9e1b2bbcb1cea57277f133666d9462e46af73ff5cee64730c992f",
+    "art/returns/bronze-bohemia-opus-v2/VEG-001/r001/models/oak_summer.glb": "bd98965a24b689840bdaff8a83746999a5dd726a66e6e7c76b49d41d9c753290"
+  },
+  "own_work_license": "CC BY 4.0",
+  "parts_and_uncertainties": [
+    "R: two driftwood limbs fixed at the bank edge with a partly submerged heel. F: flood height and direction.",
+    "R: crosswise limbs bridge the upstream crotch. F: exact snag and density.",
+    "R: leaves and reed fragments concentrated on the sheltered, bankward side. F: waterline and placement.",
+    "R: simplified fork, lodged sticks and compact wrack patches. F: same fictional flood event."
+  ],
+  "deviations": [
+    "Small leaves and stems merge at flyover distance. The distant view relies on the existing bank trunk and fork.",
+    "Godot Compatibility display, frame time, in-place museum composition and independent historical/visual approval remain open."
+  ]
+}
