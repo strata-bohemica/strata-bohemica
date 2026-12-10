@@ -7,6 +7,7 @@ const BarrowView = preload("res://museum/view/barrow_view.gd")
 const TerrainView = preload("res://museum/view/terrain_view.gd")
 const PoseDriver = preload("res://museum/view/pose_driver.gd")
 const Animals = preload("res://museum/core/animals.gd")
+const Watcher = preload("res://museum/core/watcher.gd")
 const Season = preload("res://museum/core/season.gd")
 const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
@@ -65,11 +66,27 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		crop_patches.append(patch)
 	for p in village.get("people", []):
 		var person := Catalogue.instantiate(str(p.asset))
-		person.position = Vector3(float(p.pos[0]), terrain.height_at(float(p.pos[0]), float(p.pos[1])), float(p.pos[1]))
+		var entry := {"root": person, "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))}
+		var xz := Vector2(float(p.pos[0]), float(p.pos[1])) if p.has("pos") else Vector2.ZERO
 		person.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
+		if p.has("watch"):
+			# a watcher stands in the frame of the house it watches and faces that house's worker (core/watcher.gd)
+			var house := _house_record(int(p.watch.house))
+			var house_yaw := deg_to_rad(float(house.yaw_deg))
+			xz = Vector2(float(house.pos[0]), float(house.pos[1])) + Vector2(float(p.watch.at[0]), float(p.watch.at[1])).rotated(-house_yaw)
+			entry["house_yaw"] = house_yaw
+			entry["watch_origin"] = xz
+			var library: AnimationLibrary = load(str(p.watch.library))
+			var player := person.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+			var lib_name := str(p.watch.library).get_file().get_basename()
+			player.add_animation_library(lib_name, library)
+			for clip in library.get_animation_list():
+				entry.lengths["%s/%s" % [lib_name, clip]] = library.get_animation(clip).length
+		person.position = Vector3(xz.x, terrain.height_at(xz.x, xz.y), xz.y)
 		person.scale = Vector3.ONE * float(p.get("scale", 1.0))
 		add_child(person)
-		people.append({"root": person, "driver": PoseDriver.new(person), "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))})
+		entry["driver"] = PoseDriver.new(person)
+		people.append(entry)
 	for b in village.get("barrows", []):
 		var barrow := BarrowView.new()
 		barrow.build(terrain, b)
@@ -120,6 +137,12 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		var epoch := str(village.id)
 		assemblies.build("bronze_late" if epoch == "breznice" else epoch, terrain, homesteads, village.landscape)
 
+func _house_record(id: int) -> Dictionary:
+	for h in village.houses:
+		if int(h.id) == id:
+			return h
+	return {}
+
 ## Bounds of every mesh under node, in the frame of root (an ancestor).
 static func _model_box(node: Node3D, root: Node3D) -> AABB:
 	var box := AABB()
@@ -141,6 +164,15 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0) -> void:
 		info.view.season = season
 		info.view.apply(info.schedule.state_at(t), night, cutaway, t)
 	for p in people:
+		var watched: int = int(p.def.watch.house) if p.def.has("watch") else -1
+		if homesteads.has(watched):
+			var state: Dictionary = Watcher.state_at(p.def, homesteads[watched].schedule, t, p.lengths)
+			p.root.visible = state.visible
+			var xz: Vector2 = p.watch_origin + Vector2(float(state.offset_x), 0).rotated(-float(p.house_yaw))
+			p.root.position = Vector3(xz.x, terrain.height_at(xz.x, xz.y), xz.y)
+			p.driver.apply(state.clip, float(state.clip_time))
+			p.root.rotation.y = float(p.house_yaw) + float(state.yaw)
+			continue
 		var pose: Dictionary = Animals.pose_at(p.def, t, p.lengths)
 		p.driver.apply(pose.clip, float(pose.clip_time))
 	for house in empty_houses:

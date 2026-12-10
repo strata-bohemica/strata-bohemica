@@ -1,0 +1,201 @@
+extends SceneTree
+## The Mini child at the grinder's yard (core/watcher.gd, assets/BREZ-CHILD-001): it replaces the standing child of the
+## Mini tableau, stands clear of the quern, the worn ground, the pig and the paths, is a 7-9 year old beside the 1.70 m
+## adult, and once in each work segment observes one stroke, echoes the next in step with the grinder's own clip,
+## pauses and turns back to her. Maxi keeps its people as they were.
+
+const T = preload("res://checks/museum_village/t.gd")
+const Loader = preload("res://museum/app/village_loader.gd")
+const Schema = preload("res://museum/core/schema.gd")
+const Watcher = preload("res://museum/core/watcher.gd")
+const VillageView = preload("res://museum/view/village_view.gd")
+const LIBRARY := "res://assets/BREZ-CHILD-001/child_watch.tres"
+const ADULT_M := 1.70                       # PERSON-001 r002
+const CHILD_REST_TOP_M := 1.1448            # PERSON-VAR-001 person_child, rest head top (asset.json)
+# The working-yards wear patch at house 3 (house frame; feat/mini-working-yards yard_wear "3"). Our spot keeps clear of it.
+const WEAR_CENTER := Vector2(-1, 6)
+const WEAR_RADII := Vector2(2, 1.3)
+const STEP := 0.05
+
+func _initialize() -> void:
+	await process_frame
+	var t := T.new()
+	var mini := Loader.load_all("bronze_late", true)
+	var maxi := Loader.load_all("bronze_late", false)
+	t.ok(mini.get("loaded", false) and maxi.get("loaded", false), "Mini and Maxi load")
+	if not (mini.get("loaded", false) and maxi.get("loaded", false)):
+		quit(t.finish("child_watch"))
+		return
+	_check_data(t, mini.village, maxi.village, float(mini.period.day_length_s))
+	var view := VillageView.new()
+	root.add_child(view)
+	view.build(mini.village, mini.terrain, mini.occupied, mini.pending)
+	var child: Dictionary = {}
+	for p in view.people:
+		if p.def.has("watch"):
+			child = p
+	t.ok(not child.is_empty(), "the view builds the watching child")
+	if child.is_empty():
+		quit(t.finish("child_watch"))
+		return
+	_check_site(t, view, child, mini)
+	_check_scale(t, child)
+	_check_timeline(t, view, child, mini)
+	_check_library(t, child)
+	view.free()
+	quit(t.finish("child_watch"))
+
+func _check_data(t, village: Dictionary, maxi_village: Dictionary, day: float) -> void:
+	t.eq(Schema.validate_village(village, day).size(), 0, "the Mini village validates: %s" % [", ".join(Schema.validate_village(village, day))])
+	var watchers := 0
+	var standing_children := 0
+	var kinds := {}
+	for p in village.people:
+		kinds[str(p.asset)] = true
+		if p.has("watch"):
+			watchers += 1
+		elif str(p.asset) == "PERSON-VAR-001/person_child":
+			standing_children += 1
+	t.eq(watchers, 1, "Mini has one watching child")
+	t.eq(standing_children, 0, "the standing child of the Mini tableau is replaced")
+	t.ok(kinds.has("PERSON-VAR-001/person_elder") and kinds.has("CHILDPLAY-001/person_childplay"), "the elder and the child at play stay")
+	var maxi_children := 0
+	for p in maxi_village.people:
+		t.ok(not p.has("watch"), "Maxi has no watcher")
+		if str(p.asset) == "PERSON-VAR-001/person_child":
+			maxi_children += 1
+	t.eq(maxi_children, 1, "Maxi keeps its standing child")
+
+func _check_site(t, view, child: Dictionary, world: Dictionary) -> void:
+	var w: Dictionary = child.def.watch
+	var at := Vector2(float(w.at[0]), float(w.at[1]))
+	var house: Node3D = view.house_roots[int(w.house)]
+	var local: Vector3 = house.transform.affine_inverse() * (child.root as Node3D).position
+	t.ok(Vector2(local.x, local.z).distance_to(at) < 1e-3, "the child stands at its place in the house frame")
+	t.ok(absf((child.root as Node3D).position.y - world.terrain.height_at(child.root.position.x, child.root.position.z)) < 1e-4, "the child stands on the ground")
+	var workplace: Vector3 = view.homesteads[int(w.house)].view.workplace.origin
+	var d := at.distance_to(Vector2(workplace.x, workplace.z))
+	t.ok(d >= 1.8 and d <= 3.5, "near enough to see the stroke, clear of the quern and the kneeling worker (%.2f m)" % d)
+	var q := (at - WEAR_CENTER) / WEAR_RADII
+	t.ok(q.length() > 1.0, "outside the working-yards wear patch (%.2f)" % q.length())
+	var box: AABB = view.house_boxes[int(w.house)].grow(1.0)
+	t.ok(not box.has_point(Vector3(at.x, box.get_center().y, at.y)), "clear of the house and its eaves")
+	for a in view.homesteads[int(w.house)].data.get("animals", []):
+		t.ok(at.distance_to(Vector2(float(a.pos[0]), float(a.pos[2]))) >= 1.5, "clear of the %s" % str(a.asset))
+	var nearest := INF
+	var xz := Vector2(child.root.position.x, child.root.position.z)
+	for path in world.village.paths:
+		for i in range(path.size() - 1):
+			var p0 := Vector2(path[i][0], path[i][1])
+			var p1 := Vector2(path[i + 1][0], path[i + 1][1])
+			nearest = minf(nearest, xz.distance_to(Geometry2D.get_closest_point_to_segment(xz, p0, p1)))
+	t.ok(nearest >= 1.0, "clear of the shared paths (%.2f m)" % nearest)
+	# the worker's own walk from the door to the quern
+	var sched = view.homesteads[int(w.house)].schedule
+	var route: Array = sched.route_in
+	var walk := INF
+	for i in range(route.size() - 1):
+		var a: Vector3 = route[i]
+		var b: Vector3 = route[i + 1]
+		walk = minf(walk, at.distance_to(Geometry2D.get_closest_point_to_segment(at, Vector2(a.x, a.z), Vector2(b.x, b.z))))
+	t.ok(walk >= 1.0, "clear of the grinder's walk to the quern (%.2f m)" % walk)
+
+func _check_scale(t, child: Dictionary) -> void:
+	var top := CHILD_REST_TOP_M * float(child.def.get("scale", 1.0))
+	t.ok(top >= 1.18 and top <= 1.30, "stature of a 7-9 year old (%.3f m)" % top)
+	var ratio := top / ADULT_M
+	t.ok(ratio >= 0.69 and ratio <= 0.77, "beside the 1.70 m adult (%.2f)" % ratio)
+	t.ok(absf(child.root.scale.x - child.root.scale.y) < 1e-6 and absf(child.root.scale.y - child.root.scale.z) < 1e-6, "scaled evenly: narrow shoulders and the large head stay")
+
+func _check_timeline(t, view, child: Dictionary, world: Dictionary) -> void:
+	var w: Dictionary = child.def.watch
+	var home: Dictionary = view.homesteads[int(w.house)]
+	var sched = home.schedule
+	var day := float(world.period.day_length_s)
+	var segs: Array = world.period.segments
+	var gestures := 0
+	for seg in segs:
+		if str(seg.id) != "work":
+			continue
+		var t0 := float(seg["from"]) * day
+		var t1 := float(seg["to"]) * day
+		var order: Array[String] = []
+		var echo_from := INF
+		var echo_to := -INF
+		var synced := true
+		var view_synced := true
+		var faced := true
+		var aside_ok := true
+		var x := t0
+		while x < t1:
+			var s: Dictionary = Watcher.state_at(child.def, sched, x, child.lengths)
+			if order.is_empty() or order[order.size() - 1] != s.stage:
+				order.append(s.stage)
+			var to_w: Vector3 = (s.worker.pos as Vector3) - Vector3(float(w.at[0]), 0, float(w.at[1]))
+			var facing := atan2(to_w.x, to_w.z)
+			var off := wrapf(float(s.yaw) - facing, -PI, PI)
+			if s.stage == "echo":
+				echo_from = minf(echo_from, x)
+				echo_to = maxf(echo_to, x)
+				synced = synced and str(s.worker.clip) == str(w.stroke) and absf(float(s.clip_time) - float(s.worker.clip_time)) < 1e-6
+				if absf(x - roundf(x)) < 1e-6:          # a few frames through the view: the child's player and hers
+					view.apply(x, 0.0, false)
+					var hers: AnimationPlayer = home.view.skins.worker.driver.player
+					var its: AnimationPlayer = child.driver.player
+					view_synced = view_synced and its.current_animation.ends_with("/echo") and hers.current_animation == str(w.stroke) \
+						and absf(its.current_animation_position - hers.current_animation_position) < 1e-4
+			elif s.stage == "pause":
+				aside_ok = aside_ok and absf(off - deg_to_rad(float(w.aside_deg))) < 1e-3
+			elif s.stage in ["watch", "observe"] and s.clip != "walk":
+				faced = faced and absf(off) < 1e-4
+			x += STEP
+		var expect: Array[String] = ["watch", "observe", "echo", "pause", "turn", "watch"]
+		t.eq(order, expect, "work at %.1f s: watch, observe, echo once, pause, turn back, watch" % t0)
+		if order == expect:
+			gestures += 1
+		t.ok(absf(echo_to - echo_from + STEP - 2.0) < STEP * 1.5, "the echo lasts one stroke (%.2f s)" % (echo_to - echo_from + STEP))
+		t.ok(synced, "the echo plays at the grinder's own clip time on her stroke")
+		t.ok(view_synced, "on screen the child's echo and her grind are at the same clip position")
+		t.ok(faced, "while it watches, the child faces her")
+		t.ok(aside_ok, "it pauses turned aside")
+		var end := t0 + float(Watcher.window(w, sched.durations.worker, sched.craft).end) + 0.01
+		var after: Dictionary = Watcher.state_at(child.def, sched, end, child.lengths)
+		t.eq(after.stage, "watch", "after the turn it watches her again")
+	t.eq(gestures, 2, "one gesture in each of the two work segments, none elsewhere")
+	# a pure function of time, the same every day
+	for x in [3.0, 115.9, 117.3, 119.1, 121.0, 200.0]:
+		var a: Dictionary = Watcher.state_at(child.def, sched, x, child.lengths)
+		var b: Dictionary = Watcher.state_at(child.def, sched, x + day, child.lengths)
+		t.eq([a.stage, a.clip, snappedf(a.clip_time, 1e-6), snappedf(a.yaw, 1e-6)], [b.stage, b.clip, snappedf(b.clip_time, 1e-6), snappedf(b.yaw, 1e-6)], "same state a day later at %.1f s" % x)
+	# outside work: its own cycle
+	var night: Dictionary = Watcher.state_at(child.def, sched, 10.0, child.lengths)
+	t.ok(str(night.stage) == "rest" and str(night.clip) in ["idle", "rest"], "outside her work the child keeps its own idle cycle")
+
+## Clip joins: the echo, pause and turn meet each other and the watch loop in the same pose; no texture, small file.
+func _check_library(t, child: Dictionary) -> void:
+	var bytes := FileAccess.get_file_as_bytes(LIBRARY).size()
+	t.ok(bytes > 0 and bytes < 50 * 1024, "gesture library under 50 KB (%d bytes)" % bytes)
+	var lib: AnimationLibrary = load(LIBRARY)
+	for clip in ["watch", "echo", "pause", "turn"]:
+		t.ok(lib.has_animation(clip), "library has %s" % clip)
+	t.eq(lib.get_animation("echo").length, 2.0, "echo is one grind stroke long")
+	t.ok(is_equal_approx(lib.get_animation("pause").length + lib.get_animation("turn").length, 2.0), "pause and turn take one stroke")
+	var text := FileAccess.get_file_as_string(LIBRARY)
+	t.ok(not text.contains("Image") and not text.contains("Texture"), "the library carries no image")
+	var joins := [["watch", 0.0, "echo", 0.0], ["echo", 1.999, "pause", 0.0], ["pause", 1.199, "turn", 0.0], ["turn", 0.799, "watch", 0.0]]
+	var lib_name := LIBRARY.get_file().get_basename()
+	for j in joins:
+		var a := _pose(child, "%s/%s" % [lib_name, j[0]], j[1])
+		var b := _pose(child, "%s/%s" % [lib_name, j[2]], j[3])
+		var worst := 0.0
+		for i in a.size():
+			worst = maxf(worst, (a[i] as Quaternion).angle_to(b[i]))
+		t.ok(rad_to_deg(worst) < 3.0, "%s ends where %s starts (%.2f deg)" % [j[0], j[2], rad_to_deg(worst)])
+
+func _pose(child: Dictionary, clip: String, at: float) -> Array:
+	child.driver.apply(clip, at)
+	var sk: Skeleton3D = child.driver.skeleton
+	var out := []
+	for i in sk.get_bone_count():
+		out.append(sk.get_bone_pose_rotation(i))
+	return out
