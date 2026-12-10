@@ -28,3 +28,9 @@ static func position(target: Vector3, yaw: float, pitch: float, dist: float, ter
 ## A fixed height put the target 7 m inside the hill at the village centre; the viewer then looked into the slope.
 static func overview_target(pan: Vector3, terrain) -> Vector3:
 	return Vector3(pan.x, terrain.height_at(pan.x, pan.z) + OVERVIEW_OFFSET, pan.z)
+
+## Godot 4.5.1 Web maps a positive DOM deltaX to WHEEL_LEFT.
+static func horizontal_scroll_pixels(button: int, factor: float, web: bool) -> float:
+	var scroll_right := MOUSE_BUTTON_WHEEL_LEFT if web else MOUSE_BUTTON_WHEEL_RIGHT
+	var pixels := 24.0 * (factor if factor > 0.0 else 1.0)
+	return -pixels if button == scroll_right else pixels

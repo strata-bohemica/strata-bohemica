@@ -243,12 +243,14 @@ func _initialize() -> void:
 	t.ok(app.pan.length() > 0.01, "two-finger trackpad scrolling moves the overview")
 	app._refresh(0.0)
 	var wheel := InputEventMouseButton.new()
-	wheel.button_index = MOUSE_BUTTON_WHEEL_RIGHT
+	t.eq(CameraRig.horizontal_scroll_pixels(MOUSE_BUTTON_WHEEL_LEFT, 0.5, true), -12.0, "positive DOM deltaX moves the view right")
+	t.eq(CameraRig.horizontal_scroll_pixels(MOUSE_BUTTON_WHEEL_RIGHT, 0.5, true), 12.0, "negative DOM deltaX moves the view left")
+	wheel.button_index = MOUSE_BUTTON_WHEEL_LEFT if OS.has_feature("web") else MOUSE_BUTTON_WHEEL_RIGHT
 	wheel.pressed = true
 	var pan_before: Vector3 = app.pan
 	var zoom_before: float = app.dist_goal
 	app._unhandled_input(wheel)
-	t.ok(app.pan.distance_to(pan_before) > 0.01 and app.dist_goal == zoom_before, "browser horizontal wheel pans without zoom")
+	t.ok((app.pan - pan_before).dot(pan_before) > 0.0 and app.dist_goal == zoom_before, "browser horizontal wheel pans without zoom")
 	app._refresh(0.0)
 	var before_orbit: Vector3 = app.camera.position
 	app.orbit_yaw += 0.25

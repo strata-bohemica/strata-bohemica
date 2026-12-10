@@ -754,8 +754,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					if id != 0:
 						select(id)
 		elif event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
-			var direction := 1.0 if event.button_index == MOUSE_BUTTON_WHEEL_LEFT else -1.0
-			pan_by_pixels(Vector2.RIGHT * direction * 24.0 * (event.factor if event.factor > 0.0 else 1.0))
+			var pixels := CameraRig.horizontal_scroll_pixels(event.button_index, event.factor, OS.has_feature("web"))
+			pan_by_pixels(Vector2.RIGHT * pixels)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			zoom_by(pow(0.88, event.factor if event.factor > 0.0 else 1.0))
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
