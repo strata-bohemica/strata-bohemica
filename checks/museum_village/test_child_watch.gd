@@ -8,6 +8,8 @@ const T = preload("res://checks/museum_village/t.gd")
 const Loader = preload("res://museum/app/village_loader.gd")
 const Schema = preload("res://museum/core/schema.gd")
 const Watcher = preload("res://museum/core/watcher.gd")
+const ChildPlay = preload("res://museum/core/child_play.gd")
+const Scene = preload("res://museum/app/museum_village.tscn")
 const VillageView = preload("res://museum/view/village_view.gd")
 const LIBRARY := "res://assets/BREZ-CHILD-001/child_watch.tres"
 const ADULT_M := 1.70                       # PERSON-001 r002
@@ -42,7 +44,9 @@ func _initialize() -> void:
 	_check_scale(t, child)
 	_check_timeline(t, view, child, mini)
 	_check_library(t, child)
+	_check_play(t, view, mini)
 	view.free()
+	await _switch_paused(t)
 	quit(t.finish("child_watch"))
 
 func _check_data(t, village: Dictionary, maxi_village: Dictionary, day: float) -> void:
@@ -199,3 +203,57 @@ func _pose(child: Dictionary, clip: String, at: float) -> Array:
 	for i in sk.get_bone_count():
 		out.append(sk.get_bone_pose_rotation(i))
 	return out
+
+func _check_play(t, view, world) -> void:
+	var player: Dictionary = {}
+	for p in view.people:
+		if p.def.has("play_start"):
+			player = p
+	t.ok(not player.is_empty(), "one child initiates play in Mini")
+	if player.is_empty():
+		return
+	var day := float(world.period.day_length_s)
+	var start := day * float(player.def.play_start)
+	var first_crossing := start + 2.0 + ChildPlay.BACK_S + ChildPlay.RUN_S + ChildPlay.AIR_S * 0.5
+	var origin := Vector2(float(player.def.pos[0]), float(player.def.pos[1]))
+	for season_day in [0, 12, 24, 36]:
+		var crossing: float = first_crossing + season_day * day
+		view.apply(crossing, 0.0, false)
+		var position: Vector3 = player.root.position
+		var expected := Vector3(origin.x, world.terrain.height_at(origin.x, origin.y) + 0.35, origin.y)
+		t.ok(player.root.visible and position.is_equal_approx(expected), "first jump crosses the same mark at its apex")
+		var forward: float = player.root.rotation.y
+		var clip_time: float = player.driver.player.current_animation_position
+		view.apply(crossing, 0.0, false)
+		t.eq(player.root.position, position, "paused jump holds position")
+		t.eq(player.driver.player.current_animation_position, clip_time, "paused jump holds pose")
+		view.apply(crossing + ChildPlay.CROSS_S, 0.0, false)
+		t.ok(player.root.position.is_equal_approx(expected) and cos(player.root.rotation.y - forward) < -0.99, "child jumps back across the mark facing the other way")
+		view.apply(start + ChildPlay.DURATION + 1.0, 0.0, false)
+		t.ok(not player.root.visible, "child leaves after the return jump")
+		view.apply(crossing, 0.0, false)
+		t.eq(player.root.position, position, "jumping back in time restores position")
+		t.eq(player.driver.player.current_animation_position, clip_time, "jumping back in time restores pose")
+
+func _switch_paused(t) -> void:
+	var app = Scene.instantiate()
+	root.add_child(app)
+	await process_frame
+	app.paused = true
+	app._change_village("bronze_late", true, 0.0)
+	app.t = 190.0
+	app._refresh(0.0)
+	var first: Vector3
+	for p in app.village.people:
+		if p.def.has("play_start"):
+			first = p.root.position
+			t.ok(p.root.visible, "child visible at play time in Mini")
+	app._change_village("bronze_late", false, 0.0)
+	t.ok(app.village.people.all(func(p): return not p.def.has("watch") and not p.def.has("play_start")), "switch to Maxi removes both Mini performances")
+	app._change_village("bronze_late", true, 0.0)
+	app.t = 190.0
+	app._refresh(0.0)
+	for p in app.village.people:
+		if p.def.has("play_start"):
+			t.ok(p.root.visible and p.root.position.is_equal_approx(first), "returning to paused Mini rebuilds the same child pose")
+	app.free()

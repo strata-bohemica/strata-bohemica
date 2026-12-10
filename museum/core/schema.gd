@@ -223,6 +223,8 @@ static func validate_people(people: Array, day_length_s: float, where: String) -
 			errors.append("%s: a person must be an object" % where)
 			continue
 		_need(p, ["asset", "cycle", "watch"] if p.has("watch") else ["asset", "pos", "cycle"], where + " person", errors)
+		if p.has("play_start") and (typeof(p.play_start) not in [TYPE_INT, TYPE_FLOAT] or float(p.play_start) < 0.0 or float(p.play_start) >= 1.0):
+			errors.append("%s: play_start must be a day fraction in [0, 1)" % where)
 		if p.has("watch"):
 			errors.append_array(validate_watch(p.watch, where))
 		if not p.has("cycle"):
@@ -245,7 +247,7 @@ static func validate_people(people: Array, day_length_s: float, where: String) -
 	return errors
 
 ## A person who watches a homestead worker (core/watcher.gd): the house, a place in its frame, the worker's stroke clip,
-## the gesture library and its four clips. The house must exist and be staffed: the loader checks that, not the schema.
+## the gesture library and its four clips. The house must exist and be staffed: the view skips watchers of unstaffed houses.
 static func validate_watch(w: Variant, where: String) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if not (w is Dictionary):
@@ -253,8 +255,8 @@ static func validate_watch(w: Variant, where: String) -> PackedStringArray:
 	_need(w, ["house", "at", "stroke", "library", "clips"], where + " watch", errors)
 	if w.has("at") and not (w.at is Array and (w.at as Array).size() == 2):
 		errors.append("%s: watch.at is [x, z] in the house frame" % where)
-	if w.has("library") and not str(w.library).begins_with("res://assets/"):
-		errors.append("%s: watch.library is a res://assets/ resource" % where)
+	if w.has("library") and not str(w.library).ends_with(".tres"):
+		errors.append("%s: watch.library must name an animation resource (.tres)" % where)
 	if w.has("clips"):
 		for k in ["watch", "echo", "pause", "turn"]:
 			if not (w.clips is Dictionary and (w.clips as Dictionary).has(k)):

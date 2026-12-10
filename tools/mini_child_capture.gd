@@ -1,49 +1,67 @@
 extends SceneTree
-## The Mini child pilot clip: house 3 selected at the default focus distance, overlay hidden, the first gesture of the
-## morning (observe, echo, pause, turn back) with a few seconds either side. Time is set per frame, so the clip is the
-## same on every run.
-##   godot --path . --resolution 1280x720 --fixed-fps 30 --write-movie OUT.avi --script res://tools/mini_child_capture.gd
+## Capture the actual Mini in a fixed-size spectator viewport, independent of the window manager.
+## godot --path . --script res://tools/mini_child_capture.gd -- OUTPUT_DIR shared|play YAW_DEG SEASON_INDEX [focus]
+## Frames are written at 12 fps. Season indices 0..3 select spring through winter.
 const Scene = preload("res://museum/app/museum_village.tscn")
 const Watcher = preload("res://museum/core/watcher.gd")
-const FPS := 30.0
-const LEAD_S := 3.0
-const TAIL_S := 2.5
+const ChildPlay = preload("res://museum/core/child_play.gd")
+const FPS := 12.0
 
 func _initialize() -> void:
+	await process_frame
+	var args := OS.get_cmdline_user_args()
+	if args.size() < 4:
+		quit(2)
+		return
+	var output := args[0]
+	DirAccess.make_dir_recursive_absolute(output)
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(1280, 720)
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(viewport)
 	var app = Scene.instantiate()
-	root.add_child(app)
+	viewport.add_child(app)
 	await process_frame
 	app.paused = true
+	print("capture args ", args)
 	if not app._change_village("bronze_late", true, 0.0):
 		quit(2)
 		return
 	if not app.transition.is_empty():
 		app._apply_transition(1.0)
-	app.select(3)
+	app.select(3 if args.size() > 4 and args[4] == "focus" else 0)
 	app.set_process(false)
+	app.orbit_yaw = deg_to_rad(float(args[2]))
 	for layer in app.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
-	var child: Dictionary = {}
-	for p in app.village.people:
-		if p.def.has("watch"):
-			child = p
-	var sched = app.village.homesteads[3].schedule
-	var w: Dictionary = Watcher.window(child.def.watch, sched.durations.worker, sched.craft)
 	var day := float(app.period.day_length_s)
-	var work_from := 0.0
-	for seg in app.period.segments:
-		if str(seg.id) == "work":
-			work_from = float(seg["from"]) * day
-			break
-	var t0: float = work_from + float(w.start) - LEAD_S
-	var t1: float = work_from + float(w.end) + TAIL_S
-	print("child clip: t %.2f .. %.2f s (gesture %.2f .. %.2f)" % [t0, t1, work_from + w.start, work_from + w.end])
-	app.t = t0
-	for i in 30:                                  # let the camera settle on house 3 before the clip starts
-		app._refresh(1.0 / FPS)
-	var n := int(ceil((t1 - t0) * FPS))
-	for i in n:
-		app.t = t0 + i / FPS
-		app._refresh(1.0 / FPS)
+	var start := 0.0
+	var duration := 0.0
+	for p in app.village.people:
+		if args[1] == "shared" and p.def.has("watch"):
+			var sched = app.village.homesteads[int(p.def.watch.house)].schedule
+			var w := Watcher.window(p.def.watch, sched.durations.worker, sched.craft)
+			for seg in app.period.segments:
+				if str(seg.id) == "work":
+					start = day * float(seg.from) - float(sched.day_offset_s) + float(w.start) - Watcher.APPROACH_S - 0.5
+					break
+			duration = float(w.end) - float(w.start) + 2.0 * Watcher.APPROACH_S + 1.0
+		if args[1] == "play" and p.def.has("play_start"):
+			start = day * float(p.def.play_start) - 0.5
+			duration = ChildPlay.DURATION + 1.0
+	print("capture interval ", start, " + ", duration)
+	if duration <= 0.0:
+		quit(3)
+		return
+	start += 12.0 * int(args[3]) * day
+	for i in ceili(duration * FPS):
+		app.t = start + i / FPS
+		app._refresh(0.0)
 		await process_frame
-	quit(0)
+		await RenderingServer.frame_post_draw
+		var frame := viewport.get_texture().get_image()
+		if frame.save_jpg(output.path_join("%04d.jpg" % i), 0.95) != OK:
+			quit(4)
+			return
+	print("captured ", args[1], " at ", app.cam_dist, " m, ", args[2], " degrees, ", app.season_id)
+	quit()

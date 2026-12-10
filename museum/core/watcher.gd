@@ -64,6 +64,8 @@ static func state_at(person: Dictionary, schedule, t: float, lengths: Dictionary
 	out.clip_time = fposmod(local - float(w.enter), watch_len)
 	if float(w.end) > float(wc.len) - float(schedule.durations.worker.get(str(schedule.craft.block.get("exit", "")), 0.0)):
 		return out          # the segment is too short for the whole gesture: the child only watches
+	if str(worker.clip) != str(watch.stroke):
+		return out
 	var u: float = local - float(w.start)
 	var elapsed: float = float(w.end) - float(w.start)
 	if u >= -APPROACH_S and u < elapsed + APPROACH_S:
@@ -85,7 +87,7 @@ static func state_at(person: Dictionary, schedule, t: float, lengths: Dictionary
 		out.stage = "echo"
 		out.clip = clips.echo
 		# her own clip time: the echo moves with the stroke it copies (she is on the stroke clip here)
-		out.clip_time = float(worker.clip_time) if str(worker.clip) == str(watch.stroke) else u - w.stroke
+		out.clip_time = float(worker.clip_time)
 		out.yaw = facing + aside * smoothstep(0.0, TURN_S, u - w.stroke)
 	elif u < 2.0 * w.stroke + PAUSE_S:
 		out.stage = "pause"

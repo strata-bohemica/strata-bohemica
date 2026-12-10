@@ -115,7 +115,7 @@ func _ready() -> void:
 	add_child(sound)
 	village = VillageView.new()
 	add_child(village)
-	village.build(world.village, world.terrain, world.occupied, world.pending)
+	village.build(world.village, world.terrain, world.occupied, world.pending, float(world.period.day_length_s))
 	sound_sources = SoundSourcesView.new()
 	add_child(sound_sources)
 	sound_sources.build(world, village)
@@ -478,7 +478,7 @@ func _change_village(id: String, mini: bool, duration_s: float) -> bool:
 		return false
 	var view := VillageView.new()
 	add_child(view)
-	view.build(target.village, target.terrain, target.occupied, target.pending)
+	view.build(target.village, target.terrain, target.occupied, target.pending, float(target.period.day_length_s))
 	if id == epoch_id:
 		_install_village(target, view)
 		return true

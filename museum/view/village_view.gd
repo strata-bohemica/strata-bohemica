@@ -7,6 +7,7 @@ const BarrowView = preload("res://museum/view/barrow_view.gd")
 const TerrainView = preload("res://museum/view/terrain_view.gd")
 const PoseDriver = preload("res://museum/view/pose_driver.gd")
 const Animals = preload("res://museum/core/animals.gd")
+const ChildPlay = preload("res://museum/core/child_play.gd")
 const Watcher = preload("res://museum/core/watcher.gd")
 const Season = preload("res://museum/core/season.gd")
 const PICK_WORK_RADIUS := 2.6
@@ -32,7 +33,7 @@ var house_boxes: Dictionary = {}      # house id -> AABB of the house model in t
 
 ## occupied: house id -> {"homestead": Dictionary, "craft": Dictionary, "schedule": Schedule}
 ## pending: house id -> homestead not staffed yet (its house still stands, model from its house.model)
-func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dictionary = {}) -> void:
+func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dictionary = {}, day_length_s: float = 360.0) -> void:
 	village = p_village
 	terrain = p_terrain
 	terrain_view = TerrainView.new()
@@ -74,8 +75,12 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		add_child(patch)
 		crop_patches.append(patch)
 	for p in village.get("people", []):
+		if p.has("watch") and not occupied.has(int(p.watch.house)):
+			continue
 		var person := Catalogue.instantiate(str(p.asset))
 		var entry := {"root": person, "def": p, "lengths": Catalogue.clip_lengths(str(p.asset))}
+		if p.has("play_start"):
+			entry["day_length"] = day_length_s
 		var xz := Vector2(float(p.pos[0]), float(p.pos[1])) if p.has("pos") else Vector2.ZERO
 		person.rotation.y = deg_to_rad(float(p.get("yaw_deg", 0.0)))
 		if p.has("watch"):
@@ -184,10 +189,22 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0) -> void:
 		info.view.season = season
 		info.view.apply(info.schedule.state_at(t), night, cutaway, t)
 	for p in people:
+		if p.def.has("play_start"):
+			var play := ChildPlay.at(t, float(p.day_length), float(p.def.play_start), p.lengths)
+			p.root.visible = play.visible
+			if play.visible:
+				var x := float(p.def.pos[0]) + float(play.x)
+				var z := float(p.def.pos[1])
+				p.root.position = Vector3(x, terrain.height_at(x, z) + float(play.lift), z)
+				p.root.rotation.y = play.yaw
+				p.driver.apply(play.clip, play.time)
+			continue
 		var watched: int = int(p.def.watch.house) if p.def.has("watch") else -1
 		if homesteads.has(watched):
 			var state: Dictionary = Watcher.state_at(p.def, homesteads[watched].schedule, t, p.lengths)
 			p.root.visible = state.visible
+			if not state.visible:
+				continue
 			var xz: Vector2 = p.watch_origin + Vector2(float(state.offset_x), 0).rotated(-float(p.house_yaw))
 			p.root.position = Vector3(xz.x, terrain.height_at(xz.x, xz.y), xz.y)
 			p.driver.apply(state.clip, float(state.clip_time))
