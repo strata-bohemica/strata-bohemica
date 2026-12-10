@@ -149,6 +149,11 @@ func _check_mini(t, app) -> void:
 		t.eq(reserve.visible, season in ["summer", "autumn"], "sheaf reserve in " + season)
 	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
 	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
+	for id in ["hind", "hare", "ewe", "lamb"]:
+		var animal := app.village.get_node_or_null(NodePath(id)) as Node3D
+		t.ok(animal != null, "Mini places the %s" % id)
+		if animal != null:
+			t.ok(is_equal_approx(animal.position.y, app.village.terrain.height_at(animal.position.x, animal.position.z)), "%s stands on Mini terrain" % id)
 	t.eq(app.t, before, "changing landscape preserves season and hour")
 	app.zoom_by(100.0)
 	t.eq(app.dist_goal, 300.0, "Mini retains the compact zoom range")
