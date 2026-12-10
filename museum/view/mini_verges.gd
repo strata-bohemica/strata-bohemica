@@ -39,10 +39,17 @@ func build(village: Dictionary, terrain) -> void:
 					continue
 				var size := rng.randf_range(0.6, 1.25)
 				var h := size * (1.1 if wet else 0.55)
-				var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)).scaled(Vector3(size, h, size))
+				var yaw := rng.randf_range(0, TAU)
+				var tint := rng.randf_range(0, 0.42)
+				if village.has("landing"):
+					var wear := preload("res://museum/view/brook_landing.gd").exposure(at, village)
+					if wear >= 1.0 or tint < 0.42 * wear:
+						continue
+					h *= 1.0 - 0.65 * wear
+				var basis := Basis(Vector3.UP, yaw).scaled(Vector3(size, h, size))
 				transforms.append(Transform3D(basis, Vector3(at.x, terrain.height_at(at.x, at.y), at.y)))
 				var color := Color("#405f36") if wet else Color("#82763d")
-				colors.append(color.lerp(Color("#b8aa62"), rng.randf_range(0, 0.42)))
+				colors.append(color.lerp(Color("#b8aa62"), tint))
 			distance += rng.randf_range(2.6, 5.2) if wet else rng.randf_range(3.0, 8.0)
 	var instances := MultiMesh.new()
 	instances.transform_format = MultiMesh.TRANSFORM_3D

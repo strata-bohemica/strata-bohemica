@@ -174,8 +174,14 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		c = c.lerp(Color("#655640"), 0.82 * (1.0 - smoothstep(0.0, 1.5 + 0.45 * grain, bank)))
 		var fringe := smoothstep(0.4, 2.0, bank) * (1.0 - smoothstep(2.0, 5.5 + grain, bank))
 		c = c.lerp(grass.darkened(0.28), 0.72 * fringe)
+	var snow_cover := p_snow
+	if village.has("landing"):
+		var wear := preload("res://museum/view/brook_landing.gd").exposure(p, village)
+		c = c.lerp(Color("#92876c"), wear)
+		# Damp gravel at the waterline shows through the patchy snow.
+		snow_cover *= 1.0 - 0.62 * wear
 	if p_snow > 0.0:
-		c = c.lerp(Color("#eef3f8"), 0.90 * clampf(p_snow, 0.0, 1.0))
+		c = c.lerp(Color("#eef3f8"), 0.90 * clampf(snow_cover, 0.0, 1.0))
 	return c
 
 ## Distance from p to the border of field k: positive inside, negative outside.
