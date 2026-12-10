@@ -235,6 +235,29 @@ func _initialize() -> void:
 		for step in range(8):                                    # keys: 40% of the screen height per second, 60 fps
 			app.pan_by_pixels(Vector2(1, 0).rotated(deg_to_rad(yaw_deg * 3.0)) * 8.0)
 			check.call("overview key-pan yaw %d step %d" % [yaw_deg, step])
+	# Native trackpad pan events can arrive without a mouse button.
+	app.pan = Vector3.ZERO
+	var scroll := InputEventPanGesture.new()
+	scroll.delta = Vector2(0.5, 0)
+	app._unhandled_input(scroll)
+	t.ok(app.pan.length() > 0.01, "two-finger trackpad scrolling moves the overview")
+	app._refresh(0.0)
+	var wheel := InputEventMouseButton.new()
+	t.eq(CameraRig.horizontal_scroll_pixels(MOUSE_BUTTON_WHEEL_LEFT, 0.5, true), -12.0, "positive DOM deltaX moves the view right")
+	t.eq(CameraRig.horizontal_scroll_pixels(MOUSE_BUTTON_WHEEL_RIGHT, 0.5, true), 12.0, "negative DOM deltaX moves the view left")
+	wheel.button_index = MOUSE_BUTTON_WHEEL_LEFT if OS.has_feature("web") else MOUSE_BUTTON_WHEEL_RIGHT
+	wheel.pressed = true
+	var pan_before: Vector3 = app.pan
+	var zoom_before: float = app.dist_goal
+	app._unhandled_input(wheel)
+	t.ok((app.pan - pan_before).dot(pan_before) > 0.0 and app.dist_goal == zoom_before, "browser horizontal wheel pans without zoom")
+	app._refresh(0.0)
+	var before_orbit: Vector3 = app.camera.position
+	app.orbit_yaw += 0.25
+	app._refresh(1.0 / 60.0)
+	var first_step: float = before_orbit.distance_to(app.camera.position)
+	app._refresh(0.0)
+	t.ok(first_step > 0.0 and first_step < before_orbit.distance_to(app.camera.position) * 0.8, "orbit input eases across frames")
 	app.pan = Vector3(35, 0, -60.6)
 	app.cam_target = app._focus_target()
 	for k in range(12):                                          # mouse orbit to the lowest pitch from a steep one
