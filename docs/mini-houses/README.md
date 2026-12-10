@@ -18,3 +18,5 @@ The two-house pilot paired a renewed eave with a resurfaced wall. We reduced the
 Each house pair shows the baseline on the left. The seasonal strips use the default and both side angles. [Spring](season-0.webp) · [Summer](season-1.webp) · [Autumn](season-2.webp) · [Winter](season-3.webp)
 
 [House schedule and evidence](../../research/breznice-mini-house-maintenance.md) · [Blender sources and credits](source/README.md) · [Capture script](../../tools/capture_mini_houses.gd)
+
+The comparison baseline is the Mini released in commit 8953ab1. Both halves were rendered before the separate wildlife and working-yard additions. To reproduce a pair, run the linked capture script against the baseline and the feature using the same output arguments in separate directories. Stack the two overview PNGs vertically at original size. Scale each house PNG to 800 × 500 and join the pair horizontally.

@@ -1,0 +1,18 @@
+{
+  "asset_id": "HOUSE-REPAIR-001",
+  "revision": "r001",
+  "units": "metres",
+  "evidence": "F",
+  "models": [
+    {
+      "file": "models/ridge_04.glb",
+      "triangles": 96,
+      "anchors": {}
+    },
+    {
+      "file": "models/ridge_09.glb",
+      "triangles": 96,
+      "anchors": {}
+    }
+  ]
+}

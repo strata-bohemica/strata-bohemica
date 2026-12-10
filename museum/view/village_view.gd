@@ -133,8 +133,7 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 ## Mini's repair follows the host surface and inherits the house cutaway.
 static func _apply_house_finish(house: Node3D, spec: Dictionary) -> void:
 	if spec.kind == "ridge":
-		var ridge := load(str(spec.model)) as PackedScene
-		var cap := ridge.instantiate() as Node3D
+		var cap := Catalogue.instantiate(str(spec.model))
 		house.add_child(cap)
 		var roof := house.find_child("Roof", true, false) as MeshInstance3D
 		var reed := cap.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D

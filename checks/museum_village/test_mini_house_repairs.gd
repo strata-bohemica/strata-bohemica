@@ -2,6 +2,7 @@ extends SceneTree
 
 const T = preload("res://checks/museum_village/t.gd")
 const Scene = preload("res://museum/app/museum_village.tscn")
+const Catalogue = preload("res://museum/assets/catalogue.gd")
 const EXPECTED := ["eave", "daub", "weather", "ridge", "weather", "eave",
 	"daub", "weather", "ridge", "fresh", "eave", "daub"]
 
@@ -12,6 +13,7 @@ func _initialize() -> void:
 	root.add_child(app)
 	await process_frame
 	app.set_process(false)
+	t.ok(FileAccess.file_exists("res://" + str(app.period.mini_village.maintenance_evidence.source)), "house history cites a shipped research note")
 	for visit in 2:
 		app.toggle_landscape()
 		for h in app.world.village.houses:
@@ -20,7 +22,7 @@ func _initialize() -> void:
 			var house: Node3D = app.village.homesteads[id].view.house
 			t.eq(h.get("maintenance", {}).get("kind"), kind, "Mini house %d condition" % id)
 			if kind == "ridge":
-				var path := "res://museum/view/house_repairs/ridge_%02d.glb" % id
+				var path := Catalogue.path("HOUSE-REPAIR-001/ridge_%02d" % id)
 				var found := false
 				for child in house.get_children():
 					found = found or child.scene_file_path == path
