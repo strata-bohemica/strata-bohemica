@@ -124,6 +124,8 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 		if maintenance.has(str(int(h.id))):
 			h.maintenance = maintenance[str(int(h.id))]
 	village["furrows"] = furrows
+	if period.village.has("field_edges"):
+		village["field_edges"] = period.village.field_edges
 	errors.append_array(Schema.validate_furrows(furrows, village.fields.size()))
 	for exhibit in period.exhibits:
 		if not FileAccess.file_exists(DATA + "exhibits/%s.json" % exhibit):

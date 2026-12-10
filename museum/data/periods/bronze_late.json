@@ -9,6 +9,7 @@
     "layout": "villages/breznice-mini.json",
     "furrows": "villages/breznice-furrows.json",
     "terrain": "villages/breznice-mini-terrain.json",
+    "field_edges": {"class": "F", "source": "research/breznice-field-edges.md"},
     "maintenance_evidence": {"class": "F", "source": "research/breznice-mini-house-maintenance.md"},
     "maintenance": {
       "1": {"kind": "eave", "side": 1, "centre": -2.5, "half_length": 3.8, "edge": 3.17, "strength": 1},
