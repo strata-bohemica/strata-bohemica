@@ -199,6 +199,7 @@ func _build_world() -> void:
 	observer.z_index = 50
 	observer.settings_requested.connect(open_settings)
 	observer.next_season_requested.connect(advance_season)
+	observer.landscape_requested.connect(toggle_landscape)
 	observer.help_requested.connect(open_help)
 	observer.collection_requested.connect(open_artefact)
 	layer.add_child(observer)
@@ -297,7 +298,7 @@ func pan_by_pixels(delta: Vector2) -> void:
 	var center: Array = world.village.get("overview_center", [0, 0])
 	var start := Vector2(center[0] + pan.x, center[1] + pan.z)
 	var ground = village.terrain
-	var radius: float = ground.step * (ground.size - 1) * 0.5
+	var radius: float = minf(world.village.disc_radius_m, ground.step * (ground.size - 1) * 0.5)
 	# Project onto the rim so a diagonal drag can still follow the boundary.
 	var end := (start + Vector2(drag.x, drag.z)).limit_length(radius)
 	var initial_y: float = ground.height_at(start.x, start.y)
@@ -319,7 +320,8 @@ func pan_by_pixels(delta: Vector2) -> void:
 
 ## Zoom by a factor (<1 in, >1 out) around the current target.
 func zoom_by(factor: float) -> void:
-	dist_goal = clampf(dist_goal * factor, min_dist(), MAX_DIST)
+	var maximum := 300.0 if world.get("mini", false) else MAX_DIST
+	dist_goal = clampf(dist_goal * factor, min_dist(), maximum)
 
 ## Select a house (0 = overview): the camera goes there and its card opens.
 func select(id: int) -> void:
@@ -462,7 +464,14 @@ static func dock_epochs(registry: Dictionary) -> Array:
 func switch_epoch(id: String, duration_s := Epoch.DEFAULT_DURATION_S) -> bool:
 	if not transition.is_empty() or id == epoch_id or not Loader.registry().get("epochs", []).has(id):
 		return false
-	var target := Loader.load_all(id)
+	return _change_village(id, false, duration_s)
+
+func toggle_landscape() -> void:
+	if period.has("mini_village") and transition.is_empty():
+		_change_village(epoch_id, not world.mini, 0.0)
+
+func _change_village(id: String, mini: bool, duration_s: float) -> bool:
+	var target := Loader.load_all(id, mini)
 	for e in target.errors:
 		push_error(e)
 	if not target.loaded or not target.errors.is_empty():
@@ -470,6 +479,9 @@ func switch_epoch(id: String, duration_s := Epoch.DEFAULT_DURATION_S) -> bool:
 	var view := VillageView.new()
 	add_child(view)
 	view.build(target.village, target.terrain, target.occupied, target.pending)
+	if id == epoch_id:
+		_install_village(target, view)
+		return true
 	view.set_landscape_visible(false)    # the incoming terrain/trees wait for p = 1 (the returning cover is SB-079)
 	transition = {"from": Epoch.describe(world), "to": Epoch.describe(target), "world": target, "view": view, "p": 0.0, "duration_s": duration_s}
 	select(0)
@@ -485,11 +497,9 @@ func _apply_transition(p: float) -> void:
 		var v = village if h.epoch == "from" else transition.view
 		v.show_house(int(h.id), 1.0 - float(h.decay) if h.epoch == "from" else float(h.build))
 	if state.active == "to":
-		_finish_transition()
+		_install_village(transition.world, transition.view)
 
-func _finish_transition() -> void:
-	var target: Dictionary = transition.world
-	var incoming = transition.view
+func _install_village(target: Dictionary, incoming: Node3D) -> void:
 	var was_enabled: bool = weather.enabled
 	var quality: String = weather.quality
 	village.set_landscape_visible(false)    # the incoming landscape is shown below; no frame draws both
@@ -657,6 +667,7 @@ func _refresh(delta: float) -> void:
 		_observer_lang = lang
 		observer.sync(lang)
 		apply_layout(get_viewport().get_visible_rect().size)
+	observer.sync_landscape(period.has("mini_village") and transition.is_empty(), world.get("mini", false), lang)
 	observer.set_detail_hidden(detail_state.open)
 	observer.identity.visible = not detail_state.open and (not card_panel.visible or narrow or get_viewport().get_visible_rect().size.x >= 1000.0)
 	observer.settings_button.visible = not detail_state.open and (narrow or not card_panel.visible)

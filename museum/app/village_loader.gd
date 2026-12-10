@@ -63,7 +63,7 @@ static func _refused(errors: PackedStringArray) -> Dictionary:
 ## -> {loaded, epoch, period, village, terrain, occupied: {house id: {homestead, craft, schedule}}, pending: {house id: homestead}, errors}
 ## An unknown, missing or unreadable epoch gives loaded = false and its error (one line for an unknown id), not a crash further down.
 ## epoch_id "" means the oldest epoch that is not a draft (Epoch.default_id).
-static func load_all(epoch_id: String = "") -> Dictionary:
+static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 	var reg := registry()
 	if reg.is_empty():
 		return _refused(PackedStringArray(["epochs: cannot read %s" % REGISTRY_PATH]))
@@ -86,6 +86,10 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		errors.append("epoch '%s': its manifest says id '%s'" % [epoch_id, period.get("id", "")])
 	if not errors.is_empty():
 		return _refused(errors)
+	if mini:
+		if not period.has("mini_village"):
+			return _refused(PackedStringArray(["epoch '%s' has no Mini landscape" % epoch_id]))
+		period.village = period.mini_village
 	var village = Schema.load_json(DATA + str(period.village.layout))
 	var terrain_data = Schema.load_json(DATA + str(period.village.terrain))
 	var furrows = Schema.load_json(DATA + str(period.village.furrows))
@@ -165,7 +169,7 @@ static func load_all(epoch_id: String = "") -> Dictionary:
 		var resolved := _resolve(homestead, village, terrain, house_id)
 		var ground := _ground_fn(village, terrain, house_id)
 		occupied[house_id] = {"homestead": resolved, "craft": craft, "schedule": Schedule.new(period, craft, resolved, anchors, durations, ground), "durations": durations}
-	return {"loaded": true, "epoch": epoch_id, "period": period, "village": village, "terrain": terrain, "terrain_data": terrain_data, "occupied": occupied, "pending": pending, "errors": errors}
+	return {"loaded": true, "mini": mini, "epoch": epoch_id, "period": period, "village": village, "terrain": terrain, "terrain_data": terrain_data, "occupied": occupied, "pending": pending, "errors": errors}
 
 static func _house_record(village: Dictionary, id: int) -> Dictionary:
 	for h in village.houses:

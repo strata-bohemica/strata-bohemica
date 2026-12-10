@@ -81,6 +81,11 @@ static func validate_period(d: Dictionary) -> PackedStringArray:
 		errors.append("period: village must list layout, furrows and terrain")
 	else:
 		_need(d.village, ["layout", "furrows", "terrain"], "period village", errors)
+	if d.has("mini_village"):
+		if d.mini_village is Dictionary:
+			_need(d.mini_village, ["layout", "furrows", "terrain"], "period mini village", errors)
+		else:
+			errors.append("period: mini_village must list layout, furrows and terrain")
 	for key in ["homesteads", "exhibits"]:
 		if not (d[key] is Array):
 			errors.append("period: %s must be a list" % key)

@@ -7,6 +7,7 @@ const I18n = preload("res://museum/core/i18n.gd")
 const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const WeatherToggle = preload("res://museum/ui/weather_toggle.gd")
 
+signal landscape_requested
 signal next_season_requested
 signal settings_requested
 signal help_requested
@@ -31,6 +32,7 @@ var camera_help: Label
 var shortcuts: Label
 var settings_title: Label
 var next_season_button := Button.new()
+var landscape_button := Button.new()
 
 var _open := ""
 var _lang := "en"
@@ -141,12 +143,23 @@ func _init() -> void:
 	next_season_button.custom_minimum_size = Vector2(44, 44)
 	next_season_button.pressed.connect(func(): next_season_requested.emit())
 	set_box.add_child(next_season_button)
+	landscape_button.name = "LandscapeButton"
+	landscape_button.visible = false
+	landscape_button.focus_mode = Control.FOCUS_NONE
+	landscape_button.custom_minimum_size = Vector2(44, 44)
+	landscape_button.pressed.connect(func(): landscape_requested.emit())
+	set_box.add_child(landscape_button)
 
 	for c in [identity, settings_button, help_popover, settings_popover]:
 		c.z_index = 20
 	catcher.z_index = 10
 	for c in [identity, help_popover, settings_popover]:
 		c.gui_input.connect(_on_surface_input)
+
+func sync_landscape(available: bool, mini: bool, lang: String) -> void:
+	landscape_button.visible = available
+	if available:
+		landscape_button.text = I18n.tr_("ui.use_maxi" if mini else "ui.use_mini", lang)
 
 func _on_surface_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton or event is InputEventMouseMotion \
