@@ -13,6 +13,9 @@ const Season = preload("res://museum/core/season.gd")
 const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
 
+const LandscapeAnimal = preload("res://museum/view/landscape_animal.gd")
+var landscape_animals: Array[LandscapeAnimal] = []
+var _landscape_visible := true
 var terrain
 var village: Dictionary
 var assemblies := preload("res://museum/view/landscape_assemblies.gd").new()
@@ -49,13 +52,16 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		trees.append(tree)
 		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
 	for animal in village.get("landscape_animals", []):
-		var root := Catalogue.instantiate(str(animal.asset))
+		var root := Node3D.new()
+		var model := Catalogue.instantiate(str(animal.asset))
+		root.add_child(model)
 		root.name = str(animal.id)
 		var x := float(animal.pos[0])
 		var z := float(animal.pos[1])
 		root.position = Vector3(x, terrain.height_at(x, z), z)
 		root.rotation.y = deg_to_rad(float(animal.yaw_deg))
 		add_child(root)
+		landscape_animals.append(LandscapeAnimal.new(root, model, animal))
 	for s in village.get("structures", []):
 		var node := Catalogue.instantiate(str(s.model))
 		node.position = Vector3(float(s.pos[0]), terrain.height_at(float(s.pos[0]), float(s.pos[1])), float(s.pos[1]))
@@ -205,7 +211,9 @@ static func _model_box(node: Node3D, root: Node3D) -> AABB:
 		first = false
 	return box
 
-func apply(t: float, night: float, cutaway: bool, season: float = 1.0) -> void:
+func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_length: float = 360.0) -> void:
+	for animal in landscape_animals:
+		animal.sample(t, day_length, terrain, _landscape_visible)
 	for id in homesteads:
 		var info: Dictionary = homesteads[id]
 		info.view.season = season
@@ -281,6 +289,9 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 ## Show or hide this epoch's terrain and trees. During a transition the incoming epoch keeps them hidden so the two
 ## landscapes do not overlap (the ground they share is already on screen); the returning/cleared cover itself is SB-079.
 func set_landscape_visible(on: bool) -> void:
+	_landscape_visible = on
+	for animal in landscape_animals:
+		animal.root.visible = on and animal.present
 	assemblies.visible = on
 	if terrain_view != null:
 		terrain_view.visible = on
