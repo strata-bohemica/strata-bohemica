@@ -130,6 +130,11 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 	for exhibit in period.exhibits:
 		if not FileAccess.file_exists(DATA + "exhibits/%s.json" % exhibit):
 			errors.append("epoch '%s': exhibit '%s' has no file" % [epoch_id, exhibit])
+	if terrain_data.has("shoreline"):
+		var profile = Schema.load_json(DATA + str(terrain_data.shoreline))
+		var problem := preload("res://museum/core/brook_shore.gd").attach(village, profile)
+		if not problem.is_empty():
+			return _refused(PackedStringArray(["%s: %s" % [terrain_data.shoreline, problem]]))
 	var terrain = Terrain.from_dict(terrain_data)
 	for platform in village.get("platforms", []):
 		terrain.level_platform(platform.bounds, float(platform.level_m))

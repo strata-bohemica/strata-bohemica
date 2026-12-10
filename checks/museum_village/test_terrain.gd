@@ -238,6 +238,7 @@ func _init() -> void:
 					in_field += 1
 					break
 		t.ok(in_field >= 4, "hs-%02d: the ploughing line lies in a field (%d of 5 points)" % [id, in_field])
+	_check_mini_landing(t)
 	quit(t.finish("terrain"))
 
 ## (SB-096) Sunken store rooms of every epoch in the terrain cut they declare: every vertex clears the lowered ground.
@@ -297,3 +298,60 @@ func _sunk_rooms_in_cuts(t) -> void:
 		# outside the cut the ground is unchanged (positive control on the real data, not only the fixture)
 		var far := 12.0
 		t.ok(absf(terrain.height_at(far, far)) < 1e-6, "%s: the ground away from the cut stays flat" % r.label)
+
+func _check_mini_landing(t) -> void:
+	var world := preload("res://museum/app/village_loader.gd").load_all("bronze_late", true)
+	t.ok(world.loaded, "Mini loads its editable shore profile")
+	if not world.loaded:
+		return
+	var layout: Dictionary = world.village
+	var ground = world.terrain
+	var toe := Vector2(layout.water_access[0], layout.water_access[1])
+	var reaches_water := false
+	for path in layout.paths:
+		var route := preload("res://museum/core/brook_shore.gd").route(path, layout.landing.approach)
+		if route.back() == layout.water_access:
+			reaches_water = true
+	t.ok(reaches_water, "a household lane terminates at the Mini water access")
+	var footprint = preload("res://museum/core/brook_shore.gd")
+	t.eq(footprint.exposure(toe, layout), 1.0, "bare ground at the landing toe")
+	t.eq(footprint.exposure(Vector2(-38.05, -8), layout), 0.0, "cut bank lies outside the landing")
+	t.ok(absf(ground.height_at(-39, -8) - 3.71) < 0.001, "root bank retains its original height")
+	# The water ribbon uses centreline height plus 0.14 m at both model cross sections.
+	var upstream: float = ground.height_at(-56.86, 24) + 0.14
+	var downstream: float = ground.height_at(-56.39, 28) + 0.14
+	var water := lerpf(upstream, downstream, (toe.y - 24.0) / 4.0)
+	var freeboard: float = ground.height_at(toe.x, toe.y) - water
+	t.ok(freeboard >= 0.0 and freeboard < 0.08, "the landing toe meets the water within 8 cm")
+	for z in [27, 28]:
+		var surface := lerpf(upstream, downstream, (float(z) - 24.0) / 4.0)
+		t.ok(ground.height_at(-55, z) >= surface, "the downstream lip stays above water at z=%d" % z)
+	t.eq(footprint.bank_exposure(Vector2(-38.1, -8), layout.eroded_bank.face), 1.0, "exposed soil at the root fan")
+	t.eq(footprint.bank_exposure(toe, layout.eroded_bank.face), 0.0, "the used landing lies outside the cut face")
+	t.eq(footprint.bank_exposure(Vector2(-42.45, -7.4), layout.eroded_bank.face), 0.0, "opposite gravel is outside the cut face")
+	var view := preload("res://museum/view/terrain_view.gd").new()
+	view.build(ground, layout)
+	for index in layout.paths.size():
+		var points: Array = footprint.route(layout.paths[index], layout.landing.approach)
+		if points.back() != layout.water_access:
+			continue
+		var mesh: Mesh = view._path_insts[index].mesh
+		var arrays := mesh.surface_get_arrays(0)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var left := Vector2(vertices[-3].x, vertices[-3].z)
+		var right := Vector2(vertices[-1].x, vertices[-1].z)
+		t.ok(absf(left.distance_to(right) - 3.6) < 0.001, "the rendered lane flares to 3.6 m at the water")
+		var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		t.ok(colours[-5].a > 0.73, "the worn strip remains continuous at the penultimate shore station")
+	var control := layout.duplicate()
+	control.erase("landing")
+	var uncut := preload("res://museum/view/mini_verges.gd").new()
+	uncut.build(control, ground)
+	t.ok(view.verges.multimesh.instance_count < uncut.multimesh.instance_count, "the access clears actual ground-cover instances")
+	uncut.free()
+	view.free()
+	var rejected := {"paths": [], "water_access": [4, 5]}
+	var original := rejected.duplicate(true)
+	var profile := {"landing": layout.landing, "eroded_bank": layout.eroded_bank}
+	t.eq(footprint.attach(rejected, profile), "the approach must join exactly one existing lane", "reject a disconnected approach")
+	t.eq(rejected, original, "a rejected shoreline leaves the village intact")
