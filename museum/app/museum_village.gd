@@ -754,9 +754,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					if id != 0:
 						select(id)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoom_by(pow(0.90, event.factor if event.factor > 0.0 else 1.0))
+			zoom_by(pow(0.88, event.factor if event.factor > 0.0 else 1.0))
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			zoom_by(pow(1.0 / 0.90, event.factor if event.factor > 0.0 else 1.0))
+			zoom_by(pow(1.0 / 0.88, event.factor if event.factor > 0.0 else 1.0))
 	elif event is InputEventPanGesture:
 		# Godot reports scroll units for a native trackpad pan, versus pixels for a drag.
 		pan_by_pixels(-event.delta * 24.0)
