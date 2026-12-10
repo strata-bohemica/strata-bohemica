@@ -29,16 +29,18 @@ For houses 2 and 5, spinning travels with the spinner, whereas weaving occupies 
 
 ## Spectator baseline
 
-The three baseline orbit images in `evidence/breznice-mini-yards/before` show noon at the desktop overview distance of 175 m with the overlay hidden. Yaw is 20° (default), −40° and 80°. The north cluster lies behind the central roofs at the default yaw. Low additions on the inward side of a far gable can disappear against its roof. The adjacent houses 10 and 11 allow both pilot arrangements to be judged in one frame.
+Both sets of captures include the Mini fauna integrated at `58538a2`. The three baseline orbit images in `evidence/breznice-mini-yards/before` show noon at the desktop overview distance of 175 m with the overlay hidden. Yaw is 20° (default), −40° and 80°. The north cluster lies behind the central roofs at the default yaw. Low additions on the inward side of a far gable can disappear against its roof. The adjacent houses 10 and 11 allow both pilot arrangements to be judged in one frame.
 
 The CSV records the world position of the visible character at eight times between midnight and evening for each house. Work, meals, walking and sleep are driven by the existing household schedule. All 96 sampled positions matched the integrated scene at centimetre precision.
 
 | Yaw | Baseline draws | Final draws | Baseline primitives | Final primitives |
 |---:|---:|---:|---:|---:|
-| 20° | 715 | 720 | 408573 | 409749 |
-| −40° | 827 | 832 | 446579 | 447755 |
-| 80° | 797 | 801 | 434534 | 435550 |
+| 20° | 725 | 730 | 413753 | 414929 |
+| −40° | 837 | 842 | 451435 | 452611 |
+| 80° | 808 | 812 | 440594 | 441610 |
 
 Godot 4.5.1 GL Compatibility on Intel UHD 620. The matched captures use the same fixed 1280 × 720 viewport. At default zoom house 6 has a dark rank of poles off the end of the house, house 10 a broad striking floor, and house 8 a broad turn beside the milker. The spinning yard at house 2 retains grass around its small station. The spring overview shows the ground shape at house 10. Its sheaves appear in summer and autumn. The individual pot profiles at house 11 need a closer look. In the matched autumn pilot pair, house 10 is on the left with its sheaves aligned beside the floor. The small vessels stand on two low boards outside house 11 on the right. [Before](../evidence/breznice-mini-yards/before/autumn-pilots-close.png) · [After](../evidence/breznice-mini-yards/after/autumn-pilots-close.png)
 
 The first pilot returns duplicated the threshing floor and the potter's clay stock. Retaining just the sheaf reserve and the two pottery boards keeps the existing workers' tools legible. The primitive versions cost 51 additional draw calls in the default view. Baking the accepted objects into one coloured surface per household brought the increase down to five. Nine yards use existing terrain vertices for wear. Three need no new surface treatment. Geometry and credits are in [BREZ-YARDS-001](../assets/BREZ-YARDS-001/PROVENANCE.md).
+
+In the web export, the three compressed yard meshes total 12,827 bytes. Before the concurrent fauna merge the matched instrumented web packs differed by 15,004 bytes. Chromium on Intel UHD 620 at 930 × 1000 drew 717 calls before and 722 after. Two alternating-order pairs gave baseline medians of 62.3 and 37.4 ms per frame and yard medians of 63.5 and 42.0 ms (60 frames per run, 12 warm-up frames). Other processes shared the machine. Absolute frame times varied substantially between runs.
