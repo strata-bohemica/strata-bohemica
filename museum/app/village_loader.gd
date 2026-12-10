@@ -120,6 +120,8 @@ static func load_all(epoch_id: String = "", mini := false) -> Dictionary:
 	if not errors.is_empty():
 		return _refused(errors)
 	village["furrows"] = furrows
+	if period.village.has("field_edges"):
+		village["field_edges"] = period.village.field_edges
 	errors.append_array(Schema.validate_furrows(furrows, village.fields.size()))
 	for exhibit in period.exhibits:
 		if not FileAccess.file_exists(DATA + "exhibits/%s.json" % exhibit):

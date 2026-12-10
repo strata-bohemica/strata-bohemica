@@ -13,7 +13,7 @@ static func build(parent: Node3D, terrain, season_id: String) -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var grass: Color = COLOURS[season_id]
-	# A broken sward under the blades keeps the growth readable when a blade is subpixel.
+	# A broken sward under the blades keeps the grass readable when a blade is subpixel.
 	var previous_inner := Vector2.ZERO
 	var previous_outer := Vector2.ZERO
 	for step in 33:
