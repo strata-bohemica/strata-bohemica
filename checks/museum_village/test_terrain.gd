@@ -326,3 +326,24 @@ func _check_mini_landing(t) -> void:
 	t.eq(footprint.bank_exposure(Vector2(-38.1, -8), layout.eroded_bank.face), 1.0, "exposed soil at the root fan")
 	t.eq(footprint.bank_exposure(toe, layout.eroded_bank.face), 0.0, "the used landing lies outside the cut face")
 	t.eq(footprint.bank_exposure(Vector2(-42.45, -7.4), layout.eroded_bank.face), 0.0, "opposite gravel is outside the cut face")
+	var view := preload("res://museum/view/terrain_view.gd").new()
+	view.build(ground, layout)
+	for index in layout.paths.size():
+		var points: Array = footprint.route(layout.paths[index], layout.landing.approach)
+		if points.back() != layout.water_access:
+			continue
+		var mesh: Mesh = view._path_insts[index].mesh
+		var arrays := mesh.surface_get_arrays(0)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var left := Vector2(vertices[-3].x, vertices[-3].z)
+		var right := Vector2(vertices[-1].x, vertices[-1].z)
+		t.ok(absf(left.distance_to(right) - 3.6) < 0.001, "the rendered lane flares to 3.6 m at the water")
+		var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		t.ok(colours[-5].a > 0.73, "the worn strip remains continuous at the penultimate shore station")
+	var control := layout.duplicate()
+	control.erase("landing")
+	var uncut := preload("res://museum/view/mini_verges.gd").new()
+	uncut.build(control, ground)
+	t.ok(view.verges.multimesh.instance_count < uncut.multimesh.instance_count, "the access clears actual ground-cover instances")
+	uncut.free()
+	view.free()

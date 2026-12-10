@@ -7,6 +7,7 @@ const RINGS := 72
 const STRATA := [   # [bottom y, colour] from the base upwards; the top band runs up to the terrain surface
 	[-4.0, Color("#3b2f27")], [-3.0, Color("#8a6a2f")], [-2.4, Color("#4f7a6b")], [-2.2, Color("#a5532f")], [-0.8, Color("#6b5238")], [0.5, Color("#8a6b4b")]]
 
+const BrookLanding = preload("res://museum/view/brook_landing.gd")
 const FurrowField = preload("res://museum/core/furrow_field.gd")
 const Season = preload("res://museum/core/season.gd")
 
@@ -87,12 +88,17 @@ func build(p_terrain, p_village: Dictionary) -> void:
 	for path in village.paths:
 		# bronze_late and hallstatt_c list a path as its points; high_medieval adds kind and class around them
 		var points: Array = path.points if path is Dictionary else path
+		var end_width := 0.0
 		if village.has("landing"):
-			points = preload("res://museum/view/brook_landing.gd").route(points, village.landing.approach)
-		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true), false, true))
+			points = BrookLanding.route(points, village.landing.approach)
+			if points.back() == village.water_access:
+				end_width = float(village.landing.end_width_m)
+		_path_insts.append(_add_surface(_ribbon_mesh(points, 1.7, Color(0.36, 0.27, 0.18), 0.0, 0.85, 0.06, true, [], end_width), false, true))
 	if verges != null:
 		var worn := ShaderMaterial.new()
 		worn.shader = preload("res://museum/view/mini_path.gdshader")
+		if village.has("landing"):
+			worn.set_shader_parameter("bank_toe", Vector2(village.water_access[0], village.water_access[1]))
 		for path in _path_insts:
 			path.material_override = worn
 	if _shared_ground != null:
@@ -192,12 +198,14 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		c = c.lerp(grass.darkened(0.28), 0.72 * fringe)
 	var snow_cover := p_snow
 	if village.has("landing"):
-		var wear := preload("res://museum/view/brook_landing.gd").exposure(p, village)
-		c = c.lerp(Color("#92876c"), wear)
+		var wear := BrookLanding.exposure(p, village)
+		var inland := sqrt(sd) - float(village.stream.width_m) * 0.5
+		var gravel := Color("#645e51").lerp(Color("#9b9075"), smoothstep(0.2, 2.0, inland))
+		c = c.lerp(gravel, wear)
 		# Damp gravel at the waterline shows through the patchy snow.
 		snow_cover *= 1.0 - 0.62 * wear
 	if village.has("eroded_bank"):
-		var face := preload("res://museum/view/brook_landing.gd").bank_exposure(p, village.eroded_bank.face)
+		var face := BrookLanding.bank_exposure(p, village.eroded_bank.face)
 		if face > 0.0:
 			var bank_distance := sqrt(sd) - float(village.stream.width_m) * 0.5
 			var dry_face := smoothstep(0.15, 1.2, bank_distance)
@@ -341,7 +349,7 @@ func _skirt_mesh() -> ArrayMesh:
 	return _mesh(verts, norms, cols, idx)
 
 ## A strip along a polyline of [x, z] points, draped on the ground. Centre alpha a_mid, edges a_edge.
-func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mid: float, lift: float, fade_ends: bool = false, levels: Array = []) -> ArrayMesh:
+func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mid: float, lift: float, fade_ends: bool = false, levels: Array = [], end_width: float = 0.0) -> ArrayMesh:
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
@@ -352,7 +360,13 @@ func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mi
 		var prev := Vector2(points[maxi(i - 1, 0)][0], points[maxi(i - 1, 0)][1])
 		var next := Vector2(points[mini(i + 1, count - 1)][0], points[mini(i + 1, count - 1)][1])
 		var tangent := (next - prev).normalized()
-		var side := Vector2(-tangent.y, tangent.x) * width * 0.5
+		var local_width := width
+		var end_fade := 4.0
+		if end_width > 0.0:
+			var toe := Vector2(points.back()[0], points.back()[1])
+			local_width = lerpf(end_width, width, smoothstep(0.7, 5.0, p.distance_to(toe)))
+			end_fade = 1.25
+		var side := Vector2(-tangent.y, tangent.x) * local_width * 0.5
 		for k in range(3):
 			var q := p + side * (float(k) - 1.0)
 			var y: float = terrain.height_at(q.x, q.y) + lift
@@ -363,7 +377,7 @@ func _ribbon_mesh(points: Array, width: float, color: Color, a_edge: float, a_mi
 			var c := color
 			c.a = a_edge if k != 1 else a_mid
 			if fade_ends:      # a path dies out at both ends instead of ending in a straight cut
-				c.a *= minf(smoothstep(0.0, 4.0, float(i)), smoothstep(0.0, 4.0, float(count - 1 - i)))
+				c.a *= minf(smoothstep(0.0, 4.0, float(i)), smoothstep(0.0, end_fade, float(count - 1 - i)))
 			cols.append(c)
 	for i in range(count - 1):
 		for k in range(2):
