@@ -1617,38 +1617,6 @@
    }
   ]
  },
- "mini-brook-bend": {
-  "landscape": "mini",
-  "epochs": [
-   "bronze_late"
-  ],
-  "xz": [
-   -40.6,
-   -8
-  ],
-  "yaw": 0,
-  "near": [
-   {
-    "model": "TC-BANK-001/alder_root_fan",
-    "offset": [
-     2.55,
-     0.12,
-     0
-    ],
-    "yaw": -90
-   },
-   {
-    "model": "TC-BANK-001/gravel_point_bar",
-    "offset": [
-     -1.85,
-     0.08,
-     0.6
-    ],
-    "yaw": 87
-   }
-  ],
-  "far": []
- },
  "mini-windthrow": {
   "landscape": "mini",
   "epochs": [
