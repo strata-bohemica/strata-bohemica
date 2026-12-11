@@ -102,6 +102,8 @@ func _init() -> void:
 				files[geometry] = true
 			else:
 				triangles += preload("res://museum/view/collection_model.gd").TRIANGLES
+		if landscape == "mini":
+			files["res://assets/BREZ-HUNT-001/deer_load.glb"] = true
 		for path in files:
 			var size := _file_size(str(path))
 			t.ok(size > 0, "%s: %s exists and is not empty" % [epoch, path])

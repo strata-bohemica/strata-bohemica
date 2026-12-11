@@ -1,0 +1,1 @@
+The deer load is derived from the project’s ENE-HUNT-001 deer carcass. The transport pole and lashings were removed and the base placed at ground level. Rendered as an illustrative Late Bronze Age scene (F). CC BY 4.0, see LICENSE-ASSETS.md.

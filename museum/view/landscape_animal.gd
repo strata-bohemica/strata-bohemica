@@ -16,6 +16,7 @@ var present := true
 func _init(anchor: Node3D, body: Node3D, animal: Dictionary) -> void:
 	root = anchor
 	model = body
+	model.scale *= float(animal.get("scale", 1.0))
 	routine = animal.get("routine", {})
 	destination = Vector2(animal.pos[0], animal.pos[1])
 	if routine.is_empty():
@@ -25,6 +26,7 @@ func _init(anchor: Node3D, body: Node3D, animal: Dictionary) -> void:
 	if routine.motion == "stride":
 		gait_material = ShaderMaterial.new()
 		gait_material.shader = DeerGait
+		gait_material.set_shader_parameter("fawn", bool(animal.get("fawn", false)))
 		for mesh in model.find_children("*", "MeshInstance3D", true, false):
 			mesh.material_override = gait_material
 
