@@ -17,7 +17,7 @@ func _initialize() -> void:
 	for visit in 2:
 		if visit > 0:
 			app.toggle_landscape()
-		var dwellings := app.village.structures.filter(func(n): return n.scene_file_path == Catalogue.path("BREZ-DWELLING-001/dwelling"))
+		var dwellings: Array = app.village.structures.filter(func(n): return n.scene_file_path == Catalogue.path("BREZ-DWELLING-001/dwelling"))
 		t.eq(dwellings.size(), 1, "one carved dwelling stands in the Mini")
 		if dwellings.size() == 1:
 			var dwelling: Node3D = dwellings[0]
