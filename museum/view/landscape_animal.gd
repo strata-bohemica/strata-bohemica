@@ -42,6 +42,9 @@ func sample(t: float, day_length: float, terrain, landscape_visible: bool) -> vo
 			elapsed = age
 			break
 	present = elapsed >= 0.0 or not routine.cover
+	if routine.has("visible_hours"):
+		var hour := day_time * 24.0 / day_length
+		present = present or (hour >= float(routine.visible_hours[0]) and hour < float(routine.visible_hours[1]))
 	root.visible = present and landscape_visible
 	var returning := elapsed >= travel + stop
 	var moving := elapsed >= 0.0 and (elapsed < travel or (returning and elapsed < 2.0 * travel + stop))
