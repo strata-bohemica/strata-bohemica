@@ -3,7 +3,6 @@ extends Node3D
 ## Each object has one location even when time runs backwards or the scene is rebuilt.
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const PoseDriver = preload("res://museum/view/pose_driver.gd")
-const DeerLoad = preload("res://assets/BREZ-HUNT-001/deer_load.glb")
 var ground
 var hunter: Node3D
 var butcher: Node3D
@@ -36,7 +35,7 @@ func build(data: Dictionary, terrain, village_elder: Dictionary) -> void:
 	butcher_pose = PoseDriver.new(butcher)
 	butcher.position = _ground_point(woods.get_point_position(0) + Vector2(0.65, 0.65))
 	butcher.rotation.y = -PI * 0.75
-	deer = DeerLoad.instantiate()
+	deer = (load(data.carcass_scene) as PackedScene).instantiate()
 	add_child(deer)
 	hide_roll = Catalogue.instantiate(data.pelt)
 	add_child(hide_roll)
