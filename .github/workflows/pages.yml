@@ -43,8 +43,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: barichello/godot-ci:4.5.1     # Godot 4.5.1 with the export templates
+    outputs:
+      art_only: ${{ steps.audio_scope.outputs.art_only }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Put the export templates where Godot looks (GitHub sets HOME=/github/home inside containers)
         run: |
           V="${GODOT_VERSION:-4.5.1}"
@@ -52,6 +56,18 @@ jobs:
           mv /root/.local/share/godot/export_templates/${V}.stable ~/.local/share/godot/export_templates/${V}.stable
       - name: Install Python for collection staging
         run: apt-get update && apt-get install -y --no-install-recommends python3
+      - name: Determine web audio coverage
+        id: audio_scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse --verify HEAD)" = "$GITHUB_SHA"
+          python3 -m unittest discover -s checks/web_audio -p 'test_*.py'
+          if [ -n "$BASE_SHA" ] && ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA" || true
+          fi
+          echo "art_only=$(python3 checks/web_audio/art_only.py "$BASE_SHA" "$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
       - name: Import and export the museum (Web build, single-threaded, no special headers needed)
         run: |
           mkdir -p build/web
@@ -105,6 +121,7 @@ jobs:
           node "$GITHUB_WORKSPACE/checks/web_collection/download_check.mjs" "$GITHUB_WORKSPACE/web-export"
 
   web-audio:       # records what the web build sends to the audio output (checks/web_audio, museum/README.md); no sound card needed
+    if: needs.build.outputs.art_only != 'true'
     # REPORT-ONLY: `deploy` does not list this job in `needs` (SB-039 review 1, B1). Put `web-audio` back into `deploy.needs`
     # once the check has passed 10 consecutive runs in CI (on pull requests and main) with no failure and no retry used.
     needs: build
