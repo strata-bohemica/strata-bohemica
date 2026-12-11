@@ -200,7 +200,7 @@ func _build_world() -> void:
 	observer.theme = theme
 	observer.z_index = 50
 	observer.settings_requested.connect(open_settings)
-	observer.next_season_requested.connect(advance_season)
+	observer.season_step_requested.connect(advance_season)
 	observer.landscape_requested.connect(toggle_landscape)
 	observer.help_requested.connect(open_help)
 	observer.collection_requested.connect(open_artefact)
@@ -557,8 +557,8 @@ func scrub(fraction: float) -> void:
 	t = DayClock.new(float(period.day_length_s)).time_at(t, fraction)
 
 ## Keep the hour and progress within the season, including when winter wraps to spring.
-func advance_season() -> void:
-	t += Season.year_length(float(period.day_length_s)) / Season.SEASONS.size()
+func advance_season(direction: int = 1) -> void:
+	t += direction * Season.year_length(float(period.day_length_s)) / Season.SEASONS.size()
 
 ## Jump to an annual phase (0..1), keeping the time of day.
 func scrub_year(phase: float) -> void:
@@ -713,7 +713,9 @@ func _refresh(delta: float) -> void:
 	observer.settings_button.visible = not detail_state.open and (narrow or not card_panel.visible)
 	if card_panel.visible and observer.has_open_popover():
 		observer.close_popover()
-	time_bar.sync(f, paused, speed, follow, cutaway, lang, sound.muted, sound.volume, I18n.tr_("season.%s" % season_id, lang), year_phase)
+	var season_name := I18n.tr_("season.%s" % season_id, lang)
+	observer.season_label.text = season_name
+	time_bar.sync(f, paused, speed, follow, cutaway, lang, sound.muted, sound.volume, season_name, year_phase)
 	time_bar.speed_cycle_button.visible = narrow and not detail_state.open
 	weather_toggle.sync(weather.enabled, weather.quality, lang)
 	observer.refresh_popover()
