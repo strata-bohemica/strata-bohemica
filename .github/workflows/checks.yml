@@ -32,10 +32,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install python3 (the sync_assets unit tests)
         run: apt-get update -qq && apt-get install -y -qq python3
-      - name: Run the museum tests (checks/museum_village/run.sh, all suites)
+      - name: Run the museum tests (checks/museum_village/run.sh, Late Bronze Mini)
         shell: bash
         run: |
           godot --version
           start=$(date +%s)
-          checks/museum_village/run.sh
+          checks/museum_village/run.sh --mini
           echo "tests took $(( $(date +%s) - start )) s"

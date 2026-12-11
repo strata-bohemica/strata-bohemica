@@ -61,7 +61,7 @@ jobs:
           python3 tools/stage_collection.py build/web
           ls -la build/web
           du -h build/web/index.pck
-      - name: Visit every epoch in the exported spectator museum
+      - name: Verify the Late Bronze Mini release in the exported museum
         run: |
           project="$PWD"
           run_dir="$(mktemp -d)"

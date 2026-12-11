@@ -40,7 +40,10 @@ static func craft_path(epoch_id: String, craft_id: String) -> String:
 
 ## The registry of epochs (which ones are offered, which are drafts). Empty if it cannot be read.
 static func registry() -> Dictionary:
-	var d = Schema.load_json(REGISTRY_PATH)
+	var path := REGISTRY_PATH
+	if OS.has_feature("editor") and "--test-all-epochs" in OS.get_cmdline_user_args():
+		path = "res://checks/museum_village/fixtures/all_epochs.json"
+	var d = Schema.load_json(path)
 	return d if d is Dictionary else {}
 
 ## The epochs of the registry as {id, year (null if the manifest has none), label, menu_name, draft}, in registry order; `Epoch.sorted_entries`

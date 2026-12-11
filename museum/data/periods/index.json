@@ -1,33 +1,5 @@
 {
   "schema": 1,
-  "epochs": [
-    "bronze_late",
-    "hallstatt_c",
-    "early_slavic",
-    "high_medieval",
-    "eneolithic",
-    "early_bronze",
-    "la_tene",
-    "hillfort_age",
-    "roman_period",
-    "middle_bronze",
-    "late_neolithic",
-    "final_eneolithic",
-    "migration_period",
-    "early_state",
-    "late_medieval"
-  ],
-  "draft": [
-    "eneolithic",
-    "early_bronze",
-    "la_tene",
-    "hillfort_age",
-    "roman_period",
-    "middle_bronze",
-    "late_neolithic",
-    "final_eneolithic",
-    "migration_period",
-    "early_state",
-    "late_medieval"
-  ]
+  "epochs": ["bronze_late"],
+  "draft": []
 }

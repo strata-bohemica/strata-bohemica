@@ -1,3 +1,5 @@
+The default headless run and CI target the public Late Bronze Mini release. Use `checks/museum_village/run.sh --all` for the archived multi-epoch registry and full suite.
+
 # Jak spustit kontroly muzea
 
 ## Co je potřeba

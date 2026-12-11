@@ -140,7 +140,8 @@ func _init() -> void:
 	_grinding_card(t)
 	_pottery(t, all)
 	_store_exhibit(t)
-	_early_slavic(t)
+	if "--test-mini" not in OS.get_cmdline_user_args():
+		_early_slavic(t)
 	# Catalogue.anchor refuses an anchor local to a bone (SB-224)
 	t.ok(Catalogue.anchor("HAL-PERSON-001/person_hal_a", "carry_anchor").is_empty(), "a bone-local anchor (carry_anchor on hand.R) is refused")
 	for house_ref in ["HOUSE-004/house_004_plain", "HOUSE-005/house_005_plain"]:

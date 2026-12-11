@@ -29,14 +29,18 @@ func _init() -> void:
 	var rows := []
 	var detail_costs := {}
 	var worlds := []
+	var mini_only := "--test-mini" in OS.get_cmdline_user_args()
 	for file in DirAccess.get_files_at(DATA + "periods"):
 		if not file.ends_with(".json") or file == "index.json":
+			continue
+		if mini_only and file != "bronze_late.json":
 			continue
 		var period = Schema.load_json(DATA + "periods/" + file)
 		t.ok(period is Dictionary and period.has("id"), "%s: period manifest loads" % file)
 		if not (period is Dictionary) or not period.has("id"):
 			continue
-		worlds.append(period)
+		if not mini_only:
+			worlds.append(period)
 		if period.has("mini_village"):
 			var mini = period.duplicate()
 			mini.village = period.mini_village
@@ -149,7 +153,7 @@ func _init() -> void:
 		rows.append("%-14s %7.2f MB %8d tris %7.1f ms %3d models + %d previews" % [epoch, mb, triangles, elapsed, files.size(), preview_refs.size()])
 	for row in rows:
 		print("budget ", row)
-	for epoch in budget.epochs:
+	for epoch in (["bronze_late"] if mini_only else budget.epochs.keys()):
 		t.ok(seen.has(str(epoch)), "%s: the budget row names a real period manifest" % epoch)
 	quit(t.finish("budget"))
 
