@@ -163,6 +163,9 @@ func _check_mini(t, app) -> void:
 	t.ok(ground.verges.get_node("WoodlandFloor").mesh != null and ground._water_inst.material_override is ShaderMaterial, "woodland litter and shallow water are present")
 	var carrier: Dictionary = app.village.people.filter(func(p): return p.has("delivery"))[0]
 	var trip = carrier.delivery
+	var workstation: Vector3 = app.village.workplace_world(3)
+	var grinder := Vector2(workstation.x, workstation.z)
+	t.ok(grinder.distance_to(trip.route.get_closest_point(grinder)) > 2.0, "carrier clears the grinder and quern")
 	var pig := Vector2(4.82, -16.31)
 	t.ok(pig.distance_to(trip.route.get_closest_point(pig)) > 1.3, "carrier clears the grinder’s pig")
 	var length: float = trip.route.get_baked_length()
