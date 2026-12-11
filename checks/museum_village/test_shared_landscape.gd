@@ -232,6 +232,13 @@ func _check_mini(t, app) -> void:
 	var carried: Transform3D = hunt.deer.transform
 	village.apply(0.55 * 360, 0.0, false)
 	t.ok(hunt.butcher.visible and hunt.butcher_pose.player.current_animation == "butcher_cut" and hunt.deer.visible, "a second adult works on the delivered deer")
+	var house: Dictionary = app.world.village.houses.filter(func(h): return int(h.id) == 6)[0]
+	var wear: Dictionary = app.world.village.yard_wear["6"]
+	var frame := Transform2D(-deg_to_rad(float(house.yaw_deg)), Vector2(house.pos[0], house.pos[1]))
+	for actor in [hunt.butcher, hunt.deer]:
+		var at := frame.affine_inverse() * Vector2(actor.position.x, actor.position.z)
+		var offset := at - Vector2(wear.center[0], wear.center[1])
+		t.ok((offset / Vector2(wear.radii[0], wear.radii[1])).length() < 1.0, "preparation stays inside the worn front yard of house 6")
 	village.apply(0.70 * 360, 0.0, false)
 	t.ok(hunt.meat.visible and hunt.meat.position.distance_to(hunt.hunter.position) < 1.2, "hunter carries the meat tray to the cook")
 	village.apply(0.80 * 360, 0.0, false)
