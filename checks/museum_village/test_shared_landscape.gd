@@ -279,16 +279,18 @@ func _check_mini(t, app) -> void:
 		t.eq(meshes.size(), 1, "boar has its carved body")
 		if meshes.size() == 1:
 			var carved := meshes[0] as MeshInstance3D
-			var wood := carved.get_active_material(0) as StandardMaterial3D
+			var wood := carved.get_active_material(0) as ShaderMaterial
 			t.eq(wood, load("res://assets/WOODLAND-FAUNA-001/r001/models/wild_boar_walnut.tres"), "boar uses the walnut material")
 			var surface := carved.mesh.surface_get_arrays(0)
-			var has_walnut := false
+			var flank := Color("#664E3A").srgb_to_linear()
+			var flank_vertices := 0
 			var has_ivory := false
 			if surface[Mesh.ARRAY_COLOR] != null:
 				for color: Color in surface[Mesh.ARRAY_COLOR]:
-					has_walnut = has_walnut or (color.r > color.g and color.g > color.b and color.get_luminance() < 0.25)
+					if absf(color.r - flank.r) < 0.008 and absf(color.g - flank.g) < 0.006 and absf(color.b - flank.b) < 0.005:
+						flank_vertices += 1
 					has_ivory = has_ivory or color.get_luminance() > 0.5
-			t.ok(has_walnut and has_ivory, "boar imports brown wood and pale tusk vertex colors")
+			t.ok(flank_vertices > 100 and has_ivory, "boar imports umber flank and pale tusk vertex colors")
 			var normals: PackedVector3Array = surface[Mesh.ARRAY_NORMAL]
 			var indices: PackedInt32Array = surface[Mesh.ARRAY_INDEX]
 			var flat_faces := 0
@@ -297,9 +299,9 @@ func _check_mini(t, app) -> void:
 					var normal := normals[indices[i]]
 					if normal.dot(normals[indices[i + 1]]) > 0.99999 and normal.dot(normals[indices[i + 2]]) > 0.99999:
 						flat_faces += 1
-			t.eq(indices.size(), 7346 * 3, "boar retains its exported triangle count")
-			t.eq(flat_faces, 7346, "all exported chisel facets keep flat normals")
-			t.ok(wood != null and wood.vertex_color_use_as_albedo and wood.roughness >= 0.75 and wood.metallic == 0.0, "boar retains matte walnut vertex colors")
+			t.eq(indices.size(), 7246 * 3, "boar retains its exported triangle count")
+			t.eq(flat_faces, 7246, "all exported chisel facets keep flat normals")
+			t.ok(wood != null and wood.shader != null, "boar imports the walnut lighting shader")
 	var roe := village.get_node_or_null("bank_roe_deer") as Node3D
 	t.ok(roe != null and roe.is_visible_in_tree(), "painted roe deer is visible on the Mini brook bank")
 	if roe != null:

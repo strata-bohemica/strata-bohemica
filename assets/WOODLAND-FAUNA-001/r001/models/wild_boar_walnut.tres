@@ -1,9 +1,21 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[sub_resource type="Shader" id="Shader_wood"]
+code = "shader_type spatial;
+render_mode cull_disabled;
+
+void fragment() {
+    vec3 stain = COLOR.rgb;
+    if (OUTPUT_IS_SRGB) {
+        stain = mix(12.92 * stain, 1.055 * pow(stain, vec3(1.0 / 2.4)) - 0.055, greaterThan(stain, vec3(0.0031308)));
+    }
+    ALBEDO = stain;
+    ROUGHNESS = 0.78;
+    METALLIC = 0.0;
+    SPECULAR = 0.12;
+}
+"
 
 [resource]
 resource_name = "M_Carved_WildBoar"
-cull_mode = 2
-vertex_color_use_as_albedo = true
-roughness = 0.76
-metallic = 0.0
-metallic_specular = 0.1
+shader = SubResource("Shader_wood")
