@@ -4,6 +4,10 @@ extends Node3D
 const Catalogue = preload("res://museum/assets/catalogue.gd")
 const PoseDriver = preload("res://museum/view/pose_driver.gd")
 var ground
+var bow: Node3D
+var quarry: Node3D
+var gait := ShaderMaterial.new()
+var deer_run := Curve2D.new()
 var hunter: Node3D
 var butcher: Node3D
 var elder: Dictionary
@@ -20,16 +24,21 @@ var skinner := Curve2D.new()
 func build(data: Dictionary, terrain, village_elder: Dictionary) -> void:
 	ground = terrain
 	elder = village_elder
-	for pair: Array in [[woods, data.woods], [cook, data.cook], [approach, data.elder_approach], [skinner, data.skinner]]:
+	for pair: Array in [[deer_run, data.deer_run], [woods, data.woods], [cook, data.cook], [approach, data.elder_approach], [skinner, data.skinner]]:
 		for point in pair[1]:
 			pair[0].add_point(Vector2(point[0], point[1]))
 	hunter = Catalogue.instantiate(data.hunter)
 	add_child(hunter)
 	hunter_pose = PoseDriver.new(hunter)
-	var bow := Catalogue.instantiate(data.bow)
+	bow = Catalogue.instantiate(data.bow)
 	hunter.add_child(bow)
 	bow.position = Vector3(0.20, 1.10, -0.21)
 	bow.rotation.z = 0.50
+	quarry = Catalogue.instantiate(data.quarry)
+	add_child(quarry)
+	gait.shader = preload("res://museum/view/deer_gait.gdshader")
+	for mesh in quarry.find_children("*", "MeshInstance3D", true, false):
+		mesh.material_override = gait
 	butcher = Catalogue.instantiate(data.butcher)
 	add_child(butcher)
 	butcher_pose = PoseDriver.new(butcher)
@@ -72,16 +81,23 @@ func _pose(driver, clip: String, t: float) -> void:
 
 func sample(t: float, day: float) -> void:
 	var f := fposmod(t, day)/day
-	hunter.visible = f >= 0.22 and f < 0.90 and not (f >= 0.32 and f < 0.39)
+	hunter.visible = f >= 0.22 and f < 0.90
 	butcher.visible = f >= 0.485 and f < 0.64
-	deer.visible = f >= 0.39 and f < 0.62
+	deer.visible = f >= 0.371 and f < 0.62
 	meat.visible = f >= 0.62 and f < 0.90
 	hide_roll.visible = f >= 0.62 and f < 0.96
 	var home := _ground_point(woods.get_point_position(0))
 	var clip := "idle"
 	if f < 0.39:
-		_walk(hunter, woods, (f-0.22)/0.10)
+		# Pause on the far bank for the encounter, then walk to the fallen deer.
+		var outward := minf(0.90, (f-0.22)/0.12)
+		outward += 0.10 * smoothstep(0.371, 0.386, f)
+		_walk(hunter, woods, outward)
 		clip = "walk"
+		if f >= 0.328 and f < 0.371:
+			clip = "idle"
+			var target := _ground_point(deer_run.sample_baked(deer_run.get_baked_length() * smoothstep(0.35,0.368,f)))
+			hunter.rotation.y = atan2(target.x-hunter.position.x,target.z-hunter.position.z)
 	elif f < 0.49:
 		_walk(hunter, woods, (f-0.39)/0.10, true)
 		clip = "carry_walk"
@@ -92,13 +108,25 @@ func sample(t: float, day: float) -> void:
 			clip = "walk" if f >= 0.79 else "idle"
 		elif f >= 0.65:
 			clip = "carry_walk"
+	quarry.visible = f >= 0.27 and f < 0.371
+	if quarry.visible:
+		_walk(quarry, deer_run, smoothstep(0.35,0.368,f))
+		quarry.rotation.z = PI * 0.5 * smoothstep(0.365,0.371,f)
+		gait.set_shader_parameter("stride", sin(t*6.0) if f >= 0.35 and f < 0.365 else 0.0)
+	var gesture := smoothstep(0.333,0.345,f) - smoothstep(0.355,0.362,f)
+	bow.position = Vector3(0.20,1.10,-0.21).lerp(Vector3(0.24,1.08,0.40), gesture)
 	if hunter.visible:
 		_pose(hunter_pose, clip, t)
 	if deer.visible:
 		var settle := smoothstep(0.49,0.498,f)
 		var back := hunter.position + hunter.transform.basis * Vector3(-0.12,1.19,-0.27)
+		var fallen := _ground_point(deer_run.get_point_position(deer_run.point_count-1)) + Vector3.UP*0.32
+		back = fallen.lerp(back, smoothstep(0.386,0.39,f))
 		deer.position = back.lerp(home + Vector3(0.25,0.38,0.52), settle)
-		deer.rotation = Vector3(0, lerp_angle(hunter.rotation.y + PI*0.50, PI*0.65, settle), PI*0.50)
+		var end_index := deer_run.point_count - 1
+		var heading := deer_run.get_point_position(end_index) - deer_run.get_point_position(end_index - 1)
+		var carry_yaw := lerp_angle(atan2(heading.x,heading.y), hunter.rotation.y + PI*0.5, smoothstep(0.386,0.39,f))
+		deer.rotation = Vector3(0, lerp_angle(carry_yaw, PI*0.65, settle), PI*0.50)
 	if butcher.visible:
 		var work_time := (f-0.485)*day
 		if work_time < 1.4:
