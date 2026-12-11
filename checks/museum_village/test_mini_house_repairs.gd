@@ -23,6 +23,14 @@ func _initialize() -> void:
 			var dwelling: Node3D = dwellings[0]
 			t.ok(dwelling.find_child("Dwelling_Thatch", true, false) != null, "carved roof loaded")
 			t.ok(dwelling.position.is_equal_approx(Vector3(17, 15.49, -31)), "dwelling stands on its level floor")
+		var figure := app.village.assemblies.get_node_or_null("BREZ-WOMAN-001") as Node3D
+		t.ok(figure != null, "the carved woman stands by the Mini dwelling")
+		if figure != null and dwellings.size() == 1:
+			t.ok(figure.position.is_equal_approx(dwellings[0].position + Vector3(1.4, 0, 3.65)), "the woman stands outside the doorway on the same level pad")
+			app.village.assemblies.update_camera(figure.global_position + Vector3(0, 1, 4))
+			await process_frame
+			var rigs := figure.find_children("*", "Skeleton3D", true, false)
+			t.ok(rigs.size() == 1 and rigs[0].get_bone_count() == 22, "approaching the doorway loads the woman's rigged model")
 		for h in app.world.village.houses:
 			var id := int(h.id)
 			var kind: String = EXPECTED[id - 1]

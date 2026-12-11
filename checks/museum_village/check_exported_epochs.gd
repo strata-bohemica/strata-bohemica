@@ -107,6 +107,13 @@ func _visit() -> void:
 		app.observer.landscape_button.pressed.emit()
 		app._refresh(0)
 		check(app.world.village.disc_radius_m == 70 and app.village.house_roots.size() == 12, "original Late Bronze village missing from Web export")
+		var woman := app.village.assemblies.get_node_or_null("BREZ-WOMAN-001") as Node3D
+		check(woman != null, "carved woman missing from the exported Mini")
+		if woman != null:
+			app.village.assemblies.update_camera(woman.global_position)
+			await process_frame
+			check(woman.find_children("*", "Skeleton3D", true, false).size() == 1, "doorway figure detail missing from the exported Mini")
+			check(not ResourceLoader.exists(Catalogue.path("BREZ-WOMAN-001/standing")), "doorway figure detail included in startup pack")
 		var bank = app.village.terrain_view.get_node("BrookBend")
 		check(bank.get_node("Roots").mesh != null and bank.get_node("Gravel").multimesh.instance_count > 100, "missing fitted brook shore")
 		app.observer.landscape_button.pressed.emit()
