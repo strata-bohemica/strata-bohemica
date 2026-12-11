@@ -220,19 +220,29 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_lengt
 	for p in people:
 		if p.def.has("play_start"):
 			var play := ChildPlay.at(t, day_length, float(p.def.play_start), p.lengths)
-			p.root.visible = play.visible
+			p["performing"] = play.visible
+			p.root.visible = play.visible or _children_outdoors(t, day_length)
 			if play.visible:
 				var x := float(p.def.pos[0]) + float(play.x)
 				var z := float(p.def.pos[1])
 				p.root.position = Vector3(x, terrain.height_at(x, z) + float(play.lift), z)
 				p.root.rotation.y = play.yaw
 				p.driver.apply(play.clip, play.time)
+			elif p.root.visible:
+				var pos := Vector2(float(p.def.pos[0]), float(p.def.pos[1]))
+				if fposmod(t, day_length) > float(p.def.play_start) * day_length:
+					pos.x -= ChildPlay.HALF_M
+				_rest_child(p, pos, float(p.def.get("yaw_deg", 0.0)) * PI / 180.0, t)
 			continue
 		var watched: int = int(p.def.watch.house) if p.def.has("watch") else -1
 		if homesteads.has(watched):
 			var state: Dictionary = Watcher.state_at(p.def, homesteads[watched].schedule, t, p.lengths)
-			p.root.visible = state.visible
+			p["performing"] = state.visible
+			p.root.visible = state.visible or _children_outdoors(t, day_length)
 			if not state.visible:
+				if p.root.visible:
+					var rest: Vector2 = p.watch_origin + Vector2(Watcher.APPROACH_M, 0).rotated(-float(p.house_yaw))
+					_rest_child(p, rest, float(p.house_yaw), t)
 				continue
 			var xz: Vector2 = p.watch_origin + Vector2(float(state.offset_x), 0).rotated(-float(p.house_yaw))
 			p.root.position = Vector3(xz.x, terrain.height_at(xz.x, xz.y), xz.y)
@@ -243,6 +253,16 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_lengt
 		p.driver.apply(pose.clip, float(pose.clip_time))
 	for house in empty_houses:
 		house.visible = not cutaway
+
+func _children_outdoors(t: float, day_length: float) -> bool:
+	var hour := fposmod(t, day_length) / day_length * 24.0
+	return hour >= 6.0 and hour < 18.0
+
+func _rest_child(person: Dictionary, pos: Vector2, yaw: float, t: float) -> void:
+	person.root.position = Vector3(pos.x, terrain.height_at(pos.x, pos.y), pos.y)
+	person.root.rotation.y = yaw
+	var pose := Animals.pose_at(person.def, t, person.lengths)
+	person.driver.apply(pose.clip, pose.clip_time)
 
 ## The surfaces of a tree that carry leaves (the material names come from the VEG-001 asset).
 func _leaf_surfaces(node: Node3D) -> Array:
@@ -319,7 +339,7 @@ func show_house(id: int, amount: float) -> void:
 ## A null target lets the spectator return to their own overview between appearances.
 func child_camera_target() -> Variant:
 	for p in people:
-		if not p.root.visible:
+		if not p.get("performing", false):
 			continue
 		var point: Vector2
 		if p.def.has("watch"):
