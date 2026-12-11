@@ -107,6 +107,22 @@ func build(p_terrain, p_village: Dictionary) -> void:
 		water.append(p)
 	_water_inst = _add_surface(_ribbon_mesh(water, float(village.stream.width_m), Color(0.28, 0.5, 0.45), 0.7, 0.85, 0.14), false, true)
 
+	if village.stream.has("bend"):
+		var bend: Dictionary = village.stream.bend
+		var soil := ShaderMaterial.new()
+		soil.shader = preload("res://museum/view/mini_bank_soil.gdshader")
+		soil.set_shader_parameter("bend", Vector2(bend.center[0], bend.center[1]))
+		_ground_inst.material_override = soil
+		var shore := preload("res://museum/view/mini_brook_bend.gd").new()
+		shore.name = "BrookBend"
+		add_child(shore)
+		shore.build(bend, terrain)
+		var water_material := ShaderMaterial.new()
+		water_material.shader = preload("res://museum/view/mini_brook.gdshader")
+		water_material.set_shader_parameter("root_tip", Vector2(bend.root_tip[0], bend.root_tip[1]))
+		water_material.set_shader_parameter("gravel", Vector2(bend.gravel[0], bend.gravel[1]))
+		_water_inst.material_override = water_material
+
 func _update_field_edges() -> void:
 	if _field_edges == null:
 		return
@@ -143,6 +159,8 @@ func apply_season(p_season_id: String, p_year_phase: float, p_snow: float) -> vo
 		verges.apply_season(season_id, snow)
 	if _ground_inst != null:
 		_ground_inst.mesh = _ground_mesh(year_phase, snow)
+		if _ground_inst.material_override is ShaderMaterial:
+			_ground_inst.material_override.set_shader_parameter("snow", snow)
 	for k in range(_furrow_insts.size()):
 		_furrow_insts[k].mesh = _field_patch(k, year_phase, snow)
 		if k == 0 and _field_edges != null:
@@ -207,6 +225,7 @@ func _ground_color(x: float, z: float, h: float, n: Vector3, p_season_id: String
 		var bank := sqrt(sd) - float(village.stream.width_m) * 0.5
 		var grain := sin(0.9 * x + 0.35 * z) * cos(0.68 * z)
 		c = c.lerp(Color("#655640"), 0.82 * (1.0 - smoothstep(0.0, 1.5 + 0.45 * grain, bank)))
+		c = c.lerp(Color("#403931"), 0.7 * (1.0 - smoothstep(0.05, 0.9, absf(bank))))
 		var fringe := smoothstep(0.4, 2.0, bank) * (1.0 - smoothstep(2.0, 5.5 + grain, bank))
 		c = c.lerp(grass.darkened(0.28), 0.72 * fringe)
 	if p_snow > 0.0:
@@ -401,5 +420,7 @@ func set_collision_active(active: bool) -> void:
 		_shared_ground.surface.collision_layer = 1 if active else 0
 
 func set_canopy_wind(t: float, strength: float, direction: Vector2) -> void:
+	if _water_inst != null and _water_inst.material_override is ShaderMaterial:
+		_water_inst.material_override.set_shader_parameter("phase", fposmod(t, TAU * 5.0))
 	if _shared_ground != null and _shared_ground.has_method("set_canopy_wind"):
 		_shared_ground.set_canopy_wind(t, strength, direction)

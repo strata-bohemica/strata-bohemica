@@ -105,6 +105,11 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		person.scale = Vector3.ONE * float(p.get("scale", 1.0))
 		add_child(person)
 		entry["driver"] = PoseDriver.new(person)
+		if p.has("grain_delivery"):
+			var delivery := preload("res://museum/view/mini_grain_delivery.gd").new()
+			add_child(delivery)
+			delivery.build(p.grain_delivery)
+			entry["delivery"] = delivery
 		people.append(entry)
 	for b in village.get("barrows", []):
 		var barrow := BarrowView.new()
@@ -218,6 +223,9 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_lengt
 		info.view.season = season
 		info.view.apply(info.schedule.state_at(t), night, cutaway, t)
 	for p in people:
+		if p.has("delivery"):
+			p.delivery.sample(p, terrain, t, day_length)
+			continue
 		if p.def.has("play_start"):
 			var play := ChildPlay.at(t, day_length, float(p.def.play_start), p.lengths)
 			p["performing"] = play.visible

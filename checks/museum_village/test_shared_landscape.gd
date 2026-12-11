@@ -158,13 +158,34 @@ func _check_mini(t, app) -> void:
 		t.eq(boards.visible, season in ["spring", "autumn"], "unfired pottery boards in " + season)
 		t.eq(reserve.visible, season in ["summer", "autumn"], "sheaf reserve in " + season)
 	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
-	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
-	var bank = app.village.assemblies.get_node("mini-brook-bend")
-	app.village.assemblies.update_camera(bank.global_position, false)
-	var parts = bank.get_child(0).get_children()
-	t.eq(parts.size(), 2, "bank includes roots and gravel")
-	for part in parts:
-		t.ok(part.geometry_preview != null and part.mesh == null, "bank has solid geometry before streaming " + part.ref)
+	var bank = ground.get_node("BrookBend")
+	t.ok(bank.get_node("Roots").mesh != null and bank.get_node("Gravel").multimesh.instance_count == 180, "solid roots and individual stones built on the Mini terrain")
+	t.ok(ground.verges.get_node("WoodlandFloor").mesh != null and ground._water_inst.material_override is ShaderMaterial, "woodland litter and shallow water are present")
+	var carrier: Dictionary = app.village.people.filter(func(p): return p.has("delivery"))[0]
+	var trip = carrier.delivery
+	var workstation: Vector3 = app.village.workplace_world(3)
+	var grinder := Vector2(workstation.x, workstation.z)
+	t.ok(grinder.distance_to(trip.route.get_closest_point(grinder)) > 2.0, "carrier clears the grinder and quern")
+	var pig := Vector2(4.82, -16.31)
+	t.ok(pig.distance_to(trip.route.get_closest_point(pig)) > 1.3, "carrier clears the grinder’s pig")
+	var length: float = trip.route.get_baked_length()
+	var start: float = trip.start_fraction * 360.0
+	var arrive: float = start + length / trip.WALK_SPEED + trip.HANDLE + (length-trip.drop_distance) / trip.CARRY_SPEED
+	app.village.apply(arrive - 5.0, 0.0, false)
+	t.eq(carrier.driver.player.current_animation, "carry_walk", "elder approaches grinder with the grain")
+	var load_position: Vector3 = trip.tray.position
+	app.village.apply(start + length / trip.WALK_SPEED + trip.HANDLE * 0.45, 0.0, false)
+	var grip: Vector3 = trip.tray.position - carrier.root.position
+	t.ok(grip.dot(carrier.root.transform.basis.z) > 0.5, "elder faces the tray as it is lifted")
+	app.village.apply(arrive + trip.HANDLE + trip.PAUSE + 1.0, 0.0, false)
+	t.eq(carrier.driver.player.current_animation, "walk", "elder departs empty-handed")
+	var deposited: Vector3 = trip.tray.position
+	var spot := Vector2(deposited.x, deposited.z)
+	t.ok(spot.distance_to(trip.route.get_closest_point(spot)) > 0.42, "set-down leaves the footpath clear")
+	app.village.apply(arrive + 20.0, 0.0, false)
+	t.eq(trip.tray.position, deposited, "grain stays at the grinder")
+	app.village.apply(arrive - 5.0, 0.0, false)
+	t.eq(trip.tray.position, load_position, "seeking back restores the carried load")
 
 	for id in ["hind", "hare", "ewe", "lamb"]:
 		var animal := app.village.get_node_or_null(NodePath(id)) as Node3D

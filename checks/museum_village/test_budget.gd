@@ -78,7 +78,7 @@ func _init() -> void:
 			var ep := DATA + "exhibits/%s.json" % str(exhibit)
 			if FileAccess.file_exists(ep):
 				_collect(Schema.load_json(ep), refs)
-		t.ok(preview_refs.has("TC-BANK-001/alder_root_fan" if landscape == "mini" else "TC-BACKWATER-001/oxbow_neck") and preview_refs.has(collection[0].model),
+		t.ok(preview_refs.has("TC-WINDTHROW-001/hinged_trunk" if landscape == "mini" else "TC-BACKWATER-001/oxbow_neck") and preview_refs.has(collection[0].model),
 			"%s includes the persistent brook and the inspection collection" % epoch)
 		t.eq(preview_refs.has("TC-SLAVOVEN-001/repair_clay_stack"), epoch == "early_slavic",
 			"%s counts the Slav workshop only in its own epoch" % epoch)
