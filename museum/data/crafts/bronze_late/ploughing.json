@@ -14,7 +14,9 @@
     "walk": "plough_walk",
     "enter": "plough_enter",
     "exit": "plough_exit",
-    "turn_hold_s": 1.2
+    "turn_hold_s": 8.0,
+    "turn_radius_m": 1.2,
+    "yoke_lead_m": 1.98
   },
   "props": [
     {

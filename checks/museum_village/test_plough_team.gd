@@ -127,7 +127,7 @@ func _run(t, label: String, sched) -> Dictionary:
 		if turning and not prev_turning:
 			turn_start = x
 			if st.skin == "worker":
-				if st.pos.distance_to(sched.line_start) < 1.0:
+				if (st.pos - sched.line_start).dot(sched.line_dir) < float(sched.travel.length) * 0.5:
 					stats.turns_back += 1
 				else:
 					stats.turns_fwd += 1
@@ -142,7 +142,7 @@ func _run(t, label: String, sched) -> Dictionary:
 	for tm in times:
 		var st: Dictionary = sched.state_at(tm)
 		hv.apply(st, 0.0, false, tm)
-		var clip: String = "walk" if st.travel.moving else "idle"
+		var clip: String = "walk" if st.team.moving else "idle"
 		for k in hv.animals.size():
 			var ox = hv.animals[k]
 			var d := _lowest_above(ox, true)
@@ -212,7 +212,7 @@ func _continuity(t, view_info: Dictionary) -> Dictionary:
 	var beam_hitch := yoke.find_child("beam_hitch", true, false) as Node3D
 	var stilt := hv.skins.worker.root.find_child("stilt_hold", true, false) as Node3D
 	var r := {"step": 0.0, "step_at": 0.0, "start_step": 0.0, "starts": 0, "rest_gap": INF, "ard_step": 0.0, "ard_rot": 0.0, "hand": 0.0, "gap_full": 0.0, "gap": 0.0,
-		"gap_long": 0, "nose_turn": INF, "nose_bad": 0, "nose_bad_at": "", "frames_work": 0, "full_hitch_frames": 0}
+		"gap_long": 0, "nose_turn": INF, "turn_high": -INF, "nose_bad": 0, "nose_bad_at": "", "frames_work": 0, "full_hitch_frames": 0}
 	var prev := []
 	var prev_phase := ""
 	var prev_ard := Transform3D.IDENTITY
@@ -256,6 +256,7 @@ func _continuity(t, view_info: Dictionary) -> Dictionary:
 				var low := _ard_lowest(mi, verts)
 				if stage == "turn":
 					r.nose_turn = minf(r.nose_turn, low)
+					r.turn_high = maxf(r.turn_high, low)
 				# under the ground by more than the walk's furrow depth is allowed only at the ends of the exit and enter clips,
 				# where the plough goes out of and into the soil
 				var len_s: float = float(sched.durations.worker.get(st.clip, 1.0))
@@ -280,6 +281,7 @@ func _continuity_checks(t, r: Dictionary) -> void:
 	t.ok(r.gap_full <= MAX_HITCH_M, "the plough stays hitched through the turn: hitch to hitch within %.0f cm in every frame the team is fully hitched, enter, exit and turn included (worst %.4f m)" % [MAX_HITCH_M * 100.0, r.gap_full])
 	t.ok(r.gap <= MAX_HITCH_RAMP_M, "the hitch gap never exceeds %.2f m, at the ends of a work segment where the team is let out of the hitch (worst %.3f m)" % [MAX_HITCH_RAMP_M, r.gap])
 	t.ok(r.gap_long <= 8 * 15, "the gap is over 0.3 m only for a moment at each end of a work segment (%d frames in 8 ends)" % r.gap_long)
+	t.ok(r.turn_high < 0.40, "share stays near the soil during the turn (highest %.3f m)" % r.turn_high)
 	t.ok(r.nose_turn > -0.02, "the share is out of the ground through the turn (lowest %+.3f m over the terrain; the clip put it 1.1 m under)" % r.nose_turn)
 	t.ok(r.nose_bad == 0, "the share is more than 5 cm under the ground only while the plough goes into or out of the soil (%d sampled frames %s)" % [r.nose_bad, r.nose_bad_at])
 	t.ok(r.ard_step <= MAX_ARD_STEP_M, "the plough moves at most %.2f m between 1/60 s frames (worst %.4f m)" % [MAX_ARD_STEP_M, r.ard_step])
@@ -301,7 +303,7 @@ func _controls(t, view_info: Dictionary) -> void:
 			old_worst = maxf(old_worst, p.distance_to(old_prev))
 		old_prev = p
 	hv.team_from_schedule = true
-	t.ok(old_worst > 5.0, "positive control: with the team posed from the stale worker skin the check sees the jump (%.2f m in 0.25 s)" % old_worst)
+	t.ok(old_worst > MAX_START_STEP_M * 10, "positive control: with the team posed from the stale worker skin the check sees the jump (%.2f m in 0.25 s)" % old_worst)
 	hv.aim_plough = false                  # the plough as the clips pose it
 	var ard: Node3D = hv.props.ard.nodes[0]
 	var mi := ard.find_child("ARD", true, false) as MeshInstance3D
@@ -365,10 +367,51 @@ func _mini_edges(t) -> void:
 	hv = mini.homesteads[1].view
 	_calibrate()
 	_run(t, "Mini east plot", mini.homesteads[1].schedule)
+	var schedule = mini.homesteads[1].schedule
+	var spec: Dictionary = schedule.travel
+	var midturn := float(spec.length) / float(spec.speed) + float(schedule.durations.worker[spec.exit]) + float(spec.turn_hold_s) * 0.5
+	var at: Dictionary = schedule._travel_at(midturn)
+	var next: Dictionary = schedule._travel_at(midturn + 0.1)
+	var forward := Vector3(sin(float(at.yaw)), 0, cos(float(at.yaw)))
+	var next_forward := Vector3(sin(float(next.yaw)), 0, cos(float(next.yaw)))
+	var step: Vector3 = next.pos + next_forward * float(spec.yoke_lead_m) - at.pos - forward * float(spec.yoke_lead_m)
+	step.y = 0.0
+	t.ok(step.length() > 0.02 and step.normalized().dot(forward) > 0.98, "the yoke walks forward along the bend instead of swinging sideways")
+	var forward_steps := {}
+	for second in int(all.period.day_length_s):
+		var first: Dictionary = schedule.state_at(second)
+		var following: Dictionary = schedule.state_at(second + 0.1)
+		if first.travel.get("stride_weight", 0.0) > 0.9 and following.travel.has("stride_time"):
+			var far_end: bool = (first.pos - schedule.line_start).dot(schedule.line_dir) > float(spec.length) / 2.0
+			forward_steps[far_end] = forward_steps.get(far_end, true) and following.travel.stride_time > first.travel.stride_time
+	t.ok(forward_steps.size() == 2 and not forward_steps.values().has(false), "walking clip advances on both headlands")
+	var stride_seen := false
+	for second in int(all.period.day_length_s):
+		var state: Dictionary = schedule.state_at(second)
+		if float(state.travel.get("stride_weight", 0.0)) < 0.9:
+			continue
+		var driver = hv.skins.worker.driver
+		hv.apply(state, 0.0, false, second)
+		var sampled := driver.skeleton.get_bone_pose_rotation(driver.skeleton.find_bone("thigh.L")) as Quaternion
+		driver.apply(state.clip, state.clip_time)
+		var held: Quaternion = driver.skeleton.get_bone_pose_rotation(driver.skeleton.find_bone("thigh.L"))
+		if sampled.angle_to(held) > 0.02:
+			stride_seen = true
+			break
+	t.ok(stride_seen, "the ploughman steps while following the yoke around the headland")
 	var ground = mini.terrain_view
 	var edges := ground.get_node_or_null("FieldEdges") as Node3D
 	t.ok(edges != null, "Mini installs the two field pilots")
 	if edges != null:
+		var surface: Array = ground._furrow_insts[0].mesh.surface_get_arrays(0)
+		var tested := 0
+		var highest := 0.0
+		for i in surface[Mesh.ARRAY_VERTEX].size():
+			var v: Vector3 = surface[Mesh.ARRAY_VERTEX][i]
+			if Vector2(v.x, v.z).distance_to(Vector2(59.02, -3.55)) < 0.95:
+				highest = maxf(highest, surface[Mesh.ARRAY_COLOR][i].a)
+				tested += 1
+		t.ok(tested > 0 and highest == 0.0, "furrows leave the field entrance clear")
 		var soil: ShaderMaterial = ground._furrow_insts[0].material_override
 		t.eq(soil.get_shader_parameter("work_length"), 14.0, "worked bands terminate at the east plot headland")
 		for i in 4:
