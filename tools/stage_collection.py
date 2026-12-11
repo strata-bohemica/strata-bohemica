@@ -11,7 +11,9 @@ catalogue = json.loads((data / "assets.json").read_text())
 destination = Path(sys.argv[1]) / "detail"
 destination.mkdir(parents=True, exist_ok=True)
 kits = json.loads((data / "landscape/assemblies.json").read_text())
-refs = {part["model"] for kit in kits.values() for part in kit["near"]}
+epochs = set(json.loads((data / "periods/index.json").read_text())["epochs"])
+active_kits = (kit for kit in kits.values() if not kit["epochs"] or epochs.intersection(kit["epochs"]))
+refs = {part["model"] for kit in active_kits for part in kit["near"]}
 refs.update(card["model"] for card in json.loads((data / "exhibits/collection.json").read_text()))
 for ref in sorted(refs):
     asset, name = ref.split("/")

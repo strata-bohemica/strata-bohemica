@@ -22,7 +22,7 @@ profile=(-- --test-all-epochs)
 tests=("$@")
 if (( $# == 0 )) || [[ "${1:-}" == "--mini" ]]; then
   profile=(-- --test-mini)
-  tests=(sync_assets core child_watch budget shared_landscape mini_oaks mini_house_repairs boundary plough_team ui ambient spatial_sound camera object_view weather lighting season sky)
+  tests=(sync_assets core data child_watch budget shared_landscape mini_oaks mini_house_repairs boundary plough_team ui ambient spatial_sound camera object_view weather lighting season sky)
 elif [[ "$1" == "--all" ]]; then
   tests=()
 fi
