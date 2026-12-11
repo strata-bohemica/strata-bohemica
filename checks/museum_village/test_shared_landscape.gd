@@ -199,7 +199,7 @@ func _check_mini(t, app) -> void:
 	village.apply(96.0, 0.0, false)
 	var hind: Node3D = village.get_node("hind")
 	var dawn := hind.transform
-	t.ok(hind.visible and Vector2(hind.position.x, hind.position.z).is_equal_approx(Vector2(-53.5, -15)), "hind emerges halfway from cover at dawn")
+	t.ok(hind.visible and Vector2(hind.position.x, hind.position.z).is_equal_approx(Vector2(-48.5, -7)), "hind emerges halfway from cover at dawn")
 	village.apply(106.0, 0.0, false)
 	var hare: Node3D = village.get_node("hare")
 	t.ok(hare.visible and hare.get_child(0).position.y > 0.0, "hare bounds above the field margin")
@@ -212,7 +212,10 @@ func _check_mini(t, app) -> void:
 	village.apply(117.0, 0.0, false)
 	t.eq(ewe.find_children("*", "AnimationPlayer", true, false)[0].current_animation, "graze", "ewe grazes at destination")
 	village.apply(150.0, 0.0, false)
-	t.ok(not hind.visible and not hare.visible, "visiting wildlife returns to cover")
+	t.ok(hind.visible and not hare.visible, "hind remains in the brook clearing between visits")
+	for hour in [5.9, 6.0, 7.2, 12.0, 15.0, 18.99, 19.0]:
+		village.apply(hour * 15.0, 0.0, false)
+		t.eq(hind.is_visible_in_tree(), hour >= 6.0 and hour < 19.0, "hind visible in Mini at hour %.2f" % hour)
 	village.apply(267.0, 0.0, false)
 	t.ok(hind.visible and hare.visible, "both wildlife routes offer an evening encounter")
 	village.set_landscape_visible(false)

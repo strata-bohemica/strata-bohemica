@@ -6,4 +6,4 @@ Regional Bronze Age settlement assemblages support cattle, domestic pigs and sma
 
 A single red deer hind stands beyond the brook and a brown hare crouches at a field margin. The Kněževes settlement assemblage records 22 red deer bones and 55 European brown hare bones. Species-level appearance, sex, behaviour and exact positions here are illustrative (F). [L. Smejtek, Osídlení z doby bronzové v Kněževsi u Prahy, vol. 1, Osteologický materiál z Kněževsi, table 2](https://www.academia.edu/33419380/Bronze_Age_settlement_at_Kn%C4%9B%C5%BEeves_near_Prague_1_Text_3)
 
-The Mini clock stages two woodland visits for the hind and three shorter field-edge visits for the hare. The ewe walks between grazing spots and the lamb follows in short skips. Routes, timing and gait are illustrative (F).
+The Mini clock stages three short walks for the hind in the open brook clearing, where it stays visible from 06:00 to 19:00, and three shorter field-edge visits for the hare. The ewe walks between grazing spots and the lamb follows in short skips. Routes, timing and gait are illustrative (F).
