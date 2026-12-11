@@ -16,6 +16,16 @@ func _initialize() -> void:
 	t.eq(view.homesteads.size(), all.occupied.size(), "a view for every occupied homestead")
 	t.eq(view.empty_houses.size(), 12 - all.occupied.size(), "the other houses stand empty (%d)" % view.empty_houses.size())
 
+	var carpenter = view.homesteads[6].view
+	t.ok(carpenter.props.has("resting_axe"), "the carpenter displays the socketed axe")
+	if carpenter.props.has("resting_axe"):
+		var axe: Node3D = carpenter.props.resting_axe.nodes[0]
+		var at: Vector3 = carpenter.workplace.affine_inverse() * axe.position
+		t.ok(at.is_equal_approx(Vector3(0.42, 0.008, 0.93)), "the axe rests beside the chopping block")
+		for part in ["Axe_Head", "Haft", "Binding"]:
+			var mesh := axe.find_child(part, true, false) as MeshInstance3D
+			t.ok(mesh != null and mesh.mesh != null and mesh.is_visible_in_tree(), "%s is visible on the resting axe" % part)
+
 	# picking (SB-023): a click straight down anywhere along a house's ridge, end to end, picks that house
 	const Picking = preload("res://museum/core/picking.gd")
 	t.eq(view.house_boxes.size(), 12, "every house has its model bounds for picking")
