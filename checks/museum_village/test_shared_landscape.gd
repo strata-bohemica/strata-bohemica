@@ -267,6 +267,13 @@ func _check_mini(t, app) -> void:
 	t.ok(meal.distance_to(village.workplace_world(7)) < 4.0, "meat delivered within reach of the cook")
 	village.apply(0.44 * 360, 0.0, false)
 	t.eq(hunt.deer.transform, carried, "seeking back restores the return from the woods")
+	var roe := village.get_node_or_null("bank_roe_deer") as Node3D
+	t.ok(roe != null and roe.is_visible_in_tree(), "painted roe deer is visible on the Mini brook bank")
+	if roe != null:
+		t.eq(roe.position, Vector3(-44.8, app.world.terrain.height_at(-44.8, -8), -8), "roe deer stands on the surveyed bank")
+		var body := roe.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		var coat := body.mesh.surface_get_material(0) as StandardMaterial3D
+		t.ok(coat != null and coat.albedo_texture != null and coat.normal_enabled, "roe deer imports with painted coat and carved grain")
 	for name_ in ["woodland_hind", "fawn_one", "fawn_two"]:
 		t.ok(village.get_node(name_).is_visible_in_tree(), "woodland group includes " + name_)
 	t.ok(village.get_node("fawn_one").get_child(0).scale.x < 0.7, "the fawn is visibly smaller than the hind")

@@ -9,3 +9,5 @@ A single red deer hind stands beyond the brook and a brown hare crouches at a fi
 The Mini clock stages three short walks for the hind in the open brook clearing, where it stays visible from 06:00 to 19:00, and three shorter field-edge visits for the hare. The ewe walks between grazing spots and the lamb follows in short skips. Routes, timing and gait are illustrative (F).
 
 The Mini woodland group adds a second hind and two spotted young. Its composition and movement are illustrative (F). A separate staged sequence links a visible deer hunt on the far bank to preparation at home. The hunter returns with the animal on his back, another adult prepares it, the hunter delivers a tray of meat to the cook, and the elder takes the rolled hide to the hide worker. The people, allocation of work, routes and times are artistic choices. The existing museum bow and butchery models serve as visual analogies.
+
+The alert roe deer on the brook bank is an illustrative wildlife placement (F). Its species, pose and location are artistic choices.
