@@ -47,3 +47,5 @@ Scale and contact fixtures are read-only copies placed into the isolated Godot p
 - **ANIMAL-001 r001** `cattle.glb` is used for cattle grazing in the open part of the demo. Its `graze` clip is paused.
 
 VEG-001 r001 GLBs and scripts were read for style and pipeline conventions only. They do not appear in renders.
+
+For the museum web build, the ash tree embeds its original two atlases as quality-93 WebP. The leaf-card alpha mask, UVs and mesh data are preserved.
