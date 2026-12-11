@@ -4,4 +4,4 @@ Two original procedural meshes for Strata Bohemica, built by separate modelling 
 
 The museum's CC BY 4.0 asset licence applies. Regional analogues and reconstruction choices are documented in [the fauna note](../../../research/breznice-fauna.md).
 
-The alert roe deer is a separate original model shaped from an AI-generated turnaround supplied for the museum. Its procedural painted coat and fine carved grain are baked for the web model.
+The alert roe deer is a separate original model shaped from an AI-generated turnaround supplied for the museum. The whittled version has flat triangular facets and a weathered walnut stain. Its colour and fine wood grain are baked into the web model.

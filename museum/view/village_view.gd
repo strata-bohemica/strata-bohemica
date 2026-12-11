@@ -61,6 +61,8 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		var z := float(animal.pos[1])
 		root.position = Vector3(x, terrain.height_at(x, z), z)
 		root.rotation.y = deg_to_rad(float(animal.yaw_deg))
+		if animal.get("align_to_ground", false):
+			root.basis = Basis(Quaternion(Vector3.UP, terrain.normal_at(x, z))) * root.basis
 		add_child(root)
 		landscape_animals.append(LandscapeAnimal.new(root, model, animal))
 	for s in village.get("structures", []):
