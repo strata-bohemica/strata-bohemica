@@ -12,4 +12,4 @@ The Mini woodland group adds a second hind and two spotted young. Its compositio
 
 The alert roe deer on the brook bank is an illustrative wildlife placement (F). Its species, pose and location are artistic choices.
 
-The carved European wild boar stands by the hazels west of the settlement in the Maxi landscape. Its presence, stance and exact placement are illustrative (F).
+The carved European wild boar stands at the woodland edge beyond the Mini brook. Its presence, stance and exact placement are illustrative (F).
