@@ -17,6 +17,12 @@ func _initialize() -> void:
 	for visit in 2:
 		if visit > 0:
 			app.toggle_landscape()
+		var dwellings: Array = app.village.structures.filter(func(n): return n.scene_file_path == Catalogue.path("BREZ-DWELLING-001/dwelling"))
+		t.eq(dwellings.size(), 1, "one carved dwelling stands in the Mini")
+		if dwellings.size() == 1:
+			var dwelling: Node3D = dwellings[0]
+			t.ok(dwelling.find_child("Dwelling_Thatch", true, false) != null, "carved roof loaded")
+			t.ok(dwelling.position.is_equal_approx(Vector3(17, 15.49, -31)), "dwelling stands on its level floor")
 		for h in app.world.village.houses:
 			var id := int(h.id)
 			var kind: String = EXPECTED[id - 1]
@@ -45,6 +51,7 @@ func _initialize() -> void:
 			app._refresh(0)
 			t.ok(house.is_visible_in_tree(), "shell restored")
 		app.toggle_landscape()
+		t.ok(app.village.structures.all(func(n): return n.scene_file_path != Catalogue.path("BREZ-DWELLING-001/dwelling")), "full settlement keeps its own structures")
 		for h in app.world.village.houses:
 			t.ok(not h.has("maintenance"), "full settlement keeps its existing house")
 			var house: Node3D = app.village.homesteads[int(h.id)].view.house
