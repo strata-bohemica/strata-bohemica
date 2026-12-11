@@ -9,6 +9,7 @@ signal pause_toggled
 signal speed_chosen(speed: float)
 signal scrubbed(fraction: float)
 signal year_scrubbed(fraction: float)
+signal season_step_requested(direction: int)
 signal follow_toggled
 signal cutaway_toggled
 signal sound_toggled
@@ -23,6 +24,8 @@ var speed_buttons: Array[Button] = []
 var speed_cycle_button: Button
 var slider: HSlider
 var clock_label: Label
+var previous_season := Button.new()
+var next_season := Button.new()
 var season_button: Button
 var span := "day"                   # what the slider scrubs: "day" or "year"
 var _season_label := ""
@@ -116,14 +119,33 @@ func _init() -> void:
 	season_button.custom_minimum_size = Vector2(0, 16)
 	season_button.add_theme_font_size_override("font_size", 10)
 	season_button.pressed.connect(_toggle_span)
-	_clock_slot.custom_minimum_size = Vector2(56, 44)
+	_clock_slot.custom_minimum_size = Vector2(100, 44)
+	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var clock_box := VBoxContainer.new()
 	clock_box.add_theme_constant_override("separation", 0)
 	clock_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_clock_slot.add_child(clock_box)
 	clock_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	clock_box.add_child(clock_label)
-	clock_box.add_child(season_button)
+	var seasons := HBoxContainer.new()
+	seasons.add_theme_constant_override("separation", 0)
+	seasons.alignment = BoxContainer.ALIGNMENT_CENTER
+	clock_box.add_child(seasons)
+	for arrow in [previous_season, next_season]:
+		arrow.flat = true
+		arrow.focus_mode = Control.FOCUS_NONE
+		arrow.custom_minimum_size = Vector2(25, 24)
+		arrow.add_theme_font_size_override("font_size", 16)
+		for style in ["normal", "hover", "pressed"]:
+			arrow.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+	previous_season.text = "<"
+	next_season.text = ">"
+	previous_season.pressed.connect(func(): season_step_requested.emit(-1))
+	next_season.pressed.connect(func(): season_step_requested.emit(1))
+	season_button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	seasons.add_child(previous_season)
+	seasons.add_child(season_button)
+	seasons.add_child(next_season)
 	follow_button = Button.new()
 	follow_button.toggle_mode = true
 	follow_button.custom_minimum_size = Vector2(0, 44)
@@ -199,6 +221,8 @@ func _toggle_span() -> void:
 	_refresh_labels()
 
 func _refresh_labels() -> void:
+	previous_season.tooltip_text = I18n.tr_("ui.previous_season", _lang)
+	next_season.tooltip_text = I18n.tr_("ui.next_season", _lang)
 	season_button.text = _season_label
 	season_button.tooltip_text = I18n.tr_("ui.span_%s" % span, _lang)
 	season_button.set_pressed_no_signal(span == "year")
@@ -216,7 +240,8 @@ func _cutaway_fits() -> bool:
 	var full := font.get_string_size(I18n.tr_("ui.cutaway", _lang), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var shown := font.get_string_size(cutaway_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var parent_w := get_parent_area_size().x if get_parent() is Control else 320.0
-	return get_combined_minimum_size().x + (full - shown) <= parent_w - 2.0 * NARROW_MARGIN
+	var panel_width := get_theme_stylebox("panel").get_minimum_size().x
+	return _row_bottom.get_combined_minimum_size().x + (full - shown) + panel_width <= parent_w - 2.0 * NARROW_MARGIN
 
 func _refresh_sound_button() -> void:
 	var label := I18n.tr_("ui.muted" if _muted else "ui.sound", _lang)
