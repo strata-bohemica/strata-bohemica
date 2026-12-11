@@ -10,7 +10,7 @@ const CraftProps = preload("res://museum/core/craft_props.gd")
 const Lighting = preload("res://museum/core/lighting.gd")
 const MAX_TEAM_TILT_DEG := 20.0     # how far the plough team may lean to follow a slope
 const MAX_AIM_DEG := 45.0           # how far the plough may be turned about the grip, from level, to meet the team
-const TURN_ROLL_DEG := 90.0         # the ard lies on its side through the turn: rolled about the line from the grip to the yoke hitch (the share comes up out of the ground)
+const TURN_ROLL_DEG := 45.0         # ease the share clear of the headland while keeping the beam low
 const ROLL_SIDE := -1.0
 const MAX_TEAM_SHIFT_M := 0.6       # m: how far the whole team may be shifted to be one ard away from the hand
 const TEAM_SLOPE_BASE := 0.6        # m: the span the slope is measured over (about half an ox)
@@ -306,9 +306,9 @@ func _roll_amount(state: Dictionary) -> float:
 		"walk":
 			return 0.0
 		"exit":
-			return smoothstep(0.0, 1.0, k)
+			return smoothstep(0.0, 0.85, k)
 		"enter":
-			return 1.0 - smoothstep(0.0, 1.0, k)
+			return 1.0 - smoothstep(0.15, 1.0, k)
 	return 1.0
 
 ## Blend-shape props (POTTERY-001 r002: one bowl whose wall changes from the coil-raised to the smoothed form).

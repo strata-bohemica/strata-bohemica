@@ -253,8 +253,8 @@ func _check_travelling(t, s, craft: Dictionary, tag: String, day: float) -> void
 				walked += 1
 		prev = st
 		time += 0.25
-	t.ok(line_off_max < 0.02, "%s: the team stays on its line (off by %.3f m)" % [tag, line_off_max])
-	t.ok(s_min > -0.05 and s_max < length + 0.05, "%s: the team stays between the ends of the line (%.2f..%.2f of %.0f m)" % [tag, s_min, s_max, length])
+	t.ok(line_off_max <= 2.0 * float(spec.get("turn_radius_m", 0.0)) + float(spec.get("yoke_lead_m", 0.0)) + 0.02, "%s: the team stays within the two passes and their headlands (off by %.3f m)" % [tag, line_off_max])
+	t.ok(s_min > -float(spec.get("turn_radius_m", 0.0)) - 0.05 and s_max < length + 2.0 * float(spec.get("yoke_lead_m", 0.0)) + float(spec.get("turn_radius_m", 0.0)) + 0.05, "%s: the team stays between the ends of the line (%.2f..%.2f of %.0f m)" % [tag, s_min, s_max, length])
 	t.ok(s_max - s_min > length * 0.8, "%s: the team really covers the line" % tag)
 	t.ok(yaws.size() >= 3, "%s: the team turns round (%d distinct headings)" % [tag, yaws.size()])
 	t.ok(walked > 100 and speed_err < 0.05, "%s: the team walks at %.1f m/s (error %.3f over %d steps)" % [tag, float(spec.speed), speed_err, walked])

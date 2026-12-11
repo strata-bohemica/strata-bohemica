@@ -127,7 +127,18 @@ func _along(route: Array[Vector3], dist: float) -> Dictionary:
 func _travel_at(tau: float) -> Dictionary:
 	var ev: Dictionary = Travel.eval(travel, tau, durations.worker)
 	var p := line_start + line_dir * float(ev.s)
-	return {"pos": _on_ground(p), "yaw": line_yaw + float(ev.phi), "ev": ev}
+	var angle := float(ev.phi)
+	var radius := float(travel.get("turn_radius_m", 0.0))
+	if radius > 0.0:
+		# The yoke follows the tangent of a semicircle between parallel passes.
+		# The ploughman's origin trails that moving point by the rig's measured lead.
+		if ev.stage == "turn" and ev.s == 0.0:
+			angle = -angle
+		var side := Vector3(line_dir.z, 0.0, -line_dir.x)
+		var heading := line_dir * cos(angle) + side * sin(angle)
+		p += radius * (line_dir * sin(angle) + side * (1.0 - cos(angle)))
+		p += float(travel.yoke_lead_m) * (line_dir - heading)
+	return {"pos": _on_ground(p), "yaw": line_yaw + angle, "ev": ev}
 
 func state_at(t_clock: float) -> Dictionary:
 	var state := _state_at(t_clock + day_offset_s)
@@ -148,16 +159,19 @@ func _team_at(t: float, state: Dictionary) -> Dictionary:
 		var at := _travel_at(0.0)
 		return {"pos": at.pos, "yaw": at.yaw, "moving": false, "hitch": 0.0}
 	if idx <= _last_work:
-		return {"pos": state.pos, "yaw": state.yaw, "moving": bool(state.travel.moving), "hitch": _hitch_weight(idx, t)}
+		return {"pos": state.pos, "yaw": state.yaw, "moving": bool(state.travel.moving) or state.travel.stage == "turn", "hitch": _hitch_weight(idx, t)}
 	var u: float = (clock.fraction(t) - float(period.segments[_last_work]["to"])) * clock.day_length
 	return _team_going_home(maxf(u, 0.0))
 
 ## u: seconds since the last work of the day ended.
 func _team_going_home(u: float) -> Dictionary:
 	var end := _travel_at(float(_worked_after[_last_work]))
-	var s_end: float = end.ev.s
+	var away: Vector3 = end.pos - line_start
+	away.y = 0.0
+	var s_end := away.length()
+	var direction := away.normalized()
 	var yaw0: float = end.yaw
-	var yaw_dir := line_yaw + PI                    # walking back to the line start
+	var yaw_dir := atan2(-direction.x, -direction.z)                    # walking back to the line start
 	var to_dir := wrapf(yaw_dir - yaw0, -PI, PI) if s_end > 0.05 else 0.0
 	var t_a := TEAM_TURN_S * absf(to_dir) / PI
 	var t_walk := s_end / float(travel.speed) if s_end > 0.05 else 0.0
@@ -177,7 +191,7 @@ func _team_going_home(u: float) -> Dictionary:
 		s = 0.0 if t_walk > 0.0 else s_end
 		var k := (u - t_a - t_walk) / t_c if t_c > 0.0 else 1.0
 		yaw = yaw_walk + to_line * smoothstep(0.0, 1.0, k)
-	return {"pos": _on_ground(line_start + line_dir * s), "yaw": yaw, "moving": moving, "hitch": 0.0}
+	return {"pos": _on_ground(line_start + direction * s), "yaw": yaw, "moving": moving, "hitch": 0.0}
 
 ## How much the team gives way to close the plough's hitch (the view shifts the team by this fraction of what the hitch needs):
 ## 1 inside a work segment, 0 outside it, with a smooth ramp at both ends so the team does not jump when the plough (and the

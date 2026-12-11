@@ -285,6 +285,13 @@ func _field_patch(k: int, p_year_phase: float = Season.SUMMER_PHASE, p_snow: flo
 	var norms := PackedVector3Array()
 	var cols := PackedColorArray()
 	var idx := PackedInt32Array()
+	var entrance_line := PackedVector2Array()
+	if k == 0 and village.has("field_edges"):
+		const Entrance = preload("res://museum/view/mini_field_entrance.gd")
+		for xy in village.paths[16]:
+			entrance_line.append(Vector2(xy[0], xy[1]))
+		for step in range(1, 9):
+			entrance_line.append(Entrance.center(Entrance.AHEAD_CHORD_M * step / 8.0))
 	for j in range(nz + 1):
 		for i in range(nx + 1):
 			var p := box.position + Vector2(i, j) * FURROW_CELL
@@ -294,7 +301,14 @@ func _field_patch(k: int, p_year_phase: float = Season.SUMMER_PHASE, p_snow: flo
 			norms.append(n)
 			# rgb = the ground's own colour here, so a field looks as before where the pattern has faded; alpha = field mask
 			var g := _ground_color(p.x, p.y, h, n, season_id, p_year_phase, p_snow)
-			cols.append(Color(g.r, g.g, g.b, smoothstep(-0.5, 1.5, _field_signed(k, p))))
+			var cover := smoothstep(-0.5, 1.5, _field_signed(k, p))
+			if cover > 0 and not entrance_line.is_empty():
+				var distance := INF
+				for segment in range(1, entrance_line.size()):
+					var nearest := Geometry2D.get_closest_point_to_segment(p, entrance_line[segment-1], entrance_line[segment])
+					distance = minf(distance, p.distance_to(nearest))
+				cover *= smoothstep(0.95, 1.9, distance)
+			cols.append(Color(g.r, g.g, g.b, cover))
 	var stride := nx + 1
 	for j in range(nz):
 		for i in range(nx):
