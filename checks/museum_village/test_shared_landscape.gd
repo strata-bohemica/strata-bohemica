@@ -226,6 +226,26 @@ func _check_mini(t, app) -> void:
 	for moment in [96.0, 456.0, -264.0]:
 		village.apply(moment, 0.0, false)
 		t.eq(hind.transform, dawn, "seeking reproduces the same dawn encounter")
+	var hunt = village.hunt_day
+	village.apply(0.44 * 360, 0.0, false)
+	t.ok(hunt.deer.visible and hunt.deer.position.distance_to(hunt.hunter.position) < 1.6, "hunter returns with the animal on his back")
+	var carried: Transform3D = hunt.deer.transform
+	village.apply(0.55 * 360, 0.0, false)
+	t.ok(hunt.butcher.visible and hunt.butcher_pose.player.current_animation == "butcher_cut" and hunt.deer.visible, "a second adult works on the delivered deer")
+	village.apply(0.70 * 360, 0.0, false)
+	t.ok(hunt.meat.visible and hunt.meat.position.distance_to(hunt.hunter.position) < 1.2, "hunter carries the meat tray to the cook")
+	village.apply(0.80 * 360, 0.0, false)
+	t.ok(hunt.hide_roll.visible and hunt.hide_roll.position.distance_to(hunt.elder.root.position) < 1.1, "elder carries the hide to the hide worker")
+	var meal: Vector3 = hunt.meat.position
+	village.apply(0.85 * 360, 0.0, false)
+	t.eq(hunt.meat.position, meal, "tray stays at the cook while the hunter leaves")
+	t.ok(hunt.hide_roll.position.distance_to(village.workplace_world(4)) < 4.0, "delivered hide stays at the hide workplace")
+	t.ok(meal.distance_to(village.workplace_world(7)) < 4.0, "meat delivered within reach of the cook")
+	village.apply(0.44 * 360, 0.0, false)
+	t.eq(hunt.deer.transform, carried, "seeking back restores the return from the woods")
+	for name_ in ["woodland_hind", "fawn_one", "fawn_two"]:
+		t.ok(village.get_node(name_).is_visible_in_tree(), "woodland group includes " + name_)
+	t.ok(village.get_node("fawn_one").get_child(0).scale.x < 0.7, "the fawn is visibly smaller than the hind")
 	village.apply(before, 0.0, false)
 	t.eq(app.t, before, "changing landscape preserves season and hour")
 	app.zoom_by(100.0)

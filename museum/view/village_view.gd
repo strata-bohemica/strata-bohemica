@@ -14,6 +14,7 @@ const PICK_WORK_RADIUS := 2.6
 const PICK_HOUSE_MARGIN := 1.0      # a house is clickable a metre beyond its eaves, along its whole length
 
 const LandscapeAnimal = preload("res://museum/view/landscape_animal.gd")
+var hunt_day
 var landscape_animals: Array[LandscapeAnimal] = []
 var _landscape_visible := true
 var terrain
@@ -169,6 +170,10 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 			empty_houses.append(house)
 			house_boxes[int(h.id)] = _model_box(house, root)
 
+	if village.has("hunt_day"):
+		hunt_day = preload("res://museum/view/mini_hunt_day.gd").new()
+		add_child(hunt_day)
+		hunt_day.build(village.hunt_day, terrain, people.filter(func(p): return p.has("delivery"))[0])
 	add_child(assemblies)
 	if village.get("landscape") in ["mini", "twin_crowns"]:
 		var epoch := str(village.id)
@@ -259,6 +264,8 @@ func apply(t: float, night: float, cutaway: bool, season: float = 1.0, day_lengt
 			continue
 		var pose: Dictionary = Animals.pose_at(p.def, t, p.lengths)
 		p.driver.apply(pose.clip, float(pose.clip_time))
+	if hunt_day != null:
+		hunt_day.sample(t, day_length)
 	for house in empty_houses:
 		house.visible = not cutaway
 
@@ -317,6 +324,8 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 ## landscapes do not overlap (the ground they share is already on screen); the returning/cleared cover itself is SB-079.
 func set_landscape_visible(on: bool) -> void:
 	_landscape_visible = on
+	if hunt_day != null:
+		hunt_day.visible = on
 	for animal in landscape_animals:
 		animal.root.visible = on and animal.present
 	assemblies.visible = on
