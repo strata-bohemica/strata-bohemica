@@ -377,6 +377,14 @@ func _mini_edges(t) -> void:
 	var step: Vector3 = next.pos + next_forward * float(spec.yoke_lead_m) - at.pos - forward * float(spec.yoke_lead_m)
 	step.y = 0.0
 	t.ok(step.length() > 0.02 and step.normalized().dot(forward) > 0.98, "the yoke walks forward along the bend instead of swinging sideways")
+	var forward_steps := {}
+	for second in int(all.period.day_length_s):
+		var first: Dictionary = schedule.state_at(second)
+		var following: Dictionary = schedule.state_at(second + 0.1)
+		if first.travel.get("stride_weight", 0.0) > 0.9 and following.travel.has("stride_time"):
+			var far_end: bool = (first.pos - schedule.line_start).dot(schedule.line_dir) > float(spec.length) / 2.0
+			forward_steps[far_end] = forward_steps.get(far_end, true) and following.travel.stride_time > first.travel.stride_time
+	t.ok(forward_steps.size() == 2 and not forward_steps.values().has(false), "walking clip advances on both headlands")
 	var stride_seen := false
 	for second in int(all.period.day_length_s):
 		var state: Dictionary = schedule.state_at(second)

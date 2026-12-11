@@ -268,7 +268,9 @@ func _work_state(idx: int, phase: String, local: float, seg_len: float) -> Dicti
 	var ev: Dictionary = at.ev
 	var motion := {"moving": ev.moving, "stage": ev.stage}
 	if ev.stage == "turn" and travel.has("turn_radius_m"):
-		var progress := absf(float(ev.phi)) / PI
+		var progress := float(ev.phi) / PI
+		if ev.s == 0.0:
+			progress = 1.0 - progress
 		motion.stride_clip = travel.walk
 		motion.stride_time = progress * float(travel.turn_hold_s)
 		motion.stride_weight = smoothstep(0.0, 0.06, progress) * (1.0 - smoothstep(0.94, 1.0, progress))
