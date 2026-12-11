@@ -409,6 +409,8 @@ func apply(state: Dictionary, night: float = 0.0, cutaway: bool = false, time: f
 	if state.skin != "worker" or travels:
 		active.root.transform = Transform3D(Basis(Vector3.UP, float(state.yaw)), state.pos)
 	active.driver.apply(state.clip, float(state.clip_time))
+	if state.get("travel", {}).has("stride_clip"):
+		active.driver.apply_stride(state.travel.stride_clip, state.travel.stride_time, state.travel.stride_weight)
 	for id in state.props:
 		var s: Dictionary = state.props[id]
 		var entry: Dictionary = props[id]

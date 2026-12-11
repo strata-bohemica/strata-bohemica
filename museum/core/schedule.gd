@@ -266,8 +266,14 @@ func _work_state(idx: int, phase: String, local: float, seg_len: float) -> Dicti
 			"travel": {"moving": false, "stage": "exit"}}
 	var at := _travel_at(base + (local - enter_len))
 	var ev: Dictionary = at.ev
+	var motion := {"moving": ev.moving, "stage": ev.stage}
+	if ev.stage == "turn" and travel.has("turn_radius_m"):
+		var progress := absf(float(ev.phi)) / PI
+		motion.stride_clip = travel.walk
+		motion.stride_time = progress * float(travel.turn_hold_s)
+		motion.stride_weight = smoothstep(0.0, 0.06, progress) * (1.0 - smoothstep(0.94, 1.0, progress))
 	return {"phase": phase, "skin": "worker", "clip": ev.clip, "clip_time": ev.clip_time, "pos": at.pos, "yaw": at.yaw,
-		"travel": {"moving": ev.moving, "stage": ev.stage}}
+		"travel": motion}
 
 func _sleep_state(phase: String, local: float) -> Dictionary:
 	var len: float = float(durations.sleeper.get("sleep_lie", 4.0))

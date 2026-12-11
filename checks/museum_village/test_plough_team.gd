@@ -377,6 +377,20 @@ func _mini_edges(t) -> void:
 	var step: Vector3 = next.pos + next_forward * float(spec.yoke_lead_m) - at.pos - forward * float(spec.yoke_lead_m)
 	step.y = 0.0
 	t.ok(step.length() > 0.02 and step.normalized().dot(forward) > 0.98, "the yoke walks forward along the bend instead of swinging sideways")
+	var stride_seen := false
+	for second in int(all.period.day_length_s):
+		var state: Dictionary = schedule.state_at(second)
+		if float(state.travel.get("stride_weight", 0.0)) < 0.9:
+			continue
+		var driver = hv.skins.worker.driver
+		hv.apply(state, 0.0, false, second)
+		var sampled := driver.skeleton.get_bone_pose_rotation(driver.skeleton.find_bone("thigh.L")) as Quaternion
+		driver.apply(state.clip, state.clip_time)
+		var held: Quaternion = driver.skeleton.get_bone_pose_rotation(driver.skeleton.find_bone("thigh.L"))
+		if sampled.angle_to(held) > 0.02:
+			stride_seen = true
+			break
+	t.ok(stride_seen, "the ploughman steps while following the yoke around the headland")
 	var ground = mini.terrain_view
 	var edges := ground.get_node_or_null("FieldEdges") as Node3D
 	t.ok(edges != null, "Mini installs the two field pilots")

@@ -28,3 +28,21 @@ func apply(clip: String, clip_time: float) -> void:
 	skeleton.force_update_all_bone_transforms()
 	for a in attachments:
 		a.on_skeleton_update()
+
+## Layer the walking legs over the held upper-body pose while the plough clears a headland.
+func apply_stride(clip: String, clock: float, weight: float) -> void:
+	var anim := player.get_animation(clip)
+	var t := fposmod(clock, anim.length)
+	for track in anim.get_track_count():
+		if anim.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var path := anim.track_get_path(track)
+		if path.get_subname_count() != 1:
+			continue
+		var name := String(path.get_subname(0))
+		if not (name.begins_with("thigh") or name.begins_with("shin") or name.begins_with("foot") or name.begins_with("toe")):
+			continue
+		var bone := skeleton.find_bone(name)
+		if bone >= 0:
+			var pose := skeleton.get_bone_pose_rotation(bone)
+			skeleton.set_bone_pose_rotation(bone, pose.slerp(anim.rotation_track_interpolate(track, t), weight))
