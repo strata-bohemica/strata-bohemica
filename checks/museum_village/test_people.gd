@@ -16,7 +16,7 @@ func _initialize() -> void:
 	await process_frame
 	var t := T.new()
 	var periods := _periods()
-	var drafts: Array = Schema.load_json(DATA + "periods/index.json").get("draft", [])
+	var drafts: Array = preload("res://museum/app/village_loader.gd").registry().get("draft", [])
 	t.ok(periods.size() >= 4, "period manifests found (%d)" % periods.size())
 	for period in periods:
 		var epoch := str(period.id)

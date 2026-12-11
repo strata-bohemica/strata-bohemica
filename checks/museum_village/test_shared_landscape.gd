@@ -7,6 +7,21 @@ func _initialize() -> void:
 	await process_frame
 	var t := T.new()
 	const Loader = preload("res://museum/app/village_loader.gd")
+	if "--test-mini" in OS.get_cmdline_user_args():
+		var app = preload("res://museum/app/museum_village.tscn").instantiate()
+		root.add_child(app)
+		await process_frame
+		app.set_process(false)
+		t.ok(app.world.mini and app.epoch_id == "bronze_late", "release opens the Late Bronze Mini")
+		t.eq(app.epoch_dock.buttons.keys(), ["bronze_late"], "only Late Bronze is registered")
+		var original = app.village
+		t.ok(not app.switch_epoch("hallstatt_c") and app.village == original and app.transition.is_empty(), "disabled selection preserves the active village")
+		app.toggle_landscape()
+		await _check_mini(t, app)
+		app.queue_free()
+		await process_frame
+		quit(t.finish("shared_landscape"))
+		return
 	var first := Loader.load_all("early_bronze")
 	var second := Loader.load_all("eneolithic")
 	var returned := Loader.load_all("early_bronze")
@@ -332,6 +347,8 @@ func _check_mini(t, app) -> void:
 	t.eq(app.world.village.disc_radius_m, 500.0, "Maxi restores the full valley")
 	t.ok(app.village.terrain_view._shared_ground != null, "Maxi has the sculpted valley again")
 	button.pressed.emit()
+	if "--test-mini" in OS.get_cmdline_user_args():
+		return
 	t.ok(app.switch_epoch("hallstatt_c", 0), "can leave Mini for another epoch")
 	app._apply_transition(1)
 	app._refresh(0)

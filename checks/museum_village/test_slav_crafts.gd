@@ -52,7 +52,7 @@ func _init() -> void:
 	t.eq(seen, EXPECTED, "four SLAV craft cards: building, grinding, pig_herding, pottery")
 
 	# SB-359: the epoch is registered, so a visitor can switch into it (test_epoch owns the registry's contents).
-	var registry: Dictionary = Schema.load_json("res://museum/data/periods/index.json")
+	var registry: Dictionary = preload("res://museum/app/village_loader.gd").registry()
 	t.ok((registry.get("epochs", []) as Array).has("early_slavic"),
 		"the SLAV epoch is registered (SB-359)")
 

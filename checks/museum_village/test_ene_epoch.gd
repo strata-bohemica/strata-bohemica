@@ -119,7 +119,7 @@ static func _linear(v: float) -> float:
 func _initialize() -> void:
 	await process_frame
 	var t := T.new()
-	var reg: Dictionary = Schema.load_json("res://museum/data/periods/index.json")
+	var reg: Dictionary = preload("res://museum/app/village_loader.gd").registry()
 	# the epoch loads and stands in the registry (SB-204 planned it; the engine has to carry it now)
 	t.ok(reg.epochs.has(ENE), "the registry lists the ENE epoch")
 	var all := Fixture.load_all(self, ENE)

@@ -17,10 +17,18 @@ export XDG_DATA_HOME="$state/data" XDG_CONFIG_HOME="$state/config" XDG_CACHE_HOM
 cd "$here"
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # first pass extracts the model textures
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # second pass: scenes pick them up
+# The default and CI exercise the current release. --all opts into the archived registry.
+profile=(-- --test-all-epochs)
 tests=("$@")
+if (( $# == 0 )) || [[ "${1:-}" == "--mini" ]]; then
+  profile=(-- --test-mini)
+  tests=(sync_assets core child_watch budget shared_landscape mini_oaks mini_house_repairs boundary plough_team ui ambient spatial_sound camera object_view weather lighting season sky)
+elif [[ "$1" == "--all" ]]; then
+  tests=()
+fi
 if (( ${#tests[@]} == 0 )); then tests=(sync_assets core epoch transition data data_epoch2 ene_village structures med_objects draft_epochs high_medieval high_medieval_assets high_medieval_crafts high_medieval_hearth high_medieval_homesteads high_medieval_transition slav_import slav_village slav_homesteads slav_crafts slav_exhibits slav_transition slav_contacts slav_lights people child_watch budget terrain shared_landscape mini_oaks mini_house_repairs twin_crowns_walk boundary view plough_team observer_layout ui guards sound ambient spatial_sound camera object_view weather lighting season sky); fi
 status=0
-if (( $# == 0 )); then tests+=(ene_epoch); fi
+if [[ "${1:-}" == "--all" ]]; then tests+=(ene_epoch); fi
 for name in "${tests[@]}"; do
   if [[ "$name" == "sync_assets" ]]; then
     set +e
@@ -34,7 +42,7 @@ for name in "${tests[@]}"; do
   set +e
   timing=()
   if [[ "$name" == "twin_crowns_walk" ]]; then timing=(--fixed-fps 60); fi
-  out="$(timeout 120 "$godot" --headless --path . "${timing[@]}" --script "res://checks/museum_village/test_$name.gd" 2>&1)"
+  out="$(timeout 120 "$godot" --headless --path . "${timing[@]}" --script "res://checks/museum_village/test_$name.gd" "${profile[@]}" 2>&1)"
   code=$?
   set -e
   printf '%s\n' "$out" | grep -vE '^(Godot Engine|[[:space:]]*$)' || true

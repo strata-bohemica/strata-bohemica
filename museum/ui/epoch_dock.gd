@@ -82,6 +82,7 @@ func set_epochs(epochs: Array, current: String) -> void:
 	buttons.clear()
 	_epochs = _listed(epochs)
 	_current = current
+	toggle.icon = _arrow if _epochs.size() > 1 else null
 	for e in _epochs:
 		var b := Button.new()
 		b.toggle_mode = true
@@ -138,7 +139,7 @@ func set_narrow(narrow: bool) -> void:
 func sync(current: String, state: Dictionary, lang: String) -> void:
 	_current = current
 	_lang = lang
-	_locked = not state.is_empty()
+	_locked = buttons.size() < 2 or not state.is_empty()
 	if _locked:
 		close()
 	toggle.disabled = _locked
