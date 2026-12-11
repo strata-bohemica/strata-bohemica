@@ -239,6 +239,13 @@ func _check_mini(t, app) -> void:
 		var at := frame.affine_inverse() * Vector2(actor.position.x, actor.position.z)
 		var offset := at - Vector2(wear.center[0], wear.center[1])
 		t.ok((offset / Vector2(wear.radii[0], wear.radii[1])).length() < 1.0, "preparation stays inside the worn front yard of house 6")
+	for second in range(175, 231):
+		village.apply(float(second), 0.0, false)
+		var worker: Vector3 = village.character_world(6)
+		for actor in [hunt.hunter, hunt.butcher, hunt.deer]:
+			if actor.visible:
+				var delta: Vector3 = actor.position - worker
+				t.ok(Vector2(delta.x, delta.z).length() >= 3.0, "preparation leaves three metres around the woodworker")
 	village.apply(0.70 * 360, 0.0, false)
 	t.ok(hunt.meat.visible and hunt.meat.position.distance_to(hunt.hunter.position) < 1.2, "hunter carries the meat tray to the cook")
 	village.apply(0.80 * 360, 0.0, false)
