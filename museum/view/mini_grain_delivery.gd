@@ -56,13 +56,31 @@ func sample(person: Dictionary, terrain, t: float, day: float) -> void:
 		along = maxf(0.0, drop_distance - (local - leave) * WALK_SPEED)
 		clip = "walk" if along > 0 else "idle"
 	var pos := route.sample_baked(along)
-	var facing := (route.sample_baked(minf(length, along + 0.15)) - route.sample_baked(maxf(0, along - 0.15))).normalized() * direction
+	var forward := _tangent(along)
+	var facing := forward * direction
+	var pickup_side := _tangent(length).orthogonal()
+	var drop_side := -_tangent(drop_distance).orthogonal()
+	if local >= pickup and local < depart:
+		var turn := (local - pickup) / HANDLE
+		facing = forward.slerp(pickup_side, smoothstep(0.0, 0.30, turn))
+		facing = facing.slerp(-forward, smoothstep(0.65, 1.0, turn))
+		lift = smoothstep(0.30, 0.68, turn)
+	elif local >= arrive and local < leave:
+		var turn := (local - arrive) / HANDLE
+		facing = (-forward).slerp(drop_side, smoothstep(0.0, 0.35, turn))
+		lift = 1.0 - smoothstep(0.35, 1.0, turn)
+		facing = facing.slerp(-forward, smoothstep(leave - 0.6, leave, local))
 	person.root.position = Vector3(pos.x, terrain.height_at(pos.x, pos.y), pos.y)
 	person.root.rotation.y = atan2(facing.x, facing.y)
 	person.driver.apply(clip, fposmod(t, float(person.lengths[clip])))
-	var load_at := route.sample_baked(clampf(along, drop_distance, length))
-	if local < pickup:
-		load_at = route.sample_baked(length)
-	var grip := (route.sample_baked(maxf(0, route.get_closest_offset(load_at) - 0.15)) - load_at).normalized()
-	load_at += grip * 0.36
+	var load_at := pos + facing * 0.56
+	if local <= pickup + HANDLE * 0.30:
+		load_at = route.sample_baked(length) + pickup_side * 0.56
+	elif local >= arrive + HANDLE:
+		load_at = route.sample_baked(drop_distance) + drop_side * 0.56
 	tray.position = Vector3(load_at.x, terrain.height_at(load_at.x, load_at.y) + lift * 0.91, load_at.y)
+
+func _tangent(along: float) -> Vector2:
+	var before := route.sample_baked(maxf(0.0, along - 0.15))
+	var after := route.sample_baked(minf(route.get_baked_length(), along + 0.15))
+	return (after - before).normalized()

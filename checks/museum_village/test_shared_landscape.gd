@@ -169,9 +169,14 @@ func _check_mini(t, app) -> void:
 	app.village.apply(arrive - 5.0, 0.0, false)
 	t.eq(carrier.driver.player.current_animation, "carry_walk", "elder approaches grinder with the grain")
 	var load_position: Vector3 = trip.tray.position
+	app.village.apply(start + length / trip.WALK_SPEED + trip.HANDLE * 0.45, 0.0, false)
+	var grip: Vector3 = trip.tray.position - carrier.root.position
+	t.ok(grip.dot(carrier.root.transform.basis.z) > 0.5, "elder faces the tray as it is lifted")
 	app.village.apply(arrive + trip.HANDLE + trip.PAUSE + 1.0, 0.0, false)
 	t.eq(carrier.driver.player.current_animation, "walk", "elder departs empty-handed")
 	var deposited: Vector3 = trip.tray.position
+	var spot := Vector2(deposited.x, deposited.z)
+	t.ok(spot.distance_to(trip.route.get_closest_point(spot)) > 0.42, "set-down leaves the footpath clear")
 	app.village.apply(arrive + 20.0, 0.0, false)
 	t.eq(trip.tray.position, deposited, "grain stays at the grinder")
 	app.village.apply(arrive - 5.0, 0.0, false)
