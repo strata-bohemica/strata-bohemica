@@ -227,6 +227,13 @@ func _check_mini(t, app) -> void:
 		village.apply(moment, 0.0, false)
 		t.eq(hind.transform, dawn, "seeking reproduces the same dawn encounter")
 	var hunt = village.hunt_day
+	village.apply(0.345 * 360, 0.0, false)
+	t.ok(hunt.quarry.is_visible_in_tree() and hunt.hunter.is_visible_in_tree() and hunt.hunter.position.x < -57, "hunter encounters a living deer on the far bank")
+	var encounter: Transform3D = hunt.quarry.transform
+	village.apply(0.38 * 360, 0.0, false)
+	t.ok(not hunt.quarry.visible and hunt.deer.visible and hunt.deer.position.distance_to(hunt.hunter.position) < 6, "hunter approaches the fallen animal")
+	village.apply(0.345 * 360, 0.0, false)
+	t.eq(hunt.quarry.transform, encounter, "rewinding restores the live encounter")
 	village.apply(0.44 * 360, 0.0, false)
 	t.ok(hunt.deer.visible and hunt.deer.position.distance_to(hunt.hunter.position) < 1.6, "hunter returns with the animal on his back")
 	var carried: Transform3D = hunt.deer.transform
