@@ -22,7 +22,12 @@ def art_only(base, head):
         path = PurePosixPath(next(changes).decode("utf-8", "surrogateescape"))
         if path.parts[0] == "assets" and path.name == "PROVENANCE.md":
             continue
-        if path.parent == PurePosixPath("checks/museum_village") and path.match("test_*.gd"):
+        test_path = path.with_suffix("") if path.suffix == ".uid" else path
+        if test_path.as_posix() in {
+            "checks/museum_village/test_shared_landscape.gd",
+            "checks/museum_village/test_view.gd",
+            "checks/museum_village/test_mini_house_repairs.gd",
+        }:
             continue
 
         asset = path.parts[0] == "assets"

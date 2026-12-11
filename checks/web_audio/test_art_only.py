@@ -29,8 +29,11 @@ class ArtOnlyTest(unittest.TestCase):
 
     def test_art_and_accompanying_checks(self):
         head = self.commit({"assets/kit/animal.glb": "model", "assets/kit/PROVENANCE.md": "note",
-                            "assets/kit/animal.glb.import": "import", "checks/museum_village/test_view.gd": "check"})
+                            "assets/kit/animal.glb.import": "import", "checks/museum_village/test_view.gd": "check",
+                            "checks/museum_village/test_view.gd.uid": "uid://test"})
         self.assertTrue(art_only(self.base, head))
+        audio_test = self.commit({"checks/museum_village/test_spatial_sound.gd": "audio check"})
+        self.assertFalse(art_only(self.base, audio_test))
         mixed = self.commit({"museum/core/sound.gd": "sound"})
         self.assertFalse(art_only(self.base, mixed))
 
