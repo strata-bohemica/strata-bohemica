@@ -27,6 +27,13 @@ func _initialize() -> void:
 		t.ok(figure != null, "the carved woman stands by the Mini dwelling")
 		if figure != null and dwellings.size() == 1:
 			t.ok(figure.position.is_equal_approx(dwellings[0].position + Vector3(1.4, 0, 3.65)), "the woman stands outside the doorway on the same level pad")
+			app.village.assemblies.update_camera(figure.global_position, false)
+			var preview := figure.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+			var bounds := preview.get_aabb()
+			t.ok(absf(bounds.position.y) < 0.005 and absf(bounds.end.y - 1.58) < 0.01,
+				"the overview silhouette extends from soles to crown")
+			t.ok(bounds.size.x > 0.4 and bounds.size.x < 0.8 and bounds.size.z < 0.55,
+				"the doorway preview fits the woman's silhouette")
 			app.village.assemblies.update_camera(figure.global_position + Vector3(0, 1, 4))
 			await process_frame
 			var rigs := figure.find_children("*", "Skeleton3D", true, false)
