@@ -13,4 +13,4 @@ The museum copy uses WebP textures and normalized byte skin weights. Position, n
 
 The European wild boar is an original rigged sculpture modelled from a supplied turnaround. Its split facet normals and walnut vertex colours are carried in the GLB. The museum uses a matte material for the carved surface.
 
-Wild boar GLB (CC BY 4.0), SHA-256 `2e08ef5ed76c70ee8c854a9c609da2c54af9ba1c9b0fb493833758ad4fee89b6`.
+Wild boar GLB (CC BY 4.0), SHA-256 `6716e9de89e12d08e0c1df77ae70908d7185ead0a64765a03804ed0654c13c7e`.

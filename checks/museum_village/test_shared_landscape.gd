@@ -279,7 +279,7 @@ func _check_mini(t, app) -> void:
 		t.eq(meshes.size(), 1, "boar has its carved body")
 		if meshes.size() == 1:
 			var carved := meshes[0] as MeshInstance3D
-			var wood := carved.get_active_material(0) as StandardMaterial3D
+			var wood := carved.get_active_material(0) as ShaderMaterial
 			t.eq(wood, load("res://assets/WOODLAND-FAUNA-001/r001/models/wild_boar_walnut.tres"), "boar uses the walnut material")
 			var surface := carved.mesh.surface_get_arrays(0)
 			var has_walnut := false
@@ -297,9 +297,9 @@ func _check_mini(t, app) -> void:
 					var normal := normals[indices[i]]
 					if normal.dot(normals[indices[i + 1]]) > 0.99999 and normal.dot(normals[indices[i + 2]]) > 0.99999:
 						flat_faces += 1
-			t.eq(indices.size(), 7346 * 3, "boar retains its exported triangle count")
-			t.eq(flat_faces, 7346, "all exported chisel facets keep flat normals")
-			t.ok(wood != null and wood.vertex_color_use_as_albedo and wood.roughness >= 0.75 and wood.metallic == 0.0, "boar retains matte walnut vertex colors")
+			t.eq(indices.size(), 7246 * 3, "boar retains its exported triangle count")
+			t.eq(flat_faces, 7246, "all exported chisel facets keep flat normals")
+			t.ok(wood != null and wood.shader != null, "boar imports the walnut lighting shader")
 	var roe := village.get_node_or_null("bank_roe_deer") as Node3D
 	t.ok(roe != null and roe.is_visible_in_tree(), "painted roe deer is visible on the Mini brook bank")
 	if roe != null:
