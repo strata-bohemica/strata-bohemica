@@ -295,9 +295,20 @@ func _check_mini(t, app) -> void:
 	t.ok(roe != null and roe.is_visible_in_tree(), "painted roe deer is visible on the Mini brook bank")
 	if roe != null:
 		t.eq(roe.position, Vector3(-44.8, app.world.terrain.height_at(-44.8, -8), -8), "roe deer stands on the surveyed bank")
-		var body := roe.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
-		var coat := body.mesh.surface_get_material(0) as StandardMaterial3D
-		t.ok(coat != null and coat.albedo_texture != null and coat.normal_enabled, "roe deer imports with painted coat and carved grain")
+		var coat: StandardMaterial3D
+		for body: MeshInstance3D in roe.find_children("*", "MeshInstance3D", true, false):
+			for surface in body.mesh.get_surface_count():
+				var material := body.mesh.surface_get_material(surface) as StandardMaterial3D
+				if material != null and material.albedo_texture != null:
+					coat = material
+		t.ok(coat != null and coat.normal_enabled and is_equal_approx(coat.roughness, 0.72), "whittled walnut coat imports with its grain and matte finish")
+		var bank_normal: Vector3 = app.world.terrain.normal_at(-44.8, -8)
+		t.ok(bank_normal.y < 0.999, "the brook-bank placement has a measurable slope")
+		t.ok(roe.basis.y.dot(bank_normal) > 0.9999, "level-ground figurine follows the local bank slope")
+		var expected_forward := Quaternion(Vector3.UP, bank_normal) * Vector3.BACK
+		t.ok(roe.basis.z.dot(expected_forward) > 0.9999, "tilt preserves the roe deer's authored heading")
+		var skeletons := roe.find_children("*", "Skeleton3D", true, false)
+		t.ok(skeletons.size() == 1 and skeletons[0].get_bone_count() == 22, "the library figurine retains its 22-bone rig")
 	for name_ in ["woodland_hind", "fawn_one", "fawn_two"]:
 		t.ok(village.get_node(name_).is_visible_in_tree(), "woodland group includes " + name_)
 	t.ok(village.get_node("fawn_one").get_child(0).scale.x < 0.7, "the fawn is visibly smaller than the hind")
