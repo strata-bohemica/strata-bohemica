@@ -1,4 +1,29 @@
 {
+ "BREZ-WOMAN-001": {
+  "epochs": [
+   "bronze_late"
+  ],
+  "landscape": "mini",
+  "xz": [
+   18.4,
+   -27.35
+  ],
+  "yaw": 12,
+  "near": [
+   {
+    "model": "BREZ-WOMAN-001/standing",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0
+   }
+  ],
+  "far": [],
+  "class": "F",
+  "source": "research/breznice-workshops.md"
+ },
  "TC-BACKWATER-001": {
   "epochs": [],
   "xz": [
