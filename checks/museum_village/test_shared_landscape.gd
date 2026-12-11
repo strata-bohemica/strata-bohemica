@@ -274,6 +274,7 @@ func _check_mini(t, app) -> void:
 	t.ok(boar != null and boar.is_visible_in_tree(), "whittled boar is visible on the Mini woodland bank")
 	if boar != null:
 		t.eq(boar.position, Vector3(-48, app.world.terrain.height_at(-48, -13), -13), "boar stands on the woodland bank terrain")
+		t.ok(boar.basis.y.is_equal_approx(app.world.terrain.normal_at(-48, -13)), "boar hooves follow the bank slope")
 		var meshes := boar.find_children("*", "MeshInstance3D", true, false)
 		t.eq(meshes.size(), 1, "boar has its carved body")
 		if meshes.size() == 1:
@@ -289,6 +290,7 @@ func _check_mini(t, app) -> void:
 					var normal := normals[indices[i]]
 					if normal.dot(normals[indices[i + 1]]) > 0.99999 and normal.dot(normals[indices[i + 2]]) > 0.99999:
 						flat_faces += 1
+			t.eq(indices.size(), 7346 * 3, "boar retains its exported triangle count")
 			t.eq(flat_faces, 7346, "all exported chisel facets keep flat normals")
 			t.ok(wood != null and wood.vertex_color_use_as_albedo and wood.roughness >= 0.75 and wood.metallic == 0.0, "boar retains matte walnut vertex colors")
 	var roe := village.get_node_or_null("bank_roe_deer") as Node3D
