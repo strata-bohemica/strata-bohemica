@@ -183,6 +183,7 @@ func _build_world() -> void:
 	time_bar.speed_chosen.connect(func(s): speed = s)
 	time_bar.scrubbed.connect(scrub)
 	time_bar.year_scrubbed.connect(scrub_year)
+	time_bar.season_step_requested.connect(advance_season)
 	time_bar.follow_toggled.connect(func(): follow = not follow)
 	time_bar.cutaway_toggled.connect(func(): cutaway = not cutaway)
 	time_bar.sound_toggled.connect(toggle_mute)
