@@ -975,6 +975,13 @@ func _sb015_top_right(t, app) -> void:
 			var vp := Rect2(Vector2.ZERO, Vector2(sz))
 			var sb: Rect2 = app.observer.settings_button.get_global_rect()
 			t.ok(app.observer.settings_button.visible and vp.encloses(sb) and sb.size.y >= 44.0, "SB-015 %s: the Settings button is shown and is a touch target %s" % [tag, sb])
+			var compass = app.observer.compass
+			t.ok(compass.is_visible_in_tree() and vp.encloses(compass.get_global_rect()) and not compass.get_global_rect().intersects(app.time_bar.get_global_rect()), "compass fits above playback")
+			t.eq(compass.mouse_filter, Control.MOUSE_FILTER_IGNORE, "compass allows camera gestures")
+			t.eq(compass.letter, "S" if lang == "cs" else "N", "north initial follows language")
+			for quarter in 4:
+				compass.set_bearing(quarter * PI / 2.0, compass.letter)
+				t.ok(compass.north.is_equal_approx([Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT][quarter]), "north follows the four cardinal headings")
 			app.open_settings()
 			await process_frame
 			await process_frame

@@ -669,6 +669,8 @@ func _refresh(delta: float) -> void:
 	_view_pitch = lerpf(_view_pitch, orbit_pitch, orbit_blend)
 	camera.position = CameraRig.position(cam_target, _view_yaw, _view_pitch, cam_dist, village.terrain)     # never under the ground
 	camera.look_at(cam_target)
+	observer.compass.set_bearing(_view_yaw, I18n.tr_("ui.north_initial", lang))
+	observer.compass.visible = not detail_state.open and not card_panel.visible and not observer.has_open_popover()
 	village.assemblies.update_camera(camera.global_position, collection_detail.is_empty())
 	night_sky.global_position = camera.global_position
 	night_sky.apply(1.0 - daylight)

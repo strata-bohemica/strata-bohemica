@@ -34,6 +34,7 @@ var settings_title: Label
 var season_label := Label.new()
 var previous_season_button := Button.new()
 var next_season_button := Button.new()
+var compass := preload("res://museum/ui/spectator_compass.gd").new()
 var landscape_button := Button.new()
 var child_camera := CheckButton.new()
 
@@ -45,6 +46,7 @@ var _viewport := Vector2(1280, 720)
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(compass)
 	catcher = Control.new()
 	catcher.visible = false
 	catcher.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -266,6 +268,8 @@ func apply_layout(top: Dictionary, viewport: Vector2) -> void:
 	var identity_rect: Rect2 = top.identity
 	identity.position = identity_rect.position
 	identity.size = identity_rect.size
+	var playback: Rect2 = top.playback
+	compass.position = playback.position - Vector2(0, compass.size.y + MuseumTheme.GAP)
 	var settings_rect: Rect2 = top.settings
 	settings_button.position = settings_rect.position
 	settings_button.size = settings_rect.size
