@@ -232,6 +232,9 @@ func _check_mini(t, app) -> void:
 	var encounter: Transform3D = hunt.quarry.transform
 	village.apply(0.38 * 360, 0.0, false)
 	t.ok(not hunt.quarry.visible and hunt.deer.visible and hunt.deer.position.distance_to(hunt.hunter.position) < 6, "hunter approaches the fallen animal")
+	var grounded: Transform3D = hunt.deer.transform
+	village.apply(0.382 * 360, 0.0, false)
+	t.eq(hunt.deer.transform, grounded, "fallen deer stays still before pickup")
 	village.apply(0.345 * 360, 0.0, false)
 	t.eq(hunt.quarry.transform, encounter, "rewinding restores the live encounter")
 	village.apply(0.44 * 360, 0.0, false)

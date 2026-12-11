@@ -123,7 +123,10 @@ func sample(t: float, day: float) -> void:
 		var fallen := _ground_point(deer_run.get_point_position(deer_run.point_count-1)) + Vector3.UP*0.32
 		back = fallen.lerp(back, smoothstep(0.386,0.39,f))
 		deer.position = back.lerp(home + Vector3(0.25,0.38,0.52), settle)
-		deer.rotation = Vector3(0, lerp_angle(hunter.rotation.y + PI*0.50, PI*0.65, settle), PI*0.50)
+		var end_index := deer_run.point_count - 1
+		var heading := deer_run.get_point_position(end_index) - deer_run.get_point_position(end_index - 1)
+		var carry_yaw := lerp_angle(atan2(heading.x,heading.y), hunter.rotation.y + PI*0.5, smoothstep(0.386,0.39,f))
+		deer.rotation = Vector3(0, lerp_angle(carry_yaw, PI*0.65, settle), PI*0.50)
 	if butcher.visible:
 		var work_time := (f-0.485)*day
 		if work_time < 1.4:
