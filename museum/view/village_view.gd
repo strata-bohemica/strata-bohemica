@@ -48,10 +48,10 @@ func build(p_village: Dictionary, p_terrain, occupied: Dictionary, pending: Dict
 		var tree := Catalogue.instantiate(tree_ref)
 		tree.position = Vector3(tr.pos[0], terrain.height_at(tr.pos[0], tr.pos[1]), tr.pos[1])
 		tree.rotation.y = deg_to_rad(float(tr.yaw_deg))
-		tree.scale = Vector3.ONE * float(tr.scale)
+		tree.scale = Vector3(tr.scale, tr.get("height_scale", tr.scale), tr.scale)
 		add_child(tree)
 		trees.append(tree)
-		tree_entries.append({"node": tree, "kind": str(tr.kind), "surfaces": _leaf_surfaces(tree)})
+		tree_entries.append({"node": tree, "kind": str(tr.kind), "summer_tint": tr.get("summer_tint", ""), "surfaces": _leaf_surfaces(tree)})
 	for animal in village.get("landscape_animals", []):
 		var root := Node3D.new()
 		var model := Catalogue.instantiate(str(animal.asset))
@@ -306,6 +306,11 @@ func apply_season(season_id: String, year_phase: float, snow: float) -> void:
 		entry.yard.visible = season_id in entry.seasons
 	for entry in tree_entries:
 		var tint := Season.foliage_tint(season_id, str(entry.kind))
+		# Carved foliage already carries its summer green in vertex colours.
+		# Express seasonal changes relative to summer so the baked grain remains visible.
+		if not str(entry.summer_tint).is_empty():
+			var summer := Season.foliage_tint("summer", str(entry.kind))
+			tint = tint / summer * Color(str(entry.summer_tint)) / Color("#56663b")
 		var density := Season.foliage_density(season_id, str(entry.kind))
 		for s in entry.surfaces:
 			if not bool(s.leaf):

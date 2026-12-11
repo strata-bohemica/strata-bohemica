@@ -18,7 +18,7 @@ cd "$here"
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # first pass extracts the model textures
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # second pass: scenes pick them up
 tests=("$@")
-if (( ${#tests[@]} == 0 )); then tests=(sync_assets core epoch transition data data_epoch2 ene_village structures med_objects draft_epochs high_medieval high_medieval_assets high_medieval_crafts high_medieval_hearth high_medieval_homesteads high_medieval_transition slav_import slav_village slav_homesteads slav_crafts slav_exhibits slav_transition slav_contacts slav_lights people child_watch budget terrain shared_landscape mini_house_repairs twin_crowns_walk boundary view plough_team observer_layout ui guards sound ambient spatial_sound camera object_view weather lighting season sky); fi
+if (( ${#tests[@]} == 0 )); then tests=(sync_assets core epoch transition data data_epoch2 ene_village structures med_objects draft_epochs high_medieval high_medieval_assets high_medieval_crafts high_medieval_hearth high_medieval_homesteads high_medieval_transition slav_import slav_village slav_homesteads slav_crafts slav_exhibits slav_transition slav_contacts slav_lights people child_watch budget terrain shared_landscape mini_oaks mini_house_repairs twin_crowns_walk boundary view plough_team observer_layout ui guards sound ambient spatial_sound camera object_view weather lighting season sky); fi
 status=0
 if (( $# == 0 )); then tests+=(ene_epoch); fi
 for name in "${tests[@]}"; do
