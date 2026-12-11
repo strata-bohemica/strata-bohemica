@@ -46,6 +46,15 @@ float blurred(float x, float c, float w, float blur2, out float dx) {
 	return v;
 }
 
+// Interpolate between earth tones without repeating the same stripe across the plot.
+float earth_variation(vec2 p) {
+	vec2 cell = floor(p);
+	vec2 blend = smoothstep(vec2(0.0), vec2(1.0), fract(p));
+	vec4 ids = dot(cell, vec2(127.1, 311.7)) + vec4(0.0, 127.1, 311.7, 438.8);
+	vec4 values = fract(sin(ids) * 4375.13);
+	return mix(mix(values.x, values.y, blend.x), mix(values.z, values.w, blend.x), blend.y);
+}
+
 void fragment() {
 	ALBEDO = COLOR.rgb;                         // where the pattern has faded the field is just the ground
 	ROUGHNESS = 1.0;
@@ -118,13 +127,13 @@ void fragment() {
 		vec2 local = wpos.xz - work_start;
 		float advance = dot(local, work_direction);
 		float side = dot(local, vec2(work_direction.y, -work_direction.x));
-		// Different tones across groups of passes preserve their direction at overview scale.
-		float bend = 0.17 * sin(advance * 0.37 + side * 0.18);
-		float swath = sin((side + bend) * 2.18 + 0.35 * sin(side * 0.94));
+		vec2 soil = vec2(side, advance);
+		float mottling = earth_variation(soil * vec2(1.3, 0.55));
+		float clumps = earth_variation(soil * 3.2);
 		float start = -0.5 + 0.75 * sin(side * 1.07);
 		float end = work_length + 0.9 * sin(side * 1.24);
 		float worked = smoothstep(start, start + 0.8, advance)
 			* (1.0 - smoothstep(end - 0.9, end, advance));
-		ALBEDO *= 1.0 + worked * work_visibility * (0.32 * swath - 0.08);
+		ALBEDO *= 1.0 + worked * work_visibility * (0.12 * (mottling - 0.5) + 0.055 * (clumps - 0.5) - 0.035);
 	}
 }
