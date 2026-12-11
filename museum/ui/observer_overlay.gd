@@ -148,6 +148,7 @@ func _init() -> void:
 	next_season_button.name = "NextSeason"
 	next_season_button.text = ">"
 	for arrow in [previous_season_button, next_season_button]:
+		arrow.focus_mode = Control.FOCUS_NONE
 		arrow.custom_minimum_size = Vector2(44, 44)
 	previous_season_button.pressed.connect(func(): season_step_requested.emit(-1))
 	next_season_button.pressed.connect(func(): season_step_requested.emit(1))
