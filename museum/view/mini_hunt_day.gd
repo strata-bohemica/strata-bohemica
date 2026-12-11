@@ -109,7 +109,9 @@ func sample(t: float, day: float) -> void:
 			_pose(butcher_pose, "butcher_cut", work_time-1.4)
 	var meat_spot := _ground_point(cook.get_point_position(cook.point_count-1)+Vector2(0.5,0.4))
 	meat.position = home + Vector3(0.4,0.03,-0.2)
-	if f >= 0.65:
+	if f >= 0.78:
+		meat.position = meat_spot
+	elif f >= 0.65:
 		var carried := hunter.position + hunter.transform.basis * Vector3(0,0.9,0.42)
 		meat.position = meat.position.lerp(carried, smoothstep(0.65,0.654,f)).lerp(meat_spot,smoothstep(0.777,0.78,f))
 	hide_roll.position = home + Vector3(-0.48,0.04,0.1)
