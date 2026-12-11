@@ -282,13 +282,15 @@ func _check_mini(t, app) -> void:
 			var wood := carved.get_active_material(0) as ShaderMaterial
 			t.eq(wood, load("res://assets/WOODLAND-FAUNA-001/r001/models/wild_boar_walnut.tres"), "boar uses the walnut material")
 			var surface := carved.mesh.surface_get_arrays(0)
-			var has_walnut := false
+			var flank := Color("#664E3A").srgb_to_linear()
+			var flank_vertices := 0
 			var has_ivory := false
 			if surface[Mesh.ARRAY_COLOR] != null:
 				for color: Color in surface[Mesh.ARRAY_COLOR]:
-					has_walnut = has_walnut or (color.r > color.g and color.g > color.b and color.get_luminance() < 0.25)
+					if absf(color.r - flank.r) < 0.008 and absf(color.g - flank.g) < 0.006 and absf(color.b - flank.b) < 0.005:
+						flank_vertices += 1
 					has_ivory = has_ivory or color.get_luminance() > 0.5
-			t.ok(has_walnut and has_ivory, "boar imports brown wood and pale tusk vertex colors")
+			t.ok(flank_vertices > 100 and has_ivory, "boar imports umber flank and pale tusk vertex colors")
 			var normals: PackedVector3Array = surface[Mesh.ARRAY_NORMAL]
 			var indices: PackedInt32Array = surface[Mesh.ARRAY_INDEX]
 			var flat_faces := 0
