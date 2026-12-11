@@ -82,4 +82,10 @@ for ref in sorted(refs):
     asset, name = ref.split("/")
     path = ROOT / "assets" / catalogue[asset]["models"][name]["file"]
     preview = bake(path)
+    if asset == "TC-BANK-001":
+        for obj in bpy.context.scene.objects:
+            if obj.type == "MESH":
+                modifier = obj.modifiers.new("Preview simplification", "DECIMATE")
+                modifier.ratio = 0.15
+        bpy.ops.export_scene.gltf(filepath=str(out / (asset + "_" + name + ".glb")), export_apply=True)
     (out / (asset + "_" + name + ".json")).write_text(json.dumps(preview, separators=(",", ":")) + "\n")

@@ -159,6 +159,13 @@ func _check_mini(t, app) -> void:
 		t.eq(reserve.visible, season in ["summer", "autumn"], "sheaf reserve in " + season)
 	t.eq(app.world.occupied.size(), 12, "Mini retains the twelve staffed houses")
 	t.ok(app.village.terrain_view._shared_ground == null and app.village.assemblies.has_node("mini-brook-bend") and app.village.assemblies.has_node("mini-windthrow") and app.village.assemblies.groups.size() == 2, "Mini has its own ground and no Twin Crowns kits")
+	var bank = app.village.assemblies.get_node("mini-brook-bend")
+	app.village.assemblies.update_camera(bank.global_position, false)
+	var parts = bank.get_child(0).get_children()
+	t.eq(parts.size(), 2, "bank includes roots and gravel")
+	for part in parts:
+		t.ok(part.geometry_preview != null and part.mesh == null, "bank has solid geometry before streaming " + part.ref)
+
 	for id in ["hind", "hare", "ewe", "lamb"]:
 		var animal := app.village.get_node_or_null(NodePath(id)) as Node3D
 		t.ok(animal != null, "Mini places the %s" % id)

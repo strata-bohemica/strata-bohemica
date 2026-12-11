@@ -107,6 +107,14 @@ func _visit() -> void:
 		app.observer.landscape_button.pressed.emit()
 		app._refresh(0)
 		check(app.world.village.disc_radius_m == 70 and app.village.house_roots.size() == 12, "original Late Bronze village missing from Web export")
+		var bank = app.village.assemblies.get_node("mini-brook-bend")
+		app.village.assemblies.update_camera(bank.global_position, false)
+		for part in bank.get_child(0).get_children():
+			check(part.geometry_preview != null and part.mesh == null, "bank must have a 3D offline preview: " + part.ref)
+		app.village.assemblies.update_camera(bank.global_position)
+		await process_frame
+		for part in bank.get_child(0).get_children():
+			check(part.detailed and part.geometry_preview == null, "bank detail failed: " + part.ref)
 		app.observer.landscape_button.pressed.emit()
 		app._refresh(0)
 		check(app.world.village.disc_radius_m == 500, "could not return to Twin Crowns")
