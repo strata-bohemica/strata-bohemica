@@ -8,7 +8,7 @@ const MuseumTheme = preload("res://museum/ui/museum_theme.gd")
 const WeatherToggle = preload("res://museum/ui/weather_toggle.gd")
 
 signal landscape_requested
-signal next_season_requested
+signal season_step_requested(direction: int)
 signal settings_requested
 signal help_requested
 signal collection_requested(index: int)
@@ -31,6 +31,8 @@ var help_title: Label
 var camera_help: Label
 var shortcuts: Label
 var settings_title: Label
+var season_label := Label.new()
+var previous_season_button := Button.new()
 var next_season_button := Button.new()
 var landscape_button := Button.new()
 var child_camera := CheckButton.new()
@@ -139,11 +141,21 @@ func _init() -> void:
 	set_box.add_child(settings_title)
 	weather = WeatherToggle.new()
 	set_box.add_child(weather)
+	var season_row := HBoxContainer.new()
+	set_box.add_child(season_row)
+	previous_season_button.name = "PreviousSeason"
+	previous_season_button.text = "<"
 	next_season_button.name = "NextSeason"
-	next_season_button.focus_mode = Control.FOCUS_NONE
-	next_season_button.custom_minimum_size = Vector2(44, 44)
-	next_season_button.pressed.connect(func(): next_season_requested.emit())
-	set_box.add_child(next_season_button)
+	next_season_button.text = ">"
+	for arrow in [previous_season_button, next_season_button]:
+		arrow.custom_minimum_size = Vector2(44, 44)
+	previous_season_button.pressed.connect(func(): season_step_requested.emit(-1))
+	next_season_button.pressed.connect(func(): season_step_requested.emit(1))
+	season_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	season_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	season_row.add_child(previous_season_button)
+	season_row.add_child(season_label)
+	season_row.add_child(next_season_button)
 	landscape_button.name = "LandscapeButton"
 	landscape_button.visible = false
 	landscape_button.focus_mode = Control.FOCUS_NONE
@@ -243,7 +255,8 @@ func _refresh_texts() -> void:
 	shortcuts.text = I18n.tr_("ui.help", _lang)
 	settings_title.text = I18n.tr_("ui.settings", _lang)
 	child_camera.text = I18n.tr_("ui.child_camera", _lang)
-	next_season_button.text = I18n.tr_("ui.next_season", _lang)
+	previous_season_button.tooltip_text = I18n.tr_("ui.previous_season", _lang)
+	next_season_button.tooltip_text = I18n.tr_("ui.next_season", _lang)
 
 ## Place identity, settings button and the popovers inside the layout rects the app computed.
 func apply_layout(top: Dictionary, viewport: Vector2) -> void:
