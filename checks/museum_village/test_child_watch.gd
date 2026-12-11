@@ -180,7 +180,8 @@ func _check_timeline(t, view, child: Dictionary, world: Dictionary) -> void:
 	var start := first_work + float(window.start)
 	for sample in [[-Watcher.APPROACH_S - 0.1, false], [-Watcher.APPROACH_S + 0.1, true], [0.0, true], [float(window.end) - float(window.start) + Watcher.APPROACH_S + 0.001, false]]:
 		view.apply(start + float(sample[0]), 0.0, false)
-		t.eq(child.root.visible, sample[1], "the view shows the child only during the visit at offset %.1f" % float(sample[0]))
+		t.ok(child.root.visible, "child stays in the daytime yard")
+		t.eq(child.performing, sample[1], "the interaction runs only during the visit at offset %.1f" % float(sample[0]))
 
 ## Clip joins: the echo, pause and turn meet each other and the watch loop in the same pose; no texture, small file.
 func _check_library(t, child: Dictionary) -> void:
@@ -250,7 +251,7 @@ func _check_play(t, view, world) -> void:
 		view.apply(crossing + ChildPlay.CROSS_S, 0.0, false)
 		t.ok(player.root.position.is_equal_approx(expected) and cos(player.root.rotation.y - forward) < -0.99, "child jumps back across the mark facing the other way")
 		view.apply(start + ChildPlay.DURATION + 1.0, 0.0, false)
-		t.ok(not player.root.visible, "child leaves after the return jump")
+		t.ok(player.root.visible and not player.performing, "child returns to quiet play after the jump")
 		view.apply(crossing, 0.0, false)
 		t.eq(player.root.position, position, "jumping back in time restores position")
 		t.eq(player.driver.player.current_animation_position, clip_time, "jumping back in time restores pose")
@@ -261,6 +262,14 @@ func _switch_paused(t) -> void:
 	await process_frame
 	app.paused = true
 	app._change_village("bronze_late", true, 0.0)
+	for time in [90.0, 108.0, 180.0, 269.9, 270.0, 10.0]:
+		app.t = time
+		app._refresh(0.0)
+		var count := 0
+		for p in app.village.people:
+			if p.def.has("watch") or p.def.has("play_start"):
+				count += int(p.root.is_visible_in_tree())
+		t.eq(count, 2 if time >= 90.0 and time < 270.0 else 0, "daytime children at %s" % time)
 	app.t = 190.0
 	app._refresh(0.0)
 	t.ok(app.observer.child_camera.visible and not app.observer.child_camera.button_pressed, "closer views are offered and off by default in Mini")
