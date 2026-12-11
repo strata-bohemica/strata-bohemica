@@ -56,7 +56,6 @@ static func build(parent: Node3D, terrain, season_id: String) -> void:
 	material.vertex_color_use_as_albedo = true
 	material.vertex_color_is_srgb = false
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	surface.set_material(material)
 	var patch := MeshInstance3D.new()
 	patch.name = "RoughMargin"

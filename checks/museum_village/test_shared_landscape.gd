@@ -226,6 +226,9 @@ func _check_mini(t, app) -> void:
 	for moment in [96.0, 456.0, -264.0]:
 		village.apply(moment, 0.0, false)
 		t.eq(hind.transform, dawn, "seeking reproduces the same dawn encounter")
+	var margin: MeshInstance3D = village.find_child("RoughMargin", true, false)
+	t.ok(margin != null and margin.mesh.surface_get_material(0).shading_mode == BaseMaterial3D.SHADING_MODE_PER_PIXEL, "field grass receives daylight and night lighting")
+	t.ok(village.assemblies.get_node_or_null("mini-windthrow") == null, "Mini woodland bank is clear of the Twin Crowns windthrow assembly")
 	var hunt = village.hunt_day
 	village.apply(0.345 * 360, 0.0, false)
 	t.ok(hunt.quarry.is_visible_in_tree() and hunt.hunter.is_visible_in_tree() and hunt.hunter.position.x < -57, "hunter encounters a living deer on the far bank")
