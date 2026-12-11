@@ -8,6 +8,7 @@ var ref: String
 var digest: String
 var detailed := false
 var requested := false
+var geometry_preview: Node3D
 
 static func preview_path(model: String) -> String:
 	return "res://museum/data/previews/" + model.replace("/", "_") + ".json"
@@ -16,6 +17,13 @@ func setup(model_ref: String) -> void:
 	ref = model_ref
 	var record: Dictionary = Schema.load_json(preview_path(ref))
 	digest = record.sha256
+	var geometry_path := preview_path(ref).get_basename() + ".glb"
+	if ResourceLoader.exists(geometry_path):
+		var scene := load(geometry_path) as PackedScene
+		if scene != null:
+			geometry_preview = scene.instantiate()
+			add_child(geometry_preview)
+			return
 	var image := Image.new()
 	if image.load_png_from_buffer(Marshalls.base64_to_raw(record.png)) != OK:
 		push_error("Invalid collection preview: " + ref)
@@ -78,6 +86,10 @@ func _install(bytes: PackedByteArray) -> void:
 		return
 	var node := doc.generate_scene(state)
 	if node != null:
+		if geometry_preview != null:
+			geometry_preview.hide()
+			geometry_preview.queue_free()
+			geometry_preview = null
 		Catalogue.hide_helpers(node)
 		add_child(node)
 		mesh = null

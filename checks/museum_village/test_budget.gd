@@ -97,7 +97,11 @@ func _init() -> void:
 			var size := _file_size(preview_path)
 			t.ok(size > 0 and Catalogue.has_model(ref), "%s: preview and detail exist for %s" % [epoch, ref])
 			bytes += size
-			triangles += preload("res://museum/view/collection_model.gd").TRIANGLES
+			var geometry := preview_path.get_basename() + ".glb"
+			if FileAccess.file_exists(geometry):
+				files[geometry] = true
+			else:
+				triangles += preload("res://museum/view/collection_model.gd").TRIANGLES
 		for path in files:
 			var size := _file_size(str(path))
 			t.ok(size > 0, "%s: %s exists and is not empty" % [epoch, path])
