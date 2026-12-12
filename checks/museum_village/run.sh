@@ -34,7 +34,15 @@ profile=(-- --test-all-epochs)
 tests=("$@")
 if (( $# == 0 )) || [[ "${1:-}" == "--mini" ]]; then
   profile=(-- --test-mini)
-  tests=(sync_assets core data child_watch budget shared_landscape mini_oaks mini_house_repairs boundary plough_team ui ambient spatial_sound camera object_view weather lighting season sky)
+  # Approximately balanced by measured Mini timings. The default runs both.
+  scene=(sync_assets data child_watch shared_landscape mini_oaks mini_house_repairs ui lighting sky)
+  simulation=(core budget boundary plough_team ambient spatial_sound camera object_view weather season)
+  case "${2:-}" in
+    scene) tests=("${scene[@]}") ;;
+    simulation) tests=("${simulation[@]}") ;;
+    "") tests=("${scene[@]}" "${simulation[@]}") ;;
+    *) echo "Unknown Mini test group: $2" >&2; exit 2 ;;
+  esac
 elif [[ "$1" == "--all" ]]; then
   tests=()
 fi
