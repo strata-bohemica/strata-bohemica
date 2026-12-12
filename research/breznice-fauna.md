@@ -12,4 +12,4 @@ The Mini woodland group adds a second doe and two smaller fawns. Its composition
 
 The roe deer that walks along the brook bank is an illustrative wildlife placement (F). Its species, pose and location are artistic choices.
 
-The carved European wild boar stands at the woodland edge beyond the Mini brook. Its presence, stance and exact placement are illustrative (F).
+Three carved European wild boars follow short routes at the woodland edge beyond the Mini brook. Their grouping, sizes, routes and pauses are illustrative (F).

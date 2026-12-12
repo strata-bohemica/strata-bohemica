@@ -9,8 +9,10 @@ The alert roe deer is a separate original model shaped from an AI-generated turn
 The museum copy uses WebP textures and normalized byte skin weights. Position, normal, UV, joint-index and triangle-index buffers match the library export byte for byte.
 
 - Library GLB SHA-256 `f868b2813d35fb24988a7b31c516912c92e3f8fdf212fe38c72af76950697e16`
-- Museum GLB SHA-256 `115a951d61a9c228606d4990961a608eebce70f70c9a68985a178737df85b6c8`
+- Museum GLB SHA-256 `2fd42419e95a170a00bcc3bff7e3b1da66e4b3f63203dee3c41bb6d7cbc1f675`
 
 The European wild boar is an original rigged sculpture modelled from a supplied turnaround. Its split facet normals and walnut vertex colours are carried in the GLB. The museum uses a matte material for the carved surface.
 
-Wild boar GLB (CC BY 4.0), SHA-256 `6716e9de89e12d08e0c1df77ae70908d7185ead0a64765a03804ed0654c13c7e`.
+Wild boar GLB (CC BY 4.0), SHA-256 `968f2582ecef57e77006bce90549d20a8c278b8edb7708d1c0565a1ccfbfd628`.
+
+The museum editions of the roe deer and boar include clock-sampled walk and idle clips on their original rigs.

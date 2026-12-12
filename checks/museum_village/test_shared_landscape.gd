@@ -340,20 +340,20 @@ func _check_mini(t, app) -> void:
 		var skeletons := roe.find_children("*", "Skeleton3D", true, false)
 		t.ok(skeletons.size() == 1 and skeletons[0].get_bone_count() == 22, "the library figurine retains its 22-bone rig")
 	for animal in village.landscape_animals:
-		if animal.root.name not in ["hind", "woodland_hind", "fawn_one", "fawn_two", "bank_roe_deer"]:
+		if animal.root.name not in ["hind", "woodland_hind", "fawn_one", "fawn_two", "bank_roe_deer", "bank_wild_boar", "woodland_boar", "young_boar"]:
 			continue
 		var driver = animal.driver
-		t.ok(driver != null and driver.has_clip("walk"), "%s has the articulated roe walk" % animal.root.name)
+		t.ok(driver != null and driver.has_clip("walk"), "%s has an articulated walk" % animal.root.name)
 		if driver == null or not driver.has_clip("walk"):
 			continue
 		var outing_start := float(animal.routine.starts[0]) * 360.0
 		animal.sample(outing_start, 360.0, app.world.terrain, true)
 		var upper_leg := -1
 		for bone in driver.skeleton.get_bone_count():
-			if str(driver.skeleton.get_bone_name(bone)).begins_with("Fore upper"):
+			if str(driver.skeleton.get_bone_name(bone)).begins_with("Fore upper") or "Shoulder" in str(driver.skeleton.get_bone_name(bone)):
 				upper_leg = bone
 				break
-		t.ok(upper_leg >= 0, "walk uses the whittled foreleg rig")
+		t.ok(upper_leg >= 0, "walk uses the carved foreleg rig")
 		if upper_leg >= 0:
 			var first: Quaternion = driver.skeleton.get_bone_pose_rotation(upper_leg)
 			animal.sample(outing_start + 0.25, 360.0, app.world.terrain, true)
