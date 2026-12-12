@@ -324,7 +324,7 @@ func _check_mini(t, app) -> void:
 	var roe := village.get_node_or_null("bank_roe_deer") as Node3D
 	t.ok(roe != null and roe.is_visible_in_tree(), "painted roe deer is visible on the Mini brook bank")
 	if roe != null:
-		t.eq(roe.position, Vector3(-44.8, app.world.terrain.height_at(-44.8, -8), -8), "roe deer stands on the surveyed bank")
+		t.ok(roe.position.is_equal_approx(Vector3(-44.8, app.world.terrain.height_at(-44.8, -8), -8)), "roe deer stands on the surveyed bank")
 		var coat: StandardMaterial3D
 		for body: MeshInstance3D in roe.find_children("*", "MeshInstance3D", true, false):
 			for surface in body.mesh.get_surface_count():
