@@ -138,7 +138,7 @@ jobs:
           cd "$RUNNER_TEMP"
           npm install --no-save playwright-core@1.49.1
           export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
-          node "$GITHUB_WORKSPACE/checks/web_collection/mini_views.mjs" "$GITHUB_WORKSPACE/web-export" "$RUNNER_TEMP/mini-views"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a node "$GITHUB_WORKSPACE/checks/web_collection/mini_views.mjs" "$GITHUB_WORKSPACE/web-export" "$RUNNER_TEMP/mini-views"
       - uses: actions/upload-artifact@v4
         with:
           name: mini-visual-review
