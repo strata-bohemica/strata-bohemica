@@ -2,7 +2,6 @@ extends RefCounted
 ## A short excursion from cover (wildlife) or a grazing patch (livestock).
 ## Sampling the clock sets the complete pose, including when seeking backwards.
 const PoseDriver = preload("res://museum/view/pose_driver.gd")
-const DeerGait = preload("res://museum/view/deer_gait.gdshader")
 
 var root: Node3D
 var model: Node3D
@@ -10,10 +9,11 @@ var routine: Dictionary
 var home: Vector2
 var destination: Vector2
 var driver: PoseDriver
-var gait_material: ShaderMaterial
+var align_to_ground := false
 var present := true
 
 func _init(anchor: Node3D, body: Node3D, animal: Dictionary) -> void:
+	align_to_ground = animal.get("align_to_ground", false)
 	root = anchor
 	model = body
 	model.scale *= float(animal.get("scale", 1.0))
@@ -23,12 +23,6 @@ func _init(anchor: Node3D, body: Node3D, animal: Dictionary) -> void:
 		return
 	home = Vector2(routine.from[0], routine.from[1])
 	driver = PoseDriver.new(model)
-	if routine.motion == "stride":
-		gait_material = ShaderMaterial.new()
-		gait_material.shader = DeerGait
-		gait_material.set_shader_parameter("fawn", bool(animal.get("fawn", false)))
-		for mesh in model.find_children("*", "MeshInstance3D", true, false):
-			mesh.material_override = gait_material
 
 func sample(t: float, day_length: float, terrain, landscape_visible: bool) -> void:
 	if routine.is_empty():
@@ -59,13 +53,13 @@ func sample(t: float, day_length: float, terrain, landscape_visible: bool) -> vo
 	# Turn while paused at the far end. Finish the homeward turn as the outing ends.
 	var turn := smoothstep(travel + stop - 1.0, travel + stop, elapsed)
 	turn -= smoothstep(2.0 * travel + stop, 2.0 * travel + stop + 0.7, elapsed)
-	root.rotation.y = heading + PI * turn
+	root.basis = Basis(Vector3.UP, heading + PI * turn)
+	if align_to_ground:
+		root.basis = Basis(Quaternion(Vector3.UP, terrain.normal_at(pos.x, pos.y))) * root.basis
 	var step_time := elapsed if not returning else elapsed - travel - stop
 	var phase := TAU * step_time / travel * float(routine.steps)
 	var lift := absf(sin(phase)) if moving else 0.0
 	model.position.y = 0.13 * lift if routine.motion == "hop" else 0.0
-	if gait_material != null:
-		gait_material.set_shader_parameter("stride", sin(phase) if moving else 0.0)
 	if driver.player != null:
 		var clip := str(routine.move_clip if moving else routine.rest_clip)
 		if not moving and (day_time < day_length * 0.18 or day_time >= day_length * 0.86):

@@ -247,6 +247,10 @@ func _check_mini(t, app) -> void:
 	var hunt = village.hunt_day
 	village.apply(0.345 * 360, 0.0, false)
 	t.ok(hunt.quarry.is_visible_in_tree() and hunt.hunter.is_visible_in_tree() and hunt.hunter.position.x < -57, "hunter encounters a living deer on the far bank")
+	t.eq(hunt.quarry_pose.player.current_animation, "idle", "quarry waits on the far bank")
+	village.apply(0.36 * 360, 0.0, false)
+	t.eq(hunt.quarry_pose.player.current_animation, "walk", "the quarry strides along its route")
+	village.apply(0.345 * 360, 0.0, false)
 	var encounter: Transform3D = hunt.quarry.transform
 	village.apply(0.38 * 360, 0.0, false)
 	t.ok(not hunt.quarry.visible and hunt.deer.visible and hunt.deer.position.distance_to(hunt.hunter.position) < 6, "hunter approaches the fallen animal")
@@ -320,7 +324,7 @@ func _check_mini(t, app) -> void:
 	var roe := village.get_node_or_null("bank_roe_deer") as Node3D
 	t.ok(roe != null and roe.is_visible_in_tree(), "painted roe deer is visible on the Mini brook bank")
 	if roe != null:
-		t.eq(roe.position, Vector3(-44.8, app.world.terrain.height_at(-44.8, -8), -8), "roe deer stands on the surveyed bank")
+		t.ok(roe.position.is_equal_approx(Vector3(-44.8, app.world.terrain.height_at(-44.8, -8), -8)), "roe deer stands on the surveyed bank")
 		var coat: StandardMaterial3D
 		for body: MeshInstance3D in roe.find_children("*", "MeshInstance3D", true, false):
 			for surface in body.mesh.get_surface_count():
@@ -335,6 +339,26 @@ func _check_mini(t, app) -> void:
 		t.ok(roe.basis.z.dot(expected_forward) > 0.9999, "tilt preserves the roe deer's authored heading")
 		var skeletons := roe.find_children("*", "Skeleton3D", true, false)
 		t.ok(skeletons.size() == 1 and skeletons[0].get_bone_count() == 22, "the library figurine retains its 22-bone rig")
+	for animal in village.landscape_animals:
+		if animal.root.name not in ["hind", "woodland_hind", "fawn_one", "fawn_two", "bank_roe_deer", "bank_wild_boar", "woodland_boar", "young_boar"]:
+			continue
+		var driver = animal.driver
+		t.ok(driver != null and driver.has_clip("walk"), "%s has an articulated walk" % animal.root.name)
+		if driver == null or not driver.has_clip("walk"):
+			continue
+		var outing_start := float(animal.routine.starts[0]) * 360.0
+		animal.sample(outing_start, 360.0, app.world.terrain, true)
+		var upper_leg := -1
+		for bone in driver.skeleton.get_bone_count():
+			if str(driver.skeleton.get_bone_name(bone)).begins_with("Fore upper") or "Shoulder" in str(driver.skeleton.get_bone_name(bone)):
+				upper_leg = bone
+				break
+		t.ok(upper_leg >= 0, "walk uses the carved foreleg rig")
+		if upper_leg >= 0:
+			var first: Quaternion = driver.skeleton.get_bone_pose_rotation(upper_leg)
+			animal.sample(outing_start + 0.25, 360.0, app.world.terrain, true)
+			t.ok(first.angle_to(driver.skeleton.get_bone_pose_rotation(upper_leg)) > 0.1, "foreleg swings during travel")
+		animal.sample(0.44 * 360.0, 360.0, app.world.terrain, true)
 	for name_ in ["woodland_hind", "fawn_one", "fawn_two"]:
 		t.ok(village.get_node(name_).is_visible_in_tree(), "woodland group includes " + name_)
 	t.ok(village.get_node("fawn_one").get_child(0).scale.x < 0.7, "the fawn is visibly smaller than the hind")
