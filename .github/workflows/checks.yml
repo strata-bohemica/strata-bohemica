@@ -26,16 +26,26 @@ concurrency:
 jobs:
   museum-tests:
     runs-on: ubuntu-latest
-    container: barichello/godot-ci:4.5.1     # Godot 4.5.1, the version the project is pinned to
     timeout-minutes: 30
+    env:
+      GODOT: ${{ github.workspace }}/.runs/tools/Godot_v4.5.1-stable_linux.x86_64
     steps:
       - uses: actions/checkout@v4
-      - name: Install python3 (the sync_assets unit tests)
-        run: apt-get update -qq && apt-get install -y -qq python3
-      - name: Run the museum tests (checks/museum_village/run.sh, Late Bronze Mini)
-        shell: bash
+      - uses: actions/cache@v4
+        id: engine
+        with:
+          path: ${{ env.GODOT }}
+          key: godot-4.5.1-stable-linux-x86_64-v1
+      - name: Download the pinned Godot executable
+        if: steps.engine.outputs.cache-hit != 'true'
         run: |
-          godot --version
-          start=$(date +%s)
+          archive="$RUNNER_TEMP/godot.zip"
+          curl --fail --location --retry 3 "https://github.com/godotengine/godot/releases/download/4.5.1-stable/$(basename "$GODOT").zip" -o "$archive"
+          echo "02ec53d1cc7dbb9cc6355393c61b9ab43d1244751a124f10248a4802830788cd  $archive" | sha256sum --check
+          mkdir -p "$(dirname "$GODOT")"
+          unzip -q "$archive" -d "$(dirname "$GODOT")"
+      - name: Run the museum tests (Late Bronze Mini)
+        run: |
+          echo "db07cae7de644278a1884d4552bdf2bca3f5d30131b18faf3a0c4d730080b199  $GODOT" | sha256sum --check
+          "$GODOT" --version
           checks/museum_village/run.sh --mini
-          echo "tests took $(( $(date +%s) - start )) s"
