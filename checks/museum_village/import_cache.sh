@@ -6,7 +6,7 @@ case "$1" in
     # Runtime GDScript is scanned afresh. Hash asset blobs, sidecars and
     # paths, plus any editor plugins that could affect generated resources.
     {
-      git ls-files --stage -z -- . ':!*.gd' ':!*.md' ':!.github/**'
+      git ls-files --stage -z -- . ':!*.gd' ':!*.md' ':!.github/**' || exit 1
       git ls-files --stage -z -- 'addons/**/*.gd'
     } |
       sha256sum | cut -d' ' -f1

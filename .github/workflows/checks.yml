@@ -50,7 +50,10 @@ jobs:
           unzip -q "$archive" -d "$(dirname "$GODOT")"
       - name: Identify import inputs
         id: inputs
-        run: echo "digest=$(checks/museum_village/import_cache.sh key)" >> "$GITHUB_OUTPUT"
+        run: |
+          digest=$(checks/museum_village/import_cache.sh key)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         id: imports
         with:
