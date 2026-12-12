@@ -339,6 +339,13 @@ func _check_mini(t, app) -> void:
 		t.ok(roe.basis.z.dot(expected_forward) > 0.9999, "tilt preserves the roe deer's authored heading")
 		var skeletons := roe.find_children("*", "Skeleton3D", true, false)
 		t.ok(skeletons.size() == 1 and skeletons[0].get_bone_count() == 22, "the library figurine retains its 22-bone rig")
+	var expected := ["bank_roe_deer", "bank_wild_boar", "ewe", "fawn_one", "fawn_two", "hare",
+		"hind", "lamb", "woodland_boar", "woodland_hind", "young_boar"]
+	var present := []
+	for animal in village.landscape_animals:
+		present.append(str(animal.root.name))
+	present.sort()
+	t.eq(present, expected, "Mini landscape animal roster, including both fawns and all three boars")
 	for animal in village.landscape_animals:
 		if animal.root.name not in ["hind", "woodland_hind", "fawn_one", "fawn_two", "bank_roe_deer", "bank_wild_boar", "woodland_boar", "young_boar"]:
 			continue
