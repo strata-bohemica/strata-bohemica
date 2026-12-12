@@ -24,7 +24,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  museum-tests:
+  mini:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [scene, simulation]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -44,8 +48,30 @@ jobs:
           echo "02ec53d1cc7dbb9cc6355393c61b9ab43d1244751a124f10248a4802830788cd  $archive" | sha256sum --check
           mkdir -p "$(dirname "$GODOT")"
           unzip -q "$archive" -d "$(dirname "$GODOT")"
+      - name: Identify import inputs
+        id: inputs
+        run: echo "digest=$(checks/museum_village/import_cache.sh key)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: imports
+        with:
+          path: ${{ runner.temp }}/godot-import.tar
+          key: mini-import-4.5.1-linux-x86_64-v1-${{ steps.inputs.outputs.digest }}
+      - name: Restore imported meshes and extracted textures
+        if: steps.imports.outputs.cache-hit == 'true'
+        run: checks/museum_village/import_cache.sh restore
       - name: Run the museum tests (Late Bronze Mini)
         run: |
           echo "db07cae7de644278a1884d4552bdf2bca3f5d30131b18faf3a0c4d730080b199  $GODOT" | sha256sum --check
           "$GODOT" --version
-          checks/museum_village/run.sh --mini
+          checks/museum_village/run.sh --mini "${{ matrix.group }}"
+      - name: Bundle imports for subsequent runs
+        if: steps.imports.outputs.cache-hit != 'true'
+        run: checks/museum_village/import_cache.sh pack
+
+  museum-tests:
+    needs: mini
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both Mini groups
+        run: test "${{ needs.mini.result }}" = success
