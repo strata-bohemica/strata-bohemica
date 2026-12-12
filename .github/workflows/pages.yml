@@ -120,6 +120,32 @@ jobs:
           export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
           node "$GITHUB_WORKSPACE/checks/web_collection/download_check.mjs" "$GITHUB_WORKSPACE/web-export"
 
+  mini-visual-review:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-export
+          path: web-export
+      - name: Capture fixed Mini views from the web export
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --no-save playwright-core@1.49.1
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a node "$GITHUB_WORKSPACE/checks/web_collection/mini_views.mjs" "$GITHUB_WORKSPACE/web-export" "$RUNNER_TEMP/mini-views"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mini-visual-review
+          path: ${{ runner.temp }}/mini-views/*.png
+          if-no-files-found: error
+          retention-days: 14
+
   web-audio:       # records what the web build sends to the audio output (checks/web_audio, museum/README.md); no sound card needed
     if: needs.build.outputs.art_only != 'true'
     # REPORT-ONLY: `deploy` does not list this job in `needs` (SB-039 review 1, B1). Put `web-audio` back into `deploy.needs`

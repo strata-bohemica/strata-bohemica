@@ -1,5 +1,8 @@
 The default headless run and CI target the public Late Bronze Mini release. Use `checks/museum_village/run.sh --all` for the archived multi-epoch registry and full suite.
 
+Each Pages build captures three 1280 × 720 views of the exported Mini in Chromium. Open the **mini-visual-review** artifact on the workflow run to inspect the riverbank, field entrance and nighttime grass. The images use fixed camera positions and simulation times for comparison across runs. They are retained for 14 days.
+
+
 # Jak spustit kontroly muzea
 
 ## Co je potřeba
