@@ -6,7 +6,7 @@ const PoseDriver = preload("res://museum/view/pose_driver.gd")
 var ground
 var bow: Node3D
 var quarry: Node3D
-var gait := ShaderMaterial.new()
+var quarry_pose: PoseDriver
 var deer_run := Curve2D.new()
 var hunter: Node3D
 var butcher: Node3D
@@ -36,9 +36,7 @@ func build(data: Dictionary, terrain, village_elder: Dictionary) -> void:
 	bow.rotation.z = 0.50
 	quarry = Catalogue.instantiate(data.quarry)
 	add_child(quarry)
-	gait.shader = preload("res://museum/view/deer_gait.gdshader")
-	for mesh in quarry.find_children("*", "MeshInstance3D", true, false):
-		mesh.material_override = gait
+	quarry_pose = PoseDriver.new(quarry)
 	butcher = Catalogue.instantiate(data.butcher)
 	add_child(butcher)
 	butcher_pose = PoseDriver.new(butcher)
@@ -112,7 +110,7 @@ func sample(t: float, day: float) -> void:
 	if quarry.visible:
 		_walk(quarry, deer_run, smoothstep(0.35,0.368,f))
 		quarry.rotation.z = PI * 0.5 * smoothstep(0.365,0.371,f)
-		gait.set_shader_parameter("stride", sin(t*6.0) if f >= 0.35 and f < 0.365 else 0.0)
+		quarry_pose.apply("walk" if f >= 0.35 and f < 0.368 else "idle", fposmod(smoothstep(0.35, 0.368, f) * deer_run.get_baked_length(), 1.0))
 	var gesture := smoothstep(0.333,0.345,f) - smoothstep(0.355,0.362,f)
 	bow.position = Vector3(0.20,1.10,-0.21).lerp(Vector3(0.24,1.08,0.40), gesture)
 	if hunter.visible:

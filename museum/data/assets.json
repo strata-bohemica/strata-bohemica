@@ -31417,7 +31417,10 @@
    },
    "roe_deer": {
     "file": "WOODLAND-FAUNA-001/r001/models/roe_deer.glb",
-    "animations": {},
+    "animations": {
+     "idle": 1,
+     "walk": 1
+    },
     "anchors": {}
    },
    "deer": {
