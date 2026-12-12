@@ -15,8 +15,20 @@ trap 'rm -rf "$state"' EXIT
 mkdir -p "$state/data" "$state/config" "$state/cache"
 export XDG_DATA_HOME="$state/data" XDG_CONFIG_HOME="$state/config" XDG_CACHE_HOME="$state/cache"
 cd "$here"
+report_time() {
+  local elapsed=$((SECONDS - started))
+  printf 'Timing %s: %ss\n' "$1" "$elapsed"
+  if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    printf '| %s | %s |\n' "$1" "$elapsed" >> "$GITHUB_STEP_SUMMARY"
+  fi
+}
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+  printf '### Museum timings\n\n| Step | Seconds |\n| --- | ---: |\n' >> "$GITHUB_STEP_SUMMARY"
+fi
+started=$SECONDS
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # first pass extracts the model textures
 "$godot" --headless --path . --import --quit >/dev/null 2>&1      # second pass: scenes pick them up
+report_time "Asset import (both passes)"
 # The default and CI exercise the current release. --all opts into the archived registry.
 profile=(-- --test-all-epochs)
 tests=("$@")
@@ -30,6 +42,7 @@ if (( ${#tests[@]} == 0 )); then tests=(sync_assets core epoch transition data d
 status=0
 if [[ "${1:-}" == "--all" ]]; then tests+=(ene_epoch); fi
 for name in "${tests[@]}"; do
+  started=$SECONDS
   if [[ "$name" == "sync_assets" ]]; then
     set +e
     out="$(python3 -m unittest discover -s "$here/checks/sync_assets" 2>&1)"
@@ -37,6 +50,7 @@ for name in "${tests[@]}"; do
     set -e
     printf 'sync_assets: %s\n' "$(printf '%s\n' "$out" | tail -1)"
     if [[ $code -ne 0 ]]; then printf '%s\n' "$out" >&2; printf 'exit %s from sync_assets\n' "$code" >&2; status=1; fi
+    report_time "$name"
     continue
   fi
   set +e
@@ -47,5 +61,6 @@ for name in "${tests[@]}"; do
   set -e
   printf '%s\n' "$out" | grep -vE '^(Godot Engine|[[:space:]]*$)' || true
   if [[ $code -ne 0 ]]; then printf 'exit %s from test_%s\n' "$code" "$name" >&2; status=1; fi
+  report_time "$name"
 done
 exit $status
